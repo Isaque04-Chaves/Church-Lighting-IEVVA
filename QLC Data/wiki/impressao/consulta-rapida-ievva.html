@@ -32,12 +32,15 @@ font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }
 * { box-sizing: border-box; }
 body { max-width: 178mm; margin: 24px auto; padding: 0 8px; color: #18212a;
 font: 10.5pt/1.42 Arial, "DejaVu Sans", sans-serif; }
-h1 { font-size: 21pt; line-height: 1.18; margin: 0 0 7mm; color: #142a39; }
-h2 { font-size: 13pt; line-height: 1.25; margin: 6mm 0 2.5mm; }
+h1 { font-size: 21pt; line-height: 1.18; margin: 0 0 4mm; color: #142a39; }
+h2 { font-size: 13pt; line-height: 1.25; margin: 4mm 0 2.5mm; }
 h3 { font-size: 11pt; margin: 4mm 0 2mm; }
 h1, h2, h3 { break-after: avoid; }
 p { margin: 0 0 3mm; orphans: 3; widows: 3; }
 a { color: #18212a; text-decoration: underline; text-underline-offset: 2px; }
+img { display: block; width: 100%; height: auto; border: 0.2mm solid #9ba7ae; }
+figure { margin: 0 0 3mm; break-inside: avoid; }
+figcaption { font-size: 8.5pt; color: #52616b; margin-top: 1.5mm; }
 li { margin-bottom: 1.5mm; break-inside: avoid; }
 ul, ol { margin: 2mm 0 4mm; padding-left: 6mm; break-inside: avoid; }
 strong { font-weight: 700; }
@@ -48,14 +51,6 @@ th { background: #eaf0f3; font-weight: 700; }
 tr { break-inside: avoid; }
 thead { display: table-header-group; }
 code { font: 9pt/1.4 "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
-#title-block-header { padding-bottom: 6mm; border-bottom: 1mm solid #142a39; margin-bottom: 7mm; }
-#title-block-header h1 { font-size: 28pt; }
-#TOC { margin-bottom: 8mm; }
-#TOC ul { list-style: decimal; }
-.technical { font-size: 10pt; line-height: 1.32; }
-.technical h2 { margin-top: 4mm; }
-.technical table { font-size: 9pt; }
-.technical td, .technical th { padding: 1.4mm 1.8mm; }
 .quick { font-size: 9.5pt; line-height: 1.28; }
 .quick h1 { font-size: 21pt; margin-bottom: 4mm; }
 .quick h2 { font-size: 11.5pt; margin: 4mm 0 2mm; }
@@ -70,19 +65,12 @@ a { text-decoration: none; }
 </head>
 <body class="quick">
 <h1 id="capitulo-11">Consulta rápida da mesa</h1>
-<p><strong>IEVVA · QLC+ 5.2.2 · Revisão de 03/10/2026</strong></p>
-<h2 id="começar">Começar</h2>
-<ol type="1">
-<li>Abra <strong>infraestrutura-24-aparelhos-centralizado.qxw</strong>,
-dentro de QLC Data.</li>
-<li>Entre na Virtual Console em modo de operação.</li>
-<li>Confira <strong>CULTO · PAR LED · OUTRAS LUZES ·
-MOVIMENTO</strong>.</li>
-<li>Ajuste aparelho, grupo e GERAL para os níveis combinados; confira
-BLACKOUT.</li>
-<li>Selecione a cena prevista e observe o resultado.</li>
-</ol>
-<h2 id="ação-controle">Ação → controle</h2>
+<p><strong>IEVVA · QLC+ 5.2.2</strong></p>
+<h2 id="antes-do-culto">Antes do culto</h2>
+<p>Abra o arquivo vigente → Virtual Console em modo de operação →
+confira as quatro abas → confira níveis e BLACKOUT → escolha a cena
+combinada.</p>
+<h2 id="quero-fazer">Quero fazer…</h2>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -90,18 +78,18 @@ BLACKOUT.</li>
 </colgroup>
 <thead>
 <tr class="header">
-<th>Quero…</th>
-<th>Use…</th>
+<th>Ação</th>
+<th>Controle</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Mudar o momento do culto</td>
-<td>Cena em CULTO</td>
+<td>Trocar a cena</td>
+<td>Botão do momento em CULTO</td>
 </tr>
 <tr class="even">
-<td>Reduzir todas as luzes</td>
-<td>NIVEL no quadro GERAL</td>
+<td>Ajustar todas as luzes</td>
+<td>NIVEL, no quadro GERAL</td>
 </tr>
 <tr class="odd">
 <td>Mudar um PAR</td>
@@ -112,28 +100,28 @@ BLACKOUT.</li>
 <td>TODOS OS PAR</td>
 </tr>
 <tr class="odd">
-<td>Ajustar COB, estrobo ou luz de move</td>
-<td>Coluna e barra em OUTRAS LUZES</td>
+<td>Ajustar COBs, estrobos ou luz dos moves</td>
+<td>Cor e barras da coluna em OUTRAS LUZES</td>
 </tr>
 <tr class="even">
-<td>Retomar pads dos moves</td>
-<td>CONTROLE MANUAL / LIBERAR FOCOS</td>
+<td>Usar o ponto azul dos moves</td>
+<td>CONTROLE MANUAL / LIBERAR FOCOS, em MOVIMENTO</td>
 </tr>
 <tr class="odd">
 <td>Parar um ritmo</td>
-<td>PARAR EFEITOS; confira a recuperação da cena</td>
+<td>PARAR EFEITOS; confira a luz contínua</td>
 </tr>
 <tr class="even">
-<td>Apagar ao encerrar</td>
+<td>Apagar no encerramento</td>
 <td>APAGAR LUZES</td>
 </tr>
 <tr class="odd">
-<td>Suspender temporariamente a luz</td>
-<td>BLACKOUT; a luz pode voltar ao liberar</td>
+<td>Suspender a luz</td>
+<td>BLACKOUT; ela pode voltar ao liberar</td>
 </tr>
 </tbody>
 </table>
-<h2 id="se-algo-não-responder">Se algo não responder</h2>
+<h2 id="algo-não-respondeu">Algo não respondeu…</h2>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -141,46 +129,45 @@ BLACKOUT.</li>
 </colgroup>
 <thead>
 <tr class="header">
-<th>Sintoma</th>
+<th>Problema</th>
 <th>Confira / faça</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Todos apagados</td>
-<td>BLACKOUT, GERAL, níveis dos grupos e uma cena selecionada</td>
+<td>Tudo apagado</td>
+<td>Cena, GERAL, grupos e BLACKOUT</td>
 </tr>
 <tr class="even">
-<td>Um aparelho apagado</td>
-<td>Sua barra, cor selecionada e nível do grupo; depois peça conferência
-técnica</td>
+<td>Só uma luz apagada</td>
+<td>Cor, barra do aparelho e barra do grupo</td>
 </tr>
 <tr class="odd">
-<td>Fader não arrasta</td>
-<td>Modo de operação; confira as quatro abas</td>
+<td>Barra não arrasta</td>
+<td>Modo de operação da Virtual Console</td>
 </tr>
 <tr class="even">
 <td>Cor muda ao usar ritmo</td>
-<td>PARAR EFEITOS, reaplique a cena e avise o responsável</td>
+<td>PARAR EFEITOS, escolha novamente a cena e avise o responsável</td>
 </tr>
 <tr class="odd">
-<td>Pad não responde</td>
-<td>CONTROLE MANUAL / LIBERAR FOCOS; se persistir, peça ajuda</td>
+<td>Move não responde</td>
+<td>CONTROLE MANUAL / LIBERAR FOCOS; depois peça ajuda</td>
 </tr>
 <tr class="even">
-<td>Foco CALIBRAR não funciona</td>
-<td>Está desabilitado até calibração; não habilite</td>
+<td>Botão CALIBRAR não funciona</td>
+<td>É previsto; deixe desabilitado</td>
 </tr>
 <tr class="odd">
-<td>Console responde, aparelhos não</td>
-<td>Peça conferência da interface, cabos, modo e endereço DMX</td>
+<td>A tela responde, aparelhos não</td>
+<td>Chame o responsável pela interface e pelos equipamentos</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Lembretes:</strong> ritmos aguardam liberação técnica.
-BLACKOUT não para motores. Centralizar não é reset. Não acione fumaça ou
-canais técnicos. Não salve uma sessão antiga sobre o projeto
-vigente.</p>
-<p>Responsável: ____________________ · Contato: ____________________</p>
+<p><strong>Lembretes:</strong> ritmos aguardam liberação. BLACKOUT não
+para motores. Centralizar não é reset. Não altere a configuração técnica
+durante o culto.</p>
+<p>Responsável: _____________________ · Contato:
+_____________________</p>
 </body>
 </html>

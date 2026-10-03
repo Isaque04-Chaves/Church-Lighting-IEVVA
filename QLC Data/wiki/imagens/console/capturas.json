@@ -1,0 +1,21 @@
+{
+  "engine": "QLC+ 5.2.2",
+  "Qt": "6.8.2",
+  "interface": "nativa, modo de operação/kiosk",
+  "platform": "Linux",
+  "capture_size": [
+    1212,
+    724
+  ],
+  "source_sha256": "085dbe81fac9a5351ebf110939cb5de249c9e3ecf50e0ec5c8042e6811faa2c7",
+  "test_copy_sha256": "c745d2b837ab834236e5517b0bb4017b8b2f9f6d7848b3dbfd25bff72a43ae27",
+  "physicalOutput": false,
+  "screens": {
+    "par-led.png": "7d653d7d069ed540eeefd3760ca3d6308e9aa7f202f232fd9fa8d4d4d9115a06",
+    "outras-luzes.png": "091386aadd7f26f10a5eec3220fb3b316f6a8f4eda05bbf3d29ed8b0fb7f5de3",
+    "movimento.png": "e80bc1cbe8c389242ddfa1f26419e21e6ca49668a49c359727667ea74c811d11",
+    "culto.png": "dfd9ca5482b132bb4dcc3693f77648510b89c767d12995fc8b725ca66700d874"
+  },
+  "image_processing": "captura direta da região da janela; sem redesenho ou anotações",
+  "functional_test": "não executado nesta revisão; captura visual somente"
+}

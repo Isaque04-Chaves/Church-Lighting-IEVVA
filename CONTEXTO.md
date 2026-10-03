@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em **03/10/2026** após configuração do ambiente cloud e revisão da wiki para impressão. Esta atualização documental não altera a iluminação nem representa ensaio físico.
+Atualizado em **03/10/2026** após configuração do ambiente cloud e simplificação do guia ilustrado dos operadores. Esta atualização documental não altera a iluminação nem representa ensaio físico.
 
 ## Objetivo
 
@@ -29,13 +29,16 @@ A bateria completa falhou duas vezes: após 24 verificações na primeira, em MO
 
 Evidências recentes foram copiadas para QLC Data/wiki/evidencias/2026-10-03-nuvem/. Os relatórios anteriores de wiki/validacao-console-nativa.json e wiki/validacao-movimento-nativo.json permanecem preservados e identificados como históricos. Nenhum teste de USB-DMX ou de aparelhos físicos foi executado na nuvem.
 
-## Decisões da revisão documental
+## Decisões da documentação para operadores
 
-- Todas as 11 páginas principais foram alinhadas à metodologia vigente, com nomes de controles conferidos no XML.
-- Versões anteriores preservadas em QLC Data/wiki/historico/, com links adaptados à nova localização.
-- Rotina dos voluntários: preparar, operar cenas estáticas, ajustar níveis, encerrar e registrar problemas; ritmos exigem liberação técnica e movimento exige conferência local.
-- Materiais de impressão: manual A4 completo, consulta rápida e HTML em QLC Data/wiki/impressao/. Fontes são as páginas Markdown; gerar-manual.py reproduz os arquivos.
-- A liberação dos voluntários deve ser registrada pela equipe local; não foi inventada uma aprovação de treinamento.
+- O material principal foi reduzido de 24 para seis páginas A4: preparação, CULTO, PAR LED, OUTRAS LUZES, MOVIMENTO e consulta rápida. A consulta rápida também tem PDF separado de uma folha.
+- Quatro prints reais da Virtual Console nativa do QLC+ 5.2.2 foram capturados em Linux/Qt 6.8.2, numa cópia sem saída DMX. Captura da região da janela em 1212 × 724 pixels, sem redesenho ou anotações. Imagens e origem em QLC Data/wiki/imagens/console/.
+- Os prints documentam a aparência; não constituem novos testes funcionais nem ensaios físicos. Os valores de brilho exibidos são exemplos do arquivo na abertura.
+- Instruções técnicas de mapa, validação e perfis preservadas em QLC Data/wiki/tecnico/, com redirecionamento pelos nomes anteriores. Elas não integram o manual dos operadores.
+- Edição completa anterior preservada em QLC Data/wiki/historico/manual-completo-2026-10-03/; versões anteriores continuam no histórico original.
+- Os operadores usam instruções curtas por tela. Ritmos aguardam liberação; CALIBRAR continua desabilitado e movimento exige aparelhos liberados no local.
+- gerar-manual.py reproduz os PDFs/HTML com as imagens incorporadas. Os seis capítulos selecionados são a fonte do guia impresso.
+- O arquivo de iluminação, perfis e relatórios funcionais existentes não foram alterados. A liberação técnica e física continua pendente.
 
 ## Pendências
 

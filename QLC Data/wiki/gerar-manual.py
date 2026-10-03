@@ -14,10 +14,8 @@ except ImportError:
 WIKI = Path(__file__).resolve().parent
 SAIDA = WIKI / 'impressao'
 CAPITULOS = [
-    '10-operacao-revisada.md', '01-preparacao.md', '05-operacao-culto.md',
-    '02-operacao.md', '06-sincronizacao-efeitos.md', '09-ritmos-focos.md',
-    '08-console-avancada.md', '11-console-nativa.md', '03-equipamentos-dmx.md',
-    '04-validacao-manutencao.md', '07-fontes-infra-real.md',
+    '01-preparacao.md', '05-operacao-culto.md', '02-operacao.md',
+    '12-outras-luzes.md', '09-ritmos-focos.md', '11-console-nativa.md',
 ]
 
 CSS = '''
@@ -31,12 +29,15 @@ CSS = '''
 * { box-sizing: border-box; }
 body { max-width: 178mm; margin: 24px auto; padding: 0 8px; color: #18212a;
  font: 10.5pt/1.42 Arial, "DejaVu Sans", sans-serif; }
-h1 { font-size: 21pt; line-height: 1.18; margin: 0 0 7mm; color: #142a39; }
-h2 { font-size: 13pt; line-height: 1.25; margin: 6mm 0 2.5mm; }
+h1 { font-size: 21pt; line-height: 1.18; margin: 0 0 4mm; color: #142a39; }
+h2 { font-size: 13pt; line-height: 1.25; margin: 4mm 0 2.5mm; }
 h3 { font-size: 11pt; margin: 4mm 0 2mm; }
 h1, h2, h3 { break-after: avoid; }
 p { margin: 0 0 3mm; orphans: 3; widows: 3; }
 a { color: #18212a; text-decoration: underline; text-underline-offset: 2px; }
+img { display: block; width: 100%; height: auto; border: 0.2mm solid #9ba7ae; }
+figure { margin: 0 0 3mm; break-inside: avoid; }
+figcaption { font-size: 8.5pt; color: #52616b; margin-top: 1.5mm; }
 li { margin-bottom: 1.5mm; break-inside: avoid; }
 ul, ol { margin: 2mm 0 4mm; padding-left: 6mm; break-inside: avoid; }
 strong { font-weight: 700; }
@@ -47,14 +48,6 @@ th { background: #eaf0f3; font-weight: 700; }
 tr { break-inside: avoid; }
 thead { display: table-header-group; }
 code { font: 9pt/1.4 "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
-#title-block-header { padding-bottom: 6mm; border-bottom: 1mm solid #142a39; margin-bottom: 7mm; }
-#title-block-header h1 { font-size: 28pt; }
-#TOC { margin-bottom: 8mm; }
-#TOC ul { list-style: decimal; }
- .technical { font-size: 10pt; line-height: 1.32; }
-.technical h2 { margin-top: 4mm; }
-.technical table { font-size: 9pt; }
-.technical td, .technical th { padding: 1.4mm 1.8mm; }
 .quick { font-size: 9.5pt; line-height: 1.28; }
 .quick h1 { font-size: 21pt; margin-bottom: 4mm; }
 .quick h2 { font-size: 11.5pt; margin: 4mm 0 2mm; }
@@ -72,7 +65,7 @@ def capitulo(nome):
     texto = (WIKI / nome).read_text(encoding='utf-8')
     # Os menus da wiki não são úteis no papel.
     texto = '\n'.join(linha for linha in texto.splitlines()
-                      if not linha.startswith(('[Índice]', '[Início]')))
+                      if not linha.startswith(('[Índice]', '[Início]', '[Guia dos operadores]')))
     numero = nome[:2]
     texto = re.sub(r'^# (.+)$', rf'# \1 {{#capitulo-{numero}}}', texto, count=1, flags=re.M)
     def destino(match):
@@ -83,8 +76,6 @@ def capitulo(nome):
             return match.group(0)
         return f'[{rotulo}](../{alvo})'
     texto = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', destino, texto)
-    if numero == '03':
-        texto = re.sub(r'^(# .+)$', r'\1\n\n**ANEXOS DO RESPONSÁVEL TÉCNICO**', texto, count=1, flags=re.M)
     return texto
 
 
@@ -93,8 +84,6 @@ def gerar(nome, fontes, temporario, rapido=False):
     trechos = []
     for fonte in fontes:
         classe = 'chapter'
-        if fonte[:2] in ['03', '04', '07']:
-            classe += ' .technical'
         if fonte[:2] == '11':
             classe += ' .quick'
         texto = capitulo(fonte)
@@ -103,14 +92,10 @@ def gerar(nome, fontes, temporario, rapido=False):
     css = temporario / 'manual.css'
     css.write_text(CSS, encoding='utf-8')
     html = SAIDA / f'{nome}.html'
-    titulo = 'Consulta rápida — IEVVA' if rapido else 'Iluminação IEVVA — Manual dos voluntários'
+    titulo = 'Consulta rápida — IEVVA' if rapido else 'Iluminação IEVVA — Guia dos operadores'
     comando = [shutil.which('pandoc'), str(md), '--standalone', '--embed-resources',
-               '--css', str(css), '--metadata', 'lang=pt-BR', '--metadata', f'pagetitle={titulo}',
+               '--css', str(css), '--resource-path', str(SAIDA), '--metadata', 'lang=pt-BR', '--metadata', f'pagetitle={titulo}',
                '--output', str(html)]
-    if not rapido:
-        comando += ['--toc', '--toc-depth=1', '--metadata', f'title={titulo}',
-                    '--metadata', 'date=QLC+ 5.2.2 · Revisão de 03/10/2026 · Treinamento e ensaio local pendentes',
-                    '--metadata', 'toc-title=Conteúdo']
     subprocess.run(comando, check=True)
     conteudo = html.read_text(encoding='utf-8')
     if rapido:

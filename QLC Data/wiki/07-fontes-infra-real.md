@@ -1,52 +1,5 @@
 # Fontes e limites dos perfis
 
-[Início](../README.md) · [Mapa DMX](03-equipamentos-dmx.md)
+Este documento é referência do responsável técnico e fica fora do manual dos operadores.
 
-Atualização: **03/10/2026**. Os cinco perfis ativos foram derivados das fontes recebidas. Um perfil convertido de um arquivo fornecido pela equipe não é automaticamente um perfil oficial do fabricante. Este é um anexo para o responsável técnico; a operação dos voluntários está nos capítulos de preparação e culto.
-
-## Evidências utilizadas
-
-| Aparelho | Fonte principal | Resultado |
-| --- | --- | --- |
-| PAR | [Manual SOG](../../Info/DMX%20Manual/IMG_20261003_093958.jpg.jpeg), PAR 64 RGBW.fxt e duas capturas | SOG-1864F-1, modo 10 CH. Ordem dos dez canais confirmada pelo manual. |
-| Move | MOV 230W.fxt, MOVING 230W 2.png e [correção manuscrita](../../Info/DMX%20Manual/IMG_20261003_093829.jpg.jpeg) | 16 CH; Pan 9/10, Tilt 11/12. CH15 e CH16 sem descrição. |
-| COB | COB 400W.fxt, COB 400W.png e [anotações](../../Info/DMX%20Manual/IMG_20261003_093843.jpg.jpeg) | 8 CH; dois LEDs quentes e dois frios. Não possui RGBW no mapa fornecido. |
-| Estrobo | STROBO 1000W.fxt e [manual 48+8 segmentos](../../Info/DMX%20Manual/IMG_20261003_094007.jpg.jpeg) | 15 CH, com intensidade + RGBW e dez canais de efeitos. |
-| Fumaça | FOG HAZER 1500W.fxt e FOG HAZET 1500w ( fumaça ).png | 2 CH: ventilador no 1, fumaça no 2. |
-| Distribuição | [Manual do splitter](../../Info/DMX%20Manual/IMG_20261003_094010.jpg.jpeg) e mapa de barras | Splitter 1/8 isolado; quatro linhas por barra. |
-
-Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../Info/From%20FreeStyle%20X2). A documentação anterior registra a leitura das quinze fotos. Nesta revisão editorial, foram usados esses registros, os perfis e o projeto vigente; não houve nova conferência física das etiquetas. Parte das fotos é documentação de endereçamento preparada para a igreja, não manual do fabricante.
-
-## Conflitos resolvidos
-
-- **Moves: 20 × 16 canais.** A folha impressa e as etiquetas antigas indicam 201/221/241/261. A anotação posterior corrige para 16 CH e 201/217/233/249, em acordo com o `.fxt`. Esta correção foi adotada. Não use as etiquetas antigas sem atualizar os endereços físicos.
-- **Reserva PAR:** os dez PAR instalados ocupam 001–100. As posições 11–20 são reserva em 101–200; não são dez aparelhos adicionais no QLC+.
-- **Barra 2:** a tabela detalhada mostra FUM01 em 281, STB01 em 283, STB02 em 298, STB03 em 313, STB04 em 328 e FUM02 em 343. Uma tabela resumida contradiz esses limites; prevaleceu a tabela detalhada, sem sobreposição.
-- **Identidade dos moves:** orçamento anterior dizia 200 W Vorlane; o pastor usa MOV 230W. O perfil segue o mapa MOV 230W recebido. Marca, revisão e potência física precisam ser conferidas na etiqueta; não foi inventado um fabricante. “IEVV - perfil local” identifica a origem da configuração.
-- **Potência do estrobo:** arquivo diz 1000 W, nomes de imagens dizem 100 W e o manual declara 120 W. A identificação comercial foi preservada no perfil; não use “1000 W” para dimensionar circuitos sem conferir a etiqueta física.
-
-## O que foi adaptado no projeto
-
-- Endereços e canais conforme fontes; IDs dos aparelhos preservados. A console e suas funções foram reconstruídas; veja o guia 11.
-- COB: neutro, quente, frio e misturas. O botão NEUTRO usa 190 nos quatro emissores como ponto inicial, não uma temperatura de cor medida.
-- Moves: cenas em branco e níveis de intensidade. Não foi atribuída uma cor a um valor desconhecido da roda. Branco usa posição 0 da roda, shutter 255 e gobo 0 conforme referências de localização do perfil; validar no aparelho.
-- Pan/Tilt reconhecidos como 16 bits. A console atual oferece quatro pads independentes, centralização e focos reservados para calibração; a sincronização automática anterior foi removida.
-- Os seis ritmos foram desenhados para variar somente o dimmer do grupo e conservar as cores escolhidas. A bateria recente na nuvem detectou divergência intermitente de cor; a validação completa e a liberação de uso estão pendentes. Veja [validação](04-validacao-manutencao.md).
-- Efeitos e programas internos ficam em zero nas cenas comuns. As cenas de operação não escrevem em reset/lâmpada, CH15/16 ou fumaça. O foco dos moves fica em zero, como no perfil recebido, até calibração.
-- Layout 2D representa barras 1A/1B/2/3, mantendo espaçamento simétrico. Não é uma medição de instalação.
-
-## Pendências específicas
-
-1. Tabela completa do MOV 230W: faixas da roda de cores, gobos, prisma, macros, shutter, reset/lâmpada e CH15/16. Sem ela não podemos montar presets coloridos confiáveis nem comandos de manutenção.
-2. COB: limites dos programas, strobe e reset; hoje temos nomes e ordem, não faixas completas.
-3. Estrobo: o manual apresenta funções, mas não enumera os presets por valor nos canais de efeitos. Controle RGBW direto está mapeado; efeitos nativos exigem ensaio.
-4. Fumaça: a captura configura ventilador 180–255 e fumaça 40–100; a equivalência exata com porcentagem não foi documentada. Não há acionamento automático ou botão de emissão no painel.
-5. Confirmar modos e endereços nos aparelhos, interface USB e limites físicos dos moves.
-
-## Referência do formato QLC+
-
-Os perfis são `.qxf`, com canais semânticos e modos numerados a partir de zero internamente. Os cinco perfis passaram novamente na nuvem pelo [esquema da versão 5.2.2](https://github.com/mcallegari/qlcplus/blob/QLC%2B_5.2.2/resources/schemas/fixture.xsd). Isso verifica o formato, não a equivalência física das faixas DMX. Instalação conforme [documentação oficial](https://docs.qlcplus.org/v5/fixture-definition-editor), diretamente na pasta pessoal Fixtures.
-
-## Pendência de comportamento no motor
-
-A preservação de cor durante todas as combinações e trocas de ritmos não foi confirmada pela bateria completa recente. Houve falhas em PULSO SUAVE de COB e MOVES com alteração no azul do PAR 01. Ensaios isolados passaram; a causa permanece aberta. Mantenha o uso de ritmos em ensaio até investigação e liberação local. Esta pendência é separada da falta de tabelas de canais dos fabricantes.
+[Consultar referência técnica](tecnico/07-fontes-infra-real.md) · [Voltar ao guia dos operadores](../README.md)

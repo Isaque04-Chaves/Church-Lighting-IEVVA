@@ -17,3 +17,7 @@ Estas páginas preservam as versões da documentação existentes antes da revis
 - [09-ritmos-focos.md](09-ritmos-focos.md)
 - [10-operacao-revisada.md](10-operacao-revisada.md)
 - [11-console-nativa.md](11-console-nativa.md)
+
+## Edição completa para voluntários
+
+O manual completo foi substituído pelo guia curto, com prints das telas. Suas páginas foram preservadas em [manual-completo-2026-10-03](manual-completo-2026-10-03/README.md). Não integram o PDF dos operadores vigente.
