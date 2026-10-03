@@ -1,0 +1,21 @@
+# Instruções do projeto
+
+## Comunicação e precisão
+
+Responda em português. Priorize precisão, clareza e execução. Diferencie fatos documentados, inferências e hipóteses. Não invente faixas DMX nem posições físicas. Registre decisões relevantes e pendências em CONTEXTO.md.
+
+## Fontes e versão vigente
+
+Leia CONTEXTO.md, QLC Data/README.md e QLC Data/wiki/11-console-nativa.md antes de modificar a iluminação. O arquivo de operação é QLC Data/infraestrutura-24-aparelhos-centralizado.qxw; a versão de referência é QLC+ 5.2.2.
+
+As páginas vigentes são CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO. Guias antigos e scripts de migração são históricos; não os execute sobre o projeto atual sem avaliar suas consequências.
+
+## Alterações e validação
+
+Preserve equipamentos, endereços, perfis e configuração USB salvo solicitação explícita para alterá-los. Trabalhe em cópias de teste sem saída física ao executar testes automáticos. Não confunda validação XML, simulação ou resultados históricos com uma nova validação no motor real ou nos aparelhos.
+
+Regenerar a console com wiki/reconstruir-console.py substitui cenas e controles. Antes disso, incorpore ao gerador quaisquer calibrações e alterações manuais que devam ser mantidas.
+
+Não acione fumaça, reset/lâmpada ou faixas não documentadas. Focos reservados permanecem desabilitados até calibração real. Consulte Info/ e wiki/07-fontes-infra-real.md para evidências e limitações dos perfis.
+
+Alguns scripts dependem de instalações, caminhos e serviços locais. Verifique essas dependências antes de executar em outro PC ou na nuvem. Relate exatamente quais verificações foram executadas e quais continuam pendentes.

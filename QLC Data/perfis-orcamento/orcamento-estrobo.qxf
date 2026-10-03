@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.2.2</Version>
+    <Author>Projeto Igreja - fontes locais 2026-10-03</Author>
+  </Creator>
+  <Manufacturer>IEVV - perfil local</Manufacturer>
+  <Model>STROBO 1000W - 48+8 segmentos</Model>
+  <Type>Color Changer</Type>
+  <Channel Name="Intensidade">
+    <Group Byte="0">Intensity</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Vermelho">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Red</Colour>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Verde">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Green</Colour>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Azul">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Blue</Colour>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Branco">
+    <Group Byte="0">Intensity</Group>
+    <Colour>White</Colour>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Cor">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Modo RGB">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Velocidade RGB">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Modo branco">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Velocidade branco">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Strobo RGBW">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Modo RGBW">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Velocidade RGBW">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Cor fundo">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Tom fundo">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Mode Name="15 canais">
+    <Channel Number="0">Intensidade</Channel>
+    <Channel Number="1">Vermelho</Channel>
+    <Channel Number="2">Verde</Channel>
+    <Channel Number="3">Azul</Channel>
+    <Channel Number="4">Branco</Channel>
+    <Channel Number="5">Cor</Channel>
+    <Channel Number="6">Modo RGB</Channel>
+    <Channel Number="7">Velocidade RGB</Channel>
+    <Channel Number="8">Modo branco</Channel>
+    <Channel Number="9">Velocidade branco</Channel>
+    <Channel Number="10">Strobo RGBW</Channel>
+    <Channel Number="11">Modo RGBW</Channel>
+    <Channel Number="12">Velocidade RGBW</Channel>
+    <Channel Number="13">Cor fundo</Channel>
+    <Channel Number="14">Tom fundo</Channel>
+  </Mode>
+</FixtureDefinition>

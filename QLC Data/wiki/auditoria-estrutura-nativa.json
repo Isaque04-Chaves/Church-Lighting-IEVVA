@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "fixtures": 24,
+  "occupiedChannels": 260,
+  "lastAddress": 376,
+  "functions": 390,
+  "pages": 4,
+  "preserved": [
+    "fixtures",
+    "fixture groups",
+    "monitor",
+    "USB IO map"
+  ],
+  "protectedChannels": "no fog, move maintenance/unknown or COB reset",
+  "candidateSha256": "085dbe81fac9a5351ebf110939cb5de249c9e3ecf50e0ec5c8042e6811faa2c7",
+  "runtimeChecks": 41
+}

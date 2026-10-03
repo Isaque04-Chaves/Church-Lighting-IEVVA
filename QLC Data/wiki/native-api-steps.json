@@ -1,0 +1,1 @@
+[{"send":"QLC+API|setFunctionStatus|378|0"},{"send":"QLC+API|setFunctionStatus|379|0"},{"send":"QLC+API|setFunctionStatus|380|0"},{"send":"QLC+API|setFunctionStatus|381|0"},{"send":"QLC+API|setFunctionStatus|382|0"},{"wait":300},{"send":"283|XYPAD|65|193"},{"wait":400},{"query":"QLC+API|getChannelsValues|1|209|4"}]

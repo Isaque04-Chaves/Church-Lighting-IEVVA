@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.2.2</Version>
+    <Author>Projeto Igreja - fontes locais 2026-10-03</Author>
+  </Creator>
+  <Manufacturer>IEVV - perfil local</Manufacturer>
+  <Model>MOV 230W</Model>
+  <Type>Moving Head</Type>
+  <Channel Name="Roda de cores">
+    <Group Byte="0">Colour</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Shutter e strobo">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="0">Fechado - perfil FreeStyler</Capability>
+    <Capability Min="1" Max="254">Faixas intermediarias nao documentadas</Capability>
+    <Capability Min="255" Max="255">Aberto - perfil FreeStyler</Capability>
+  </Channel>
+  <Channel Name="Intensidade">
+    <Group Byte="0">Intensity</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Gobos">
+    <Group Byte="0">Gobo</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Prisma">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Rotacao prisma">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Efeito e macro">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Foco">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Pan">
+    <Group Byte="0">Pan</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Pan fino">
+    <Group Byte="1">Pan</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Tilt">
+    <Group Byte="0">Tilt</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Tilt fino">
+    <Group Byte="1">Tilt</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Velocidade movimento">
+    <Group Byte="0">Speed</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Lampada e reset">
+    <Group Byte="0">Maintenance</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="CH15 - nao documentado">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="CH16 - nao documentado">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Mode Name="16 canais">
+    <Channel Number="0">Roda de cores</Channel>
+    <Channel Number="1">Shutter e strobo</Channel>
+    <Channel Number="2">Intensidade</Channel>
+    <Channel Number="3">Gobos</Channel>
+    <Channel Number="4">Prisma</Channel>
+    <Channel Number="5">Rotacao prisma</Channel>
+    <Channel Number="6">Efeito e macro</Channel>
+    <Channel Number="7">Foco</Channel>
+    <Channel Number="8">Pan</Channel>
+    <Channel Number="9">Pan fino</Channel>
+    <Channel Number="10">Tilt</Channel>
+    <Channel Number="11">Tilt fino</Channel>
+    <Channel Number="12">Velocidade movimento</Channel>
+    <Channel Number="13">Lampada e reset</Channel>
+    <Channel Number="14">CH15 - nao documentado</Channel>
+    <Channel Number="15">CH16 - nao documentado</Channel>
+    <Head>
+      <Channel>0</Channel>
+      <Channel>1</Channel>
+      <Channel>2</Channel>
+      <Channel>3</Channel>
+      <Channel>4</Channel>
+      <Channel>5</Channel>
+      <Channel>6</Channel>
+      <Channel>7</Channel>
+      <Channel>8</Channel>
+      <Channel>9</Channel>
+      <Channel>10</Channel>
+      <Channel>11</Channel>
+      <Channel>12</Channel>
+      <Channel>13</Channel>
+      <Channel>14</Channel>
+      <Channel>15</Channel>
+    </Head>
+  </Mode>
+</FixtureDefinition>
+

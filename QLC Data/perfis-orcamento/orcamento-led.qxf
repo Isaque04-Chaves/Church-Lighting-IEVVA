@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.2.2</Version>
+    <Author>Projeto Igreja - fontes locais 2026-10-03</Author>
+  </Creator>
+  <Manufacturer>SOG</Manufacturer>
+  <Model>SOG-1864F-1</Model>
+  <Type>Color Changer</Type>
+  <Channel Name="Intensidade">
+    <Group Byte="0">Intensity</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Vermelho">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Red</Colour>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Verde">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Green</Colour>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Azul">
+    <Group Byte="0">Intensity</Group>
+    <Colour>Blue</Colour>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Branco">
+    <Group Byte="0">Intensity</Group>
+    <Colour>White</Colour>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Strobo">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Programa automatico">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="50">Controle manual</Capability>
+    <Capability Min="51" Max="100">Selecao de cor</Capability>
+    <Capability Min="101" Max="150">Salto</Capability>
+    <Capability Min="151" Max="200">Gradual</Capability>
+    <Capability Min="201" Max="250">Pulso</Capability>
+    <Capability Min="251" Max="255">Som</Capability>
+  </Channel>
+  <Channel Name="Velocidade programa">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Efeito borda">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="3">Borda desligada</Capability>
+    <Capability Min="4" Max="50">Funcao 1</Capability>
+    <Capability Min="51" Max="100">Funcao 2</Capability>
+    <Capability Min="101" Max="150">Funcao 3</Capability>
+    <Capability Min="151" Max="200">Funcao 4</Capability>
+    <Capability Min="201" Max="255">Funcao 5</Capability>
+  </Channel>
+  <Channel Name="Velocidade borda">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Mode Name="10 canais">
+    <Channel Number="0">Intensidade</Channel>
+    <Channel Number="1">Vermelho</Channel>
+    <Channel Number="2">Verde</Channel>
+    <Channel Number="3">Azul</Channel>
+    <Channel Number="4">Branco</Channel>
+    <Channel Number="5">Strobo</Channel>
+    <Channel Number="6">Programa automatico</Channel>
+    <Channel Number="7">Velocidade programa</Channel>
+    <Channel Number="8">Efeito borda</Channel>
+    <Channel Number="9">Velocidade borda</Channel>
+  </Mode>
+</FixtureDefinition>

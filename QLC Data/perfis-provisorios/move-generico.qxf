@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE FixtureDefinition []>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>4.14.3</Version>
+    <Author>Codex</Author>
+  </Creator>
+  <Manufacturer>Planejamento 2026</Manufacturer>
+  <Model>Move generico 32 canais</Model>
+  <Type>Moving Head</Type>
+  <Channel Name="Canal 01 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 02 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 03 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 04 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 05 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 06 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 07 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 08 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 09 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 10 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 11 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 12 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 13 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 14 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 15 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 16 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 17 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 18 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 19 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 20 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 21 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 22 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 23 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 24 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 25 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 26 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 27 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 28 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 29 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 30 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 31 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Channel Name="Canal 32 - funcao a confirmar">
+    <Group Byte="0">Nothing</Group>
+    <Capability Min="0" Max="255">Funcao desconhecida; consultar manual</Capability>
+  </Channel>
+  <Mode Name="Mapa generico - 32 canais">
+    <Channel Number="0">Canal 01 - funcao a confirmar</Channel>
+    <Channel Number="1">Canal 02 - funcao a confirmar</Channel>
+    <Channel Number="2">Canal 03 - funcao a confirmar</Channel>
+    <Channel Number="3">Canal 04 - funcao a confirmar</Channel>
+    <Channel Number="4">Canal 05 - funcao a confirmar</Channel>
+    <Channel Number="5">Canal 06 - funcao a confirmar</Channel>
+    <Channel Number="6">Canal 07 - funcao a confirmar</Channel>
+    <Channel Number="7">Canal 08 - funcao a confirmar</Channel>
+    <Channel Number="8">Canal 09 - funcao a confirmar</Channel>
+    <Channel Number="9">Canal 10 - funcao a confirmar</Channel>
+    <Channel Number="10">Canal 11 - funcao a confirmar</Channel>
+    <Channel Number="11">Canal 12 - funcao a confirmar</Channel>
+    <Channel Number="12">Canal 13 - funcao a confirmar</Channel>
+    <Channel Number="13">Canal 14 - funcao a confirmar</Channel>
+    <Channel Number="14">Canal 15 - funcao a confirmar</Channel>
+    <Channel Number="15">Canal 16 - funcao a confirmar</Channel>
+    <Channel Number="16">Canal 17 - funcao a confirmar</Channel>
+    <Channel Number="17">Canal 18 - funcao a confirmar</Channel>
+    <Channel Number="18">Canal 19 - funcao a confirmar</Channel>
+    <Channel Number="19">Canal 20 - funcao a confirmar</Channel>
+    <Channel Number="20">Canal 21 - funcao a confirmar</Channel>
+    <Channel Number="21">Canal 22 - funcao a confirmar</Channel>
+    <Channel Number="22">Canal 23 - funcao a confirmar</Channel>
+    <Channel Number="23">Canal 24 - funcao a confirmar</Channel>
+    <Channel Number="24">Canal 25 - funcao a confirmar</Channel>
+    <Channel Number="25">Canal 26 - funcao a confirmar</Channel>
+    <Channel Number="26">Canal 27 - funcao a confirmar</Channel>
+    <Channel Number="27">Canal 28 - funcao a confirmar</Channel>
+    <Channel Number="28">Canal 29 - funcao a confirmar</Channel>
+    <Channel Number="29">Canal 30 - funcao a confirmar</Channel>
+    <Channel Number="30">Canal 31 - funcao a confirmar</Channel>
+    <Channel Number="31">Canal 32 - funcao a confirmar</Channel>
+  </Mode>
+</FixtureDefinition>

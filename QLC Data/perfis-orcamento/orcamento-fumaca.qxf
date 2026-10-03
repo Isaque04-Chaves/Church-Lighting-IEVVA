@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.2.2</Version>
+    <Author>Projeto Igreja - fontes locais 2026-10-03</Author>
+  </Creator>
+  <Manufacturer>IEVV - perfil local</Manufacturer>
+  <Model>FOG HAZER 1500W</Model>
+  <Type>Other</Type>
+  <Channel Name="Ventilador">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Channel Name="Fumaca">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+  </Channel>
+  <Mode Name="2 canais">
+    <Channel Number="0">Ventilador</Channel>
+    <Channel Number="1">Fumaca</Channel>
+  </Mode>
+</FixtureDefinition>

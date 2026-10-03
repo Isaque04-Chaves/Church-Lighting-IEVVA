@@ -1,0 +1,45 @@
+/* Integration checks against a QLC+ 5.2.2 instance with ALL physical outputs removed. */
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+const dir=__dirname,m=JSON.parse(fs.readFileSync(path.join(dir,'console-nativa-audit.json')));
+const session=JSON.parse(fs.readFileSync(path.join(dir,'native-test-session.json'),'utf8').replace(/^\uFEFF/,''));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const report={at:new Date().toISOString(),engine:'QLC+ 5.2.2',physicalOutput:false,checks:[]};
+const ws=new WebSocket(`ws://127.0.0.1:${session.port}/qlcplusWS`);let pending;
+ws.onmessage=e=>{let s=String(e.data);if(pending&&s.startsWith(pending.prefix)){let p=pending;pending=null;clearTimeout(p.timer);p.resolve(s);}};
+function query(q){return new Promise((resolve,reject)=>{pending={prefix:q.split('|').slice(0,2).join('|')+'|',resolve,timer:setTimeout(()=>reject(Error('Timeout '+q)),5000)};ws.send(q);});}
+async function values(){let a=(await query('QLC+API|getChannelsValues|1|1|376')).split('|').slice(2),v=[];for(let i=0;i<a.length;i+=4)v[+a[i]-1]=+a[i+1];return v;}
+const start=async i=>{ws.send(`QLC+API|setFunctionStatus|${i}|1`);await sleep(400);};
+const click=async i=>{ws.send(`${m.buttons[i][0]}|255`);await sleep(400);};
+const slider=async(k,v)=>{ws.send(`${m.sliders[k]}|${v}`);await sleep(80);};
+const lights=Object.values(m.groups).flat();
+const dim=fx=>m.addresses[fx]+(m.groups.MOVES.includes(+fx)?2:0);
+const dimSet=new Set(lights.map(dim));
+function sameOptics(a,b,label){for(let i=0;i<376;i++)if(!dimSet.has(i))assert.equal(a[i],b[i],`${label}: canal ${i+1}`);}
+function ok(name){report.checks.push(name);console.log('PASS '+name);}
+ws.onopen=async()=>{try{
+ assert.match(await query('QLC+API|getFunctionsNumber'),new RegExp('\\|'+m.functions+'$'));
+ await start(m.stop_effects);await slider('GERAL',255);for(const g of Object.keys(m.groups))await slider(g,255);
+ await start(m.cues.LOUVOR);
+ for(const fx of lights){await slider(fx,0);assert.equal((await values())[dim(fx)],0);await slider(fx,157);assert.equal((await values())[dim(fx)],157);}
+ ok('22 faders individuais: 0 -> 157, sem bloqueio');
+ for(const [g,fxs] of Object.entries(m.groups)){let a=await values();await slider(g,128);let b=await values();for(const fx of fxs)assert(Math.abs(b[dim(fx)]-78)<=1);for(const fx of lights.filter(x=>!fxs.includes(x)))assert.equal(a[dim(fx)],b[dim(fx)]);sameOptics(a,b,g);await slider(g,255);}
+ ok('4 submasters: escala somente dimmers do proprio grupo');
+ for(const [cue,id] of Object.entries(m.cues)){await click(id);for(const fx of lights)assert.equal((await values())[dim(fx)],157);}
+ ok('8 cenas preservam todos os faders');
+ await start(m.cues.PREGACAO);await click(m.palette['0:VERMELHO']);let a=await values();assert.deepEqual(a.slice(1,5),[255,0,0,0]);assert.deepEqual(a.slice(11,15),[45,10,0,0]);await click(m.palette['0:APAGAR']);a=await values();assert.deepEqual(a.slice(1,5),[0,0,0,0]);assert.deepEqual(a.slice(11,15),[45,10,0,0]);
+ ok('PAR 01 troca cor/apaga sem cor residual e sem alterar PAR 02');
+ await start(m.cues.LOUVOR);
+ for(const [key,id] of Object.entries(m.effects)){
+   const g=key.split(':')[0],target=g==='TODOS'?lights:m.groups[g];
+   await start(m.stop_effects);const base=await values();await click(id);
+   const observed=new Map(target.map(fx=>[fx,new Set()]));
+   const deadline=Date.now()+(key.endsWith('VARREDURA')?target.length*210+400:1900);
+   while(Date.now()<deadline){const v=await values();sameOptics(base,v,key);for(const fx of lights){if(target.includes(fx)){observed.get(fx).add(v[dim(fx)]);assert(v[dim(fx)]<=base[dim(fx)]);}else assert.equal(v[dim(fx)],base[dim(fx)],key+' fora grupo');}await sleep(53);}
+   for(const [fx,seen]of observed)assert(seen.size>=2,key+' nao modulou '+fx);
+   await start(m.stop_effects);assert.deepEqual(await values(),base,key+' nao restaurou');ok(key);
+ }
+ await start(m.effects['TODOS:PISCA LENTO']);await start(m.cues.PREGACAO);a=await values();assert.deepEqual(a.slice(1,5),[45,10,0,0]);assert.equal((await query(`QLC+API|getFunctionStatus|${m.chasers['TODOS:PISCA LENTO']}`)).split('|').at(-1),'Running');await start(m.stop_effects);ok('Trocar cena durante ritmo conserva ritmo e aplica nova cor');
+ await start(m.cues.LOUVOR);await start(m.effects['TODOS:PISCA RAPIDO']);await start(m.cues['APAGAR LUZES']);a=await values();for(const fx of lights){let p=m.addresses[fx];if(m.groups.MOVES.includes(fx))assert.equal(a[p+1],0);else assert.deepEqual(a.slice(p+1,p+5),[0,0,0,0]);}ok('APAGAR LUZES encerra efeitos, zera emissores e fecha shutters');
+ await start(m.home_all);await sleep(1700);a=await values();for(const fx of m.groups.MOVES)assert.deepEqual(a.slice(m.addresses[fx]+8,m.addresses[fx]+12),[128,0,128,0]);ok('Centralizar os quatro: Pan/Tilt 16 bits corretos');
+ report.success=true;
+ }catch(e){report.success=false;report.error=e.stack;console.error(e.stack);process.exitCode=1;}finally{fs.writeFileSync(path.join(dir,'validacao-console-nativa.json'),JSON.stringify(report,null,2));ws.close();}};
