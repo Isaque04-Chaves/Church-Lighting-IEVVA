@@ -1,82 +1,60 @@
-> **Registro histórico.** Esta console foi substituída. Para operar o projeto atual, consulte [Console reconstruída](11-console-nativa.md). Não aplique os scripts de migração antigos.
+# Cores e intensidade
 
-> **Revisão atual:** consulte [10-operacao-revisada.md](10-operacao-revisada.md). As instruções antigas de exclusividade, paletas, tempos e efeitos que trocam cores foram substituídas. A calibração física dos focos continua necessária.
+[Índice](../README.md) · [Operação do culto](05-operacao-culto.md) · [Movimento](09-ritmos-focos.md)
 
-# Controles detalhados
+## Entender as barras
 
-[Início](../README.md) · [Preparação](01-preparacao.md) · [Mapa DMX](03-equipamentos-dmx.md)
+A barra deslizante é chamada **fader**. Ela controla o brilho, não a cor nem o endereço DMX.
 
-Esta página documenta **GRUPOS DE LUZ**, nome atual da antiga CONTROLES DETALHADOS. Pan/Tilt e sincronização foram movidos para MOVIMENTO; piscar está em EFEITOS E PALETAS. Veja o [guia atualizado](08-console-avancada.md). Trocar de página mantém as funções em execução.
+| Controle | Alcance |
+| --- | --- |
+| PAR 01–10, em PAR LED | Apenas o PAR identificado |
+| TODOS OS PAR, em PAR LED | O conjunto dos dez PARs |
+| 01–04 de COB, ESTROBOS ou MOVES | Apenas o aparelho daquela coluna |
+| GRUPO, em cada coluna de OUTRAS LUZES | Apenas aquele grupo |
+| NIVEL no quadro GERAL, em CULTO | Todas as luzes |
 
-## Cores e intensidade
+Um controle de grupo reduz o brilho do conjunto sem reposicionar as barras individuais. Para procurar uma luz apagada, confira aparelho, grupo, GERAL, cor selecionada e BLACKOUT.
 
-As quatro colunas superiores controlam **PAR LED**, **COB**, **ESTROBOS** e **MOVES — LUZ**.
+## PAR LED: uma cor por aparelho
 
-1. Clique numa cor do grupo desejado.
-2. Ajuste **NÍVEL** para a intensidade desse grupo.
-3. Use **INTENSIDADE GERAL** para reduzir ou elevar todo o conjunto de luzes.
+Cada cartão mostra o número e o endereço de um PAR. As opções são **BRANCO, AMBAR, AZUL, ROXO, VERMELHO, VERDE, ROSA e APAGAR**.
 
-O controle NÍVEL atua nas funções iniciadas pelos botões manuais daquele grupo. Para reduzir uma cena completa iniciada na página do culto, use INTENSIDADE GERAL.
+1. Identifique o PAR desejado.
+2. Escolha uma cor no cartão.
+3. Ajuste sua barra de intensidade.
+4. Para apagar somente esse PAR, use APAGAR no mesmo cartão.
 
-Cada grupo aceita uma função de cada vez. Selecionar outra cor encerra a função anterior daquele grupo. Os outros grupos continuam independentes.
+Mudar PAR 01 não deve alterar PAR 02. A escolha manual substitui a cor que aquele aparelho recebeu da cena de culto. Ao selecionar outra cena de culto, as cores de todos são reaplicadas.
 
-- **BRANCO:** usa o canal Branco, com intensidade plena.
-- **BRANCO SUAVE:** intensidade de aproximadamente 39% antes dos controles de nível.
-- **ÂMBAR:** mistura Vermelho e Verde; não há canal âmbar dedicado.
-- **ROXO / TURQUESA:** misturas RGB.
-- **APAGAR GRUPO:** intensidade zero e emissores apagados; não altera posição nem envia reset.
-- **CORES SUAVES:** alterna Azul → Roxo → Turquesa → Verde → Âmbar, em ciclo.
+**Exemplo de ensaio:** PAR 01 em VERMELHO e PAR 02 em AZUL. Apague PAR 01; PAR 02 deve continuar azul. Depois escolha LOUVOR para voltar à composição da cena.
 
-Os itens RGBW acima se aplicam a PAR e ESTROBOS. O estrobo usa o modo real de 15 CH; efeitos internos ficam em zero nas cenas comuns. Os botões de piscar alternam intensidade pelo software.
+Na ligação de dois PARs documentada, PAR A usa **001 / 10 CH** e PAR B usa **011 / 10 CH**. O cabo em série não obriga os dois a terem a mesma cor.
 
-**COB:** os botões foram substituídos por NEUTRO, NEUTRO SUAVE, QUENTE, FRIO e quatro misturas. São dois emissores quentes e dois frios, sem cores RGB. VARIAR BRANCOS alterna cinco misturas de quente/frio.
+## OUTRAS LUZES
 
-**MOVES:** BRANCO, BRANCO SUAVE, níveis 25/40/55/70/85/100%, APAGAR e PULSO BRANCO. As faixas da roda de cores ainda não foram fornecidas; nenhuma cor foi inventada. O shutter abre em 255 conforme perfil do pastor. Valide branco, gobo aberto e foco no aparelho.
-
-## Transição e sequência
-
-À direita há dois controles de tempo. Eles controlam as cenas e sequências manuais dos quatro grupos. As cenas do culto têm um controle TRANSIÇÃO DO CULTO próprio.
-
-| Controle | O que altera | Valor inicial |
+| Coluna | Botões de cor/luz | O que observar |
 | --- | --- | --- |
-| TRANSIÇÃO | Tempo de subida/descida das cenas e da troca de cores | 1 segundo |
-| SEQUÊNCIA · intervalo | Duração dos passos RGBW, misturas COB e pulso branco dos moves | 6 segundos |
+| COB | QUENTE, NEUTRO, FRIO, APAGAR | Misturas de emissores quentes e frios; não há RGB no perfil recebido |
+| ESTROBOS | BRANCO, AZUL, ROXO, APAGAR | Cor contínua e intensidade; o nome do aparelho não significa que ele esteja piscando |
+| MOVES | BRANCO, APAGAR | Luz separada da posição; outras cores da roda aguardam documentação |
 
-Selecione o campo de segundos e use suas setas ou o controle circular. O campo de milissegundos permite frações de segundo: **500 ms = 0,5 s**. A mudança é aplicada automaticamente; não há botão Aplicar neste painel.
+A escolha de cor desta coluna aplica-se ao grupo. As quatro barras numeradas equilibram cada aparelho; a barra GRUPO ajusta o conjunto.
 
-- Transição: 0,1 a 59 segundos.
-- Intervalo da sequência: 0,1 a 59 segundos por passo.
-- Mantenha a transição menor que o intervalo para que a cor tenha tempo de se estabelecer. Exemplo: transição de 1 s e intervalo de 6 s.
-- Os ajustes não comandam a velocidade dos motores Pan/Tilt.
-- A mudança afeta também as próximas execuções. Para guardar os valores escolhidos, salve o projeto pelo QLC+ depois da operação.
+## Valores gravados no projeto
 
-## Pan e Tilt dos quatro moves
+| Controle | Valor inicial aproximado |
+| --- | --- |
+| PARs individuais | 70% |
+| COBs individuais | 80% |
+| Estrobos individuais | 50% |
+| Moves individuais | 39% |
+| Quatro grupos e GERAL | 100% |
 
-Os quatro pads inferiores controlam a posição de cada move separadamente.
+Esses valores são referências do arquivo, não níveis aprovados para o templo. A sessão aberta pode ter outros ajustes. Confira sempre antes de selecionar uma cena.
 
-- **Pan:** deslocamento horizontal.
-- **Tilt:** deslocamento vertical.
-- Arraste o ponto dentro da grade ou use os controles de posição inferior/direito.
-- As barras de limite superior/esquerda restringem a área do pad; não são intensidade.
-- O centro inicial é o meio da faixa DMX, aproximadamente 128 de 255. Isso não define a direção física do feixe.
+## Boas práticas
 
-Cor e posição são independentes. As cenas de luz não gravam Pan/Tilt, para preservar a posição escolhida. Há três modos de sincronização que seguem o pad mestre; veja [Sincronização e efeitos](06-sincronizacao-efeitos.md). Ainda não existem trajetórias automáticas, calibração de limites, inversão por montagem ou posições físicas gravadas.
+Faça uma alteração por vez e observe o resultado. Não use a Mesa Simples ou o editor de canais durante a operação normal: controles diretos podem competir com a console. Se alguém os utilizou, peça ao responsável para liberar os controles antes de continuar.
 
-## Parar e apagar
-
-- **BLACKOUT:** corta os canais de intensidade; clique novamente para liberar a luz. As sequências continuam contando tempo e Pan/Tilt pode continuar mudando.
-- **PARAR CENAS:** encerra as funções de cenas/sequências. Os pads manuais continuam disponíveis; não é um comando de parada mecânica.
-- **APAGAR GRUPO:** apaga apenas a coluna selecionada.
-
-As máquinas de fumaça estão cadastradas em 2 CH: ventilador e fumaça. Não têm botões de emissão até validar as faixas configuradas no FreeStyler; veja [fontes e pendências](07-fontes-infra-real.md).
-
-## Rotina sugerida
-
-1. Antes da operação, confira os tempos, os níveis e as posições.
-2. Selecione uma cor em cada grupo necessário.
-3. Faça mudanças graduais pelo nível e pela transição.
-4. Ao encerrar, pare as cenas e apague a luz conforme a rotina da equipe.
-
-## Sincronização e efeitos de piscar
-
-Os três botões de sincronização e os quatro efeitos aleatórios estão na faixa inferior do painel. Veja o [guia específico](06-sincronizacao-efeitos.md) para escolher o pad mestre, voltar ao controle individual e interromper os efeitos.
+Para luz contínua, use as cores/cenas e as barras. Ritmos exigem o [ensaio específico](06-sincronizacao-efeitos.md). Não há botão de emissão de fumaça.

@@ -1,8 +1,8 @@
-# Fontes, decisões e pendências da infraestrutura
+# Fontes e limites dos perfis
 
 [Início](../README.md) · [Mapa DMX](03-equipamentos-dmx.md)
 
-Atualização: **03/10/2026**. Os cinco perfis ativos são específicos das fontes recebidas, e substituem o mapa artificial de 5/7 canais. Um perfil convertido do pastor não é automaticamente um perfil oficial do fabricante.
+Atualização: **03/10/2026**. Os cinco perfis ativos foram derivados das fontes recebidas. Um perfil convertido de um arquivo fornecido pela equipe não é automaticamente um perfil oficial do fabricante. Este é um anexo para o responsável técnico; a operação dos voluntários está nos capítulos de preparação e culto.
 
 ## Evidências utilizadas
 
@@ -15,7 +15,7 @@ Atualização: **03/10/2026**. Os cinco perfis ativos são específicos das font
 | Fumaça | FOG HAZER 1500W.fxt e FOG HAZET 1500w ( fumaça ).png | 2 CH: ventilador no 1, fumaça no 2. |
 | Distribuição | [Manual do splitter](../../Info/DMX%20Manual/IMG_20261003_094010.jpg.jpeg) e mapa de barras | Splitter 1/8 isolado; quatro linhas por barra. |
 
-Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../Info/From%20FreeStyle%20X2). As quinze fotos foram lidas. Parte delas é documentação de endereçamento preparada para a igreja, não manual do fabricante.
+Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../Info/From%20FreeStyle%20X2). A documentação anterior registra a leitura das quinze fotos. Nesta revisão editorial, foram usados esses registros, os perfis e o projeto vigente; não houve nova conferência física das etiquetas. Parte das fotos é documentação de endereçamento preparada para a igreja, não manual do fabricante.
 
 ## Conflitos resolvidos
 
@@ -30,9 +30,9 @@ Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../Info/F
 - Endereços e canais conforme fontes; IDs dos aparelhos preservados. A console e suas funções foram reconstruídas; veja o guia 11.
 - COB: neutro, quente, frio e misturas. O botão NEUTRO usa 190 nos quatro emissores como ponto inicial, não uma temperatura de cor medida.
 - Moves: cenas em branco e níveis de intensidade. Não foi atribuída uma cor a um valor desconhecido da roda. Branco usa posição 0 da roda, shutter 255 e gobo 0 conforme referências de localização do perfil; validar no aparelho.
-- Pan/Tilt reconhecidos como 16 bits. A console atual oferece quatro pads independentes e posições fixas; a sincronização automática anterior foi removida.
-- Os seis ritmos variam somente o dimmer do grupo, conservando os emissores e cores escolhidos.
-- Efeitos e programas internos ficam em zero nas cenas comuns. Nenhuma cena escreve em reset/lâmpada, CH15/16 ou fumaça. O foco dos moves fica em zero, como no perfil recebido, até calibração.
+- Pan/Tilt reconhecidos como 16 bits. A console atual oferece quatro pads independentes, centralização e focos reservados para calibração; a sincronização automática anterior foi removida.
+- Os seis ritmos foram desenhados para variar somente o dimmer do grupo e conservar as cores escolhidas. A bateria recente na nuvem detectou divergência intermitente de cor; a validação completa e a liberação de uso estão pendentes. Veja [validação](04-validacao-manutencao.md).
+- Efeitos e programas internos ficam em zero nas cenas comuns. As cenas de operação não escrevem em reset/lâmpada, CH15/16 ou fumaça. O foco dos moves fica em zero, como no perfil recebido, até calibração.
 - Layout 2D representa barras 1A/1B/2/3, mantendo espaçamento simétrico. Não é uma medição de instalação.
 
 ## Pendências específicas
@@ -45,4 +45,8 @@ Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../Info/F
 
 ## Referência do formato QLC+
 
-Os perfis são `.qxf`, com canais semânticos e modos numerados a partir de zero internamente. Foram verificados contra o [esquema oficial](https://github.com/mcallegari/qlcplus/blob/master/resources/schemas/fixture.xsd). Instalação conforme [documentação oficial](https://docs.qlcplus.org/v5/fixture-definition-editor), diretamente na pasta pessoal Fixtures.
+Os perfis são `.qxf`, com canais semânticos e modos numerados a partir de zero internamente. Os cinco perfis passaram novamente na nuvem pelo [esquema da versão 5.2.2](https://github.com/mcallegari/qlcplus/blob/QLC%2B_5.2.2/resources/schemas/fixture.xsd). Isso verifica o formato, não a equivalência física das faixas DMX. Instalação conforme [documentação oficial](https://docs.qlcplus.org/v5/fixture-definition-editor), diretamente na pasta pessoal Fixtures.
+
+## Pendência de comportamento no motor
+
+A preservação de cor durante todas as combinações e trocas de ritmos não foi confirmada pela bateria completa recente. Houve falhas em PULSO SUAVE de COB e MOVES com alteração no azul do PAR 01. Ensaios isolados passaram; a causa permanece aberta. Mantenha o uso de ritmos em ensaio até investigação e liberação local. Esta pendência é separada da falta de tabelas de canais dos fabricantes.

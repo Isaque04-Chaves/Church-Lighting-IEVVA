@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Iluminação IEVVA — Manual dos voluntários</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page {
+size: A4; margin: 17mm 16mm 19mm;
+@bottom-left { content: "IEVVA · Iluminação · Revisão de 03/10/2026";
+font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }
+@bottom-right { content: counter(page) " / " counter(pages);
+font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }
+}
+* { box-sizing: border-box; }
+body { max-width: 178mm; margin: 24px auto; padding: 0 8px; color: #18212a;
+font: 10.5pt/1.42 Arial, "DejaVu Sans", sans-serif; }
+h1 { font-size: 21pt; line-height: 1.18; margin: 0 0 7mm; color: #142a39; }
+h2 { font-size: 13pt; line-height: 1.25; margin: 6mm 0 2.5mm; }
+h3 { font-size: 11pt; margin: 4mm 0 2mm; }
+h1, h2, h3 { break-after: avoid; }
+p { margin: 0 0 3mm; orphans: 3; widows: 3; }
+a { color: #18212a; text-decoration: underline; text-underline-offset: 2px; }
+li { margin-bottom: 1.5mm; break-inside: avoid; }
+ul, ol { margin: 2mm 0 4mm; padding-left: 6mm; break-inside: avoid; }
+strong { font-weight: 700; }
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.5pt; }
+th, td { border: 0.25mm solid #9ba7ae; padding: 2mm 2.2mm; vertical-align: top;
+overflow-wrap: anywhere; text-align: left; }
+th { background: #eaf0f3; font-weight: 700; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+code { font: 9pt/1.4 "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
+#title-block-header { padding-bottom: 6mm; border-bottom: 1mm solid #142a39; margin-bottom: 7mm; }
+#title-block-header h1 { font-size: 28pt; }
+#TOC { margin-bottom: 8mm; }
+#TOC ul { list-style: decimal; }
+.technical { font-size: 10pt; line-height: 1.32; }
+.technical h2 { margin-top: 4mm; }
+.technical table { font-size: 9pt; }
+.technical td, .technical th { padding: 1.4mm 1.8mm; }
+.quick { font-size: 9.5pt; line-height: 1.28; }
+.quick h1 { font-size: 21pt; margin-bottom: 4mm; }
+.quick h2 { font-size: 11.5pt; margin: 4mm 0 2mm; }
+.quick table { font-size: 9pt; margin: 2mm 0 3mm; }
+.quick td, .quick th { padding: 1.6mm 2mm; }
+@media print {
+body { max-width: none; margin: 0; padding: 0; }
+.chapter { break-before: page; }
+a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Iluminação IEVVA — Manual dos voluntários</h1>
+<p class="date">QLC+ 5.2.2 · Revisão de 03/10/2026 · Treinamento e
+ensaio local pendentes</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Conteúdo</h2>
+<ul>
+<li><a href="#capitulo-10" id="toc-capitulo-10">Metodologia de
+operação</a></li>
+<li><a href="#capitulo-01" id="toc-capitulo-01">Preparação e
+abertura</a></li>
+<li><a href="#capitulo-05" id="toc-capitulo-05">Operação durante o
+culto</a></li>
+<li><a href="#capitulo-02" id="toc-capitulo-02">Cores e
+intensidade</a></li>
+<li><a href="#capitulo-06" id="toc-capitulo-06">Ritmos: ensaio e
+liberação</a></li>
+<li><a href="#capitulo-09" id="toc-capitulo-09">Movimento e focos dos
+moves</a></li>
+<li><a href="#capitulo-08" id="toc-capitulo-08">Treinamento dos
+voluntários</a></li>
+<li><a href="#capitulo-11" id="toc-capitulo-11">Consulta rápida da
+mesa</a></li>
+<li><a href="#capitulo-03" id="toc-capitulo-03">Equipamentos e endereços
+DMX</a></li>
+<li><a href="#capitulo-04" id="toc-capitulo-04">Validação, manutenção e
+controle de versões</a></li>
+<li><a href="#capitulo-07" id="toc-capitulo-07">Fontes e limites dos
+perfis</a></li>
+</ul>
+</nav>
+<section id="capitulo-10" class="chapter">
+<h1>Metodologia de operação</h1>
+<p><strong>Igreja IEVVA · QLC+ 5.2.2 · Revisão de
+03/10/2026</strong></p>
+<h2 id="a-ideia-do-projeto">A ideia do projeto</h2>
+<p>A equipe escolhe a iluminação do momento, ajusta o brilho e acompanha
+o culto. A console organiza essas decisões em quatro páginas. O
+voluntário opera os controles visíveis; a manutenção dos equipamentos e
+a edição do projeto ficam com o responsável técnico.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Página</th>
+<th>O que fazer nela</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CULTO</td>
+<td>Escolher o momento e ajustar o brilho geral</td>
+</tr>
+<tr class="even">
+<td>PAR LED</td>
+<td>Escolher a cor e o brilho de cada PAR</td>
+</tr>
+<tr class="odd">
+<td>OUTRAS LUZES</td>
+<td>Ajustar COBs, estrobos e luz dos moves</td>
+</tr>
+<tr class="even">
+<td>MOVIMENTO</td>
+<td>Posicionar os quatro moves e liberar posições fixas</td>
+</tr>
+</tbody>
+</table>
+<p>Trocar de página mantém a iluminação em execução. O arquivo usado é
+<strong>infraestrutura-24-aparelhos-centralizado.qxw</strong>, dentro de
+<strong>QLC Data</strong>. Uma tela com outras abas pertence a uma
+versão anterior.</p>
+<h2 id="quatro-decisões-separadas">Quatro decisões separadas</h2>
+<ol type="1">
+<li><strong>Cena:</strong> escolhe as cores e a abertura de luz dos
+aparelhos. As cenas de culto oferecem oito escolhas para a equipe.</li>
+<li><strong>Intensidade:</strong> a barra deslizante de um aparelho muda
+seu brilho; a do grupo muda o conjunto; GERAL muda todas as luzes.</li>
+<li><strong>Ritmo:</strong> varia o brilho de um grupo ou de todos. O
+projeto foi desenhado para preservar as cores, com um ritmo por
+vez.</li>
+<li><strong>Posição:</strong> os pads controlam Pan/Tilt dos moves.
+Escolher uma cena de culto preserva a direção solicitada.</li>
+</ol>
+<p>Exemplo: escolher LOUVOR, baixar o brilho do PAR 01 e mudar sua cor
+altera aquele PAR. Escolher PREGACAO depois volta a aplicar as cores da
+cena de culto, mantendo os níveis das barras e a direção dos moves.</p>
+<h2 id="o-que-é-ajustado-em-cada-nível">O que é ajustado em cada
+nível</h2>
+<p>O brilho depende do controle do aparelho, do controle do grupo, do
+GERAL e do BLACKOUT. Se qualquer nível estiver zerado, subir apenas o
+aparelho pode não produzir luz. Uma cor em APAGAR também precisa ser
+selecionada novamente para acender.</p>
+<p>As porcentagens são valores de controle. <strong>50% na tela não
+garante metade da luminosidade percebida.</strong> Ajuste observando o
+ambiente, com orientação da equipe.</p>
+<h2 id="metodologia-de-trabalho-da-equipe">Metodologia de trabalho da
+equipe</h2>
+<ul>
+<li><strong>Antes:</strong> confira o arquivo, a console, os
+equipamentos disponíveis e o roteiro do culto.</li>
+<li><strong>Durante:</strong> use as cenas combinadas; faça ajustes
+graduais; evite experimentar funções desconhecidas.</li>
+<li><strong>Depois:</strong> apague pela console no momento combinado,
+registre problemas e entregue a operação ao responsável.</li>
+<li><strong>Em ensaio:</strong> teste uma mudança por vez e registre o
+resultado esperado e o observado.</li>
+<li><strong>Na manutenção:</strong> faça backup, trabalhe em cópia e
+atualize esta documentação após uma alteração aprovada.</li>
+</ul>
+<h2 id="situação-desta-revisão">Situação desta revisão</h2>
+<p>As quatro páginas e os controles estão presentes no projeto. A
+configuração usa intensidades nativas do QLC+, controles por grupo e
+cenas de cor separadas do brilho. A sincronização automática entre moves
+das versões antigas foi retirada.</p>
+<p><strong>Os ritmos permanecem em ensaio.</strong> A bateria completa
+na nuvem encontrou alteração inesperada de cor em um PAR durante PULSO
+SUAVE de outro grupo. Testes isolados passaram, mas a causa não foi
+estabelecida. Para a rotina dos voluntários, use cenas estáticas; a
+equipe técnica deve validar e liberar ritmos antes de usá-los no culto.
+Os botões continuam no arquivo; esta é uma orientação de operação.</p>
+<p>Focos como MINISTRO e PULPITO aguardam calibração e estão
+desabilitados. A console não emite fumaça. Os testes do software não
+comprovam o comportamento dos aparelhos na igreja.</p>
+<p>Consulte <a href="#capitulo-04">validação e manutenção</a> para
+evidências e pendências. Os guias anteriores ficam em <a href="../historico/README.md">Histórico</a> e não orientam a operação
+atual.</p>
+</section>
+<section id="capitulo-01" class="chapter">
+<h1>Preparação e abertura</h1>
+<h2 id="antes-de-assumir-a-mesa">Antes de assumir a mesa</h2>
+<p>Combine com o responsável quais aparelhos estão conectados, quais
+cenas serão usadas e quem pode autorizar mudanças. Se os moves ainda não
+foram instalados ou calibrados, não experimente posições durante o
+culto.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Conferência</th>
+<th>Marcar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Roteiro do culto e responsável identificados</td>
+<td>☐</td>
+</tr>
+<tr class="even">
+<td>Computador e interface de operação disponíveis</td>
+<td>☐</td>
+</tr>
+<tr class="odd">
+<td>Equipamentos conectados conforme orientação técnica</td>
+<td>☐</td>
+</tr>
+<tr class="even">
+<td>Arquivo de operação correto selecionado</td>
+<td>☐</td>
+</tr>
+<tr class="odd">
+<td>Ensaio básico realizado antes da entrada do público</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<p>Conectar cabos, alterar modos/endereço DMX e ajustar a interface são
+tarefas técnicas. O voluntário deve pedir ajuda quando houver
+divergência.</p>
+<h2 id="abrir-o-projeto">Abrir o projeto</h2>
+<ol type="1">
+<li>Feche uma sessão antiga do QLC+. Se ela contiver alterações
+desejadas, peça ao responsável para preservá-las em uma cópia; não
+sobrescreva o arquivo vigente com uma sessão antiga.</li>
+<li>Abra o <strong>QLC+ 5.2.2</strong> e o arquivo <strong>QLC
+Data/infraestrutura-24-aparelhos-centralizado.qxw</strong>.</li>
+<li>Entre em <strong>Virtual Console</strong> e no <strong>modo de
+operação</strong>. Em modo de edição, controles podem selecionar
+elementos em vez de comandar a luz.</li>
+<li>Confira as abas <strong>CULTO, PAR LED, OUTRAS LUZES e
+MOVIMENTO</strong>.</li>
+<li>Antes de escolher uma cena, ajuste GERAL para o nível de ensaio
+combinado. Um ponto conservador para o primeiro teste é 20%, a ser
+ajustado pelo responsável.</li>
+<li>Confira os níveis dos aparelhos e dos grupos. Deixe BLACKOUT
+desligado quando estiver pronto para observar a luz.</li>
+<li>Escolha <strong>LOUVOR</strong> e confira o resultado. Depois,
+prepare a cena de recepção combinada com a equipe.</li>
+</ol>
+<p>LOUVOR é a referência para conferir cores; não precisa ser a cena de
+entrada do culto. O ensaio deve acontecer no momento adequado, com o
+responsável presente.</p>
+<h2 id="reconhecer-o-arquivo-correto">Reconhecer o arquivo correto</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Se você vir…</th>
+<th>Faça…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CULTO, PAR LED, OUTRAS LUZES, MOVIMENTO</td>
+<td>Continue a conferência</td>
+</tr>
+<tr class="even">
+<td>OPERAÇÃO DO CULTO, GRUPOS DE LUZ ou RITMOS E PISCAS</td>
+<td>Feche a sessão antiga e abra o arquivo vigente</td>
+</tr>
+<tr class="odd">
+<td>Focos com a palavra CALIBRAR e botões desabilitados</td>
+<td>Deixe-os desabilitados; é o estado previsto</td>
+</tr>
+<tr class="even">
+<td>Aviso de perfil ausente ou equipamento desconhecido</td>
+<td>Pare a preparação e chame o responsável técnico</td>
+</tr>
+</tbody>
+</table>
+<h2 id="instalar-em-outro-computador-responsável-técnico">Instalar em
+outro computador — responsável técnico</h2>
+<p>Use QLC+ 5.2.2. Copie os cinco arquivos **QLC
+Data/perfis-orcamento/<em>.qxf<strong> diretamente para a pasta pessoal
+de fixtures do QLC+ e reinicie o programa. No Windows, o caminho usual é
+</strong>C:&lt;usuário&gt;+</em>. Não presuma que o usuário se chama
+Windows.</p>
+<p>Abra o projeto, confira os perfis e configure a saída do Universo 1
+somente após identificar a interface conectada. A configuração
+preservada no arquivo é DMX USB/FT232R; ela não garante reconhecimento
+automático em outro PC. Consulte <a href="#capitulo-03">mapa e
+instalação</a>.</p>
+<p>A nuvem usa uma cópia de teste sem saída física. Ela não é o
+computador de operação da igreja.</p>
+</section>
+<section id="capitulo-05" class="chapter">
+<h1>Operação durante o culto</h1>
+<h2 id="rotina-recomendada">Rotina recomendada</h2>
+<ol type="1">
+<li>Prepare o arquivo e realize o ensaio antes do culto.</li>
+<li>Abra <strong>CULTO</strong> e selecione a cena prevista para o
+momento.</li>
+<li>Observe a iluminação e ajuste GERAL gradualmente.</li>
+<li>Se necessário, ajuste o aparelho ou grupo em PAR LED ou OUTRAS
+LUZES.</li>
+<li>Ao mudar de momento, selecione a próxima cena combinada.</li>
+<li>No encerramento, use APAGAR LUZES no momento autorizado e faça a
+passagem ao responsável.</li>
+</ol>
+<p>As cenas são pontos de partida. Elas não substituem a observação do
+altar, dos participantes e da montagem real.</p>
+<h2 id="oito-escolhas-da-página-culto">Oito escolhas da página
+CULTO</h2>
+<p>Os nomes abaixo são os rótulos da console, por isso aparecem sem
+acentos.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Botão</th>
+<th>Intenção da cena</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RECEPCAO</td>
+<td>Tons quentes e COBs suaves para acolhida</td>
+</tr>
+<tr class="even">
+<td>LOUVOR</td>
+<td>PARs em azul/roxo, frente quente, estrobos azuis suaves e moves
+brancos</td>
+</tr>
+<tr class="odd">
+<td>PREGACAO</td>
+<td>COBs quentes, PARs discretos, estrobos e moves apagados</td>
+</tr>
+<tr class="even">
+<td>ORACAO</td>
+<td>Roxo discreto e frente quente suave</td>
+</tr>
+<tr class="odd">
+<td>AVISOS</td>
+<td>Frente clara e fundo quente</td>
+</tr>
+<tr class="even">
+<td>ENCERRAMENTO</td>
+<td>Verde/azul nos PARs e frente suave</td>
+</tr>
+<tr class="odd">
+<td>LUZ BRANCA</td>
+<td>Base branca para conferência</td>
+</tr>
+<tr class="even">
+<td>APAGAR LUZES</td>
+<td>Apaga emissores, fecha shutters dos moves e encerra ritmos</td>
+</tr>
+</tbody>
+</table>
+<p>Escolher uma cena reaplica as cores dos aparelhos; mantém as barras
+de intensidade e a direção dos moves. O botão da cena é um comando e não
+precisa permanecer destacado para a luz continuar.</p>
+<h2 id="ajustar-sem-perder-o-controle">Ajustar sem perder o
+controle</h2>
+<p><strong>Ajuste do conjunto:</strong> use a barra NIVEL do quadro
+GERAL, em CULTO.</p>
+<p><strong>Ajuste de um PAR:</strong> vá a PAR LED, localize o número do
+aparelho e mova sua barra. Para trocar a cor, use o cartão do mesmo
+número.</p>
+<p><strong>Ajuste de outro grupo:</strong> vá a OUTRAS LUZES e localize
+COB, ESTROBOS ou MOVES. Ajuste o aparelho numerado ou a barra GRUPO.</p>
+<p>Depois de uma alteração individual de cor, selecionar outra cena de
+culto volta a definir as cores de todos. Se você quiser manter um ajuste
+de cor específico, refaça-o após a troca de cena.</p>
+<h2 id="parar-efeitos-apagar-ou-suspender">Parar efeitos, apagar ou
+suspender</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Controle</th>
+<th>Resultado e uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PARAR EFEITOS</td>
+<td>Encerra o ritmo; foi desenhado para recuperar a luz contínua com os
+níveis definidos</td>
+</tr>
+<tr class="even">
+<td>APAGAR LUZES</td>
+<td>Encerra ritmos e apaga a iluminação; mantém a posição das barras
+para a próxima cena</td>
+</tr>
+<tr class="odd">
+<td>BLACKOUT</td>
+<td>Suspende o brilho; ao liberar, a iluminação vigente pode voltar
+imediatamente</td>
+</tr>
+</tbody>
+</table>
+<p>BLACKOUT não desliga eletricamente os aparelhos e não garante parada
+de movimento. O botão de parada global do QLC+ também não substitui
+APAGAR LUZES: as barras de canal têm controle próprio.</p>
+<h2 id="se-algo-sair-do-esperado">Se algo sair do esperado</h2>
+<p>Reduza o brilho ou use BLACKOUT se precisar suspender a luz; avise o
+responsável e confira a <a href="#capitulo-11">consulta rápida</a>. Não
+tente corrigir a situação alterando endereços, perfis ou canais técnicos
+durante o culto.</p>
+<p>Se uma cor mudar inesperadamente ao usar um ritmo, pressione PARAR
+EFEITOS, selecione novamente a cena desejada e confira a resposta. Se
+ela não se recuperar, mantenha a luz suspensa e peça ajuda. Registre o
+padrão e a sequência de botões usados. <strong>Nesta revisão, os ritmos
+devem ser ensaiados e liberados pela equipe técnica.</strong></p>
+<h2 id="encerrar-a-operação">Encerrar a operação</h2>
+<p>No momento combinado, selecione APAGAR LUZES e confirme a resposta
+dos aparelhos. Anote qualquer problema. Salve mudanças permanentes
+somente com orientação do responsável; ajustes temporários de um culto
+não precisam virar os padrões do projeto. O desligamento do computador e
+dos equipamentos segue a rotina técnica local.</p>
+</section>
+<section id="capitulo-02" class="chapter">
+<h1>Cores e intensidade</h1>
+<h2 id="entender-as-barras">Entender as barras</h2>
+<p>A barra deslizante é chamada <strong>fader</strong>. Ela controla o
+brilho, não a cor nem o endereço DMX.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Controle</th>
+<th>Alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PAR 01–10, em PAR LED</td>
+<td>Apenas o PAR identificado</td>
+</tr>
+<tr class="even">
+<td>TODOS OS PAR, em PAR LED</td>
+<td>O conjunto dos dez PARs</td>
+</tr>
+<tr class="odd">
+<td>01–04 de COB, ESTROBOS ou MOVES</td>
+<td>Apenas o aparelho daquela coluna</td>
+</tr>
+<tr class="even">
+<td>GRUPO, em cada coluna de OUTRAS LUZES</td>
+<td>Apenas aquele grupo</td>
+</tr>
+<tr class="odd">
+<td>NIVEL no quadro GERAL, em CULTO</td>
+<td>Todas as luzes</td>
+</tr>
+</tbody>
+</table>
+<p>Um controle de grupo reduz o brilho do conjunto sem reposicionar as
+barras individuais. Para procurar uma luz apagada, confira aparelho,
+grupo, GERAL, cor selecionada e BLACKOUT.</p>
+<h2 id="par-led-uma-cor-por-aparelho">PAR LED: uma cor por aparelho</h2>
+<p>Cada cartão mostra o número e o endereço de um PAR. As opções são
+<strong>BRANCO, AMBAR, AZUL, ROXO, VERMELHO, VERDE, ROSA e
+APAGAR</strong>.</p>
+<ol type="1">
+<li>Identifique o PAR desejado.</li>
+<li>Escolha uma cor no cartão.</li>
+<li>Ajuste sua barra de intensidade.</li>
+<li>Para apagar somente esse PAR, use APAGAR no mesmo cartão.</li>
+</ol>
+<p>Mudar PAR 01 não deve alterar PAR 02. A escolha manual substitui a
+cor que aquele aparelho recebeu da cena de culto. Ao selecionar outra
+cena de culto, as cores de todos são reaplicadas.</p>
+<p><strong>Exemplo de ensaio:</strong> PAR 01 em VERMELHO e PAR 02 em
+AZUL. Apague PAR 01; PAR 02 deve continuar azul. Depois escolha LOUVOR
+para voltar à composição da cena.</p>
+<p>Na ligação de dois PARs documentada, PAR A usa <strong>001 / 10
+CH</strong> e PAR B usa <strong>011 / 10 CH</strong>. O cabo em série
+não obriga os dois a terem a mesma cor.</p>
+<h2 id="outras-luzes">OUTRAS LUZES</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Coluna</th>
+<th>Botões de cor/luz</th>
+<th>O que observar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>COB</td>
+<td>QUENTE, NEUTRO, FRIO, APAGAR</td>
+<td>Misturas de emissores quentes e frios; não há RGB no perfil
+recebido</td>
+</tr>
+<tr class="even">
+<td>ESTROBOS</td>
+<td>BRANCO, AZUL, ROXO, APAGAR</td>
+<td>Cor contínua e intensidade; o nome do aparelho não significa que ele
+esteja piscando</td>
+</tr>
+<tr class="odd">
+<td>MOVES</td>
+<td>BRANCO, APAGAR</td>
+<td>Luz separada da posição; outras cores da roda aguardam
+documentação</td>
+</tr>
+</tbody>
+</table>
+<p>A escolha de cor desta coluna aplica-se ao grupo. As quatro barras
+numeradas equilibram cada aparelho; a barra GRUPO ajusta o conjunto.</p>
+<h2 id="valores-gravados-no-projeto">Valores gravados no projeto</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Controle</th>
+<th>Valor inicial aproximado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PARs individuais</td>
+<td>70%</td>
+</tr>
+<tr class="even">
+<td>COBs individuais</td>
+<td>80%</td>
+</tr>
+<tr class="odd">
+<td>Estrobos individuais</td>
+<td>50%</td>
+</tr>
+<tr class="even">
+<td>Moves individuais</td>
+<td>39%</td>
+</tr>
+<tr class="odd">
+<td>Quatro grupos e GERAL</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>Esses valores são referências do arquivo, não níveis aprovados para o
+templo. A sessão aberta pode ter outros ajustes. Confira sempre antes de
+selecionar uma cena.</p>
+<h2 id="boas-práticas">Boas práticas</h2>
+<p>Faça uma alteração por vez e observe o resultado. Não use a Mesa
+Simples ou o editor de canais durante a operação normal: controles
+diretos podem competir com a console. Se alguém os utilizou, peça ao
+responsável para liberar os controles antes de continuar.</p>
+<p>Para luz contínua, use as cores/cenas e as barras. Ritmos exigem o <a href="#capitulo-06">ensaio específico</a>. Não há botão de emissão de
+fumaça.</p>
+</section>
+<section id="capitulo-06" class="chapter">
+<h1>Ritmos: ensaio e liberação</h1>
+<h2 id="situação-atual">Situação atual</h2>
+<p><strong>Use este capítulo em ensaio acompanhado.</strong> Na nuvem,
+duas execuções da bateria completa detectaram alteração inesperada de
+cor no PAR 01 ao selecionar PULSO SUAVE de COBs ou moves. Testes
+isolados passaram; a causa da divergência continua pendente. Até a
+liberação técnica, a rotina do culto deve usar cenas estáticas.</p>
+<p>Os ritmos continuam disponíveis na console. Esta documentação não
+desabilitou os controles nem corrigiu o comportamento do motor.</p>
+<h2 id="funcionamento-previsto">Funcionamento previsto</h2>
+<p>O ritmo varia somente o dimmer, que é o controle de brilho. Ele foi
+desenhado para conservar as cores, os níveis definidos pelo operador e a
+posição dos moves. Há seis padrões para cinco alvos: PAR, COB, ESTROBOS,
+MOVES e TODOS, totalizando 30 escolhas.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Padrão</th>
+<th>Tempo/padrão definido no projeto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PISCA LENTO</td>
+<td>650 ms aceso e 650 ms apagado</td>
+</tr>
+<tr class="even">
+<td>PISCA RAPIDO</td>
+<td>180 ms aceso e 300 ms apagado</td>
+</tr>
+<tr class="odd">
+<td>PULSO SUAVE</td>
+<td>Ciclo de 1,6 s com 16 passos de intensidade</td>
+</tr>
+<tr class="even">
+<td>ALTERNADO</td>
+<td>Alterna pares/ímpares a cada 450 ms</td>
+</tr>
+<tr class="odd">
+<td>DUPLO FLASH</td>
+<td>Dois lampejos curtos seguidos de pausa</td>
+</tr>
+<tr class="even">
+<td>VARREDURA</td>
+<td>Um aparelho por vez, 200 ms por posição</td>
+</tr>
+</tbody>
+</table>
+<p>Esses são tempos de software. A resposta visível depende dos
+aparelhos. VARREDURA inclui os equipamentos cadastrados, mesmo se
+estiverem desconectados: com dois PARs ligados, há uma pausa enquanto
+passa pelos outros oito.</p>
+<p>Em CULTO, os ritmos têm alvo TODOS. Em PAR LED, têm alvo PAR. Em
+OUTRAS LUZES, escolha na coluna do grupo desejado.</p>
+<h2 id="regras-previstas-de-seleção">Regras previstas de seleção</h2>
+<ul>
+<li>Um ritmo por vez: escolher outro padrão, mesmo de outro grupo,
+substitui o anterior.</li>
+<li>Fora do grupo selecionado, a iluminação deve continuar
+estática.</li>
+<li>PARAR EFEITOS deve retirar o ritmo e recuperar os níveis anteriores,
+sem trocar a cena.</li>
+<li>Trocar de cena deve atualizar as cores e manter o ritmo ativo.</li>
+<li>APAGAR LUZES deve encerrar os ritmos e apagar emissores/fechar
+shutters.</li>
+<li>Ritmo não deve acender uma cor que está em APAGAR nem um grupo cujo
+brilho está zerado.</li>
+</ul>
+<p>Use PARAR EFEITOS para encerrar. Não dependa de clicar novamente no
+mesmo padrão: a rotina usa um comando explícito de parada.</p>
+<h2 id="ensaio-acompanhado">Ensaio acompanhado</h2>
+<ol type="1">
+<li>Prepare o projeto, sem controles diretos da Mesa Simples
+concorrendo.</li>
+<li>Escolha LOUVOR em intensidade baixa, combinada com o
+responsável.</li>
+<li>Anote as cores e o brilho dos aparelhos antes do ritmo.</li>
+<li>Escolha PAR → PISCA LENTO. Os PARs devem piscar com as mesmas cores;
+os demais grupos devem permanecer iguais.</li>
+<li>Pressione PARAR EFEITOS. Confira a recuperação da luz contínua.</li>
+<li>Teste outro padrão isoladamente. Registre resultado e qualquer
+mudança de cor.</li>
+<li>Sob orientação técnica, teste trocas entre padrões e grupos,
+especialmente PISCA RAPIDO → PULSO SUAVE de COB e MOVES.</li>
+<li>Encerre com PARAR EFEITOS e reaplique a cena. Se o resultado
+divergir, interrompa o ensaio e registre a sequência exata.</li>
+</ol>
+<p>Um teste curto que passa não libera automaticamente as 30
+combinações. A equipe deve conferir também uso prolongado e trocas de
+seleção.</p>
+<h2 id="movimento-e-sincronização">Movimento e sincronização</h2>
+<p>Não existem os antigos modos automáticos de sincronização entre moves
+na console vigente. A página MOVIMENTO oferece quatro pads
+independentes, centralização e focos reservados. Consulte <a href="#capitulo-09">movimento e calibração</a>.</p>
+</section>
+<section id="capitulo-09" class="chapter">
+<h1>Movimento e focos dos moves</h1>
+<h2 id="antes-de-usar-movimento">Antes de usar movimento</h2>
+<p>O responsável precisa confirmar a montagem, o modo de 16 canais, os
+endereços e o percurso permitido para cada aparelho. A posição na tela
+não é uma medida do templo. Se o aparelho não estiver instalado e
+liberado para uso, deixe o controle de movimento para o ensaio
+técnico.</p>
+<p><strong>Pan</strong> é o movimento horizontal; <strong>Tilt</strong>
+é o vertical. Cada pad é uma área de controle com um ponto móvel e
+corresponde a um dos quatro moves.</p>
+<h2 id="operação-manual">Operação manual</h2>
+<ol type="1">
+<li>Abra MOVIMENTO.</li>
+<li>Pressione <strong>CONTROLE MANUAL / LIBERAR FOCOS</strong>. O
+comando libera posições fixas que poderiam disputar o controle.</li>
+<li>Localize o pad do aparelho correto.</li>
+<li>Mova seu ponto aos poucos e observe o percurso real do feixe.</li>
+<li>Para outro aparelho, use o pad correspondente.</li>
+</ol>
+<p>Cor e brilho ficam em OUTRAS LUZES; a posição fica em MOVIMENTO.
+Escolher uma cena de culto não deve alterar a direção dos moves.</p>
+<p>Ao liberar uma posição fixa, o pad pode retomar seu valor anterior.
+Observe o aparelho e faça a transição em ensaio antes de adotar esse
+procedimento durante o culto.</p>
+<h2 id="centralização">Centralização</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Botão</th>
+<th>Alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CENTRALIZAR 01–04</td>
+<td>Apenas o move identificado</td>
+</tr>
+<tr class="even">
+<td>CENTRALIZAR OS QUATRO</td>
+<td>Os quatro moves</td>
+</tr>
+<tr class="odd">
+<td>CONTROLE MANUAL / LIBERAR FOCOS</td>
+<td>Libera posições fixas para usar os pads</td>
+</tr>
+</tbody>
+</table>
+<p>A centralização solicita Pan e Tilt em <strong>32768 de
+65535</strong>, com transição definida em <strong>1,5 s</strong>. São
+valores intermediários DMX, não uma posição física já calibrada.</p>
+<p><strong>Centralizar não é reset mecânico.</strong> O comando não
+aciona o canal de lâmpada/reset. BLACKOUT suspende o brilho, mas não é
+parada mecânica.</p>
+<h2 id="focos-reservados">Focos reservados</h2>
+<p>MINISTRO, IGREJA, MUSICOS, PULPITO, CENTRO DO ALTAR e LATERAIS
+aparecem com <strong>CALIBRAR</strong>. As cenas estão vazias e os
+botões desabilitados enquanto não houver calibração física.</p>
+<p>O voluntário não deve habilitar esses controles nem tentar preencher
+uma posição por aproximação. Cada move precisa de seus próprios valores
+para apontar ao mesmo destino.</p>
+<h2 id="calibração-responsável-técnico">Calibração — responsável
+técnico</h2>
+<ol type="1">
+<li>Instale os quatro moves nas posições finais e confira endereços
+<strong>201, 217, 233 e 249</strong>, todos em <strong>16
+CH</strong>.</li>
+<li>Faça backup do projeto e trabalhe em cópia identificada para o
+ensaio.</li>
+<li>Libere posições fixas; use luz branca em intensidade baixa para
+observar o feixe.</li>
+<li>Posicione um aparelho por vez e registre Pan/Tilt grosso e fino para
+cada destino.</li>
+<li>No gerenciador de funções, edite a cena correspondente da pasta
+<strong>Calibracao</strong>. Inclua somente Pan/Tilt dos quatro moves:
+canais relativos <strong>9, 10, 11 e 12</strong>.</li>
+<li>Não capture dimmer, cor, shutter, foco óptico, lâmpada/reset, canais
+15/16 ou fumaça junto da posição.</li>
+<li>Teste o percurso e o retorno ao controle manual. Habilite apenas os
+destinos aprovados e identifique quem os validou.</li>
+<li>Salve a versão aprovada, atualize CONTEXTO.md e este guia e
+incorpore a calibração ao gerador antes de qualquer regeneração
+futura.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Destino</th>
+<th>Move</th>
+<th>Pan grosso/fino</th>
+<th>Tilt grosso/fino</th>
+<th>Responsável/data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>__________</td>
+<td>____</td>
+<td>____ / ____</td>
+<td>____ / ____</td>
+<td>__________</td>
+</tr>
+<tr class="even">
+<td>__________</td>
+<td>____</td>
+<td>____ / ____</td>
+<td>____ / ____</td>
+<td>__________</td>
+</tr>
+<tr class="odd">
+<td>__________</td>
+<td>____</td>
+<td>____ / ____</td>
+<td>____ / ____</td>
+<td>__________</td>
+</tr>
+<tr class="even">
+<td>__________</td>
+<td>____</td>
+<td>____ / ____</td>
+<td>____ / ____</td>
+<td>__________</td>
+</tr>
+</tbody>
+</table>
+<p>Repita a ficha para cada destino. Se a instalação de um move mudar,
+sua calibração precisa ser refeita.</p>
+</section>
+<section id="capitulo-08" class="chapter">
+<h1>Treinamento dos voluntários</h1>
+<h2 id="objetivo-do-primeiro-treinamento">Objetivo do primeiro
+treinamento</h2>
+<p>O voluntário deve conseguir abrir o projeto certo, escolher uma cena,
+ajustar o brilho, controlar dois PARs separadamente e encerrar a
+operação. Movimentos e ritmos entram em treinamento acompanhado após a
+liberação técnica correspondente.</p>
+<p>O treinamento usa o arquivo vigente e uma pessoa responsável pela
+orientação. A resposta dos equipamentos precisa ser observada no
+local.</p>
+<h2 id="exercício-1-reconhecer-a-console">Exercício 1 — reconhecer a
+console</h2>
+<p>Abra o projeto e localize CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO.
+Encontre GERAL, BLACKOUT, APAGAR LUZES e PARAR EFEITOS. Explique o que
+cada um faz antes de acioná-lo.</p>
+<p><strong>Concluído quando:</strong> o voluntário distingue reduzir o
+brilho, suspender a luz, apagar a cena e parar um ritmo.</p>
+<h2 id="exercício-2-acompanhar-o-roteiro">Exercício 2 — acompanhar o
+roteiro</h2>
+<p>Com intensidade baixa e autorização do orientador, escolha RECEPCAO,
+LOUVOR, PREGACAO, ORACAO e AVISOS. Observe quais grupos mudam. Ajuste
+GERAL gradualmente e retome o nível combinado.</p>
+<p><strong>Concluído quando:</strong> escolhe o momento correto sem
+procurar controles em páginas antigas e compreende que as barras mantêm
+os níveis entre cenas.</p>
+<h2 id="exercício-3-dois-pars-independentes">Exercício 3 — dois PARs
+independentes</h2>
+<p>Use aparelhos configurados pelo responsável, com PAR 01 em 001 e PAR
+02 em 011, ambos no modo 10 CH.</p>
+<ol type="1">
+<li>Escolha VERMELHO no PAR 01 e AZUL no PAR 02.</li>
+<li>Apague PAR 01. PAR 02 deve continuar azul.</li>
+<li>Reacenda PAR 01 e reduza apenas sua barra.</li>
+<li>Ajuste TODOS OS PAR e observe o conjunto.</li>
+<li>Escolha LOUVOR. As cores voltam à composição da cena; os níveis das
+barras permanecem.</li>
+</ol>
+<p><strong>Concluído quando:</strong> controla um PAR sem alterar o
+vizinho e recupera a composição do culto.</p>
+<h2 id="exercício-4-resolver-uma-luz-apagada">Exercício 4 — resolver uma
+luz apagada</h2>
+<p>O orientador apresenta uma condição simples: GERAL zerado, grupo
+zerado, aparelho zerado, APAGAR selecionado ou BLACKOUT ligado. O
+voluntário identifica a condição pelos controles e usa a consulta
+rápida.</p>
+<p>Não crie a situação desconectando equipamentos ou alterando seus
+endereços durante o exercício.</p>
+<p><strong>Concluído quando:</strong> encontra os controles relevantes e
+sabe quando chamar o responsável.</p>
+<h2 id="exercícios-acompanhados">Exercícios acompanhados</h2>
+<p><strong>Movimento:</strong> somente após conferência da montagem, use
+CONTROLE MANUAL, teste cada pad e centralize um move. Confira o percurso
+e o retorno. Não habilite focos pendentes.</p>
+<p><strong>Ritmos:</strong> siga o capítulo <a href="#capitulo-06">ritmos: ensaio e liberação</a>. A falha intermitente
+de cor permanece pendente; não trate um ensaio curto como aprovação para
+o culto.</p>
+<h2 id="ficha-de-treinamento">Ficha de treinamento</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Resultado / anotação</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Voluntário</td>
+<td>__________________________________</td>
+</tr>
+<tr class="even">
+<td>Orientador e data</td>
+<td>__________________________________</td>
+</tr>
+<tr class="odd">
+<td>Reconheceu as quatro páginas</td>
+<td>☐ Sim · ☐ Repetir</td>
+</tr>
+<tr class="even">
+<td>Selecionou cenas e ajustou GERAL</td>
+<td>☐ Sim · ☐ Repetir</td>
+</tr>
+<tr class="odd">
+<td>Controlou dois PARs independentemente</td>
+<td>☐ Sim · ☐ Repetir</td>
+</tr>
+<tr class="even">
+<td>Diferenciou BLACKOUT / APAGAR / PARAR EFEITOS</td>
+<td>☐ Sim · ☐ Repetir</td>
+</tr>
+<tr class="odd">
+<td>Usou a consulta rápida e pediu ajuda quando necessário</td>
+<td>☐ Sim · ☐ Repetir</td>
+</tr>
+<tr class="even">
+<td>Movimento liberado para este voluntário</td>
+<td>☐ Sim · ☐ Ainda não</td>
+</tr>
+<tr class="odd">
+<td>Ritmos liberados pela equipe técnica</td>
+<td>☐ Sim · ☐ Ainda não</td>
+</tr>
+<tr class="even">
+<td>Observações</td>
+<td>__________________________________</td>
+</tr>
+</tbody>
+</table>
+<p>Registre a liberação local; ela não está concluída por esta
+atualização da wiki.</p>
+</section>
+<section id="capitulo-11" class="chapter quick">
+<h1>Consulta rápida da mesa</h1>
+<p><strong>IEVVA · QLC+ 5.2.2 · Revisão de 03/10/2026</strong></p>
+<h2 id="começar">Começar</h2>
+<ol type="1">
+<li>Abra <strong>infraestrutura-24-aparelhos-centralizado.qxw</strong>,
+dentro de QLC Data.</li>
+<li>Entre na Virtual Console em modo de operação.</li>
+<li>Confira <strong>CULTO · PAR LED · OUTRAS LUZES ·
+MOVIMENTO</strong>.</li>
+<li>Ajuste aparelho, grupo e GERAL para os níveis combinados; confira
+BLACKOUT.</li>
+<li>Selecione a cena prevista e observe o resultado.</li>
+</ol>
+<h2 id="ação-controle">Ação → controle</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quero…</th>
+<th>Use…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mudar o momento do culto</td>
+<td>Cena em CULTO</td>
+</tr>
+<tr class="even">
+<td>Reduzir todas as luzes</td>
+<td>NIVEL no quadro GERAL</td>
+</tr>
+<tr class="odd">
+<td>Mudar um PAR</td>
+<td>Cor e barra do número correto em PAR LED</td>
+</tr>
+<tr class="even">
+<td>Ajustar todos os PARs</td>
+<td>TODOS OS PAR</td>
+</tr>
+<tr class="odd">
+<td>Ajustar COB, estrobo ou luz de move</td>
+<td>Coluna e barra em OUTRAS LUZES</td>
+</tr>
+<tr class="even">
+<td>Retomar pads dos moves</td>
+<td>CONTROLE MANUAL / LIBERAR FOCOS</td>
+</tr>
+<tr class="odd">
+<td>Parar um ritmo</td>
+<td>PARAR EFEITOS; confira a recuperação da cena</td>
+</tr>
+<tr class="even">
+<td>Apagar ao encerrar</td>
+<td>APAGAR LUZES</td>
+</tr>
+<tr class="odd">
+<td>Suspender temporariamente a luz</td>
+<td>BLACKOUT; a luz pode voltar ao liberar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="se-algo-não-responder">Se algo não responder</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sintoma</th>
+<th>Confira / faça</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Todos apagados</td>
+<td>BLACKOUT, GERAL, níveis dos grupos e uma cena selecionada</td>
+</tr>
+<tr class="even">
+<td>Um aparelho apagado</td>
+<td>Sua barra, cor selecionada e nível do grupo; depois peça conferência
+técnica</td>
+</tr>
+<tr class="odd">
+<td>Fader não arrasta</td>
+<td>Modo de operação; confira as quatro abas</td>
+</tr>
+<tr class="even">
+<td>Cor muda ao usar ritmo</td>
+<td>PARAR EFEITOS, reaplique a cena e avise o responsável</td>
+</tr>
+<tr class="odd">
+<td>Pad não responde</td>
+<td>CONTROLE MANUAL / LIBERAR FOCOS; se persistir, peça ajuda</td>
+</tr>
+<tr class="even">
+<td>Foco CALIBRAR não funciona</td>
+<td>Está desabilitado até calibração; não habilite</td>
+</tr>
+<tr class="odd">
+<td>Console responde, aparelhos não</td>
+<td>Peça conferência da interface, cabos, modo e endereço DMX</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lembretes:</strong> ritmos aguardam liberação técnica.
+BLACKOUT não para motores. Centralizar não é reset. Não acione fumaça ou
+canais técnicos. Não salve uma sessão antiga sobre o projeto
+vigente.</p>
+<p>Responsável: ____________________ · Contato: ____________________</p>
+</section>
+<section id="capitulo-03" class="chapter technical">
+<h1>Equipamentos e endereços DMX</h1>
+<p><strong>ANEXOS DO RESPONSÁVEL TÉCNICO</strong></p>
+<p><strong>Referência técnica · revisão de 03/10/2026.</strong> O mapa
+abaixo corresponde ao projeto vigente, com 24 aparelhos, <strong>260
+canais ocupados</strong> e último endereço 376, no Universo 1. A
+verificação do arquivo na nuvem passou; os modos e endereços físicos
+ainda precisam de conferência no local.</p>
+<p>Voluntários não alteram este mapa durante a operação. Os números
+relativos abaixo descrevem o perfil recebido; não autorizam experimentar
+faixas de efeitos, reset ou fumaça.</p>
+<h2 id="mapa-do-projeto">Mapa do projeto</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Aparelho</th>
+<th>Início</th>
+<th>Fim</th>
+<th>Perfil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PAR LED 01</td>
+<td>001</td>
+<td>010</td>
+<td>SOG-1864F-1 / 10 CH</td>
+</tr>
+<tr class="even">
+<td>PAR LED 02</td>
+<td>011</td>
+<td>020</td>
+<td>SOG-1864F-1 / 10 CH</td>
+</tr>
+<tr class="odd">
+<td>PAR LED 03</td>
+<td>021</td>
+<td>030</td>
+<td>SOG-1864F-1 / 10 CH</td>
+</tr>
+<tr class="even">
+<td>PAR LED 04</td>
+<td>031</td>
+<td>040</td>
+<td>SOG-1864F-1 / 10 CH</td>
+</tr>
+<tr class="odd">
+<td>PAR LED 05</td>
+<td>041</td>
+<td>050</td>
+<td>SOG-1864F-1 / 10 CH</td>
+</tr>
+<tr class="even">
+<td>PAR LED 06</td>
+<td>051</td>
+<td>060</td>
+<td>SOG-1864F-1 / 10 CH</td>
+</tr>
+<tr class="odd">
+<td>PAR LED 07</td>
+<td>061</td>
+<td>070</td>
+<td>SOG-1864F-1 / 10 CH</td>
+</tr>
+<tr class="even">
+<td>PAR LED 08</td>
+<td>071</td>
+<td>080</td>
+<td>SOG-1864F-1 / 10 CH</td>
+</tr>
+<tr class="odd">
+<td>PAR LED 09</td>
+<td>081</td>
+<td>090</td>
+<td>SOG-1864F-1 / 10 CH</td>
+</tr>
+<tr class="even">
+<td>PAR LED 10</td>
+<td>091</td>
+<td>100</td>
+<td>SOG-1864F-1 / 10 CH</td>
+</tr>
+<tr class="odd">
+<td>MOVE 01</td>
+<td>201</td>
+<td>216</td>
+<td>MOV 230W / 16 CH</td>
+</tr>
+<tr class="even">
+<td>MOVE 02</td>
+<td>217</td>
+<td>232</td>
+<td>MOV 230W / 16 CH</td>
+</tr>
+<tr class="odd">
+<td>MOVE 03</td>
+<td>233</td>
+<td>248</td>
+<td>MOV 230W / 16 CH</td>
+</tr>
+<tr class="even">
+<td>MOVE 04</td>
+<td>249</td>
+<td>264</td>
+<td>MOV 230W / 16 CH</td>
+</tr>
+<tr class="odd">
+<td>FUMACA 01</td>
+<td>281</td>
+<td>282</td>
+<td>FOG HAZER 1500W / 2 CH</td>
+</tr>
+<tr class="even">
+<td>ESTROBO 01</td>
+<td>283</td>
+<td>297</td>
+<td>STROBO 1000W - 48+8 segmentos / 15 CH</td>
+</tr>
+<tr class="odd">
+<td>ESTROBO 02</td>
+<td>298</td>
+<td>312</td>
+<td>STROBO 1000W - 48+8 segmentos / 15 CH</td>
+</tr>
+<tr class="even">
+<td>ESTROBO 03</td>
+<td>313</td>
+<td>327</td>
+<td>STROBO 1000W - 48+8 segmentos / 15 CH</td>
+</tr>
+<tr class="odd">
+<td>ESTROBO 04</td>
+<td>328</td>
+<td>342</td>
+<td>STROBO 1000W - 48+8 segmentos / 15 CH</td>
+</tr>
+<tr class="even">
+<td>FUMACA 02</td>
+<td>343</td>
+<td>344</td>
+<td>FOG HAZER 1500W / 2 CH</td>
+</tr>
+<tr class="odd">
+<td>COB 01</td>
+<td>345</td>
+<td>352</td>
+<td>COB 400W / 8 CH</td>
+</tr>
+<tr class="even">
+<td>COB 02</td>
+<td>353</td>
+<td>360</td>
+<td>COB 400W / 8 CH</td>
+</tr>
+<tr class="odd">
+<td>COB 03</td>
+<td>361</td>
+<td>368</td>
+<td>COB 400W / 8 CH</td>
+</tr>
+<tr class="even">
+<td>COB 04</td>
+<td>369</td>
+<td>376</td>
+<td>COB 400W / 8 CH</td>
+</tr>
+</tbody>
+</table>
+<p>Reservas: <strong>101–200</strong> (10 PAR futuros),
+<strong>265–280</strong> (espaço liberado pela correção dos moves para
+16 CH), <strong>377–512</strong> (expansão). Nenhum aparelho virtual foi
+criado nas reservas.</p>
+<h2 id="canais-relativos">Canais relativos</h2>
+<h3 id="sog-1864f-1">SOG-1864F-1</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Canal</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Intensidade</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Vermelho</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Verde</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Azul</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Branco</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Strobo</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Programa automático</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Velocidade do programa</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Efeito de borda</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Velocidade de borda</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mov-230w">MOV 230W</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Canal</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Roda de cores</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Shutter e strobo</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Intensidade</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Gobos</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Prisma</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Rotação do prisma</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Efeito e macro</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Foco</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Pan</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Pan fino</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Tilt</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Tilt fino</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Velocidade de movimento</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Lâmpada e reset</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>CH15 - não documentado</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>CH16 - não documentado</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cob-400w">COB 400W</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Canal</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Intensidade</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>LED1 quente</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>LED2 quente</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>LED1 frio</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>LED2 frio</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Strobo</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>FX automáticos</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Reset</td>
+</tr>
+</tbody>
+</table>
+<h3 id="strobo-1000w---488-segmentos">STROBO 1000W - 48+8 segmentos</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Canal</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Intensidade</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Vermelho</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Verde</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Azul</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Branco</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Cor</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Modo RGB</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Velocidade RGB</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Modo branco</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Velocidade branco</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Strobo RGBW</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Modo RGBW</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Velocidade RGBW</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Cor fundo</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Tom fundo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fog-hazer-1500w">FOG HAZER 1500W</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Canal</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Ventilador</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Fumaça</td>
+</tr>
+</tbody>
+</table>
+<h2 id="perfis-e-instalação-responsável-técnico">Perfis e instalação —
+responsável técnico</h2>
+<p>Os cinco perfis ativos estão em <strong>QLC
+Data/perfis-orcamento/</strong>. O nome da pasta é histórico; são os
+perfis usados pelo arquivo vigente. Instale os <code>.qxf</code>
+diretamente na pasta pessoal de fixtures do QLC+ e reinicie o
+aplicativo. No Windows, o caminho usual é **C:&lt;usuário&gt;+*.
+Consulte <a href="#capitulo-01">preparação</a>.</p>
+<p>A nuvem usa perfis junto da cópia de teste, pelo mecanismo local do
+QLC+. A saída física é removida dessa cópia; o arquivo de operação
+preserva a configuração DMX USB/FT232R do Universo 1.</p>
+<h2 id="distribuição-e-ligações-documentadas">Distribuição e ligações
+documentadas</h2>
+<p>O plano 2D representa PARs na barra 1A, moves na 1B, estrobos/fumaça
+na barra 2 e COBs na barra 3. Essa disposição é referência do projeto,
+não medição ou confirmação da montagem definitiva. Não use o desenho
+para definir destinos de foco.</p>
+<p>A ligação de dois PARs foi informada como testada pelo usuário:
+<strong>PC → USB → SL1000 → PAR A IN → PAR A OUT → PAR B IN</strong>.
+PAR A em 001 e PAR B em 011, ambos em 10 CH. Isso registra aquele teste;
+não comprova a interface ou todos os aparelhos em outra máquina.</p>
+<p>Ligação planejada do conjunto: <strong>PC → USB → SL1000 → DMX →
+splitter 1/8 → linhas das barras</strong>. O splitter replica o Universo
+1. Confira a distribuição real e a terminação do último aparelho de cada
+linha antes da liberação técnica.</p>
+<h2 id="conferência-física">Conferência física</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Grupo</th>
+<th>Conferir no aparelho</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PAR</td>
+<td>10 CH e endereços 001, 011, …, 091</td>
+</tr>
+<tr class="even">
+<td>MOVES</td>
+<td>16 CH e endereços 201, 217, 233, 249; etiquetas antigas de 20 CH
+precisam ser corrigidas</td>
+</tr>
+<tr class="odd">
+<td>COB</td>
+<td>8 CH e endereços 345, 353, 361, 369</td>
+</tr>
+<tr class="even">
+<td>ESTROBOS</td>
+<td>15 CH e endereços 283, 298, 313, 328</td>
+</tr>
+<tr class="odd">
+<td>FUMAÇA</td>
+<td>2 CH e endereços 281, 343; cadastrada sem emissão na console</td>
+</tr>
+</tbody>
+</table>
+<p>Não dimensione circuitos elétricos pelos nomes comerciais dos perfis.
+Há divergências de potência nas fontes; confira as etiquetas físicas. As
+faixas desconhecidas e os canais técnicos permanecem fora da operação
+dos voluntários. Consulte <a href="#capitulo-07">fontes e
+limitações</a>.</p>
+</section>
+<section id="capitulo-04" class="chapter technical">
+<h1>Validação, manutenção e controle de versões</h1>
+<p><strong>Capítulo técnico.</strong> O voluntário usa as rotinas de
+preparação, operação e consulta rápida. Alterar perfis, endereços,
+funções, saídas e calibrações exige o responsável pelo projeto.</p>
+<h2 id="o-que-cada-verificação-comprova">O que cada verificação
+comprova</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Verificação</th>
+<th>Comprova</th>
+<th>Não comprova</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>XML e esquema de perfil</td>
+<td>Estrutura dos arquivos e compatibilidade com o formato</td>
+<td>Resposta dos aparelhos</td>
+</tr>
+<tr class="even">
+<td>Patch e referências</td>
+<td>Canais sem sobreposição e vínculos internos</td>
+<td>Endereços/modos configurados no equipamento físico</td>
+</tr>
+<tr class="odd">
+<td>Teste no motor QLC+ sem saída</td>
+<td>Valores DMX e comportamento observado dos controles</td>
+<td>Interface USB, luz real ou percurso mecânico</td>
+</tr>
+<tr class="even">
+<td>Ensaio físico</td>
+<td>Resposta dos equipamentos naquele ensaio</td>
+<td>Todas as sequências e futuras alterações</td>
+</tr>
+</tbody>
+</table>
+<h2 id="histórico-e-nova-verificação">Histórico e nova verificação</h2>
+<p>Os arquivos <a href="../validacao-console-nativa.json">validacao-console-nativa.json</a>
+e <a href="../validacao-movimento-nativo.json">validacao-movimento-nativo.json</a>
+registram testes anteriores. Foram preservados. Os resultados recentes
+não os substituem nem repetem automaticamente suas conclusões.</p>
+<p>Na preparação do ambiente cloud, foi compilado QLC+
+<strong>5.2.2</strong>, a partir da tag oficial, com Qt
+<strong>6.8.2</strong>. As instâncias usaram cópias sem saídas físicas.
+Não houve ensaio de aparelhos.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Nova verificação</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cinco perfis no XSD oficial</td>
+<td>Passou</td>
+</tr>
+<tr class="even">
+<td>24 aparelhos, 260 canais, último endereço 376, sem sobreposição</td>
+<td>Passou</td>
+</tr>
+<tr class="odd">
+<td>Instalação repetida, motor e interface Web</td>
+<td>Passou</td>
+</tr>
+<tr class="even">
+<td>Quatro páginas vigentes na resposta da console</td>
+<td>Passou</td>
+</tr>
+<tr class="odd">
+<td>Pads independentes, centralização individual, bytes finos e
+geral</td>
+<td>Quatro verificações passaram</td>
+</tr>
+<tr class="even">
+<td>Primeira bateria completa</td>
+<td>24 verificações passaram; falhou na preservação de cor durante
+MOVES:PULSO SUAVE</td>
+</tr>
+<tr class="odd">
+<td>Segunda bateria completa</td>
+<td>12 verificações passaram; falhou na preservação de cor durante
+COB:PULSO SUAVE</td>
+</tr>
+<tr class="even">
+<td>Bateria isolada com pulso dos moves e cenários finais</td>
+<td>Dez verificações passaram</td>
+</tr>
+<tr class="odd">
+<td>Transições rápido → pulso de COB e MOVES em diagnóstico isolado</td>
+<td>12 repetições passaram; escopo restrito à cor do PAR 01</td>
+</tr>
+<tr class="even">
+<td>Interface USB e aparelhos reais</td>
+<td>Não executado</td>
+</tr>
+</tbody>
+</table>
+<p>Em ambas as falhas completas, o canal 4, correspondente ao azul do
+PAR 01, variou inesperadamente de 0 para 255. A causa intermitente
+<strong>não foi estabelecida</strong>. A aprovação dos testes isolados
+não equivale à aprovação da bateria completa nem dos ritmos para o
+culto.</p>
+<p>Evidências desta execução: <a href="../evidencias/2026-10-03-nuvem/resumo.json">resumo</a>, <a href="../evidencias/2026-10-03-nuvem/console-execucao-1.json">primeira
+bateria</a>, <a href="../evidencias/2026-10-03-nuvem/console-execucao-2.json">segunda
+bateria</a>, <a href="../evidencias/2026-10-03-nuvem/movimento.json">movimento</a> e <a href="../evidencias/2026-10-03-nuvem/console-isolada.json">bateria
+isolada</a>.</p>
+<h2 id="ensaiar-e-liberar">Ensaiar e liberar</h2>
+<p>Antes de liberar o uso pelos voluntários, confira no local: cores
+independentes dos PARs; aparelho/grupo/GERAL; APAGAR LUZES e retomada;
+interface e endereços; percursos e limites dos moves. Para ritmos,
+investigue a divergência no motor e valide também trocas entre padrões,
+uso prolongado, parada e preservação das cores.</p>
+<p>Registre data, responsável, versão do software/projeto, aparelhos
+presentes, sequência realizada, resultado esperado e resultado
+observado. Marque cada item como aprovado, falhou ou não testado. Uma
+parte aprovada não libera automaticamente as demais.</p>
+<h2 id="alterar-o-projeto">Alterar o projeto</h2>
+<ol type="1">
+<li>Preserve uma cópia datada do arquivo vigente, fora da pasta de
+operação.</li>
+<li>Faça a alteração em cópia de trabalho; testes automáticos devem ter
+as saídas físicas removidas.</li>
+<li>Confira estrutura, perfis, patch, referências e o comportamento
+afetado no motor.</li>
+<li>Faça o ensaio físico correspondente com o responsável.</li>
+<li>Atualize CONTEXTO.md, a wiki e as pendências; identifique a versão
+aprovada.</li>
+<li>Entregue um único arquivo de operação e regenere o manual para
+impressão.</li>
+</ol>
+<p>Não execute scripts históricos de migração sobre o projeto atual.
+<strong>reconstruir-console.py</strong> substitui cenas e controles;
+qualquer calibração/manual desejado precisa ser incorporado ao gerador
+antes de regenerar. Na nuvem, use o checkout existente; não é necessário
+criar worktree para cada tarefa.</p>
+<p>Os testes Node existentes gravam relatórios na pasta em que estão.
+Copie testes e dados para uma pasta de ensaio antes de executá-los,
+preservando os resultados rastreados. Arquivos de auditoria antigos não
+são um certificado da versão atual.</p>
+<h2 id="backup-e-recuperação">Backup e recuperação</h2>
+<p>Mantenha o histórico no Git e uma cópia local identificada antes de
+editar. GitHub não armazena chats locais como parte do projeto. Não
+trate um arquivo autosave como versão aprovada: preserve-o e confira
+suas alterações antes de decidir usá-lo.</p>
+<p>O ambiente cloud tem instruções de instalação e inicialização salvas.
+Publicação do snapshot e restauração em outra tarefa não foram
+verificadas no onboarding. Processos precisam ser reiniciados. A
+operação física continua no computador ligado à interface DMX.</p>
+<h2 id="impressão">Impressão</h2>
+<p>O manual consolidado é gerado das páginas atuais pela ferramenta
+<strong>gerar-manual.py</strong>. Use o PDF A4 ou a versão HTML em
+<strong>impressao/</strong>; não imprima os guias de historico/ para
+orientar a mesa. Após uma alteração, regenere ambos e confira tabelas,
+títulos e páginas antes de distribuir.</p>
+</section>
+<section id="capitulo-07" class="chapter technical">
+<h1>Fontes e limites dos perfis</h1>
+<p>Atualização: <strong>03/10/2026</strong>. Os cinco perfis ativos
+foram derivados das fontes recebidas. Um perfil convertido de um arquivo
+fornecido pela equipe não é automaticamente um perfil oficial do
+fabricante. Este é um anexo para o responsável técnico; a operação dos
+voluntários está nos capítulos de preparação e culto.</p>
+<h2 id="evidências-utilizadas">Evidências utilizadas</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aparelho</th>
+<th>Fonte principal</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PAR</td>
+<td><a href="../../../Info/DMX%20Manual/IMG_20261003_093958.jpg.jpeg">Manual
+SOG</a>, PAR 64 RGBW.fxt e duas capturas</td>
+<td>SOG-1864F-1, modo 10 CH. Ordem dos dez canais confirmada pelo
+manual.</td>
+</tr>
+<tr class="even">
+<td>Move</td>
+<td>MOV 230W.fxt, MOVING 230W 2.png e <a href="../../../Info/DMX%20Manual/IMG_20261003_093829.jpg.jpeg">correção
+manuscrita</a></td>
+<td>16 CH; Pan 9/10, Tilt 11/12. CH15 e CH16 sem descrição.</td>
+</tr>
+<tr class="odd">
+<td>COB</td>
+<td>COB 400W.fxt, COB 400W.png e <a href="../../../Info/DMX%20Manual/IMG_20261003_093843.jpg.jpeg">anotações</a></td>
+<td>8 CH; dois LEDs quentes e dois frios. Não possui RGBW no mapa
+fornecido.</td>
+</tr>
+<tr class="even">
+<td>Estrobo</td>
+<td>STROBO 1000W.fxt e <a href="../../../Info/DMX%20Manual/IMG_20261003_094007.jpg.jpeg">manual
+48+8 segmentos</a></td>
+<td>15 CH, com intensidade + RGBW e dez canais de efeitos.</td>
+</tr>
+<tr class="odd">
+<td>Fumaça</td>
+<td>FOG HAZER 1500W.fxt e FOG HAZET 1500w ( fumaça ).png</td>
+<td>2 CH: ventilador no 1, fumaça no 2.</td>
+</tr>
+<tr class="even">
+<td>Distribuição</td>
+<td><a href="../../../Info/DMX%20Manual/IMG_20261003_094010.jpg.jpeg">Manual do
+splitter</a> e mapa de barras</td>
+<td>Splitter 1/8 isolado; quatro linhas por barra.</td>
+</tr>
+</tbody>
+</table>
+<p>Os arquivos <code>.fxt</code> e as oito capturas estão em <a href="../../../Info/From%20FreeStyle%20X2">From FreeStyle X2</a>. A
+documentação anterior registra a leitura das quinze fotos. Nesta revisão
+editorial, foram usados esses registros, os perfis e o projeto vigente;
+não houve nova conferência física das etiquetas. Parte das fotos é
+documentação de endereçamento preparada para a igreja, não manual do
+fabricante.</p>
+<h2 id="conflitos-resolvidos">Conflitos resolvidos</h2>
+<ul>
+<li><strong>Moves: 20 × 16 canais.</strong> A folha impressa e as
+etiquetas antigas indicam 201/221/241/261. A anotação posterior corrige
+para 16 CH e 201/217/233/249, em acordo com o <code>.fxt</code>. Esta
+correção foi adotada. Não use as etiquetas antigas sem atualizar os
+endereços físicos.</li>
+<li><strong>Reserva PAR:</strong> os dez PAR instalados ocupam 001–100.
+As posições 11–20 são reserva em 101–200; não são dez aparelhos
+adicionais no QLC+.</li>
+<li><strong>Barra 2:</strong> a tabela detalhada mostra FUM01 em 281,
+STB01 em 283, STB02 em 298, STB03 em 313, STB04 em 328 e FUM02 em 343.
+Uma tabela resumida contradiz esses limites; prevaleceu a tabela
+detalhada, sem sobreposição.</li>
+<li><strong>Identidade dos moves:</strong> orçamento anterior dizia 200
+W Vorlane; o pastor usa MOV 230W. O perfil segue o mapa MOV 230W
+recebido. Marca, revisão e potência física precisam ser conferidas na
+etiqueta; não foi inventado um fabricante. “IEVV - perfil local”
+identifica a origem da configuração.</li>
+<li><strong>Potência do estrobo:</strong> arquivo diz 1000 W, nomes de
+imagens dizem 100 W e o manual declara 120 W. A identificação comercial
+foi preservada no perfil; não use “1000 W” para dimensionar circuitos
+sem conferir a etiqueta física.</li>
+</ul>
+<h2 id="o-que-foi-adaptado-no-projeto">O que foi adaptado no
+projeto</h2>
+<ul>
+<li>Endereços e canais conforme fontes; IDs dos aparelhos preservados. A
+console e suas funções foram reconstruídas; veja o guia 11.</li>
+<li>COB: neutro, quente, frio e misturas. O botão NEUTRO usa 190 nos
+quatro emissores como ponto inicial, não uma temperatura de cor
+medida.</li>
+<li>Moves: cenas em branco e níveis de intensidade. Não foi atribuída
+uma cor a um valor desconhecido da roda. Branco usa posição 0 da roda,
+shutter 255 e gobo 0 conforme referências de localização do perfil;
+validar no aparelho.</li>
+<li>Pan/Tilt reconhecidos como 16 bits. A console atual oferece quatro
+pads independentes, centralização e focos reservados para calibração; a
+sincronização automática anterior foi removida.</li>
+<li>Os seis ritmos foram desenhados para variar somente o dimmer do
+grupo e conservar as cores escolhidas. A bateria recente na nuvem
+detectou divergência intermitente de cor; a validação completa e a
+liberação de uso estão pendentes. Veja <a href="#capitulo-04">validação</a>.</li>
+<li>Efeitos e programas internos ficam em zero nas cenas comuns. As
+cenas de operação não escrevem em reset/lâmpada, CH15/16 ou fumaça. O
+foco dos moves fica em zero, como no perfil recebido, até
+calibração.</li>
+<li>Layout 2D representa barras 1A/1B/2/3, mantendo espaçamento
+simétrico. Não é uma medição de instalação.</li>
+</ul>
+<h2 id="pendências-específicas">Pendências específicas</h2>
+<ol type="1">
+<li>Tabela completa do MOV 230W: faixas da roda de cores, gobos, prisma,
+macros, shutter, reset/lâmpada e CH15/16. Sem ela não podemos montar
+presets coloridos confiáveis nem comandos de manutenção.</li>
+<li>COB: limites dos programas, strobe e reset; hoje temos nomes e
+ordem, não faixas completas.</li>
+<li>Estrobo: o manual apresenta funções, mas não enumera os presets por
+valor nos canais de efeitos. Controle RGBW direto está mapeado; efeitos
+nativos exigem ensaio.</li>
+<li>Fumaça: a captura configura ventilador 180–255 e fumaça 40–100; a
+equivalência exata com porcentagem não foi documentada. Não há
+acionamento automático ou botão de emissão no painel.</li>
+<li>Confirmar modos e endereços nos aparelhos, interface USB e limites
+físicos dos moves.</li>
+</ol>
+<h2 id="referência-do-formato-qlc">Referência do formato QLC+</h2>
+<p>Os perfis são <code>.qxf</code>, com canais semânticos e modos
+numerados a partir de zero internamente. Os cinco perfis passaram
+novamente na nuvem pelo <a href="https://github.com/mcallegari/qlcplus/blob/QLC%2B_5.2.2/resources/schemas/fixture.xsd">esquema
+da versão 5.2.2</a>. Isso verifica o formato, não a equivalência física
+das faixas DMX. Instalação conforme <a href="https://docs.qlcplus.org/v5/fixture-definition-editor">documentação
+oficial</a>, diretamente na pasta pessoal Fixtures.</p>
+<h2 id="pendência-de-comportamento-no-motor">Pendência de comportamento
+no motor</h2>
+<p>A preservação de cor durante todas as combinações e trocas de ritmos
+não foi confirmada pela bateria completa recente. Houve falhas em PULSO
+SUAVE de COB e MOVES com alteração no azul do PAR 01. Ensaios isolados
+passaram; a causa permanece aberta. Mantenha o uso de ritmos em ensaio
+até investigação e liberação local. Esta pendência é separada da falta
+de tabelas de canais dos fabricantes.</p>
+</section>
+</body>
+</html>

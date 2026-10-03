@@ -1,70 +1,54 @@
-> **Registro histórico.** Esta console foi substituída. Para operar o projeto atual, consulte [Console reconstruída](11-console-nativa.md). Não aplique os scripts de migração antigos.
+# Ritmos: ensaio e liberação
 
-> **Revisão atual:** consulte [10-operacao-revisada.md](10-operacao-revisada.md). As instruções antigas de exclusividade, paletas, tempos e efeitos que trocam cores foram substituídas. A calibração física dos focos continua necessária.
+[Índice](../README.md) · [Cores e intensidade](02-operacao.md) · [Validação](04-validacao-manutencao.md)
 
-# Sincronização dos moves e efeitos de piscar
+## Situação atual
 
-[Início](../README.md) · [Controles detalhados](02-operacao.md) · [Operação do culto](05-operacao-culto.md)
+**Use este capítulo em ensaio acompanhado.** Na nuvem, duas execuções da bateria completa detectaram alteração inesperada de cor no PAR 01 ao selecionar PULSO SUAVE de COBs ou moves. Testes isolados passaram; a causa da divergência continua pendente. Até a liberação técnica, a rotina do culto deve usar cenas estáticas.
 
-Abra **Virtual Console → MOVIMENTO** para sincronização, ou **EFEITOS E PALETAS** para piscar. A centralização foi acrescentada no [upgrade da console](08-console-avancada.md).
+Os ritmos continuam disponíveis na console. Esta documentação não desabilitou os controles nem corrigiu o comportamento do motor.
 
-![Controles detalhados](painel.png)
+## Funcionamento previsto
 
-## Sincronizar Pan e Tilt
+O ritmo varia somente o dimmer, que é o controle de brilho. Ele foi desenhado para conservar as cores, os níveis definidos pelo operador e a posição dos moves. Há seis padrões para cinco alvos: PAR, COB, ESTROBOS, MOVES e TODOS, totalizando 30 escolhas.
 
-Escolha o modo e mova o pad mestre indicado. Os seguidores acompanham o comando enquanto o botão estiver ativo.
+| Padrão | Tempo/padrão definido no projeto |
+| --- | --- |
+| PISCA LENTO | 650 ms aceso e 650 ms apagado |
+| PISCA RAPIDO | 180 ms aceso e 300 ms apagado |
+| PULSO SUAVE | Ciclo de 1,6 s com 16 passos de intensidade |
+| ALTERNADO | Alterna pares/ímpares a cada 450 ms |
+| DUPLO FLASH | Dois lampejos curtos seguidos de pausa |
+| VARREDURA | Um aparelho por vez, 200 ms por posição |
 
-| Botão | Pad mestre | Como os outros moves acompanham |
-| --- | --- | --- |
-| MOVE 1 ↔ MOVE 4 | MOVE 01 | Move 4: Pan espelhado, Tilt igual ao Move 1 |
-| MOVE 2 ↔ MOVE 3 | MOVE 02 | Move 3: Pan espelhado, Tilt igual ao Move 2 |
-| MOVES 1/2 ↔ 3/4 | MOVE 01 | Move 2: Pan e Tilt iguais ao Move 1; Moves 3/4: Pan espelhado e Tilt igual ao Move 1 |
+Esses são tempos de software. A resposta visível depende dos aparelhos. VARREDURA inclui os equipamentos cadastrados, mesmo se estiverem desconectados: com dois PARs ligados, há uma pausa enquanto passa pelos outros oito.
 
-**Pan espelhado em 16 bits:** valor = canal grosso × 256 + canal fino. O seguidor recebe 65535 − valor do mestre. Por exemplo, 16384 vira 49151. O Tilt repete os dois bytes. A simetria física depende da orientação e calibração dos aparelhos.
+Em CULTO, os ritmos têm alvo TODOS. Em PAR LED, têm alvo PAR. Em OUTRAS LUZES, escolha na coluna do grupo desejado.
 
-### Regras de operação
+## Regras previstas de seleção
 
-- Os dois primeiros pares podem ficar ativos juntos, usando dois mestres independentes.
-- O terceiro modo desliga os dois pares e passa a usar apenas Move 1 como mestre.
-- Ativar um dos pares desliga o modo com quatro moves.
-- Clique novamente no botão ativo para desligar aquele modo, ou use **VOLTAR AO CONTROLE INDIVIDUAL** para desligar todos.
-- Durante a sincronização, use o pad mestre. Comandos nos pads dos seguidores competem com o script, que volta a impor o valor sincronizado.
-- A atualização ocorre aproximadamente a cada 40 ms. Isso é a frequência do comando em software, não a velocidade mecânica do aparelho.
-- Os cursores dos seguidores continuam mostrando seus valores individuais anteriores; não são movidos pelo script.
-- Ao desligar a sincronização, os pads individuais reassumem seus últimos valores. Isso pode mudar a posição solicitada. Prepare esses valores antes de liberar o grupo.
-- Cor e intensidade são independentes. Selecionar um momento do culto mantém a sincronização ativa.
-- **PARAR CENAS** encerra também os scripts de sincronização. **BLACKOUT** apaga a luz e mantém a sincronização.
+- Um ritmo por vez: escolher outro padrão, mesmo de outro grupo, substitui o anterior.
+- Fora do grupo selecionado, a iluminação deve continuar estática.
+- PARAR EFEITOS deve retirar o ritmo e recuperar os níveis anteriores, sem trocar a cena.
+- Trocar de cena deve atualizar as cores e manter o ritmo ativo.
+- APAGAR LUZES deve encerrar os ritmos e apagar emissores/fechar shutters.
+- Ritmo não deve acender uma cor que está em APAGAR nem um grupo cujo brilho está zerado.
 
-Os quatro moves usam MOV 230W / 16 CH: Pan nos canais 9/10 e Tilt nos 11/12. A direção física, os limites e a montagem precisam de teste.
+Use PARAR EFEITOS para encerrar. Não dependa de clicar novamente no mesmo padrão: a rotina usa um comando explícito de parada.
 
-## Efeitos de piscar
+## Ensaio acompanhado
 
-| Botão | Comportamento | Acesos | Intervalo apagado |
-| --- | --- | --- | --- |
-| PAR SUAVE | Dois PAR por vez em branco, com subida/descida de 120 ms | 400–650 ms | 350–700 ms |
-| CORES ALEATÓRIAS | Dois a quatro PAR/moves; PAR coloridos, moves em branco | 180–320 ms | 250–500 ms |
-| ESTROBOS ALEATÓRIOS | Um ou dois estrobos em branco | 90–160 ms | 450–900 ms |
-| FLASH POR GRUPO | Um grupo inteiro por vez: PAR, COB, estrobos ou moves | 250–400 ms | 500–900 ms |
+1. Prepare o projeto, sem controles diretos da Mesa Simples concorrendo.
+2. Escolha LOUVOR em intensidade baixa, combinada com o responsável.
+3. Anote as cores e o brilho dos aparelhos antes do ritmo.
+4. Escolha PAR → PISCA LENTO. Os PARs devem piscar com as mesmas cores; os demais grupos devem permanecer iguais.
+5. Pressione PARAR EFEITOS. Confira a recuperação da luz contínua.
+6. Teste outro padrão isoladamente. Registre resultado e qualquer mudança de cor.
+7. Sob orientação técnica, teste trocas entre padrões e grupos, especialmente PISCA RAPIDO → PULSO SUAVE de COB e MOVES.
+8. Encerre com PARAR EFEITOS e reaplique a cena. Se o resultado divergir, interrompa o ensaio e registre a sequência exata.
 
-Os padrões e os intervalos são escolhidos durante a execução. Uma repetição consecutiva do mesmo padrão é evitada. O canal Intensidade dos padrões usa aproximadamente 70%, sujeito à intensidade geral; o brilho físico ainda não foi avaliado.
+Um teste curto que passa não libera automaticamente as 30 combinações. A equipe deve conferir também uso prolongado e trocas de seleção.
 
-### Usar e interromper
+## Movimento e sincronização
 
-1. Clique em um efeito. Ele substitui a cena de luz anterior.
-2. Use **INTENSIDADE GERAL** para ajustar o nível.
-3. Clique em outro efeito para trocar; só um fica ativo por vez.
-4. Use **PARAR PISCAR · LUZES APAGADAS** para interromper e deixar as luzes apagadas.
-5. Para voltar à operação, selecione um momento em OPERAÇÃO DO CULTO ou uma cor em CONTROLES DETALHADOS.
-
-Selecionar uma cena manual encerra o efeito e acende apenas o grupo escolhido. Selecionar um momento do culto restaura os quatro grupos. A cena anterior não é retomada automaticamente ao parar um efeito.
-
-Na entrada do efeito, a cena anterior pode terminar sua descida conforme o tempo de transição. Esses efeitos possuem seus próprios tempos; os controles TRANSIÇÃO e SEQUÊNCIA não os alteram.
-
-Os efeitos controlam intensidade e canais ópticos conforme cada perfil, sem alterar Pan/Tilt ou acionar fumaça/reset. COB pisca em branco neutro e moves em branco. Um efeito pode coexistir com a sincronização dos moves.
-
-Os flashes são produzidos alternando intensidade no software. O controle físico de frequência do estrobo ainda depende da tabela DMX real. Valide estes efeitos no ensaio com os aparelhos antes de definir seu uso durante o culto.
-
-## Referências oficiais
-
-- [Script Editor e Engine API](https://docs.qlcplus.org/v5/function-manager/script-editor)
-- [XY Pad](https://docs.qlcplus.org/v5/virtual-console/xy-pad)
+Não existem os antigos modos automáticos de sincronização entre moves na console vigente. A página MOVIMENTO oferece quatro pads independentes, centralização e focos reservados. Consulte [movimento e calibração](09-ritmos-focos.md).

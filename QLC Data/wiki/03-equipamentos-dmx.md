@@ -2,7 +2,11 @@
 
 [Início](../README.md) · [Fontes e pendências](07-fontes-infra-real.md)
 
-Mapa migrado em 03/10/2026 a partir dos arquivos do pastor e das fotos locais. 24 aparelhos; **260 canais ocupados**, último endereço 376. Universo 1.
+**Referência técnica · revisão de 03/10/2026.** O mapa abaixo corresponde ao projeto vigente, com 24 aparelhos, **260 canais ocupados** e último endereço 376, no Universo 1. A verificação do arquivo na nuvem passou; os modos e endereços físicos ainda precisam de conferência no local.
+
+Voluntários não alteram este mapa durante a operação. Os números relativos abaixo descrevem o perfil recebido; não autorizam experimentar faixas de efeitos, reset ou fumaça.
+
+## Mapa do projeto
 
 | Aparelho | Início | Fim | Perfil |
 | --- | --- | --- | --- |
@@ -45,10 +49,10 @@ Reservas: **101–200** (10 PAR futuros), **265–280** (espaço liberado pela c
 | 4 | Azul |
 | 5 | Branco |
 | 6 | Strobo |
-| 7 | Programa automatico |
-| 8 | Velocidade programa |
-| 9 | Efeito borda |
-| 10 | Velocidade borda |
+| 7 | Programa automático |
+| 8 | Velocidade do programa |
+| 9 | Efeito de borda |
+| 10 | Velocidade de borda |
 
 ### MOV 230W
 
@@ -59,17 +63,17 @@ Reservas: **101–200** (10 PAR futuros), **265–280** (espaço liberado pela c
 | 3 | Intensidade |
 | 4 | Gobos |
 | 5 | Prisma |
-| 6 | Rotacao prisma |
+| 6 | Rotação do prisma |
 | 7 | Efeito e macro |
 | 8 | Foco |
 | 9 | Pan |
 | 10 | Pan fino |
 | 11 | Tilt |
 | 12 | Tilt fino |
-| 13 | Velocidade movimento |
-| 14 | Lampada e reset |
-| 15 | CH15 - nao documentado |
-| 16 | CH16 - nao documentado |
+| 13 | Velocidade de movimento |
+| 14 | Lâmpada e reset |
+| 15 | CH15 - não documentado |
+| 16 | CH16 - não documentado |
 
 ### COB 400W
 
@@ -81,7 +85,7 @@ Reservas: **101–200** (10 PAR futuros), **265–280** (espaço liberado pela c
 | 4 | LED1 frio |
 | 5 | LED2 frio |
 | 6 | Strobo |
-| 7 | FX automaticos |
+| 7 | FX automáticos |
 | 8 | Reset |
 
 ### STROBO 1000W - 48+8 segmentos
@@ -109,14 +113,30 @@ Reservas: **101–200** (10 PAR futuros), **265–280** (espaço liberado pela c
 | Canal | Função |
 | --- | --- |
 | 1 | Ventilador |
-| 2 | Fumaca |
+| 2 | Fumaça |
 
-## Instalação
+## Perfis e instalação — responsável técnico
 
-Perfis ativos: `perfis-orcamento/*.qxf`, instalados diretamente em `C:\Users\Windows\QLC+\Fixtures`. Reinicie o QLC+ para recarregar a biblioteca.
+Os cinco perfis ativos estão em **QLC Data/perfis-orcamento/**. O nome da pasta é histórico; são os perfis usados pelo arquivo vigente. Instale os `.qxf` diretamente na pasta pessoal de fixtures do QLC+ e reinicie o aplicativo. No Windows, o caminho usual é **C:\Users\<usuário>\QLC+\Fixtures**. Consulte [preparação](01-preparacao.md).
 
-Layout frontal: PAR no fundo (1A), moves na barra 1B, estrobos e fumaça na barra 2, COB na frente (3). Fileiras centralizadas em X = 2,5 m, com margens de 0,4 m; veja [geometria atual](08-console-avancada.md). A escala 2D é esquemática.
+A nuvem usa perfis junto da cópia de teste, pelo mecanismo local do QLC+. A saída física é removida dessa cópia; o arquivo de operação preserva a configuração DMX USB/FT232R do Universo 1.
 
-Ligação de teste já confirmada pelo usuário: PC → USB → SL1000 → PAR A IN → PAR A OUT → PAR B IN. PAR A em 001 e B em 011, ambos 10 CH. A saída DMX USB/FT232R do Universo 1 está configurada.
+## Distribuição e ligações documentadas
 
-Instalação completa: PC → USB → SL1000 → DMX → splitter 1/8. Saídas 1–4 para barras 1A, 1B, 2 e 3; terminador no último aparelho de cada linha. O splitter replica o Universo 1.
+O plano 2D representa PARs na barra 1A, moves na 1B, estrobos/fumaça na barra 2 e COBs na barra 3. Essa disposição é referência do projeto, não medição ou confirmação da montagem definitiva. Não use o desenho para definir destinos de foco.
+
+A ligação de dois PARs foi informada como testada pelo usuário: **PC → USB → SL1000 → PAR A IN → PAR A OUT → PAR B IN**. PAR A em 001 e PAR B em 011, ambos em 10 CH. Isso registra aquele teste; não comprova a interface ou todos os aparelhos em outra máquina.
+
+Ligação planejada do conjunto: **PC → USB → SL1000 → DMX → splitter 1/8 → linhas das barras**. O splitter replica o Universo 1. Confira a distribuição real e a terminação do último aparelho de cada linha antes da liberação técnica.
+
+## Conferência física
+
+| Grupo | Conferir no aparelho |
+| --- | --- |
+| PAR | 10 CH e endereços 001, 011, …, 091 |
+| MOVES | 16 CH e endereços 201, 217, 233, 249; etiquetas antigas de 20 CH precisam ser corrigidas |
+| COB | 8 CH e endereços 345, 353, 361, 369 |
+| ESTROBOS | 15 CH e endereços 283, 298, 313, 328 |
+| FUMAÇA | 2 CH e endereços 281, 343; cadastrada sem emissão na console |
+
+Não dimensione circuitos elétricos pelos nomes comerciais dos perfis. Há divergências de potência nas fontes; confira as etiquetas físicas. As faixas desconhecidas e os canais técnicos permanecem fora da operação dos voluntários. Consulte [fontes e limitações](07-fontes-infra-real.md).

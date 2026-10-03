@@ -1,35 +1,52 @@
 # Estado do projeto
 
-Atualizado em 03/10/2026 a partir da documentação existente. Este registro não representa uma nova execução dos testes.
+Atualizado em **03/10/2026** após configuração do ambiente cloud e revisão da wiki para impressão. Esta atualização documental não altera a iluminação nem representa ensaio físico.
 
 ## Objetivo
 
-Operar a iluminação da Igreja IEVVA com QLC+ e permitir continuidade do desenvolvimento por GitHub e Codex Cloud, sem depender de copiar links de chats locais.
+Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma documentação única, atual e imprimível. Permitir continuidade pelo repositório e ambiente cloud, sem depender de chats locais.
 
-## Estado documentado
+## Projeto vigente
 
-- QLC+ 5.2.2; arquivo vigente: QLC Data/infraestrutura-24-aparelhos-centralizado.qxw.
-- 24 equipamentos: 22 luzes e duas máquinas de fumaça. A console não dispara fumaça.
+- QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-24-aparelhos-centralizado.qxw.
+- 24 equipamentos: 22 luzes e duas máquinas de fumaça sem emissão na console.
 - Universo 1, 260 canais ocupados, último endereço 376.
-- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO.
-- Intensidade com controles nativos; ritmos atuam somente no dimmer. Um ritmo ativo por vez.
-- Cenas preservam faders e direção dos moves; cores de PARs podem ser controladas individualmente.
-- Quatro pads Pan/Tilt de 16 bits, liberação manual e centralização; focos reservados são cenas vazias com botões desabilitados.
-- A documentação registra testes em uma instância real do QLC+, sem saídas físicas, e inspeção da interface Web. Evidências em wiki/validacao-console-nativa.json e wiki/validacao-movimento-nativo.json.
+- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 390 funções no arquivo inspecionado.
+- Intensidade por barras nativas de canal, controles por grupo e geral; cenas de cor separadas do brilho.
+- Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. PARs têm escolha independente de cor.
+- Seis padrões de ritmo para cinco alvos. Funcionamento previsto: um ritmo por vez, variando somente dimmer e recuperando níveis ao parar. A validação completa recente falhou; uso em ensaio até investigação/liberação técnica.
+- Quatro pads Pan/Tilt de 16 bits, liberação manual e centralização; sincronização automática antiga foi retirada.
+- Focos reservados continuam vazios e desabilitados até calibração física.
+- Perfis, equipamentos, endereços e saída USB não foram alterados na revisão documental.
+
+## Ambiente cloud e verificações executadas
+
+QLC+ 5.2.2 compilado da tag oficial, commit 87a7cdedc00b01cf9f882176d1194d38229bcc43, com Qt 6.8.2. Dependências instaladas em /workspace/.cloud-setup, com verificação APT/TLS preservada; script de instalação reexecutado com sucesso. install_script e start_skill salvos no rascunho do ambiente. Publicação/restauração em outra tarefa não foram verificadas.
+
+As instâncias de teste usaram cópias sem saídas físicas. Passaram os cinco perfis pelo XSD oficial, patch de 24 aparelhos/260 canais sem sobreposição, carregamento do motor, interface Web e resposta das quatro páginas. Quatro testes de movimento/geral passaram.
+
+A bateria completa falhou duas vezes: após 24 verificações na primeira, em MOVES:PULSO SUAVE; após 12 na segunda, em COB:PULSO SUAVE. Ambas detectaram alteração inesperada no canal 4 (azul do PAR 01). A causa intermitente não foi estabelecida. Uma bateria isolada passou em dez verificações; 12 repetições isoladas de transição rápido→pulso preservaram a cor do PAR 01. Isso não equivale à aprovação da bateria completa.
+
+Evidências recentes foram copiadas para QLC Data/wiki/evidencias/2026-10-03-nuvem/. Os relatórios anteriores de wiki/validacao-console-nativa.json e wiki/validacao-movimento-nativo.json permanecem preservados e identificados como históricos. Nenhum teste de USB-DMX ou de aparelhos físicos foi executado na nuvem.
+
+## Decisões da revisão documental
+
+- Todas as 11 páginas principais foram alinhadas à metodologia vigente, com nomes de controles conferidos no XML.
+- Versões anteriores preservadas em QLC Data/wiki/historico/, com links adaptados à nova localização.
+- Rotina dos voluntários: preparar, operar cenas estáticas, ajustar níveis, encerrar e registrar problemas; ritmos exigem liberação técnica e movimento exige conferência local.
+- Materiais de impressão: manual A4 completo, consulta rápida e HTML em QLC Data/wiki/impressao/. Fontes são as páginas Markdown; gerar-manual.py reproduz os arquivos.
+- A liberação dos voluntários deve ser registrada pela equipe local; não foi inventada uma aprovação de treinamento.
 
 ## Pendências
 
-1. Testar os aparelhos físicos: cores independentes dos PARs, níveis, ritmos, parada e recuperação da luz.
-2. Conferir endereço/modo de cada aparelho e interface USB no computador de operação.
-3. Após instalação definitiva dos moves, calibrar os focos por Pan/Tilt, testar percursos e habilitar os botões correspondentes.
-4. Incorporar calibração ao gerador antes de qualquer regeneração.
-5. Obter tabelas corretas para faixas ainda não documentadas, especialmente roda de cores dos moves.
-6. Concluir envio ao repo privado e criar o ambiente Codex Cloud.
-
-## Referências
-
-O guia vigente é QLC Data/wiki/11-console-nativa.md. Guias anteriores são históricos. Perfis específicos estão em QLC Data/perfis-orcamento/. Materiais recebidos estão em Info/. Consulte wiki/07-fontes-infra-real.md para limitações.
+1. Investigar a divergência de cor durante ritmos e aprovar a bateria completa sem alterar asserções para fazê-la passar.
+2. Ensaiar fisicamente cores independentes, níveis, ritmos/recuperação, apagar e retomar; liberar cada recurso conforme resultado.
+3. Conferir modos, endereços, interface USB, cabos e terminação no computador de operação.
+4. Instalar/calibrar os moves e seus percursos; habilitar somente focos aprovados e incorporar calibrações ao gerador antes de regenerar.
+5. Obter as tabelas completas dos canais ainda não documentados, especialmente a roda de cores dos moves.
+6. Conferir o manual impresso com o responsável, treinar voluntários e preencher a ficha de liberação.
+7. Publicar o rascunho do ambiente e verificar restauração em uma nova tarefa quando necessário.
 
 ## Regra de continuidade
 
-Ao terminar uma alteração, atualize este documento com o que mudou, a validação realmente executada e a próxima ação. Não declare calibração ou teste físico concluído sem confirmação do operador.
+Atualize este documento ao terminar uma alteração, distinguindo fonte documental, teste no motor, simulação e ensaio físico. Não declare calibração, treinamento ou teste físico concluído sem confirmação do operador. O gerador da console substitui cenas/controles; preserve alterações manuais e calibrações antes de usá-lo.

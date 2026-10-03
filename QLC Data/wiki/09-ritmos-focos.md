@@ -1,70 +1,59 @@
-> **Registro histórico.** Esta console foi substituída. Para operar o projeto atual, consulte [Console reconstruída](11-console-nativa.md). Não aplique os scripts de migração antigos.
+# Movimento e focos dos moves
 
-> **Revisão atual:** consulte [10-operacao-revisada.md](10-operacao-revisada.md). As instruções antigas de exclusividade, paletas, tempos e efeitos que trocam cores foram substituídas. A calibração física dos focos continua necessária.
+[Índice](../README.md) · [Cores e intensidade](02-operacao.md) · [Mapa DMX](03-equipamentos-dmx.md)
 
-# Ritmos e focos dos moves
+## Antes de usar movimento
 
-Atualizado em 03/10/2026. Alterações no mesmo projeto principal.
+O responsável precisa confirmar a montagem, o modo de 16 canais, os endereços e o percurso permitido para cada aparelho. A posição na tela não é uma medida do templo. Se o aparelho não estiver instalado e liberado para uso, deixe o controle de movimento para o ensaio técnico.
 
-## O que foi corrigido
+**Pan** é o movimento horizontal; **Tilt** é o vertical. Cada pad é uma área de controle com um ponto móvel e corresponde a um dos quatro moves.
 
-Havia 594 botões ocultos de monitoramento apontando para cenas internas de efeitos e passos de sequências. Como estavam em quadros de seleção exclusiva, iniciar um passo podia desativar o próprio efeito que o iniciou. Esses monitores foram removidos. Os monitores agora acompanham os comandos principais, sem competir com seus passos internos.
+## Operação manual
 
-Os novos ritmos também param cenas ópticas anteriores antes de começar: o QLC+ pode conservar a intensidade mais alta entre fontes concorrentes, impedindo uma etapa apagada de aparecer. A entrada tem uma espera de 800 ms para liberar as cenas anteriores; cenas com fade mais longo podem demorar mais para terminar.
+1. Abra MOVIMENTO.
+2. Pressione **CONTROLE MANUAL / LIBERAR FOCOS**. O comando libera posições fixas que poderiam disputar o controle.
+3. Localize o pad do aparelho correto.
+4. Mova seu ponto aos poucos e observe o percurso real do feixe.
+5. Para outro aparelho, use o pad correspondente.
 
-## Como testar agora com os dois PAR
+Cor e brilho ficam em OUTRAS LUZES; a posição fica em MOVIMENTO. Escolher uma cena de culto não deve alterar a direção dos moves.
 
-1. Reabra `infraestrutura-24-aparelhos-centralizado.qxw` no QLC+. O arquivo aberto em memória precisa ser recarregado; não salve a cópia antiga por cima da atualização.
-2. Entre no modo de operação da Virtual Console. Deixe o geral acima de zero, Blackout desligado e os controles de nível dos PAR acima de zero.
-3. Abra **RITMOS E PISCAS** e escolha, na linha **PAR**, **Pisca lento**. Os dois devem alternar azul e apagado.
-4. Escolha **Alternado**. Com endereços A001 e B011, um acende enquanto o outro apaga.
-5. Escolha **Pulso suave**: a intensidade deve subir e descer ao longo de aproximadamente dois segundos por ciclo.
-6. Clique novamente no ritmo para parar. Escolha uma cena de culto ou uma cor manual para voltar à iluminação estática.
+Ao liberar uma posição fixa, o pad pode retomar seu valor anterior. Observe o aparelho e faça a transição em ensaio antes de adotar esse procedimento durante o culto.
 
-A tela contém 30 ritmos: seis em cada linha PAR, COB, ESTROBOS, MOVES e TODOS. Só um ritmo desta página toca por vez. As linhas individuais apagam os outros grupos de iluminação durante o efeito. Fumaça não participa.
+## Centralização
 
-| Padrão | Comportamento |
+| Botão | Alcance |
 | --- | --- |
-| Pisca lento | 650 ms aceso / 650 ms apagado |
-| Pisca rápido | 180 ms aceso / 300 ms apagado |
-| Pulso suave | Subida de 900 ms e descida de 900 ms; passos de 1 s |
-| Alternado | Índices ímpares e pares alternam a cada 450 ms |
-| Duplo flash | Dois flashes de 120 ms, com pausa final de 1 s |
-| Varredura | Um aparelho por vez, 200 ms por passo |
+| CENTRALIZAR 01–04 | Apenas o move identificado |
+| CENTRALIZAR OS QUATRO | Os quatro moves |
+| CONTROLE MANUAL / LIBERAR FOCOS | Libera posições fixas para usar os pads |
 
-PAR azul, COB quente, estrobos e moves brancos. A intensidade acesa é 210/255. Os efeitos usam dimmer pelo software, sem depender de faixas desconhecidas de strobe interno. Não alteram Pan/Tilt dos moves, reset ou fumaça. Os efeitos antigos continuam na página **EFEITOS E PALETAS**, com o conflito de monitoramento corrigido.
+A centralização solicita Pan e Tilt em **32768 de 65535**, com transição definida em **1,5 s**. São valores intermediários DMX, não uma posição física já calibrada.
 
-## Focos: preparar depois da instalação
+**Centralizar não é reset mecânico.** O comando não aciona o canal de lâmpada/reset. BLACKOUT suspende o brilho, mas não é parada mecânica.
 
-Na página **FOCOS DOS MOVES** há seis botões: Ministro, Igreja / plateia, Músicos, Púlpito, Centro do altar e Laterais do altar. Como os moves ainda não estão instalados, as cenas começam vazias: **não enviam uma direção inventada**. Os rótulos “CALIBRAR” devem ser removidos somente após ajustar e testar cada destino.
+## Focos reservados
 
-Cada cena deve guardar uma posição diferente para cada um dos quatro aparelhos. O valor que aponta um move ao ministro normalmente não aponta os outros ao mesmo lugar, pois cada um tem instalação e orientação próprias.
+MINISTRO, IGREJA, MUSICOS, PULPITO, CENTRO DO ALTAR e LATERAIS aparecem com **CALIBRAR**. As cenas estão vazias e os botões desabilitados enquanto não houver calibração física.
 
-1. Instale os quatro moves nas posições finais e confira o modo de 16 canais e os endereços 201, 217, 233 e 249.
-2. Pare sincronização e centralização. Acenda uma cena branca dos moves em baixa intensidade para visualizar o feixe.
-3. Em **Fixtures and Functions / Aparelhos e funções**, procure a cena **CALIBRAR FOCO | Ministro** e abra seu editor.
-4. Adicione os quatro moves à cena. Ajuste e inclua somente os canais de posição: Pan grosso/fino e Tilt grosso/fino. No aparelho são os canais 9, 10, 11 e 12; internamente os índices são 8, 9, 10 e 11.
-5. Ajuste um aparelho por vez para o mesmo alvo físico. Não inclua intensidade, cor, shutter, lâmpada/reset ou canais sem documentação nesta cena de posição.
-6. Teste o botão na Virtual Console. A cena tem transição de dois segundos. Salve o projeto e repita para os outros cinco destinos.
-7. Retire “CALIBRAR” do botão quando aquele destino estiver aprovado.
+O voluntário não deve habilitar esses controles nem tentar preencher uma posição por aproximação. Cada move precisa de seus próprios valores para apontar ao mesmo destino.
 
-| Destino | ID da cena editável | ID do comando do botão |
-| --- | --- | --- |
-| Ministro | 440 | 441 |
-| Igreja / plateia | 442 | 443 |
-| Músicos | 444 | 445 |
-| Púlpito | 446 | 447 |
-| Centro do altar | 448 | 449 |
-| Laterais do altar | 450 | 451 |
+## Calibração — responsável técnico
 
-Os comandos de foco interrompem sincronização e centralização antes de chamar a cena. Trocar de foco libera o anterior. Ativar sincronização ou centralização libera o foco. Para voltar aos pads, desative o foco primeiro; a posição gráfica do pad pode não refletir a última cena e o primeiro toque pode provocar uma mudança.
+1. Instale os quatro moves nas posições finais e confira endereços **201, 217, 233 e 249**, todos em **16 CH**.
+2. Faça backup do projeto e trabalhe em cópia identificada para o ensaio.
+3. Libere posições fixas; use luz branca em intensidade baixa para observar o feixe.
+4. Posicione um aparelho por vez e registre Pan/Tilt grosso e fino para cada destino.
+5. No gerenciador de funções, edite a cena correspondente da pasta **Calibracao**. Inclua somente Pan/Tilt dos quatro moves: canais relativos **9, 10, 11 e 12**.
+6. Não capture dimmer, cor, shutter, foco óptico, lâmpada/reset, canais 15/16 ou fumaça junto da posição.
+7. Teste o percurso e o retorno ao controle manual. Habilite apenas os destinos aprovados e identifique quem os validou.
+8. Salve a versão aprovada, atualize CONTEXTO.md e este guia e incorpore a calibração ao gerador antes de qualquer regeneração futura.
 
-## Validação realizada e pendente
+| Destino | Move | Pan grosso/fino | Tilt grosso/fino | Responsável/data |
+| --- | --- | --- | --- | --- |
+| __________ | ____ | ____ / ____ | ____ / ____ | __________ |
+| __________ | ____ | ____ / ____ | ____ / ____ | __________ |
+| __________ | ____ | ____ / ____ | ____ / ____ | __________ |
+| __________ | ____ | ____ / ____ | ____ / ____ | __________ |
 
-Validado no arquivo: referências de funções, IDs de funções, isolamento dos passos internos, ciclos com estados aceso/apagado, ausência de Pan/Tilt/reset/fumaça nos ritmos, patch e saída USB preservados. O projeto passou de 276 para 452 funções e de cinco para sete páginas. A resposta física dos equipamentos e a aparência das novas páginas no aplicativo ainda precisam ser confirmadas; não foram medidas nesta alteração.
-
-Referências: [sequências no QLC+](https://docs.qlcplus.org/v5/function-manager/chaser-editor), [API de scripts](https://docs.qlcplus.org/v5/function-manager/script-editor), [editor de cenas](https://docs.qlcplus.org/v5/function-manager/scene-editor).
-
-## Correção da abertura do arquivo
-
-O gravador da atualização havia removido `<!DOCTYPE Workspace>`, exigido pelo leitor do QLC+. A declaração foi restaurada e o script de gravação corrigido para preservá-la. XML, DOCTYPE, 452 funções e 24 aparelhos foram conferidos após a correção.
+Repita a ficha para cada destino. Se a instalação de um move mudar, sua calibração precisa ser refeita.

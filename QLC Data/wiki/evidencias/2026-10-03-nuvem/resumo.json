@@ -1,0 +1,30 @@
+{
+  "data_local": "2026-10-03",
+  "timezone": "America/Sao_Paulo",
+  "engine": "QLC+ 5.2.2",
+  "Qt": "6.8.2",
+  "physicalOutput": false,
+  "profiles_xsd": 5,
+  "fixtures": 24,
+  "occupied_channels": 260,
+  "last_address": 376,
+  "pages": [
+    "CULTO",
+    "PAR LED",
+    "OUTRAS LUZES",
+    "MOVIMENTO"
+  ],
+  "installation_repeated": true,
+  "full_suite_passed": false,
+  "transition_diagnostic": {
+    "passed": 12,
+    "groups": [
+      "COB",
+      "MOVES"
+    ],
+    "repetitions_per_group": 6,
+    "scope": "PISCA RAPIDO -> PULSO SUAVE; cor do PAR 01 preservada"
+  },
+  "physical_validation": "não executada",
+  "cause_of_full_suite_failure": "não estabelecida"
+}

@@ -1,42 +1,46 @@
-# Iluminação da igreja — QLC+ 5.2.2
+# Iluminação IEVVA — wiki e manual da equipe
 
-**Projeto de operação:** [infraestrutura-24-aparelhos-centralizado.qxw](infraestrutura-24-aparelhos-centralizado.qxw).
+**QLC+ 5.2.2 · Revisão de 03/10/2026**
 
-**Guia atual:** [Console reconstruída: abrir, operar e testar](wiki/11-console-nativa.md). Atualizado em 03/10/2026. Este guia substitui as instruções de operação das consoles anteriores.
+Arquivo vigente: [infraestrutura-24-aparelhos-centralizado.qxw](infraestrutura-24-aparelhos-centralizado.qxw). A console usa **CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO**. São 24 equipamentos cadastrados, dos quais 22 são luzes e duas máquinas de fumaça sem emissão na console.
 
-A console tem quatro páginas:
+## Para imprimir
 
-| Página | Uso |
-| --- | --- |
-| CULTO | Oito cenas, seis ritmos gerais e intensidade geral |
-| PAR LED | Cores independentes dos dez PARs, níveis individuais e nível do grupo |
-| OUTRAS LUZES | COBs, estrobos e moves: cores, níveis e ritmos por grupo |
-| MOVIMENTO | Quatro pads Pan/Tilt, centralização e focos reservados para calibração |
+- [Manual completo em PDF A4](wiki/impressao/manual-voluntarios-ievva.pdf): operação, treinamento, consulta rápida e anexos técnicos.
+- [Consulta rápida em PDF A4](wiki/impressao/consulta-rapida-ievva.pdf): uma folha para ficar junto à mesa.
+- [Manual em HTML](wiki/impressao/manual-voluntarios-ievva.html): leitura no navegador e impressão.
 
-Os faders de intensidade são controles nativos do QLC+. Os ritmos multiplicam somente o dimmer, sem trocar a cor da cena. A seleção de um PAR interfere somente naquele aparelho. Um ritmo funciona por vez; outro ritmo substitui o anterior.
+O manual é uma revisão para treinamento. O responsável deve conferir o ensaio e preencher as liberações locais antes da distribuição como procedimento aprovado. **Ritmos aguardam investigação e liberação técnica; focos aguardam calibração física.**
 
-Foram preservados os 24 equipamentos, perfis específicos, endereços, configuração DMX USB e distribuição do monitor. São 22 aparelhos de luz e duas máquinas de fumaça; a console não dispara fumaça. Universo 1, 260 canais ocupados, último endereço 376.
+## Leitura dos voluntários
 
-## Antes de abrir
+| Ordem | Guia | Objetivo |
+| --- | --- | --- |
+| 1 | [Metodologia](wiki/10-operacao-revisada.md) | Entender cena, intensidade, ritmo e posição |
+| 2 | [Preparação](wiki/01-preparacao.md) | Abrir o projeto e conferir a mesa |
+| 3 | [Operação do culto](wiki/05-operacao-culto.md) | Acompanhar o roteiro e encerrar |
+| 4 | [Cores e intensidade](wiki/02-operacao.md) | Ajustar aparelhos e grupos |
+| 5 | [Ritmos: ensaio e liberação](wiki/06-sincronizacao-efeitos.md) | Conhecer o funcionamento previsto e a pendência |
+| 6 | [Movimento e focos](wiki/09-ritmos-focos.md) | Usar pads com orientação e reconhecer focos pendentes |
+| 7 | [Treinamento](wiki/08-console-avancada.md) | Praticar e registrar a liberação |
+| 8 | [Consulta rápida](wiki/11-console-nativa.md) | Consultar junto da mesa |
 
-Feche o projeto antigo **sem salvar a cópia em memória sobre este arquivo** e abra o projeto acima. Na Virtual Console, entre no modo de operação, deixe BLACKOUT desligado e GERAL em 100%. Escolha LOUVOR para o primeiro teste.
+## Referência do responsável técnico
 
-## Referências do projeto
+- [Mapa DMX e instalação](wiki/03-equipamentos-dmx.md).
+- [Validação, manutenção e controle de versões](wiki/04-validacao-manutencao.md).
+- [Fontes e limites dos perfis](wiki/07-fontes-infra-real.md).
+- [Estado e pendências](../CONTEXTO.md).
+- [Guias históricos](wiki/historico/README.md), preservados para consulta técnica.
 
-- [Guia atual de operação e diagnóstico](wiki/11-console-nativa.md)
-- [Equipamentos e endereços](wiki/03-equipamentos-dmx.md)
-- [Fontes reais e limitações dos perfis](wiki/07-fontes-infra-real.md)
-- [Resultado dos testes no motor QLC+](wiki/validacao-console-nativa.json)
-- [Testes adicionais de movimento e geral](wiki/validacao-movimento-nativo.json)
+Os cinco perfis vigentes estão em `perfis-orcamento/*.qxf`. Os nomes dos arquivos de capítulo foram mantidos para preservar referências existentes; seus conteúdos agora descrevem a metodologia vigente.
 
-Os testes executaram uma instância real do QLC+ 5.2.2, com saídas físicas removidas da cópia de teste. Validaram os valores DMX calculados pelo software e os controles da console. Não substituem a observação dos equipamentos na igreja. As quatro páginas também foram inspecionadas na interface Web do próprio QLC+.
+## Estado da validação
 
-## Arquivos
+Na nuvem, passaram os perfis no esquema oficial, o patch sem sobreposição, o carregamento do motor/interface Web, as quatro páginas e os testes de movimento/geral. A bateria completa falhou em duas execuções por alteração inesperada de cor de um PAR durante PULSO SUAVE de outros grupos. Ensaios isolados passaram; a causa continua aberta. Consulte [evidências recentes](wiki/04-validacao-manutencao.md).
 
-- `perfis-orcamento/*.qxf`: perfis específicos derivados dos materiais recebidos; o nome histórico da pasta foi mantido.
-- `wiki/11-console-nativa.md`: orientação atual.
-- Guias 01, 02, 04, 05, 06, 08, 09 e 10: registros históricos, não instruções para a console atual.
-- Scripts antigos de migração e testes simulados: históricos. Não execute sobre o projeto atual.
-- `wiki/reconstruir-console.py`: gerador da nova console; uso técnico, não necessário para operar. Regenerar substitui cenas e controles, portanto exige incorporar antes qualquer calibração futura ao gerador.
+Os relatórios anteriores permanecem preservados. A documentação não representa aprovação física dos equipamentos. Até a liberação dos ritmos, a rotina recomendada aos voluntários usa cenas estáticas. Nenhum controle, perfil ou saída do arquivo de operação foi alterado nesta revisão editorial.
 
-Mantenha um único arquivo de operação. As cópias usadas em ensaio ficam fora da pasta de operação e não possuem saída USB.
+## Atualizar o material impresso
+
+Instale Pandoc e o pacote Python WeasyPrint (`python3 -m pip install weasyprint`; bibliotecas nativas Pango são necessárias). Na raiz do repositório, execute `python3 'QLC Data/wiki/gerar-manual.py'`. A ferramenta usa Pandoc e WeasyPrint, gera PDF/HTML em `wiki/impressao/` e mantém as páginas Markdown como fonte. Confira a diagramação e a data antes de imprimir. Não imprima `wiki/historico/` como instrução vigente.

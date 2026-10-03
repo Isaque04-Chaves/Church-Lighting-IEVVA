@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-03T21:21:40.742Z",
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "checks": [
+    "22 faders individuais: 0 -> 157, sem bloqueio",
+    "4 submasters: escala somente dimmers do proprio grupo",
+    "8 cenas preservam todos os faders",
+    "PAR 01 troca cor/apaga sem cor residual e sem alterar PAR 02",
+    "MOVES:PULSO SUAVE",
+    "TODOS:PISCA LENTO",
+    "TODOS:PISCA RAPIDO",
+    "Trocar cena durante ritmo conserva ritmo e aplica nova cor",
+    "APAGAR LUZES encerra efeitos, zera emissores e fecha shutters",
+    "Centralizar os quatro: Pan/Tilt 16 bits corretos"
+  ],
+  "success": true
+}

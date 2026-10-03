@@ -1,71 +1,61 @@
-> **Registro histórico.** Esta console foi substituída. Para operar o projeto atual, consulte [Console reconstruída](11-console-nativa.md). Não aplique os scripts de migração antigos.
+# Operação durante o culto
 
-> **Revisão atual:** consulte [10-operacao-revisada.md](10-operacao-revisada.md). As instruções antigas de exclusividade, paletas, tempos e efeitos que trocam cores foram substituídas. A calibração física dos focos continua necessária.
+[Índice](../README.md) · [Preparação](01-preparacao.md) · [Controles](02-operacao.md)
 
-# Operação do culto — guia rápido
+## Rotina recomendada
 
-[Início](../README.md) · [Preparação](01-preparacao.md) · [Console avançada](08-console-avancada.md)
+1. Prepare o arquivo e realize o ensaio antes do culto.
+2. Abra **CULTO** e selecione a cena prevista para o momento.
+3. Observe a iluminação e ajuste GERAL gradualmente.
+4. Se necessário, ajuste o aparelho ou grupo em PAR LED ou OUTRAS LUZES.
+5. Ao mudar de momento, selecione a próxima cena combinada.
+6. No encerramento, use APAGAR LUZES no momento autorizado e faça a passagem ao responsável.
 
-Após o upgrade, CONTROLES DETALHADOS passou a se chamar GRUPOS DE LUZ. Movimento e efeitos têm páginas próprias. A página do culto ganhou CENTRALIZAR MOVES e LIBERAR PADS; veja o guia avançado antes de usar.
+As cenas são pontos de partida. Elas não substituem a observação do altar, dos participantes e da montagem real.
 
-## Comece por esta página
+## Oito escolhas da página CULTO
 
-1. Abra o projeto principal no QLC+ e maximize a janela.
-2. Abra **Virtual Console → OPERAÇÃO DO CULTO**.
-3. Confira se o blackout está desligado e a intensidade geral está no nível desejado.
-4. Clique no momento correspondente. Aguarde a transição.
+Os nomes abaixo são os rótulos da console, por isso aparecem sem acentos.
 
-O projeto abre nesta página. Os níveis abaixo são escolhas iniciais para ensaio, ainda sem avaliação de brilho no palco. As porcentagens são valores planejados do canal Intensidade, não uma medição de luz.
+| Botão | Intenção da cena |
+| --- | --- |
+| RECEPCAO | Tons quentes e COBs suaves para acolhida |
+| LOUVOR | PARs em azul/roxo, frente quente, estrobos azuis suaves e moves brancos |
+| PREGACAO | COBs quentes, PARs discretos, estrobos e moves apagados |
+| ORACAO | Roxo discreto e frente quente suave |
+| AVISOS | Frente clara e fundo quente |
+| ENCERRAMENTO | Verde/azul nos PARs e frente suave |
+| LUZ BRANCA | Base branca para conferência |
+| APAGAR LUZES | Apaga emissores, fecha shutters dos moves e encerra ritmos |
 
-![Página Operação do culto — registro anterior à migração](operacao-culto.png)
+Escolher uma cena reaplica as cores dos aparelhos; mantém as barras de intensidade e a direção dos moves. O botão da cena é um comando e não precisa permanecer destacado para a luz continuar.
 
-## Cenas preparadas
+## Ajustar sem perder o controle
 
-| Botão | PAR LED | COB | Estrobos | Moves — luz |
-| --- | --- | --- | --- | --- |
-| RECEPÇÃO | Branco 40% | Neutro 45% | Apagados | Branco 10% |
-| LOUVOR | Azul 65% | Neutro 60% | Turquesa 15% | Branco 45% |
-| PREGAÇÃO | Branco 35% | Branco 80% | Apagados | Apagados |
-| ORAÇÃO | Roxo 20% | Neutro 30% | Apagados | Branco 10% |
-| AVISOS | Branco 45% | Branco 70% | Apagados | Apagados |
-| ENCERRAMENTO | Âmbar 45% | Neutro 50% | Apagados | Branco 15% |
-| LUZ BRANCA | Branco 60% | Branco 60% | Branco 30% | Branco 30% |
-| APAGAR | Zero | Zero | Zero | Zero |
+**Ajuste do conjunto:** use a barra NIVEL do quadro GERAL, em CULTO.
 
-Escolher um momento interrompe qualquer efeito de piscar em execução. A sincronização Pan/Tilt, se ativada, continua.
+**Ajuste de um PAR:** vá a PAR LED, localize o número do aparelho e mova sua barra. Para trocar a cor, use o cartão do mesmo número.
 
-Cada botão aplica os quatro grupos simultaneamente. Escolher outro momento encerra o conjunto anterior. Clicar novamente no botão ativo desliga aquele conjunto, pois os botões são do tipo alternar.
+**Ajuste de outro grupo:** vá a OUTRAS LUZES e localize COB, ESTROBOS ou MOVES. Ajuste o aparelho numerado ou a barra GRUPO.
 
-Nenhum desses botões altera Pan/Tilt ou aciona fumaça. Nesta página não há flashes. Eles estão disponíveis em CONTROLES DETALHADOS. Os moves usam branco enquanto as faixas da roda de cores não forem conhecidas; os COB usam mistura de branco quente/frio.
+Depois de uma alteração individual de cor, selecionar outra cena de culto volta a definir as cores de todos. Se você quiser manter um ajuste de cor específico, refaça-o após a troca de cena.
 
-## Ajustes durante o culto
+## Parar efeitos, apagar ou suspender
 
-- **INTENSIDADE GERAL:** ajusta o nível de todas as luzes; está disponível nas duas páginas e representa o mesmo controle global.
-- **TRANSIÇÃO DO CULTO:** define a subida/descida das cenas desta página. Valor inicial: **3 s**. Faixa: **0,1 a 59 s**. Ajuste o campo de segundos; o campo de milissegundos permite frações.
-- **APAGAR:** zera a intensidade dos quatro grupos, usando o tempo de transição, sem mudar Pan/Tilt nem enviar reset.
-- **BLACKOUT:** bloqueia a intensidade imediatamente. Clique novamente para liberar. A cena permanece em execução; não é um comando de parada dos motores.
-- **PARAR CENAS:** encerra as funções. Os controles manuais Pan/Tilt continuam disponíveis.
+| Controle | Resultado e uso |
+| --- | --- |
+| PARAR EFEITOS | Encerra o ritmo; foi desenhado para recuperar a luz contínua com os níveis definidos |
+| APAGAR LUZES | Encerra ritmos e apaga a iluminação; mantém a posição das barras para a próxima cena |
+| BLACKOUT | Suspende o brilho; ao liberar, a iluminação vigente pode voltar imediatamente |
 
-O tempo da página do culto é independente do controle TRANSIÇÃO da página detalhada. Mudanças são aplicadas automaticamente; para guardar valores escolhidos, salve o projeto.
+BLACKOUT não desliga eletricamente os aparelhos e não garante parada de movimento. O botão de parada global do QLC+ também não substitui APAGAR LUZES: as barras de canal têm controle próprio.
 
-## Alternar entre as páginas
+## Se algo sair do esperado
 
-Trocar para **CONTROLES DETALHADOS** não interrompe a cena do culto.
+Reduza o brilho ou use BLACKOUT se precisar suspender a luz; avise o responsável e confira a [consulta rápida](11-console-nativa.md). Não tente corrigir a situação alterando endereços, perfis ou canais técnicos durante o culto.
 
-- Escolher uma cor manual substitui apenas a parte daquele grupo; os demais continuam com o momento selecionado.
-- O botão do momento pode permanecer ativo após um ajuste manual, indicando o conjunto de base. Ele não garante que todos os grupos ainda estejam nos valores originais.
-- Para restaurar o momento completo, desative e reative seu botão, ou selecione outro momento e depois volte ao desejado.
-- O controle NÍVEL da página detalhada atua nas funções iniciadas pelos botões manuais daquele grupo. Para uma cena completa do culto, use INTENSIDADE GERAL.
-- Pan/Tilt permanece na posição escolhida, mesmo quando outra cena de luz é selecionada.
+Se uma cor mudar inesperadamente ao usar um ritmo, pressione PARAR EFEITOS, selecione novamente a cena desejada e confira a resposta. Se ela não se recuperar, mantenha a luz suspensa e peça ajuda. Registre o padrão e a sequência de botões usados. **Nesta revisão, os ritmos devem ser ensaiados e liberados pela equipe técnica.**
 
-## Ensaio da equipe
+## Encerrar a operação
 
-Antes de operar com aparelhos físicos, ensaie a sequência:
-
-**Recepção → Louvor → Pregação → Oração → Avisos → Encerramento → Apagar**.
-
-A pessoa que vai operar deve conseguir identificar o botão ativo, mudar o tempo, ajustar a intensidade geral, liberar o blackout e voltar à página principal sem interromper a cena.
-
-## Quando os aparelhos chegarem
-
-Ajuste os níveis por momento após observar o palco e a imagem das câmeras. Confira a tabela real DMX e calibre as posições dos moves antes de usar o conjunto no culto. O guia não substitui a validação física.
+No momento combinado, selecione APAGAR LUZES e confirme a resposta dos aparelhos. Anote qualquer problema. Salve mudanças permanentes somente com orientação do responsável; ajustes temporários de um culto não precisam virar os padrões do projeto. O desligamento do computador e dos equipamentos segue a rotina técnica local.

@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-03T21:19:20.530Z",
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "checks": [
+    "22 faders individuais: 0 -> 157, sem bloqueio",
+    "4 submasters: escala somente dimmers do proprio grupo",
+    "8 cenas preservam todos os faders",
+    "PAR 01 troca cor/apaga sem cor residual e sem alterar PAR 02",
+    "PAR:PISCA LENTO",
+    "PAR:PISCA RAPIDO",
+    "PAR:PULSO SUAVE",
+    "PAR:ALTERNADO",
+    "PAR:DUPLO FLASH",
+    "PAR:VARREDURA",
+    "COB:PISCA LENTO",
+    "COB:PISCA RAPIDO",
+    "COB:PULSO SUAVE",
+    "COB:ALTERNADO",
+    "COB:DUPLO FLASH",
+    "COB:VARREDURA",
+    "ESTROBOS:PISCA LENTO",
+    "ESTROBOS:PISCA RAPIDO",
+    "ESTROBOS:PULSO SUAVE",
+    "ESTROBOS:ALTERNADO",
+    "ESTROBOS:DUPLO FLASH",
+    "ESTROBOS:VARREDURA",
+    "MOVES:PISCA LENTO",
+    "MOVES:PISCA RAPIDO"
+  ],
+  "success": false,
+  "error": "AssertionError [ERR_ASSERTION]: MOVES:PULSO SUAVE: canal 4\n\n255 !== 0\n\n    at sameOptics (/workspace/.cloud-setup/test/validar-console-nativa.cjs:17:79)\n    at ws.onopen (/workspace/.cloud-setup/test/validar-console-nativa.cjs:37:54)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+}
