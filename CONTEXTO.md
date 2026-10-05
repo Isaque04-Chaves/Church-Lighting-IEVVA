@@ -53,3 +53,7 @@ Evidências recentes foram copiadas para QLC Data/wiki/evidencias/2026-10-03-nuv
 ## Regra de continuidade
 
 Atualize este documento ao terminar uma alteração, distinguindo fonte documental, teste no motor, simulação e ensaio físico. Não declare calibração, treinamento ou teste físico concluído sem confirmação do operador. O gerador da console substitui cenas/controles; preserve alterações manuais e calibrações antes de usá-lo.
+
+## Centralização do plano 2D — 05/10/2026
+
+As posições X/Z dos 24 ícones foram deslocadas em −150 mm, compensando metade dos ícones de 300 × 300 mm: o QLC+ ancora os ícones pelo canto superior esquerdo. O conjunto permanece com as mesmas linhas, ordem e espaçamento, agora com margens simétricas na grade de 5 × 3 m. Trata-se somente do desenho do monitor; não representa levantamento físico nem altera DMX, movimentos, funções, console ou USB. Comparação XML confirmou mudanças apenas em XPos/ZPos dos FxItem. Perfis passaram pelo XSD e patch manteve 24 aparelhos/260 canais sem sobreposição. Captura real do plano 2D no QLC+ 5.2.2, numa cópia sem Input/Output, confirmou o alinhamento; as quatro margens do conjunto são de 250 mm. Não foram executadas novas baterias funcionais ou ensaios físicos. Após apresentação da captura para conferência, o usuário autorizou o commit da centralização.

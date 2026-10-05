@@ -321,30 +321,30 @@
       <ValueStyle>0</ValueStyle>
       <Grid Width="5" Height="3" Depth="3" Units="0" POV="1" />
       <StageItem>0</StageItem>
-      <FxItem ID="0" XPos="400" YPos="1000" ZPos="400" />
-      <FxItem ID="1" XPos="866.667" YPos="1000" ZPos="400" />
-      <FxItem ID="2" XPos="1333.33" YPos="1000" ZPos="400" />
-      <FxItem ID="3" XPos="1800" YPos="1000" ZPos="400" />
-      <FxItem ID="4" XPos="2266.67" YPos="1000" ZPos="400" />
-      <FxItem ID="5" XPos="2733.33" YPos="1000" ZPos="400" />
-      <FxItem ID="6" XPos="3200" YPos="1000" ZPos="400" />
-      <FxItem ID="7" XPos="3666.67" YPos="1000" ZPos="400" />
-      <FxItem ID="8" XPos="4133.33" YPos="1000" ZPos="400" />
-      <FxItem ID="9" XPos="4600" YPos="1000" ZPos="400" />
-      <FxItem ID="10" XPos="400" YPos="1000" ZPos="1133.33" />
-      <FxItem ID="11" XPos="1800" YPos="1000" ZPos="1133.33" />
-      <FxItem ID="12" XPos="400" YPos="1000" ZPos="2600" />
-      <FxItem ID="13" XPos="1800" YPos="1000" ZPos="2600" />
-      <FxItem ID="14" XPos="3200" YPos="1000" ZPos="2600" />
-      <FxItem ID="15" XPos="4600" YPos="1000" ZPos="2600" />
-      <FxItem ID="16" XPos="1240" YPos="1000" ZPos="1866.67" />
-      <FxItem ID="17" XPos="2080" YPos="1000" ZPos="1866.67" />
-      <FxItem ID="18" XPos="2920" YPos="1000" ZPos="1866.67" />
-      <FxItem ID="19" XPos="3760" YPos="1000" ZPos="1866.67" />
-      <FxItem ID="20" XPos="400" YPos="1000" ZPos="1866.67" />
-      <FxItem ID="21" XPos="4600" YPos="1000" ZPos="1866.67" />
-      <FxItem ID="22" XPos="3200" YPos="1000" ZPos="1133.33" />
-      <FxItem ID="23" XPos="4600" YPos="1000" ZPos="1133.33" />
+      <FxItem ID="0" XPos="250" YPos="1000" ZPos="250" />
+      <FxItem ID="1" XPos="716.667" YPos="1000" ZPos="250" />
+      <FxItem ID="2" XPos="1183.33" YPos="1000" ZPos="250" />
+      <FxItem ID="3" XPos="1650" YPos="1000" ZPos="250" />
+      <FxItem ID="4" XPos="2116.67" YPos="1000" ZPos="250" />
+      <FxItem ID="5" XPos="2583.33" YPos="1000" ZPos="250" />
+      <FxItem ID="6" XPos="3050" YPos="1000" ZPos="250" />
+      <FxItem ID="7" XPos="3516.67" YPos="1000" ZPos="250" />
+      <FxItem ID="8" XPos="3983.33" YPos="1000" ZPos="250" />
+      <FxItem ID="9" XPos="4450" YPos="1000" ZPos="250" />
+      <FxItem ID="10" XPos="250" YPos="1000" ZPos="983.33" />
+      <FxItem ID="11" XPos="1650" YPos="1000" ZPos="983.33" />
+      <FxItem ID="12" XPos="250" YPos="1000" ZPos="2450" />
+      <FxItem ID="13" XPos="1650" YPos="1000" ZPos="2450" />
+      <FxItem ID="14" XPos="3050" YPos="1000" ZPos="2450" />
+      <FxItem ID="15" XPos="4450" YPos="1000" ZPos="2450" />
+      <FxItem ID="16" XPos="1090" YPos="1000" ZPos="1716.67" />
+      <FxItem ID="17" XPos="1930" YPos="1000" ZPos="1716.67" />
+      <FxItem ID="18" XPos="2770" YPos="1000" ZPos="1716.67" />
+      <FxItem ID="19" XPos="3610" YPos="1000" ZPos="1716.67" />
+      <FxItem ID="20" XPos="250" YPos="1000" ZPos="1716.67" />
+      <FxItem ID="21" XPos="4450" YPos="1000" ZPos="1716.67" />
+      <FxItem ID="22" XPos="3050" YPos="1000" ZPos="983.33" />
+      <FxItem ID="23" XPos="4450" YPos="1000" ZPos="983.33" />
     </Monitor>
     <Function ID="0" Name="PAR LED 01 / BRANCO" Type="Scene" Path="Cores/PAR">
       <Speed FadeIn="250" FadeOut="0" Duration="0" />
