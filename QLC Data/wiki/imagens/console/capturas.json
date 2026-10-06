@@ -4,18 +4,23 @@
   "interface": "nativa, modo de operação/kiosk",
   "platform": "Linux",
   "capture_size": [
-    1212,
-    724
+    1920,
+    1080
   ],
-  "source_sha256": "085dbe81fac9a5351ebf110939cb5de249c9e3ecf50e0ec5c8042e6811faa2c7",
-  "test_copy_sha256": "c745d2b837ab834236e5517b0bb4017b8b2f9f6d7848b3dbfd25bff72a43ae27",
+  "source_sha256": "0d39348c5e70c77c361029f7674c52f9b5d0286c67ffcb2af5bc65517b3fcab0",
+  "test_copy_sha256": "6f749b41d2f9bac8f4a7411f662963229fd92345e1b2940946944fa234619447",
   "physicalOutput": false,
   "screens": {
-    "par-led.png": "7d653d7d069ed540eeefd3760ca3d6308e9aa7f202f232fd9fa8d4d4d9115a06",
-    "outras-luzes.png": "091386aadd7f26f10a5eec3220fb3b316f6a8f4eda05bbf3d29ed8b0fb7f5de3",
-    "movimento.png": "e80bc1cbe8c389242ddfa1f26419e21e6ca49668a49c359727667ea74c811d11",
-    "culto.png": "dfd9ca5482b132bb4dcc3693f77648510b89c767d12995fc8b725ca66700d874"
+    "culto.png": "687469016acbcb1bc19d6f9e8e8673855f820c9e85c881808e2a3761b912458d",
+    "movimento.png": "b82d6c19d014d26f6febbc7901f00e89b4280dc7829cf3ca01ae7acf1efe92b7",
+    "outras-luzes.png": "417adda7f7eac7b2e1100f3dbc14001dc4c0705cd090ae50c03f10153eafb580",
+    "par-led.png": "126b1c0680aa0d51d784c8549e42c324782c281cfae0cb622a75c0458125b5c0"
   },
   "image_processing": "captura direta da região da janela; sem redesenho ou anotações",
-  "functional_test": "não executado nesta revisão; captura visual somente"
+  "functional_test": "Capturas sem Input/Output. Testes funcionais separados em wiki/evidencias/2026-10-06-console-web/.",
+  "at": "2026-10-06T01:16:24.535062+00:00",
+  "console_area": [
+    1888,
+    1040
+  ]
 }

@@ -12,6 +12,8 @@
 4. Confira os níveis de brilho com o responsável. Ao liberar BLACKOUT, a luz pode voltar imediatamente.
 5. Escolha a cena combinada para o início do culto e observe os aparelhos.
 
+Use o atalho em tela inteira preparado pelo responsável para a tela Full HD da mesa.
+
 Não salve uma sessão antiga sobre o arquivo vigente. Se a tela estiver diferente dos prints deste guia, peça ajuda antes de operar.
 
 ## Onde encontrar cada controle

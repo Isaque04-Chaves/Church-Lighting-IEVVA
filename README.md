@@ -6,9 +6,10 @@ Projeto de iluminação em QLC+ 5.2.2, com console, perfis, documentação e ref
 - [Guia ilustrado dos operadores — PDF A4](QLC%20Data/wiki/impressao/manual-voluntarios-ievva.pdf).
 - [Consulta rápida — PDF A4](QLC%20Data/wiki/impressao/consulta-rapida-ievva.pdf).
 - [Projeto de operação](QLC%20Data/infraestrutura-24-aparelhos-centralizado.qxw).
+- [Controle pelo celular](QLC%20Data/controle-web/README.md).
 - [Estado e pendências](CONTEXTO.md).
 
-A console vigente tem quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO. O guia dos operadores mostra as quatro telas reais com instruções curtas. **Ritmos aguardam investigação e liberação técnica; focos aguardam calibração física.** A referência técnica fica fora do material de operação.
+A console vigente tem quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO. O guia dos operadores mostra as quatro telas reais com instruções curtas. **Ritmos passaram nos testes do motor e aguardam ensaio/liberação nos aparelhos; focos aguardam calibração física.** A referência técnica fica fora do material de operação.
 
 ## Continuidade
 

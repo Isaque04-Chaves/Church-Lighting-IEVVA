@@ -1,0 +1,187 @@
+/* Adaptação de apresentação. A comunicação e os controles são os do QLC+ 5.2.2.
+ * Nenhum ID é fixado: usamos os widgets recebidos em /vc.json.
+ */
+const nativeRenderPages = renderPages;
+const nativeSetStatus = setStatus;
+const nativeSelectPage = setSelectedPage;
+let operatorCompatible = false;
+const operatorRhythmsOpen = new Map();
+const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNADO', 'DUPLO FLASH', 'VARREDURA'];
+
+function operatorConnected() {
+  return state.socket?.readyState === WebSocket.OPEN;
+}
+
+setStatus = function (connected) {
+  nativeSetStatus(connected);
+  wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
+  wsStatus.setAttribute('aria-label', wsStatus.textContent);
+  document.getElementById('connectionNotice').hidden = connected;
+  document.getElementById('connectionNotice').textContent = 'Sem conexão com a mesa. Reconectando…';
+  vcRoot.inert = !connected || !operatorCompatible;
+  const safety = document.querySelector('.operator-safety-host');
+  if (safety) safety.inert = vcRoot.inert;
+};
+
+function operatorUpdateSafety() {
+  document.querySelectorAll('.operator-safety-host > .operator-safety').forEach(el => {
+    el.hidden = Number(el.dataset.pageIndex) !== state.selectedPage;
+  });
+}
+
+setSelectedPage = function (index) {
+  nativeSelectPage(index);
+  operatorUpdateSafety();
+};
+
+function operatorContainer(parent, className, label) {
+  const el = document.createElement('section');
+  el.className = className;
+  if (label) el.setAttribute('aria-label', label);
+  parent.appendChild(el);
+  return el;
+}
+
+function operatorSort(children) {
+  return [...(children || [])].sort((a, b) => a.geometry.y - b.geometry.y || a.geometry.x - b.geometry.x);
+}
+
+function operatorEl(widget) {
+  return vcRoot.querySelector(`[data-id="${widget.id}"]`);
+}
+
+function operatorFrame(widget, className) {
+  const el = operatorEl(widget);
+  el.classList.add(className);
+  return el;
+}
+
+function operatorReflow(vcData) {
+  operatorCompatible = vcData.app?.version === '5.2.2' &&
+    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']);
+  if (!operatorCompatible) {
+    vcRoot.inert = true;
+    const safetyHost = document.querySelector('.operator-safety-host');
+    if (safetyHost) { safetyHost.inert = true; safetyHost.replaceChildren(); }
+    const notice = document.getElementById('connectionNotice');
+    notice.hidden = false;
+    notice.textContent = 'Abra o projeto IEVVA de quatro telas no QLC+ 5.2.2 para usar este controle.';
+    return;
+  }
+  let safetyHost = document.querySelector('.operator-safety-host');
+  if (!safetyHost) safetyHost = operatorContainer(document.querySelector('.topbar'), 'operator-safety-host');
+  safetyHost.replaceChildren();
+  // QLC+ serializes children from a hash: restore visual order from geometry.
+  const sortFrames = source => {
+    (source.children || []).forEach(child => {
+      if (child.children) {
+        const content = operatorEl(child)?.querySelector(':scope > .vc-frame-content');
+        if (content) operatorSort(child.children).forEach(w => content.appendChild(operatorEl(w)));
+        sortFrames(child);
+      }
+    });
+  };
+  (vcData.pages || []).forEach((page, index) => {
+    const pageEl = vcRoot.querySelector(`[data-page-index="${index}"]`);
+    const children = operatorSort(page.children);
+    sortFrames(page);
+    pageEl.classList.add('operator-page');
+    pageEl.dataset.console = page.caption;
+    const header = operatorContainer(pageEl, 'operator-heading');
+    const safety = operatorContainer(safetyHost, 'operator-safety', 'Controles gerais');
+    safety.dataset.pageIndex = index;
+    children.filter(w => w.type === 'Label').slice(0, 2).forEach(w => header.appendChild(operatorEl(w)));
+    children.filter(w => w.caption === 'PARAR EFEITOS' || w.caption === 'BLACKOUT').forEach(w => safety.appendChild(operatorEl(w)));
+    const effects = (parent, source) => {
+      const details = document.createElement('details');
+      details.className = 'operator-rhythms';
+      const key = source.filter(w => w.type === 'Button' && operatorPatterns.includes(w.caption)).map(w => w.id).join(',');
+      details.open = operatorRhythmsOpen.has(key) ? operatorRhythmsOpen.get(key) : document.documentElement.clientWidth > 700;
+      details.addEventListener('toggle', () => operatorRhythmsOpen.set(key, details.open));
+      const summary = document.createElement('summary');
+      summary.textContent = 'Ritmos · usar após liberação no local';
+      details.appendChild(summary); parent.appendChild(details);
+      const grid = operatorContainer(details, 'operator-effects', 'Ritmos — validar no local antes do uso');
+      source.filter(w => w.type === 'Button' && operatorPatterns.includes(w.caption)).forEach(w => grid.appendChild(operatorEl(w)));
+      return grid;
+    };
+    if (page.caption === 'CULTO') {
+      const body = operatorContainer(pageEl, 'operator-cult-body');
+      const scenes = operatorContainer(body, 'operator-scenes', 'Momentos do culto');
+      children.filter(w => w.type === 'Frame' && w.caption !== 'MASTER').forEach(w => scenes.appendChild(operatorFrame(w, 'operator-scene')));
+      const master = children.find(w => w.caption === 'MASTER');
+      if (master) body.appendChild(operatorFrame(master, 'operator-master'));
+      effects(pageEl, children);
+    } else if (page.caption === 'PAR LED') {
+      header.querySelectorAll('.vc-label')[1].textContent = 'Escolha a cor e ajuste o nível no cartão do PAR. O grupo fica ao final.';
+      effects(pageEl, children);
+      const cards = operatorContainer(pageEl, 'operator-pars', 'PARs individuais');
+      const levels = children.find(w => w.caption === 'NIVEIS PAR');
+      const sliders = (levels?.children || []).filter(w => w.type === 'Slider');
+      children.filter(w => w.typeId === 5).forEach(w => {
+        const card = operatorFrame(w, 'operator-par');
+        cards.appendChild(card);
+        const number = Number(w.caption.replace(/\D/g, ''));
+        const slider = sliders.find(s => s.caption === `PAR ${String(number).padStart(2, '0')}`);
+        if (slider) card.appendChild(operatorEl(slider));
+      });
+      const group = sliders.find(w => w.caption === 'TODOS OS PAR');
+      if (group) {
+        const bar = operatorContainer(pageEl, 'operator-group-bar', 'Nível de todos os PARs');
+        bar.appendChild(operatorEl(group));
+      }
+      if (levels) operatorEl(levels).remove();
+    } else if (page.caption === 'OUTRAS LUZES') {
+      const panels = operatorContainer(pageEl, 'operator-panels');
+      children.filter(w => w.type === 'Frame').forEach(w => {
+        const panel = operatorFrame(w, 'operator-panel'); panels.appendChild(panel);
+        effects(panel.querySelector(':scope > .vc-frame-content'), operatorSort(w.children));
+      });
+    } else if (page.caption === 'MOVIMENTO') {
+      const moves = operatorContainer(pageEl, 'operator-moves', 'Direção dos moves');
+      children.filter(w => w.type === 'Frame' && w.caption.startsWith('MOVE ')).forEach((w, i) => {
+        const card = operatorFrame(w, 'operator-move'); moves.appendChild(card);
+        const home = children.find(c => c.caption === `CENTRALIZAR ${String(i + 1).padStart(2, '0')}`);
+        if (home) card.appendChild(operatorEl(home));
+      });
+      const actions = operatorContainer(pageEl, 'operator-move-actions');
+      children.filter(w => w.caption === 'CENTRALIZAR OS QUATRO' || w.caption.startsWith('CONTROLE MANUAL')).forEach(w => actions.appendChild(operatorEl(w)));
+      const focus = children.find(w => w.caption === 'FOCOS - CALIBRAR');
+      if (focus) {
+        const el = operatorFrame(focus, 'operator-focus');
+        el.inert = true;
+        pageEl.appendChild(el);
+      }
+    }
+    // These buttons exist only to preserve SoloFrame exclusivity; never expose them.
+    pageEl.querySelectorAll('.vc-widget').forEach(el => {
+      const w = state.widgets[el.dataset.id]?.data;
+      if (w && (w.geometry.x < 0 || w.geometry.y < 0)) el.hidden = true;
+    });
+    // Hide decorative copy that does not participate in the new layout.
+    [...pageEl.children].filter(el => el.classList.contains('vc-widget')).forEach(el => {
+      if (el.classList.contains('vc-label')) el.hidden = true;
+    });
+  });
+  document.querySelectorAll('.vc-button').forEach(el => {
+    el.setAttribute('role', 'button'); el.tabIndex = 0;
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.addEventListener('keydown', ev => {
+      if ((ev.key === 'Enter' || ev.key === ' ') && operatorConnected()) { ev.preventDefault(); el.click(); }
+    });
+  });
+  vcRoot.querySelectorAll('.vc-slider').forEach(el => {
+    const w = state.widgets[el.dataset.id];
+    const input = el.querySelector('input[type="range"]');
+    if (input) input.setAttribute('aria-label', w?.data?.caption || 'Nível');
+  });
+  vcRoot.inert = !operatorConnected();
+  safetyHost.inert = vcRoot.inert;
+  operatorUpdateSafety();
+  document.querySelector('.brand-title').textContent = 'Iluminação IEVVA';
+}
+
+renderPages = function (vcData) {
+  nativeRenderPages(vcData);
+  operatorReflow(vcData);
+};

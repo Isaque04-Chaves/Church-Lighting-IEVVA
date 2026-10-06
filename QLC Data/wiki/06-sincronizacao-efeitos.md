@@ -2,7 +2,7 @@
 
 [Guia dos operadores](../README.md)
 
-**Não use ritmos no culto até a liberação do responsável.** Há uma mudança inesperada de cor em investigação.
+**Não use ritmos no culto até a liberação do responsável.** Os padrões passaram no motor QLC+, mas ainda precisam de ensaio nos aparelhos.
 
 Se um ritmo estiver ligado, pressione **PARAR EFEITOS**. Escolha novamente a cena desejada e confira a luz. Se não recuperar o resultado esperado, use BLACKOUT e peça ajuda.
 

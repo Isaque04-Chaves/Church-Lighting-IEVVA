@@ -2,7 +2,7 @@
 
 [Início](../../README.md) · [Mapa DMX](03-equipamentos-dmx.md)
 
-Atualização: **03/10/2026**. Os cinco perfis ativos foram derivados das fontes recebidas. Um perfil convertido de um arquivo fornecido pela equipe não é automaticamente um perfil oficial do fabricante. Este é um anexo para o responsável técnico; a operação dos voluntários está nos capítulos de preparação e culto.
+Atualização: **05/10/2026**. Os cinco perfis ativos foram derivados das fontes recebidas. Um perfil convertido de um arquivo fornecido pela equipe não é automaticamente um perfil oficial do fabricante. Este é um anexo para o responsável técnico; a operação dos voluntários está nos capítulos de preparação e culto.
 
 ## Evidências utilizadas
 
@@ -31,7 +31,7 @@ Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../../Inf
 - COB: neutro, quente, frio e misturas. O botão NEUTRO usa 190 nos quatro emissores como ponto inicial, não uma temperatura de cor medida.
 - Moves: cenas em branco e níveis de intensidade. Não foi atribuída uma cor a um valor desconhecido da roda. Branco usa posição 0 da roda, shutter 255 e gobo 0 conforme referências de localização do perfil; validar no aparelho.
 - Pan/Tilt reconhecidos como 16 bits. A console atual oferece quatro pads independentes, centralização e focos reservados para calibração; a sincronização automática anterior foi removida.
-- Os seis ritmos foram desenhados para variar somente o dimmer do grupo e conservar as cores escolhidas. A bateria recente na nuvem detectou divergência intermitente de cor; a validação completa e a liberação de uso estão pendentes. Veja [validação](04-validacao-manutencao.md).
+- Os seis ritmos foram desenhados para variar somente o dimmer do grupo e conservar as cores escolhidas. A API usada inicialmente nos testes retornava quadros intermediários. Duas baterias completas passaram medindo quadros finais no loopback; a liberação nos aparelhos continua pendente. Veja [validação](04-validacao-manutencao.md).
 - Efeitos e programas internos ficam em zero nas cenas comuns. As cenas de operação não escrevem em reset/lâmpada, CH15/16 ou fumaça. O foco dos moves fica em zero, como no perfil recebido, até calibração.
 - Layout 2D representa barras 1A/1B/2/3, mantendo espaçamento simétrico. Não é uma medição de instalação.
 
@@ -49,4 +49,4 @@ Os perfis são `.qxf`, com canais semânticos e modos numerados a partir de zero
 
 ## Pendência de comportamento no motor
 
-A preservação de cor durante todas as combinações e trocas de ritmos não foi confirmada pela bateria completa recente. Houve falhas em PULSO SUAVE de COB e MOVES com alteração no azul do PAR 01. Ensaios isolados passaram; a causa permanece aberta. Mantenha o uso de ritmos em ensaio até investigação e liberação local. Esta pendência é separada da falta de tabelas de canais dos fabricantes.
+Os 30 padrões passaram em duas baterias completas no motor oficial, medindo quadros finais no loopback. As falhas anteriores vieram da leitura intermediária da API; veja o diagnóstico na página de validação. Isso cobre os cenários automatizados, sem confirmar todas as sequências possíveis ou uso prolongado nos aparelhos. Mantenha o uso de ritmos em ensaio até a liberação local. Esta pendência é separada da falta de tabelas de canais dos fabricantes.

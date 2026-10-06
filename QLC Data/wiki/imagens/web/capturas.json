@@ -1,0 +1,18 @@
+{
+  "engine": "QLC+ 5.2.2",
+  "browser": "Chromium",
+  "physicalOutput": false,
+  "capture": "captura real da página/viewport, sem edição",
+  "source_sha256": "0d39348c5e70c77c361029f7674c52f9b5d0286c67ffcb2af5bc65517b3fcab0",
+  "screens": {
+    "celular-movimento.png": "43f4282376ac99054eb1689361b0be703aaca3e48177103390ad58d2d0d959fb",
+    "celular-outras-luzes.png": "aa1045524c8f0c2a53b23a637931c6d5613b1d17ecccfdc06515a0f5d333d9ff",
+    "celular-par-tela.png": "4ef6b61da923f7a09f2c8e126a2c62e48cf3c4ab3c1d3fcc047fe7904a0836c2",
+    "desktop-par-led.png": "3ac7cee9b9e490d3c3cc5705d7efb8416ac7cc696bd7b8302ac8e0a36242d685",
+    "desktop-culto.png": "17ff5842c0d35f1f5c6351e2424a0b061678b4ae621d99b10113b07e6e83c0f6",
+    "celular-culto.png": "667356c588ced4757bd76a2f6378beacc4344ad5d577cfada508a7319c1bc6bc",
+    "celular-par-led.png": "3beb00161194b3815558762d21d1d699c56229b4fb93e675db8624a157f29d17",
+    "desktop-outras-luzes.png": "ce54f4dde27bd1316999f8dbc96ab94079073deb78bf01690261b760f1ddc578",
+    "desktop-movimento.png": "cf5604476d3e40c106ee43d21149d1806a50bc053be22e4e08cc5b7c7f7a9db7"
+  }
+}

@@ -1,0 +1,46 @@
+# Controle da iluminação pelo celular
+
+O computador da mesa mantém o QLC+ 5.2.2 aberto. O celular usa o navegador, na mesma rede, para operar as mesmas cenas e controles do projeto. Não precisa de aplicativo no celular.
+
+## Preparar no computador da mesa
+
+1. Abra **infraestrutura-24-aparelhos-centralizado.qxw** no QLC+ **5.2.2**.
+2. Habilite o servidor web do QLC+ e confira a porta configurada.
+3. Instale os três arquivos **operadores.html**, **operadores.css** e **operadores.js** na pasta **web** da instalação do QLC+, junto de **webaccess-v5.js** e **webaccess-v5.css**. Preserve os arquivos originais. Não coloque os arquivos apenas ao lado do `.qxw`: ele não incorpora a página web.
+4. Com Python disponível, o auxiliar faz a cópia e verifica a pasta de destino:
+
+   ```text
+   python instalar-controle.py --web-dir "CAMINHO DA PASTA WEB DO QLC+"
+   ```
+
+5. No celular, abra **http://IP-DO-COMPUTADOR:PORTA/operadores.html** e espere aparecer **Conectado**. A porta e o IP são os do computador da mesa; não são os do celular.
+
+Se necessário, permita o acesso à porta do QLC+ no firewall do computador apenas na rede local. Use a autenticação e as permissões do servidor QLC+ quando configuradas. Esta página usa o servidor existente; não oferece uma segunda autenticação. Não é necessário publicar a mesa na internet.
+
+## Operar
+
+- Escolha **CULTO**, **PAR LED**, **OUTRAS LUZES** ou **MOVIMENTO** no topo.
+- **PARAR EFEITOS** e **BLACKOUT** ficam no topo mesmo ao rolar a página.
+- Em **PAR LED**, cada cartão reúne as cores e o nível daquele aparelho. **TODOS OS PAR** fica ao final.
+- Em **OUTRAS LUZES**, role até o grupo desejado.
+- No celular, toque **Ritmos** para abrir os padrões. A seção começa recolhida para dar espaço às cenas e aos ajustes.
+- Em **MOVIMENTO**, use **CONTROLE MANUAL / LIBERAR FOCOS** antes do pad. **CALIBRAR** permanece bloqueado.
+- Se aparecer **Sem conexão**, os controles ficam bloqueados. Espere reconectar e confira a mesa; os comandos feitos sem conexão não são guardados para executar depois. A perda do celular não apaga nem para automaticamente a iluminação.
+
+Use ritmos e movimento nos aparelhos somente após o ensaio e a liberação do responsável. Os percentuais exibidos não são uma recomendação de brilho para o culto.
+
+## O que já foi conferido
+
+Chromium em telas de 360 × 800, 390 × 844, 768 × 1024 e 1920 × 1080, usando o QLC+ real e uma cópia sem Input/Output. Foram conferidos layout, controles por toque, conexão, focos bloqueados e comandos gerais. Não houve teste em telefone físico, Safari/iPhone, rede da igreja ou interface USB-DMX.
+
+O layout usa os widgets e IDs recebidos do QLC+, sem duplicar funções no projeto. Ele exige o QLC+ 5.2.2 e as quatro páginas vigentes. A interface web padrão continua disponível no endereço principal do servidor.
+
+## Repetir a validação técnica
+
+O auxiliar **validar-controle.py** requer Python, lxml, Playwright e Chromium. Inicie o QLC+ com uma cópia sem Input/Output e um servidor web local antes de executar. Ele exige essa cópia como argumento e grava capturas/relatório na pasta indicada:
+
+```text
+python validar-controle.py --porta 18766 --workspace /CAMINHO/copia-sem-saida.qxw --saida /CAMINHO/relatorios
+```
+
+[Guia dos operadores](../README.md) · [Evidências desta revisão](../wiki/evidencias/2026-10-06-console-web/README.md)

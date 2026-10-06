@@ -19,6 +19,10 @@ Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Est
 5. [MOVIMENTO: direção dos moves](wiki/09-ritmos-focos.md).
 6. [Consulta rápida](wiki/11-console-nativa.md).
 
+[Controle pelo celular — preparação e operação](controle-web/README.md).
+
+Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
+
 **Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. Use movimento somente nos aparelhos instalados e liberados para operação.
 
 Os valores mostrados nos prints são exemplos, não níveis recomendados para o culto. Os prints foram capturados no QLC+ nativo, em uma cópia sem saída para os aparelhos.

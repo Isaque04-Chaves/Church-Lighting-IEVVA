@@ -1,0 +1,106 @@
+/* Layout fluido; não reduz os controles de desktop para caber no celular. */
+:root { color-scheme: dark; --text-size-default: 16px !important; --icon-size-default: 28px !important; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #111b25; font-family: system-ui, sans-serif; }
+[hidden] { display: none !important; }
+#app { min-height: 100dvh; height: auto; overflow: visible; }
+.topbar { position: sticky; top: 0; z-index: 100; height: auto !important; display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 18px; background: #152330; }
+.brand { flex: 1 1 180px; }
+.brand-title { font-size: 20px; }
+.brand-sub { font-size: 12px; }
+.pages-wrap { flex: 2 1 420px; min-width: 0; }
+.pages { gap: 6px; overflow: auto; }
+.page-tab, .pages-select { min-height: 48px; font-size: 15px; padding: 12px; cursor: pointer; }
+#wsStatus { width: auto; height: auto; min-width: 92px; padding: 10px; border-radius: 8px; font-size: 13px; text-align: center; }
+#connectionNotice { margin: 12px; padding: 16px; background: #733f48; }
+#vcRoot { position: relative; overflow: visible; padding: 16px; width: 100%; min-height: calc(100dvh - 90px); }
+.operator-page { position: relative !important; width: 100% !important; height: auto !important; min-height: calc(100dvh - 122px); display: flex; flex-direction: column; gap: 16px; }
+.operator-page .vc-widget { position: relative !important; inset: auto !important; width: auto !important; height: auto !important; min-width: 0; font-family: inherit !important; font-size: 16px !important; }
+.operator-page .vc-frame-content { position: relative !important; inset: auto !important; width: 100%; height: auto !important; }
+.operator-page .vc-label { padding: 8px; white-space: normal; text-align: center; line-height: 1.4; }
+.operator-page .vc-button { min-height: 52px; padding: 12px 8px; white-space: normal; text-align: center; line-height: 1.25; border-radius: 7px; cursor: pointer; touch-action: manipulation; }
+.operator-page .vc-button:focus-visible, .page-tab:focus-visible { outline: 3px solid #39b8a6; outline-offset: 2px; }
+.operator-heading { display: grid; grid-template-columns: 1fr; align-items: center; gap: 8px; }
+.operator-heading > .vc-label:first-child { font-size: 24px !important; font-weight: 700; text-align: left; }
+.operator-heading > .vc-label:nth-child(2) { grid-column: 1; font-size: 14px !important; text-align: left; color: #9aafbc; }
+.operator-safety-host { flex: 1 1 350px; }
+.operator-safety { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.operator-safety .vc-button { position: relative !important; inset: auto !important; width: auto !important; height: auto !important; min-height: 52px; padding: 12px; font: 700 15px system-ui !important; cursor: pointer; border-radius: 7px; }
+.operator-safety .vc-button:focus-visible { outline: 3px solid #39b8a6; }
+.operator-effects { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.operator-rhythms summary { min-height: 44px; padding: 12px; color: #9aafbc; font-size: 14px; cursor: pointer; }
+.operator-cult-body { display: grid; grid-template-columns: 1fr 160px; gap: 16px; flex: 1; }
+.operator-scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.operator-scene { border-radius: 10px; padding: 12px; display: flex; align-items: stretch; }
+.operator-scene > .vc-frame-content { display: flex; flex-direction: column; }
+.operator-scene .vc-button { flex: 1; min-height: 130px; font-size: 22px !important; }
+.operator-scene .vc-label { font-size: 14px !important; }
+.operator-master { border-radius: 10px; padding: 12px; }
+.operator-pars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; flex: 1; }
+.operator-par { padding: 12px; border-radius: 10px; outline: none; border: 1px solid #3b5264; display: grid; grid-template-columns: minmax(0, 1fr) 70px; gap: 8px; }
+.operator-par > .vc-frame-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.operator-par .vc-label { grid-column: 1 / -1; font-weight: 700; }
+.operator-group-bar { display: flex; justify-content: center; padding: 12px; background: #233441; border-radius: 10px; }
+.operator-group-bar .vc-slider { width: min(320px, 100%) !important; }
+.operator-page .operator-group-bar .vc-slider { height: 130px !important; }
+.operator-group-bar .slider-track { min-height: 60px !important; }
+.operator-page .operator-group-bar .vc-slider input.range-vertical { --slider-length: 60px !important; }
+.operator-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex: 1; }
+.operator-panel { padding: 14px; border-radius: 10px; }
+.operator-panel > .vc-frame-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.operator-panel > .vc-frame-content > .vc-label { grid-column: 1 / -1; }
+.operator-panel > .vc-frame-content > .vc-frame { grid-column: 1 / -1; }
+.operator-panel .vc-frame > .vc-frame-content { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.operator-panel .vc-frame .vc-label { grid-column: 1 / -1; grid-row: 1; }
+.operator-panel .operator-effects { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.operator-panel .operator-rhythms { grid-column: 1 / -1; }
+.operator-moves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.operator-move { padding: 12px; border-radius: 10px; }
+.operator-move > .vc-frame-content { display: flex; flex-direction: column; gap: 10px; }
+.operator-page .vc-xypad { height: 290px !important; width: 100% !important; }
+.operator-move > .vc-button { margin-top: 12px; }
+.operator-move-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.operator-focus { padding: 12px; border-radius: 10px; opacity: .55; }
+.operator-focus::before { content: 'FOCOS · aguardando instalação e calibração'; display: block; padding: 8px; }
+.operator-focus > .vc-frame-content { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.operator-page .vc-slider { height: 200px !important; margin-top: 8px; padding: 8px 2px; }
+.operator-page .operator-master .vc-slider { height: 420px !important; }
+.operator-page .vc-slider .slider-track { min-height: 120px; }
+.operator-page .vc-slider input.range-vertical { --slider-length: 130px !important; --slider-thumb-width: 32px !important; --slider-thumb-height: 28px !important; }
+.operator-page .operator-master input.range-vertical { --slider-length: 340px !important; }
+@media (min-width: 1101px) {
+  .operator-par .vc-button { min-height: 44px; padding: 8px; }
+}
+@media (max-width: 1100px) {
+  .operator-pars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .operator-scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .operator-moves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .operator-panels { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .topbar { gap: 6px; padding: 8px 12px; }
+  .brand { flex-basis: 180px; }
+  .pages-wrap { order: 3; flex-basis: 100%; }
+  .operator-safety-host { order: 4; flex-basis: 100%; }
+  #vcRoot { padding: 10px; }
+  .operator-page { gap: 12px; }
+  .operator-heading { grid-template-columns: 1fr; }
+  .operator-heading > .vc-label:first-child { font-size: 20px !important; }
+  .operator-heading > .vc-label:nth-child(2) { display: none !important; }
+  .operator-safety { grid-column: 1; grid-row: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .operator-effects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .operator-cult-body { grid-template-columns: 1fr; }
+  .operator-master { order: -1; }
+  .operator-page .operator-master .vc-slider { height: 190px !important; }
+  .operator-page .operator-master input.range-vertical { --slider-length: 120px !important; }
+  .operator-scene .vc-button { min-height: 90px; font-size: 17px !important; }
+  .operator-scene .vc-label { font-size: 12px !important; }
+  .operator-pars, .operator-moves { grid-template-columns: 1fr; }
+  .operator-par { grid-template-columns: 1fr; }
+  .operator-move-actions { grid-template-columns: 1fr; }
+  .operator-focus > .vc-frame-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .operator-page .vc-button { min-height: 52px; font-size: 15px !important; }
+  .operator-panel { padding: 10px; }
+  .operator-panel .vc-frame > .vc-frame-content { gap: 2px; }
+  .operator-panel .vc-slider { font-size: 13px !important; }
+}

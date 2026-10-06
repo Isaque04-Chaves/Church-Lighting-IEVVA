@@ -1,0 +1,131 @@
+"""Valida a página de operadores em Chromium e numa cópia sem Input/Output.
+
+Requer Python, lxml, playwright e Chromium. Não use no computador conectado ao DMX.
+"""
+from argparse import ArgumentParser
+from pathlib import Path
+import json
+from lxml import etree as E
+from playwright.sync_api import sync_playwright
+
+parser = ArgumentParser(description=__doc__)
+parser.add_argument('--porta', type=int, default=18766)
+parser.add_argument('--workspace', required=True, type=Path)
+parser.add_argument('--saida', required=True, type=Path)
+args = parser.parse_args()
+tree = E.parse(str(args.workspace))
+ns = {'q': tree.getroot().nsmap[None]}
+assert not tree.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback', namespaces=ns)
+args.saida.mkdir(parents=True, exist_ok=True)
+report = {'physicalOutput': False, 'browser': 'Chromium', 'layouts': [], 'checks': [], 'errors': []}
+url = f'http://127.0.0.1:{args.porta}/operadores.html'
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox', '--disable-dev-shm-usage'])
+    try:
+        for width, height in [(360, 800), (390, 844), (768, 1024), (1920, 1080)]:
+            context = browser.new_context(viewport={'width': width, 'height': height}, has_touch=width < 1000, is_mobile=width < 700)
+            page = context.new_page()
+            page.on('pageerror', lambda e: report['errors'].append(str(e)))
+            page.goto(url)
+            page.wait_for_selector('.operator-page', state='attached')
+            page.wait_for_function('operatorConnected() && !vcRoot.inert')
+            page.wait_for_timeout(100)
+            assert page.locator('.operator-par').count() == 10
+            assert page.locator('.operator-page .vc-slider').count() == 27
+            assert page.locator('.operator-par .vc-slider').count() == 10
+            assert page.locator('.operator-move .vc-xypad').count() == 4
+            for index, name in enumerate(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']):
+                if page.locator('#pagesSelect').is_visible():
+                    page.locator('#pagesSelect').select_option(str(index))
+                else:
+                    page.locator('.page-tab').filter(has_text=name).click()
+                page.wait_for_timeout(100)
+                current = page.locator('.operator-page').nth(index)
+                if width < 700 and current.locator('.operator-rhythms').count():
+                    summary = current.locator('.operator-rhythms summary').first
+                    assert not current.locator('.operator-rhythms').first.evaluate('(el) => el.open'), (width, name, 'initially expanded')
+                    summary.click()
+                    assert current.locator('.operator-rhythms').first.evaluate('(el) => el.open'), (width, name)
+                    current.locator('.operator-rhythms').evaluate_all('(els) => els.forEach(el => el.open = true)')
+                metrics = page.evaluate('''() => {
+                  const current = document.querySelector(`.operator-page[data-page-index="${state.selectedPage}"]`);
+                  const buttons = [...current.querySelectorAll('.vc-button')].filter(el => el.checkVisibility());
+                  return {scrollWidth: document.documentElement.scrollWidth,
+                    minWidth: Math.min(...buttons.map(el => el.getBoundingClientRect().width)),
+                    minHeight: Math.min(...buttons.map(el => el.getBoundingClientRect().height)),
+                    safety: [...document.querySelectorAll('.operator-safety:not([hidden]) .vc-button')].map(el => el.textContent.trim()),
+                    hiddenSourceButtons: [...current.querySelectorAll('.vc-button')].filter(el => el.textContent.includes('Cor da cena') && el.checkVisibility()).length};
+                }''')
+                assert metrics['scrollWidth'] <= width, (width, name, metrics)
+                assert metrics['minWidth'] >= 44 and metrics['minHeight'] >= 44, (width, name, metrics)
+                assert set(metrics['safety']) == {'PARAR EFEITOS', 'BLACKOUT'}
+                assert metrics['hiddenSourceButtons'] == 0
+                page.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)')
+                assert page.locator('.operator-safety:not([hidden])').bounding_box()['y'] < height
+                page.evaluate('window.scrollTo(0, 0)')
+                report['layouts'].append({'width': width, 'height': height, 'page': name, **metrics})
+                if width < 700 and current.locator('.operator-rhythms').count():
+                    current.locator('.operator-rhythms').evaluate_all('(els) => els.forEach(el => el.open = false)')
+                if width in (390, 1920):
+                    page.screenshot(path=str(args.saida / f'{width}-{index}.png'), full_page=True)
+            context.close()
+
+        context = browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
+        page = context.new_page()
+        page.on('pageerror', lambda e: report['errors'].append(str(e)))
+        messages = []
+        page.on('websocket', lambda ws: ws.on('framesent', lambda msg: messages.append(msg)))
+        page.goto(url); page.wait_for_selector('.operator-page', state='attached'); page.wait_for_function('!vcRoot.inert')
+        page.evaluate('setSelectedPage(0)')
+        page.get_by_role('button', name='LOUVOR', exact=True).tap()
+        page.wait_for_timeout(700)
+        cue_message = messages[-1]
+        assert cue_message.endswith('|255')
+        page.evaluate('setSelectedPage(1)')
+        card = page.locator('.operator-par').first
+        card.get_by_role('button', name='VERMELHO', exact=True).tap(); page.wait_for_timeout(400)
+        red_message = messages[-1]
+        assert red_message.endswith('|255') and red_message != cue_message
+        slider = card.locator('input[type="range"]')
+        slider.scroll_into_view_if_needed()
+        rect = slider.bounding_box()
+        page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] / 2)
+        page.wait_for_timeout(100)
+        assert page.evaluate('Number(state.widgets[document.querySelector(".operator-par .vc-slider").dataset.id].input.value)') in range(80, 180)
+        report['checks'].append('Toque real em cena, cor individual e fader; comandos enviados aos widgets existentes')
+        # Reconnection must refresh state, without replaying clicks or resetting levels.
+        level = slider.input_value()
+        page.evaluate('state.socket.close()')
+        page.wait_for_function('vcRoot.inert')
+        page.wait_for_function('operatorConnected() && !vcRoot.inert')
+        page.evaluate('setSelectedPage(1)')
+        assert page.locator('.operator-par').first.locator('input[type="range"]').input_value() == level
+        report['checks'].append('Desconexão bloqueia controles e reconexão preserva o nível')
+        page.evaluate('setSelectedPage(3)')
+        pad = page.locator('.operator-move .xypad-area').first
+        page.get_by_role('button', name='CONTROLE MANUAL / LIBERAR FOCOS', exact=True).tap(); page.wait_for_timeout(200)
+        pad.scroll_into_view_if_needed(); rect = pad.bounding_box()
+        page.touchscreen.tap(rect['x'] + rect['width'] * .3, rect['y'] + rect['height'] * .7)
+        page.wait_for_timeout(100)
+        assert any('|XYPAD|' in msg for msg in messages)
+        assert page.locator('.operator-focus').evaluate('(el) => el.inert')
+        report['checks'].append('Pad responde ao toque; focos CALIBRAR permanecem bloqueados')
+        safety = page.locator('.operator-safety:not([hidden])')
+        safety.get_by_role('button', name='BLACKOUT', exact=True).tap(); page.wait_for_timeout(100)
+        assert safety.get_by_role('button', name='BLACKOUT', exact=True).evaluate('(el) => el.classList.contains("state-active")')
+        safety.get_by_role('button', name='BLACKOUT', exact=True).tap(); page.wait_for_timeout(100)
+        assert not safety.get_by_role('button', name='BLACKOUT', exact=True).evaluate('(el) => el.classList.contains("state-active")')
+        safety.get_by_role('button', name='PARAR EFEITOS', exact=True).tap()
+        page.evaluate('setSelectedPage(0)')
+        page.get_by_role('button', name='APAGAR LUZES', exact=True).tap()
+        report['checks'].append('BLACKOUT ativa/libera; PARAR EFEITOS e APAGAR LUZES enviam comandos')
+        assert not report['errors'], report['errors']
+        report['success'] = True
+        context.close()
+    except Exception as e:
+        report['success'] = False; report['failure'] = str(e)
+        raise
+    finally:
+        browser.close()
+        (args.saida / 'validacao-web.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+print('16 layouts e controles de toque/conexão validados, sem saída física.')
