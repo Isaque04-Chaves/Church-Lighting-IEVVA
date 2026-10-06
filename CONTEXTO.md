@@ -99,6 +99,7 @@ Atualize este documento ao terminar uma alteração, distinguindo fonte document
 - As **28 verificações** passaram com adaptação da API `h` em Node 24 e QLC+ 5.2.2 Linux real, numa cópia sem Input/Output. Incluem falhas, modos/configuração/monitor, cancelamento manual antes do envio, sete cenas preservando brilho/Pan/Tilt com bytes finos e ensaio de seis momentos com tomada manual e retomada explícita. Evidências: `integracoes/holyrics/validacao.json` e `ensaio-resultado.json`.
 - `ENSAIO.md` orienta o ensaio completo no PC. `ensaio-culto.json` contém uma sequência de teste, não a programação oficial. O ZIP inclui módulo, cópia sem saída e cinco perfis para uso sem instalar Python no Windows. Fonte original, equipamentos, endereços, USB e perfis não foram modificados.
 - Pendente: conferir os recursos novos na instalação Windows, especialmente o evento de títulos da programação e o indicador visual. A confirmação do usuário no Windows aplica-se à versão básica anterior. O ensaio automatizado usa o motor Linux e não substitui Holyrics real nem o ensaio físico, pendente da montagem.
+- Publicação concluída: implementação commitada em `8312c0f` e branch `feat/integracao-holyrics` enviada a `origin` com rastreamento remoto. Repositório: https://github.com/Isaque04-Chaves/Church-Lighting-IEVVA/tree/feat/integracao-holyrics. Nenhum merge na branch principal foi realizado.
 
 ## Centralização do plano 2D — 05/10/2026
 
