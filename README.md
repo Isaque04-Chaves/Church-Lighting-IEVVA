@@ -7,6 +7,8 @@ Projeto de iluminação em QLC+ 5.2.2, com console, perfis, documentação e ref
 - [Consulta rápida — PDF A4](QLC%20Data/wiki/impressao/consulta-rapida-ievva.pdf).
 - [Projeto de operação](QLC%20Data/infraestrutura-24-aparelhos-centralizado.qxw).
 - [Estado e pendências](CONTEXTO.md).
+- [Integração com Holyrics — módulo e configuração](integracoes/holyrics/README.md).
+- [Ensaio completo sem equipamentos](integracoes/holyrics/ENSAIO.md).
 
 A console vigente tem quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO. O guia dos operadores mostra as quatro telas reais com instruções curtas. **Ritmos aguardam investigação e liberação técnica; focos aguardam calibração física.** A referência técnica fica fora do material de operação.
 
