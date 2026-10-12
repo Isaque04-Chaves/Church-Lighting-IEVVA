@@ -9,6 +9,7 @@
 | Controle na imagem | O que fazer |
 | --- | --- |
 | Botões RECEPCAO, LOUVOR, PREGACAO, ORACAO, AVISOS, ENCERRAMENTO e LUZ BRANCA | Escolha a cena combinada para o momento |
+| FORMATURA - AZUL e FORMATURA - VERMELHO | Aplique a cor aos PARs e estrobos; interrompe ritmos e mantém brilho; moves ficam apagados |
 | Barra NIVEL no quadro GERAL, à direita | Ajuste o brilho de todas as luzes aos poucos |
 | APAGAR LUZES | Apague no encerramento, no momento combinado |
 | BLACKOUT, no alto à direita | Suspenda a luz temporariamente; ela pode voltar ao liberar |
@@ -16,4 +17,4 @@
 
 Escolher outra cena reaplica as cores dos aparelhos; as barras de brilho e a direção dos moves permanecem. O botão da cena não precisa ficar destacado.
 
-**Ritmos:** os seis botões na metade inferior aguardam liberação do responsável. BLACKOUT não é desligamento elétrico nem parada dos motores.
+**Ritmos:** os sete botões na metade inferior aguardam liberação do responsável. BLACKOUT não é desligamento elétrico nem parada dos motores.

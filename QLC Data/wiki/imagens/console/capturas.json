@@ -1,24 +1,24 @@
 {
   "engine": "QLC+ 5.2.2",
   "Qt": "6.8.2",
-  "interface": "nativa, modo de operação/kiosk",
+  "interface": "nativa, modo de opera\u00e7\u00e3o/kiosk",
   "platform": "Linux",
   "capture_size": [
     1920,
     1080
   ],
-  "source_sha256": "0d39348c5e70c77c361029f7674c52f9b5d0286c67ffcb2af5bc65517b3fcab0",
-  "test_copy_sha256": "6f749b41d2f9bac8f4a7411f662963229fd92345e1b2940946944fa234619447",
+  "source_sha256": "2c3440d80fc8c4cf2995dfad7189a0c3cc527df660de2de405f1836a2e82aa8d",
+  "test_copy_sha256": "2cf4e14544392ea554731fb876d95384aaad38a3ac6a4b251cec898e96d1c51c",
   "physicalOutput": false,
   "screens": {
-    "culto.png": "687469016acbcb1bc19d6f9e8e8673855f820c9e85c881808e2a3761b912458d",
+    "culto.png": "53bf99d1a5f340e0c84045a31203b33ad31c8fc8ef72e8f80a112ac15165c2d2",
     "movimento.png": "b82d6c19d014d26f6febbc7901f00e89b4280dc7829cf3ca01ae7acf1efe92b7",
-    "outras-luzes.png": "417adda7f7eac7b2e1100f3dbc14001dc4c0705cd090ae50c03f10153eafb580",
-    "par-led.png": "126b1c0680aa0d51d784c8549e42c324782c281cfae0cb622a75c0458125b5c0"
+    "outras-luzes.png": "cf552f385c9f29c29a5d617825b49c258e85095ef386d61399a942ce73729fde",
+    "par-led.png": "5cd3f6259d1928f72e1232d1c48d597d4f79f5c29203ad9c40c3d02f10abf4e9"
   },
-  "image_processing": "captura direta da região da janela; sem redesenho ou anotações",
-  "functional_test": "Capturas sem Input/Output. Testes funcionais separados em wiki/evidencias/2026-10-06-console-web/.",
-  "at": "2026-10-06T01:16:24.535062+00:00",
+  "image_processing": "captura direta da regi\u00e3o da janela; sem redesenho ou anota\u00e7\u00f5es",
+  "functional_test": "Capturas nativas sem Input/Output; verifica\u00e7\u00f5es funcionais em wiki/evidencias/2026-10-12-grupo-cauda/.",
+  "at": "2026-10-12T11:18:32.272907+00:00",
   "console_area": [
     1888,
     1040

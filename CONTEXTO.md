@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em **05/10/2026 (America/Sao_Paulo)** após ajuste do console para Full HD, controle web para celular e diagnóstico da medição dos ritmos. Os relatórios desta revisão têm instante UTC já em 06/10. Não houve ensaio físico.
+Atualizado em **12/10/2026 (America/Sao_Paulo)** após ampliação para 20 PAR LEDs. O usuário informou montagem na igreja; os novos testes executados pelo agente continuam sem aparelhos físicos.
 
 ## Objetivo
 
@@ -9,12 +9,12 @@ Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma do
 ## Projeto vigente
 
 - QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-24-aparelhos-centralizado.qxw.
-- 24 equipamentos: 22 luzes e duas máquinas de fumaça sem emissão na console.
-- Universo 1, 260 canais ocupados, último endereço 376.
-- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 390 funções no arquivo inspecionado.
+- 34 equipamentos: 32 luzes e duas máquinas de fumaça sem emissão na console.
+- Universo 1, 360 canais ocupados, último endereço 376.
+- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 618 funções no arquivo inspecionado.
 - Intensidade por barras nativas de canal, controles por grupo e geral; cenas de cor separadas do brilho.
-- Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. PARs têm escolha independente de cor.
-- Seis padrões de ritmo para cinco alvos. Funcionamento previsto: um ritmo por vez, variando somente dimmer e recuperando níveis ao parar. A medição pela API expunha quadros intermediários. Duas baterias completas passaram lendo quadros ArtDMX finalizados no loopback; uso nos aparelhos ainda depende de ensaio e liberação local.
+- Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. Os 20 PARs têm seleção de cor e intensidade somente pelo grupo TODOS OS PAR.
+- Sete padrões de ritmo para cinco alvos, incluindo CAUDA. Funcionamento previsto: um ritmo por vez, variando somente dimmer e recuperando níveis ao parar. A medição pela API expunha quadros intermediários. Duas baterias completas passaram lendo quadros ArtDMX finalizados no loopback; uso nos aparelhos ainda depende de ensaio e liberação local.
 - Quatro pads Pan/Tilt de 16 bits, liberação manual e centralização; sincronização automática antiga foi retirada.
 - Focos reservados continuam vazios e desabilitados até calibração física.
 - Perfis, equipamentos, endereços e saída USB não foram alterados na revisão documental.
@@ -115,3 +115,29 @@ As posições X/Z dos 24 ícones foram deslocadas em −150 mm, compensando meta
 - Capturas nativas Full HD e prints web foram atualizados; o guia permanece simples para os operadores. Wi-Fi da igreja, Safari/iPhone, Windows, telefone físico, USB-DMX, calibração e percursos reais não foram validados.
 
 - As instruções reutilizáveis install_script/start_skill foram atualizadas no rascunho: compilação do plugin ArtNet oficial, instalação da apresentação web e startup opcional --artnet restrito ao loopback. O startup atualizado foi executado e confirmou quatro páginas, recursos web e quadros completos locais. Salvar o rascunho não publica o ambiente; a ativação exige revisar/salvar e publicar nas configurações.
+
+## Cenas da formatura — 11/10/2026
+
+- Criadas FORMATURA - AZUL (402) e FORMATURA - VERMELHO (403), com botões na página CULTO, aproveitados automaticamente pelo controle web. O arquivo passa de 390 para 404 funções; os IDs existentes, inclusive 192–198 usados pelo Holyrics, foram preservados.
+- Os dez PARs, quatro COBs e quatro estrobos recebem RGB azul ou vermelho puro, com branco e canais auxiliares zerados. As cenas param ritmos e mantêm faders e direção. Os quatro moves ficam com shutter fechado: faltam as faixas documentadas de azul/vermelho da roda para incluí-los com segurança. Fumaça e configurações de equipamentos/USB não foram alteradas.
+- Sete verificações passaram no motor QLC+ 5.2.2 lendo quadros completos ArtDMX restritos ao loopback: alternância repetida, 18 cores, níveis/direções preservados, moves fechados, parada de ritmo, retorno ao culto e apagar sem resíduos. Os dois botões foram acionados em Chromium em 390 × 844 e 1920 × 1080 sem rolagem horizontal. Evidências em QLC Data/wiki/evidencias/2026-10-11-formatura/. Nenhum ensaio físico foi executado.
+- Não regenerar a console pelo script histórico: as novas cenas precisam ser incorporadas antes. Os prints e PDFs anteriores continuam identificando a versão anterior; o guia da formatura complementa a operação. Integração Holyrics permanece com as cenas de culto anteriores.
+
+## Ampliação para 20 PAR LEDs — 12/10/2026
+
+- Acrescentados PAR LED 11–20, IDs 24–33, mesmo perfil SOG-1864F-1 de 10 CH, endereços 101, 111, …, 191. Confirmar modelo e modo nos aparelhos novos; não foi fornecida outra tabela DMX. Os 24 aparelhos anteriores, endereços, perfis, USB, Pan/Tilt e calibrações foram preservados. Universo 1: 34 aparelhos, 360 canais sem sobreposição, último endereço 376. O nome do arquivo contém 24 por razões históricas; continua sendo o arquivo de operação.
+- 20 cartões de cor e 20 faders individuais em PAR LED, controle TODOS OS PAR cobrindo os 20. A tela nativa Full HD tem cinco colunas/quatro linhas, barras em duas linhas inferiores; a web mantém cartões de cor/brilho responsivos. Cenas de culto/grupo/formatura e apagar cobrem os novos PARs. IDs 192–198 permanecem compatíveis com Holyrics. VARREDURA passa por 20 PARs e 32 luzes, uma de cada vez. Máscaras mantêm somente dimmer.
+- Posições dos aparelhos anteriores no monitor foram preservadas; os dez novos não têm FxItem com coordenadas atribuídas. A definição da disposição física depende da montagem, não foi inventada. Gerador reconstruir-console.py continua histórico e não deve ser executado sobre esta versão.
+- Passaram 37 verificações do motor incluindo 30 ritmos, quatro verificações de movimento, nove verificações de formatura/independência (incluindo PAR 20 vermelho sem alterar PAR 19 e PAR 11 apagado sem alterar PAR 12). Medição por quadros ArtDMX completos apenas no loopback. As duas cenas de formatura cobrem 24 aparelhos RGB (20 PARs e quatro estrobos) e quatro COBs segundo os perfis; moves continuam com shutter fechado. Cores reais dos COBs são dependentes do perfil quente/frio e precisam de conferência física; não houve validação física de azul/vermelho dos COBs.
+- Chromium passou nos 16 layouts: 20 cartões PAR, 37 faders, quatro pads, toque, desconexão/retomada e controles gerais. Capturas nativas e guia impresso atualizados. Evidências de 11/10 preservadas; novas em wiki/evidencias/2026-10-12-20-pars/.
+- prepare.py/start.sh executados com 34 aparelhos. install_script/start_skill atualizados no rascunho confirmado pelo backend; a atualização não publica o ambiente, requer revisar/salvar e publicar nas configurações. Nenhum ensaio USB-DMX/aparelhos, calibração física ou ligação na igreja foi executado pelo agente.
+
+- O ZIP de ensaio Holyrics sem DMX foi regenerado com 34 aparelhos. O módulo existente mantém as mesmas sete cenas e seus IDs; não houve novo ensaio dentro do Holyrics nesta revisão.
+
+## Grupo único de PARs e ritmo CAUDA — 12/10/2026
+
+- O usuário retirou o controle individual dos PARs. A página PAR LED agora tem oito botões de cor/APAGAR e uma barra TODOS OS PAR de canal, cobrindo os 20 dimmers com o mesmo valor. Os widgets individuais foram removidos, inclusive na web. As funções de cor por fixture permanecem internas para cenas e efeitos; não são controles individuais da mesa. As cenas de culto e formatura continuam reaplicando suas cores e preservam a barra de brilho.
+- CAUDA criado para PAR, COB, ESTROBOS, MOVES e TODOS. Máscaras exclusivamente nos dimmers, com cabeça 100%, rastro 80%/60%/40% e piso 20% do nível ajustado; passo de 180 ms. Não altera RGB, shutter, Pan/Tilt nem canais técnicos. Barras em zero, emissores apagados e BLACKOUT continuam apagando os aparelhos. PARAR EFEITOS e APAGAR LUZES incluem os novos scripts, chasers e máscaras; seleção de outro ritmo interrompe CAUDA.
+- Projeto com 618 funções; equipamentos, perfis, endereços, USB, monitor e calibrações preservados. Chromium passou nos 16 layouts das quatro páginas com um cartão PAR, 17 faders e quatro pads, incluindo cor de grupo, barra por toque, parada e desconexão/retomada. Capturas nativas e PDFs atualizados; guia de seis páginas e consulta rápida de uma folha.
+- Bateria completa: 42 verificações passaram no QLC+ 5.2.2 com quadros ArtDMX finalizados restritos ao loopback, incluindo 35 ritmos. As cinco CAUDAS foram verificadas em todos os quadros observados: sem mudar cores/direção, sem zerar dimmers ligados e com restauração dos níveis ao parar. Quatro verificações de movimento passaram. Evidências vigentes em wiki/evidencias/2026-10-12-grupo-cauda/. Relatórios anteriores são históricos; não há novo ensaio físico.
+- Controle web exige reinstalar operadores.js/css junto do arquivo de projeto atualizado. ZIP de ensaio Holyrics sem DMX foi regenerado; IDs das cenas de culto preservados. Commit e push autorizados pelo usuário após validação.

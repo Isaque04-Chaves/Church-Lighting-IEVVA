@@ -30,9 +30,9 @@ with sync_playwright() as p:
             page.wait_for_selector('.operator-page', state='attached')
             page.wait_for_function('operatorConnected() && !vcRoot.inert')
             page.wait_for_timeout(100)
-            assert page.locator('.operator-par').count() == 10
-            assert page.locator('.operator-page .vc-slider').count() == 27
-            assert page.locator('.operator-par .vc-slider').count() == 10
+            assert page.locator('.operator-par').count() == 1
+            assert page.locator('.operator-page .vc-slider').count() == 17
+            assert page.locator('.operator-par .vc-slider').count() == 1
             assert page.locator('.operator-move .vc-xypad').count() == 4
             for index, name in enumerate(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']):
                 if page.locator('#pagesSelect').is_visible():
@@ -92,7 +92,7 @@ with sync_playwright() as p:
         page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] / 2)
         page.wait_for_timeout(100)
         assert page.evaluate('Number(state.widgets[document.querySelector(".operator-par .vc-slider").dataset.id].input.value)') in range(80, 180)
-        report['checks'].append('Toque real em cena, cor individual e fader; comandos enviados aos widgets existentes')
+        report['checks'].append('Toque real em cena, cor do grupo PAR e fader; comandos enviados aos widgets existentes')
         # Reconnection must refresh state, without replaying clicks or resetting levels.
         level = slider.input_value()
         page.evaluate('state.socket.close()')

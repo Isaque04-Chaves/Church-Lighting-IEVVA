@@ -20,7 +20,7 @@ Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../../Inf
 ## Conflitos resolvidos
 
 - **Moves: 20 × 16 canais.** A folha impressa e as etiquetas antigas indicam 201/221/241/261. A anotação posterior corrige para 16 CH e 201/217/233/249, em acordo com o `.fxt`. Esta correção foi adotada. Não use as etiquetas antigas sem atualizar os endereços físicos.
-- **Reserva PAR:** os dez PAR instalados ocupam 001–100. As posições 11–20 são reserva em 101–200; não são dez aparelhos adicionais no QLC+.
+- **PARs:** o projeto contém 20 aparelhos de 10 canais, nos endereços 001–191, ocupando 001–200. Os novos PARs 11–20 usam 101–191; modo e modelo precisam ser conferidos nos aparelhos.
 - **Barra 2:** a tabela detalhada mostra FUM01 em 281, STB01 em 283, STB02 em 298, STB03 em 313, STB04 em 328 e FUM02 em 343. Uma tabela resumida contradiz esses limites; prevaleceu a tabela detalhada, sem sobreposição.
 - **Identidade dos moves:** orçamento anterior dizia 200 W Vorlane; o pastor usa MOV 230W. O perfil segue o mapa MOV 230W recebido. Marca, revisão e potência física precisam ser conferidas na etiqueta; não foi inventado um fabricante. “IEVV - perfil local” identifica a origem da configuração.
 - **Potência do estrobo:** arquivo diz 1000 W, nomes de imagens dizem 100 W e o manual declara 120 W. A identificação comercial foi preservada no perfil; não use “1000 W” para dimensionar circuitos sem conferir a etiqueta física.

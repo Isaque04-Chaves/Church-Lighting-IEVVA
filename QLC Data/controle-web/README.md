@@ -44,3 +44,11 @@ python validar-controle.py --porta 18766 --workspace /CAMINHO/copia-sem-saida.qx
 ```
 
 [Guia dos operadores](../README.md) · [Evidências desta revisão](../wiki/evidencias/2026-10-06-console-web/README.md)
+
+## Ampliação para 20 PARs — 12/10/2026
+
+O projeto vigente fornece um único cartão PAR e uma barra para os 20 aparelhos; são 17 faders no conjunto. A apresentação web lê esses controles diretamente do arquivo; mantenha os mesmos arquivos de apresentação instalados. [Captura histórica da revisão individual](../wiki/evidencias/2026-10-12-20-pars/web/390-1.png) · [Validação atual](../wiki/evidencias/2026-10-12-20-pars/README.md).
+
+## Grupo único e CAUDA
+
+Atualize operadores.js e operadores.css no computador da mesa junto do projeto: a apresentação agora usa o grupo único de PARs e reconhece o sétimo ritmo CAUDA. [Validação vigente](../wiki/evidencias/2026-10-12-grupo-cauda/README.md).

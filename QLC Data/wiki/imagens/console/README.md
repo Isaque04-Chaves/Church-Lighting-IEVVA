@@ -9,6 +9,6 @@ Projeto carregado: cópia de teste de infraestrutura-24-aparelhos-centralizado.q
 - outras-luzes.png: OUTRAS LUZES.
 - movimento.png: MOVIMENTO.
 
-Atualizadas na revisão de 05/10/2026 (America/Sao_Paulo) para a área útil de 1888 × 1040 pixels em Full HD/kiosk.
+Atualizadas na revisão de 12/10/2026 (America/Sao_Paulo) para a área útil de 1888 × 1040 pixels em Full HD/kiosk.
 
 Estas capturas documentam a aparência das telas; não são novo ensaio funcional nem validação física. A aparência de fontes pode variar no Windows.

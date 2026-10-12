@@ -4,17 +4,21 @@
 
 Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
 
+[Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).
+
 ## Para imprimir
 
 - [Guia ilustrado dos operadores — PDF A4](wiki/impressao/manual-voluntarios-ievva.pdf).
 - [Consulta rápida da mesa — uma folha A4](wiki/impressao/consulta-rapida-ievva.pdf).
 - [Guia ilustrado no navegador](wiki/impressao/manual-voluntarios-ievva.html).
 
+[Operar as duas cenas da formatura — azul e vermelho](wiki/formatura.md).
+
 ## Ler por tela
 
 1. [Antes de começar](wiki/01-preparacao.md).
 2. [CULTO: cenas e brilho geral](wiki/05-operacao-culto.md).
-3. [PAR LED: uma luz por vez](wiki/02-operacao.md).
+3. [PAR LED: todos juntos](wiki/02-operacao.md).
 4. [OUTRAS LUZES: ajustar por grupo](wiki/12-outras-luzes.md).
 5. [MOVIMENTO: direção dos moves](wiki/09-ritmos-focos.md).
 6. [Consulta rápida](wiki/11-console-nativa.md).

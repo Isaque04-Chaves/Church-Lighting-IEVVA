@@ -14,8 +14,8 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | --- | --- |
 | Trocar a cena | Botão do momento em CULTO |
 | Ajustar todas as luzes | NIVEL, no quadro GERAL |
-| Mudar um PAR | Cor e barra do número correto em PAR LED |
-| Ajustar todos os PARs | TODOS OS PAR |
+| Mudar a cor dos 20 PARs | Cor do grupo em PAR LED |
+| Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs, estrobos ou luz dos moves | Cor e barras da coluna em OUTRAS LUZES |
 | Usar o ponto azul dos moves | CONTROLE MANUAL / LIBERAR FOCOS, em MOVIMENTO |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |

@@ -6,7 +6,7 @@ const nativeSetStatus = setStatus;
 const nativeSelectPage = setSelectedPage;
 let operatorCompatible = false;
 const operatorRhythmsOpen = new Map();
-const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNADO', 'DUPLO FLASH', 'VARREDURA'];
+const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNADO', 'DUPLO FLASH', 'VARREDURA', 'CAUDA'];
 
 function operatorConnected() {
   return state.socket?.readyState === WebSocket.OPEN;
@@ -113,24 +113,15 @@ function operatorReflow(vcData) {
       if (master) body.appendChild(operatorFrame(master, 'operator-master'));
       effects(pageEl, children);
     } else if (page.caption === 'PAR LED') {
-      header.querySelectorAll('.vc-label')[1].textContent = 'Escolha a cor e ajuste o nível no cartão do PAR. O grupo fica ao final.';
+      header.querySelectorAll('.vc-label')[1].textContent = 'Um único grupo: escolha a cor e ajuste o nível dos 20 PARs juntos.';
       effects(pageEl, children);
-      const cards = operatorContainer(pageEl, 'operator-pars', 'PARs individuais');
-      const levels = children.find(w => w.caption === 'NIVEIS PAR');
-      const sliders = (levels?.children || []).filter(w => w.type === 'Slider');
-      children.filter(w => w.typeId === 5).forEach(w => {
-        const card = operatorFrame(w, 'operator-par');
-        cards.appendChild(card);
-        const number = Number(w.caption.replace(/\D/g, ''));
-        const slider = sliders.find(s => s.caption === `PAR ${String(number).padStart(2, '0')}`);
-        if (slider) card.appendChild(operatorEl(slider));
-      });
-      const group = sliders.find(w => w.caption === 'TODOS OS PAR');
+      const cards = operatorContainer(pageEl, 'operator-pars operator-pars-unified', 'Grupo de todos os PARs');
+      const group = children.find(w => w.type === 'Frame' && w.caption === 'TODOS OS PAR');
       if (group) {
-        const bar = operatorContainer(pageEl, 'operator-group-bar', 'Nível de todos os PARs');
-        bar.appendChild(operatorEl(group));
+        const card = operatorFrame(group, 'operator-par'); cards.appendChild(card);
+        const slider = group.children.find(w => w.type === 'Slider');
+        if (slider) card.appendChild(operatorEl(slider));
       }
-      if (levels) operatorEl(levels).remove();
     } else if (page.caption === 'OUTRAS LUZES') {
       const panels = operatorContainer(pageEl, 'operator-panels');
       children.filter(w => w.type === 'Frame').forEach(w => {

@@ -20,7 +20,7 @@ function query(q){return new Promise((resolve,reject)=>{pending={prefix:q.split(
 async function values(){let a=(await query('QLC+API|getChannelsValues|1|1|376')).split('|').slice(2),v=[];for(let i=0;i<a.length;i+=4)v[+a[i]-1]=+a[i+1];return v;}
 const start=async i=>{ws.send(`QLC+API|setFunctionStatus|${i}|1`);await sleep(400);};
 const click=async i=>{ws.send(`${m.buttons[i][0]}|255`);await sleep(400);};
-const slider=async(k,v)=>{ws.send(`${m.sliders[k]}|${v}`);await sleep(80);};
+const slider=async(k,v)=>{ws.send(`${m.sliders[k] ?? m.sliders.PAR}|${v}`);await sleep(80);};
 const lights=Object.values(m.groups).flat();
 const dim=fx=>m.addresses[fx]+(m.groups.MOVES.includes(+fx)?2:0);
 const dimSet=new Set(lights.map(dim));
@@ -31,20 +31,20 @@ ws.onopen=async()=>{try{
  await start(m.stop_effects);await slider('GERAL',255);for(const g of Object.keys(m.groups))await slider(g,255);
  await start(m.cues.LOUVOR);
  for(const fx of lights){await slider(fx,0);assert.equal((await outputValues())[dim(fx)],0);await slider(fx,157);assert.equal((await outputValues())[dim(fx)],157);}
- ok('22 faders individuais: 0 -> 157, sem bloqueio');
- for(const [g,fxs] of Object.entries(m.groups)){let a=await outputValues();await slider(g,128);let b=await outputValues();for(const fx of fxs)assert(Math.abs(b[dim(fx)]-78)<=1);for(const fx of lights.filter(x=>!fxs.includes(x)))assert.equal(a[dim(fx)],b[dim(fx)]);sameOptics(a,b,g);await slider(g,255);}
- ok('4 submasters: escala somente dimmers do proprio grupo');
+ ok('Grupo PAR e 12 faders individuais: 0 -> 157, sem bloqueio');
+ for(const [g,fxs] of Object.entries(m.groups)){let a=await outputValues();await slider(g,128);let b=await outputValues();for(const fx of fxs)assert(Math.abs(b[dim(fx)]-(g==='PAR'?128:78))<=1);for(const fx of lights.filter(x=>!fxs.includes(x)))assert.equal(a[dim(fx)],b[dim(fx)]);sameOptics(a,b,g);await slider(g,g==='PAR'?157:255);}
+ ok('Nível PAR e 3 submasters: somente dimmers do proprio grupo');
  for(const [cue,id] of Object.entries(m.cues)){await click(id);for(const fx of lights)assert.equal((await outputValues())[dim(fx)],157);}
  ok('8 cenas preservam todos os faders');
- await start(m.cues.PREGACAO);await click(m.palette['0:VERMELHO']);let a=await outputValues();assert.deepEqual(a.slice(1,5),[255,0,0,0]);assert.deepEqual(a.slice(11,15),[45,10,0,0]);await click(m.palette['0:APAGAR']);a=await outputValues();assert.deepEqual(a.slice(1,5),[0,0,0,0]);assert.deepEqual(a.slice(11,15),[45,10,0,0]);
- ok('PAR 01 troca cor/apaga sem cor residual e sem alterar PAR 02');
+ await start(m.cues.PREGACAO);await click(m.group_commands['PAR:VERMELHO']);let a=await outputValues();for(const fx of m.groups.PAR)assert.deepEqual(a.slice(m.addresses[fx]+1,m.addresses[fx]+5),[255,0,0,0]);await click(m.group_commands['PAR:APAGAR']);a=await outputValues();for(const fx of m.groups.PAR)assert.deepEqual(a.slice(m.addresses[fx]+1,m.addresses[fx]+5),[0,0,0,0]);
+ ok('Grupo PAR troca cor/apaga os vinte sem resíduos');
  await start(m.cues.LOUVOR);
  for(const [key,id] of Object.entries(m.effects)){
    const g=key.split(':')[0],target=g==='TODOS'?lights:m.groups[g];
    await start(m.stop_effects);const base=await outputValues();await click(id);
    frameQueue=[];const observed=new Map(target.map(fx=>[fx,new Set()]));
-   const deadline=Date.now()+(key.endsWith('VARREDURA')?target.length*210+400:1900);
-   while(Date.now()<deadline){const last=await outputValues();const frames=useFrames?frameQueue.splice(0):[last];for(const v of frames){report.checkedFrames++;sameOptics(base,v,key);for(const fx of lights){if(target.includes(fx)){observed.get(fx).add(v[dim(fx)]);assert(v[dim(fx)]<=base[dim(fx)]);}else assert.equal(v[dim(fx)],base[dim(fx)],key+' fora grupo');}}await sleep(53);}
+   const deadline=Date.now()+(key.endsWith('VARREDURA')||key.endsWith('CAUDA')?target.length*210+400:1900);
+   while(Date.now()<deadline){const last=await outputValues();const frames=useFrames?frameQueue.splice(0):[last];for(const v of frames){report.checkedFrames++;sameOptics(base,v,key);for(const fx of lights){if(target.includes(fx)){observed.get(fx).add(v[dim(fx)]);assert(v[dim(fx)]<=base[dim(fx)]);if(key.endsWith('CAUDA'))assert(v[dim(fx)]>0,key+' apagou '+fx);}else assert.equal(v[dim(fx)],base[dim(fx)],key+' fora grupo');}}await sleep(53);}
    for(const [fx,seen]of observed)assert(seen.size>=2,key+' nao modulou '+fx);
    await start(m.stop_effects);assert.deepEqual(await outputValues(),base,key+' nao restaurou');ok(key);
  }

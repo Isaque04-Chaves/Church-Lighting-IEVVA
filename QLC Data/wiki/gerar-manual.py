@@ -21,7 +21,7 @@ CAPITULOS = [
 CSS = '''
 @page {
  size: A4; margin: 17mm 16mm 19mm;
- @bottom-left { content: "IEVVA · Iluminação · Revisão de 05/10/2026";
+ @bottom-left { content: "IEVVA · Iluminação · Revisão de 12/10/2026";
   font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }
  @bottom-right { content: counter(page) " / " counter(pages);
   font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }

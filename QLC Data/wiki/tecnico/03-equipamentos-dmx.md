@@ -2,7 +2,7 @@
 
 [Início](../../README.md) · [Fontes e pendências](07-fontes-infra-real.md)
 
-**Referência técnica · revisão de 03/10/2026.** O mapa abaixo corresponde ao projeto vigente, com 24 aparelhos, **260 canais ocupados** e último endereço 376, no Universo 1. A verificação do arquivo na nuvem passou; os modos e endereços físicos ainda precisam de conferência no local.
+**Referência técnica · revisão de 12/10/2026.** O mapa abaixo corresponde ao projeto vigente, com 34 aparelhos, **360 canais ocupados** e último endereço 376, no Universo 1. A verificação do arquivo na nuvem passou; os modos e endereços físicos ainda precisam de conferência no local.
 
 Voluntários não alteram este mapa durante a operação. Os números relativos abaixo descrevem o perfil recebido; não autorizam experimentar faixas de efeitos, reset ou fumaça.
 
@@ -20,6 +20,16 @@ Voluntários não alteram este mapa durante a operação. Os números relativos 
 | PAR LED 08 | 071 | 080 | SOG-1864F-1 / 10 CH |
 | PAR LED 09 | 081 | 090 | SOG-1864F-1 / 10 CH |
 | PAR LED 10 | 091 | 100 | SOG-1864F-1 / 10 CH |
+| PAR LED 11 | 101 | 110 | SOG-1864F-1 / 10 CH |
+| PAR LED 12 | 111 | 120 | SOG-1864F-1 / 10 CH |
+| PAR LED 13 | 121 | 130 | SOG-1864F-1 / 10 CH |
+| PAR LED 14 | 131 | 140 | SOG-1864F-1 / 10 CH |
+| PAR LED 15 | 141 | 150 | SOG-1864F-1 / 10 CH |
+| PAR LED 16 | 151 | 160 | SOG-1864F-1 / 10 CH |
+| PAR LED 17 | 161 | 170 | SOG-1864F-1 / 10 CH |
+| PAR LED 18 | 171 | 180 | SOG-1864F-1 / 10 CH |
+| PAR LED 19 | 181 | 190 | SOG-1864F-1 / 10 CH |
+| PAR LED 20 | 191 | 200 | SOG-1864F-1 / 10 CH |
 | MOVE 01 | 201 | 216 | MOV 230W / 16 CH |
 | MOVE 02 | 217 | 232 | MOV 230W / 16 CH |
 | MOVE 03 | 233 | 248 | MOV 230W / 16 CH |
@@ -35,7 +45,7 @@ Voluntários não alteram este mapa durante a operação. Os números relativos 
 | COB 03 | 361 | 368 | COB 400W / 8 CH |
 | COB 04 | 369 | 376 | COB 400W / 8 CH |
 
-Reservas: **101–200** (10 PAR futuros), **265–280** (espaço liberado pela correção dos moves para 16 CH), **377–512** (expansão). Nenhum aparelho virtual foi criado nas reservas.
+Reservas: **265–280** (espaço liberado pela correção dos moves para 16 CH), **377–512** (expansão). Nenhum aparelho virtual foi criado nas reservas.
 
 ## Canais relativos
 
@@ -123,7 +133,7 @@ A nuvem usa perfis junto da cópia de teste, pelo mecanismo local do QLC+. A sa�
 
 ## Distribuição e ligações documentadas
 
-O plano 2D representa PARs na barra 1A, moves na 1B, estrobos/fumaça na barra 2 e COBs na barra 3. Essa disposição é referência do projeto, não medição ou confirmação da montagem definitiva. Não use o desenho para definir destinos de foco.
+Os PARs 11–20 não têm posições físicas atribuídas no monitor; definir após a montagem. O plano 2D anterior representa PARs na barra 1A, moves na 1B, estrobos/fumaça na barra 2 e COBs na barra 3. Essa disposição é referência do projeto, não medição ou confirmação da montagem definitiva. Não use o desenho para definir destinos de foco.
 
 A ligação de dois PARs foi informada como testada pelo usuário: **PC → USB → SL1000 → PAR A IN → PAR A OUT → PAR B IN**. PAR A em 001 e PAR B em 011, ambos em 10 CH. Isso registra aquele teste; não comprova a interface ou todos os aparelhos em outra máquina.
 
@@ -133,7 +143,7 @@ Ligação planejada do conjunto: **PC → USB → SL1000 → DMX → splitter 1/
 
 | Grupo | Conferir no aparelho |
 | --- | --- |
-| PAR | 10 CH e endereços 001, 011, …, 091 |
+| PAR | 10 CH e endereços 001, 011, …, 191 |
 | MOVES | 16 CH e endereços 201, 217, 233, 249; etiquetas antigas de 20 CH precisam ser corrigidas |
 | COB | 8 CH e endereços 345, 353, 361, 369 |
 | ESTROBOS | 15 CH e endereços 283, 298, 313, 328 |
