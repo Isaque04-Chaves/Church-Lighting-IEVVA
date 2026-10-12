@@ -2,7 +2,7 @@
 from pathlib import Path
 from urllib.parse import quote,unquote
 import xml.etree.ElementTree as E,json,re
-b=Path(__file__).resolve().parents[1];p=b/'infraestrutura-24-aparelhos-centralizado.qxw';ap=b/'wiki/revisao-operacao-audit.json';a=json.loads(ap.read_text(encoding='utf-8'))
+b=Path(__file__).resolve().parents[1];p=b/'infraestrutura-iluminacao-igreja-univ1.qxw';ap=b/'wiki/revisao-operacao-audit.json';a=json.loads(ap.read_text(encoding='utf-8'))
 ns='http://www.qlcplus.org/Workspace';q=lambda s:'{'+ns+'}'+s;E.register_namespace('',ns)
 r=E.parse(p).getroot();e=r.find(q('Engine'));v=r.find(q('VirtualConsole'));fs={int(f.get('ID')):f for f in e.findall(q('Function'))}
 patch=[E.tostring(f) for f in e.findall(q('Fixture'))];io=E.tostring(e.find(q('InputOutputMap')))

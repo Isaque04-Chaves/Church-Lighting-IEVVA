@@ -12,7 +12,7 @@ NS = {'q': 'http://www.qlcplus.org/Workspace'}
 def preparar():
     destino = BASE / 'teste-sem-dmx'
     destino.mkdir(exist_ok=True)
-    tree = ET.parse(DATA / 'infraestrutura-24-aparelhos-centralizado.qxw')
+    tree = ET.parse(DATA / 'infraestrutura-iluminacao-igreja-univ1.qxw')
     root = tree.getroot()
     removidos = 0
     for mapa in root.findall('.//q:InputOutputMap', NS):

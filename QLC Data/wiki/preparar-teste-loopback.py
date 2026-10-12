@@ -12,7 +12,7 @@ parser.add_argument('--saida', required=True, type=Path)
 args = parser.parse_args()
 if args.entrada.resolve() == args.saida.resolve():
     parser.error('Entrada e saída devem ser diferentes.')
-main = Path(__file__).resolve().parents[1] / 'infraestrutura-24-aparelhos-centralizado.qxw'
+main = Path(__file__).resolve().parents[1] / 'infraestrutura-iluminacao-igreja-univ1.qxw'
 if args.saida.resolve() == main.resolve():
     parser.error('Não é permitido substituir o arquivo de operação.')
 tree = E.parse(str(args.entrada))

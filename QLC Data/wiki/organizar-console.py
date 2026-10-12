@@ -17,7 +17,7 @@ parser.add_argument('--saida', type=Path, default=Path('/tmp/console-organizada.
 args = parser.parse_args()
 if args.largura < 800 or args.altura < 500:
     parser.error('Use pelo menos 800 × 500 para a console nativa; celular usa o controle web.')
-main = base / 'infraestrutura-24-aparelhos-centralizado.qxw'
+main = base / 'infraestrutura-iluminacao-igreja-univ1.qxw'
 tree = E.parse(str(main))
 ns = {'q': tree.getroot().nsmap[None]}
 before = deepcopy(tree)

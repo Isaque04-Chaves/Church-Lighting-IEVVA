@@ -7,7 +7,7 @@ from urllib.parse import quote, unquote
 import re, shutil, os
 
 base = Path(__file__).resolve().parents[1]
-project = base / 'infraestrutura-24-aparelhos-centralizado.qxw'
+project = base / 'infraestrutura-iluminacao-igreja-univ1.qxw'
 WN = 'http://www.qlcplus.org/Workspace'
 FN = 'http://www.qlcplus.org/FixtureDefinition'
 q = lambda n: '{'+WN+'}'+n

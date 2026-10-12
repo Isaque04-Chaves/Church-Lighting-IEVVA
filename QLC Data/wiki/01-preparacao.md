@@ -6,7 +6,7 @@
 
 ## Abrir a mesa
 
-1. Abra **infraestrutura-24-aparelhos-centralizado.qxw**, dentro de **QLC Data**.
+1. Abra **infraestrutura-iluminacao-igreja-univ1.qxw**, dentro de **QLC Data**.
 2. Entre na **Virtual Console**, em **modo de operação**.
 3. Confira as quatro abas: **CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO**.
 4. Confira os níveis de brilho com o responsável. Ao liberar BLACKOUT, a luz pode voltar imediatamente.

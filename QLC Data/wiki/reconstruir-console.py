@@ -5,7 +5,7 @@ from pathlib import Path
 from copy import deepcopy
 from urllib.parse import quote
 import argparse,json,xml.etree.ElementTree as E
-base=Path(__file__).resolve().parents[1];main=base/'infraestrutura-24-aparelhos-centralizado.qxw'
+base=Path(__file__).resolve().parents[1];main=base/'infraestrutura-iluminacao-igreja-univ1.qxw'
 args=argparse.ArgumentParser();args.add_argument('--publicar',action='store_true');opts=args.parse_args()
 ns='http://www.qlcplus.org/Workspace';q=lambda s:'{'+ns+'}'+s;E.register_namespace('',ns)
 old=E.parse(main).getroot();oldeng=old.find(q('Engine'))

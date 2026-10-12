@@ -8,7 +8,7 @@ Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma do
 
 ## Projeto vigente
 
-- QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-24-aparelhos-centralizado.qxw.
+- QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw.
 - 34 equipamentos: 32 luzes e duas máquinas de fumaça sem emissão na console.
 - Universo 1, 360 canais ocupados, último endereço 376.
 - Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 618 funções no arquivo inspecionado.
@@ -141,3 +141,7 @@ As posições X/Z dos 24 ícones foram deslocadas em −150 mm, compensando meta
 - Projeto com 618 funções; equipamentos, perfis, endereços, USB, monitor e calibrações preservados. Chromium passou nos 16 layouts das quatro páginas com um cartão PAR, 17 faders e quatro pads, incluindo cor de grupo, barra por toque, parada e desconexão/retomada. Capturas nativas e PDFs atualizados; guia de seis páginas e consulta rápida de uma folha.
 - Bateria completa: 42 verificações passaram no QLC+ 5.2.2 com quadros ArtDMX finalizados restritos ao loopback, incluindo 35 ritmos. As cinco CAUDAS foram verificadas em todos os quadros observados: sem mudar cores/direção, sem zerar dimmers ligados e com restauração dos níveis ao parar. Quatro verificações de movimento passaram. Evidências vigentes em wiki/evidencias/2026-10-12-grupo-cauda/. Relatórios anteriores são históricos; não há novo ensaio físico.
 - Controle web exige reinstalar operadores.js/css junto do arquivo de projeto atualizado. ZIP de ensaio Holyrics sem DMX foi regenerado; IDs das cenas de culto preservados. Commit e push autorizados pelo usuário após validação.
+
+## Nome do arquivo e segunda linha de PARs — 12/10/2026
+
+Arquivo vigente renomeado para QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw (Universo 1). Referências de operação, scripts e guias atualizados; evidências históricas preservadas com os nomes originais. Foram adicionados FxItem explícitos para os PARs 11–20, alinhados em X aos PARs 1–10 e em Z=600 mm, abaixo da primeira linha Z=250 mm. São posições ilustrativas solicitadas para o monitor, não coordenadas físicas medidas. Os 24 ícones anteriores, funções, equipamentos, patch, USB e controles foram preservados.

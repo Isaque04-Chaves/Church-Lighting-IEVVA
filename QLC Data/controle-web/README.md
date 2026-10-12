@@ -4,7 +4,7 @@ O computador da mesa mantém o QLC+ 5.2.2 aberto. O celular usa o navegador, na 
 
 ## Preparar no computador da mesa
 
-1. Abra **infraestrutura-24-aparelhos-centralizado.qxw** no QLC+ **5.2.2**.
+1. Abra **infraestrutura-iluminacao-igreja-univ1.qxw** no QLC+ **5.2.2**.
 2. Habilite o servidor web do QLC+ e confira a porta configurada.
 3. Instale os três arquivos **operadores.html**, **operadores.css** e **operadores.js** na pasta **web** da instalação do QLC+, junto de **webaccess-v5.js** e **webaccess-v5.css**. Preserve os arquivos originais. Não coloque os arquivos apenas ao lado do `.qxw`: ele não incorpora a página web.
 4. Com Python disponível, o auxiliar faz a cópia e verifica a pasta de destino:

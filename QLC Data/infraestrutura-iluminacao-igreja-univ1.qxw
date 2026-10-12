@@ -455,6 +455,16 @@
       <FxItem ID="21" XPos="4450" YPos="1000" ZPos="1716.67"/>
       <FxItem ID="22" XPos="3050" YPos="1000" ZPos="983.33"/>
       <FxItem ID="23" XPos="4450" YPos="1000" ZPos="983.33"/>
+      <FxItem ID="24" XPos="250" YPos="1000" ZPos="600"/>
+      <FxItem ID="25" XPos="716.667" YPos="1000" ZPos="600"/>
+      <FxItem ID="26" XPos="1183.33" YPos="1000" ZPos="600"/>
+      <FxItem ID="27" XPos="1650" YPos="1000" ZPos="600"/>
+      <FxItem ID="28" XPos="2116.67" YPos="1000" ZPos="600"/>
+      <FxItem ID="29" XPos="2583.33" YPos="1000" ZPos="600"/>
+      <FxItem ID="30" XPos="3050" YPos="1000" ZPos="600"/>
+      <FxItem ID="31" XPos="3516.67" YPos="1000" ZPos="600"/>
+      <FxItem ID="32" XPos="3983.33" YPos="1000" ZPos="600"/>
+      <FxItem ID="33" XPos="4450" YPos="1000" ZPos="600"/>
     </Monitor>
     <Function ID="0" Name="PAR LED 01 / BRANCO" Type="Scene" Path="Cores/PAR">
       <Speed FadeIn="250" FadeOut="0" Duration="0"/>

@@ -186,7 +186,7 @@ async function engine() {
     assert(args.includes('--port') && /^\d+$/.test(port), 'Informe --port');
     assert(args.includes('--workspace') && workspace, 'Informe --workspace da cópia carregada');
     report.sourceWorkspaceSHA256 = createHash('sha256').update(fs.readFileSync(
-        path.join(__dirname, '../../QLC Data/infraestrutura-24-aparelhos-centralizado.qxw'))).digest('hex');
+        path.join(__dirname, '../../QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw'))).digest('hex');
     report.testWorkspaceSHA256 = createHash('sha256').update(fs.readFileSync(workspace)).digest('hex');
     execFileSync('python3', ['-c',
         "import sys,xml.etree.ElementTree as E; r=E.parse(sys.argv[1]).getroot(); n={'q':'http://www.qlcplus.org/Workspace'}; assert not r.findall('.//q:InputOutputMap//q:Output',n); assert not r.findall('.//q:InputOutputMap//q:Input',n)", workspace]);

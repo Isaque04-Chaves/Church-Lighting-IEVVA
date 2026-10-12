@@ -5,7 +5,7 @@ Projeto de iluminação em QLC+ 5.2.2, com console, perfis, documentação e ref
 - [Wiki e índice do manual](QLC%20Data/README.md).
 - [Guia ilustrado dos operadores — PDF A4](QLC%20Data/wiki/impressao/manual-voluntarios-ievva.pdf).
 - [Consulta rápida — PDF A4](QLC%20Data/wiki/impressao/consulta-rapida-ievva.pdf).
-- [Projeto de operação](QLC%20Data/infraestrutura-24-aparelhos-centralizado.qxw).
+- [Projeto de operação](QLC%20Data/infraestrutura-iluminacao-igreja-univ1.qxw).
 - [Controle pelo celular](QLC%20Data/controle-web/README.md).
 - [Estado e pendências](CONTEXTO.md).
 - [Integração com Holyrics — módulo e configuração](integracoes/holyrics/README.md).

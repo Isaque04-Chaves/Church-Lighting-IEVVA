@@ -1,6 +1,6 @@
 # Guia dos operadores da mesa — IEVVA
 
-**QLC+ 5.2.2 · Arquivo: infraestrutura-24-aparelhos-centralizado.qxw**
+**QLC+ 5.2.2 · Arquivo: infraestrutura-iluminacao-igreja-univ1.qxw**
 
 Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
 
