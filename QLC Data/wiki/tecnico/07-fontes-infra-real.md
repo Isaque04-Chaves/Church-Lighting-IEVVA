@@ -40,7 +40,7 @@ Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../../Inf
 1. Tabela completa do MOV 230W: faixas da roda de cores, gobos, prisma, macros, shutter, reset/lâmpada e CH15/16. Sem ela não podemos montar presets coloridos confiáveis nem comandos de manutenção.
 2. COB: limites dos programas, strobe e reset; hoje temos nomes e ordem, não faixas completas.
 3. Estrobo: o manual apresenta funções, mas não enumera os presets por valor nos canais de efeitos. Controle RGBW direto está mapeado; efeitos nativos exigem ensaio.
-4. Fumaça: a captura configura ventilador 180–255 e fumaça 40–100; a equivalência exata com porcentagem não foi documentada. Não há acionamento automático ou botão de emissão no painel.
+4. Fumaça: a captura configura ventilador 180–255 e fumaça 40–100; a equivalência exata com porcentagem não foi documentada. O painel atual tem pulsos manuais de dois segundos com emissão DMX 80, dentro da faixa capturada, ventilação manual e parada explícita. Não há gatilhos de fumaça nas cenas de culto nem nos ritmos.
 5. Confirmar modos e endereços nos aparelhos, interface USB e limites físicos dos moves.
 
 ## Referência do formato QLC+

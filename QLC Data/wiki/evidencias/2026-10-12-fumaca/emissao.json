@@ -1,0 +1,18 @@
+{
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "measurement": "complete loopback ArtDMX",
+  "checks": [
+    "Emissão zero na abertura",
+    "Pulso máquina 1 isolado e encerrado automaticamente",
+    "Pulso máquina 2 isolado e encerrado automaticamente",
+    "PARAR FUMAÇA cancela as duas",
+    "APAGAR LUZES interrompe emissão",
+    "Ventilação 1 independente da emissão",
+    "Ventilação 2 independente da emissão",
+    "Pulso termina mesmo após desconexão do cliente"
+  ],
+  "at": "2026-10-12T23:23:32.469Z",
+  "success": true,
+  "frames": 596
+}

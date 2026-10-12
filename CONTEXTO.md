@@ -9,9 +9,9 @@ Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma do
 ## Projeto vigente
 
 - QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw.
-- 34 equipamentos: 32 luzes e duas máquinas de fumaça sem emissão na console.
+- 34 equipamentos: 32 luzes e duas máquinas de fumaça com controles manuais na console.
 - Universo 1, 376 canais ocupados, último endereço 376.
-- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 618 funções no arquivo inspecionado.
+- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 627 funções no arquivo inspecionado.
 - Intensidade por barras nativas de canal, controles por grupo e geral; cenas de cor separadas do brilho.
 - Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. Os 20 PARs têm seleção de cor e intensidade somente pelo grupo TODOS OS PAR.
 - Sete padrões de ritmo para cinco alvos, incluindo CAUDA. Funcionamento previsto: um ritmo por vez, variando somente dimmer e recuperando níveis ao parar. A medição pela API expunha quadros intermediários. Duas baterias completas passaram lendo quadros ArtDMX finalizados no loopback; uso nos aparelhos ainda depende de ensaio e liberação local.
@@ -153,3 +153,13 @@ Por instrução do usuário, todos os 20 PARs, inclusive os marcados como reserv
 Foi acrescentado modo local de 20 canais ao perfil MOV 230W, preservando o modo histórico de 16 canais. Os primeiros 16 canais foram mantidos, e CH17–20 acrescentados como não documentados, sem comandos na console. A imagem não contém funções DMX; essa adaptação atende ao endereçamento, mas não comprova compatibilidade funcional do modo físico de 20 canais. Confirmar tabela do aparelho antes de liberar movimentos/manutenção. Cores desconhecidas, reset/lâmpada e CH15–20 não são acionados.
 
 A revisão do mapa passou no XSD dos cinco perfis e no QLC+ 5.2.2: 42 verificações incluindo 35 ritmos, mais quatro verificações de movimento nos endereços novos. Evidências em wiki/evidencias/2026-10-12-moves-20-canais/. Testes restritos à nuvem, sem aparelhos físicos. O perfil MOV 230W atualizado precisa ser instalado junto do projeto no computador de operação.
+
+## Controles de fumaça — 12/10/2026
+
+Solicitação explícita do usuário autoriza criar os controles e fazer commit/push. OUTRAS LUZES ganhou quadro FUMACA, com VENTILACAO 01/02 (CH1, valor inicial zero), PULSO 2s individual (CH2, DMX 80) e PARAR FUMACA. Sequências nativas SingleShot fazem emissão por 2 segundos e depois aplicam emissão zero; não dependem de soltar o botão ou da conexão do celular. Scripts curtos iniciam as sequências e aguardam a entrega dos comandos ao motor. O encerramento e cancelamento aplicam cenas de emissão zero; parar uma cena Effect isoladamente conserva o último valor no motor, por isso a reposição explícita foi necessária. APAGAR LUZES cancela pulsos e aplica zero às duas emissões. Ventilação é independente; BLACKOUT não deve ser usado como parada de fumaça.
+
+627 funções, mesmos equipamentos, endereços, USB, perfis e monitor. Nenhuma fumaça física acionada. O valor 80 não representa volume confirmado, e o perfil não detalha faixas; conferir a resposta dos dois canais nos aparelhos. Operadores devem reinstalar operadores.js/css para ver o quadro responsivo. Guias e cópia de ensaio Holyrics atualizados.
+
+Nesta revisão, oito verificações de fumaça passaram em quadros ArtDMX completos no loopback, mais a regressão completa de 42 verificações de iluminação. Chromium passou nos 16 layouts com 19 faders visíveis e quatro pads. Equipamentos/patch/perfis/USB/monitor e 617 funções de iluminação anteriores preservados; APAGAR LUZES foi ampliado para cancelar emissão. Capturas nativas e PDFs atualizados; evidências em wiki/evidencias/2026-10-12-fumaca/. install_script/start_skill mantêm o ambiente sem saída física, e as instruções de fumaça foram salvas no rascunho; publicar continua sendo ação do usuário.
+
+A conferência final da captura de referência registra emissão 40–100 e ventilação 180–255. Pulso fixado em DMX 80, dentro da faixa registrada; os oito testes específicos foram repetidos com esse valor e passaram. O teste de ventilação usa DMX 204. Essas faixas de configuração não comprovam volume físico.

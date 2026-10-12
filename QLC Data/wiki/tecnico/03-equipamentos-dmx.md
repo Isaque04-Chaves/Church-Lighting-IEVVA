@@ -149,6 +149,6 @@ Ligação planejada do conjunto: **PC → USB → SL1000 → DMX → splitter 1/
 | MOVES | 20 CH e endereços 201, 221, 241, 261; conferir tabela real do modo |
 | COB | 8 CH e endereços 345, 353, 361, 369 |
 | ESTROBOS | 15 CH e endereços 283, 298, 313, 328 |
-| FUMAÇA | 2 CH e endereços 281, 343; cadastrada sem emissão na console |
+| FUMAÇA | 2 CH e endereços 281, 343; ventilação manual, pulsos 2s e PARAR FUMACA |
 
 Não dimensione circuitos elétricos pelos nomes comerciais dos perfis. Há divergências de potência nas fontes; confira as etiquetas físicas. As faixas desconhecidas e os canais técnicos permanecem fora da operação dos voluntários. Consulte [fontes e limitações](07-fontes-infra-real.md).

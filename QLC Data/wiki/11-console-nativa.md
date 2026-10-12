@@ -19,6 +19,8 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Ajustar COBs, estrobos ou luz dos moves | Cor e barras da coluna em OUTRAS LUZES |
 | Usar o ponto azul dos moves | CONTROLE MANUAL / LIBERAR FOCOS, em MOVIMENTO |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
+| Emitir fumaça | PULSO 2s da máquina, em OUTRAS LUZES |
+| Parar fumaça | PARAR FUMACA; ventilação nas barras próprias |
 | Apagar no encerramento | APAGAR LUZES |
 | Suspender a luz | BLACKOUT; ela pode voltar ao liberar |
 

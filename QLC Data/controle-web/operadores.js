@@ -126,7 +126,8 @@ function operatorReflow(vcData) {
       const panels = operatorContainer(pageEl, 'operator-panels');
       children.filter(w => w.type === 'Frame').forEach(w => {
         const panel = operatorFrame(w, 'operator-panel'); panels.appendChild(panel);
-        effects(panel.querySelector(':scope > .vc-frame-content'), operatorSort(w.children));
+        if (w.caption === 'FUMACA') { panel.classList.add('operator-smoke'); w.children.filter(c => c.caption.startsWith('BASE EMISSAO')).forEach(c => operatorEl(c)?.remove()); }
+        if (w.caption !== 'FUMACA') effects(panel.querySelector(':scope > .vc-frame-content'), operatorSort(w.children));
       });
     } else if (page.caption === 'MOVIMENTO') {
       const moves = operatorContainer(pageEl, 'operator-moves', 'Direção dos moves');

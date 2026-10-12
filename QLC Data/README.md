@@ -25,6 +25,8 @@ Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Est
 
 [Controle pelo celular — preparação e operação](controle-web/README.md).
 
+[Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: pulsos de 2 segundos, ventilação individual e PARAR FUMACA.
+
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
 **Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. Use movimento somente nos aparelhos instalados e liberados para operação.

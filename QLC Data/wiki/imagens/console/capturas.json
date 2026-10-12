@@ -7,18 +7,18 @@
     1920,
     1080
   ],
-  "source_sha256": "2c3440d80fc8c4cf2995dfad7189a0c3cc527df660de2de405f1836a2e82aa8d",
-  "test_copy_sha256": "2cf4e14544392ea554731fb876d95384aaad38a3ac6a4b251cec898e96d1c51c",
+  "source_sha256": "ca6c561ee44d37ca26246b102dd9f09f3bb46278d5f1bfe780cf05a20f98ba5f",
+  "test_copy_sha256": "73f91c7e875fdf0fe009c25fe61dba7bedbc56b1312db58638d2cbc574759eeb",
   "physicalOutput": false,
   "screens": {
     "culto.png": "53bf99d1a5f340e0c84045a31203b33ad31c8fc8ef72e8f80a112ac15165c2d2",
     "movimento.png": "b82d6c19d014d26f6febbc7901f00e89b4280dc7829cf3ca01ae7acf1efe92b7",
-    "outras-luzes.png": "cf552f385c9f29c29a5d617825b49c258e85095ef386d61399a942ce73729fde",
+    "outras-luzes.png": "81c80bde06884f061f994b784de43c8fe8500fd1c3165eba1da179add74235ad",
     "par-led.png": "5cd3f6259d1928f72e1232d1c48d597d4f79f5c29203ad9c40c3d02f10abf4e9"
   },
   "image_processing": "captura direta da regi\u00e3o da janela; sem redesenho ou anota\u00e7\u00f5es",
-  "functional_test": "Capturas nativas sem Input/Output; verifica\u00e7\u00f5es funcionais em wiki/evidencias/2026-10-12-grupo-cauda/.",
-  "at": "2026-10-12T11:18:32.272907+00:00",
+  "functional_test": "Capturas sem Input/Output; controles de fuma\u00e7a testados separadamente em wiki/evidencias/2026-10-12-fumaca/.",
+  "at": "2026-10-12T23:25:41.470847+00:00",
   "console_area": [
     1888,
     1040

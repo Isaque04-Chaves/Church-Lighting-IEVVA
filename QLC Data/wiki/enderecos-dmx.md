@@ -41,6 +41,6 @@ Universo 1. Se o visor usar d001 ou apenas 001, configure o mesmo número. Selec
 
 Os moves seguem a imagem: 201, 221, 241 e 261 em modo de 20 canais. Os PARs 11–20 usam a reserva 101–200. Confira se os novos PARs são compatíveis com o perfil SOG-1864F-1 de 10 canais; outro modelo exige sua tabela DMX.
 
-Máquinas de fumaça cadastradas, sem emissão pela console. Não use o monitor para inferir posições físicas dos PARs novos.
+Máquinas de fumaça com ventilação manual e pulsos de emissão de dois segundos em OUTRAS LUZES. Não use o monitor para inferir posições físicas dos PARs novos.
 
 O modo de 20 canais dos moves segue o mapa fornecido. As funções dos canais 17–20 e a correspondência dos primeiros 16 canais precisam de confirmação na tabela DMX do aparelho; a imagem fornece apenas endereços e quantidade de canais.

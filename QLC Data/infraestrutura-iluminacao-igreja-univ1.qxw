@@ -3968,6 +3968,13 @@
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
       <RunOrder>SingleShot</RunOrder>
+      <Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.startFunction%28622%29%3B</Command>
+      <Command>Engine.stopFunction%28626%29%3B</Command>
+      <Command>Engine.stopFunction%28625%29%3B</Command>
+      <Command>Engine.stopFunction%28620%29%3B</Command>
+      <Command>Engine.stopFunction%28618%29%3B</Command>
+      <Command>Engine.stopFunction%28621%29%3B</Command>
+      <Command>Engine.stopFunction%28619%29%3B</Command>
       <Command>Engine.stopFunction%28401%29%3B</Command>
       <Command>Engine.stopFunction%28400%29%3B</Command>
       <Command>Engine.stopFunction%28399%29%3B</Command>
@@ -16507,6 +16514,78 @@
       <Command>if%20%28%21Engine.waitTime%2880%29%29%20return%3B</Command>
       <Command>while%20%28Engine.isFunctionRunning%28584%29%29%20%7B%20if%20%28%21Engine.waitTime%2880%29%29%20return%3B%20%7D</Command>
     </Function>
+    <Function ID="618" Name="FUMACA 01 / EMISSAO 80" Type="Scene" Path="Fumaca">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="20">1,80</FixtureVal>
+    </Function>
+    <Function ID="619" Name="FUMACA 01 / PULSO 2s" Type="Script" Path="Fumaca" Version="2">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <Direction>Forward</Direction>
+      <RunOrder>SingleShot</RunOrder>
+      <Command>Engine.stopOnExit%28false%29%3B</Command>
+      <Command>Engine.stopFunction%28625%29%3B</Command>
+      <Command>Engine.stopFunction%28618%29%3B</Command>
+      <Command>Engine.stopFunction%28623%29%3B</Command>
+      <Command>Engine.startFunction%28625%29%3B</Command>
+      <Command>if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+    </Function>
+    <Function ID="620" Name="FUMACA 02 / EMISSAO 80" Type="Scene" Path="Fumaca">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="21">1,80</FixtureVal>
+    </Function>
+    <Function ID="621" Name="FUMACA 02 / PULSO 2s" Type="Script" Path="Fumaca" Version="2">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <Direction>Forward</Direction>
+      <RunOrder>SingleShot</RunOrder>
+      <Command>Engine.stopOnExit%28false%29%3B</Command>
+      <Command>Engine.stopFunction%28626%29%3B</Command>
+      <Command>Engine.stopFunction%28620%29%3B</Command>
+      <Command>Engine.stopFunction%28624%29%3B</Command>
+      <Command>Engine.startFunction%28626%29%3B</Command>
+      <Command>if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+    </Function>
+    <Function ID="622" Name="PARAR FUMACA" Type="Script" Path="Fumaca" Version="2">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <Direction>Forward</Direction>
+      <RunOrder>SingleShot</RunOrder>
+      <Command>Engine.stopOnExit%28false%29%3B</Command>
+      <Command>Engine.stopFunction%28619%29%3B</Command>
+      <Command>Engine.stopFunction%28621%29%3B</Command>
+      <Command>Engine.stopFunction%28625%29%3B</Command>
+      <Command>Engine.stopFunction%28626%29%3B</Command>
+      <Command>Engine.stopFunction%28618%29%3B</Command>
+      <Command>Engine.stopFunction%28620%29%3B</Command>
+      <Command>Engine.stopFunction%28623%29%3B</Command>
+      <Command>Engine.stopFunction%28624%29%3B</Command>
+      <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
+      <Command>Engine.startFunction%28623%29%3B</Command>
+      <Command>Engine.startFunction%28624%29%3B</Command>
+      <Command>if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+    </Function>
+    <Function ID="623" Name="FUMACA 01 / EMISSAO ZERO" Type="Scene" Path="Fumaca">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="20">1,0</FixtureVal>
+    </Function>
+    <Function ID="624" Name="FUMACA 02 / EMISSAO ZERO" Type="Scene" Path="Fumaca">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="21">1,0</FixtureVal>
+    </Function>
+    <Function ID="625" Name="FUMACA 01 / TEMPORIZADOR 2s" Type="Chaser" Path="Fumaca" Hidden="True">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <Direction>Forward</Direction>
+      <RunOrder>SingleShot</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
+      <Step Number="0" FadeIn="0" Hold="2000" FadeOut="0">618</Step>
+      <Step Number="1" FadeIn="0" Hold="200" FadeOut="0">623</Step>
+    </Function>
+    <Function ID="626" Name="FUMACA 02 / TEMPORIZADOR 2s" Type="Chaser" Path="Fumaca" Hidden="True">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <Direction>Forward</Direction>
+      <RunOrder>SingleShot</RunOrder>
+      <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
+      <Step Number="0" FadeIn="0" Hold="2000" FadeOut="0">620</Step>
+      <Step Number="1" FadeIn="0" Hold="200" FadeOut="0">624</Step>
+    </Function>
   </Engine>
   <VirtualConsole>
     <Frame ID="1" Caption="CULTO">
@@ -17264,7 +17343,7 @@
       <ShowEnableButton>False</ShowEnableButton>
       <Collapsed>False</Collapsed>
       <Disabled>False</Disabled>
-      <Label ID="211" Caption="COB / ESTROBOS / MOVES">
+      <Label ID="211" Caption="LUZES E FUMACA / CONTROLES">
         <WindowState Visible="True" X="29" Y="20" Width="917" Height="45"/>
         <Appearance>
           <ForegroundColor>4293521395</ForegroundColor>
@@ -17309,7 +17388,7 @@
         </Appearance>
       </Label>
       <Frame ID="216" Caption="COB">
-        <WindowState Visible="True" X="29" Y="130" Width="598" Height="858"/>
+        <WindowState Visible="True" X="29" Y="130" Width="598" Height="600"/>
         <Appearance>
           <ForegroundColor>4293521395</ForegroundColor>
           <BackgroundColor>4279970102</BackgroundColor>
@@ -17321,7 +17400,7 @@
         <Collapsed>False</Collapsed>
         <Disabled>False</Disabled>
         <Label ID="217" Caption="COB">
-          <WindowState Visible="True" X="24" Y="15" Width="548" Height="44"/>
+          <WindowState Visible="True" X="24" Y="10" Width="548" Height="31"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4279970102</BackgroundColor>
@@ -17329,7 +17408,7 @@
           </Appearance>
         </Label>
         <Button ID="218" Caption="QUENTE">
-          <WindowState Visible="True" X="24" Y="79" Width="268" Height="59"/>
+          <WindowState Visible="True" X="24" Y="55" Width="268" Height="41"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4287850544</BackgroundColor>
@@ -17339,7 +17418,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="219" Caption="NEUTRO">
-          <WindowState Visible="True" X="306" Y="79" Width="268" Height="59"/>
+          <WindowState Visible="True" X="306" Y="55" Width="268" Height="41"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4286812312</BackgroundColor>
@@ -17349,7 +17428,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="220" Caption="FRIO">
-          <WindowState Visible="True" X="24" Y="151" Width="268" Height="59"/>
+          <WindowState Visible="True" X="24" Y="106" Width="268" Height="41"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4282543493</BackgroundColor>
@@ -17359,7 +17438,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="221" Caption="APAGAR">
-          <WindowState Visible="True" X="306" Y="151" Width="268" Height="59"/>
+          <WindowState Visible="True" X="306" Y="106" Width="268" Height="41"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4281614411</BackgroundColor>
@@ -17369,7 +17448,7 @@
           <Action>Toggle</Action>
         </Button>
         <Frame ID="222" Caption="NIVEIS COB">
-          <WindowState Visible="True" X="16" Y="240" Width="566" Height="285"/>
+          <WindowState Visible="True" X="16" Y="168" Width="566" Height="199"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280497217</BackgroundColor>
@@ -17381,7 +17460,7 @@
           <Collapsed>False</Collapsed>
           <Disabled>False</Disabled>
           <Slider ID="223" Caption="01" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="13" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="13" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17393,7 +17472,7 @@
             </Level>
           </Slider>
           <Slider ID="224" Caption="02" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="114" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="114" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17405,7 +17484,7 @@
             </Level>
           </Slider>
           <Slider ID="225" Caption="03" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="215" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="215" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17417,7 +17496,7 @@
             </Level>
           </Slider>
           <Slider ID="226" Caption="04" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="316" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="316" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17429,7 +17508,7 @@
             </Level>
           </Slider>
           <Label ID="227" Caption="APARELHOS">
-            <WindowState Visible="True" X="16" Y="5" Width="381" Height="35"/>
+            <WindowState Visible="True" X="16" Y="3" Width="381" Height="24"/>
             <Appearance>
               <ForegroundColor>4288327612</ForegroundColor>
               <BackgroundColor>4280497217</BackgroundColor>
@@ -17437,7 +17516,7 @@
             </Appearance>
           </Label>
           <Slider ID="228" Caption="GRUPO" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="436" Y="44" Width="109" Height="223"/>
+            <WindowState Visible="True" X="436" Y="31" Width="109" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17448,7 +17527,7 @@
           </Slider>
         </Frame>
         <Label ID="229" Caption="RITMOS / CORES PRESERVADAS">
-          <WindowState Visible="True" X="24" Y="550" Width="548" Height="38"/>
+          <WindowState Visible="True" X="24" Y="385" Width="548" Height="27"/>
           <Appearance>
             <ForegroundColor>4281972902</ForegroundColor>
             <BackgroundColor>4279970102</BackgroundColor>
@@ -17456,7 +17535,7 @@
           </Appearance>
         </Label>
         <Button ID="230" Caption="PISCA LENTO">
-          <WindowState Visible="True" X="24" Y="606" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="424" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17466,7 +17545,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="231" Caption="PISCA RAPIDO">
-          <WindowState Visible="True" X="306" Y="606" Width="268" Height="50"/>
+          <WindowState Visible="True" X="306" Y="424" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17476,7 +17555,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="232" Caption="PULSO SUAVE">
-          <WindowState Visible="True" X="24" Y="666" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="466" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17486,7 +17565,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="233" Caption="ALTERNADO">
-          <WindowState Visible="True" X="306" Y="666" Width="268" Height="50"/>
+          <WindowState Visible="True" X="306" Y="466" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17496,7 +17575,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="234" Caption="DUPLO FLASH">
-          <WindowState Visible="True" X="24" Y="726" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="508" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17506,7 +17585,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="235" Caption="VARREDURA">
-          <WindowState Visible="True" X="306" Y="726" Width="268" Height="50"/>
+          <WindowState Visible="True" X="306" Y="508" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17516,7 +17595,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="466" Caption="CAUDA">
-          <WindowState Visible="True" X="24" Y="786" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="550" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17527,7 +17606,7 @@
         </Button>
       </Frame>
       <Frame ID="236" Caption="ESTROBOS">
-        <WindowState Visible="True" X="644" Y="130" Width="598" Height="858"/>
+        <WindowState Visible="True" X="644" Y="130" Width="598" Height="600"/>
         <Appearance>
           <ForegroundColor>4293521395</ForegroundColor>
           <BackgroundColor>4279970102</BackgroundColor>
@@ -17539,7 +17618,7 @@
         <Collapsed>False</Collapsed>
         <Disabled>False</Disabled>
         <Label ID="237" Caption="ESTROBOS">
-          <WindowState Visible="True" X="24" Y="15" Width="548" Height="44"/>
+          <WindowState Visible="True" X="24" Y="10" Width="548" Height="31"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4279970102</BackgroundColor>
@@ -17547,7 +17626,7 @@
           </Appearance>
         </Label>
         <Button ID="238" Caption="BRANCO">
-          <WindowState Visible="True" X="24" Y="79" Width="268" Height="59"/>
+          <WindowState Visible="True" X="24" Y="55" Width="268" Height="41"/>
           <Appearance>
             <ForegroundColor>4279640875</ForegroundColor>
             <BackgroundColor>4290233549</BackgroundColor>
@@ -17557,7 +17636,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="239" Caption="AZUL">
-          <WindowState Visible="True" X="306" Y="79" Width="268" Height="59"/>
+          <WindowState Visible="True" X="306" Y="55" Width="268" Height="41"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280700550</BackgroundColor>
@@ -17567,7 +17646,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="240" Caption="ROXO">
-          <WindowState Visible="True" X="24" Y="151" Width="268" Height="59"/>
+          <WindowState Visible="True" X="24" Y="106" Width="268" Height="41"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4284761993</BackgroundColor>
@@ -17577,7 +17656,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="241" Caption="APAGAR">
-          <WindowState Visible="True" X="306" Y="151" Width="268" Height="59"/>
+          <WindowState Visible="True" X="306" Y="106" Width="268" Height="41"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4281614411</BackgroundColor>
@@ -17587,7 +17666,7 @@
           <Action>Toggle</Action>
         </Button>
         <Frame ID="242" Caption="NIVEIS ESTROBOS">
-          <WindowState Visible="True" X="16" Y="240" Width="566" Height="285"/>
+          <WindowState Visible="True" X="16" Y="168" Width="566" Height="199"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280497217</BackgroundColor>
@@ -17599,7 +17678,7 @@
           <Collapsed>False</Collapsed>
           <Disabled>False</Disabled>
           <Slider ID="243" Caption="01" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="13" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="13" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17611,7 +17690,7 @@
             </Level>
           </Slider>
           <Slider ID="244" Caption="02" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="114" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="114" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17623,7 +17702,7 @@
             </Level>
           </Slider>
           <Slider ID="245" Caption="03" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="215" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="215" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17635,7 +17714,7 @@
             </Level>
           </Slider>
           <Slider ID="246" Caption="04" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="316" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="316" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17647,7 +17726,7 @@
             </Level>
           </Slider>
           <Label ID="247" Caption="APARELHOS">
-            <WindowState Visible="True" X="16" Y="5" Width="381" Height="35"/>
+            <WindowState Visible="True" X="16" Y="3" Width="381" Height="24"/>
             <Appearance>
               <ForegroundColor>4288327612</ForegroundColor>
               <BackgroundColor>4280497217</BackgroundColor>
@@ -17655,7 +17734,7 @@
             </Appearance>
           </Label>
           <Slider ID="248" Caption="GRUPO" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="436" Y="44" Width="109" Height="223"/>
+            <WindowState Visible="True" X="436" Y="31" Width="109" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17666,7 +17745,7 @@
           </Slider>
         </Frame>
         <Label ID="249" Caption="RITMOS / CORES PRESERVADAS">
-          <WindowState Visible="True" X="24" Y="550" Width="548" Height="38"/>
+          <WindowState Visible="True" X="24" Y="385" Width="548" Height="27"/>
           <Appearance>
             <ForegroundColor>4281972902</ForegroundColor>
             <BackgroundColor>4279970102</BackgroundColor>
@@ -17674,7 +17753,7 @@
           </Appearance>
         </Label>
         <Button ID="250" Caption="PISCA LENTO">
-          <WindowState Visible="True" X="24" Y="606" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="424" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17684,7 +17763,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="251" Caption="PISCA RAPIDO">
-          <WindowState Visible="True" X="306" Y="606" Width="268" Height="50"/>
+          <WindowState Visible="True" X="306" Y="424" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17694,7 +17773,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="252" Caption="PULSO SUAVE">
-          <WindowState Visible="True" X="24" Y="666" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="466" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17704,7 +17783,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="253" Caption="ALTERNADO">
-          <WindowState Visible="True" X="306" Y="666" Width="268" Height="50"/>
+          <WindowState Visible="True" X="306" Y="466" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17714,7 +17793,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="254" Caption="DUPLO FLASH">
-          <WindowState Visible="True" X="24" Y="726" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="508" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17724,7 +17803,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="255" Caption="VARREDURA">
-          <WindowState Visible="True" X="306" Y="726" Width="268" Height="50"/>
+          <WindowState Visible="True" X="306" Y="508" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17734,7 +17813,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="467" Caption="CAUDA">
-          <WindowState Visible="True" X="24" Y="786" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="550" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17745,7 +17824,7 @@
         </Button>
       </Frame>
       <Frame ID="256" Caption="MOVES">
-        <WindowState Visible="True" X="1261" Y="130" Width="598" Height="858"/>
+        <WindowState Visible="True" X="1261" Y="130" Width="598" Height="600"/>
         <Appearance>
           <ForegroundColor>4293521395</ForegroundColor>
           <BackgroundColor>4279970102</BackgroundColor>
@@ -17757,7 +17836,7 @@
         <Collapsed>False</Collapsed>
         <Disabled>False</Disabled>
         <Label ID="257" Caption="MOVES">
-          <WindowState Visible="True" X="24" Y="15" Width="548" Height="44"/>
+          <WindowState Visible="True" X="24" Y="10" Width="548" Height="31"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4279970102</BackgroundColor>
@@ -17765,7 +17844,7 @@
           </Appearance>
         </Label>
         <Button ID="258" Caption="BRANCO">
-          <WindowState Visible="True" X="24" Y="79" Width="268" Height="59"/>
+          <WindowState Visible="True" X="24" Y="55" Width="268" Height="41"/>
           <Appearance>
             <ForegroundColor>4279640875</ForegroundColor>
             <BackgroundColor>4286945189</BackgroundColor>
@@ -17775,7 +17854,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="259" Caption="APAGAR">
-          <WindowState Visible="True" X="306" Y="79" Width="268" Height="59"/>
+          <WindowState Visible="True" X="306" Y="55" Width="268" Height="41"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4281614411</BackgroundColor>
@@ -17785,7 +17864,7 @@
           <Action>Toggle</Action>
         </Button>
         <Label ID="260" Caption="Direção dos feixes: página MOVIMENTO">
-          <WindowState Visible="True" X="24" Y="147" Width="548" Height="61"/>
+          <WindowState Visible="True" X="24" Y="103" Width="548" Height="43"/>
           <Appearance>
             <ForegroundColor>4288327612</ForegroundColor>
             <BackgroundColor>4279970102</BackgroundColor>
@@ -17793,7 +17872,7 @@
           </Appearance>
         </Label>
         <Frame ID="261" Caption="NIVEIS MOVES">
-          <WindowState Visible="True" X="16" Y="240" Width="566" Height="285"/>
+          <WindowState Visible="True" X="16" Y="168" Width="566" Height="199"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280497217</BackgroundColor>
@@ -17805,7 +17884,7 @@
           <Collapsed>False</Collapsed>
           <Disabled>False</Disabled>
           <Slider ID="262" Caption="01" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="13" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="13" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17817,7 +17896,7 @@
             </Level>
           </Slider>
           <Slider ID="263" Caption="02" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="114" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="114" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17829,7 +17908,7 @@
             </Level>
           </Slider>
           <Slider ID="264" Caption="03" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="215" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="215" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17841,7 +17920,7 @@
             </Level>
           </Slider>
           <Slider ID="265" Caption="04" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="316" Y="44" Width="82" Height="223"/>
+            <WindowState Visible="True" X="316" Y="31" Width="82" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17853,7 +17932,7 @@
             </Level>
           </Slider>
           <Label ID="266" Caption="APARELHOS">
-            <WindowState Visible="True" X="16" Y="5" Width="381" Height="35"/>
+            <WindowState Visible="True" X="16" Y="3" Width="381" Height="24"/>
             <Appearance>
               <ForegroundColor>4288327612</ForegroundColor>
               <BackgroundColor>4280497217</BackgroundColor>
@@ -17861,7 +17940,7 @@
             </Appearance>
           </Label>
           <Slider ID="267" Caption="GRUPO" WidgetStyle="Slider" InvertedAppearance="false">
-            <WindowState Visible="True" X="436" Y="44" Width="109" Height="223"/>
+            <WindowState Visible="True" X="436" Y="31" Width="109" Height="156"/>
             <Appearance>
               <ForegroundColor>4293521395</ForegroundColor>
               <BackgroundColor>4280630091</BackgroundColor>
@@ -17872,7 +17951,7 @@
           </Slider>
         </Frame>
         <Label ID="268" Caption="RITMOS / CORES PRESERVADAS">
-          <WindowState Visible="True" X="24" Y="550" Width="548" Height="38"/>
+          <WindowState Visible="True" X="24" Y="385" Width="548" Height="27"/>
           <Appearance>
             <ForegroundColor>4281972902</ForegroundColor>
             <BackgroundColor>4279970102</BackgroundColor>
@@ -17880,7 +17959,7 @@
           </Appearance>
         </Label>
         <Button ID="269" Caption="PISCA LENTO">
-          <WindowState Visible="True" X="24" Y="606" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="424" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17890,7 +17969,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="270" Caption="PISCA RAPIDO">
-          <WindowState Visible="True" X="306" Y="606" Width="268" Height="50"/>
+          <WindowState Visible="True" X="306" Y="424" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17900,7 +17979,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="271" Caption="PULSO SUAVE">
-          <WindowState Visible="True" X="24" Y="666" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="466" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17910,7 +17989,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="272" Caption="ALTERNADO">
-          <WindowState Visible="True" X="306" Y="666" Width="268" Height="50"/>
+          <WindowState Visible="True" X="306" Y="466" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17920,7 +17999,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="273" Caption="DUPLO FLASH">
-          <WindowState Visible="True" X="24" Y="726" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="508" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17930,7 +18009,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="274" Caption="VARREDURA">
-          <WindowState Visible="True" X="306" Y="726" Width="268" Height="50"/>
+          <WindowState Visible="True" X="306" Y="508" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17940,7 +18019,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="468" Caption="CAUDA">
-          <WindowState Visible="True" X="24" Y="786" Width="268" Height="50"/>
+          <WindowState Visible="True" X="24" Y="550" Width="268" Height="35"/>
           <Appearance>
             <ForegroundColor>4293521395</ForegroundColor>
             <BackgroundColor>4280635224</BackgroundColor>
@@ -17949,6 +18028,81 @@
           <Function ID="583"/>
           <Action>Toggle</Action>
         </Button>
+      </Frame>
+      <Frame ID="469" Caption="FUMACA">
+        <WindowState Visible="True" X="29" Y="746" Width="1830" Height="242"/>
+        <Appearance>
+          <ForegroundColor>4293521395</ForegroundColor>
+          <BackgroundColor>4279970102</BackgroundColor>
+          <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <AllowResize>False</AllowResize>
+        <ShowHeader>False</ShowHeader>
+        <ShowEnableButton>False</ShowEnableButton>
+        <Collapsed>False</Collapsed>
+        <Disabled>False</Disabled>
+        <Button ID="470" Caption="FUMACA 01 / PULSO 2s">
+          <WindowState Visible="True" X="20" Y="60" Width="420" Height="125"/>
+          <Appearance>
+            <ForegroundColor>4293521395</ForegroundColor>
+            <BackgroundColor>4281160015</BackgroundColor>
+            <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="619"/>
+          <Action>Toggle</Action>
+        </Button>
+        <Slider ID="471" Caption="VENTILACAO 01" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="465" Y="20" Width="185" Height="195"/>
+          <Appearance>
+            <ForegroundColor>4293521395</ForegroundColor>
+            <BackgroundColor>4280630091</BackgroundColor>
+            <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="20">0</Channel>
+          </Level>
+        </Slider>
+        <Button ID="472" Caption="FUMACA 02 / PULSO 2s">
+          <WindowState Visible="True" X="700" Y="60" Width="420" Height="125"/>
+          <Appearance>
+            <ForegroundColor>4293521395</ForegroundColor>
+            <BackgroundColor>4281160015</BackgroundColor>
+            <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="621"/>
+          <Action>Toggle</Action>
+        </Button>
+        <Slider ID="473" Caption="VENTILACAO 02" WidgetStyle="Slider" InvertedAppearance="false">
+          <WindowState Visible="True" X="1145" Y="20" Width="185" Height="195"/>
+          <Appearance>
+            <ForegroundColor>4293521395</ForegroundColor>
+            <BackgroundColor>4280630091</BackgroundColor>
+            <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="255" Value="0">
+            <Channel Fixture="21">0</Channel>
+          </Level>
+        </Slider>
+        <Button ID="474" Caption="PARAR FUMACA">
+          <WindowState Visible="True" X="1390" Y="60" Width="415" Height="125"/>
+          <Appearance>
+            <ForegroundColor>4293521395</ForegroundColor>
+            <BackgroundColor>4281160015</BackgroundColor>
+            <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <Function ID="622"/>
+          <Action>Toggle</Action>
+        </Button>
+        <Label ID="475" Caption="FUMACA / PULSOS 2s">
+          <WindowState Visible="True" X="20" Y="5" Width="420" Height="35"/>
+          <Appearance>
+            <ForegroundColor>4293521395</ForegroundColor>
+            <BackgroundColor>4279311141</BackgroundColor>
+            <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+        </Label>
       </Frame>
     </Frame>
     <Frame ID="275" Caption="MOVIMENTO">

@@ -1,4 +1,4 @@
-# OUTRAS LUZES — ajustar por grupo
+# OUTRAS LUZES — luz e fumaça
 
 [Guia dos operadores](../README.md)
 
@@ -6,16 +6,15 @@
 
 ## Operar esta tela
 
-| Coluna da imagem | Escolhas disponíveis |
+| Grupo | Controles |
 | --- | --- |
 | COB | QUENTE, NEUTRO, FRIO e APAGAR |
 | ESTROBOS | BRANCO, AZUL, ROXO e APAGAR |
-| MOVES | BRANCO e APAGAR; a direção fica em MOVIMENTO |
+| MOVES | BRANCO e APAGAR; direção em MOVIMENTO |
+| FUMACA | PULSO 2s por máquina, VENTILACAO e PARAR FUMACA |
 
-Escolha a cor ou APAGAR na coluna desejada. Essa escolha vale para o grupo inteiro.
+Para as luzes, escolha a cor do grupo e ajuste as barras **01–04**. **GRUPO** ajusta o conjunto. Os ritmos aguardam liberação; **PARAR EFEITOS** encerra o ritmo.
 
-As barras **01, 02, 03 e 04** ajustam cada aparelho daquela coluna. A barra **GRUPO** ajusta o conjunto sem mover as barras individuais.
+**Fumaça:** ajuste a ventilação e clique no pulso da máquina desejada. A emissão termina em dois segundos. **PARAR FUMACA** cancela as duas; **APAGAR LUZES** também interrompe a emissão. A ventilação permanece no nível escolhido: zere sua barra para desligá-la. Não use BLACKOUT como parada de fumaça.
 
-**Se uma luz não acender:** confira a cor, a barra do aparelho, GRUPO, GERAL e BLACKOUT. Se persistir, chame o responsável.
-
-Os botões de ritmo na parte inferior aguardam liberação. Para encerrar um ritmo, use **PARAR EFEITOS**, no alto.
+Confirme aquecimento, líquido e resposta no local. [Detalhes dos controles de fumaça](fumaca.md).
