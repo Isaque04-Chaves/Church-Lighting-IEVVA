@@ -10,7 +10,7 @@ Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma do
 
 - QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw.
 - 34 equipamentos: 32 luzes e duas máquinas de fumaça sem emissão na console.
-- Universo 1, 360 canais ocupados, último endereço 376.
+- Universo 1, 376 canais ocupados, último endereço 376.
 - Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 618 funções no arquivo inspecionado.
 - Intensidade por barras nativas de canal, controles por grupo e geral; cenas de cor separadas do brilho.
 - Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. Os 20 PARs têm seleção de cor e intensidade somente pelo grupo TODOS OS PAR.
@@ -145,3 +145,11 @@ As posições X/Z dos 24 ícones foram deslocadas em −150 mm, compensando meta
 ## Nome do arquivo e segunda linha de PARs — 12/10/2026
 
 Arquivo vigente renomeado para QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw (Universo 1). Referências de operação, scripts e guias atualizados; evidências históricas preservadas com os nomes originais. Foram adicionados FxItem explícitos para os PARs 11–20, alinhados em X aos PARs 1–10 e em Z=600 mm, abaixo da primeira linha Z=250 mm. São posições ilustrativas solicitadas para o monitor, não coordenadas físicas medidas. Os 24 ícones anteriores, funções, equipamentos, patch, USB e controles foram preservados.
+
+## Mapa conforme imagem — 12/10/2026
+
+Por instrução do usuário, todos os 20 PARs, inclusive os marcados como reservados na imagem, são aparelhos ativos. Os moves agora ocupam 20 canais cada: 201–220, 221–240, 241–260 e 261–280. Demais aparelhos preservados; 34 equipamentos/376 canais contíguos no Universo 1. Reserva somente 377–512.
+
+Foi acrescentado modo local de 20 canais ao perfil MOV 230W, preservando o modo histórico de 16 canais. Os primeiros 16 canais foram mantidos, e CH17–20 acrescentados como não documentados, sem comandos na console. A imagem não contém funções DMX; essa adaptação atende ao endereçamento, mas não comprova compatibilidade funcional do modo físico de 20 canais. Confirmar tabela do aparelho antes de liberar movimentos/manutenção. Cores desconhecidas, reset/lâmpada e CH15–20 não são acionados.
+
+A revisão do mapa passou no XSD dos cinco perfis e no QLC+ 5.2.2: 42 verificações incluindo 35 ritmos, mais quatro verificações de movimento nos endereços novos. Evidências em wiki/evidencias/2026-10-12-moves-20-canais/. Testes restritos à nuvem, sem aparelhos físicos. O perfil MOV 230W atualizado precisa ser instalado junto do projeto no computador de operação.

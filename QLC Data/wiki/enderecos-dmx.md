@@ -24,10 +24,10 @@ Universo 1. Se o visor usar d001 ou apenas 001, configure o mesmo número. Selec
 | PAR 18 | **A171** | 10 canais |
 | PAR 19 | **A181** | 10 canais |
 | PAR 20 | **A191** | 10 canais |
-| MOVE 1 | **A201** | 16 canais |
-| MOVE 2 | **A217** | 16 canais |
-| MOVE 3 | **A233** | 16 canais |
-| MOVE 4 | **A249** | 16 canais |
+| MOVE 1 | **A201** | 20 canais |
+| MOVE 2 | **A221** | 20 canais |
+| MOVE 3 | **A241** | 20 canais |
+| MOVE 4 | **A261** | 20 canais |
 | FUMAÇA 1 | **A281** | 2 canais |
 | ESTROBO 1 | **A283** | 15 canais |
 | ESTROBO 2 | **A298** | 15 canais |
@@ -39,6 +39,8 @@ Universo 1. Se o visor usar d001 ou apenas 001, configure o mesmo número. Selec
 | COB 3 | **A361** | 8 canais |
 | COB 4 | **A369** | 8 canais |
 
-Os endereços dos 24 aparelhos anteriores foram preservados. Os PARs 11–20 usam a reserva 101–200. Confira se os novos PARs são compatíveis com o perfil SOG-1864F-1 de 10 canais; outro modelo exige sua tabela DMX.
+Os moves seguem a imagem: 201, 221, 241 e 261 em modo de 20 canais. Os PARs 11–20 usam a reserva 101–200. Confira se os novos PARs são compatíveis com o perfil SOG-1864F-1 de 10 canais; outro modelo exige sua tabela DMX.
 
 Máquinas de fumaça cadastradas, sem emissão pela console. Não use o monitor para inferir posições físicas dos PARs novos.
+
+O modo de 20 canais dos moves segue o mapa fornecido. As funções dos canais 17–20 e a correspondência dos primeiros 16 canais precisam de confirmação na tabela DMX do aparelho; a imagem fornece apenas endereços e quantidade de canais.

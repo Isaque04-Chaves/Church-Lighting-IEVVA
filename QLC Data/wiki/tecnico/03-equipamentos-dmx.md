@@ -2,7 +2,7 @@
 
 [Início](../../README.md) · [Fontes e pendências](07-fontes-infra-real.md)
 
-**Referência técnica · revisão de 12/10/2026.** O mapa abaixo corresponde ao projeto vigente, com 34 aparelhos, **360 canais ocupados** e último endereço 376, no Universo 1. A verificação do arquivo na nuvem passou; os modos e endereços físicos ainda precisam de conferência no local.
+**Referência técnica · revisão de 12/10/2026.** O mapa abaixo corresponde ao projeto vigente, com 34 aparelhos, **376 canais ocupados** e último endereço 376, no Universo 1. A verificação do arquivo na nuvem passou; os modos e endereços físicos ainda precisam de conferência no local.
 
 Voluntários não alteram este mapa durante a operação. Os números relativos abaixo descrevem o perfil recebido; não autorizam experimentar faixas de efeitos, reset ou fumaça.
 
@@ -30,10 +30,10 @@ Voluntários não alteram este mapa durante a operação. Os números relativos 
 | PAR LED 18 | 171 | 180 | SOG-1864F-1 / 10 CH |
 | PAR LED 19 | 181 | 190 | SOG-1864F-1 / 10 CH |
 | PAR LED 20 | 191 | 200 | SOG-1864F-1 / 10 CH |
-| MOVE 01 | 201 | 216 | MOV 230W / 16 CH |
-| MOVE 02 | 217 | 232 | MOV 230W / 16 CH |
-| MOVE 03 | 233 | 248 | MOV 230W / 16 CH |
-| MOVE 04 | 249 | 264 | MOV 230W / 16 CH |
+| MOVE 01 | 201 | 220 | MOV 230W / 20 CH |
+| MOVE 02 | 221 | 240 | MOV 230W / 20 CH |
+| MOVE 03 | 241 | 260 | MOV 230W / 20 CH |
+| MOVE 04 | 261 | 280 | MOV 230W / 20 CH |
 | FUMACA 01 | 281 | 282 | FOG HAZER 1500W / 2 CH |
 | ESTROBO 01 | 283 | 297 | STROBO 1000W - 48+8 segmentos / 15 CH |
 | ESTROBO 02 | 298 | 312 | STROBO 1000W - 48+8 segmentos / 15 CH |
@@ -45,7 +45,7 @@ Voluntários não alteram este mapa durante a operação. Os números relativos 
 | COB 03 | 361 | 368 | COB 400W / 8 CH |
 | COB 04 | 369 | 376 | COB 400W / 8 CH |
 
-Reservas: **265–280** (espaço liberado pela correção dos moves para 16 CH), **377–512** (expansão). Nenhum aparelho virtual foi criado nas reservas.
+Reservas: **377–512** (expansão). Nenhum aparelho virtual foi criado nas reservas.
 
 ## Canais relativos
 
@@ -84,6 +84,8 @@ Reservas: **265–280** (espaço liberado pela correção dos moves para 16 CH),
 | 14 | Lâmpada e reset |
 | 15 | CH15 - não documentado |
 | 16 | CH16 - não documentado |
+
+Os canais 17–20 dos moves foram acrescentados como não documentados; não possuem comandos na console. Os primeiros 16 mantêm a descrição do perfil anterior, sem confirmação de sua correspondência no modo físico de 20 canais.
 
 ### COB 400W
 
@@ -144,7 +146,7 @@ Ligação planejada do conjunto: **PC → USB → SL1000 → DMX → splitter 1/
 | Grupo | Conferir no aparelho |
 | --- | --- |
 | PAR | 10 CH e endereços 001, 011, …, 191 |
-| MOVES | 16 CH e endereços 201, 217, 233, 249; etiquetas antigas de 20 CH precisam ser corrigidas |
+| MOVES | 20 CH e endereços 201, 221, 241, 261; conferir tabela real do modo |
 | COB | 8 CH e endereços 345, 353, 361, 369 |
 | ESTROBOS | 15 CH e endereços 283, 298, 313, 328 |
 | FUMAÇA | 2 CH e endereços 281, 343; cadastrada sem emissão na console |

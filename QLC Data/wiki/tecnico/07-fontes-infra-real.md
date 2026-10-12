@@ -19,7 +19,7 @@ Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../../Inf
 
 ## Conflitos resolvidos
 
-- **Moves: 20 × 16 canais.** A folha impressa e as etiquetas antigas indicam 201/221/241/261. A anotação posterior corrige para 16 CH e 201/217/233/249, em acordo com o `.fxt`. Esta correção foi adotada. Não use as etiquetas antigas sem atualizar os endereços físicos.
+- **Moves vigentes: 4 × 20 canais**, endereços 201/221/241/261, por solicitação explícita do usuário conforme a imagem. O modo local de 20 canais conserva os primeiros 16 do perfil anterior e acrescenta CH17–20 sem funções atribuídas. A imagem não comprova o mapa funcional desse modo: é necessária a tabela DMX do fabricante para confirmar a correspondência. A evidência anterior de 16 canais permanece histórica.
 - **PARs:** o projeto contém 20 aparelhos de 10 canais, nos endereços 001–191, ocupando 001–200. Os novos PARs 11–20 usam 101–191; modo e modelo precisam ser conferidos nos aparelhos.
 - **Barra 2:** a tabela detalhada mostra FUM01 em 281, STB01 em 283, STB02 em 298, STB03 em 313, STB04 em 328 e FUM02 em 343. Uma tabela resumida contradiz esses limites; prevaleceu a tabela detalhada, sem sobreposição.
 - **Identidade dos moves:** orçamento anterior dizia 200 W Vorlane; o pastor usa MOV 230W. O perfil segue o mapa MOV 230W recebido. Marca, revisão e potência física precisam ser conferidas na etiqueta; não foi inventado um fabricante. “IEVV - perfil local” identifica a origem da configuração.

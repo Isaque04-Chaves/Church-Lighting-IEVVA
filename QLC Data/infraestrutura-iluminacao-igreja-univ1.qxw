@@ -122,22 +122,22 @@
     <Fixture>
       <Manufacturer>IEVV - perfil local</Manufacturer>
       <Model>MOV 230W</Model>
-      <Mode>16 canais</Mode>
+      <Mode>20 canais</Mode>
       <ID>10</ID>
       <Name>MOVE 01</Name>
       <Universe>0</Universe>
       <Address>200</Address>
-      <Channels>16</Channels>
+      <Channels>20</Channels>
     </Fixture>
     <Fixture>
       <Manufacturer>IEVV - perfil local</Manufacturer>
       <Model>MOV 230W</Model>
-      <Mode>16 canais</Mode>
+      <Mode>20 canais</Mode>
       <ID>11</ID>
       <Name>MOVE 02</Name>
       <Universe>0</Universe>
-      <Address>216</Address>
-      <Channels>16</Channels>
+      <Address>220</Address>
+      <Channels>20</Channels>
     </Fixture>
     <Fixture>
       <Manufacturer>IEVV - perfil local</Manufacturer>
@@ -242,12 +242,12 @@
     <Fixture>
       <Manufacturer>IEVV - perfil local</Manufacturer>
       <Model>MOV 230W</Model>
-      <Mode>16 canais</Mode>
+      <Mode>20 canais</Mode>
       <ID>22</ID>
       <Name>MOVE 03</Name>
       <Universe>0</Universe>
-      <Address>232</Address>
-      <Channels>16</Channels>
+      <Address>240</Address>
+      <Channels>20</Channels>
     </Fixture>
     <Fixture>
       <Manufacturer>SOG</Manufacturer>
@@ -352,12 +352,12 @@
     <Fixture>
       <Manufacturer>IEVV - perfil local</Manufacturer>
       <Model>MOV 230W</Model>
-      <Mode>16 canais</Mode>
+      <Mode>20 canais</Mode>
       <ID>23</ID>
       <Name>MOVE 04</Name>
       <Universe>0</Universe>
-      <Address>248</Address>
-      <Channels>16</Channels>
+      <Address>260</Address>
+      <Channels>20</Channels>
     </Fixture>
     <FixtureGroup ID="0">
       <Name>PAR LED</Name>
