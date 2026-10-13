@@ -7,29 +7,23 @@
     1920,
     1080
   ],
-  "source_sha256": "1835659c3a5e5770cf1a54dc834484459ff6b06ce45da96c96338f820b9d7a9e",
-  "test_copy_sha256": "176caa08ac1c09f15d1cb427d822df56a6ff9d891b842932967ac3b34401d739",
+  "source_sha256": "5e0386f4ec6fa825d25fb24d40ec7afb93ec6aa18476a87f0c4094c5f2f806b6",
+  "test_copy_sha256": "8547dc3abb6a9313facb6f1858fb7c528a827a9b30d9643dbbd1dd631a0695a8",
   "physicalOutput": false,
   "screens": {
-    "culto.png": "53bf99d1a5f340e0c84045a31203b33ad31c8fc8ef72e8f80a112ac15165c2d2",
-    "movimento.png": "bfc175821a8dd5690f98a8366f01dfe4b9b8f79449e054f0770114c754983d14",
-    "outras-luzes.png": "495cb7a6240743226f43059b0c9d5a1fa660e8adb090469f598dc9a4c60e4133",
-    "par-led.png": "a53695dbcf7dbf96fcc778ab0fa81cf3cac9dbf981b9cdc690b36b8415c0153c"
+    "culto.png": "f14cdc4140ef93de8cee618fa198f0b7544dcbe8eb2568f8682163f77eb0b4ef",
+    "movimento.png": "5c3e869f2fee6ad9f619133dda14c4934f435520f2dd97849efcfb75c7995b1d",
+    "outras-luzes.png": "3b27074f983e504649031c4a159c4e916ae427655f89ab77ef0701c740c4d91e",
+    "par-led.png": "4ee11eb83ad5a542899fe3c80cf4ca15f2b4294b4a418886dfc3d3430b3bdd54"
   },
   "image_processing": "captura direta da região da janela; sem redesenho ou anotações",
-  "functional_test": "Capturas anteriores preservadas; MOVIMENTO atualizado para ajustes manuais. Evidências novas em wiki/evidencias/2026-10-12-controles-moves/.",
-  "at": "2026-10-13T01:05:20.068779+00:00",
+  "functional_test": "Suspensão dos MOVEs: 12 verificações estruturais e 21 no motor, cópia sem saídas físicas; evidencias/2026-10-13-moves-suspensos.",
+  "at": "2026-10-13T22:31:27.618685+00:00",
   "console_area": [
     1888,
     1040
   ],
-  "screen_sources": {
-    "movimento.png": {
-      "source_sha256": "731407d620e2857938620a3e60656db8e5129ae30e1f5a01bb5fb079c156dc20",
-      "test_copy_sha256": "c3308854034e49ef1e77214e06c7997f13c5aac41e4718485c0bf42454f41821",
-      "at": "2026-10-13T11:36:18.017532+00:00",
-      "physicalOutput": false,
-      "interface": "QLC+ 5.2.2 nativo em Xvfb :100; 1920x1080"
-    }
-  }
+  "ultima_atualizacao": "2026-10-13",
+  "revisao_moves": "Comandos suspensos; capturas reais da console em cópia sem entradas/saídas físicas",
+  "workspace_sha256": "96af88c582d7fbe368a5fc79c5ceb2e620aeb614a52277c8c904418f5ba56b3f"
 }

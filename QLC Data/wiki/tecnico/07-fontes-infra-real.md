@@ -1,3 +1,5 @@
+> **Estado vigente em 13/10/2026:** o operador revogou o mapa dos MOVEs descrito abaixo. Perfil sem funções atribuídas; controles, cenas e ritmos desvinculados. Endereços mantidos, reserva de 16 canais até confirmação do modo. O mapa e comandos anteriores abaixo são referência histórica, não instrução de operação.
+
 # Fontes e limites dos perfis
 
 [Início](../../README.md) · [Mapa DMX](03-equipamentos-dmx.md)
@@ -8,7 +10,7 @@ Atualização: **05/10/2026**. Os cinco perfis ativos foram derivados das fontes
 
 A pedido do usuário, o perfil passou a usar a tabela ilustrativa: CH1 Pan, CH2 Pan fino, CH3 Tilt, CH4 Tilt fino, CH5 velocidade, CH6 dimmer, CH7 shutter/strobo, CH8 roda de cores, CH9 gobo, CH10 rotação de gobo, CH11 prisma, CH12 rotação do prisma, CH13 foco, CH14 zoom, CH15 macros e CH16 controle/reset. Essa tabela substitui o mapa de cinco canais informado anteriormente, mas não é uma confirmação do fabricante nem um ensaio físico.
 
-Os quatro aparelhos usam modo de 16 canais, mantendo endereços 201/221/241/261. Barras, cenas e ritmos comandam CH6; pads e centralizações CH1–4. Nesta revisão foram acrescentadas barras manuais para CH5 e CH7–14, em valores DMX 0–255, sem presets de cores/efeitos; CH15/16 permanecem sem comandos. Isso inclui shutter: ainda não há valor confirmado para abertura da luz. A seleção BRANCO apenas libera o dimmer, sem escolher cor ou abrir shutter. Instale o perfil atualizado junto do projeto e selecione o modo de 16 canais nos aparelhos.
+Os quatro aparelhos usam modo de 16 canais, mantendo endereços 201/221/241/261. Barras, cenas e ritmos comandam CH6; pads e centralizações CH1–4. Nesta revisão foram acrescentadas barras manuais para CH5 e CH7–14, em valores DMX 0–255, sem presets de cores/efeitos; CH15/16 permanecem sem comandos. Isso inclui shutter: ainda não há valor confirmado para abertura da luz. A seleção ACENDER apenas libera o dimmer, sem escolher cor ou abrir shutter. Instale o perfil atualizado junto do projeto e selecione o modo de 16 canais nos aparelhos.
 
 As referências abaixo são históricas e não prevalecem sobre a tabela solicitada nesta revisão.
 
@@ -37,7 +39,7 @@ Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../../Inf
 
 - Endereços e canais conforme fontes; IDs dos aparelhos preservados. A console e suas funções foram reconstruídas; veja o guia 11.
 - COB: neutro, quente, frio e misturas. O botão NEUTRO usa 190 nos quatro emissores como ponto inicial, não uma temperatura de cor medida.
-- Moves: ligar/apagar luz e níveis por CH6. Não há comandos de roda de cores, shutter ou gobo; faixas ainda não fornecidas para o mapa ilustrativo atual. BRANCO libera o dimmer, sem escolher cor.
+- Moves: ligar/apagar luz e níveis por CH6. Não há comandos de roda de cores, shutter ou gobo; faixas ainda não fornecidas para o mapa ilustrativo atual. ACENDER libera o dimmer, sem escolher cor.
 - Pan/Tilt reconhecidos como 16 bits. A console atual oferece quatro pads independentes, centralização e focos reservados para calibração; a sincronização automática anterior foi removida.
 - Os seis ritmos foram desenhados para variar somente o dimmer do grupo e conservar as cores escolhidas. A API usada inicialmente nos testes retornava quadros intermediários. Duas baterias completas passaram medindo quadros finais no loopback; a liberação nos aparelhos continua pendente. Veja [validação](04-validacao-manutencao.md).
 - Efeitos e programas internos ficam em zero nas cenas comuns. As cenas de operação não escrevem em reset/lâmpada, CH15/16 ou fumaça. O foco dos moves fica em zero, como no perfil recebido, até calibração.
@@ -48,7 +50,7 @@ Os arquivos `.fxt` e as oito capturas estão em [From FreeStyle X2](../../../Inf
 1. Tabela completa do MOV 230W: faixas da roda de cores, gobos, prisma, macros, shutter, reset/lâmpada e CH15/16. Sem ela não podemos montar presets coloridos confiáveis nem comandos de manutenção.
 2. COB: limites dos programas, strobe e reset; hoje temos nomes e ordem, não faixas completas.
 3. Estrobo: o manual apresenta funções, mas não enumera os presets por valor nos canais de efeitos. Controle RGBW direto está mapeado; efeitos nativos exigem ensaio.
-4. Fumaça: a captura configura ventilador 180–255 e fumaça 40–100; a equivalência exata com porcentagem não foi documentada. O painel atual tem pulsos manuais de dois segundos com emissão DMX 80, dentro da faixa capturada, ventilação manual e parada explícita. Não há gatilhos de fumaça nas cenas de culto nem nos ritmos.
+4. Fumaça: a captura configura ventilador 180–255 e fumaça 40–100; a equivalência exata com porcentagem não foi documentada. O painel atual tem barras conjuntas: 0 desliga; 1–100% mapeia para ventilação 180–255 e emissão 40–100. A emissão é contínua até zero/parada. Controladores nativos e observadores aplicam zero ao parar e sincronizam a barra. Não há gatilhos de fumaça nas cenas de culto nem nos ritmos.
 5. Confirmar modos e endereços nos aparelhos, interface USB e limites físicos dos moves.
 
 ## Referência do formato QLC+

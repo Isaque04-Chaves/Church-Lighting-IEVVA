@@ -55,10 +55,12 @@ Atualize operadores.js e operadores.css no computador da mesa junto do projeto: 
 
 ## Fumaça
 
-Em OUTRAS LUZES, use PULSO 2s da máquina indicada, ajuste VENTILACAO e use PARAR FUMACA para cancelar. Atualize operadores.js/css junto do projeto. O encerramento do pulso ocorre no motor mesmo após desconectar o celular; a ventilação permanece no nível escolhido. [Validação dos controles](../wiki/evidencias/2026-10-12-fumaca/README.md).
+Em OUTRAS LUZES, VENTOINHAS e EJECAO DE FUMACA controlam ambas as máquinas. A emissão é contínua até zerar a barra ou PARAR FUMACA; a barra volta a zero ao parar. Atualize operadores.js/css junto do projeto. Perda de conexão não interrompe emissão; operar a parada pela mesa.
 
 ## Bordas e fades
 
 PAR LED ganhou BORDA OFF, cinco funções e VELOCIDADE BORDA para o grupo inteiro. Reinstale operadores.js/css junto do projeto atualizado. As cenas RGB usam fade de um segundo, e os ritmos usam rampas nativas. As luzes começam em 100%, com fumaça/ventilação em zero.
 
 MOVIMENTO inclui AJUSTES DOS MOVES com nove barras DMX para os quatro aparelhos juntos: velocidade, shutter/strobo, cores, gobo, rotações, prisma, foco e zoom. São ajustes manuais em 0–255; confirmar resposta dos aparelhos. Macros e reset não têm acionamento. Reinstale operadores.js/css para ver o quadro.
+
+A console nativa Full HD é a referência principal do layout. O celular é uma interface complementar, sem ditar a geometria da mesa. Fumaça agora usa VENTOINHAS e EJECAO DE FUMACA para ambas as máquinas; PARAR FUMACA zera também a barra de ejeção. Perda de conexão não cancela emissão contínua: parar pelo QLC+ ou zerar a barra.

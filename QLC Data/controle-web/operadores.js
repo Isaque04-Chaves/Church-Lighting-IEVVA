@@ -6,7 +6,7 @@ const nativeSetStatus = setStatus;
 const nativeSelectPage = setSelectedPage;
 let operatorCompatible = false;
 const operatorRhythmsOpen = new Map();
-const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNADO', 'DUPLO FLASH', 'VARREDURA', 'CAUDA'];
+const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNADO', 'DUPLO FLASH', 'VARREDURA', 'CAUDA', 'LUZ CONTINUA'];
 
 function operatorConnected() {
   return state.socket?.readyState === WebSocket.OPEN;
@@ -128,20 +128,22 @@ function operatorReflow(vcData) {
       const panels = operatorContainer(pageEl, 'operator-panels');
       children.filter(w => w.type === 'Frame').forEach(w => {
         const panel = operatorFrame(w, 'operator-panel'); panels.appendChild(panel);
+        if (w.caption === 'MOVES') { panel.inert = true; }
         if (w.caption === 'FUMACA') { panel.classList.add('operator-smoke'); w.children.filter(c => c.caption.startsWith('BASE EMISSAO')).forEach(c => operatorEl(c)?.remove()); }
         if (w.caption !== 'FUMACA') effects(panel.querySelector(':scope > .vc-frame-content'), operatorSort(w.children));
       });
     } else if (page.caption === 'MOVIMENTO') {
-      const moves = operatorContainer(pageEl, 'operator-moves', 'Direção dos moves');
+      const notice = document.createElement('p'); notice.textContent = 'MOVEs suspensos — aguardando novo mapa DMX. Aparelhos e endereços preservados.'; pageEl.appendChild(notice);
+      const moves = operatorContainer(pageEl, 'operator-moves', 'Comandos suspensos'); moves.inert = true;
       children.filter(w => w.type === 'Frame' && w.caption.startsWith('MOVE ')).forEach((w, i) => {
         const card = operatorFrame(w, 'operator-move'); moves.appendChild(card);
         const home = children.find(c => c.caption === `CENTRALIZAR ${String(i + 1).padStart(2, '0')}`);
         if (home) card.appendChild(operatorEl(home));
       });
-      const actions = operatorContainer(pageEl, 'operator-move-actions');
+      const actions = operatorContainer(pageEl, 'operator-move-actions'); actions.inert = true;
       children.filter(w => w.caption === 'CENTRALIZAR OS QUATRO' || w.caption.startsWith('CONTROLE MANUAL')).forEach(w => actions.appendChild(operatorEl(w)));
       const adjustments = children.find(w => w.caption === 'AJUSTES DOS MOVES');
-      if (adjustments) { const el = operatorFrame(adjustments, 'operator-panel'); el.classList.add('operator-move-adjustments'); pageEl.appendChild(el); }
+      if (adjustments) { const el = operatorFrame(adjustments, 'operator-panel'); el.classList.add('operator-move-adjustments'); el.inert = true; pageEl.appendChild(el); }
       const focus = children.find(w => w.caption === 'FOCOS - CALIBRAR');
       if (focus) {
         const el = operatorFrame(focus, 'operator-focus');

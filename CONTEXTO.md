@@ -11,11 +11,11 @@ Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma do
 - QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw.
 - 34 equipamentos: 32 luzes e duas máquinas de fumaça com controles manuais na console.
 - Universo 1, 360 canais ocupados, último endereço 376; MOVEs em modo de 16 canais, com intervalos livres entre aparelhos.
-- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 633 funções no arquivo inspecionado.
+- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 638 funções no arquivo inspecionado.
 - Intensidade por barras nativas de canal, controles por grupo e geral; cenas de cor separadas do brilho.
 - Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. Os 20 PARs têm seleção de cor e intensidade somente pelo grupo TODOS OS PAR.
 - Sete padrões de ritmo para cinco alvos, incluindo CAUDA. Funcionamento previsto: um ritmo por vez, variando somente dimmer e recuperando níveis ao parar. A medição pela API expunha quadros intermediários. Duas baterias completas passaram lendo quadros ArtDMX finalizados no loopback; uso nos aparelhos ainda depende de ensaio e liberação local.
-- Quatro pads Pan/Tilt de 16 bits, liberação manual e centralização; sincronização automática antiga foi retirada.
+- MOVEs suspensos em 13/10/2026: mapa provisório revogado; pads, barras, cenas, ritmos e centralização sem vínculos aos aparelhos. Aguardando novo mapa do operador.
 - Focos reservados continuam vazios e desabilitados até calibração física.
 - Perfis, equipamentos, endereços e saída USB não foram alterados na revisão documental.
 
@@ -205,3 +205,22 @@ Mantidos 633 funções, perfis, patch de 34 aparelhos/360 canais, endereços, US
 Onze verificações novas de ajustes passaram no motor QLC+ 5.2.2, incluindo cada barra em 0/77/128/255, preservação dos demais canais, três cenas e macros/reset zero. Seis verificações de movimento passaram; Chromium passou nos 16 layouts e no toque na barra nova. Evidências em wiki/evidencias/2026-10-12-controles-moves/. Nenhum teste físico ou Holyrics real. Bateria completa de 42 ritmos da revisão anterior não foi repetida porque funções, dimmer e perfis foram preservados. Sem commit/push nesta solicitação.
 
 start_skill foi atualizado e confirmado no rascunho para 29 faders/nove ajustes dos MOVEs. A gravação não publica o ambiente; revisar/salvar e publicar nas configurações continua ação do usuário.
+
+
+## Console Full HD, fumaça conjunta e revisão dos comandos — 12/10/2026
+
+Usuário solicitou barras para ventoinha/ejeção das duas máquinas juntas, prioridade à console nativa Full HD e revisão dos comandos. Quatro páginas preservadas, margens/colunas/cores/fontes padronizadas; controles gerais na mesma posição. CULTO e três grupos ganharam LUZ CONTINUA, ligado à função 377 existente. Pads, bordas, níveis e focos bloqueados permanecem. A web é complementar e continua responsiva, sem impor geometria à mesa. ACENDER dos MOVEs substitui o rótulo BRANCO na operação; IDs e funções anteriores de luz preservados. Formatura descreve COBs como apoio quente/frio, sem RGB.
+
+FUMACA agora possui duas barras Adjust nativas: VENTOINHAS (471) e EJECAO DE FUMACA (473), com ambas as máquinas. Zero desliga; porcentagem arredondada exibida define valores nas faixas 180–255 e 40–100. A emissão é contínua até zero/parada. Cinco funções novas 633–637: controladores contínuos, observadores que aplicam zero ao parar, e cena de ventoinhas zero. Controladores aguardam 80 ms para registrar a intensidade antes de escrever, evitando pico ao iniciar. PARAR FUMACA (622) foi ampliado para parar o controlador da emissão; o slider nativo retorna a zero pela sinalização de função parada. Ventoinhas preservadas por PARAR FUMACA e APAGAR LUZES; BLACKOUT não é parada de fumaça. Perder conexão do celular mantém emissão escolhida; parada disponível na mesa ou após reconexão. Botões individuais de pulso retirados da console; funções antigas mantidas para preservar IDs.
+
+638 funções, 202 widgets, 29 faders visíveis, quatro pads, mesmos 34 aparelhos/360 canais, perfis, patch, USB e monitor. Comparação estrutural confirmou 632 funções anteriores intactas; somente 622 foi ampliada, além das cinco novas. Capturas nativas Full HD e manual de seis páginas atualizados. Lista de pendências em wiki/revisao-comandos.md; evidências em wiki/evidencias/2026-10-12-console-fumaca-revisao/.
+
+Resultados: 42 verificações de iluminação incluindo 35 ritmos; nove fades/bordas; seis movimento; onze ajustes manuais; nove formatura/LUZ CONTINUA; nove fumaça; 28 integração Holyrics por adaptação da API h. Total 114 verificações automatizadas. Nenhum aparelho físico ou Holyrics Windows foi acionado. A bateria de iluminação foi executada antes do refinamento final de arredondamento/espera dos controladores da fumaça; esses refinamentos foram revalidados na bateria específica, sem alterar funções de iluminação. O teste web foi estabilizado para aguardar botões livres, identificar o pacote do widget correto e variar o valor do toque, mantendo as asserções de envio. Resultado final e relatórios na pasta da revisão.
+
+Pendências físicas: ESTROBO 03 continua sem diagnóstico concluído; mapa ilustrativo dos MOVEs precisa ser confrontado com o relato anterior de luz em CH5; faixas de shutter/cores/efeitos desconhecidas; macros/reset sem comandos; focos/limites sem calibração; faixas reais de fumaça e resposta dos ritmos/bordas precisam de ensaio. COBs quente/frio não produzem azul/vermelho puro. Reinstalar projeto/perfil e apresentação web no Windows. Sem commit/push nesta solicitação.
+
+## MOVEs suspensos — 13/10/2026
+
+Solicitação explícita do operador: revogar o mapeamento provisório e aguardar um novo mapa. Mantidos os quatro aparelhos, IDs 10/11/22/23, endereços 201/221/241/261, reserva de 16 canais e saída USB. Retirados todos os FixtureVals, vínculos de sliders e associações de pads destinados aos MOVEs, incluindo cenas gerais e ritmos TODOS. Controles da coluna MOVES e ajustes de movimento desabilitados/desvinculados. Perfil local MOV 230W conserva identidade e 16 slots, mas todos são canais sem função atribuída, sem semântica de dimmer/Pan/Tilt. Não há comando de apagamento físico validado; reabrir o projeto com o perfil atualizado. Mantidas as alterações anteriores de fumaça conjunta e layout Full HD, ainda sem commit. Testes desta revisão: XSD dos cinco perfis, patch de 34 aparelhos/360 canais e inspeção automática de ausência de comandos MOVE; sem ensaio físico. Resultados funcionais anteriores dos MOVEs são históricos e não validam o novo estado suspenso.
+
+Validação adicional desta suspensão: 21 verificações no motor QLC+ 5.2.2, em cópia sem entradas/saídas físicas. Os 64 canais reservados dos MOVEs permaneceram zero na abertura, após tentativas com pads/barras antigos, 14 funções de cena/centralização, conclusão de fade, CAUDA TODOS/MOVES e apagar geral. PAR 01 continuou respondendo a cena. Medição pela API interna; não é ensaio físico. Prints reais atualizados e PDFs regenerados.

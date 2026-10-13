@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Formatura 402: 24 aparelhos RGB, dimmers preservados e MOVEs apagados sem mudar direção",
+    "Formatura 403: 24 aparelhos RGB, dimmers preservados e MOVEs apagados sem mudar direção",
+    "Formatura interrompe ritmo e mantém luz estática",
+    "Retorno ao culto aplica cena prevista e preserva direção",
+    "APAGAR remove formatura sem resíduos",
+    "LUZ CONTINUA TODOS: restaura níveis e óptica",
+    "LUZ CONTINUA COB: restaura níveis e óptica",
+    "LUZ CONTINUA ESTROBOS: restaura níveis e óptica",
+    "LUZ CONTINUA MOVES: restaura níveis e óptica"
+  ],
+  "frames": 1391,
+  "note": "COBs quente/frio são apoio e não RGB; não houve teste físico."
+}

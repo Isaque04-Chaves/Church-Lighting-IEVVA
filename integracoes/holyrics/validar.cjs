@@ -231,7 +231,7 @@ async function engine() {
         pass('consulta do protótipo no motor real');
         // Níveis não máximos tornam a verificação de preservação significativa.
         for (const group of ['GERAL', ...Object.keys(m.groups)]) ws.send(m.sliders[group] + '|255');
-        for (const fx of Object.values(m.groups).flat()) ws.send(m.sliders[fx] + '|157');
+        for (const fx of Object.values(m.groups).flat()) ws.send((m.sliders[fx] ?? m.sliders.PAR) + '|157');
         await sleep(150);
         await click(m.buttons[m.manual][0]);
         for (const [index, fx] of m.groups.MOVES.entries()) {

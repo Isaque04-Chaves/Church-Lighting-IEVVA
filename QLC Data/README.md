@@ -20,18 +20,20 @@ Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Est
 2. [CULTO: cenas e brilho geral](wiki/05-operacao-culto.md).
 3. [PAR LED: todos juntos](wiki/02-operacao.md).
 4. [OUTRAS LUZES: ajustar por grupo](wiki/12-outras-luzes.md).
-5. [MOVIMENTO: direção dos moves](wiki/09-ritmos-focos.md).
+5. [MOVIMENTO: aguardando mapeamento](wiki/09-ritmos-focos.md).
 6. [Consulta rápida](wiki/11-console-nativa.md).
 
 [Controle pelo celular — preparação e operação](controle-web/README.md).
 
-[Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: pulsos de 2 segundos, ventilação individual e PARAR FUMACA.
+[Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: duas barras conjuntas de ventoinhas e ejeção contínua, com PARAR FUMACA.
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
-**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. Use movimento somente nos aparelhos instalados e liberados para operação.
+**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. MOVEs: comandos suspensos até o novo mapa DMX.
 
 Os valores mostrados nos prints são exemplos, não níveis recomendados para o culto. Os prints foram capturados no QLC+ nativo, em uma cópia sem saída para os aparelhos.
+
+[Revisão dos comandos e pendências](wiki/revisao-comandos.md)
 
 [Praticar com o responsável](wiki/08-console-avancada.md)
 

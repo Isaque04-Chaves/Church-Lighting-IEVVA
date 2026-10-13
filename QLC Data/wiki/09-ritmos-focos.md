@@ -1,21 +1,13 @@
-# MOVIMENTO — direção dos moves
+# MOVIMENTO — aguardando mapeamento
 
 [Guia dos operadores](../README.md)
 
 ![Tela MOVIMENTO da Virtual Console](imagens/console/movimento.png)
 
-## Operar esta tela
+Os comandos dos quatro MOVEs estão **suspensos** a pedido do responsável. O mapa provisório foi revogado; aguarde o novo mapa DMX antes de operar esses aparelhos.
 
-1. Use somente os aparelhos instalados e liberados pelo responsável.
-2. Pressione **CONTROLE MANUAL / LIBERAR FOCOS**, abaixo dos quatro quadros.
-3. No quadro do move desejado, arraste o **ponto azul** aos poucos e observe o feixe. Horizontal muda Pan; vertical muda Tilt.
-4. **CENTRALIZAR 01–04** atua somente no aparelho indicado. **CENTRALIZAR OS QUATRO** atua em todos.
-5. Para voltar aos quadros manuais, pressione CONTROLE MANUAL / LIBERAR FOCOS.
+Intensidade, Pan/Tilt, centralização, efeitos e ajustes manuais não enviam comandos aos MOVEs. As cenas de culto e os ritmos também deixaram de atuar neles. Os botões CALIBRAR continuam desabilitados.
 
-**AJUSTES DOS MOVES:** as nove barras mudam velocidade, shutter/strobo, cores, gobo, rotações, prisma, foco e zoom dos quatro aparelhos juntos. Ajuste aos poucos e confira o resultado; valores de 0 a 255 não representam nomes de cores nem percentuais.
+Os aparelhos e seus endereços foram mantidos: **201, 221, 241 e 261**, com reserva de 16 canais por aparelho até a confirmação do novo modo. Os demais grupos de iluminação e os controles conjuntos de fumaça permanecem disponíveis.
 
-**Centralizar não garante apontar ao centro do palco e não é reset mecânico.** Ao voltar ao controle manual, o aparelho pode retomar uma posição anterior.
-
-Os seis botões com **CALIBRAR**, na parte inferior, aguardam preparação técnica. Não habilite nem use esses botões. BLACKOUT suspende o brilho, mas não garante parada de movimento.
-
-**Mapa atual dos MOVEs:** Modo 16 canais: Pan CH1/2, Tilt CH3/4 e luz CH6. Instale o perfil MOV 230W atualizado junto do projeto. Macros e reset continuam sem controles. Ao abrir, os ajustes começam em zero; cenas preservam os valores escolhidos.
+Instale o projeto e o perfil local MOV 230W atualizado juntos. Reabra o projeto para carregar a alteração. Isso não garante desligamento físico dos MOVEs: sem mapa confirmado, não há comando de apagamento validado.

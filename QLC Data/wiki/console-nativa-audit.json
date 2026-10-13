@@ -1,6 +1,6 @@
 {
-  "functions": 633,
-  "widgets": 199,
+  "functions": 638,
+  "widgets": 202,
   "sources": {
     "0": [
       0,
@@ -1228,7 +1228,11 @@
       4,
       47,
       213,
-      278
+      278,
+      512,
+      513,
+      514,
+      515
     ],
     "4294967295": [
       5,
@@ -1561,27 +1565,28 @@
     "VERMELHO": 403
   },
   "fumaca": {
-    "pulsos": [
-      619,
-      621
-    ],
-    "sources": [
-      618,
-      620
-    ],
+    "ventoinhas": 471,
+    "ejecao": 473,
     "parar": 622,
-    "ventilacao": [
-      471,
-      473
-    ],
-    "zero": [
-      623,
-      624
-    ],
-    "temporizadores": [
-      625,
-      626
-    ]
+    "controladores": {
+      "ventoinhas": 633,
+      "ejecao": 635
+    },
+    "observadores": {
+      "ventoinhas": 634,
+      "ejecao": 636
+    },
+    "faixas": {
+      "ventoinhas": [
+        180,
+        255
+      ],
+      "ejecao": [
+        40,
+        100
+      ]
+    },
+    "controle": "duas maquinas juntas; zero desliga; 1–100% varia dentro da faixa documentada"
   },
   "borda": {
     "cenas": [
@@ -1595,123 +1600,95 @@
     "velocidade": 483
   },
   "moves_channels": {
-    "pan": 0,
-    "pan_fine": 1,
-    "tilt": 2,
-    "tilt_fine": 3,
-    "speed": 4,
-    "intensity": 5,
-    "shutter": 6,
-    "color": 7,
-    "gobo": 8,
-    "gobo_rotation": 9,
-    "prism": 10,
-    "prism_rotation": 11,
-    "focus": 12,
-    "zoom": 13,
-    "macros": 14,
-    "control_reset": 15,
-    "source": "Tabela ilustrativa de 16 canais solicitada pelo usuário; somente Pan/Tilt e dimmer comandados; sem validação física."
+    "status": "revogado",
+    "source": "Aguardando novo mapa DMX do operador"
   },
   "moves_adjustments": [
     {
       "id": 502,
       "caption": "VELOCIDADE",
-      "channel": 4,
-      "fixtures": [
-        10,
-        11,
-        22,
-        23
-      ]
+      "channel": null,
+      "fixtures": [],
+      "status": "suspenso"
     },
     {
       "id": 503,
       "caption": "SHUTTER / STROBO",
-      "channel": 6,
-      "fixtures": [
-        10,
-        11,
-        22,
-        23
-      ]
+      "channel": null,
+      "fixtures": [],
+      "status": "suspenso"
     },
     {
       "id": 504,
       "caption": "CORES",
-      "channel": 7,
-      "fixtures": [
-        10,
-        11,
-        22,
-        23
-      ]
+      "channel": null,
+      "fixtures": [],
+      "status": "suspenso"
     },
     {
       "id": 505,
       "caption": "GOBO",
-      "channel": 8,
-      "fixtures": [
-        10,
-        11,
-        22,
-        23
-      ]
+      "channel": null,
+      "fixtures": [],
+      "status": "suspenso"
     },
     {
       "id": 506,
       "caption": "ROTACAO GOBO",
-      "channel": 9,
-      "fixtures": [
-        10,
-        11,
-        22,
-        23
-      ]
+      "channel": null,
+      "fixtures": [],
+      "status": "suspenso"
     },
     {
       "id": 507,
       "caption": "PRISMA",
-      "channel": 10,
-      "fixtures": [
-        10,
-        11,
-        22,
-        23
-      ]
+      "channel": null,
+      "fixtures": [],
+      "status": "suspenso"
     },
     {
       "id": 508,
       "caption": "ROTACAO PRISMA",
-      "channel": 11,
-      "fixtures": [
-        10,
-        11,
-        22,
-        23
-      ]
+      "channel": null,
+      "fixtures": [],
+      "status": "suspenso"
     },
     {
       "id": 509,
       "caption": "FOCO",
-      "channel": 12,
-      "fixtures": [
-        10,
-        11,
-        22,
-        23
-      ]
+      "channel": null,
+      "fixtures": [],
+      "status": "suspenso"
     },
     {
       "id": 510,
       "caption": "ZOOM",
-      "channel": 13,
-      "fixtures": [
-        10,
-        11,
-        22,
-        23
-      ]
+      "channel": null,
+      "fixtures": [],
+      "status": "suspenso"
     }
-  ]
+  ],
+  "luz_continua": [
+    512,
+    513,
+    514,
+    515
+  ],
+  "moves_status": {
+    "status": "suspensos",
+    "data": "2026-10-13",
+    "fixtures": [
+      10,
+      11,
+      22,
+      23
+    ],
+    "enderecos": [
+      201,
+      221,
+      241,
+      261
+    ],
+    "motivo": "Mapa provisório revogado pelo operador; nenhum vínculo de canal ou pad ativo."
+  }
 }

@@ -78,21 +78,33 @@ with sync_playwright() as p:
         page.on('websocket', lambda ws: ws.on('framesent', lambda msg: messages.append(msg)))
         page.goto(url); page.wait_for_selector('.operator-page', state='attached'); page.wait_for_function('!vcRoot.inert')
         page.evaluate('setSelectedPage(0)')
-        page.get_by_role('button', name='LOUVOR', exact=True).tap()
+        cue = page.get_by_role('button', name='LOUVOR', exact=True)
+        cue_id = cue.get_attribute('data-id')
+        page.wait_for_function('(id) => !state.widgets[id].el.classList.contains("state-active")', arg=cue_id)
+        sent_before = len(messages)
+        cue.tap()
         page.wait_for_timeout(700)
-        cue_message = messages[-1]
-        assert cue_message.endswith('|255')
+        cue_message = cue_id + '|255'
+        assert cue_message in messages[sent_before:], messages[sent_before:]
         page.evaluate('setSelectedPage(1)')
         card = page.locator('.operator-par').first
-        card.get_by_role('button', name='VERMELHO', exact=True).tap(); page.wait_for_timeout(400)
-        red_message = messages[-1]
-        assert red_message.endswith('|255') and red_message != cue_message
+        red = card.get_by_role('button', name='VERMELHO', exact=True)
+        red_id = red.get_attribute('data-id')
+        page.wait_for_function('(id) => !state.widgets[id].el.classList.contains("state-active")', arg=red_id)
+        sent_before = len(messages)
+        red.tap(); page.wait_for_timeout(400)
+        red_message = red_id + '|255'
+        assert red_message in messages[sent_before:] and red_message != cue_message, messages[sent_before:]
         slider = card.locator('input[type="range"]')
         slider.scroll_into_view_if_needed()
         rect = slider.bounding_box()
-        page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] / 2)
+        previous = int(slider.input_value())
+        target_y = .25 if previous < 128 else .75
+        page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] * target_y)
         page.wait_for_timeout(100)
-        assert page.evaluate('Number(state.widgets[document.querySelector(".operator-par .vc-slider").dataset.id].input.value)') in range(80, 180)
+        actual = int(slider.input_value())
+        assert actual > 128 if target_y == .25 else actual < 128
+        assert actual != previous
         report['checks'].append('Toque real em cena, cor do grupo PAR e fader; comandos enviados aos widgets existentes')
         # Reconnection must refresh state, without replaying clicks or resetting levels.
         level = slider.input_value()
@@ -113,13 +125,32 @@ with sync_playwright() as p:
         adjustment.scroll_into_view_if_needed()
         control = adjustment.locator('input[type=range]').first
         rect = control.bounding_box()
-        page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] / 2)
+        previous = int(control.input_value())
+        target_y = .25 if previous < 128 else .75
+        page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] * target_y)
         page.wait_for_timeout(200)
-        assert int(control.input_value()) in range(80, 180)
+        actual = int(control.input_value())
+        assert actual > 128 if target_y == .25 else actual < 128
+        assert actual != previous
         assert any(msg.startswith(adjustment.get_attribute('data-id') + '|') for msg in messages)
         report['checks'].append('Toque na barra de ajustes dos quatro MOVEs envia valor DMX ao widget nativo')
         assert page.locator('.operator-focus').evaluate('(el) => el.inert')
         report['checks'].append('Pad responde ao toque; focos CALIBRAR permanecem bloqueados')
+        page.evaluate('setSelectedPage(2)')
+        smoke = page.locator('.operator-smoke')
+        fan = smoke.locator('input[type=range]').nth(0)
+        emission = smoke.locator('input[type=range]').nth(1)
+        for item in [fan, emission]:
+            item.scroll_into_view_if_needed(); rect = item.bounding_box()
+            page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] / 2)
+            page.wait_for_timeout(250)
+            assert int(item.input_value()) > 0
+        fan_level = fan.input_value()
+        smoke.get_by_role('button', name='PARAR FUMACA', exact=True).tap()
+        page.wait_for_function('Number(state.widgets[473].input.value) === 0')
+        assert emission.input_value() == '0' and fan.input_value() == fan_level
+        fan.evaluate('(el) => { el.value = 0; el.dispatchEvent(new Event("input", {bubbles:true})); }')
+        report['checks'].append('Toque nas duas barras de fumaça; PARAR zera ejeção e preserva ventoinhas')
         safety = page.locator('.operator-safety:not([hidden])')
         safety.get_by_role('button', name='BLACKOUT', exact=True).tap(); page.wait_for_timeout(100)
         assert safety.get_by_role('button', name='BLACKOUT', exact=True).evaluate('(el) => el.classList.contains("state-active")')

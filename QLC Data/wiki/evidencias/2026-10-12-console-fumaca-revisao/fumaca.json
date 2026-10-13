@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "measurement": "Complete ArtDMX loopback",
+  "checks": [
+    "Abertura sem emissão/ventilação e barras em zero",
+    "Barra 471 muda ambas, preserva outros canais e zero desliga",
+    "Barra 473 muda ambas, preserva outros canais e zero desliga",
+    "PARAR zera emissão e posição da barra; mantém ventoinhas",
+    "Retoma após parar; APAGAR LUZES zera emissão e barra",
+    "Emissão contínua preservada por mais de dois segundos",
+    "Encerramento com ambos os canais em zero",
+    "Perda do cliente mantém emissão escolhida; nenhum disparo novo",
+    "Reconexão permite zerar as duas emissões"
+  ],
+  "frames": 483
+}

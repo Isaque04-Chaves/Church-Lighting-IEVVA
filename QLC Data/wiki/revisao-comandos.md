@@ -1,0 +1,42 @@
+> **Atualização de 13/10/2026:** o mapa provisório dos MOVEs foi revogado pelo operador. Comandos de intensidade, movimento, centralização e efeitos foram desvinculados; cenas e ritmos não atuam nesses aparelhos. Os resultados abaixo são históricos, anteriores à suspensão. A revisão atual consta em `evidencias/2026-10-13-moves-suspensos/validacao.json`.
+
+# Revisão dos comandos e pendências — 12/10/2026
+
+A console principal foi reorganizada para Full HD, com margens de 24 pixels, colunas alinhadas, cores de identificação e controles gerais nas mesmas posições. O celular permanece complementar; não determina o layout nativo. Os quatro prints e o manual foram atualizados.
+
+## Resultado no software
+
+Não foram encontrados botões com função inexistente, canais fora dos modos configurados ou sobreposição DMX. Os aparelhos, endereços, perfis, USB e vista 2D foram preservados. Os testes usam QLC+ 5.2.2 real em cópias sem saída física; não comprovam resposta dos aparelhos.
+
+| Área | Verificação | Resultado |
+| --- | --- | --- |
+| Iluminação | 42 verificações, incluindo 35 ritmos, recuperação dos níveis, cenas, apagar e centralização | Passou |
+| Fades e bordas | 9 verificações de transições, rampas, bordas e preservação entre cenas | Passou |
+| MOVEs | 6 verificações de direção/dimmer e 11 dos nove ajustes manuais | Passou |
+| Formatura / luz contínua | 9 verificações de cores RGB, direção preservada, parar ritmo e quatro botões LUZ CONTINUA | Passou |
+| Fumaça | 9 verificações de barras conjuntas, zero, parada, retomada, emissão contínua e reconexão | Passou |
+| Holyrics | 28 verificações do módulo com adaptação da API `h`, incluindo cenas no motor e ensaio de momentos | Passou; não é novo ensaio no Holyrics Windows |
+| Web complementar | 16 layouts e testes de toque/conexão | Relatório na pasta de evidências |
+
+As barras de fumaça controlam ambas as máquinas: zero desliga; 1–100% trabalha nas faixas registradas, ventoinhas 180–255 e emissão 40–100. A saída acompanha a porcentagem arredondada exibida: 0% envia zero. Os controladores aguardam registro do valor ao iniciar, evitando um pico no máximo. PARAR FUMACA e APAGAR LUZES interrompem emissão e devolvem sua barra a zero; ventoinhas são independentes. A emissão continua se o celular desconectar e precisa ser parada pela mesa ou após reconectar.
+
+Também foram corrigidas indicações ambíguas: ACENDER dos MOVEs libera o dimmer, sem prometer cor branca; os COBs da formatura são apoio quente/frio, sem RGB. LUZ CONTINUA é um atalho para parar os ritmos e restaurar os níveis, sem mudar a cena escolhida.
+
+Uma repetição do teste web falhou ao verificar a última mensagem e outra ao exigir novo envio quando o toque repetia o valor já ajustado. O teste agora aguarda botões Toggle livres, identifica a mensagem do widget exato e toca numa posição diferente do valor atual. As verificações de comando foram preservadas; a repetição e o teste das duas barras de fumaça constam no relatório. Isso não demonstrou defeito no motor.
+
+## Pendências nos aparelhos
+
+1. **Mapa dos MOVEs:** o modo atual de 16 canais segue a tabela ilustrativa solicitada, com dimmer no CH6. Antes disso o operador havia informado luz no CH5. Confirmar no aparelho a ordem efetiva e o modo selecionado; em especial, CH5 velocidade / CH6 dimmer / CH7 shutter. Os testes só confirmam os canais que o programa envia.
+2. **Shutter, cores e efeitos dos MOVEs:** nove barras manuais funcionam no software, mas faltam as faixas reais e o valor de abertura do shutter. Não há presets nomeados de cores. Macros CH15 e reset CH16 continuam sem acionamento.
+3. **ESTROBO 03:** permanece o relato de padrão quadriculado multicolor e ausência de resposta. No projeto ele está em A313, 15 canais, com o mesmo perfil dos outros três. Conferir modo/endereço, comparar resposta e testar cabeamento/posição na linha; não foi declarado corrigido.
+4. **Focos e percursos:** os seis destinos CALIBRAR continuam vazios e bloqueados. Calibrar posições, inversões e limites dos MOVEs no local antes de habilitar.
+5. **Fumaça:** confirmar aquecimento, resposta dos dois canais e velocidades/volume reais. As faixas vêm da configuração recebida; porcentagem do controle não é volume medido. Confirmar que as duas máquinas usam o mesmo mapa.
+6. **PARs e estrobos:** conferir fisicamente cores, cinco funções de borda, sentido da velocidade e todos os ritmos. CAUDA mantém um piso de 20% do brilho ajustado no software; a percepção real depende dos aparelhos.
+7. **COBs:** os equipamentos descritos são quente/frio, não RGB. Para azul/vermelho puro nesses pontos seria necessário equipamento compatível; os presets atuais usam os COBs como apoio.
+8. **Ensaio no Windows:** instalar projeto, perfil MOV atualizado e operadores.js/css, conferir escala da tela e saída SL1000. Repetir operação e integração no PC da igreja. Telefone físico, Safari e Wi-Fi ficam em segundo plano nesta revisão.
+
+## Arquivos e evidências
+
+[Relatórios e scripts da revisão](evidencias/2026-10-12-console-fumaca-revisao/README.md) · [Operação da fumaça](fumaca.md) · [Guia impresso](impressao/manual-voluntarios-ievva.pdf)
+
+A liberação dos recursos físicos deve ser registrada pelo responsável após o ensaio. Esta revisão não realizou commit nem push.

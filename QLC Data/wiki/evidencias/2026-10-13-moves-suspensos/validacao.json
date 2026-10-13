@@ -1,0 +1,20 @@
+{
+  "data": "2026-10-13",
+  "tipo": "inspecao estrutural XML; sem aparelhos físicos",
+  "success": true,
+  "checks": {
+    "nenhum_valor_de_cena_MOVE": true,
+    "nenhum_slider_MOVE": true,
+    "nenhum_pad_MOVE": true,
+    "nenhum_script_direto_MOVE": true,
+    "controles_MOVE_sem_funcoes": true,
+    "quadros_MOVE_desabilitados": true,
+    "centralizacao_desvinculada": true,
+    "34_equipamentos": true,
+    "enderecos_MOVE_preservados": true,
+    "fumaça_conjunta_preservada": true,
+    "16_canais_sem_semantica_provisoria": true,
+    "outros_grupos_com_cenas": true
+  },
+  "sha256": "5e0386f4ec6fa825d25fb24d40ec7afb93ec6aa18476a87f0c4094c5f2f806b6"
+}

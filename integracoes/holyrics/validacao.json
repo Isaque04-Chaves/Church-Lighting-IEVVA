@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-06T00:00:39.810Z",
+  "at": "2026-10-13T21:44:24.017Z",
   "engine": "QLC+ 5.2.2 Linux",
   "holyricsRuntime": false,
   "physicalOutput": false,
@@ -34,6 +34,6 @@
     "ensaio completo: tomada manual, LUZ BRANCA e retomada automática explícita"
   ],
   "status": "passed",
-  "sourceWorkspaceSHA256": "eee7321ce7722f6bd145c80164f998634fb070d608453a1237aabe40d3b13404",
-  "testWorkspaceSHA256": "c8c8faad7be519633681dec07fc48c7a153a564a6ea99d6586163b8ed705a001"
+  "sourceWorkspaceSHA256": "ec32fdf737c38f79d35a21334df98d45ddc6d28614ef483e6026cae87a6d82d0",
+  "testWorkspaceSHA256": "deab19165639b876acd9d9390316317a2d13a4309191ddeb731c95451f4ed080"
 }

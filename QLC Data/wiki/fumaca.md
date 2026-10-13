@@ -2,10 +2,15 @@
 
 [Guia dos operadores](../README.md)
 
-## Fumaça
+Em **OUTRAS LUZES**, o quadro **FUMACA / DUAS MAQUINAS JUNTAS** tem duas barras:
 
-No quadro **FUMACA**, ajuste **VENTILACAO 01/02** conforme o aparelho. Cada botão **PULSO 2s** comanda somente a máquina indicada durante dois segundos, com valor DMX 80 no canal de emissão. O pulso termina sozinho; **PARAR FUMACA** cancela as duas. **APAGAR LUZES** também interrompe a emissão. A ventilação é independente e permanece no nível escolhido; para desligá-la, zere sua barra.
+- **VENTOINHAS:** ajusta a ventilação das duas máquinas ao mesmo tempo.
+- **EJECAO DE FUMACA:** ajusta a emissão contínua das duas máquinas ao mesmo tempo.
 
-Não use BLACKOUT como botão de parada de fumaça. As porcentagens das barras representam valores de controle DMX, não volume real. Confirme aquecimento, líquido e resposta dos canais no aparelho antes de usar durante o evento.
+Zero desliga o respectivo canal. De 1 a 100%, as barras variam dentro das faixas registradas: ventoinhas DMX 180–255; emissão DMX 40–100. A porcentagem representa ajuste dentro da faixa, não volume físico medido. Ambos os controles começam em zero ao abrir o projeto.
 
-A captura de referência registra ventilação 180–255 e emissão 40–100. Para ventilação, isso corresponde aproximadamente a 71–100% da barra DMX; confirme a resposta no aparelho. O pulso foi fixado em DMX 80, dentro da faixa de emissão registrada.
+**PARAR FUMACA** zera a emissão e a barra de ejeção, mantendo as ventoinhas no ajuste escolhido. **APAGAR LUZES** também interrompe a emissão. Para retomar, aumente novamente a barra de ejeção; para desligar as ventoinhas, zere sua barra.
+
+A emissão não é mais um pulso de dois segundos: continua até zerar ou parar. Se o celular perder conexão, o QLC+ mantém o último ajuste; a mesa continua responsável pela parada. **BLACKOUT não é parada de fumaça.**
+
+Confira aquecimento, líquido, ventilação do ambiente e resposta dos canais no aparelho antes de operar. Nenhuma máquina física foi acionada nos testes da nuvem.
