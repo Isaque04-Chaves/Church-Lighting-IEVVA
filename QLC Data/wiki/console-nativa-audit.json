@@ -1,6 +1,6 @@
 {
   "functions": 633,
-  "widgets": 180,
+  "widgets": 199,
   "sources": {
     "0": [
       0,
@@ -1014,6 +1014,14 @@
     "TODOS:CAUDA": 584
   },
   "masks": [
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
     219,
     220,
     225,
@@ -1585,5 +1593,125 @@
       632
     ],
     "velocidade": 483
-  }
+  },
+  "moves_channels": {
+    "pan": 0,
+    "pan_fine": 1,
+    "tilt": 2,
+    "tilt_fine": 3,
+    "speed": 4,
+    "intensity": 5,
+    "shutter": 6,
+    "color": 7,
+    "gobo": 8,
+    "gobo_rotation": 9,
+    "prism": 10,
+    "prism_rotation": 11,
+    "focus": 12,
+    "zoom": 13,
+    "macros": 14,
+    "control_reset": 15,
+    "source": "Tabela ilustrativa de 16 canais solicitada pelo usuário; somente Pan/Tilt e dimmer comandados; sem validação física."
+  },
+  "moves_adjustments": [
+    {
+      "id": 502,
+      "caption": "VELOCIDADE",
+      "channel": 4,
+      "fixtures": [
+        10,
+        11,
+        22,
+        23
+      ]
+    },
+    {
+      "id": 503,
+      "caption": "SHUTTER / STROBO",
+      "channel": 6,
+      "fixtures": [
+        10,
+        11,
+        22,
+        23
+      ]
+    },
+    {
+      "id": 504,
+      "caption": "CORES",
+      "channel": 7,
+      "fixtures": [
+        10,
+        11,
+        22,
+        23
+      ]
+    },
+    {
+      "id": 505,
+      "caption": "GOBO",
+      "channel": 8,
+      "fixtures": [
+        10,
+        11,
+        22,
+        23
+      ]
+    },
+    {
+      "id": 506,
+      "caption": "ROTACAO GOBO",
+      "channel": 9,
+      "fixtures": [
+        10,
+        11,
+        22,
+        23
+      ]
+    },
+    {
+      "id": 507,
+      "caption": "PRISMA",
+      "channel": 10,
+      "fixtures": [
+        10,
+        11,
+        22,
+        23
+      ]
+    },
+    {
+      "id": 508,
+      "caption": "ROTACAO PRISMA",
+      "channel": 11,
+      "fixtures": [
+        10,
+        11,
+        22,
+        23
+      ]
+    },
+    {
+      "id": 509,
+      "caption": "FOCO",
+      "channel": 12,
+      "fixtures": [
+        10,
+        11,
+        22,
+        23
+      ]
+    },
+    {
+      "id": 510,
+      "caption": "ZOOM",
+      "channel": 13,
+      "fixtures": [
+        10,
+        11,
+        22,
+        23
+      ]
+    }
+  ]
 }

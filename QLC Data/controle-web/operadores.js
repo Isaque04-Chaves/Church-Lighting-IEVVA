@@ -140,6 +140,8 @@ function operatorReflow(vcData) {
       });
       const actions = operatorContainer(pageEl, 'operator-move-actions');
       children.filter(w => w.caption === 'CENTRALIZAR OS QUATRO' || w.caption.startsWith('CONTROLE MANUAL')).forEach(w => actions.appendChild(operatorEl(w)));
+      const adjustments = children.find(w => w.caption === 'AJUSTES DOS MOVES');
+      if (adjustments) { const el = operatorFrame(adjustments, 'operator-panel'); el.classList.add('operator-move-adjustments'); pageEl.appendChild(el); }
       const focus = children.find(w => w.caption === 'FOCOS - CALIBRAR');
       if (focus) {
         const el = operatorFrame(focus, 'operator-focus');

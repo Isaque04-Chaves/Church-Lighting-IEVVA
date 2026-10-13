@@ -112,3 +112,7 @@ body { margin: 0; background: #111b25; font-family: system-ui, sans-serif; }
 .operator-border > .vc-frame-content { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .operator-border > .vc-frame-content > .vc-slider { grid-column: 1 / -1; }
 @media (max-width: 700px) { .operator-border > .vc-frame-content { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.operator-move-adjustments > .vc-frame-content { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .operator-move-adjustments > .vc-frame-content { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .operator-move-adjustments > .vc-frame-content { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

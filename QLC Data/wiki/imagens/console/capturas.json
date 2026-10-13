@@ -1,7 +1,7 @@
 {
   "engine": "QLC+ 5.2.2",
   "Qt": "6.8.2",
-  "interface": "nativa, modo de opera\u00e7\u00e3o/kiosk",
+  "interface": "nativa, modo de operação/kiosk",
   "platform": "Linux",
   "capture_size": [
     1920,
@@ -12,15 +12,24 @@
   "physicalOutput": false,
   "screens": {
     "culto.png": "53bf99d1a5f340e0c84045a31203b33ad31c8fc8ef72e8f80a112ac15165c2d2",
-    "movimento.png": "b82d6c19d014d26f6febbc7901f00e89b4280dc7829cf3ca01ae7acf1efe92b7",
+    "movimento.png": "bfc175821a8dd5690f98a8366f01dfe4b9b8f79449e054f0770114c754983d14",
     "outras-luzes.png": "495cb7a6240743226f43059b0c9d5a1fa660e8adb090469f598dc9a4c60e4133",
     "par-led.png": "a53695dbcf7dbf96fcc778ab0fa81cf3cac9dbf981b9cdc690b36b8415c0153c"
   },
-  "image_processing": "captura direta da regi\u00e3o da janela; sem redesenho ou anota\u00e7\u00f5es",
-  "functional_test": "Capturas sem Input/Output; testes funcionais em wiki/evidencias/2026-10-12-fades-borda/.",
+  "image_processing": "captura direta da região da janela; sem redesenho ou anotações",
+  "functional_test": "Capturas anteriores preservadas; MOVIMENTO atualizado para ajustes manuais. Evidências novas em wiki/evidencias/2026-10-12-controles-moves/.",
   "at": "2026-10-13T01:05:20.068779+00:00",
   "console_area": [
     1888,
     1040
-  ]
+  ],
+  "screen_sources": {
+    "movimento.png": {
+      "source_sha256": "731407d620e2857938620a3e60656db8e5129ae30e1f5a01bb5fb079c156dc20",
+      "test_copy_sha256": "c3308854034e49ef1e77214e06c7997f13c5aac41e4718485c0bf42454f41821",
+      "at": "2026-10-13T11:36:18.017532+00:00",
+      "physicalOutput": false,
+      "interface": "QLC+ 5.2.2 nativo em Xvfb :100; 1920x1080"
+    }
+  }
 }

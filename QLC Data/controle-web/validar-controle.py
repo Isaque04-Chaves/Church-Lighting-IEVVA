@@ -31,9 +31,10 @@ with sync_playwright() as p:
             page.wait_for_function('operatorConnected() && !vcRoot.inert')
             page.wait_for_timeout(100)
             assert page.locator('.operator-par').count() == 1
-            assert page.locator('.operator-page .vc-slider').count() == 20
+            assert page.locator('.operator-page .vc-slider').count() == 29
             assert page.locator('.operator-par .vc-slider').count() == 1
             assert page.locator('.operator-move .vc-xypad').count() == 4
+            assert page.locator('.operator-move-adjustments .vc-slider').count() == 9
             for index, name in enumerate(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']):
                 if page.locator('#pagesSelect').is_visible():
                     page.locator('#pagesSelect').select_option(str(index))
@@ -108,6 +109,15 @@ with sync_playwright() as p:
         page.touchscreen.tap(rect['x'] + rect['width'] * .3, rect['y'] + rect['height'] * .7)
         page.wait_for_timeout(100)
         assert any('|XYPAD|' in msg for msg in messages)
+        adjustment = page.locator('.operator-move-adjustments .vc-slider').first
+        adjustment.scroll_into_view_if_needed()
+        control = adjustment.locator('input[type=range]').first
+        rect = control.bounding_box()
+        page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] / 2)
+        page.wait_for_timeout(200)
+        assert int(control.input_value()) in range(80, 180)
+        assert any(msg.startswith(adjustment.get_attribute('data-id') + '|') for msg in messages)
+        report['checks'].append('Toque na barra de ajustes dos quatro MOVEs envia valor DMX ao widget nativo')
         assert page.locator('.operator-focus').evaluate('(el) => el.inert')
         report['checks'].append('Pad responde ao toque; focos CALIBRAR permanecem bloqueados')
         safety = page.locator('.operator-safety:not([hidden])')

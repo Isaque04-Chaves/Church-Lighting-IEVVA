@@ -18,3 +18,5 @@ Para as luzes, escolha a cor do grupo e ajuste as barras **01–04**. **GRUPO** 
 **Fumaça:** ajuste a ventilação e clique no pulso da máquina desejada. A emissão termina em dois segundos. **PARAR FUMACA** cancela as duas; **APAGAR LUZES** também interrompe a emissão. A ventilação permanece no nível escolhido: zere sua barra para desligá-la. Não use BLACKOUT como parada de fumaça.
 
 Confirme aquecimento, líquido e resposta no local. [Detalhes dos controles de fumaça](fumaca.md).
+
+**MOVEs:** as barras ajustam CH6; a seleção BRANCO libera a luz, sem comandar shutter ou escolher cor no aparelho. APAGAR zera a luz sem mudar Pan/Tilt. O perfil atualizado é necessário para separar intensidade e movimento.

@@ -2,7 +2,7 @@
 
 [Início](../../README.md) · [Fontes e pendências](07-fontes-infra-real.md)
 
-**Referência técnica · revisão de 12/10/2026.** O mapa abaixo corresponde ao projeto vigente, com 34 aparelhos, **376 canais ocupados** e último endereço 376, no Universo 1. A verificação do arquivo na nuvem passou; os modos e endereços físicos ainda precisam de conferência no local.
+**Referência técnica · revisão de 12/10/2026.** O mapa abaixo corresponde ao projeto vigente, com 34 aparelhos, **360 canais ocupados** e último endereço 376, no Universo 1. A verificação do arquivo na nuvem passou; os modos e endereços físicos ainda precisam de conferência no local.
 
 Voluntários não alteram este mapa durante a operação. Os números relativos abaixo descrevem o perfil recebido; não autorizam experimentar faixas de efeitos, reset ou fumaça.
 
@@ -30,10 +30,10 @@ Voluntários não alteram este mapa durante a operação. Os números relativos 
 | PAR LED 18 | 171 | 180 | SOG-1864F-1 / 10 CH |
 | PAR LED 19 | 181 | 190 | SOG-1864F-1 / 10 CH |
 | PAR LED 20 | 191 | 200 | SOG-1864F-1 / 10 CH |
-| MOVE 01 | 201 | 220 | MOV 230W / 20 CH |
-| MOVE 02 | 221 | 240 | MOV 230W / 20 CH |
-| MOVE 03 | 241 | 260 | MOV 230W / 20 CH |
-| MOVE 04 | 261 | 280 | MOV 230W / 20 CH |
+| MOVE 01 | 201 | 216 | MOV 230W / 16 CH |
+| MOVE 02 | 221 | 236 | MOV 230W / 16 CH |
+| MOVE 03 | 241 | 256 | MOV 230W / 16 CH |
+| MOVE 04 | 261 | 276 | MOV 230W / 16 CH |
 | FUMACA 01 | 281 | 282 | FOG HAZER 1500W / 2 CH |
 | ESTROBO 01 | 283 | 297 | STROBO 1000W - 48+8 segmentos / 15 CH |
 | ESTROBO 02 | 298 | 312 | STROBO 1000W - 48+8 segmentos / 15 CH |
@@ -64,28 +64,28 @@ Reservas: **377–512** (expansão). Nenhum aparelho virtual foi criado nas rese
 | 9 | Efeito de borda |
 | 10 | Velocidade de borda |
 
-### MOV 230W
+### MOV 230W — modo 16 canais
 
 | Canal | Função |
 | --- | --- |
-| 1 | Roda de cores |
-| 2 | Shutter e strobo |
-| 3 | Intensidade |
-| 4 | Gobos |
-| 5 | Prisma |
-| 6 | Rotação do prisma |
-| 7 | Efeito e macro |
-| 8 | Foco |
-| 9 | Pan |
-| 10 | Pan fino |
-| 11 | Tilt |
-| 12 | Tilt fino |
-| 13 | Velocidade de movimento |
-| 14 | Lâmpada e reset |
-| 15 | CH15 - não documentado |
-| 16 | CH16 - não documentado |
+| 1 | Pan |
+| 2 | Pan fino |
+| 3 | Tilt |
+| 4 | Tilt fino |
+| 5 | Velocidade Pan/Tilt |
+| 6 | Dimmer |
+| 7 | Shutter / Strobe |
+| 8 | Roda de cores |
+| 9 | Roda de gobos |
+| 10 | Rotação de gobo |
+| 11 | Prisma |
+| 12 | Rotação do prisma |
+| 13 | Foco |
+| 14 | Zoom |
+| 15 | Macros |
+| 16 | Controle / Reset |
 
-Os canais 17–20 dos moves foram acrescentados como não documentados; não possuem comandos na console. Os primeiros 16 mantêm a descrição do perfil anterior, sem confirmação de sua correspondência no modo físico de 20 canais.
+Tabela ilustrativa aplicada por solicitação do usuário, sem confirmação do fabricante. Pads e intensidade usam CH1–4 e CH6. Nove barras em AJUSTES DOS MOVES permitem controlar manualmente CH5 e CH7–14 em valores exatos 0–255. Não há presets de cores/efeitos nem faixas confirmadas; CH15/16 ficam sem comandos. Os endereços foram preservados; lacunas livres: 217–220, 237–240, 257–260 e 277–280.
 
 ### COB 400W
 
@@ -146,7 +146,7 @@ Ligação planejada do conjunto: **PC → USB → SL1000 → DMX → splitter 1/
 | Grupo | Conferir no aparelho |
 | --- | --- |
 | PAR | 10 CH e endereços 001, 011, …, 191 |
-| MOVES | 20 CH e endereços 201, 221, 241, 261; conferir tabela real do modo |
+| MOVES | 16 CH e endereços 201, 221, 241, 261; tabela ilustrativa solicitada, conferir resposta física |
 | COB | 8 CH e endereços 345, 353, 361, 369 |
 | ESTROBOS | 15 CH e endereços 283, 298, 313, 328 |
 | FUMAÇA | 2 CH e endereços 281, 343; ventilação manual, pulsos 2s e PARAR FUMACA |

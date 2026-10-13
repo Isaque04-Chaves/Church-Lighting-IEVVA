@@ -22,7 +22,7 @@ const start=async i=>{ws.send(`QLC+API|setFunctionStatus|${i}|1`);await sleep(12
 const click=async i=>{ws.send(`${m.buttons[i][0]}|255`);await sleep(1250);};
 const slider=async(k,v)=>{ws.send(`${m.sliders[k] ?? m.sliders.PAR}|${v}`);await sleep(80);};
 const lights=Object.values(m.groups).flat();
-const dim=fx=>m.addresses[fx]+(m.groups.MOVES.includes(+fx)?2:0);
+const dim=fx=>m.addresses[fx]+(m.groups.MOVES.includes(+fx)?5:0);
 const dimSet=new Set(lights.map(dim));
 function sameOptics(a,b,label){for(let i=0;i<376;i++)if(!dimSet.has(i))assert.equal(a[i],b[i],`${label}: canal ${i+1}`);}
 function ok(name){report.checks.push(name);console.log('PASS '+name);}
@@ -34,7 +34,7 @@ ws.onopen=async()=>{try{
  ok('Grupo PAR e 12 faders individuais: 0 -> 157, sem bloqueio');
  for(const [g,fxs] of Object.entries(m.groups)){let a=await outputValues();await slider(g,128);let b=await outputValues();for(const fx of fxs)assert(Math.abs(b[dim(fx)]-(g==='PAR'?128:78))<=1);for(const fx of lights.filter(x=>!fxs.includes(x)))assert.equal(a[dim(fx)],b[dim(fx)]);sameOptics(a,b,g);await slider(g,g==='PAR'?157:255);}
  ok('Nível PAR e 3 submasters: somente dimmers do proprio grupo');
- for(const [cue,id] of Object.entries(m.cues)){await click(id);for(const fx of lights)assert.equal((await outputValues())[dim(fx)],157);}
+ for(const [cue,id] of Object.entries(m.cues)){await click(id);for(const fx of lights)assert.equal((await outputValues())[dim(fx)],m.groups.MOVES.includes(fx)&&m.cue_values[cue]?.[fx]===m.palette[`${fx}:APAGAR`]?0:157);}
  ok('8 cenas preservam todos os faders');
  await start(m.cues.PREGACAO);await click(m.group_commands['PAR:VERMELHO']);let a=await outputValues();for(const fx of m.groups.PAR)assert.deepEqual(a.slice(m.addresses[fx]+1,m.addresses[fx]+5),[255,0,0,0]);await click(m.group_commands['PAR:APAGAR']);a=await outputValues();for(const fx of m.groups.PAR)assert.deepEqual(a.slice(m.addresses[fx]+1,m.addresses[fx]+5),[0,0,0,0]);
  ok('Grupo PAR troca cor/apaga os vinte sem resíduos');
@@ -49,7 +49,7 @@ ws.onopen=async()=>{try{
    await start(m.stop_effects);assert.deepEqual(await outputValues(),base,key+' nao restaurou');ok(key);
  }
  await start(m.effects['TODOS:PISCA LENTO']);await start(m.cues.PREGACAO);a=await outputValues();assert.deepEqual(a.slice(1,5),[45,10,0,0]);assert.equal((await query(`QLC+API|getFunctionStatus|${m.chasers['TODOS:PISCA LENTO']}`)).split('|').at(-1),'Running');await start(m.stop_effects);ok('Trocar cena durante ritmo conserva ritmo e aplica nova cor');
- await start(m.cues.LOUVOR);await start(m.effects['TODOS:PISCA RAPIDO']);await start(m.cues['APAGAR LUZES']);a=await outputValues();for(const fx of lights){let p=m.addresses[fx];if(m.groups.MOVES.includes(fx))assert.equal(a[p+1],0);else assert.deepEqual(a.slice(p+1,p+5),[0,0,0,0]);}ok('APAGAR LUZES encerra efeitos, zera emissores e fecha shutters');
- await start(m.home_all);await sleep(1700);a=await outputValues();for(const fx of m.groups.MOVES)assert.deepEqual(a.slice(m.addresses[fx]+8,m.addresses[fx]+12),[128,0,128,0]);ok('Centralizar os quatro: Pan/Tilt 16 bits corretos');
+ await start(m.cues.LOUVOR);await start(m.effects['TODOS:PISCA RAPIDO']);await start(m.cues['APAGAR LUZES']);a=await outputValues();for(const fx of lights){let p=m.addresses[fx];if(m.groups.MOVES.includes(fx))assert.equal(a[p+5],0);else assert.deepEqual(a.slice(p+1,p+5),[0,0,0,0]);}ok('APAGAR LUZES encerra efeitos, zera emissores e CH6 dos MOVEs');
+ await start(m.home_all);await sleep(1700);a=await outputValues();for(const fx of m.groups.MOVES)assert.deepEqual(a.slice(m.addresses[fx],m.addresses[fx]+4),[128,0,128,0]);ok('Centralizar os quatro: Pan/Tilt 16 bits corretos');
  report.success=true;
  }catch(e){report.success=false;report.error=e.stack;console.error(e.stack);process.exitCode=1;}finally{fs.writeFileSync(path.join(dir,'validacao-console-nativa.json'),JSON.stringify(report,null,2));ws.close();if(udp)udp.close();}};

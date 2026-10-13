@@ -10,7 +10,7 @@ Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma do
 
 - QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw.
 - 34 equipamentos: 32 luzes e duas máquinas de fumaça com controles manuais na console.
-- Universo 1, 376 canais ocupados, último endereço 376.
+- Universo 1, 360 canais ocupados, último endereço 376; MOVEs em modo de 16 canais, com intervalos livres entre aparelhos.
 - Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 633 funções no arquivo inspecionado.
 - Intensidade por barras nativas de canal, controles por grupo e geral; cenas de cor separadas do brilho.
 - Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. Os 20 PARs têm seleção de cor e intensidade somente pelo grupo TODOS OS PAR.
@@ -172,3 +172,36 @@ A conferência final da captura de referência registra emissão 40–100 e vent
 - 633 funções; mesmos equipamentos, endereços, perfis, USB e monitor. Console nativa e web mantêm quatro páginas, um grupo PAR, 20 faders visíveis e quatro pads. Instruções e evidências da revisão ficam em wiki/evidencias/2026-10-12-fades-borda/.
 
 Nesta revisão passaram nove verificações específicas de fades/bordas e 42 da bateria completa incluindo 35 ritmos, em quadros finais no loopback. Chromium passou nos 16 layouts com 20 faders e quatro pads. Perfil/patch/USB/monitor/calibrações preservados; screenshots e guia impresso atualizados. start_skill foi atualizado no rascunho para 633 funções e tempo de teste ampliado; salvar não publica, ativação requer revisar/salvar e publicar nas configurações. Nenhum teste físico novo.
+
+## Investigação dos MOVEs — 13/10/2026
+
+Usuário relata que barras de intensidade movimentam os aparelhos e pads não respondem. Revisão estática do projeto: barras 262–265 comandam somente índice 2 (CH3) dos fixtures 10/11/22/23; pads usam Pan/Tilt semânticos do perfil, CH9/10 e CH11/12. A captura original MOVING 230W 2.png e MOV 230W.fxt documentam exatamente essa ordem para 16 canais. A foto IMG_20261003_093829.jpg.jpeg contém correção manuscrita de 20 para 16 canais; a tabela posterior de endereços de 20 canais não contém funções. Nenhuma fonte disponível confirma outra ordem funcional em 20 canais. Sintoma é compatível com divergência de modo/perfil/endereço no equipamento, mas causa física não comprovada. Não foi alterado o arquivo de operação, perfil ou patch, nem executado novo ensaio no motor/aparelhos. Correção funcional depende de identificar modo/tabela efetivamente usados nos MOVEs; preservar endereços 201/221/241/261 até confirmação.
+
+## Correção conforme mapa informado pelo operador — 12/10/2026 (America/Sao_Paulo)
+
+Após a investigação, o usuário confirmou CH1 Pan rápido, CH2 Pan fino, CH3 Tilt rápido, CH4 Tilt fino e CH5 luz. Essa confirmação substitui o perfil anterior do FreeStyler. Perfil MOV 230W atualizado nos modos locais de 16/20 canais, mantendo os quatro aparelhos com reserva de 20 canais e endereços 201/221/241/261. CH6–20 ficam não confirmados e sem comandos. Barras de intensidade e todas as máscaras de ritmo passaram para índice 4; pads e centralizações usam índices 0–3. Cenas BRANCO/APAGAR dos MOVEs passaram a máscaras da luz em CH5, sem comandar roda, shutter ou canais técnicos. Assim APAGAR funciona mesmo com barras em 100%, preservando a posição, e BRANCO apenas libera a luz, sem selecionar cor. IDs de funções e widgets foram preservados; mudanças valem para console nativa e web. É necessário instalar o perfil atualizado junto do projeto no computador de operação. Manual de seis páginas e ZIP de ensaio sem DMX regenerados. Sem commit/push nesta solicitação.
+
+Validação desta correção: cinco perfis aprovados pelo XSD oficial; 42 verificações de iluminação passaram no motor QLC+ 5.2.2 por quadros ArtDMX completos no loopback, incluindo os 35 ritmos, preservação de óptica/direção, apagar e centralizar. Seis verificações de movimento passaram, incluindo quatro barras em 0/77/255 sem mexer Pan/Tilt, bytes finos, centralização independente, apagar/liberar luz com barras em 100% e GERAL. Evidências e hashes em wiki/evidencias/2026-10-12-moves-mapa-confirmado/. Primeira execução de movimento falhou porque o teste aguardava 500 ms numa cena com fade de 1000 ms; espera corrigida para 1250 ms e comparação integral preservada. Sem teste físico novo, nova bateria web ou ensaio Holyrics nesta revisão. A correção foi validada no motor, aguardando conferência nos aparelhos pelo operador.
+
+
+## MOVEs conforme tabela ilustrativa de 16 canais — 12/10/2026
+
+O usuário solicitou substituir o mapa anterior de cinco canais pela tabela ilustrativa enviada: Pan/Pan fino CH1/2, Tilt/Tilt fino CH3/4, velocidade CH5, dimmer CH6, shutter/strobo CH7, roda de cores CH8, gobo CH9, rotação de gobo CH10, prisma CH11, rotação prisma CH12, foco CH13, zoom CH14, macros CH15 e controle/reset CH16. Essa tabela foi adotada por solicitação, sem confirmação do fabricante ou ensaio físico; não é evidência da identidade do aparelho. Perfil local agora contém somente o modo de 16 canais, substituindo os modos anteriores.
+
+Os quatro fixtures passam para 16 canais com os mesmos endereços 201/221/241/261. Ocupação real: 360 canais, último 376; lacunas 217–220, 237–240, 257–260 e 277–280, além da reserva 377–512. Barras, cenas de ligar/apagar e todos os ritmos remapeados para CH6; pads e centralização continuam em CH1–4. CH5 e CH7–16 não são acionados, porque a tabela não fornece faixas DMX; especialmente não foi inferido um valor de abertura do shutter. GERAL e grupos iniciam em 100%, ventilação/emissão de fumaça continuam zero. Perfis e projeto precisam ser instalados juntos; configurar modo físico de 16 canais nos MOVEs.
+
+USB, endereços dos demais aparelhos, monitor, IDs de funções/widgets e integração das cenas de culto preservados. Manual e ZIP sem DMX regenerados. Evidências novas separadas em wiki/evidencias/2026-10-12-moves-16-ilustrativo/; a revisão anterior de CH5 ficou histórica. Sem commit/push nesta solicitação.
+
+Validação vigente do modo 16: cinco perfis passaram pelo XSD oficial; seis verificações de movimento e 42 verificações de iluminação passaram no QLC+ 5.2.2, incluindo 35 ritmos, apagar e centralização. Ritmos medidos em quadros ArtDMX completos no loopback, sem equipamentos. Ocupação de 360 canais e USB/monitor preservados foram conferidos estruturalmente. Os scripts de ensaio foram adaptados ao dimmer CH6, e relatórios/hashes foram preservados na nova pasta. A documentação técnica agora mostra o mapa solicitado, inclusive as lacunas. Nenhum ensaio físico, novo teste web ou novo ensaio real no Holyrics foi realizado.
+
+install_script/start_skill foram atualizados e confirmados como salvos no rascunho do ambiente para suportar a ocupação não contígua e registrar o mapa de 16 canais. A preparação/startup atuais foram executados, mas salvar as instruções não publica o ambiente; revisar/salvar e publicar nas configurações continua ação do usuário. Não foi repetida a instalação APT/compilação: as dependências existentes foram reutilizadas; o auxiliar de preparação atualizado foi validado durante o startup.
+
+## Ajustes manuais genéricos dos MOVEs — 12/10/2026
+
+Usuário autorizou usar o comportamento comum como base para criar controles. Em vez de atribuir nomes de cores/efeitos a faixas desconhecidas, criadas nove barras DMX exatas 0–255 em AJUSTES DOS MOVES, na página MOVIMENTO: velocidade CH5, shutter/strobo CH7, cores CH8, gobo CH9, rotação de gobo CH10, prisma CH11, rotação prisma CH12, foco CH13 e zoom CH14. Os quatro aparelhos respondem juntos a cada barra. Todas iniciam em zero, sem presets ou funções disparadas ao abrir. Cenas preservam os ajustes; brilho continua no CH6, direção nos CH1–4. Macros CH15 e reset CH16 ficam sem comandos, pois os valores e percursos não foram confirmados. Não foram inventadas faixas, identidades de cores ou comportamento físico.
+
+Mantidos 633 funções, perfis, patch de 34 aparelhos/360 canais, endereços, USB e monitor. Página MOVIMENTO reorganizada para incluir os controles sem sobrepor os pads; rótulo antigo inferior foi retirado porque sobrepunha os focos desabilitados. Console nativa e web: quatro páginas, 29 faders e quatro pads. Captura nativa de MOVIMENTO atualizada; manual continua com seis páginas, ZIP de ensaio regenerado. Reinstalar operadores.js/css para ver o quadro no celular.
+
+Onze verificações novas de ajustes passaram no motor QLC+ 5.2.2, incluindo cada barra em 0/77/128/255, preservação dos demais canais, três cenas e macros/reset zero. Seis verificações de movimento passaram; Chromium passou nos 16 layouts e no toque na barra nova. Evidências em wiki/evidencias/2026-10-12-controles-moves/. Nenhum teste físico ou Holyrics real. Bateria completa de 42 ritmos da revisão anterior não foi repetida porque funções, dimmer e perfis foram preservados. Sem commit/push nesta solicitação.
+
+start_skill foi atualizado e confirmado no rascunho para 29 faders/nove ajustes dos MOVEs. A gravação não publica o ambiente; revisar/salvar e publicar nas configurações continua ação do usuário.

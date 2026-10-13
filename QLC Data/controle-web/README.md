@@ -60,3 +60,5 @@ Em OUTRAS LUZES, use PULSO 2s da máquina indicada, ajuste VENTILACAO e use PARA
 ## Bordas e fades
 
 PAR LED ganhou BORDA OFF, cinco funções e VELOCIDADE BORDA para o grupo inteiro. Reinstale operadores.js/css junto do projeto atualizado. As cenas RGB usam fade de um segundo, e os ritmos usam rampas nativas. As luzes começam em 100%, com fumaça/ventilação em zero.
+
+MOVIMENTO inclui AJUSTES DOS MOVES com nove barras DMX para os quatro aparelhos juntos: velocidade, shutter/strobo, cores, gobo, rotações, prisma, foco e zoom. São ajustes manuais em 0–255; confirmar resposta dos aparelhos. Macros e reset não têm acionamento. Reinstale operadores.js/css para ver o quadro.
