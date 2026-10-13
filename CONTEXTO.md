@@ -11,7 +11,7 @@ Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma do
 - QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw.
 - 34 equipamentos: 32 luzes e duas máquinas de fumaça com controles manuais na console.
 - Universo 1, 376 canais ocupados, último endereço 376.
-- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 627 funções no arquivo inspecionado.
+- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 633 funções no arquivo inspecionado.
 - Intensidade por barras nativas de canal, controles por grupo e geral; cenas de cor separadas do brilho.
 - Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. Os 20 PARs têm seleção de cor e intensidade somente pelo grupo TODOS OS PAR.
 - Sete padrões de ritmo para cinco alvos, incluindo CAUDA. Funcionamento previsto: um ritmo por vez, variando somente dimmer e recuperando níveis ao parar. A medição pela API expunha quadros intermediários. Duas baterias completas passaram lendo quadros ArtDMX finalizados no loopback; uso nos aparelhos ainda depende de ensaio e liberação local.
@@ -163,3 +163,12 @@ Solicitação explícita do usuário autoriza criar os controles e fazer commit/
 Nesta revisão, oito verificações de fumaça passaram em quadros ArtDMX completos no loopback, mais a regressão completa de 42 verificações de iluminação. Chromium passou nos 16 layouts com 19 faders visíveis e quatro pads. Equipamentos/patch/perfis/USB/monitor e 617 funções de iluminação anteriores preservados; APAGAR LUZES foi ampliado para cancelar emissão. Capturas nativas e PDFs atualizados; evidências em wiki/evidencias/2026-10-12-fumaca/. install_script/start_skill mantêm o ambiente sem saída física, e as instruções de fumaça foram salvas no rascunho; publicar continua sendo ação do usuário.
 
 A conferência final da captura de referência registra emissão 40–100 e ventilação 180–255. Pulso fixado em DMX 80, dentro da faixa registrada; os oito testes específicos foram repetidos com esse valor e passaram. O teste de ventilação usa DMX 204. Essas faixas de configuração não comprovam volume físico.
+
+## Brilho inicial, bordas e fades — 12/10/2026
+
+- O usuário solicitou brilho padrão de 100% durante a investigação física do ESTROBO 03. Todos os 32 dimmers de luzes, grupos e GERAL ficam em 255 na abertura. Emissão e ventilação de fumaça ficam em zero. Não foram acionados aparelhos físicos. O padrão quadriculado do ESTROBO 03 ainda depende de conferir modo/endereço e comunicação no aparelho.
+- BORDA OFF e cinco funções (DMX 0/25/75/125/175/225) e VELOCIDADE BORDA (CH10) controlam os 20 PARs juntos. Faixas do CH9 constam no perfil SOG. Não foram inventados nomes ou aparência dos padrões. Campos CH9/10 foram retirados das cenas de cor para preservar as bordas ao trocar cena. APAGAR do grupo e APAGAR LUZES encerram as bordas explicitamente. Velocidade representa valor DMX; polaridade e aparência precisam de conferência física.
+- Cenas de cor usam FadeIn/FadeOut de 1000 ms. Seletores iniciam novos canais enquanto os antigos ainda fornecem seus valores, aguardam registro e liberam os antigos em fade, sem intervalo escuro. Isso também preserva fontes compartilhadas entre cenas. Ritmos de intensidade recebem FadeIn por passo: lento350, rápido100, pulso90, alternado220, duplo70 e varredura/cauda150 ms. Sustentações foram preservadas; ciclos ficam mais longos ao somar rampas. Canais discretos (shutter, roda, macros e bordas) não recebem interpolação de valores desconhecidos.
+- 633 funções; mesmos equipamentos, endereços, perfis, USB e monitor. Console nativa e web mantêm quatro páginas, um grupo PAR, 20 faders visíveis e quatro pads. Instruções e evidências da revisão ficam em wiki/evidencias/2026-10-12-fades-borda/.
+
+Nesta revisão passaram nove verificações específicas de fades/bordas e 42 da bateria completa incluindo 35 ritmos, em quadros finais no loopback. Chromium passou nos 16 layouts com 20 faders e quatro pads. Perfil/patch/USB/monitor/calibrações preservados; screenshots e guia impresso atualizados. start_skill foi atualizado no rascunho para 633 funções e tempo de teste ampliado; salvar não publica, ativação requer revisar/salvar e publicar nas configurações. Nenhum teste físico novo.

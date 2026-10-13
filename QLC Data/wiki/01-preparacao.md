@@ -9,7 +9,7 @@
 1. Abra **infraestrutura-iluminacao-igreja-univ1.qxw**, dentro de **QLC Data**.
 2. Entre na **Virtual Console**, em **modo de operação**.
 3. Confira as quatro abas: **CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO**.
-4. Confira os níveis de brilho com o responsável. Ao liberar BLACKOUT, a luz pode voltar imediatamente.
+4. Brilho inicial: 100%; fumaça/ventilação: zero. Confira os níveis antes de liberar BLACKOUT.
 5. Escolha a cena combinada para o início do culto e observe os aparelhos.
 
 Use o atalho em tela inteira preparado pelo responsável para a tela Full HD da mesa.
@@ -21,7 +21,7 @@ Não salve uma sessão antiga sobre o arquivo vigente. Se a tela estiver diferen
 | Quero… | Abra… |
 | --- | --- |
 | Escolher a cena do culto e ajustar todas as luzes | CULTO |
-| Mudar a cor ou o brilho de um PAR | PAR LED |
+| Mudar cor, brilho ou bordas dos 20 PARs | PAR LED |
 | Ajustar COBs, estrobos ou a luz dos moves | OUTRAS LUZES |
 | Mudar a direção dos moves | MOVIMENTO |
 

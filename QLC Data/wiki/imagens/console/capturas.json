@@ -7,18 +7,18 @@
     1920,
     1080
   ],
-  "source_sha256": "ca6c561ee44d37ca26246b102dd9f09f3bb46278d5f1bfe780cf05a20f98ba5f",
-  "test_copy_sha256": "73f91c7e875fdf0fe009c25fe61dba7bedbc56b1312db58638d2cbc574759eeb",
+  "source_sha256": "1835659c3a5e5770cf1a54dc834484459ff6b06ce45da96c96338f820b9d7a9e",
+  "test_copy_sha256": "176caa08ac1c09f15d1cb427d822df56a6ff9d891b842932967ac3b34401d739",
   "physicalOutput": false,
   "screens": {
     "culto.png": "53bf99d1a5f340e0c84045a31203b33ad31c8fc8ef72e8f80a112ac15165c2d2",
     "movimento.png": "b82d6c19d014d26f6febbc7901f00e89b4280dc7829cf3ca01ae7acf1efe92b7",
-    "outras-luzes.png": "81c80bde06884f061f994b784de43c8fe8500fd1c3165eba1da179add74235ad",
-    "par-led.png": "5cd3f6259d1928f72e1232d1c48d597d4f79f5c29203ad9c40c3d02f10abf4e9"
+    "outras-luzes.png": "495cb7a6240743226f43059b0c9d5a1fa660e8adb090469f598dc9a4c60e4133",
+    "par-led.png": "a53695dbcf7dbf96fcc778ab0fa81cf3cac9dbf981b9cdc690b36b8415c0153c"
   },
   "image_processing": "captura direta da regi\u00e3o da janela; sem redesenho ou anota\u00e7\u00f5es",
-  "functional_test": "Capturas sem Input/Output; controles de fuma\u00e7a testados separadamente em wiki/evidencias/2026-10-12-fumaca/.",
-  "at": "2026-10-12T23:25:41.470847+00:00",
+  "functional_test": "Capturas sem Input/Output; testes funcionais em wiki/evidencias/2026-10-12-fades-borda/.",
+  "at": "2026-10-13T01:05:20.068779+00:00",
   "console_area": [
     1888,
     1040

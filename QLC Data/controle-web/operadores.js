@@ -122,6 +122,8 @@ function operatorReflow(vcData) {
         const slider = group.children.find(w => w.type === 'Slider');
         if (slider) card.appendChild(operatorEl(slider));
       }
+      const border = children.find(w => w.caption === 'BORDA DOS PAR');
+      if (border) { const el = operatorFrame(border, 'operator-panel'); el.classList.add('operator-border'); pageEl.appendChild(el); }
     } else if (page.caption === 'OUTRAS LUZES') {
       const panels = operatorContainer(pageEl, 'operator-panels');
       children.filter(w => w.type === 'Frame').forEach(w => {

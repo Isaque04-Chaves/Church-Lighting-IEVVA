@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-13T01:05:18.745Z",
+  "physicalOutput": false,
+  "measurement": "complete loopback ArtDMX",
+  "checks": [
+    "32 luzes em 100%, fumaça zero na abertura",
+    "Azul→vermelho gradual e sem apagão nos 20 PARs",
+    "Redução de cor no COB sem queda abaixo do nível final",
+    "Borda OFF e cinco funções nos 20 PARs",
+    "Borda e velocidade preservadas ao trocar cena",
+    "Pisca lento com rampa, cores e borda preservadas",
+    "Parar ritmo restaura 100%",
+    "APAGAR do grupo desliga bordas",
+    "APAGAR LUZES desliga bordas"
+  ],
+  "success": true,
+  "frames": 952
+}

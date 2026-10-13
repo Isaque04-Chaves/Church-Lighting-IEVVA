@@ -47,7 +47,7 @@ python validar-controle.py --porta 18766 --workspace /CAMINHO/copia-sem-saida.qx
 
 ## Ampliação para 20 PARs — 12/10/2026
 
-O projeto vigente fornece um único cartão PAR e uma barra para os 20 aparelhos; são 19 faders no conjunto. A apresentação web lê esses controles diretamente do arquivo; mantenha os mesmos arquivos de apresentação instalados. [Captura histórica da revisão individual](../wiki/evidencias/2026-10-12-20-pars/web/390-1.png) · [Validação atual](../wiki/evidencias/2026-10-12-20-pars/README.md).
+O projeto vigente fornece um único cartão PAR e uma barra para os 20 aparelhos; são 20 faders no conjunto. A apresentação web lê esses controles diretamente do arquivo; mantenha os mesmos arquivos de apresentação instalados. [Captura histórica da revisão individual](../wiki/evidencias/2026-10-12-20-pars/web/390-1.png) · [Validação atual](../wiki/evidencias/2026-10-12-20-pars/README.md).
 
 ## Grupo único e CAUDA
 
@@ -56,3 +56,7 @@ Atualize operadores.js e operadores.css no computador da mesa junto do projeto: 
 ## Fumaça
 
 Em OUTRAS LUZES, use PULSO 2s da máquina indicada, ajuste VENTILACAO e use PARAR FUMACA para cancelar. Atualize operadores.js/css junto do projeto. O encerramento do pulso ocorre no motor mesmo após desconectar o celular; a ventilação permanece no nível escolhido. [Validação dos controles](../wiki/evidencias/2026-10-12-fumaca/README.md).
+
+## Bordas e fades
+
+PAR LED ganhou BORDA OFF, cinco funções e VELOCIDADE BORDA para o grupo inteiro. Reinstale operadores.js/css junto do projeto atualizado. As cenas RGB usam fade de um segundo, e os ritmos usam rampas nativas. As luzes começam em 100%, com fumaça/ventilação em zero.

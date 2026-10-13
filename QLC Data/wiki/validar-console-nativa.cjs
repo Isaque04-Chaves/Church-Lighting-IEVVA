@@ -18,8 +18,8 @@ const ws=new WebSocket(`ws://127.0.0.1:${session.port}/qlcplusWS`);let pending;
 ws.onmessage=e=>{let s=String(e.data);if(pending&&s.startsWith(pending.prefix)){let p=pending;pending=null;clearTimeout(p.timer);p.resolve(s);}};
 function query(q){return new Promise((resolve,reject)=>{pending={prefix:q.split('|').slice(0,2).join('|')+'|',resolve,timer:setTimeout(()=>reject(Error('Timeout '+q)),5000)};ws.send(q);});}
 async function values(){let a=(await query('QLC+API|getChannelsValues|1|1|376')).split('|').slice(2),v=[];for(let i=0;i<a.length;i+=4)v[+a[i]-1]=+a[i+1];return v;}
-const start=async i=>{ws.send(`QLC+API|setFunctionStatus|${i}|1`);await sleep(400);};
-const click=async i=>{ws.send(`${m.buttons[i][0]}|255`);await sleep(400);};
+const start=async i=>{ws.send(`QLC+API|setFunctionStatus|${i}|1`);await sleep(1250);};
+const click=async i=>{ws.send(`${m.buttons[i][0]}|255`);await sleep(1250);};
 const slider=async(k,v)=>{ws.send(`${m.sliders[k] ?? m.sliders.PAR}|${v}`);await sleep(80);};
 const lights=Object.values(m.groups).flat();
 const dim=fx=>m.addresses[fx]+(m.groups.MOVES.includes(+fx)?2:0);
@@ -43,7 +43,7 @@ ws.onopen=async()=>{try{
    const g=key.split(':')[0],target=g==='TODOS'?lights:m.groups[g];
    await start(m.stop_effects);const base=await outputValues();await click(id);
    frameQueue=[];const observed=new Map(target.map(fx=>[fx,new Set()]));
-   const deadline=Date.now()+(key.endsWith('VARREDURA')||key.endsWith('CAUDA')?target.length*210+400:1900);
+   const deadline=Date.now()+(key.endsWith('VARREDURA')||key.endsWith('CAUDA')?target.length*400+500:1900);
    while(Date.now()<deadline){const last=await outputValues();const frames=useFrames?frameQueue.splice(0):[last];for(const v of frames){report.checkedFrames++;sameOptics(base,v,key);for(const fx of lights){if(target.includes(fx)){observed.get(fx).add(v[dim(fx)]);assert(v[dim(fx)]<=base[dim(fx)]);if(key.endsWith('CAUDA'))assert(v[dim(fx)]>0,key+' apagou '+fx);}else assert.equal(v[dim(fx)],base[dim(fx)],key+' fora grupo');}}await sleep(53);}
    for(const [fx,seen]of observed)assert(seen.size>=2,key+' nao modulou '+fx);
    await start(m.stop_effects);assert.deepEqual(await outputValues(),base,key+' nao restaurou');ok(key);

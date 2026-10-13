@@ -11,6 +11,8 @@
 3. **APAGAR** apaga o grupo inteiro. Para suspender toda a iluminação, use BLACKOUT.
 4. Escolher outra cena em CULTO reaplica as cores previstas; a barra mantém o brilho escolhido.
 
+**Borda:** BORDA OFF desliga; BORDA 1–5 selecionam as funções documentadas do perfil. Ajuste VELOCIDADE BORDA. Esses controles valem para os 20 PARs e permanecem ao trocar cores/cenas. APAGAR desliga também a borda.
+
 Não há controles individuais de PAR nesta console. Uma cena de culto pode usar cores diferentes entre os PARs; ao escolher uma cor nesta tela, todos recebem a mesma cor.
 
 **CAUDA:** percorre o grupo variando apenas intensidades, com pico de 100% e rastro de 80%, 60% e 40%, mantendo os demais em 20% do brilho ajustado. Se a barra estiver em zero ou a cor apagada, o ritmo não acende a luz. **PARAR EFEITOS** recupera o nível contínuo. Ritmos exigem liberação no local.
