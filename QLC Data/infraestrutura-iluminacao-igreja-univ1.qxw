@@ -121,7 +121,7 @@
     </Fixture>
     <Fixture>
       <Manufacturer>IEVV - perfil local</Manufacturer>
-      <Model>MOV 230W</Model>
+      <Model>MOV 230W - IEVVA mapa16 v2</Model>
       <Mode>16 canais</Mode>
       <ID>10</ID>
       <Name>MOVE 01</Name>
@@ -131,7 +131,7 @@
     </Fixture>
     <Fixture>
       <Manufacturer>IEVV - perfil local</Manufacturer>
-      <Model>MOV 230W</Model>
+      <Model>MOV 230W - IEVVA mapa16 v2</Model>
       <Mode>16 canais</Mode>
       <ID>11</ID>
       <Name>MOVE 02</Name>
@@ -241,7 +241,7 @@
     </Fixture>
     <Fixture>
       <Manufacturer>IEVV - perfil local</Manufacturer>
-      <Model>MOV 230W</Model>
+      <Model>MOV 230W - IEVVA mapa16 v2</Model>
       <Mode>16 canais</Mode>
       <ID>22</ID>
       <Name>MOVE 03</Name>
@@ -351,7 +351,7 @@
     </Fixture>
     <Fixture>
       <Manufacturer>IEVV - perfil local</Manufacturer>
-      <Model>MOV 230W</Model>
+      <Model>MOV 230W - IEVVA mapa16 v2</Model>
       <Mode>16 canais</Mode>
       <ID>23</ID>
       <Name>MOVE 04</Name>

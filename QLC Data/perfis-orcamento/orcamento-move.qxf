@@ -4,10 +4,10 @@
   <Creator>
     <Name>Q Light Controller Plus</Name>
     <Version>5.2.2</Version>
-    <Author>IEVVA - mapa de 16 canais fornecido pelo operador em imagem em 13/10/2026</Author>
+    <Author>IEVVA - mapa16 v2; identidade separada do perfil suspenso; 14/10/2026</Author>
   </Creator>
   <Manufacturer>IEVV - perfil local</Manufacturer>
-  <Model>MOV 230W</Model>
+  <Model>MOV 230W - IEVVA mapa16 v2</Model>
   <Type>Moving Head</Type>
   <Channel Name="Pan">
     <Group Byte="0">Pan</Group>

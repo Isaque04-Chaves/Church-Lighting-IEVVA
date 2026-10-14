@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.2.2</Version>
+    <Author>IEVVA - mapa16 v2; identidade separada do perfil suspenso; 14/10/2026</Author>
+  </Creator>
+  <Manufacturer>IEVV - perfil local</Manufacturer>
+  <Model>MOV 230W - IEVVA mapa16 v2</Model>
+  <Type>Moving Head</Type>
+  <Channel Name="Pan">
+    <Group Byte="0">Pan</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Pan fino">
+    <Group Byte="1">Pan</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Tilt">
+    <Group Byte="0">Tilt</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Tilt fino">
+    <Group Byte="1">Tilt</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Velocidade Pan Tilt">
+    <Group Byte="0">Speed</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
+  </Channel>
+  <Channel Name="Intensidade">
+    <Group Byte="0">Intensity</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Shutter e strobo">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
+  </Channel>
+  <Channel Name="Roda de cores">
+    <Group Byte="0">Colour</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
+  </Channel>
+  <Channel Name="Roda de gobos">
+    <Group Byte="0">Gobo</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
+  </Channel>
+  <Channel Name="Rotacao gobo">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
+  </Channel>
+  <Channel Name="Prisma">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
+  </Channel>
+  <Channel Name="Rotacao prisma">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
+  </Channel>
+  <Channel Name="Foco">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
+  </Channel>
+  <Channel Name="Zoom">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
+  </Channel>
+  <Channel Name="Macros">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; sem comando na console</Capability>
+  </Channel>
+  <Channel Name="Controle e reset">
+    <Group Byte="0">Maintenance</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; sem comando na console</Capability>
+  </Channel>
+  <Mode Name="16 canais">
+    <Channel Number="0">Pan</Channel>
+    <Channel Number="1">Pan fino</Channel>
+    <Channel Number="2">Tilt</Channel>
+    <Channel Number="3">Tilt fino</Channel>
+    <Channel Number="4">Velocidade Pan Tilt</Channel>
+    <Channel Number="5">Intensidade</Channel>
+    <Channel Number="6">Shutter e strobo</Channel>
+    <Channel Number="7">Roda de cores</Channel>
+    <Channel Number="8">Roda de gobos</Channel>
+    <Channel Number="9">Rotacao gobo</Channel>
+    <Channel Number="10">Prisma</Channel>
+    <Channel Number="11">Rotacao prisma</Channel>
+    <Channel Number="12">Foco</Channel>
+    <Channel Number="13">Zoom</Channel>
+    <Channel Number="14">Macros</Channel>
+    <Channel Number="15">Controle e reset</Channel>
+    <Head>
+      <Channel>0</Channel>
+      <Channel>1</Channel>
+      <Channel>2</Channel>
+      <Channel>3</Channel>
+      <Channel>4</Channel>
+      <Channel>5</Channel>
+      <Channel>6</Channel>
+      <Channel>7</Channel>
+      <Channel>8</Channel>
+      <Channel>9</Channel>
+      <Channel>10</Channel>
+      <Channel>11</Channel>
+      <Channel>12</Channel>
+      <Channel>13</Channel>
+      <Channel>14</Channel>
+      <Channel>15</Channel>
+    </Head>
+  </Mode>
+</FixtureDefinition>

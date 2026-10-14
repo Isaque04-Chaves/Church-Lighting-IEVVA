@@ -1,3 +1,5 @@
+> **Correção de 14/10/2026:** pads dos MOVEs usam perfil mapa16 v2, com identidade própria e QXF ao lado do projeto. Evita reutilização do perfil suspenso. Reproduzido e validado em cópia sem saída física; instalação no Windows ainda precisa ser conferida. Evidências: `evidencias/2026-10-14-pads-moves/`.
+
 > **Estado vigente em 13/10/2026:** MOVEs reativados conforme imagem fornecida pelo operador. Endereços 201/221/241/261 mantidos; dimmer CH6, Pan/Tilt CH1–4 e nove ajustes manuais CH5/7–14. Faixas dos efeitos e abertura do shutter ainda não informadas; macros/reset sem comandos. Novas evidências: `evidencias/2026-10-13-moves-reativados/`.
 
 > **Atualização de 13/10/2026:** o mapa provisório dos MOVEs foi revogado pelo operador. Comandos de intensidade, movimento, centralização e efeitos foram desvinculados; cenas e ritmos não atuam nesses aparelhos. Os resultados abaixo são históricos, anteriores à suspensão. A revisão atual consta em `evidencias/2026-10-13-moves-suspensos/validacao.json`.

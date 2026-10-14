@@ -1740,6 +1740,9 @@
       241,
       261
     ],
-    "motivo": "Mapa de 16 canais recebido em imagem; macros/reset sem comandos."
+    "motivo": "Mapa de 16 canais recebido em imagem; macros/reset sem comandos.",
+    "perfil": "MOV 230W - IEVVA mapa16 v2",
+    "perfil_local": "IEVV---perfil-local-MOV-230W---IEVVA-mapa16-v2.qxf",
+    "correcao_pads": "identidade própria e QXF junto do projeto, evitando perfil suspenso carregado anteriormente"
   }
 }

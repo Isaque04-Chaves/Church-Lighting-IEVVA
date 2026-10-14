@@ -40,3 +40,5 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 ---
 
 [Referência do responsável técnico](wiki/tecnico/README.md) · [Histórico](wiki/historico/README.md)
+
+**MOVEs:** mantenha [o perfil mapa16 v2](IEVV---perfil-local-MOV-230W---IEVVA-mapa16-v2.qxf) na mesma pasta do projeto. Feche e reabra o QLC+ após atualizar os arquivos. Essa identificação evita reutilizar o perfil antigo sem Pan/Tilt.

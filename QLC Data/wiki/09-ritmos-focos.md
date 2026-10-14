@@ -19,3 +19,9 @@
 Os seis botões com **CALIBRAR**, na parte inferior, aguardam preparação técnica. Não habilite nem use esses botões. BLACKOUT suspende o brilho, mas não garante parada de movimento.
 
 **Mapa recebido em imagem em 13/10/2026:** Modo 16 canais: Pan CH1/2, Tilt CH3/4 e luz CH6. Instale o perfil MOV 230W atualizado junto do projeto. Macros e reset continuam sem controles. Ao abrir, os ajustes começam em zero; cenas preservam os valores escolhidos.
+
+## Se os botões movem, mas o ponto azul não
+
+Feche o QLC+. Copie o projeto atualizado **junto do arquivo `IEVV---perfil-local-MOV-230W---IEVVA-mapa16-v2.qxf`**, deixando ambos na mesma pasta. Reabra o projeto; ele usa a identificação nova do perfil, separada da versão suspensa. Depois pressione CONTROLE MANUAL / LIBERAR FOCOS e arraste o ponto azul. As barras turquesa delimitam o percurso; as barras azuis e o ponto comandam posição.
+
+O mapa DMX e os endereços não mudaram. A reprodução na nuvem confirmou que o perfil suspenso permite centralização por cena, mas não identifica Pan/Tilt para os pads. Isso ainda não confirma qual perfil estava instalado no seu Windows.
