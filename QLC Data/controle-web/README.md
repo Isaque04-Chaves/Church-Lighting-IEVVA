@@ -59,10 +59,12 @@ Em OUTRAS LUZES, VENTOINHAS e EJECAO DE FUMACA controlam ambas as máquinas. A e
 
 ## Bordas e fades
 
-PAR LED ganhou BORDA OFF, cinco funções e VELOCIDADE BORDA para o grupo inteiro. Reinstale operadores.js/css junto do projeto atualizado. As cenas RGB usam fade de um segundo, e os ritmos usam rampas nativas. As luzes começam em 100%, com fumaça/ventilação em zero.
+PAR LED ganhou BORDA OFF, cinco funções e VELOCIDADE BORDA para o grupo inteiro. Reinstale operadores.js/css junto do projeto atualizado. As cenas RGB usam fade de 2,5 segundos, e os ritmos usam rampas nativas. As luzes começam em 100%, com fumaça/ventilação em zero.
 
 MOVIMENTO inclui AJUSTES DOS MOVES com nove barras DMX para os quatro aparelhos juntos: velocidade, shutter/strobo, cores, gobo, rotações, prisma, foco e zoom. São ajustes manuais em 0–255; confirmar resposta dos aparelhos. Macros e reset não têm acionamento. Reinstale operadores.js/css para ver o quadro.
 
 A console nativa Full HD é a referência principal do layout. O celular é uma interface complementar, sem ditar a geometria da mesa. Fumaça agora usa VENTOINHAS e EJECAO DE FUMACA para ambas as máquinas; PARAR FUMACA zera também a barra de ejeção. Perda de conexão não cancela emissão contínua: parar pelo QLC+ ou zerar a barra.
 
 Em MOVIMENTO, SINCRONIZAR MOVES oferece 1/2, 1/4, 2/3, 3/4 e 1/2/3/4. Qualquer pad do grupo controla os membros; INDEPENDENTES libera. Os pontos dos seguidores não se reposicionam automaticamente.
+
+Estrobos: doze opções de cor/apagar na coluna. PULSO SUAVE usa curva contínua e ÂMBAR inclui branco.

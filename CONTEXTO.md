@@ -11,7 +11,7 @@ Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma do
 - QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw.
 - 34 equipamentos físicos (32 luzes e duas máquinas de fumaça) e quatro fontes internas dos pads, sem saída física no Universo 4.
 - Universo 1, 360 canais ocupados, último endereço 376; MOVEs em modo de 16 canais, com intervalos livres entre aparelhos.
-- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 644 funções no arquivo inspecionado.
+- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 844 funções no arquivo inspecionado.
 - Intensidade por barras nativas de canal, controles por grupo e geral; cenas de cor separadas do brilho.
 - Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. Os 20 PARs têm seleção de cor e intensidade somente pelo grupo TODOS OS PAR.
 - Sete padrões de ritmo para cinco alvos, incluindo CAUDA. Funcionamento previsto: um ritmo por vez, variando somente dimmer e recuperando níveis ao parar. A medição pela API expunha quadros intermediários. Duas baterias completas passaram lendo quadros ArtDMX finalizados no loopback; uso nos aparelhos ainda depende de ensaio e liberação local.
@@ -248,3 +248,21 @@ Restauradas combinações 1/2, 1/4, 2/3, 3/4, 1/2/3/4 e INDEPENDENTES na página
 A primeira tentativa, copiando a saída DMX dos próprios MOVEs, falhou por disputa de controle entre faders. Foi substituída pelo roteamento de entradas internas. Um teste posterior reutilizou a mesma posição de pad, que não gera alteração de entrada; corrigido para usar novas posições em cada caso, mantendo as asserções. Resultados finais da sincronização: 19 verificações no motor, quatro pela interface nativa com cliques reais XTest, 16 layouts web. O teste lê API interna em cópias sem saídas físicas. Sem ensaio físico ou medição de focos. Perfil extra e projeto devem ser atualizados juntos. Helper cloud local prepare.py ajustado para 38 fixtures/6 perfis; configuração salva/publicada do ambiente não atualizada nesta solicitação (skills cloud indisponíveis).
 
 Conclusão documental: ficha dos seis focos disponível; manual permanece em seis páginas A4 e consulta rápida em uma. Testes adicionais: oito verificações estruturais e abertura sem comandos de posição, macros/reset ou fumaça; regressão executada numa instância nova após valores deixados pelo teste web, detalhada nas evidências. Sem commit/push nesta etapa.
+
+## Pares espelhados e posição inicial dos MOVEs
+
+Solicitação do operador: 1/4 e 2/3 espelhados; imagem informa CH1–4 com 85/85/230/50. Implementado espelho horizontal Pan de 16 bits (65535 - Pan), incluindo CH2 fino; Tilt CH3/4 preservado. Qualquer pad do par controla o parceiro espelhado. Demais grupos mantêm cópia direta. Inicialização do roteador 643 passa a escrever esses quatro bytes nos quatro MOVEs; pads iniciam na coordenada correspondente (Pan 85+85/256, Tilt 230+50/256). Valores fornecidos pelo operador, sem calibração inferida da foto. Endereços, USB, intensidade, efeitos, fumaça e focos pendentes preservados. A inicialização agora posiciona os aparelhos ao abrir o projeto; o registro anterior de abertura sem comandos de posição é histórico.
+
+Validação desta alteração: 20 verificações no QLC+ 5.2.2 em cópia sem saída física, incluindo abertura nos quatro aparelhos, todos os pads dos cinco grupos, espelho dos bytes grossos/finos, Tilt preservado, ausência de deriva, modo independente e troca de grupo. Três verificações estruturais confirmam patch/USB e demais funções intactos. Prints e PDFs atualizados. Sem commit/push nesta etapa.
+
+## Cores ampliadas, âmbar clareado e transições mais suaves
+
+Solicitação: suavizar cenas/efeitos, clarear âmbar com branco e ampliar cores dos estrobos. FadeIn/FadeOut das fontes de cor passa de 1000 para 2500 ms. Âmbar dos 20 PARs passa de RGBW 150/38/0/0 para 150/65/8/105. Os tons quentes de RECEPCAO (110/48/6/78) e PREGACAO (45/20/3/32) mantêm proporção mais discreta com branco. COBs quente/frio e roda de cores dos MOVEs não receberam faixas inventadas.
+
+Estrobos passam a ter doze opções na coluna: branco, âmbar, azul, roxo, vermelho, verde, rosa, ciano, turquesa, lavanda, amarelo e apagar. Oito cores novas usam somente RGBW CH2–5 e mantêm programas CH6–15 em zero, dimmers separados. Novas fontes e seletores foram incluídos na exclusividade/limpeza das cenas existentes e APAGAR. Layout de cores 4×3; barras e ritmos preservados na coluna.
+
+PULSO SUAVE dos cinco alvos passa a 32 amostras de cosseno com interpolação de 120 ms, sem hold, ciclo de 3,84 s. Outros ritmos têm rampas ampliadas: lento 700 ms, rápido 180 ms, alternado 550 ms, duplo 120 ms, varredura 320 ms e cauda 420 ms; varredura/cauda sem patamares. Cauda mantém piso de 20%. Canais de cores, Pan/Tilt, macros e reset continuam fora dos ritmos. Novas máscaras incluídas na limpeza de efeitos. A recuperação ao parar continua retornando aos níveis manuais; não foi introduzida fade-out de máscara para zero, que causaria escurecimento.
+
+844 funções e 218 widgets; 34 aparelhos físicos e quatro fontes internas. Preservadas alterações anteriores de pares espelhados e posição inicial 85/85/230/50, ainda sem commit. Endereços, USB, perfis e focos pendentes preservados. Aparência física do âmbar requer conferência no local; só RGBW baseado no perfil atual foi usado.
+
+Validação desta revisão: seis verificações estruturais; 15 verificações no QLC+ 5.2.2 por quadros ArtDMX completos no loopback, e 16 layouts web em instância separada sem saída física. A troca de novas cores para antigas falhou inicialmente por limpeza enfileirada após a última espera; comandos movidos para antes da espera, bateria repetida e passou. Nenhuma nova bateria completa funcional dos 35 ritmos; todos foram inspecionados estruturalmente e o pulso testado com quadros finais. Prints e manual atualizados. Sem aparelhos físicos; sem commit/push nesta solicitação.

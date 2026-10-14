@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "measurement": "quadros ArtDMX completos, somente loopback",
+  "frames": 2762,
+  "checks": [
+    "Fade 2,5s nos vinte PARs, com muitos níveis intermediários e sem apagão",
+    "Âmbar inclui branco 105 nos vinte PARs",
+    "ESTROBOS VERMELHO: RGBW correto, sem programas internos e brilho preservado",
+    "ESTROBOS VERDE: RGBW correto, sem programas internos e brilho preservado",
+    "ESTROBOS ROSA: RGBW correto, sem programas internos e brilho preservado",
+    "ESTROBOS CIANO: RGBW correto, sem programas internos e brilho preservado",
+    "ESTROBOS TURQUESA: RGBW correto, sem programas internos e brilho preservado",
+    "ESTROBOS LAVANDA: RGBW correto, sem programas internos e brilho preservado",
+    "ESTROBOS AMARELO: RGBW correto, sem programas internos e brilho preservado",
+    "ESTROBOS AMBAR: RGBW correto, sem programas internos e brilho preservado",
+    "Cor antiga limpa as novas cores sem resíduos",
+    "Recepção com âmbar clareado e limpeza das novas cores dos estrobos",
+    "Pulso contínuo com curva cosseno, cores preservadas e mais de 40 intensidades",
+    "Parada recupera brilho e preserva todos os canais do MOVE 01",
+    "APAGAR dos estrobos limpa as novas cores"
+  ]
+}

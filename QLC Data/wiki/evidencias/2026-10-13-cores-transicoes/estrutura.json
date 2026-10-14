@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "checks": {
+    "todos_20_ambar_com_branco": true,
+    "35_ritmos_somente_dim": true,
+    "5_pulsos_32_passos_sem_hold": true,
+    "cauda_piso_20pct": true,
+    "fontes_cores_2500ms": true,
+    "contagem_funcoes": true
+  },
+  "source_sha256": "82842c14fdb1b9b8d2078c0b37d61dd1cf9ab4c5b04925548b3689244e284413"
+}

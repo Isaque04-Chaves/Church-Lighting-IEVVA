@@ -18,3 +18,5 @@ Não há controles individuais de PAR nesta console. Uma cena de culto pode usar
 **CAUDA:** percorre o grupo variando apenas intensidades, com pico de 100% e rastro de 80%, 60% e 40%, mantendo os demais em 20% do brilho ajustado. Se a barra estiver em zero ou a cor apagada, o ritmo não acende a luz. **PARAR EFEITOS** recupera o nível contínuo. Ritmos exigem liberação no local.
 
 **Se os PARs estiverem apagados:** confira cor, TODOS OS PAR, GERAL e BLACKOUT.
+
+ÂMBAR inclui mais branco. RECEPCAO e o tom quente de PREGACAO também foram clareados. Cores mudam com fade de 2,5 segundos; PULSO SUAVE usa uma curva contínua de aproximadamente 3,84 segundos por ciclo.

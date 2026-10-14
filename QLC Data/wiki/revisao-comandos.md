@@ -1,3 +1,7 @@
+> **Cores/transições:** fade de 2,5 s, âmbar com branco, doze opções na coluna dos estrobos e pulsos contínuos. Novas evidências: `evidencias/2026-10-13-cores-transicoes/`. Ensaios físicos continuam pendentes.
+
+> **MOVEs:** 1/4 e 2/3 agora espelham Pan de 16 bits, mantendo Tilt. Valores iniciais CH1–4: 85/85/230/50 nos quatro aparelhos. Os resultados anteriores de abertura e sincronização direta desses pares são históricos.
+
 > **Revisão de sincronização:** cinco grupos restaurados, qualquer pad comanda os membros e INDEPENDENTES libera. Seis focos continuam pendentes de medição por escolha do operador. Evidências: `evidencias/2026-10-13-sincronizacao-moves/`.
 
 > **Correção de 14/10/2026:** pads dos MOVEs usam perfil mapa16 v2, com identidade própria e QXF ao lado do projeto. Evita reutilização do perfil suspenso. Reproduzido e validado em cópia sem saída física; instalação no Windows ainda precisa ser conferida. Evidências: `evidencias/2026-10-14-pads-moves/`.
