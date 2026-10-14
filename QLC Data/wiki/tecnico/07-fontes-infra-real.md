@@ -1,3 +1,5 @@
+> **Estado vigente em 13/10/2026:** o mapa de 16 canais foi fornecido novamente pelo operador em imagem. Controles reativados nos mesmos endereços. A suspensão registrada abaixo é histórica; valores/faixas de efeitos e shutter ainda não informados.
+
 > **Estado vigente em 13/10/2026:** o operador revogou o mapa dos MOVEs descrito abaixo. Perfil sem funções atribuídas; controles, cenas e ritmos desvinculados. Endereços mantidos, reserva de 16 canais até confirmação do modo. O mapa e comandos anteriores abaixo são referência histórica, não instrução de operação.
 
 # Fontes e limites dos perfis

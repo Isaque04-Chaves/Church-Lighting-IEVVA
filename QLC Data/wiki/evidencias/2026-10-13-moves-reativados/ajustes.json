@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "measurement": "API do motor; canais estáveis sem ritmos",
+  "checks": [
+    "Nove ajustes iniciam em zero; sem presets ou efeitos automáticos",
+    "VELOCIDADE: 0/77/128/255 somente no canal dos quatro MOVEs",
+    "SHUTTER / STROBO: 0/77/128/255 somente no canal dos quatro MOVEs",
+    "CORES: 0/77/128/255 somente no canal dos quatro MOVEs",
+    "GOBO: 0/77/128/255 somente no canal dos quatro MOVEs",
+    "ROTACAO GOBO: 0/77/128/255 somente no canal dos quatro MOVEs",
+    "PRISMA: 0/77/128/255 somente no canal dos quatro MOVEs",
+    "ROTACAO PRISMA: 0/77/128/255 somente no canal dos quatro MOVEs",
+    "FOCO: 0/77/128/255 somente no canal dos quatro MOVEs",
+    "ZOOM: 0/77/128/255 somente no canal dos quatro MOVEs",
+    "Três cenas preservam ajustes e direção; macros e reset permanecem zero"
+  ]
+}

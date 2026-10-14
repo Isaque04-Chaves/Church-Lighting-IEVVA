@@ -17,7 +17,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Mudar a cor dos 20 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
-| Operar MOVEs | Suspenso; aguarde o novo mapa DMX |
+| Operar MOVEs | CONTROLE MANUAL, pads e ajustes em MOVIMENTO |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |
 | Parar fumaça | PARAR FUMACA; ventoinhas na barra conjunta |
@@ -32,10 +32,10 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Só uma luz apagada | Cor, barra do aparelho e barra do grupo |
 | Barra não arrasta | Modo de operação da Virtual Console |
 | Cor muda ao usar ritmo | PARAR EFEITOS, escolha novamente a cena e avise o responsável |
-| Move não responde | Comandos suspensos até o remapeamento |
+| Move não responde | Confira dimmer CH6, shutter CH7 e CONTROLE MANUAL; peça ajuda |
 | Botão CALIBRAR não funciona | É previsto; deixe desabilitado |
 | A tela responde, aparelhos não | Chame o responsável pela interface e pelos equipamentos |
 
-**Lembretes:** ritmos aguardam liberação. BLACKOUT não para motores. MOVEs aguardam remapeamento. Não altere a configuração técnica durante o culto.
+**Lembretes:** ritmos aguardam liberação. BLACKOUT não para motores. Centralizar não é reset. Não altere a configuração técnica durante o culto.
 
 Responsável: _____________________ · Contato: _____________________

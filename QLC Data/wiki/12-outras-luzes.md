@@ -1,5 +1,3 @@
-> **Atualização de 13/10/2026:** a coluna MOVES está suspensa e sem vínculos DMX até o novo mapeamento. Use somente COBs, estrobos e fumaça nesta tela.
-
 # OUTRAS LUZES — luz e fumaça
 
 [Guia dos operadores](../README.md)
@@ -12,7 +10,7 @@
 | --- | --- |
 | COB | QUENTE, NEUTRO, FRIO e APAGAR |
 | ESTROBOS | BRANCO, AZUL, ROXO e APAGAR |
-| MOVES | Suspensos; aguardando novo mapa DMX |
+| MOVES | ACENDER/APAGAR e barras de intensidade CH6 |
 | FUMACA | VENTOINHAS e EJECAO conjuntas; PARAR FUMACA |
 
 Para as luzes, escolha a cor do grupo e ajuste as barras **01–04**. **GRUPO** ajusta o conjunto. Os ritmos aguardam liberação; **PARAR EFEITOS** encerra o ritmo.
@@ -21,4 +19,4 @@ Para as luzes, escolha a cor do grupo e ajuste as barras **01–04**. **GRUPO** 
 
 Confirme aquecimento, líquido e resposta no local. [Detalhes dos controles de fumaça](fumaca.md).
 
-**MOVEs:** nenhum comando está vinculado a esses aparelhos até o remapeamento.
+**MOVEs:** a luz usa CH6; direção em MOVIMENTO. ACENDER libera o dimmer, mas não abre shutter nem escolhe cor. Ajuste CH7 em MOVIMENTO conforme a resposta do aparelho; as faixas DMX de abertura/pisca ainda não foram informadas.

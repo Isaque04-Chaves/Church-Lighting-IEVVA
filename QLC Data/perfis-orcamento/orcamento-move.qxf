@@ -4,92 +4,92 @@
   <Creator>
     <Name>Q Light Controller Plus</Name>
     <Version>5.2.2</Version>
-    <Author>IEVVA - mapa revogado em 13/10/2026; aguardando dados do operador</Author>
+    <Author>IEVVA - mapa de 16 canais fornecido pelo operador em imagem em 13/10/2026</Author>
   </Creator>
   <Manufacturer>IEVV - perfil local</Manufacturer>
   <Model>MOV 230W</Model>
   <Type>Moving Head</Type>
-  <Channel Name="Canal 01 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Pan">
+    <Group Byte="0">Pan</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
   </Channel>
-  <Channel Name="Canal 02 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Pan fino">
+    <Group Byte="1">Pan</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
   </Channel>
-  <Channel Name="Canal 03 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Tilt">
+    <Group Byte="0">Tilt</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
   </Channel>
-  <Channel Name="Canal 04 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Tilt fino">
+    <Group Byte="1">Tilt</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
   </Channel>
-  <Channel Name="Canal 05 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Velocidade Pan Tilt">
+    <Group Byte="0">Speed</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
   </Channel>
-  <Channel Name="Canal 06 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Intensidade">
+    <Group Byte="0">Intensity</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
   </Channel>
-  <Channel Name="Canal 07 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Shutter e strobo">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
   </Channel>
-  <Channel Name="Canal 08 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Roda de cores">
+    <Group Byte="0">Colour</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
   </Channel>
-  <Channel Name="Canal 09 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Roda de gobos">
+    <Group Byte="0">Gobo</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
   </Channel>
-  <Channel Name="Canal 10 - pendente">
+  <Channel Name="Rotacao gobo">
     <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
   </Channel>
-  <Channel Name="Canal 11 - pendente">
+  <Channel Name="Prisma">
     <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
   </Channel>
-  <Channel Name="Canal 12 - pendente">
+  <Channel Name="Rotacao prisma">
     <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
   </Channel>
-  <Channel Name="Canal 13 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Foco">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
   </Channel>
-  <Channel Name="Canal 14 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Zoom">
+    <Group Byte="0">Beam</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; ajuste manual 0-255</Capability>
   </Channel>
-  <Channel Name="Canal 15 - pendente">
+  <Channel Name="Macros">
     <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; sem comando na console</Capability>
   </Channel>
-  <Channel Name="Canal 16 - pendente">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Sem funcao atribuida; nao comandar</Capability>
+  <Channel Name="Controle e reset">
+    <Group Byte="0">Maintenance</Group>
+    <Capability Min="0" Max="255">Funcao conforme imagem do operador; valores DMX a confirmar; sem comando na console</Capability>
   </Channel>
   <Mode Name="16 canais">
-    <Channel Number="0">Canal 01 - pendente</Channel>
-    <Channel Number="1">Canal 02 - pendente</Channel>
-    <Channel Number="2">Canal 03 - pendente</Channel>
-    <Channel Number="3">Canal 04 - pendente</Channel>
-    <Channel Number="4">Canal 05 - pendente</Channel>
-    <Channel Number="5">Canal 06 - pendente</Channel>
-    <Channel Number="6">Canal 07 - pendente</Channel>
-    <Channel Number="7">Canal 08 - pendente</Channel>
-    <Channel Number="8">Canal 09 - pendente</Channel>
-    <Channel Number="9">Canal 10 - pendente</Channel>
-    <Channel Number="10">Canal 11 - pendente</Channel>
-    <Channel Number="11">Canal 12 - pendente</Channel>
-    <Channel Number="12">Canal 13 - pendente</Channel>
-    <Channel Number="13">Canal 14 - pendente</Channel>
-    <Channel Number="14">Canal 15 - pendente</Channel>
-    <Channel Number="15">Canal 16 - pendente</Channel>
+    <Channel Number="0">Pan</Channel>
+    <Channel Number="1">Pan fino</Channel>
+    <Channel Number="2">Tilt</Channel>
+    <Channel Number="3">Tilt fino</Channel>
+    <Channel Number="4">Velocidade Pan Tilt</Channel>
+    <Channel Number="5">Intensidade</Channel>
+    <Channel Number="6">Shutter e strobo</Channel>
+    <Channel Number="7">Roda de cores</Channel>
+    <Channel Number="8">Roda de gobos</Channel>
+    <Channel Number="9">Rotacao gobo</Channel>
+    <Channel Number="10">Prisma</Channel>
+    <Channel Number="11">Rotacao prisma</Channel>
+    <Channel Number="12">Foco</Channel>
+    <Channel Number="13">Zoom</Channel>
+    <Channel Number="14">Macros</Channel>
+    <Channel Number="15">Controle e reset</Channel>
     <Head>
       <Channel>0</Channel>
       <Channel>1</Channel>

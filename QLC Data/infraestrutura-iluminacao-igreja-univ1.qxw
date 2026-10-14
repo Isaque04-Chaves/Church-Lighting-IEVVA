@@ -916,28 +916,36 @@
     </Function>
     <Function ID="112" Name="MOVE 01 / BRANCO" Type="Scene" BlendMode="Mask" Path="Cores/MOVES">
       <Speed FadeIn="1000" FadeOut="1000" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,255</FixtureVal>
+    </Function>
     <Function ID="113" Name="MOVE 01 / APAGAR" Type="Scene" BlendMode="Mask" Path="Cores/MOVES">
       <Speed FadeIn="1000" FadeOut="1000" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,0</FixtureVal>
+    </Function>
     <Function ID="114" Name="MOVE 02 / BRANCO" Type="Scene" BlendMode="Mask" Path="Cores/MOVES">
       <Speed FadeIn="1000" FadeOut="1000" Duration="0"/>
-      </Function>
+      <FixtureVal ID="11">5,255</FixtureVal>
+    </Function>
     <Function ID="115" Name="MOVE 02 / APAGAR" Type="Scene" BlendMode="Mask" Path="Cores/MOVES">
       <Speed FadeIn="1000" FadeOut="1000" Duration="0"/>
-      </Function>
+      <FixtureVal ID="11">5,0</FixtureVal>
+    </Function>
     <Function ID="116" Name="MOVE 03 / BRANCO" Type="Scene" BlendMode="Mask" Path="Cores/MOVES">
       <Speed FadeIn="1000" FadeOut="1000" Duration="0"/>
-      </Function>
+      <FixtureVal ID="22">5,255</FixtureVal>
+    </Function>
     <Function ID="117" Name="MOVE 03 / APAGAR" Type="Scene" BlendMode="Mask" Path="Cores/MOVES">
       <Speed FadeIn="1000" FadeOut="1000" Duration="0"/>
-      </Function>
+      <FixtureVal ID="22">5,0</FixtureVal>
+    </Function>
     <Function ID="118" Name="MOVE 04 / BRANCO" Type="Scene" BlendMode="Mask" Path="Cores/MOVES">
       <Speed FadeIn="1000" FadeOut="1000" Duration="0"/>
-      </Function>
+      <FixtureVal ID="23">5,255</FixtureVal>
+    </Function>
     <Function ID="119" Name="MOVE 04 / APAGAR" Type="Scene" BlendMode="Mask" Path="Cores/MOVES">
       <Speed FadeIn="1000" FadeOut="1000" Duration="0"/>
-      </Function>
+      <FixtureVal ID="23">5,0</FixtureVal>
+    </Function>
     <Function ID="120" Name="PAR LED 01 / RECEPCAO" Type="Scene" Path="Cores/PAR">
       <Speed FadeIn="1000" FadeOut="1000" Duration="0"/>
       <FixtureVal ID="0">1,110,2,30,3,0,4,0,5,0,6,0,7,0</FixtureVal>
@@ -9445,10 +9453,18 @@
     </Function>
     <Function ID="306" Name="Passo de intensidade 52" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,255</FixtureVal>
+      <FixtureVal ID="11">5,255</FixtureVal>
+      <FixtureVal ID="22">5,255</FixtureVal>
+      <FixtureVal ID="23">5,255</FixtureVal>
+    </Function>
     <Function ID="307" Name="Passo de intensidade 53" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+    </Function>
     <Function ID="308" Name="MOVES / PISCA LENTO" Type="Script" Path="Ritmos/MOVES" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
@@ -9637,25 +9653,53 @@
     </Function>
     <Function ID="312" Name="Passo de intensidade 54" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,10</FixtureVal>
+      <FixtureVal ID="11">5,10</FixtureVal>
+      <FixtureVal ID="22">5,10</FixtureVal>
+      <FixtureVal ID="23">5,10</FixtureVal>
+    </Function>
     <Function ID="313" Name="Passo de intensidade 55" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,37</FixtureVal>
+      <FixtureVal ID="11">5,37</FixtureVal>
+      <FixtureVal ID="22">5,37</FixtureVal>
+      <FixtureVal ID="23">5,37</FixtureVal>
+    </Function>
     <Function ID="314" Name="Passo de intensidade 56" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,79</FixtureVal>
+      <FixtureVal ID="11">5,79</FixtureVal>
+      <FixtureVal ID="22">5,79</FixtureVal>
+      <FixtureVal ID="23">5,79</FixtureVal>
+    </Function>
     <Function ID="315" Name="Passo de intensidade 57" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,127</FixtureVal>
+      <FixtureVal ID="11">5,127</FixtureVal>
+      <FixtureVal ID="22">5,127</FixtureVal>
+      <FixtureVal ID="23">5,127</FixtureVal>
+    </Function>
     <Function ID="316" Name="Passo de intensidade 58" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,176</FixtureVal>
+      <FixtureVal ID="11">5,176</FixtureVal>
+      <FixtureVal ID="22">5,176</FixtureVal>
+      <FixtureVal ID="23">5,176</FixtureVal>
+    </Function>
     <Function ID="317" Name="Passo de intensidade 59" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,217</FixtureVal>
+      <FixtureVal ID="11">5,217</FixtureVal>
+      <FixtureVal ID="22">5,217</FixtureVal>
+      <FixtureVal ID="23">5,217</FixtureVal>
+    </Function>
     <Function ID="318" Name="Passo de intensidade 60" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,245</FixtureVal>
+      <FixtureVal ID="11">5,245</FixtureVal>
+      <FixtureVal ID="22">5,245</FixtureVal>
+      <FixtureVal ID="23">5,245</FixtureVal>
+    </Function>
     <Function ID="319" Name="MOVES / PULSO SUAVE" Type="Script" Path="Ritmos/MOVES" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
@@ -9744,10 +9788,18 @@
     </Function>
     <Function ID="321" Name="Passo de intensidade 61" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,255</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,255</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+    </Function>
     <Function ID="322" Name="Passo de intensidade 62" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,255</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,255</FixtureVal>
+    </Function>
     <Function ID="323" Name="MOVES / ALTERNADO" Type="Script" Path="Ritmos/MOVES" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
@@ -9926,16 +9978,32 @@
     </Function>
     <Function ID="327" Name="Passo de intensidade 63" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,255</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+    </Function>
     <Function ID="328" Name="Passo de intensidade 64" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,255</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+    </Function>
     <Function ID="329" Name="Passo de intensidade 65" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,255</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+    </Function>
     <Function ID="330" Name="Passo de intensidade 66" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,255</FixtureVal>
+    </Function>
     <Function ID="331" Name="MOVES / VARREDURA" Type="Script" Path="Ritmos/MOVES" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
@@ -10052,7 +10120,11 @@
       <FixtureVal ID="31">0,255</FixtureVal>
       <FixtureVal ID="32">0,255</FixtureVal>
       <FixtureVal ID="33">0,255</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,255</FixtureVal>
+      <FixtureVal ID="11">5,255</FixtureVal>
+      <FixtureVal ID="22">5,255</FixtureVal>
+      <FixtureVal ID="23">5,255</FixtureVal>
+      </Function>
     <Function ID="334" Name="Passo de intensidade 68" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -10083,7 +10155,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="335" Name="TODOS / PISCA LENTO" Type="Script" Path="Ritmos/TODOS" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
@@ -10300,7 +10376,11 @@
       <FixtureVal ID="31">0,10</FixtureVal>
       <FixtureVal ID="32">0,10</FixtureVal>
       <FixtureVal ID="33">0,10</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,10</FixtureVal>
+      <FixtureVal ID="11">5,10</FixtureVal>
+      <FixtureVal ID="22">5,10</FixtureVal>
+      <FixtureVal ID="23">5,10</FixtureVal>
+      </Function>
     <Function ID="340" Name="Passo de intensidade 70" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,37</FixtureVal>
@@ -10331,7 +10411,11 @@
       <FixtureVal ID="31">0,37</FixtureVal>
       <FixtureVal ID="32">0,37</FixtureVal>
       <FixtureVal ID="33">0,37</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,37</FixtureVal>
+      <FixtureVal ID="11">5,37</FixtureVal>
+      <FixtureVal ID="22">5,37</FixtureVal>
+      <FixtureVal ID="23">5,37</FixtureVal>
+      </Function>
     <Function ID="341" Name="Passo de intensidade 71" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,79</FixtureVal>
@@ -10362,7 +10446,11 @@
       <FixtureVal ID="31">0,79</FixtureVal>
       <FixtureVal ID="32">0,79</FixtureVal>
       <FixtureVal ID="33">0,79</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,79</FixtureVal>
+      <FixtureVal ID="11">5,79</FixtureVal>
+      <FixtureVal ID="22">5,79</FixtureVal>
+      <FixtureVal ID="23">5,79</FixtureVal>
+      </Function>
     <Function ID="342" Name="Passo de intensidade 72" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,127</FixtureVal>
@@ -10393,7 +10481,11 @@
       <FixtureVal ID="31">0,127</FixtureVal>
       <FixtureVal ID="32">0,127</FixtureVal>
       <FixtureVal ID="33">0,127</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,127</FixtureVal>
+      <FixtureVal ID="11">5,127</FixtureVal>
+      <FixtureVal ID="22">5,127</FixtureVal>
+      <FixtureVal ID="23">5,127</FixtureVal>
+      </Function>
     <Function ID="343" Name="Passo de intensidade 73" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,176</FixtureVal>
@@ -10424,7 +10516,11 @@
       <FixtureVal ID="31">0,176</FixtureVal>
       <FixtureVal ID="32">0,176</FixtureVal>
       <FixtureVal ID="33">0,176</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,176</FixtureVal>
+      <FixtureVal ID="11">5,176</FixtureVal>
+      <FixtureVal ID="22">5,176</FixtureVal>
+      <FixtureVal ID="23">5,176</FixtureVal>
+      </Function>
     <Function ID="344" Name="Passo de intensidade 74" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,217</FixtureVal>
@@ -10455,7 +10551,11 @@
       <FixtureVal ID="31">0,217</FixtureVal>
       <FixtureVal ID="32">0,217</FixtureVal>
       <FixtureVal ID="33">0,217</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,217</FixtureVal>
+      <FixtureVal ID="11">5,217</FixtureVal>
+      <FixtureVal ID="22">5,217</FixtureVal>
+      <FixtureVal ID="23">5,217</FixtureVal>
+      </Function>
     <Function ID="345" Name="Passo de intensidade 75" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,245</FixtureVal>
@@ -10486,7 +10586,11 @@
       <FixtureVal ID="31">0,245</FixtureVal>
       <FixtureVal ID="32">0,245</FixtureVal>
       <FixtureVal ID="33">0,245</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,245</FixtureVal>
+      <FixtureVal ID="11">5,245</FixtureVal>
+      <FixtureVal ID="22">5,245</FixtureVal>
+      <FixtureVal ID="23">5,245</FixtureVal>
+      </Function>
     <Function ID="346" Name="TODOS / PULSO SUAVE" Type="Script" Path="Ritmos/TODOS" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
@@ -10603,7 +10707,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,255</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,255</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,255</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="349" Name="Passo de intensidade 77" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -10634,7 +10742,11 @@
       <FixtureVal ID="31">0,255</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,255</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,255</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,255</FixtureVal>
+      </Function>
     <Function ID="350" Name="TODOS / ALTERNADO" Type="Script" Path="Ritmos/TODOS" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
@@ -10869,7 +10981,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="355" Name="Passo de intensidade 79" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -10900,7 +11016,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="356" Name="Passo de intensidade 80" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -10931,7 +11051,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="357" Name="Passo de intensidade 81" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -10962,7 +11086,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="358" Name="Passo de intensidade 82" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -10993,7 +11121,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="359" Name="Passo de intensidade 83" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11024,7 +11156,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="360" Name="Passo de intensidade 84" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11055,7 +11191,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="361" Name="Passo de intensidade 85" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11086,7 +11226,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="362" Name="Passo de intensidade 86" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11117,7 +11261,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="363" Name="Passo de intensidade 87" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11148,7 +11296,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="364" Name="Passo de intensidade 88" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11179,7 +11331,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="365" Name="Passo de intensidade 89" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11210,7 +11366,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="366" Name="Passo de intensidade 90" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11241,7 +11401,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="367" Name="Passo de intensidade 91" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11272,7 +11436,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="368" Name="Passo de intensidade 92" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11303,7 +11471,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="369" Name="Passo de intensidade 93" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11334,7 +11506,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="370" Name="Passo de intensidade 94" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11365,7 +11541,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="371" Name="Passo de intensidade 95" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11396,7 +11576,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="372" Name="Passo de intensidade 96" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11427,7 +11611,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,255</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="373" Name="Passo de intensidade 97" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11458,7 +11646,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,255</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="374" Name="Passo de intensidade 98" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11489,7 +11681,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,255</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="375" Name="Passo de intensidade 99" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -11520,7 +11716,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,255</FixtureVal>
+      </Function>
     <Function ID="376" Name="TODOS / VARREDURA" Type="Script" Path="Ritmos/TODOS" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
@@ -11741,19 +11941,27 @@
     </Function>
     <Function ID="378" Name="CENTRALIZAR MOVE 01" Type="Scene" Path="Movimento">
       <Speed FadeIn="1500" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">0,128,1,0,2,128,3,0</FixtureVal>
+    </Function>
     <Function ID="379" Name="CENTRALIZAR MOVE 02" Type="Scene" Path="Movimento">
       <Speed FadeIn="1500" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="11">0,128,1,0,2,128,3,0</FixtureVal>
+    </Function>
     <Function ID="380" Name="CENTRALIZAR MOVE 03" Type="Scene" Path="Movimento">
       <Speed FadeIn="1500" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="22">0,128,1,0,2,128,3,0</FixtureVal>
+    </Function>
     <Function ID="381" Name="CENTRALIZAR MOVE 04" Type="Scene" Path="Movimento">
       <Speed FadeIn="1500" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="23">0,128,1,0,2,128,3,0</FixtureVal>
+    </Function>
     <Function ID="382" Name="CENTRALIZAR OS QUATRO" Type="Scene" Path="Movimento">
       <Speed FadeIn="1500" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">0,128,1,0,2,128,3,0</FixtureVal>
+      <FixtureVal ID="11">0,128,1,0,2,128,3,0</FixtureVal>
+      <FixtureVal ID="22">0,128,1,0,2,128,3,0</FixtureVal>
+      <FixtureVal ID="23">0,128,1,0,2,128,3,0</FixtureVal>
+    </Function>
     <Function ID="383" Name="CALIBRAR / MINISTRO" Type="Scene" Path="Calibracao">
       <Speed FadeIn="1500" FadeOut="0" Duration="0"/>
     </Function>
@@ -13361,7 +13569,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="535" Name="Passo de intensidade PAR 12" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -13392,7 +13604,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="536" Name="Passo de intensidade PAR 13" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -13423,7 +13639,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="537" Name="Passo de intensidade PAR 14" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -13454,7 +13674,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="538" Name="Passo de intensidade PAR 15" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -13485,7 +13709,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="539" Name="Passo de intensidade PAR 16" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -13516,7 +13744,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="540" Name="Passo de intensidade PAR 17" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -13547,7 +13779,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="541" Name="Passo de intensidade PAR 18" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -13578,7 +13814,11 @@
       <FixtureVal ID="31">0,255</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="542" Name="Passo de intensidade PAR 19" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -13609,7 +13849,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,255</FixtureVal>
       <FixtureVal ID="33">0,0</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="543" Name="Passo de intensidade PAR 20" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
@@ -13640,7 +13884,11 @@
       <FixtureVal ID="31">0,0</FixtureVal>
       <FixtureVal ID="32">0,0</FixtureVal>
       <FixtureVal ID="33">0,255</FixtureVal>
-    </Function>
+    <FixtureVal ID="10">5,0</FixtureVal>
+      <FixtureVal ID="11">5,0</FixtureVal>
+      <FixtureVal ID="22">5,0</FixtureVal>
+      <FixtureVal ID="23">5,0</FixtureVal>
+      </Function>
     <Function ID="544" Name="PAR / CAUDA" Type="Chaser" Path="Interno/Ritmos" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="500"/>
       <Direction>Forward</Direction>
@@ -14449,16 +14697,32 @@
     </Function>
     <Function ID="579" Name="MOVES / CAUDA / 1" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,255</FixtureVal>
+      <FixtureVal ID="11">5,102</FixtureVal>
+      <FixtureVal ID="22">5,153</FixtureVal>
+      <FixtureVal ID="23">5,204</FixtureVal>
+    </Function>
     <Function ID="580" Name="MOVES / CAUDA / 2" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,204</FixtureVal>
+      <FixtureVal ID="11">5,255</FixtureVal>
+      <FixtureVal ID="22">5,102</FixtureVal>
+      <FixtureVal ID="23">5,153</FixtureVal>
+    </Function>
     <Function ID="581" Name="MOVES / CAUDA / 3" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,153</FixtureVal>
+      <FixtureVal ID="11">5,204</FixtureVal>
+      <FixtureVal ID="22">5,255</FixtureVal>
+      <FixtureVal ID="23">5,102</FixtureVal>
+    </Function>
     <Function ID="582" Name="MOVES / CAUDA / 4" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      </Function>
+      <FixtureVal ID="10">5,102</FixtureVal>
+      <FixtureVal ID="11">5,153</FixtureVal>
+      <FixtureVal ID="22">5,204</FixtureVal>
+      <FixtureVal ID="23">5,255</FixtureVal>
+    </Function>
     <Function ID="583" Name="MOVES / CAUDA" Type="Script" Path="Ritmos/MOVES" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
@@ -14605,7 +14869,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,102</FixtureVal>
+      <FixtureVal ID="22">5,153</FixtureVal>
+      <FixtureVal ID="23">5,204</FixtureVal>
+    </Function>
     <Function ID="586" Name="TODOS / CAUDA / 2" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,204</FixtureVal>
@@ -14636,7 +14904,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,102</FixtureVal>
+      <FixtureVal ID="23">5,153</FixtureVal>
+    </Function>
     <Function ID="587" Name="TODOS / CAUDA / 3" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,153</FixtureVal>
@@ -14667,7 +14939,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,102</FixtureVal>
+    </Function>
     <Function ID="588" Name="TODOS / CAUDA / 4" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,102</FixtureVal>
@@ -14698,7 +14974,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="589" Name="TODOS / CAUDA / 5" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -14729,7 +15009,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="590" Name="TODOS / CAUDA / 6" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -14760,7 +15044,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="591" Name="TODOS / CAUDA / 7" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -14791,7 +15079,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="592" Name="TODOS / CAUDA / 8" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -14822,7 +15114,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="593" Name="TODOS / CAUDA / 9" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -14853,7 +15149,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="594" Name="TODOS / CAUDA / 10" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -14884,7 +15184,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="595" Name="TODOS / CAUDA / 11" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -14915,7 +15219,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="596" Name="TODOS / CAUDA / 12" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -14946,7 +15254,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="597" Name="TODOS / CAUDA / 13" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -14977,7 +15289,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="598" Name="TODOS / CAUDA / 14" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15008,7 +15324,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="599" Name="TODOS / CAUDA / 15" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15039,7 +15359,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="600" Name="TODOS / CAUDA / 16" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15070,7 +15394,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="601" Name="TODOS / CAUDA / 17" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15101,7 +15429,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="602" Name="TODOS / CAUDA / 18" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15132,7 +15464,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="603" Name="TODOS / CAUDA / 19" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15163,7 +15499,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="604" Name="TODOS / CAUDA / 20" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15194,7 +15534,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="605" Name="TODOS / CAUDA / 21" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15225,7 +15569,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="606" Name="TODOS / CAUDA / 22" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15256,7 +15604,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="607" Name="TODOS / CAUDA / 23" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15287,7 +15639,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="608" Name="TODOS / CAUDA / 24" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15318,7 +15674,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="609" Name="TODOS / CAUDA / 25" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15349,7 +15709,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="610" Name="TODOS / CAUDA / 26" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15380,7 +15744,11 @@
       <FixtureVal ID="17">0,255</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="611" Name="TODOS / CAUDA / 27" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15411,7 +15779,11 @@
       <FixtureVal ID="17">0,204</FixtureVal>
       <FixtureVal ID="18">0,255</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="612" Name="TODOS / CAUDA / 28" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15442,7 +15814,11 @@
       <FixtureVal ID="17">0,153</FixtureVal>
       <FixtureVal ID="18">0,204</FixtureVal>
       <FixtureVal ID="19">0,255</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,51</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="613" Name="TODOS / CAUDA / 29" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15473,7 +15849,11 @@
       <FixtureVal ID="17">0,102</FixtureVal>
       <FixtureVal ID="18">0,153</FixtureVal>
       <FixtureVal ID="19">0,204</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,255</FixtureVal>
+      <FixtureVal ID="11">5,51</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="614" Name="TODOS / CAUDA / 30" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15504,7 +15884,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,102</FixtureVal>
       <FixtureVal ID="19">0,153</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,204</FixtureVal>
+      <FixtureVal ID="11">5,255</FixtureVal>
+      <FixtureVal ID="22">5,51</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="615" Name="TODOS / CAUDA / 31" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15535,7 +15919,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,102</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,153</FixtureVal>
+      <FixtureVal ID="11">5,204</FixtureVal>
+      <FixtureVal ID="22">5,255</FixtureVal>
+      <FixtureVal ID="23">5,51</FixtureVal>
+    </Function>
     <Function ID="616" Name="TODOS / CAUDA / 32" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,51</FixtureVal>
@@ -15566,7 +15954,11 @@
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
       <FixtureVal ID="19">0,51</FixtureVal>
-      </Function>
+      <FixtureVal ID="10">5,102</FixtureVal>
+      <FixtureVal ID="11">5,153</FixtureVal>
+      <FixtureVal ID="22">5,204</FixtureVal>
+      <FixtureVal ID="23">5,255</FixtureVal>
+    </Function>
     <Function ID="617" Name="TODOS / CAUDA" Type="Script" Path="Ritmos/TODOS" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
@@ -16357,7 +16749,7 @@
           <Function ID="402"/>
           <Action>Toggle</Action>
         </Button>
-        <Label ID="310" Caption="PARs e estrobos na cor; COBs de apoio. MOVEs suspensos.">
+        <Label ID="310" Caption="PARs e estrobos na cor; COBs de apoio. Moves apagados.">
           <WindowState Visible="True" X="12" Y="105" Width="746" Height="37"/>
           <Appearance>
             <ForegroundColor>4289050307</ForegroundColor>
@@ -16388,7 +16780,7 @@
           <Function ID="403"/>
           <Action>Toggle</Action>
         </Button>
-        <Label ID="313" Caption="PARs e estrobos na cor; COBs de apoio. MOVEs suspensos.">
+        <Label ID="313" Caption="PARs e estrobos na cor; COBs de apoio. Moves apagados.">
           <WindowState Visible="True" X="12" Y="105" Width="746" Height="37"/>
           <Appearance>
             <ForegroundColor>4289050307</ForegroundColor>
@@ -17312,8 +17704,8 @@
         <ShowHeader>False</ShowHeader>
         <ShowEnableButton>False</ShowEnableButton>
         <Collapsed>False</Collapsed>
-        <Disabled>True</Disabled>
-        <Label ID="257" Caption="MOVES / COMANDOS SUSPENSOS">
+        <Disabled>False</Disabled>
+        <Label ID="257" Caption="MOVES">
           <WindowState Visible="True" X="24" Y="10" Width="548" Height="31"/>
           <Appearance>
             <ForegroundColor>4289050307</ForegroundColor>
@@ -17329,7 +17721,8 @@
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
           <Action>Toggle</Action>
-        </Button>
+        <Function ID="216"/>
+          </Button>
         <Button ID="259" Caption="APAGAR">
           <WindowState Visible="True" X="306" Y="55" Width="268" Height="41"/>
           <Appearance>
@@ -17338,8 +17731,9 @@
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
           <Action>Toggle</Action>
-        </Button>
-        <Label ID="260" Caption="Aguardando novo mapa DMX. Enderecos preservados.">
+        <Function ID="217"/>
+          </Button>
+        <Label ID="260" Caption="Luz: CH6. Direcao dos feixes: pagina MOVIMENTO.">
           <WindowState Visible="True" X="24" Y="103" Width="548" Height="43"/>
           <Appearance>
             <ForegroundColor>4289050307</ForegroundColor>
@@ -17367,8 +17761,9 @@
               <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
             </Appearance>
             <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-            <Level LowLimit="0" HighLimit="255" Value="0">
-              </Level>
+            <Level LowLimit="0" HighLimit="255" Value="255">
+              <Channel Fixture="10">5</Channel>
+            </Level>
           </Slider>
           <Slider ID="263" Caption="02" WidgetStyle="Slider" InvertedAppearance="false">
             <WindowState Visible="True" X="114" Y="31" Width="82" Height="132"/>
@@ -17378,8 +17773,9 @@
               <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
             </Appearance>
             <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-            <Level LowLimit="0" HighLimit="255" Value="0">
-              </Level>
+            <Level LowLimit="0" HighLimit="255" Value="255">
+              <Channel Fixture="11">5</Channel>
+            </Level>
           </Slider>
           <Slider ID="264" Caption="03" WidgetStyle="Slider" InvertedAppearance="false">
             <WindowState Visible="True" X="215" Y="31" Width="82" Height="132"/>
@@ -17389,8 +17785,9 @@
               <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
             </Appearance>
             <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-            <Level LowLimit="0" HighLimit="255" Value="0">
-              </Level>
+            <Level LowLimit="0" HighLimit="255" Value="255">
+              <Channel Fixture="22">5</Channel>
+            </Level>
           </Slider>
           <Slider ID="265" Caption="04" WidgetStyle="Slider" InvertedAppearance="false">
             <WindowState Visible="True" X="316" Y="31" Width="82" Height="132"/>
@@ -17400,8 +17797,9 @@
               <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
             </Appearance>
             <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-            <Level LowLimit="0" HighLimit="255" Value="0">
-              </Level>
+            <Level LowLimit="0" HighLimit="255" Value="255">
+              <Channel Fixture="23">5</Channel>
+            </Level>
           </Slider>
           <Label ID="266" Caption="APARELHOS">
             <WindowState Visible="True" X="16" Y="3" Width="381" Height="24"/>
@@ -17419,7 +17817,7 @@
               <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
             </Appearance>
             <SliderMode ValueDisplayStyle="Percentage">Submaster</SliderMode>
-            <Level LowLimit="0" HighLimit="255" Value="0"/>
+            <Level LowLimit="0" HighLimit="255" Value="255"/>
           </Slider>
         </Frame>
         <Label ID="268" Caption="RITMOS / CORES PRESERVADAS">
@@ -17438,7 +17836,8 @@
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
           <Action>Toggle</Action>
-        </Button>
+        <Function ID="308"/>
+          </Button>
         <Button ID="270" Caption="PISCA RAPIDO">
           <WindowState Visible="True" X="306" Y="384" Width="270" Height="40"/>
           <Appearance>
@@ -17447,7 +17846,8 @@
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
           <Action>Toggle</Action>
-        </Button>
+        <Function ID="310"/>
+          </Button>
         <Button ID="271" Caption="PULSO SUAVE">
           <WindowState Visible="True" X="24" Y="430" Width="270" Height="40"/>
           <Appearance>
@@ -17456,7 +17856,8 @@
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
           <Action>Toggle</Action>
-        </Button>
+        <Function ID="319"/>
+          </Button>
         <Button ID="272" Caption="ALTERNADO">
           <WindowState Visible="True" X="306" Y="430" Width="270" Height="40"/>
           <Appearance>
@@ -17465,7 +17866,8 @@
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
           <Action>Toggle</Action>
-        </Button>
+        <Function ID="323"/>
+          </Button>
         <Button ID="273" Caption="DUPLO FLASH">
           <WindowState Visible="True" X="24" Y="476" Width="270" Height="40"/>
           <Appearance>
@@ -17474,7 +17876,8 @@
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
           <Action>Toggle</Action>
-        </Button>
+        <Function ID="325"/>
+          </Button>
         <Button ID="274" Caption="VARREDURA">
           <WindowState Visible="True" X="306" Y="476" Width="270" Height="40"/>
           <Appearance>
@@ -17483,7 +17886,8 @@
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
           <Action>Toggle</Action>
-        </Button>
+        <Function ID="331"/>
+          </Button>
         <Button ID="468" Caption="CAUDA">
           <WindowState Visible="True" X="24" Y="522" Width="270" Height="40"/>
           <Appearance>
@@ -17492,7 +17896,8 @@
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
           <Action>Toggle</Action>
-        </Button>
+        <Function ID="583"/>
+          </Button>
         <Button ID="515" Caption="LUZ CONTINUA">
           <WindowState Visible="True" X="306" Y="522" Width="270" Height="40"/>
           <Appearance>
@@ -17577,7 +17982,7 @@
       <ShowEnableButton>False</ShowEnableButton>
       <Collapsed>False</Collapsed>
       <Disabled>False</Disabled>
-      <Label ID="276" Caption="MOVES / AGUARDANDO MAPA DMX">
+      <Label ID="276" Caption="MOVES / POSICAO DOS FEIXES">
         <WindowState Visible="True" X="24" Y="16" Width="1064" Height="42"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
@@ -17585,7 +17990,7 @@
           <Font>Segoe UI,22,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
         </Appearance>
       </Label>
-      <Label ID="277" Caption="Comandos suspensos: intensidade, movimento e efeitos serao remapeados.">
+      <Label ID="277" Caption="CONTROLE MANUAL libera os pads. Pan CH1/2, Tilt CH3/4; luz CH6.">
         <WindowState Visible="True" X="24" Y="63" Width="1064" Height="32"/>
         <Appearance>
           <ForegroundColor>4289050307</ForegroundColor>
@@ -17632,7 +18037,7 @@
         <ShowHeader>False</ShowHeader>
         <ShowEnableButton>False</ShowEnableButton>
         <Collapsed>False</Collapsed>
-        <Disabled>True</Disabled>
+        <Disabled>False</Disabled>
         <Label ID="282" Caption="MOVE 01">
           <WindowState Visible="True" X="16" Y="5" Width="417" Height="36"/>
           <Appearance>
@@ -17648,12 +18053,16 @@
             <BackgroundColor>4280893777</BackgroundColor>
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
+          <Fixture ID="10" Head="0">
+            <Axis ID="X" LowLimit="0" HighLimit="1" Reverse="False"/>
+            <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
+          </Fixture>
           <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
           <Pan Position="127.5"/>
           <Tilt Position="127.5"/>
         </XYPad>
       </Frame>
-      <Button ID="284" Caption="MAPA PENDENTE">
+      <Button ID="284" Caption="CENTRALIZAR 01">
         <WindowState Visible="True" X="24" Y="424" Width="448" Height="52"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
@@ -17661,7 +18070,8 @@
           <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
         </Appearance>
         <Action>Toggle</Action>
-      </Button>
+      <Function ID="378"/>
+        </Button>
       <Frame ID="285" Caption="MOVE 2">
         <WindowState Visible="True" X="488" Y="116" Width="448" Height="296"/>
         <Appearance>
@@ -17673,7 +18083,7 @@
         <ShowHeader>False</ShowHeader>
         <ShowEnableButton>False</ShowEnableButton>
         <Collapsed>False</Collapsed>
-        <Disabled>True</Disabled>
+        <Disabled>False</Disabled>
         <Label ID="286" Caption="MOVE 02">
           <WindowState Visible="True" X="16" Y="5" Width="417" Height="36"/>
           <Appearance>
@@ -17689,12 +18099,16 @@
             <BackgroundColor>4280893777</BackgroundColor>
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
+          <Fixture ID="11" Head="0">
+            <Axis ID="X" LowLimit="0" HighLimit="1" Reverse="False"/>
+            <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
+          </Fixture>
           <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
           <Pan Position="127.5"/>
           <Tilt Position="127.5"/>
         </XYPad>
       </Frame>
-      <Button ID="288" Caption="MAPA PENDENTE">
+      <Button ID="288" Caption="CENTRALIZAR 02">
         <WindowState Visible="True" X="488" Y="424" Width="448" Height="52"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
@@ -17702,7 +18116,8 @@
           <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
         </Appearance>
         <Action>Toggle</Action>
-      </Button>
+      <Function ID="379"/>
+        </Button>
       <Frame ID="289" Caption="MOVE 3">
         <WindowState Visible="True" X="952" Y="116" Width="448" Height="296"/>
         <Appearance>
@@ -17714,7 +18129,7 @@
         <ShowHeader>False</ShowHeader>
         <ShowEnableButton>False</ShowEnableButton>
         <Collapsed>False</Collapsed>
-        <Disabled>True</Disabled>
+        <Disabled>False</Disabled>
         <Label ID="290" Caption="MOVE 03">
           <WindowState Visible="True" X="16" Y="5" Width="417" Height="36"/>
           <Appearance>
@@ -17730,12 +18145,16 @@
             <BackgroundColor>4280893777</BackgroundColor>
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
+          <Fixture ID="22" Head="0">
+            <Axis ID="X" LowLimit="0" HighLimit="1" Reverse="False"/>
+            <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
+          </Fixture>
           <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
           <Pan Position="127.5"/>
           <Tilt Position="127.5"/>
         </XYPad>
       </Frame>
-      <Button ID="292" Caption="MAPA PENDENTE">
+      <Button ID="292" Caption="CENTRALIZAR 03">
         <WindowState Visible="True" X="952" Y="424" Width="448" Height="52"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
@@ -17743,7 +18162,8 @@
           <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
         </Appearance>
         <Action>Toggle</Action>
-      </Button>
+      <Function ID="380"/>
+        </Button>
       <Frame ID="293" Caption="MOVE 4">
         <WindowState Visible="True" X="1416" Y="116" Width="448" Height="296"/>
         <Appearance>
@@ -17755,7 +18175,7 @@
         <ShowHeader>False</ShowHeader>
         <ShowEnableButton>False</ShowEnableButton>
         <Collapsed>False</Collapsed>
-        <Disabled>True</Disabled>
+        <Disabled>False</Disabled>
         <Label ID="294" Caption="MOVE 04">
           <WindowState Visible="True" X="16" Y="5" Width="417" Height="36"/>
           <Appearance>
@@ -17771,12 +18191,16 @@
             <BackgroundColor>4280893777</BackgroundColor>
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
+          <Fixture ID="23" Head="0">
+            <Axis ID="X" LowLimit="0" HighLimit="1" Reverse="False"/>
+            <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
+          </Fixture>
           <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
           <Pan Position="127.5"/>
           <Tilt Position="127.5"/>
         </XYPad>
       </Frame>
-      <Button ID="296" Caption="MAPA PENDENTE">
+      <Button ID="296" Caption="CENTRALIZAR 04">
         <WindowState Visible="True" X="1416" Y="424" Width="448" Height="52"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
@@ -17784,8 +18208,9 @@
           <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
         </Appearance>
         <Action>Toggle</Action>
-      </Button>
-      <Button ID="297" Caption="MAPA PENDENTE">
+      <Function ID="381"/>
+        </Button>
+      <Button ID="297" Caption="CENTRALIZAR OS QUATRO">
         <WindowState Visible="True" X="24" Y="488" Width="912" Height="60"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
@@ -17793,8 +18218,9 @@
           <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
         </Appearance>
         <Action>Toggle</Action>
-      </Button>
-      <Button ID="298" Caption="MAPA PENDENTE">
+      <Function ID="382"/>
+        </Button>
+      <Button ID="298" Caption="CONTROLE MANUAL / LIBERAR FOCOS">
         <WindowState Visible="True" X="952" Y="488" Width="912" Height="60"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
@@ -17802,7 +18228,8 @@
           <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
         </Appearance>
         <Action>Toggle</Action>
-      </Button>
+      <Function ID="389"/>
+        </Button>
       <Label ID="299" Caption="FOCOS / AGUARDANDO INSTALACAO E CALIBRACAO">
         <WindowState Visible="True" X="24" Y="824" Width="1840" Height="34"/>
         <Appearance>
@@ -17895,8 +18322,8 @@
         <ShowHeader>False</ShowHeader>
         <ShowEnableButton>False</ShowEnableButton>
         <Collapsed>False</Collapsed>
-        <Disabled>True</Disabled>
-        <Label ID="501" Caption="MAPEAMENTO REVOGADO / barras sem vinculo DMX">
+        <Disabled>False</Disabled>
+        <Label ID="501" Caption="AJUSTES DOS QUATRO MOVES / DMX 0-255; faixas de efeitos a confirmar">
           <WindowState Visible="True" X="12" Y="5" Width="1800" Height="26"/>
           <Appearance>
             <ForegroundColor>4289050307</ForegroundColor>
@@ -17913,7 +18340,11 @@
           </Appearance>
           <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
           <Level LowLimit="0" HighLimit="255" Value="0">
-            </Level>
+            <Channel Fixture="10">4</Channel>
+            <Channel Fixture="11">4</Channel>
+            <Channel Fixture="22">4</Channel>
+            <Channel Fixture="23">4</Channel>
+          </Level>
         </Slider>
         <Slider ID="503" Caption="SHUTTER / STROBO" WidgetStyle="Slider" InvertedAppearance="false">
           <WindowState Visible="True" X="211" Y="38" Width="194" Height="190"/>
@@ -17924,7 +18355,11 @@
           </Appearance>
           <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
           <Level LowLimit="0" HighLimit="255" Value="0">
-            </Level>
+            <Channel Fixture="10">6</Channel>
+            <Channel Fixture="11">6</Channel>
+            <Channel Fixture="22">6</Channel>
+            <Channel Fixture="23">6</Channel>
+          </Level>
         </Slider>
         <Slider ID="504" Caption="CORES" WidgetStyle="Slider" InvertedAppearance="false">
           <WindowState Visible="True" X="412" Y="38" Width="194" Height="190"/>
@@ -17935,7 +18370,11 @@
           </Appearance>
           <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
           <Level LowLimit="0" HighLimit="255" Value="0">
-            </Level>
+            <Channel Fixture="10">7</Channel>
+            <Channel Fixture="11">7</Channel>
+            <Channel Fixture="22">7</Channel>
+            <Channel Fixture="23">7</Channel>
+          </Level>
         </Slider>
         <Slider ID="505" Caption="GOBO" WidgetStyle="Slider" InvertedAppearance="false">
           <WindowState Visible="True" X="613" Y="38" Width="194" Height="190"/>
@@ -17946,7 +18385,11 @@
           </Appearance>
           <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
           <Level LowLimit="0" HighLimit="255" Value="0">
-            </Level>
+            <Channel Fixture="10">8</Channel>
+            <Channel Fixture="11">8</Channel>
+            <Channel Fixture="22">8</Channel>
+            <Channel Fixture="23">8</Channel>
+          </Level>
         </Slider>
         <Slider ID="506" Caption="ROTACAO GOBO" WidgetStyle="Slider" InvertedAppearance="false">
           <WindowState Visible="True" X="814" Y="38" Width="194" Height="190"/>
@@ -17957,7 +18400,11 @@
           </Appearance>
           <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
           <Level LowLimit="0" HighLimit="255" Value="0">
-            </Level>
+            <Channel Fixture="10">9</Channel>
+            <Channel Fixture="11">9</Channel>
+            <Channel Fixture="22">9</Channel>
+            <Channel Fixture="23">9</Channel>
+          </Level>
         </Slider>
         <Slider ID="507" Caption="PRISMA" WidgetStyle="Slider" InvertedAppearance="false">
           <WindowState Visible="True" X="1015" Y="38" Width="194" Height="190"/>
@@ -17968,7 +18415,11 @@
           </Appearance>
           <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
           <Level LowLimit="0" HighLimit="255" Value="0">
-            </Level>
+            <Channel Fixture="10">10</Channel>
+            <Channel Fixture="11">10</Channel>
+            <Channel Fixture="22">10</Channel>
+            <Channel Fixture="23">10</Channel>
+          </Level>
         </Slider>
         <Slider ID="508" Caption="ROTACAO PRISMA" WidgetStyle="Slider" InvertedAppearance="false">
           <WindowState Visible="True" X="1216" Y="38" Width="194" Height="190"/>
@@ -17979,7 +18430,11 @@
           </Appearance>
           <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
           <Level LowLimit="0" HighLimit="255" Value="0">
-            </Level>
+            <Channel Fixture="10">11</Channel>
+            <Channel Fixture="11">11</Channel>
+            <Channel Fixture="22">11</Channel>
+            <Channel Fixture="23">11</Channel>
+          </Level>
         </Slider>
         <Slider ID="509" Caption="FOCO" WidgetStyle="Slider" InvertedAppearance="false">
           <WindowState Visible="True" X="1417" Y="38" Width="194" Height="190"/>
@@ -17990,7 +18445,11 @@
           </Appearance>
           <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
           <Level LowLimit="0" HighLimit="255" Value="0">
-            </Level>
+            <Channel Fixture="10">12</Channel>
+            <Channel Fixture="11">12</Channel>
+            <Channel Fixture="22">12</Channel>
+            <Channel Fixture="23">12</Channel>
+          </Level>
         </Slider>
         <Slider ID="510" Caption="ZOOM" WidgetStyle="Slider" InvertedAppearance="false">
           <WindowState Visible="True" X="1618" Y="38" Width="194" Height="190"/>
@@ -18001,7 +18460,11 @@
           </Appearance>
           <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
           <Level LowLimit="0" HighLimit="255" Value="0">
-            </Level>
+            <Channel Fixture="10">13</Channel>
+            <Channel Fixture="11">13</Channel>
+            <Channel Fixture="22">13</Channel>
+            <Channel Fixture="23">13</Channel>
+          </Level>
         </Slider>
       </Frame>
     </Frame>

@@ -23,7 +23,7 @@ Não salve uma sessão antiga sobre o arquivo vigente. Se a tela estiver diferen
 | Escolher a cena do culto e ajustar todas as luzes | CULTO |
 | Mudar cor, brilho ou bordas dos 20 PARs | PAR LED |
 | Ajustar COBs ou estrobos | OUTRAS LUZES |
-| Operar MOVEs | Suspenso até o novo mapa DMX |
+| Mudar a direção dos moves | MOVIMENTO |
 
 A **barra deslizante** controla o brilho. **Grupo** controla um conjunto de aparelhos. **GERAL** controla todas as luzes. Mudar de aba não interrompe a iluminação.
 

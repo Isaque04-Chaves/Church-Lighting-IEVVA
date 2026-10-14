@@ -7,23 +7,23 @@
     1920,
     1080
   ],
-  "source_sha256": "5e0386f4ec6fa825d25fb24d40ec7afb93ec6aa18476a87f0c4094c5f2f806b6",
-  "test_copy_sha256": "8547dc3abb6a9313facb6f1858fb7c528a827a9b30d9643dbbd1dd631a0695a8",
+  "source_sha256": "8aad06bf50ca60dd6a9a9d6aaa0069760dc8d8a639cfdacf7949adcd061e89b2",
+  "test_copy_sha256": "cc65f87a35d2cef437e02f83bb964189900d1a8294a1e6d00da81abc099f9a95",
   "physicalOutput": false,
   "screens": {
-    "culto.png": "f14cdc4140ef93de8cee618fa198f0b7544dcbe8eb2568f8682163f77eb0b4ef",
-    "movimento.png": "5c3e869f2fee6ad9f619133dda14c4934f435520f2dd97849efcfb75c7995b1d",
-    "outras-luzes.png": "3b27074f983e504649031c4a159c4e916ae427655f89ab77ef0701c740c4d91e",
-    "par-led.png": "4ee11eb83ad5a542899fe3c80cf4ca15f2b4294b4a418886dfc3d3430b3bdd54"
+    "culto.png": "dd850764ff4df7d931e3d489b143d28e39cb4c2ffe98b1cde9dd8d7dbf1f7369",
+    "movimento.png": "031687c1996fb99746e2146598ae6d0e4bb30c2412dc948cce2bcf5a408de6cc",
+    "outras-luzes.png": "b904902eb1fdf59b3a0e1633c1a23bc7d0d1ad1b7ff56f35b5122e2a95cec634",
+    "par-led.png": "79dc02c200f6b97871f5ab44c786798f269ef739f1e4955a06f728c44d00d80c"
   },
   "image_processing": "captura direta da região da janela; sem redesenho ou anotações",
-  "functional_test": "Suspensão dos MOVEs: 12 verificações estruturais e 21 no motor, cópia sem saídas físicas; evidencias/2026-10-13-moves-suspensos.",
-  "at": "2026-10-13T22:31:27.618685+00:00",
+  "functional_test": "Reativação MOVEs: 10 verificações estruturais, 20 no motor e 16 layouts web; evidencias/2026-10-13-moves-reativados. Sem aparelhos físicos.",
+  "at": "2026-10-13T23:46:10.810736+00:00",
   "console_area": [
     1888,
     1040
   ],
   "ultima_atualizacao": "2026-10-13",
-  "revisao_moves": "Comandos suspensos; capturas reais da console em cópia sem entradas/saídas físicas",
-  "workspace_sha256": "96af88c582d7fbe368a5fc79c5ceb2e620aeb614a52277c8c904418f5ba56b3f"
+  "revisao_moves": "Controles reativados conforme mapa de 16 canais recebido em imagem",
+  "workspace_sha256": "8aad06bf50ca60dd6a9a9d6aaa0069760dc8d8a639cfdacf7949adcd061e89b2"
 }

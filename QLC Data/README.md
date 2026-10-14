@@ -20,7 +20,7 @@ Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Est
 2. [CULTO: cenas e brilho geral](wiki/05-operacao-culto.md).
 3. [PAR LED: todos juntos](wiki/02-operacao.md).
 4. [OUTRAS LUZES: ajustar por grupo](wiki/12-outras-luzes.md).
-5. [MOVIMENTO: aguardando mapeamento](wiki/09-ritmos-focos.md).
+5. [MOVIMENTO: direção e ajustes dos moves](wiki/09-ritmos-focos.md).
 6. [Consulta rápida](wiki/11-console-nativa.md).
 
 [Controle pelo celular — preparação e operação](controle-web/README.md).
@@ -29,7 +29,7 @@ Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Est
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
-**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. MOVEs: comandos suspensos até o novo mapa DMX.
+**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. MOVEs reativados com o mapa de 16 canais recebido; intensidade CH6, Pan/Tilt CH1–4.
 
 Os valores mostrados nos prints são exemplos, não níveis recomendados para o culto. Os prints foram capturados no QLC+ nativo, em uma cópia sem saída para os aparelhos.
 

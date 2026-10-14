@@ -7,7 +7,7 @@ Abra o projeto atualizado e vá à aba **CULTO**. Os dois botões ficam abaixo d
 
 Cada botão aplica a cor aos 20 PARs e quatro estrobos, ajusta os canais dos quatro COBs e interrompe os ritmos. Os COBs possuem LEDs quentes/frios, sem RGB: servem como apoio e não reproduzem azul/vermelho puro. Ajuste o brilho nas barras dos aparelhos, dos grupos e em GERAL; se uma barra estiver em zero, a cena não a aumenta. Confira BLACKOUT antes de começar.
 
-Os quatro MOVEs permanecem sem comandos porque a tabela da roda de cores ainda não documenta azul/vermelho. Para incluí-los, o responsável precisa fornecer e conferir essa tabela.
+Os quatro moves ficam apagados porque a tabela da roda de cores ainda não documenta azul/vermelho. Para incluí-los, o responsável precisa fornecer e conferir essa tabela.
 
 No celular, abra o controle de operadores e escolha CULTO: os mesmos dois botões aparecem junto das cenas. Para sair, escolha uma cena de culto ou APAGAR LUZES.
 
