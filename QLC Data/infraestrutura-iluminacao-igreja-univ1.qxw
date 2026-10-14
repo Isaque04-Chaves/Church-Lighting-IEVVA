@@ -6,8 +6,8 @@
     <Version>5.2.2</Version>
     <Author>Isaque Chaves</Author>
   </Creator>
-  <Engine>
-    <InputOutputMap>
+  <Engine Autostart="643">
+    <Fixture><Manufacturer>IEVV - perfil local</Manufacturer><Model>PAD VIRTUAL PAN TILT</Model><Mode>4 canais</Mode><ID>34</ID><Name>INTERNO - PAD MOVE 01</Name><Universe>3</Universe><Address>0</Address><Channels>4</Channels></Fixture><Fixture><Manufacturer>IEVV - perfil local</Manufacturer><Model>PAD VIRTUAL PAN TILT</Model><Mode>4 canais</Mode><ID>35</ID><Name>INTERNO - PAD MOVE 02</Name><Universe>3</Universe><Address>4</Address><Channels>4</Channels></Fixture><Fixture><Manufacturer>IEVV - perfil local</Manufacturer><Model>PAD VIRTUAL PAN TILT</Model><Mode>4 canais</Mode><ID>36</ID><Name>INTERNO - PAD MOVE 03</Name><Universe>3</Universe><Address>8</Address><Channels>4</Channels></Fixture><Fixture><Manufacturer>IEVV - perfil local</Manufacturer><Model>PAD VIRTUAL PAN TILT</Model><Mode>4 canais</Mode><ID>37</ID><Name>INTERNO - PAD MOVE 04</Name><Universe>3</Universe><Address>12</Address><Channels>4</Channels></Fixture><InputOutputMap>
       <BeatGenerator BeatType="Internal" BPM="120"/>
       <NetworkServer Type="Native" AutoStart="False" Name="QLC+_C0A80F1A" Password=""/>
       <Universe Name="Universo 1 - 24 aparelhos" ID="0">
@@ -17,7 +17,7 @@
       </Universe>
       <Universe Name="Universo 2 - reserva" ID="1"/>
       <Universe Name="Universo 3 - reserva" ID="2"/>
-      <Universe Name="Universo 4 - reserva" ID="3"/>
+      <Universe Name="INTERNO - pads MOVEs - sem saída física" ID="3"/>
     </InputOutputMap>
     <Fixture>
       <Manufacturer>SOG</Manufacturer>
@@ -11984,7 +11984,7 @@
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <Direction>Forward</Direction>
       <RunOrder>SingleShot</RunOrder>
-      <Command>Engine.stopFunction%28378%29%3B</Command>
+      <Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28640%29%3B</Command><Command>Engine.stopFunction%28639%29%3B</Command><Command>Engine.stopFunction%28638%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command>
       <Command>Engine.stopFunction%28379%29%3B</Command>
       <Command>Engine.stopFunction%28380%29%3B</Command>
       <Command>Engine.stopFunction%28381%29%3B</Command>
@@ -11996,7 +11996,7 @@
       <Command>Engine.stopFunction%28387%29%3B</Command>
       <Command>Engine.stopFunction%28388%29%3B</Command>
       <Command>if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
-    </Function>
+    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20Engine.startFunction%28643%29%3B</Command></Function>
     <Function ID="390" Name="FORMATURA / AZUL / APARELHO 12" Type="Scene" Path="Cores/Formatura">
       <Speed FadeIn="1000" FadeOut="1000" Duration="0"/>
       <FixtureVal ID="12">1,0,2,0,3,255,4,0,5,0,6,0</FixtureVal>
@@ -16314,7 +16314,7 @@
       <FixtureVal ID="20">0,0</FixtureVal>
       <FixtureVal ID="21">0,0</FixtureVal>
     </Function>
-  </Engine>
+  <Function ID="638" Name="SINCRONIZAR MOVES 1/2" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28639%29%3B</Command><Command>Engine.stopFunction%28640%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20Engine.startFunction%28643%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="639" Name="SINCRONIZAR MOVES 1/4" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28638%29%3B</Command><Command>Engine.stopFunction%28640%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20Engine.startFunction%28643%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="640" Name="SINCRONIZAR MOVES 2/3" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28638%29%3B</Command><Command>Engine.stopFunction%28639%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20Engine.startFunction%28643%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="641" Name="SINCRONIZAR MOVES 3/4" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28638%29%3B</Command><Command>Engine.stopFunction%28639%29%3B</Command><Command>Engine.stopFunction%28640%29%3B</Command><Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20Engine.startFunction%28643%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="642" Name="SINCRONIZAR MOVES 1/2/3/4" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28638%29%3B</Command><Command>Engine.stopFunction%28639%29%3B</Command><Command>Engine.stopFunction%28640%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20Engine.startFunction%28643%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="643" Name="ROTEAR PADS DOS MOVES" Type="Script" Path="Interno/Movimento" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>if%20%28%21Engine.waitTime%28300%29%29%20return%3B</Command><Command>var%20fixtures%20%3D%20%5B10%2C%2011%2C%2022%2C%2023%5D%3B</Command><Command>var%20addresses%20%3D%20%5B200%2C%20220%2C%20240%2C%20260%5D%3B</Command><Command>var%20groups%20%3D%20%5B%5B0%2C%201%5D%2C%20%5B0%2C%203%5D%2C%20%5B1%2C%202%5D%2C%20%5B2%2C%203%5D%2C%20%5B0%2C%201%2C%202%2C%203%5D%5D%3B</Command><Command>function%20inputPositions%28%29%20%7B%20var%20r%20%3D%20%5B%5D%3B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20var%20p%20%3D%20%5B%5D%3B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20p.push%28Engine.getChannelValue%283%2C%20i%20%2A%204%20%2B%20ch%29%29%3B%20r.push%28p%29%3B%20%7D%20return%20r%3B%20%7D</Command><Command>function%20writePosition%28index%2C%20p%29%20%7B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20Engine.setFixture%28fixtures%5Bindex%5D%2C%20ch%2C%20p%5Bch%5D%29%3B%20%7D</Command><Command>var%20previous%20%3D%20inputPositions%28%29%3B</Command><Command>var%20mode%20%3D%20-1%3B</Command><Command>while%20%28true%29%20%7B</Command><Command>var%20nextMode%20%3D%20-1%3B</Command><Command>for%20%28var%20j%20%3D%200%3B%20j%20%3C%205%3B%20j%2B%2B%29%20if%20%28Engine.isFunctionRunning%28638%20%2B%20j%29%29%20nextMode%20%3D%20j%3B</Command><Command>if%20%28nextMode%20%21%3D%3D%20mode%29%20%7B%20mode%20%3D%20nextMode%3B%20if%20%28mode%20%3E%3D%200%29%20%7B%20var%20leader%20%3D%20groups%5Bmode%5D%5B0%5D%3B%20var%20p%20%3D%20%5B%5D%3B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20p.push%28Engine.getChannelValue%280%2C%20addresses%5Bleader%5D%20%2B%20ch%29%29%3B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20writePosition%28groups%5Bmode%5D%5Bg%5D%2C%20p%29%3B%20%7D%20%7D</Command><Command>var%20first%20%3D%20inputPositions%28%29%3B</Command><Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command><Command>var%20current%20%3D%20inputPositions%28%29%3B</Command><Command>if%20%28JSON.stringify%28first%29%20%3D%3D%3D%20JSON.stringify%28current%29%29%20%7B</Command><Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B</Command><Command>if%20%28JSON.stringify%28current%5Bi%5D%29%20%21%3D%3D%20JSON.stringify%28previous%5Bi%5D%29%29%20%7B</Command><Command>if%20%28mode%20%3E%3D%200%20%26%26%20groups%5Bmode%5D.indexOf%28i%29%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20writePosition%28groups%5Bmode%5D%5Bg%5D%2C%20current%5Bi%5D%29%3B%20%7D%20else%20%7B%20writePosition%28i%2C%20current%5Bi%5D%29%3B%20%7D</Command><Command>%7D</Command><Command>%7D</Command><Command>previous%20%3D%20current%3B</Command><Command>%7D</Command><Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command><Command>%7D</Command></Function></Engine>
   <VirtualConsole>
     <Frame ID="1" Caption="CULTO">
       <WindowState Visible="True" X="0" Y="0" Width="1888" Height="1040"/>
@@ -18027,7 +18027,7 @@
         </Appearance>
       </Label>
       <Frame ID="281" Caption="MOVE 1">
-        <WindowState Visible="True" X="24" Y="116" Width="448" Height="296"/>
+        <WindowState Visible="True" X="24" Y="116" Width="448" Height="250"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4279970616</BackgroundColor>
@@ -18047,13 +18047,13 @@
           </Appearance>
         </Label>
         <XYPad ID="283" Caption="PAN / TILT" InvertedAppearance="0">
-          <WindowState Visible="True" X="16" Y="45" Width="417" Height="228"/>
+          <WindowState Visible="True" X="16" Y="45" Width="417" Height="182"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
-          <Fixture ID="10" Head="0">
+          <Fixture ID="34" Head="0">
             <Axis ID="X" LowLimit="0" HighLimit="1" Reverse="False"/>
             <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
           </Fixture>
@@ -18063,7 +18063,7 @@
         </XYPad>
       </Frame>
       <Button ID="284" Caption="CENTRALIZAR 01">
-        <WindowState Visible="True" X="24" Y="424" Width="448" Height="52"/>
+        <WindowState Visible="True" X="24" Y="378" Width="448" Height="52"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4280893777</BackgroundColor>
@@ -18073,7 +18073,7 @@
       <Function ID="378"/>
         </Button>
       <Frame ID="285" Caption="MOVE 2">
-        <WindowState Visible="True" X="488" Y="116" Width="448" Height="296"/>
+        <WindowState Visible="True" X="488" Y="116" Width="448" Height="250"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4279970616</BackgroundColor>
@@ -18093,13 +18093,13 @@
           </Appearance>
         </Label>
         <XYPad ID="287" Caption="PAN / TILT" InvertedAppearance="0">
-          <WindowState Visible="True" X="16" Y="45" Width="417" Height="228"/>
+          <WindowState Visible="True" X="16" Y="45" Width="417" Height="182"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
-          <Fixture ID="11" Head="0">
+          <Fixture ID="35" Head="0">
             <Axis ID="X" LowLimit="0" HighLimit="1" Reverse="False"/>
             <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
           </Fixture>
@@ -18109,7 +18109,7 @@
         </XYPad>
       </Frame>
       <Button ID="288" Caption="CENTRALIZAR 02">
-        <WindowState Visible="True" X="488" Y="424" Width="448" Height="52"/>
+        <WindowState Visible="True" X="488" Y="378" Width="448" Height="52"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4280893777</BackgroundColor>
@@ -18119,7 +18119,7 @@
       <Function ID="379"/>
         </Button>
       <Frame ID="289" Caption="MOVE 3">
-        <WindowState Visible="True" X="952" Y="116" Width="448" Height="296"/>
+        <WindowState Visible="True" X="952" Y="116" Width="448" Height="250"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4279970616</BackgroundColor>
@@ -18139,13 +18139,13 @@
           </Appearance>
         </Label>
         <XYPad ID="291" Caption="PAN / TILT" InvertedAppearance="0">
-          <WindowState Visible="True" X="16" Y="45" Width="417" Height="228"/>
+          <WindowState Visible="True" X="16" Y="45" Width="417" Height="182"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
-          <Fixture ID="22" Head="0">
+          <Fixture ID="36" Head="0">
             <Axis ID="X" LowLimit="0" HighLimit="1" Reverse="False"/>
             <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
           </Fixture>
@@ -18155,7 +18155,7 @@
         </XYPad>
       </Frame>
       <Button ID="292" Caption="CENTRALIZAR 03">
-        <WindowState Visible="True" X="952" Y="424" Width="448" Height="52"/>
+        <WindowState Visible="True" X="952" Y="378" Width="448" Height="52"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4280893777</BackgroundColor>
@@ -18165,7 +18165,7 @@
       <Function ID="380"/>
         </Button>
       <Frame ID="293" Caption="MOVE 4">
-        <WindowState Visible="True" X="1416" Y="116" Width="448" Height="296"/>
+        <WindowState Visible="True" X="1416" Y="116" Width="448" Height="250"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4279970616</BackgroundColor>
@@ -18185,13 +18185,13 @@
           </Appearance>
         </Label>
         <XYPad ID="295" Caption="PAN / TILT" InvertedAppearance="0">
-          <WindowState Visible="True" X="16" Y="45" Width="417" Height="228"/>
+          <WindowState Visible="True" X="16" Y="45" Width="417" Height="182"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
             <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
           </Appearance>
-          <Fixture ID="23" Head="0">
+          <Fixture ID="37" Head="0">
             <Axis ID="X" LowLimit="0" HighLimit="1" Reverse="False"/>
             <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
           </Fixture>
@@ -18201,7 +18201,7 @@
         </XYPad>
       </Frame>
       <Button ID="296" Caption="CENTRALIZAR 04">
-        <WindowState Visible="True" X="1416" Y="424" Width="448" Height="52"/>
+        <WindowState Visible="True" X="1416" Y="378" Width="448" Height="52"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4280893777</BackgroundColor>
@@ -18211,7 +18211,7 @@
       <Function ID="381"/>
         </Button>
       <Button ID="297" Caption="CENTRALIZAR OS QUATRO">
-        <WindowState Visible="True" X="24" Y="488" Width="912" Height="60"/>
+        <WindowState Visible="True" X="24" Y="442" Width="912" Height="60"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4280893777</BackgroundColor>
@@ -18221,7 +18221,7 @@
       <Function ID="382"/>
         </Button>
       <Button ID="298" Caption="CONTROLE MANUAL / LIBERAR FOCOS">
-        <WindowState Visible="True" X="952" Y="488" Width="912" Height="60"/>
+        <WindowState Visible="True" X="952" Y="442" Width="912" Height="60"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4280893777</BackgroundColor>
@@ -18231,7 +18231,7 @@
       <Function ID="389"/>
         </Button>
       <Label ID="299" Caption="FOCOS / AGUARDANDO INSTALACAO E CALIBRACAO">
-        <WindowState Visible="True" X="24" Y="824" Width="1840" Height="34"/>
+        <WindowState Visible="True" X="24" Y="858" Width="1840" Height="34"/>
         <Appearance>
           <ForegroundColor>4289050307</ForegroundColor>
           <BackgroundColor>4279311398</BackgroundColor>
@@ -18239,7 +18239,7 @@
         </Appearance>
       </Label>
       <Frame ID="300" Caption="FOCOS - CALIBRAR">
-        <WindowState Visible="True" X="24" Y="870" Width="1840" Height="124"/>
+        <WindowState Visible="True" X="24" Y="900" Width="1840" Height="94"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4279970616</BackgroundColor>
@@ -18251,7 +18251,7 @@
         <Collapsed>False</Collapsed>
         <Disabled>True</Disabled>
         <Button ID="301" Caption="MINISTRO / CALIBRAR">
-          <WindowState Visible="True" X="16" Y="12" Width="592" Height="44"/>
+          <WindowState Visible="True" X="16" Y="8" Width="592" Height="32"/>
           <Appearance>
             <ForegroundColor>4284643203</ForegroundColor>
             <BackgroundColor>4280628546</BackgroundColor>
@@ -18261,7 +18261,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="302" Caption="IGREJA / CALIBRAR">
-          <WindowState Visible="True" X="624" Y="12" Width="592" Height="44"/>
+          <WindowState Visible="True" X="624" Y="8" Width="592" Height="32"/>
           <Appearance>
             <ForegroundColor>4284643203</ForegroundColor>
             <BackgroundColor>4280628546</BackgroundColor>
@@ -18271,7 +18271,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="303" Caption="MUSICOS / CALIBRAR">
-          <WindowState Visible="True" X="1232" Y="12" Width="592" Height="44"/>
+          <WindowState Visible="True" X="1232" Y="8" Width="592" Height="32"/>
           <Appearance>
             <ForegroundColor>4284643203</ForegroundColor>
             <BackgroundColor>4280628546</BackgroundColor>
@@ -18281,7 +18281,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="304" Caption="PULPITO / CALIBRAR">
-          <WindowState Visible="True" X="16" Y="64" Width="592" Height="44"/>
+          <WindowState Visible="True" X="16" Y="50" Width="592" Height="32"/>
           <Appearance>
             <ForegroundColor>4284643203</ForegroundColor>
             <BackgroundColor>4280628546</BackgroundColor>
@@ -18291,7 +18291,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="305" Caption="CENTRO DO ALTAR / CALIBRAR">
-          <WindowState Visible="True" X="624" Y="64" Width="592" Height="44"/>
+          <WindowState Visible="True" X="624" Y="50" Width="592" Height="32"/>
           <Appearance>
             <ForegroundColor>4284643203</ForegroundColor>
             <BackgroundColor>4280628546</BackgroundColor>
@@ -18301,7 +18301,7 @@
           <Action>Toggle</Action>
         </Button>
         <Button ID="306" Caption="LATERAIS / CALIBRAR">
-          <WindowState Visible="True" X="1232" Y="64" Width="592" Height="44"/>
+          <WindowState Visible="True" X="1232" Y="50" Width="592" Height="32"/>
           <Appearance>
             <ForegroundColor>4284643203</ForegroundColor>
             <BackgroundColor>4280628546</BackgroundColor>
@@ -18312,7 +18312,7 @@
         </Button>
       </Frame>
       <Frame ID="500" Caption="AJUSTES DOS MOVES">
-        <WindowState Visible="True" X="24" Y="564" Width="1840" Height="248"/>
+        <WindowState Visible="True" X="24" Y="646" Width="1840" Height="198"/>
         <Appearance>
           <ForegroundColor>4293455603</ForegroundColor>
           <BackgroundColor>4279970616</BackgroundColor>
@@ -18332,7 +18332,7 @@
           </Appearance>
         </Label>
         <Slider ID="502" Caption="VELOCIDADE" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="True" X="10" Y="38" Width="194" Height="190"/>
+          <WindowState Visible="True" X="10" Y="38" Width="194" Height="140"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
@@ -18347,7 +18347,7 @@
           </Level>
         </Slider>
         <Slider ID="503" Caption="SHUTTER / STROBO" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="True" X="211" Y="38" Width="194" Height="190"/>
+          <WindowState Visible="True" X="211" Y="38" Width="194" Height="140"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
@@ -18362,7 +18362,7 @@
           </Level>
         </Slider>
         <Slider ID="504" Caption="CORES" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="True" X="412" Y="38" Width="194" Height="190"/>
+          <WindowState Visible="True" X="412" Y="38" Width="194" Height="140"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
@@ -18377,7 +18377,7 @@
           </Level>
         </Slider>
         <Slider ID="505" Caption="GOBO" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="True" X="613" Y="38" Width="194" Height="190"/>
+          <WindowState Visible="True" X="613" Y="38" Width="194" Height="140"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
@@ -18392,7 +18392,7 @@
           </Level>
         </Slider>
         <Slider ID="506" Caption="ROTACAO GOBO" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="True" X="814" Y="38" Width="194" Height="190"/>
+          <WindowState Visible="True" X="814" Y="38" Width="194" Height="140"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
@@ -18407,7 +18407,7 @@
           </Level>
         </Slider>
         <Slider ID="507" Caption="PRISMA" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="True" X="1015" Y="38" Width="194" Height="190"/>
+          <WindowState Visible="True" X="1015" Y="38" Width="194" Height="140"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
@@ -18422,7 +18422,7 @@
           </Level>
         </Slider>
         <Slider ID="508" Caption="ROTACAO PRISMA" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="True" X="1216" Y="38" Width="194" Height="190"/>
+          <WindowState Visible="True" X="1216" Y="38" Width="194" Height="140"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
@@ -18437,7 +18437,7 @@
           </Level>
         </Slider>
         <Slider ID="509" Caption="FOCO" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="True" X="1417" Y="38" Width="194" Height="190"/>
+          <WindowState Visible="True" X="1417" Y="38" Width="194" Height="140"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
@@ -18452,7 +18452,7 @@
           </Level>
         </Slider>
         <Slider ID="510" Caption="ZOOM" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="True" X="1618" Y="38" Width="194" Height="190"/>
+          <WindowState Visible="True" X="1618" Y="38" Width="194" Height="140"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>
             <BackgroundColor>4280893777</BackgroundColor>
@@ -18466,6 +18466,87 @@
             <Channel Fixture="23">13</Channel>
           </Level>
         </Slider>
+      </Frame>
+    <Frame ID="516" Caption="SINCRONIZAR MOVES">
+        <WindowState Visible="True" X="24" Y="518" Width="1840" Height="112"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279970616</BackgroundColor>
+          <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <AllowResize>False</AllowResize>
+        <ShowHeader>False</ShowHeader>
+        <ShowEnableButton>False</ShowEnableButton>
+        <Collapsed>False</Collapsed>
+        <Disabled>False</Disabled>
+        <Label ID="523" Caption="SINCRONIZAR / qualquer pad do grupo controla Pan/Tilt; INDEPENDENTES libera">
+          <WindowState Visible="True" X="12" Y="5" Width="1800" Height="26"/>
+          <Appearance>
+            <ForegroundColor>4289050307</ForegroundColor>
+            <BackgroundColor>4279311398</BackgroundColor>
+            <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+        </Label>
+        <Button ID="517" Caption="MOVES 1/2">
+        <WindowState Visible="True" X="20" Y="44" Width="284" Height="52"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="638"/>
+        </Button>
+      <Button ID="518" Caption="MOVES 1/4">
+        <WindowState Visible="True" X="324" Y="44" Width="284" Height="52"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="639"/>
+        </Button>
+      <Button ID="519" Caption="MOVES 2/3">
+        <WindowState Visible="True" X="628" Y="44" Width="284" Height="52"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="640"/>
+        </Button>
+      <Button ID="520" Caption="MOVES 3/4">
+        <WindowState Visible="True" X="932" Y="44" Width="284" Height="52"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="641"/>
+        </Button>
+      <Button ID="521" Caption="MOVES 1/2/3/4">
+        <WindowState Visible="True" X="1236" Y="44" Width="284" Height="52"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="642"/>
+        </Button>
+      <Button ID="522" Caption="INDEPENDENTES">
+        <WindowState Visible="True" X="1540" Y="44" Width="284" Height="52"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="389"/>
+        </Button>
       </Frame>
     </Frame>
   </VirtualConsole>

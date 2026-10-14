@@ -1,27 +1,19 @@
-# MOVIMENTO — direção dos moves
+# MOVIMENTO — direção e sincronização
 
 [Guia dos operadores](../README.md)
 
 ![Tela MOVIMENTO da Virtual Console](imagens/console/movimento.png)
 
-## Operar esta tela
+1. Pressione **CONTROLE MANUAL / LIBERAR FOCOS** para controlar separadamente.
+2. Arraste o ponto azul do MOVE desejado aos poucos. A barra azul inferior controla Pan; a lateral controla Tilt. Barras turquesa delimitam o percurso.
+3. Para sincronizar, escolha **1/2, 1/4, 2/3, 3/4 ou 1/2/3/4**. Apenas um grupo fica ativo. Qualquer pad do grupo passa a controlar os aparelhos desse grupo; os demais continuam independentes.
+4. **INDEPENDENTES** ou CONTROLE MANUAL encerra a sincronização. As posições ficam mantidas até outro comando. Os pontos dos pads mostram suas próprias entradas; os pads seguidores não reposicionam o ponto automaticamente.
+5. CENTRALIZAR atua somente no aparelho indicado; CENTRALIZAR OS QUATRO atua em todos. Antes de usar pads novamente, pressione CONTROLE MANUAL.
 
-1. Use somente os aparelhos instalados e liberados pelo responsável.
-2. Pressione **CONTROLE MANUAL / LIBERAR FOCOS**, abaixo dos quatro quadros.
-3. No quadro do move desejado, arraste o **ponto azul** aos poucos e observe o feixe. Horizontal muda Pan; vertical muda Tilt.
-4. **CENTRALIZAR 01–04** atua somente no aparelho indicado. **CENTRALIZAR OS QUATRO** atua em todos.
-5. Para voltar aos quadros manuais, pressione CONTROLE MANUAL / LIBERAR FOCOS.
+**Sincronizar copia os valores de Pan/Tilt, incluindo os bytes finos.** Não faz os feixes convergirem ao mesmo ponto. Ao ativar um grupo, ele assume a posição do primeiro MOVE do grupo.
 
-**AJUSTES DOS MOVES:** as nove barras mudam velocidade, shutter/strobo, cores, gobo, rotações, prisma, foco e zoom dos quatro aparelhos juntos. Ajuste aos poucos e confira o resultado; valores de 0 a 255 não representam nomes de cores nem percentuais.
+**AJUSTES DOS MOVES:** as nove barras ajustam velocidade, shutter/strobo, cores, gobos, prisma, foco e zoom dos quatro aparelhos juntos. DMX 0–255; faixas dos efeitos ainda não informadas. Macros e reset continuam sem acionamento.
 
-**Centralizar não garante apontar ao centro do palco e não é reset mecânico.** Ao voltar ao controle manual, o aparelho pode retomar uma posição anterior.
+**Focos:** ordem confirmada 01–04 da esquerda para a direita, da plateia para o palco. Os seis CALIBRAR aguardam medição e continuam desabilitados. [Ficha e referências dos focos](focos-moves.md).
 
-Os seis botões com **CALIBRAR**, na parte inferior, aguardam preparação técnica. Não habilite nem use esses botões. BLACKOUT suspende o brilho, mas não garante parada de movimento.
-
-**Mapa recebido em imagem em 13/10/2026:** Modo 16 canais: Pan CH1/2, Tilt CH3/4 e luz CH6. Instale o perfil MOV 230W atualizado junto do projeto. Macros e reset continuam sem controles. Ao abrir, os ajustes começam em zero; cenas preservam os valores escolhidos.
-
-## Se os botões movem, mas o ponto azul não
-
-Feche o QLC+. Copie o projeto atualizado **junto do arquivo `IEVV---perfil-local-MOV-230W---IEVVA-mapa16-v2.qxf`**, deixando ambos na mesma pasta. Reabra o projeto; ele usa a identificação nova do perfil, separada da versão suspensa. Depois pressione CONTROLE MANUAL / LIBERAR FOCOS e arraste o ponto azul. As barras turquesa delimitam o percurso; as barras azuis e o ponto comandam posição.
-
-O mapa DMX e os endereços não mudaram. A reprodução na nuvem confirmou que o perfil suspenso permite centralização por cena, mas não identifica Pan/Tilt para os pads. Isso ainda não confirma qual perfil estava instalado no seu Windows.
+Instale o QXW junto dos QXFs fornecidos na mesma pasta e reabra o QLC+. Modo 16 canais, Pan CH1/2, Tilt CH3/4, luz CH6; endereços 201/221/241/261. BLACKOUT não para motores.

@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "measurement": "API interna, sem saída física",
+  "checks": [
+    "1/2: pad 10 sincroniza CH1–4 e preserva outros canais",
+    "1/2: pad 11 sincroniza CH1–4 e preserva outros canais",
+    "1/2: sem deriva com pads parados",
+    "1/4: pad 10 sincroniza CH1–4 e preserva outros canais",
+    "1/4: pad 23 sincroniza CH1–4 e preserva outros canais",
+    "1/4: sem deriva com pads parados",
+    "2/3: pad 11 sincroniza CH1–4 e preserva outros canais",
+    "2/3: pad 22 sincroniza CH1–4 e preserva outros canais",
+    "2/3: sem deriva com pads parados",
+    "3/4: pad 22 sincroniza CH1–4 e preserva outros canais",
+    "3/4: pad 23 sincroniza CH1–4 e preserva outros canais",
+    "3/4: sem deriva com pads parados",
+    "1/2/3/4: pad 10 sincroniza CH1–4 e preserva outros canais",
+    "1/2/3/4: pad 11 sincroniza CH1–4 e preserva outros canais",
+    "1/2/3/4: pad 22 sincroniza CH1–4 e preserva outros canais",
+    "1/2/3/4: pad 23 sincroniza CH1–4 e preserva outros canais",
+    "1/2/3/4: sem deriva com pads parados",
+    "INDEPENDENTES libera controle individual",
+    "Troca de grupo encerra sincronizacao anterior"
+  ]
+}

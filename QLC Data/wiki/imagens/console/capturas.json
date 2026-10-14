@@ -7,23 +7,23 @@
     1920,
     1080
   ],
-  "source_sha256": "8aad06bf50ca60dd6a9a9d6aaa0069760dc8d8a639cfdacf7949adcd061e89b2",
-  "test_copy_sha256": "cc65f87a35d2cef437e02f83bb964189900d1a8294a1e6d00da81abc099f9a95",
+  "source_sha256": "84b22c41d7f101ae6e374e95a6572b3d01491c08e81057c4fd96514a521ca136",
+  "test_copy_sha256": "4b482cab531e0a23ddf369232ce68a76fc0b3e32dbfe22641271592ee2721ccb",
   "physicalOutput": false,
   "screens": {
     "culto.png": "dd850764ff4df7d931e3d489b143d28e39cb4c2ffe98b1cde9dd8d7dbf1f7369",
-    "movimento.png": "031687c1996fb99746e2146598ae6d0e4bb30c2412dc948cce2bcf5a408de6cc",
+    "movimento.png": "1d9585cc02543ae9ab3a02068209b0390ce988591f98e4b3c401b4fd35497b8d",
     "outras-luzes.png": "b904902eb1fdf59b3a0e1633c1a23bc7d0d1ad1b7ff56f35b5122e2a95cec634",
-    "par-led.png": "79dc02c200f6b97871f5ab44c786798f269ef739f1e4955a06f728c44d00d80c"
+    "par-led.png": "4ee11eb83ad5a542899fe3c80cf4ca15f2b4294b4a418886dfc3d3430b3bdd54"
   },
   "image_processing": "captura direta da região da janela; sem redesenho ou anotações",
-  "functional_test": "Reativação MOVEs: 10 verificações estruturais, 20 no motor e 16 layouts web; evidencias/2026-10-13-moves-reativados. Sem aparelhos físicos.",
-  "at": "2026-10-13T23:46:10.810736+00:00",
+  "functional_test": "19 verificações de sincronização, 4 por cliques nativos e 16 layouts web, sem saídas físicas; evidencias/2026-10-13-sincronizacao-moves/",
+  "at": "2026-10-14T00:26:04.306771+00:00",
   "console_area": [
     1888,
     1040
   ],
   "ultima_atualizacao": "2026-10-13",
-  "revisao_moves": "Controles reativados conforme mapa de 16 canais recebido em imagem",
-  "workspace_sha256": "8aad06bf50ca60dd6a9a9d6aaa0069760dc8d8a639cfdacf7949adcd061e89b2"
+  "revisao_moves": "Sincronização em cinco grupos; focos pendentes de medição",
+  "workspace_sha256": "84b22c41d7f101ae6e374e95a6572b3d01491c08e81057c4fd96514a521ca136"
 }

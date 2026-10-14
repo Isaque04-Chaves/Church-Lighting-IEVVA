@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualizado em **12/10/2026 (America/Sao_Paulo)** após ampliação para 20 PAR LEDs. O usuário informou montagem na igreja; os novos testes executados pelo agente continuam sem aparelhos físicos.
+Atualizado em **13/10/2026 (America/Sao_Paulo)** após ampliação para 20 PAR LEDs. O usuário informou montagem na igreja; os novos testes executados pelo agente continuam sem aparelhos físicos.
 
 ## Objetivo
 
@@ -9,9 +9,9 @@ Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma do
 ## Projeto vigente
 
 - QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw.
-- 34 equipamentos: 32 luzes e duas máquinas de fumaça com controles manuais na console.
+- 34 equipamentos físicos (32 luzes e duas máquinas de fumaça) e quatro fontes internas dos pads, sem saída física no Universo 4.
 - Universo 1, 360 canais ocupados, último endereço 376; MOVEs em modo de 16 canais, com intervalos livres entre aparelhos.
-- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 638 funções no arquivo inspecionado.
+- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 644 funções no arquivo inspecionado.
 - Intensidade por barras nativas de canal, controles por grupo e geral; cenas de cor separadas do brilho.
 - Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. Os 20 PARs têm seleção de cor e intensidade somente pelo grupo TODOS OS PAR.
 - Sete padrões de ritmo para cinco alvos, incluindo CAUDA. Funcionamento previsto: um ritmo por vez, variando somente dimmer e recuperando níveis ao parar. A medição pela API expunha quadros intermediários. Duas baterias completas passaram lendo quadros ArtDMX finalizados no loopback; uso nos aparelhos ainda depende de ensaio e liberação local.
@@ -238,3 +238,13 @@ Interface web: 16 layouts e controles de toque/conexão passaram no Chromium. Pr
 Operador relatou pads sem movimentar, com botões funcionando, mesmo após CONTROLE MANUAL. Reproduzido no QLC+ 5.2.2 sem saída física carregando o perfil suspenso do commit 5e34e95: CENTRALIZAR escreve 128/0/128/0; pad não altera esses valores. Código oficial identifica canais por semântica Pan/Tilt; cenas escrevem canais diretamente. A instalação no Windows não foi inspecionada, portanto perfil antigo é causa reproduzida compatível, ainda não confirmada no local. Perfil vigente passa a ter identidade interna “MOV 230W - IEVVA mapa16 v2”; quatro fixtures referenciam essa identidade, mesmo fabricante local, mapa e endereços. QXF com nome reconhecido pelo fallback oficial incluído na mesma pasta do QXW. Instalar ambos juntos e reiniciar QLC+. USB, cenas, pads, funções, faixas e endereço preservados. Correção não garante liberar centralizações sem CONTROLE MANUAL.
 
 Validação da correção dos pads: cinco perfis XSD válidos, 34 aparelhos/360 canais sem sobreposição; reprodução com perfil suspenso e correção com perfil local mapa16 v2, mantendo perfil antigo disponível; seis verificações de movimento passaram, incluindo quatro pads independentes e bytes finos. Três verificações estruturais confirmam que somente as referências de modelo mudaram no QXW, preservando patch/USB/comandos. Teste inicial da correção falhou por referências ainda antigas no workspace; corrigidas e revalidado. PDFs e pacote de teste Holyrics atualizados. Não houve teste físico ou inspeção do Windows. Evidências: wiki/evidencias/2026-10-14-pads-moves/. Sem commit/push nesta solicitação.
+
+## Sincronização dos MOVEs e preparação dos focos — 13/10/2026
+
+Ordem física confirmada pelo operador: 01–04 da esquerda para a direita, olhando da plateia para o palco. Desejo confirmado: qualquer pad do grupo controla todos os membros. Sem referência Pan/Tilt medida, o operador preferiu manter seis focos pendentes. Preparados JSON e ficha CSV para MINISTRO, IGREJA, MUSICOS, PULPITO, CENTRO DO ALTAR e LATERAIS, usando áreas qualitativas da foto, sem gravar ângulos estimados. Cenas 383–388 vazias e botões desabilitados.
+
+Restauradas combinações 1/2, 1/4, 2/3, 3/4, 1/2/3/4 e INDEPENDENTES na página MOVIMENTO. Seletores 638–642 exclusivos; 643 roteia entradas dos pads. Manual 389 para sincronizações/focos e recupera o roteador se necessário. Cinco seletores contínuos não comandam canais diretamente. Quatro fontes internas 34–37, quatro canais por fonte, no Universo 4 sem entradas/saídas, recebem pads 283/287/291/295. Perfil interno separado e QXF junto do workspace. Roteador inicializa sem escrever posições físicas, observa alterações nas entradas e escreve apenas CH1–4 dos MOVEs reais. Sincronizar assume posição atual do primeiro MOVE do grupo; qualquer entrada com nova posição comanda membros. Ao liberar, últimas posições são mantidas até novo comando. Ponto de cada pad indica sua própria entrada, sem atualização visual automática dos seguidores. Valores iguais não convergem feixes ao mesmo ponto. Endereços físicos 201/221/241/261, USB, monitor de 34 posições e todas as funções anteriores (exceto manual 389 ampliado) preservados.
+
+A primeira tentativa, copiando a saída DMX dos próprios MOVEs, falhou por disputa de controle entre faders. Foi substituída pelo roteamento de entradas internas. Um teste posterior reutilizou a mesma posição de pad, que não gera alteração de entrada; corrigido para usar novas posições em cada caso, mantendo as asserções. Resultados finais da sincronização: 19 verificações no motor, quatro pela interface nativa com cliques reais XTest, 16 layouts web. O teste lê API interna em cópias sem saídas físicas. Sem ensaio físico ou medição de focos. Perfil extra e projeto devem ser atualizados juntos. Helper cloud local prepare.py ajustado para 38 fixtures/6 perfis; configuração salva/publicada do ambiente não atualizada nesta solicitação (skills cloud indisponíveis).
+
+Conclusão documental: ficha dos seis focos disponível; manual permanece em seis páginas A4 e consulta rápida em uma. Testes adicionais: oito verificações estruturais e abertura sem comandos de posição, macros/reset ou fumaça; regressão executada numa instância nova após valores deixados pelo teste web, detalhada nas evidências. Sem commit/push nesta etapa.

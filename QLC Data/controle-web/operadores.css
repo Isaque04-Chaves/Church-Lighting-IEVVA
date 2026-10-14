@@ -120,3 +120,7 @@ body { margin: 0; background: #111b25; font-family: system-ui, sans-serif; }
 /* Desktop console is authoritative; keep smoke controls grouped on the web. */
 .operator-smoke > .vc-frame-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .operator-smoke > .vc-frame-content > .vc-button { grid-column: 1 / -1; }
+
+.operator-move-sync .vc-frame-content { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.operator-move-sync .vc-label { grid-column: 1 / -1; }
+@media (max-width: 600px) { .operator-move-sync .vc-frame-content { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

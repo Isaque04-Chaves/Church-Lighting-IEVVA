@@ -1,0 +1,272 @@
+{
+  "status": "pendente de medição",
+  "fonte": "foto da igreja e confirmação do operador",
+  "ordem_confirmada": "01/02/03/04 da esquerda para a direita, olhando da plateia para o palco",
+  "geometria_e_valores_DMX": "não medidos; nenhum ângulo estimado gravado",
+  "focos": [
+    {
+      "nome": "MINISTRO",
+      "function": 383,
+      "alvo": "Posição de quem ministra no palco; ponto exato a medir",
+      "status": "pendente",
+      "moves": [
+        {
+          "numero": 1,
+          "fixture": 10,
+          "endereco": 201,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 2,
+          "fixture": 11,
+          "endereco": 221,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 3,
+          "fixture": 22,
+          "endereco": 241,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 4,
+          "fixture": 23,
+          "endereco": 261,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        }
+      ]
+    },
+    {
+      "nome": "IGREJA",
+      "function": 384,
+      "alvo": "Área de cadeiras da plateia",
+      "status": "pendente",
+      "moves": [
+        {
+          "numero": 1,
+          "fixture": 10,
+          "endereco": 201,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 2,
+          "fixture": 11,
+          "endereco": 221,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 3,
+          "fixture": 22,
+          "endereco": 241,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 4,
+          "fixture": 23,
+          "endereco": 261,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        }
+      ]
+    },
+    {
+      "nome": "MUSICOS",
+      "function": 385,
+      "alvo": "Área da banda no palco; bateria visível à esquerda e instrumentos ao fundo",
+      "status": "pendente",
+      "moves": [
+        {
+          "numero": 1,
+          "fixture": 10,
+          "endereco": 201,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 2,
+          "fixture": 11,
+          "endereco": 221,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 3,
+          "fixture": 22,
+          "endereco": 241,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 4,
+          "fixture": 23,
+          "endereco": 261,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        }
+      ]
+    },
+    {
+      "nome": "PULPITO",
+      "function": 386,
+      "alvo": "Posição do púlpito a informar; não identificada com precisão pela foto",
+      "status": "pendente",
+      "moves": [
+        {
+          "numero": 1,
+          "fixture": 10,
+          "endereco": 201,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 2,
+          "fixture": 11,
+          "endereco": 221,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 3,
+          "fixture": 22,
+          "endereco": 241,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 4,
+          "fixture": 23,
+          "endereco": 261,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        }
+      ]
+    },
+    {
+      "nome": "CENTRO DO ALTAR",
+      "function": 387,
+      "alvo": "Centro da área útil do palco, abaixo da tela",
+      "status": "pendente",
+      "moves": [
+        {
+          "numero": 1,
+          "fixture": 10,
+          "endereco": 201,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 2,
+          "fixture": 11,
+          "endereco": 221,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 3,
+          "fixture": 22,
+          "endereco": 241,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 4,
+          "fixture": 23,
+          "endereco": 261,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        }
+      ]
+    },
+    {
+      "nome": "LATERAIS",
+      "function": 388,
+      "alvo": "Laterais esquerda/direita do palco; pontos exatos a medir",
+      "status": "pendente",
+      "moves": [
+        {
+          "numero": 1,
+          "fixture": 10,
+          "endereco": 201,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 2,
+          "fixture": 11,
+          "endereco": 221,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 3,
+          "fixture": 22,
+          "endereco": 241,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        },
+        {
+          "numero": 4,
+          "fixture": 23,
+          "endereco": 261,
+          "pan": null,
+          "pan_fine": null,
+          "tilt": null,
+          "tilt_fine": null
+        }
+      ]
+    }
+  ]
+}

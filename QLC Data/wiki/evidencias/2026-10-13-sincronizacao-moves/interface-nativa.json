@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "input": "mouse real XTest na interface Qt, cópia sem saídas físicas",
+  "checks": [
+    "Clique nativo no botão 1/2 e no pad 1 comanda ambos",
+    "Clique nativo no pad 2 assume grupo 1/2",
+    "Movimento pela interface não muda outros canais",
+    "Botão nativo INDEPENDENTES mantém MOVE 2 ao movimentar MOVE 1"
+  ]
+}
