@@ -1,3 +1,27 @@
+# Estado vigente — revisão de 14/10/2026
+
+A referência atual é QLC+ 5.2.2 e `QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw`. Esta seção substitui estados incompatíveis do histórico abaixo.
+
+- 34 aparelhos físicos: 20 PAR 10CH, quatro estrobos 10CH, quatro BEAM 230W 14CH, quatro COB 8CH, duas fumaças 2CH. Endereços mantidos; Universo 1 ocupa 332 canais e termina em 376. USB e vista 2D preservados.
+- 39 fixtures totais: quatro fontes internas de joystick no Universo 4 e um controlador interno de 46 canais no Universo 3. Loopback 1, linha 0, entrada/saída apenas no Universo 3; nenhuma conexão física adicional.
+- Mapas oficiais completos e destacados em `QLC Data/wiki/canais-oficiais.md`; dados estruturados em `mapas-oficiais-dados.json`. Perfis com novas identidades para evitar cache dos mapas antigos. Instalar QXW e QXFs atualizados juntos.
+- Fumaça corrigida por informação do operador: CH1 emissão, CH2 ventoinha. Duas máquinas juntas. Faixas anteriores 40–100/180–255 preservadas, aguardando confirmação física.
+- Três botões na tela CULTO: RÁPIDO 800 ms, PADRÃO 1600 ms (abertura) e LENTO 3200 ms. SpeedDial nativo interno 616 atualiza FadeIn/FadeOut das 356 cenas Cores/* por Loopback CH42 do Universo 3; scripts 844–846, botões 617–619. Não altera tempos dos ritmos, fumaça ou movimento. Cinco medições reais dos fades, quatro cliques no Chromium e dezesseis layouts passaram; evidências em `QLC Data/wiki/evidencias/2026-10-14-controle-fades/`. Total 847 funções.
+- Cores com fade padrão 1600 ms (60% de retorno da mudança 1000→2500). Âmbar W53; recepção W39; pregação W16. Pulsos com 22 passos e ciclo aproximado 3,37 s; varredura/cauda com hold zero.
+- BEAM: CH1–4 posição; CH5 velocidade; CH6 dimmer confirmado pelo operador, corrigindo o nome orientação da tabela enviada; CH7 corrigido posteriormente pelo operador: 0/251–255 luz contínua, 1–250 estrobo crescente. CH8 cores, CH9 gobos, CH10 prisma/rotação, CH11 foco, CH12 uniforme/colorido, CH13 automático, CH14 reset sem botão/fader. Não presumir CH7=0 como apagado.
+- Abertura com todos os canais dos MOVEs em zero; joysticks em 100%/100% devido à inversão dos dois eixos. Centralizar atualiza o joystick para 50%/50%, com valores físicos próximos de 127,5, sem cena zero.
+- Somente três sincronismos: 1/4 e 2/3 Pan espelhado/Tilt igual; A=[1,2], B=[3,4] iguais internamente, Pan espelhado A/B, Tilt igual. Centralização dos membros ocorre antes do sincronismo. Qualquer pad membro comanda. INDEPENDENTES libera.
+- Campos de posição e limites 0–100% implementados no console do navegador. QLC+ nativo não dispõe de campos numéricos editáveis na Virtual Console; navegador envia aos mesmos pads e impõe limites também aos destinos sincronizados. Seguidores não reposicionam o ponto visual durante o movimento sincronizado.
+- Layout nativo 1540 × 850 para caber na tela Windows enviada de 1680 × 1050 sem reduzir zoom; trilhos maiores, espaçamento e tipografia revisados. Mobile complementar.
+- Focos 383–388 permanecem vazios e indisponíveis até medir posições reais. Cores individuais da roda e gobos exigem confirmação. Não inventar faixas.
+- Testes e capturas desta revisão: `QLC Data/wiki/evidencias/2026-10-14-mapas-oficiais/`. QLC+ real, cópia com somente Loopback interno e sem USB/saída física. Não comprovam resposta dos equipamentos. Validações históricas abaixo não validam os mapas novos.
+- Verificação atual: 10 testes de movimento/fumaça, 13 de ajustes/apagamento, 9 estruturais, 3 de campos e 16 layouts web passaram. Guia impresso com seis páginas e consulta rápida com uma. Evidências sem saída física; bateria completa de ritmos e Holyrics não repetida nesta revisão.
+- O usuário autorizou commit/push desta revisão e dos três botões de fade. Referência anterior: f652936.
+
+---
+
+# Histórico anterior (pode conter mapas e decisões substituídos)
+
 # Estado do projeto
 
 Atualizado em **13/10/2026 (America/Sao_Paulo)** após ampliação para 20 PAR LEDs. O usuário informou montagem na igreja; os novos testes executados pelo agente continuam sem aparelhos físicos.
@@ -179,7 +203,7 @@ Usuário relata que barras de intensidade movimentam os aparelhos e pads não re
 
 ## Correção conforme mapa informado pelo operador — 12/10/2026 (America/Sao_Paulo)
 
-Após a investigação, o usuário confirmou CH1 Pan rápido, CH2 Pan fino, CH3 Tilt rápido, CH4 Tilt fino e CH5 luz. Essa confirmação substitui o perfil anterior do FreeStyler. Perfil MOV 230W atualizado nos modos locais de 16/20 canais, mantendo os quatro aparelhos com reserva de 20 canais e endereços 201/221/241/261. CH6–20 ficam não confirmados e sem comandos. Barras de intensidade e todas as máscaras de ritmo passaram para índice 4; pads e centralizações usam índices 0–3. Cenas BRANCO/APAGAR dos MOVEs passaram a máscaras da luz em CH5, sem comandar roda, shutter ou canais técnicos. Assim APAGAR funciona mesmo com barras em 100%, preservando a posição, e BRANCO apenas libera a luz, sem selecionar cor. IDs de funções e widgets foram preservados; mudanças valem para console nativa e web. É necessário instalar o perfil atualizado junto do projeto no computador de operação. Manual de seis páginas e ZIP de ensaio sem DMX regenerados. Sem commit/push nesta solicitação.
+Após a investigação, o usuário confirmou CH1 Pan rápido, CH2 Pan fino, CH3 Tilt rápido, CH4 Tilt fino e CH5 luz. Essa confirmação substitui o perfil anterior do FreeStyler. Perfil MOV 230W atualizado nos modos locais de 16/20 canais, mantendo os quatro aparelhos com reserva de 20 canais e endereços 201/221/241/261. CH6–20 ficam não confirmados e sem comandos. Barras de intensidade e todas as máscaras de ritmo passaram para índice 4; pads e centralizações usam índices 0. Cenas BRANCO/APAGAR dos MOVEs passaram a máscaras da luz em CH5, sem comandar roda, shutter ou canais técnicos. Assim APAGAR funciona mesmo com barras em 100%, preservando a posição, e BRANCO apenas libera a luz, sem selecionar cor. IDs de funções e widgets foram preservados; mudanças valem para console nativa e web. É necessário instalar o perfil atualizado junto do projeto no computador de operação. Manual de seis páginas e ZIP de ensaio sem DMX regenerados. Sem commit/push nesta solicitação.
 
 Validação desta correção: cinco perfis aprovados pelo XSD oficial; 42 verificações de iluminação passaram no motor QLC+ 5.2.2 por quadros ArtDMX completos no loopback, incluindo os 35 ritmos, preservação de óptica/direção, apagar e centralizar. Seis verificações de movimento passaram, incluindo quatro barras em 0/77/255 sem mexer Pan/Tilt, bytes finos, centralização independente, apagar/liberar luz com barras em 100% e GERAL. Evidências e hashes em wiki/evidencias/2026-10-12-moves-mapa-confirmado/. Primeira execução de movimento falhou porque o teste aguardava 500 ms numa cena com fade de 1000 ms; espera corrigida para 1250 ms e comparação integral preservada. Sem teste físico novo, nova bateria web ou ensaio Holyrics nesta revisão. A correção foi validada no motor, aguardando conferência nos aparelhos pelo operador.
 

@@ -1,4 +1,4 @@
-"""Gera uma cópia sem Input/Output e um ZIP para o teste no Windows."""
+"""Gera uma cópia sem saída física, com Loopback interno e um ZIP para o teste no Windows."""
 from pathlib import Path
 import shutil
 import xml.etree.ElementTree as ET
@@ -12,17 +12,17 @@ NS = {'q': 'http://www.qlcplus.org/Workspace'}
 def preparar():
     destino = BASE / 'teste-sem-dmx'
     destino.mkdir(exist_ok=True)
+    for old in destino.glob('*.qxf'): old.unlink()
     tree = ET.parse(DATA / 'infraestrutura-iluminacao-igreja-univ1.qxw')
     root = tree.getroot()
     removidos = 0
     for mapa in root.findall('.//q:InputOutputMap', NS):
         for parent in mapa.iter():
             for child in list(parent):
-                if child.tag in {f"{{{NS['q']}}}Input", f"{{{NS['q']}}}Output"}:
+                if child.tag in {f"{{{NS['q']}}}Input", f"{{{NS['q']}}}Output", f"{{{NS['q']}}}Feedback"} and not (parent.get('ID') == '2' and child.get('Plugin') == 'Loopback' and child.get('Line') == '0'):
                     parent.remove(child)
                     removidos += 1
-    assert not root.findall('.//q:InputOutputMap//q:Output', NS)
-    assert not root.findall('.//q:InputOutputMap//q:Input', NS)
+    assert all(u.get('ID') == '2' and c.get('Plugin') == 'Loopback' and c.get('Line') == '0' for u in root.findall('.//q:InputOutputMap/q:Universe', NS) for c in u if c.tag in {f"{{{NS['q']}}}Input", f"{{{NS['q']}}}Output", f"{{{NS['q']}}}Feedback"})
     ET.register_namespace('', NS['q'])
     # QLC+ exige o DOCTYPE Workspace; ElementTree não o preserva ao ler.
     xml = ET.tostring(root, encoding='utf-8')

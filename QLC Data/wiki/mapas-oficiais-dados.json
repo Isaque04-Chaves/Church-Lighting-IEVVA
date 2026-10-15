@@ -1,0 +1,775 @@
+{
+  "orcamento-led.qxf": {
+    "fabricante_local": "SOG",
+    "modelo_perfil": "SOG-1864F-1 - oficial 10CH",
+    "modo": "10 canais",
+    "canais": [
+      {
+        "numero": 1,
+        "nome": "Dimmer total",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 2,
+        "nome": "Vermelho",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 3,
+        "nome": "Verde",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 4,
+        "nome": "Azul",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 5,
+        "nome": "Branco",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 6,
+        "nome": "Estrobo",
+        "grupo": "Shutter",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle de estrobo; faixas não informadas"
+          ]
+        ]
+      },
+      {
+        "numero": 7,
+        "nome": "Opções de função",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            50,
+            "Sem função"
+          ],
+          [
+            51,
+            100,
+            "Seleção de cores"
+          ],
+          [
+            101,
+            150,
+            "Jump"
+          ],
+          [
+            151,
+            200,
+            "Fade"
+          ],
+          [
+            201,
+            250,
+            "Pulse"
+          ],
+          [
+            251,
+            255,
+            "Controle por som"
+          ]
+        ]
+      },
+      {
+        "numero": 8,
+        "nome": "Velocidade de função",
+        "grupo": "Speed",
+        "faixas": [
+          [
+            0,
+            255,
+            "Velocidade em CH7 51–250; modo de som em CH7 251–255"
+          ]
+        ]
+      },
+      {
+        "numero": 9,
+        "nome": "Função de borda",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            3,
+            "Desligado"
+          ],
+          [
+            4,
+            50,
+            "Função 1"
+          ],
+          [
+            51,
+            100,
+            "Função 2"
+          ],
+          [
+            101,
+            150,
+            "Função 3"
+          ],
+          [
+            151,
+            200,
+            "Função 4"
+          ],
+          [
+            201,
+            255,
+            "Função 5"
+          ]
+        ]
+      },
+      {
+        "numero": 10,
+        "nome": "Velocidade de borda",
+        "grupo": "Speed",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      }
+    ]
+  },
+  "orcamento-estrobo.qxf": {
+    "fabricante_local": "IEVV - perfil local",
+    "modelo_perfil": "STROBO - oficial 10CH",
+    "modo": "10 canais",
+    "canais": [
+      {
+        "numero": 1,
+        "nome": "Dimmer total",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 2,
+        "nome": "Vermelho",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 3,
+        "nome": "Verde",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 4,
+        "nome": "Azul",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 5,
+        "nome": "Branco",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 6,
+        "nome": "Estrobo",
+        "grupo": "Shutter",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle de estrobo; faixas não informadas"
+          ]
+        ]
+      },
+      {
+        "numero": 7,
+        "nome": "Opções de função",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            50,
+            "Sem função"
+          ],
+          [
+            51,
+            100,
+            "Seleção de cores"
+          ],
+          [
+            101,
+            150,
+            "Jump"
+          ],
+          [
+            151,
+            200,
+            "Fade"
+          ],
+          [
+            201,
+            250,
+            "Pulse"
+          ],
+          [
+            251,
+            255,
+            "Controle por som"
+          ]
+        ]
+      },
+      {
+        "numero": 8,
+        "nome": "Velocidade de função",
+        "grupo": "Speed",
+        "faixas": [
+          [
+            0,
+            255,
+            "Velocidade em CH7 51–250; modo de som em CH7 251–255"
+          ]
+        ]
+      },
+      {
+        "numero": 9,
+        "nome": "Função de círculo",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            3,
+            "Desligado"
+          ],
+          [
+            4,
+            50,
+            "Função 1"
+          ],
+          [
+            51,
+            100,
+            "Função 2"
+          ],
+          [
+            101,
+            150,
+            "Função 3"
+          ],
+          [
+            151,
+            200,
+            "Função 4"
+          ],
+          [
+            201,
+            255,
+            "Função 5"
+          ]
+        ]
+      },
+      {
+        "numero": 10,
+        "nome": "Velocidade de círculo",
+        "grupo": "Speed",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      }
+    ]
+  },
+  "orcamento-move.qxf": {
+    "fabricante_local": "IEVV - perfil local",
+    "modelo_perfil": "BEAM 230W - oficial 14CH",
+    "modo": "14 canais",
+    "canais": [
+      {
+        "numero": 1,
+        "nome": "Pan",
+        "grupo": "Pan",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 2,
+        "nome": "Pan fino",
+        "grupo": "PanFine",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 3,
+        "nome": "Tilt",
+        "grupo": "Tilt",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 4,
+        "nome": "Tilt fino",
+        "grupo": "TiltFine",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 5,
+        "nome": "Velocidade Pan Tilt",
+        "grupo": "Speed",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 6,
+        "nome": "Dimmer",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Dimmer confirmado pelo operador: 0 apagado; 255 máximo"
+          ]
+        ]
+      },
+      {
+        "numero": 7,
+        "nome": "Estrobo",
+        "grupo": "Shutter",
+        "faixas": [
+          [
+            0,
+            0,
+            "Luz contínua / shutter aberto"
+          ],
+          [
+            1,
+            250,
+            "Estrobo do lento ao rápido"
+          ],
+          [
+            251,
+            255,
+            "Luz contínua / shutter aberto 100%"
+          ]
+        ]
+      },
+      {
+        "numero": 8,
+        "nome": "Roda de cores",
+        "grupo": "Colour",
+        "faixas": [
+          [
+            0,
+            127,
+            "Cores fixas; valores por cor não informados"
+          ],
+          [
+            128,
+            191,
+            "Rotação rápido ao lento"
+          ],
+          [
+            192,
+            255,
+            "Rotação inversa lento ao rápido"
+          ]
+        ]
+      },
+      {
+        "numero": 9,
+        "nome": "Gobos",
+        "grupo": "Gobo",
+        "faixas": [
+          [
+            0,
+            127,
+            "Padrões fixos; valores por padrão não informados"
+          ],
+          [
+            128,
+            191,
+            "Rotação progressiva rápido ao lento"
+          ],
+          [
+            192,
+            255,
+            "Rotação inversa lento ao rápido"
+          ]
+        ]
+      },
+      {
+        "numero": 10,
+        "nome": "Prisma e rotação",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            7,
+            "Desligado"
+          ],
+          [
+            8,
+            127,
+            "Prisma ativado"
+          ],
+          [
+            128,
+            255,
+            "Rotação com velocidade crescente"
+          ]
+        ]
+      },
+      {
+        "numero": 11,
+        "nome": "Foco",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 12,
+        "nome": "Luz uniforme e colorido",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            7,
+            "Desligado"
+          ],
+          [
+            8,
+            127,
+            "Homogeneização"
+          ],
+          [
+            128,
+            255,
+            "Efeito colorido"
+          ]
+        ]
+      },
+      {
+        "numero": 13,
+        "nome": "Modo automático",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            9,
+            "Outros efeitos dos canais"
+          ],
+          [
+            10,
+            104,
+            "Automático rápido"
+          ],
+          [
+            105,
+            255,
+            "Ativado por som"
+          ]
+        ]
+      },
+      {
+        "numero": 14,
+        "nome": "Reset",
+        "grupo": "Maintenance",
+        "faixas": [
+          [
+            0,
+            249,
+            "Sem reset"
+          ],
+          [
+            250,
+            255,
+            "Reset após 5 segundos; sem controle na console"
+          ]
+        ]
+      }
+    ]
+  },
+  "orcamento-cob.qxf": {
+    "fabricante_local": "IEVV - perfil local",
+    "modelo_perfil": "COB 400W - oficial 8CH",
+    "modo": "8 canais",
+    "canais": [
+      {
+        "numero": 1,
+        "nome": "Dimmer total",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 2,
+        "nome": "Branco quente 1",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            0,
+            "Desligado"
+          ],
+          [
+            1,
+            255,
+            "Branco quente"
+          ]
+        ]
+      },
+      {
+        "numero": 3,
+        "nome": "Branco frio 1",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            0,
+            "Desligado"
+          ],
+          [
+            1,
+            255,
+            "Branco frio"
+          ]
+        ]
+      },
+      {
+        "numero": 4,
+        "nome": "Branco quente 2",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            0,
+            "Desligado"
+          ],
+          [
+            1,
+            255,
+            "Branco quente"
+          ]
+        ]
+      },
+      {
+        "numero": 5,
+        "nome": "Branco frio 2",
+        "grupo": "Intensity",
+        "faixas": [
+          [
+            0,
+            0,
+            "Desligado"
+          ],
+          [
+            1,
+            255,
+            "Branco frio"
+          ]
+        ]
+      },
+      {
+        "numero": 6,
+        "nome": "Estrobo",
+        "grupo": "Shutter",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 7,
+        "nome": "Opções de função",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            50,
+            "Controle DMX"
+          ],
+          [
+            51,
+            100,
+            "Cores programadas"
+          ],
+          [
+            101,
+            150,
+            "Jump"
+          ],
+          [
+            151,
+            200,
+            "Fade"
+          ],
+          [
+            201,
+            250,
+            "Pulse"
+          ],
+          [
+            251,
+            255,
+            "Pulse conforme manual"
+          ]
+        ]
+      },
+      {
+        "numero": 8,
+        "nome": "Velocidade de função",
+        "grupo": "Speed",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      }
+    ]
+  },
+  "orcamento-fumaca.qxf": {
+    "fabricante_local": "IEVV - perfil local",
+    "modelo_perfil": "FOG HAZER - canais corrigidos",
+    "modo": "2 canais",
+    "canais": [
+      {
+        "numero": 1,
+        "nome": "Ejeção",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      },
+      {
+        "numero": 2,
+        "nome": "Ventoinha",
+        "grupo": "Effect",
+        "faixas": [
+          [
+            0,
+            255,
+            "Controle 0–255"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -15,7 +15,7 @@ parser.add_argument('--saida', required=True, type=Path)
 args = parser.parse_args()
 tree = E.parse(str(args.workspace))
 ns = {'q': tree.getroot().nsmap[None]}
-assert not tree.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback', namespaces=ns)
+assert all(e.get('Plugin') == 'Loopback' and e.get('Line') == '0' and e.getparent().get('ID') == '2' for e in tree.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback', namespaces=ns))
 args.saida.mkdir(parents=True, exist_ok=True)
 report = {'physicalOutput': False, 'browser': 'Chromium', 'layouts': [], 'checks': [], 'errors': []}
 url = f'http://127.0.0.1:{args.porta}/operadores.html'
@@ -31,7 +31,7 @@ with sync_playwright() as p:
             page.wait_for_function('operatorConnected() && !vcRoot.inert')
             page.wait_for_timeout(100)
             assert page.locator('.operator-par').count() == 1
-            assert page.locator('.operator-page .vc-slider').count() == 29
+            assert page.locator('.operator-page .vc-slider:not([hidden])').count() == 29
             assert page.locator('.operator-par .vc-slider').count() == 1
             assert page.locator('.operator-move .vc-xypad').count() == 4
             assert page.locator('.operator-move-adjustments .vc-slider').count() == 9

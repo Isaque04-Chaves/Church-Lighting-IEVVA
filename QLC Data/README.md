@@ -2,7 +2,9 @@
 
 **QLC+ 5.2.2 · Arquivo: infraestrutura-iluminacao-igreja-univ1.qxw**
 
-Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
+**MAPAS OFICIAIS VIGENTES:** [PAR 10CH · ESTROBO 10CH · BEAM 14CH · COB 8CH](wiki/canais-oficiais.md). BEAMs: CH6 dimmer confirmado pelo operador; CH7=0/251–255 contínua, 1–250 estrobo.
+
+Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
 
 [Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).
 
@@ -29,7 +31,7 @@ Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Est
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
-**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. MOVEs reativados com o mapa de 16 canais recebido; intensidade CH6, Pan/Tilt CH1–4.
+**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. BEAMs em 14CH; Pan/Tilt CH1–4, estrobo CH7, sem dimmer confirmado.
 
 Os valores mostrados nos prints são exemplos, não níveis recomendados para o culto. Os prints foram capturados no QLC+ nativo, em uma cópia sem saída para os aparelhos.
 
@@ -41,6 +43,6 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 
 [Referência do responsável técnico](wiki/tecnico/README.md) · [Histórico](wiki/historico/README.md)
 
-**MOVEs:** mantenha [o perfil mapa16 v2](IEVV---perfil-local-MOV-230W---IEVVA-mapa16-v2.qxf) na mesma pasta do projeto. Feche e reabra o QLC+ após atualizar os arquivos. Essa identificação evita reutilizar o perfil antigo sem Pan/Tilt.
+**MOVEs:** mantenha [o perfil oficial 14CH](IEVV---perfil-local-BEAM-230W---oficial-14CH.qxf) na mesma pasta do projeto. Feche e reabra o QLC+ após atualizar os arquivos. Essa identificação evita reutilizar o perfil antigo sem Pan/Tilt.
 
 [MOVEs: sincronização e ficha dos seis focos pendentes](wiki/focos-moves.md). Atualize também [o perfil interno dos pads](IEVV---perfil-local-PAD-VIRTUAL-PAN-TILT.qxf), mantendo os QXFs fornecidos junto do projeto.

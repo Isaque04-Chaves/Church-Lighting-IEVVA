@@ -189,8 +189,8 @@ async function engine() {
         path.join(__dirname, '../../QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw'))).digest('hex');
     report.testWorkspaceSHA256 = createHash('sha256').update(fs.readFileSync(workspace)).digest('hex');
     execFileSync('python3', ['-c',
-        "import sys,xml.etree.ElementTree as E; r=E.parse(sys.argv[1]).getroot(); n={'q':'http://www.qlcplus.org/Workspace'}; assert not r.findall('.//q:InputOutputMap//q:Output',n); assert not r.findall('.//q:InputOutputMap//q:Input',n)", workspace]);
-    pass('arquivo indicado sem Input/Output');
+        "import sys,xml.etree.ElementTree as E; r=E.parse(sys.argv[1]).getroot(); n={'q':'http://www.qlcplus.org/Workspace'}; assert all(u.get('ID')=='2' and c.get('Plugin')=='Loopback' and c.get('Line')=='0' for u in r.findall('.//q:InputOutputMap/q:Universe',n) for c in u if c.tag.rsplit('}',1)[-1] in ['Input','Output','Feedback'])", workspace]);
+    pass('arquivo indicado sem saída física; somente Loopback interno permitido');
     const url = `ws://127.0.0.1:${port}/qlcplusWS`;
     const transmissions = [];
     const factory = (receiver, cacheID, model) => {

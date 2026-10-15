@@ -1,0 +1,11 @@
+{
+  "physicalOutput": false,
+  "checks": [
+    "Campos 0–100% atualizam posição e limites do pad nativo",
+    "Limites invertidos rejeitados sem comandos",
+    "CENTRALIZAR atualiza o próprio joystick e os campos percentuais"
+  ],
+  "success": true,
+  "sourceSHA256": "95144d8105eb164e5f03af807db7f615d548a57775d361e530573632f07cb20f",
+  "engine": "QLC+ 5.2.2"
+}

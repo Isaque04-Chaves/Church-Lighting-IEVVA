@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.2.2</Version>
+    <Author>IEVVA - manual oficial fornecido pelo operador em 14/10/2026; fumaça conforme teste relatado</Author>
+  </Creator>
+  <Manufacturer>IEVV - perfil local</Manufacturer>
+  <Model>COB 400W - oficial 8CH</Model>
+  <Type>Color Changer</Type>
+  <Channel Name="Dimmer total">
+    <Group Byte="0">Intensity</Group>
+    <Capability Min="0" Max="255">Controle 0–255</Capability>
+  </Channel>
+  <Channel Name="Branco quente 1">
+    <Group Byte="0">Intensity</Group>
+    <Colour>White</Colour>
+    <Capability Min="0" Max="0">Desligado</Capability>
+    <Capability Min="1" Max="255">Branco quente</Capability>
+  </Channel>
+  <Channel Name="Branco frio 1">
+    <Group Byte="0">Intensity</Group>
+    <Colour>White</Colour>
+    <Capability Min="0" Max="0">Desligado</Capability>
+    <Capability Min="1" Max="255">Branco frio</Capability>
+  </Channel>
+  <Channel Name="Branco quente 2">
+    <Group Byte="0">Intensity</Group>
+    <Colour>White</Colour>
+    <Capability Min="0" Max="0">Desligado</Capability>
+    <Capability Min="1" Max="255">Branco quente</Capability>
+  </Channel>
+  <Channel Name="Branco frio 2">
+    <Group Byte="0">Intensity</Group>
+    <Colour>White</Colour>
+    <Capability Min="0" Max="0">Desligado</Capability>
+    <Capability Min="1" Max="255">Branco frio</Capability>
+  </Channel>
+  <Channel Name="Estrobo">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="255">Controle 0–255</Capability>
+  </Channel>
+  <Channel Name="Opções de função">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="50">Controle DMX</Capability>
+    <Capability Min="51" Max="100">Cores programadas</Capability>
+    <Capability Min="101" Max="150">Jump</Capability>
+    <Capability Min="151" Max="200">Fade</Capability>
+    <Capability Min="201" Max="250">Pulse</Capability>
+    <Capability Min="251" Max="255">Pulse conforme manual</Capability>
+  </Channel>
+  <Channel Name="Velocidade de função">
+    <Group Byte="0">Speed</Group>
+    <Capability Min="0" Max="255">Controle 0–255</Capability>
+  </Channel>
+  <Mode Name="8 canais">
+    <Channel Number="0">Dimmer total</Channel>
+    <Channel Number="1">Branco quente 1</Channel>
+    <Channel Number="2">Branco frio 1</Channel>
+    <Channel Number="3">Branco quente 2</Channel>
+    <Channel Number="4">Branco frio 2</Channel>
+    <Channel Number="5">Estrobo</Channel>
+    <Channel Number="6">Opções de função</Channel>
+    <Channel Number="7">Velocidade de função</Channel>
+  </Mode>
+</FixtureDefinition>

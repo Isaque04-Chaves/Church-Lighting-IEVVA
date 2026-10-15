@@ -12,13 +12,14 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 
 | Ação | Controle |
 | --- | --- |
+| Mudar o fade | RAPIDO / PADRAO / LENTO em CULTO |
 | Trocar a cena | Botão do momento em CULTO |
 | Ajustar todas as luzes | NIVEL, no quadro GERAL |
 | Mudar a cor dos 20 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
 | Operar MOVEs | CONTROLE MANUAL, pads e ajustes em MOVIMENTO |
-| Sincronizar MOVEs | Grupo desejado em MOVIMENTO; INDEPENDENTES libera |
+| Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO; INDEPENDENTES libera |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |
 | Parar fumaça | PARAR FUMACA; ventoinhas na barra conjunta |
@@ -33,7 +34,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Só uma luz apagada | Cor, barra do aparelho e barra do grupo |
 | Barra não arrasta | Modo de operação da Virtual Console |
 | Cor muda ao usar ritmo | PARAR EFEITOS, escolha novamente a cena e avise o responsável |
-| Move não responde | Confira dimmer CH6, shutter CH7 e CONTROLE MANUAL; peça ajuda |
+| Move não responde | Confira modo 14CH, estrobo CH7 e CONTROLE MANUAL; peça ajuda |
 | Botão CALIBRAR não funciona | É previsto; deixe desabilitado |
 | A tela responde, aparelhos não | Chame o responsável pela interface e pelos equipamentos |
 

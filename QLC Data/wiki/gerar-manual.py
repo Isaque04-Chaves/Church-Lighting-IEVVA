@@ -21,14 +21,14 @@ CAPITULOS = [
 CSS = '''
 @page {
  size: A4; margin: 17mm 16mm 19mm;
- @bottom-left { content: "IEVVA · Iluminação · Revisão de 13/10/2026";
+ @bottom-left { content: "IEVVA · Iluminação · Revisão de 14/10/2026";
   font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }
  @bottom-right { content: counter(page) " / " counter(pages);
   font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }
 }
 * { box-sizing: border-box; }
 body { max-width: 178mm; margin: 24px auto; padding: 0 8px; color: #18212a;
- font: 10.5pt/1.42 Arial, "DejaVu Sans", sans-serif; }
+ font: 10pt/1.3 Arial, "DejaVu Sans", sans-serif; }
 h1 { font-size: 21pt; line-height: 1.18; margin: 0 0 4mm; color: #142a39; }
 h2 { font-size: 13pt; line-height: 1.25; margin: 4mm 0 2.5mm; }
 h3 { font-size: 11pt; margin: 4mm 0 2mm; }

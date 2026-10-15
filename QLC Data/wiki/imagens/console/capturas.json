@@ -1,29 +1,27 @@
 {
   "engine": "QLC+ 5.2.2",
   "Qt": "6.8.2",
-  "interface": "nativa, modo de operação/kiosk",
   "platform": "Linux",
+  "interface": "Virtual Console nativa, modo kiosk",
   "capture_size": [
-    1920,
-    1080
+    1680,
+    1050
   ],
-  "source_sha256": "82842c14fdb1b9b8d2078c0b37d61dd1cf9ab4c5b04925548b3689244e284413",
-  "test_copy_sha256": "0b11c02fe2fb918589c015907975c672688515d9c4886a74022c86d579672af8",
+  "console_canvas": [
+    1540,
+    850
+  ],
+  "source_sha256": "e75c152da6484bff876f78ccf1e20d92d300028a25e07adb1a7dc86aad835d97",
+  "test_copy_sha256": "e7953dd7f7d5ac7add48f60657d5e0292c9d33a2e6661a9e162c1e4d79ae4ba9",
   "physicalOutput": false,
+  "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
-    "culto.png": "dd850764ff4df7d931e3d489b143d28e39cb4c2ffe98b1cde9dd8d7dbf1f7369",
-    "movimento.png": "60812a6ab581be4509c280786debf03d54608e7555da4d84553471c63be283d5",
-    "outras-luzes.png": "6d27104d05af8222cb7b30224c1b6ab45efa0a10b83816fc71d30c551bfa28e5",
-    "par-led.png": "4ee11eb83ad5a542899fe3c80cf4ca15f2b4294b4a418886dfc3d3430b3bdd54"
+    "culto.png": "54817293f8ae02bf37a29779c1db263feca62ae5e37f4d312170ae1bd2fd05b0",
+    "movimento.png": "d1d7c515045a22c063638b98f5756723f90dc664c972d0894d45ede47cfd4e3f",
+    "outras-luzes.png": "877cf9982c80791bd8d018fdbd53a4b933d24eeb1ed5d961f563bbf0b1463124",
+    "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609"
   },
-  "image_processing": "captura direta da região da janela; sem redesenho ou anotações",
-  "functional_test": "15 verificações por quadros ArtDMX completos em loopback, 6 estruturais e 16 layouts web; evidencias/2026-10-13-cores-transicoes/",
-  "at": "2026-10-14T18:36:15.704683+00:00",
-  "console_area": [
-    1888,
-    1040
-  ],
-  "ultima_atualizacao": "2026-10-13",
-  "revisao_moves": "Sincronização em cinco grupos; focos pendentes de medição",
-  "workspace_sha256": "82842c14fdb1b9b8d2078c0b37d61dd1cf9ab4c5b04925548b3689244e284413"
+  "image_processing": "captura direta da janela, sem redesenho/anotações",
+  "at": "2026-10-15T01:04:10.489195+00:00",
+  "functional_test": "Mapas: evidencias/2026-10-14-mapas-oficiais/; fades: evidencias/2026-10-14-controle-fades/"
 }

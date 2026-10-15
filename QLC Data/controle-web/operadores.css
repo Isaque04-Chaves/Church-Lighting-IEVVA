@@ -124,3 +124,13 @@ body { margin: 0; background: #111b25; font-family: system-ui, sans-serif; }
 .operator-move-sync .vc-frame-content { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .operator-move-sync .vc-label { grid-column: 1 / -1; }
 @media (max-width: 600px) { .operator-move-sync .vc-frame-content { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.move-numbers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 10px 0; }
+.move-numbers label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: #b9c8d3; }
+.move-numbers input { width: 100%; min-width: 0; box-sizing: border-box; padding: 9px; font: inherit; color: #f0f5f8; background: #142533; border: 1px solid #526b7b; border-radius: 5px; }
+.move-numbers button, .move-number-status { grid-column: 1 / -1; }
+.move-numbers button { min-height: 42px; padding: 8px; color: white; background: #315870; border: 1px solid #63879a; border-radius: 5px; }
+.move-number-status { min-height: 18px; margin: 0; font-size: 12px; }
+.operator-moves .xypad-area { min-height: 180px; }
+.operator-move-adjustments .vc-slider { min-height: 230px; }
+.operator-move-sync .vc-frame-content { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }

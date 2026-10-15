@@ -1,3 +1,15 @@
+# Revisão vigente — mapas oficiais de 14/10/2026
+
+Perfis atualizados para PAR 10CH, estrobos 10CH, BEAMs 14CH e COBs 8CH; endereços físicos preservados. Fumaça conjunta corrigida: CH1 emissão, CH2 ventoinhas. Fade de cores 1,6 s; branco do âmbar reduzido para 53.
+
+MOVEs iniciam em zero, eixos invertidos, centro real do joystick e três sincronismos: 1/4, 2/3, A 1/2 × B 3/4. Pan espelhado entre pares/grupos; Tilt igual. Posição e limites 0–100% no console do navegador. Interface nativa ajustada a 1540 × 850, com trilhos maiores.
+
+**Pendências:** calibrar seis focos; conferir valores individuais de cores/gobos, fumaça e resposta física. CH6 dimmer foi confirmado pelo operador; CH7 foi corrigido pelo operador: 0/251–255 contínua, 1–250 estrobo. Reset CH14 não tem botão.
+
+Resultados atuais em `evidencias/2026-10-14-mapas-oficiais/`. Testes em cópia sem saída física; resultados anteriores abaixo são históricos e não validam os novos mapas.
+
+---
+
 > **Cores/transições:** fade de 2,5 s, âmbar com branco, doze opções na coluna dos estrobos e pulsos contínuos. Novas evidências: `evidencias/2026-10-13-cores-transicoes/`. Ensaios físicos continuam pendentes.
 
 > **MOVEs:** 1/4 e 2/3 agora espelham Pan de 16 bits, mantendo Tilt. Valores iniciais CH1–4: 85/85/230/50 nos quatro aparelhos. Os resultados anteriores de abertura e sincronização direta desses pares são históricos.

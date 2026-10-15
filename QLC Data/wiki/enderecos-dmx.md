@@ -1,46 +1,42 @@
-# Endereços para a montagem — 20 PAR LEDs
+# Endereços DMX — modos oficiais
 
-Universo 1. Se o visor usar d001 ou apenas 001, configure o mesmo número. Selecione modo DMX e o número de canais abaixo.
+**[Consulte os mapas oficiais dos canais](canais-oficiais.md).** Configure cada aparelho no modo indicado, mantendo os endereços.
 
-| Aparelho | Visor | Modo |
-| --- | --- | --- |
-| PAR 01 | **A001** | 10 canais |
-| PAR 02 | **A011** | 10 canais |
-| PAR 03 | **A021** | 10 canais |
-| PAR 04 | **A031** | 10 canais |
-| PAR 05 | **A041** | 10 canais |
-| PAR 06 | **A051** | 10 canais |
-| PAR 07 | **A061** | 10 canais |
-| PAR 08 | **A071** | 10 canais |
-| PAR 09 | **A081** | 10 canais |
-| PAR 10 | **A091** | 10 canais |
-| PAR 11 | **A101** | 10 canais |
-| PAR 12 | **A111** | 10 canais |
-| PAR 13 | **A121** | 10 canais |
-| PAR 14 | **A131** | 10 canais |
-| PAR 15 | **A141** | 10 canais |
-| PAR 16 | **A151** | 10 canais |
-| PAR 17 | **A161** | 10 canais |
-| PAR 18 | **A171** | 10 canais |
-| PAR 19 | **A181** | 10 canais |
-| PAR 20 | **A191** | 10 canais |
-| MOVE 1 | **A201** | 16 canais |
-| MOVE 2 | **A221** | 16 canais |
-| MOVE 3 | **A241** | 16 canais |
-| MOVE 4 | **A261** | 16 canais |
-| FUMAÇA 1 | **A281** | 2 canais |
-| ESTROBO 1 | **A283** | 15 canais |
-| ESTROBO 2 | **A298** | 15 canais |
-| ESTROBO 3 | **A313** | 15 canais |
-| ESTROBO 4 | **A328** | 15 canais |
-| FUMAÇA 2 | **A343** | 2 canais |
-| COB 1 | **A345** | 8 canais |
-| COB 2 | **A353** | 8 canais |
-| COB 3 | **A361** | 8 canais |
-| COB 4 | **A369** | 8 canais |
+| Aparelho | Visor | Modo | Intervalo |
+| --- | --- | --- | --- |
+| PAR LED 01 | **A001** | 10 canais | 001–010 |
+| PAR LED 02 | **A011** | 10 canais | 011–020 |
+| PAR LED 03 | **A021** | 10 canais | 021–030 |
+| PAR LED 04 | **A031** | 10 canais | 031–040 |
+| PAR LED 05 | **A041** | 10 canais | 041–050 |
+| PAR LED 06 | **A051** | 10 canais | 051–060 |
+| PAR LED 07 | **A061** | 10 canais | 061–070 |
+| PAR LED 08 | **A071** | 10 canais | 071–080 |
+| PAR LED 09 | **A081** | 10 canais | 081–090 |
+| PAR LED 10 | **A091** | 10 canais | 091–100 |
+| PAR LED 11 | **A101** | 10 canais | 101–110 |
+| PAR LED 12 | **A111** | 10 canais | 111–120 |
+| PAR LED 13 | **A121** | 10 canais | 121–130 |
+| PAR LED 14 | **A131** | 10 canais | 131–140 |
+| PAR LED 15 | **A141** | 10 canais | 141–150 |
+| PAR LED 16 | **A151** | 10 canais | 151–160 |
+| PAR LED 17 | **A161** | 10 canais | 161–170 |
+| PAR LED 18 | **A171** | 10 canais | 171–180 |
+| PAR LED 19 | **A181** | 10 canais | 181–190 |
+| PAR LED 20 | **A191** | 10 canais | 191–200 |
+| MOVE 01 | **A201** | 14 canais | 201–214 |
+| MOVE 02 | **A221** | 14 canais | 221–234 |
+| MOVE 03 | **A241** | 14 canais | 241–254 |
+| MOVE 04 | **A261** | 14 canais | 261–274 |
+| FUMACA 01 | **A281** | 2 canais | 281–282 |
+| ESTROBO 01 | **A283** | 10 canais | 283–292 |
+| ESTROBO 02 | **A298** | 10 canais | 298–307 |
+| ESTROBO 03 | **A313** | 10 canais | 313–322 |
+| ESTROBO 04 | **A328** | 10 canais | 328–337 |
+| FUMACA 02 | **A343** | 2 canais | 343–344 |
+| COB 01 | **A345** | 8 canais | 345–352 |
+| COB 02 | **A353** | 8 canais | 353–360 |
+| COB 03 | **A361** | 8 canais | 361–368 |
+| COB 04 | **A369** | 8 canais | 369–376 |
 
-Os moves seguem a imagem: 201, 221, 241 e 261 em modo de 16 canais. Os PARs 11–20 usam a reserva 101–200. Confira se os novos PARs são compatíveis com o perfil SOG-1864F-1 de 10 canais; outro modelo exige sua tabela DMX.
-
-Máquinas de fumaça com ventilação manual e pulsos de emissão de dois segundos em OUTRAS LUZES. Não use o monitor para inferir posições físicas dos PARs novos.
-
-Mapa ilustrativo de 16 canais solicitado pelo operador: CH1/2 Pan, CH3/4 Tilt, CH5 velocidade, CH6 intensidade, CH7 shutter/strobo, CH8 cores, CH9 gobo, CH10 rotação gobo, CH11 prisma, CH12 rotação prisma, CH13 foco, CH14 zoom, CH15 macros e CH16 controle/reset. Apenas Pan/Tilt e intensidade são comandados; faixas dos outros canais não foram confirmadas. Os endereços foram preservados, deixando quatro canais livres após cada MOVE: 217–220, 237–240, 257–260 e 277–280. Instale o perfil MOV 230W atualizado junto do projeto.
+Universo 1: 332 canais ocupados, último endereço 376. Lacunas permanecem livres. PARs em 10CH, estrobos em 10CH, BEAMs em 14CH e COBs em 8CH. Fumaça em 2CH: ejeção CH1 e ventoinha CH2, conforme correção relatada. Os controles internos dos joysticks não são aparelhos físicos e não mudam estes endereços.

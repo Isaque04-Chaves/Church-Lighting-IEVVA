@@ -9,7 +9,7 @@
 1. Abra **infraestrutura-iluminacao-igreja-univ1.qxw**, dentro de **QLC Data**.
 2. Entre na **Virtual Console**, em **modo de operação**.
 3. Confira as quatro abas: **CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO**.
-4. Brilho inicial: 100%; fumaça/ventilação: zero. Confira os níveis antes de liberar BLACKOUT.
+4. PARs/COBs/estrobos: níveis iniciais 100%; BEAMs: canais em zero, apagados pelo dimmer CH6; fumaça/ventilação: zero. Confira os níveis antes de liberar BLACKOUT.
 5. Escolha a cena combinada para o início do culto e observe os aparelhos.
 
 Use o atalho em tela inteira preparado pelo responsável para a tela Full HD da mesa.
@@ -25,7 +25,7 @@ Não salve uma sessão antiga sobre o arquivo vigente. Se a tela estiver diferen
 | Ajustar COBs ou estrobos | OUTRAS LUZES |
 | Mudar a direção dos moves | MOVIMENTO |
 
-A **barra deslizante** controla o brilho. **Grupo** controla um conjunto de aparelhos. **GERAL** controla todas as luzes. Mudar de aba não interrompe a iluminação.
+A **barra deslizante** controla o brilho. **Grupo** controla um conjunto de aparelhos. **GERAL** controla os dimmers de todas as luzes; os BEAMs também têm ajuste separado de estrobo. Mudar de aba não interrompe a iluminação.
 
 ## Lembretes da operação
 
@@ -42,3 +42,5 @@ As próximas quatro páginas mostram prints reais da Virtual Console. Os valores
 Responsável pela mesa: ______________________________
 
 Contato: ___________________________________________
+
+**Modos atuais:** PAR 10CH, estrobo 10CH, BEAM 14CH e COB 8CH. Instale os perfis locais atualizados. Consulte [canais oficiais](canais-oficiais.md). O controle dos joysticks usa o plugin interno Loopback; a saída USB do Universo 1 foi preservada.

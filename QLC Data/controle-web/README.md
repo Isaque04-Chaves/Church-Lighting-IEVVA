@@ -1,3 +1,7 @@
+> **Fades:** três botões na tela CULTO: Rápido 0,8 s, Padrão 1,6 s e Lento 3,2 s. Valem para as transições de cenas e cores em todas as abas; selecione antes de trocar a cor/cena.
+
+> **Versão atual:** mapas oficiais 10CH/14CH/8CH, fade 1,6 s e três sincronismos. Posição e limites dos BEAMs em campos de 0–100% na tela MOVIMENTO pelo navegador, ligados aos joysticks nativos. [Mapas vigentes](../wiki/canais-oficiais.md).
+
 # Controle da iluminação pelo celular
 
 O computador da mesa mantém o QLC+ 5.2.2 aberto. O celular usa o navegador, na mesma rede, para operar as mesmas cenas e controles do projeto. Não precisa de aplicativo no celular.
@@ -59,7 +63,7 @@ Em OUTRAS LUZES, VENTOINHAS e EJECAO DE FUMACA controlam ambas as máquinas. A e
 
 ## Bordas e fades
 
-PAR LED ganhou BORDA OFF, cinco funções e VELOCIDADE BORDA para o grupo inteiro. Reinstale operadores.js/css junto do projeto atualizado. As cenas RGB usam fade de 2,5 segundos, e os ritmos usam rampas nativas. As luzes começam em 100%, com fumaça/ventilação em zero.
+PAR LED ganhou BORDA OFF, cinco funções e VELOCIDADE BORDA para o grupo inteiro. Reinstale operadores.js/css junto do projeto atualizado. As cenas RGB usam fade de 1,6 segundos, e os ritmos usam rampas nativas. As luzes começam em 100%, com fumaça/ventilação em zero.
 
 MOVIMENTO inclui AJUSTES DOS MOVES com nove barras DMX para os quatro aparelhos juntos: velocidade, shutter/strobo, cores, gobo, rotações, prisma, foco e zoom. São ajustes manuais em 0–255; confirmar resposta dos aparelhos. Macros e reset não têm acionamento. Reinstale operadores.js/css para ver o quadro.
 

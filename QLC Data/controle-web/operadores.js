@@ -135,6 +135,8 @@ function operatorReflow(vcData) {
       const moves = operatorContainer(pageEl, 'operator-moves', 'Direção dos moves');
       children.filter(w => w.type === 'Frame' && w.caption.startsWith('MOVE ')).forEach((w, i) => {
         const card = operatorFrame(w, 'operator-move'); moves.appendChild(card);
+        const pad = w.children.find(child => (child.type === 'XY Pad' || child.type === 'XYPad'));
+        if (pad) installMoveNumbers(pad, card, i);
         const home = children.find(c => c.caption === `CENTRALIZAR ${String(i + 1).padStart(2, '0')}`);
         if (home) card.appendChild(operatorEl(home));
       });
