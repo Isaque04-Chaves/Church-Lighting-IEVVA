@@ -6,6 +6,8 @@ O computador da mesa mantém o **QLC+ 5.2.2** aberto com o projeto vigente. O ce
 
 [Passo a passo completo: QLC+, rede, celular e espelhamento](CONFIGURACAO.md).
 
+A interface usa densidade compacta no celular, com topo reduzido e pads de 210 px. Após atualizar os quatro arquivos, recarregue; se necessário abra `/operadores.html?v=compacto2` para buscar o HTML novo.
+
 O tema da interface é azul escuro; as paletas conservam as cores que identificam a luz.
 
 ## Instalar no computador da mesa

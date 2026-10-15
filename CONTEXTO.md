@@ -1,3 +1,9 @@
+## Densidade compacta após uso no celular — 15/10/2026
+
+- Operador enviou capturas de iPhone com interface grande e aviso Sem conexão. Reduzidos tipografia, espaçamento, faders e pads; topo vertical em duas linhas; pads 290→210 px. Botões operacionais mantêm mínimo 44×44 px. Campos numéricos ficam em 16 px para evitar zoom automático de foco no Safari; zoom manual não bloqueado.
+- HTML inclui versão nas referências a CSS/JS próprios. Atualizar os quatro arquivos na pasta Web e recarregar o HTML; capturas do operador parecem usar a apresentação anterior. A origem da desconexão não foi estabelecida nem considerada resolvida pela alteração visual.
+- 28 layouts e seis verificações de toque/conexão passaram, com cobertura dos 127 controles e sem saída física. Galeria atualizada com 16 capturas; evidências em `wiki/evidencias/2026-10-15-mobile-compacto/`. Conferência real no iPhone/Safari continua pendente.
+
 ## Wiki inicial e galeria mobile completa — 15/10/2026
 
 - Criada `QLC Data/wiki/13-interface-mobile-web.md`, com as quatro telas em vertical/horizontal, descrição dos controles, configuração resumida, cobertura, reconexão e limites atuais.

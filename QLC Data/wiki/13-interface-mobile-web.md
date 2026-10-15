@@ -1,6 +1,6 @@
 # Interface mobile web — guia inicial
 
-**QLC+ 5.2.2 · tema azul escuro · revisão visual de 15/10/2026**
+**QLC+ 5.2.2 · tema azul escuro compacto · revisão visual de 15/10/2026**
 
 A interface abre no navegador do celular e controla os mesmos widgets da Virtual Console do computador. As quatro páginas são CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO. O layout se adapta à orientação; não é necessário abrir outra página ao girar o telefone.
 
@@ -51,6 +51,12 @@ Cada MOVE reúne pad e brilho; abaixo ficam posição/limites numéricos, centra
 | ![MOVIMENTO na vertical](imagens/web/mobile-azul/vertical-movimento.png) | ![MOVIMENTO na horizontal](imagens/web/mobile-azul/horizontal-movimento.png) |
 
 [Página inteira na vertical](imagens/web/mobile-azul/vertical-movimento-completa.png) · [Página inteira na horizontal](imagens/web/mobile-azul/horizontal-movimento-completa.png)
+
+## Densidade compacta
+
+Fontes, espaçamentos, faders e pads foram reduzidos após uso no celular. O topo ocupa duas linhas na vertical e uma na horizontal; pads têm 210 px e botões operacionais mantêm pelo menos 44×44 px. Campos numéricos usam 16 px para evitar o zoom automático de foco no Safari. O zoom manual permanece disponível. As imagens desta galeria já mostram esta revisão.
+
+Para atualizar, copie os quatro arquivos da interface novamente para a pasta Web do QLC+ e recarregue a página. O HTML novo inclui versão nas referências a CSS/JS. Se o navegador continuar usando o HTML antigo, abra `/operadores.html?v=compacto2` no mesmo servidor. As capturas enviadas pelo operador também mostravam Sem conexão: a redução de escala não resolve desconexão; confira servidor e rede separadamente.
 
 ## Preparação resumida
 
