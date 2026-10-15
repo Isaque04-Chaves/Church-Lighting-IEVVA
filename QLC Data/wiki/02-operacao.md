@@ -19,4 +19,4 @@ Não há controles individuais de PAR nesta console. Uma cena de culto pode usar
 
 **Se os PARs estiverem apagados:** confira cor, TODOS OS PAR, GERAL e BLACKOUT.
 
-ÂMBAR inclui mais branco. RECEPCAO e o tom quente de PREGACAO também foram clareados. Cores mudam com fade de 1,6 segundos; PULSO SUAVE usa uma curva contínua de aproximadamente 3,37 segundos por ciclo.
+ÂMBAR usa pouco branco (20/255) para um tom mais quente. Os tons quentes de RECEPCAO e PREGACAO acompanham essa redução. Cores mudam com fade de 1,6 segundos; PULSO SUAVE usa uma curva contínua de aproximadamente 3,37 segundos por ciclo.

@@ -1,3 +1,5 @@
+> **Revisão posterior:** MOVEs removidos de todas as cenas e ritmos automáticos. Luz, brilho, pads e efeitos manuais juntos em MOVIMENTO. Sincronismos espelham somente Pan; Tilt igual. Âmbar W20, recepção W15 e pregação W6. Evidências: `evidencias/2026-10-14-diagnostico-moves/`. As notas anteriores abaixo são históricas.
+
 # Revisão vigente — mapas oficiais de 14/10/2026
 
 Perfis atualizados para PAR 10CH, estrobos 10CH, BEAMs 14CH e COBs 8CH; endereços físicos preservados. Fumaça conjunta corrigida: CH1 emissão, CH2 ventoinhas. Fade de cores 1,6 s; branco do âmbar reduzido para 53.

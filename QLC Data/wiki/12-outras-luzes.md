@@ -10,7 +10,7 @@
 | --- | --- |
 | COB | QUENTE, NEUTRO, FRIO e APAGAR |
 | ESTROBOS | 11 cores RGBW e APAGAR; confira os nomes na tela |
-| MOVES | ACENDER/APAGAR e barras de intensidade CH6; estrobo CH7 em MOVIMENTO |
+| MOVEs | Todos os controles ficam na aba MOVIMENTO |
 | FUMACA | VENTOINHAS e EJECAO conjuntas; PARAR FUMACA |
 
 Para as luzes, escolha a cor do grupo e ajuste as barras **01–04**. **GRUPO** ajusta o conjunto. Os ritmos aguardam liberação; **PARAR EFEITOS** encerra o ritmo.
@@ -19,6 +19,6 @@ Para as luzes, escolha a cor do grupo e ajuste as barras **01–04**. **GRUPO** 
 
 Confirme aquecimento, líquido e resposta no local. [Detalhes dos controles de fumaça](fumaca.md).
 
-**BEAMs:** CH7: 0 e 251–255 deixam luz contínua; 1–250 pisca. CH6 regula a intensidade e apaga em zero, conforme confirmação do operador. Direção e ajustes na página MOVIMENTO.
+**BEAMs:** CH7: 0 e 251–255 deixam luz contínua; 1–250 pisca. CH6 regula a intensidade e apaga em zero, conforme confirmação do operador. Luz, direção e ajustes ficam na página MOVIMENTO, independentes das cenas.
 
-**Cores:** fade de 1,6 segundos. Âmbar leva branco para um tom menos alaranjado. PULSO SUAVE tem curva contínua; VARREDURA e CAUDA usam rampas sem pausa. A aparência final depende dos equipamentos.
+**Cores:** fade de 1,6 segundos. Âmbar usa menos branco (20/255), mantendo um tom mais quente. PULSO SUAVE tem curva contínua; VARREDURA e CAUDA usam rampas sem pausa. A aparência final depende dos equipamentos.

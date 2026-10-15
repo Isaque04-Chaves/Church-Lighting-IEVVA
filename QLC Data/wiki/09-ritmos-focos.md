@@ -1,17 +1,16 @@
-# MOVIMENTO — posição e sincronismo
+# MOVIMENTO — controles manuais dos MOVEs
 
 [Guia dos operadores](../README.md)
 
 ![Tela MOVIMENTO da Virtual Console](imagens/console/movimento.png)
 
-1. Os dois eixos estão invertidos: subir o valor do joystick reduz Pan/Tilt DMX. Os BEAMs abrem com os 14 canais em zero; o ponto começa em 100%/100% para representar essa posição na direção invertida.
-2. **CENTRALIZAR** reposiciona o próprio joystick para o meio. **CENTRALIZAR OS QUATRO** faz isso em todos. Não é calibração do palco nem reset.
-3. Existem apenas três modos: **1/4**, **2/3** e **A 1/2 × B 3/4**. Os dois pares espelham Pan e mantêm Tilt igual. No terceiro, 1/2 se movem iguais, 3/4 se movem iguais, com Pan espelhado entre A e B; Tilt igual em todos.
-4. Cada modo primeiro centraliza os participantes. Depois qualquer pad participante pode comandar o grupo. **INDEPENDENTES / CONTROLE MANUAL** libera o movimento individual.
-5. Na console pelo navegador, digite posição e limites Pan/Tilt de **0 a 100%**, depois APLICAR. O mínimo não pode superar o máximo. O mesmo joystick nativo é atualizado; a saída também respeita limites dos seguidores.
+1. **ACENDER MOVES** liga os quatro e atualiza as barras. **BRILHO**, ao lado de cada pad, ajusta um aparelho; **BRILHO / TODOS** ajusta o conjunto. **APAGAR MOVES** apaga somente os quatro e mantém suas posições.
+2. **CONTROLE MANUAL** libera os pads. Os dois eixos estão invertidos: aumentar o joystick reduz o valor DMX. Na abertura, todos os canais dos MOVEs ficam em zero.
+3. **CENTRALIZAR** leva o próprio joystick ao meio, sem reset ou calibração do palco.
+4. **1/4** e **2/3** espelham somente Pan e mantêm Tilt igual. Em **A 1/2 × B 3/4**, cada par se move junto, com Pan espelhado entre A/B e Tilt igual nos quatro. Cada modo centraliza primeiro; qualquer pad participante comanda. **INDEPENDENTES** libera.
+5. Os nove ajustes CH5–13 incluem brilho CH6, estrobo CH7 e roda de cores CH8. O slider de cores foi mantido; ainda faltam os valores individuais da roda. CH14 reset não tem controle.
+6. Pelo navegador, digite posição e limites Pan/Tilt de **0 a 100%**, depois APLICAR.
 
-**BEAM 14CH:** nove ajustes CH5–13. CH6 é DIMMER, confirmado pelo operador. CH7: 0 e 251–255 deixam luz contínua; 1–250 pisca do lento ao rápido. Reset CH14 não tem controle.
+**Cenas e ritmos de culto não comandam os MOVEs.** GERAL e BLACKOUT são controles globais de intensidade. Instale o pacote completo com os sete perfis junto do QXW; os controles internos usam Loopback.
 
-**Focos:** continuam pendentes de medição. [Mapas oficiais](canais-oficiais.md) · [Ficha de focos](focos-moves.md).
-
-Instale QXW e os QXFs novos juntos; o Loopback interno deve estar disponível no QLC+. BLACKOUT não para motores. Os pontos seguidores mostram suas entradas, sem reposicionamento automático durante movimento sincronizado; centralização reposiciona os participantes.
+**Focos:** pendentes de medição. [Mapas oficiais](canais-oficiais.md) · [Ficha de focos](focos-moves.md).

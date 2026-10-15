@@ -141,7 +141,7 @@ function operatorReflow(vcData) {
         if (home) card.appendChild(operatorEl(home));
       });
       const actions = operatorContainer(pageEl, 'operator-move-actions');
-      children.filter(w => w.caption === 'CENTRALIZAR OS QUATRO' || w.caption.startsWith('CONTROLE MANUAL')).forEach(w => actions.appendChild(operatorEl(w)));
+      children.filter(w => w.caption === 'CENTRALIZAR OS QUATRO' || w.caption.startsWith('CONTROLE MANUAL') || w.caption === 'ACENDER MOVES' || w.caption === 'APAGAR MOVES').forEach(w => actions.appendChild(operatorEl(w)));
       const sync = children.find(w => w.caption === 'SINCRONIZAR MOVES');
       if (sync) { const el = operatorFrame(sync, 'operator-panel'); el.classList.add('operator-move-sync'); pageEl.appendChild(el); }
       const adjustments = children.find(w => w.caption === 'AJUSTES DOS MOVES');

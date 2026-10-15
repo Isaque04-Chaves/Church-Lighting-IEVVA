@@ -1,3 +1,5 @@
+> **MOVEs:** controles manuais de luz, intensidade e movimento juntos na tela MOVIMENTO. Cenas/ritmos não alteram os MOVEs; os grupos espelham somente Pan, com Tilt igual.
+
 > **Fades:** três botões na tela CULTO: Rápido 0,8 s, Padrão 1,6 s e Lento 3,2 s. Valem para as transições de cenas e cores em todas as abas; selecione antes de trocar a cor/cena.
 
 > **Versão atual:** mapas oficiais 10CH/14CH/8CH, fade 1,6 s e três sincronismos. Posição e limites dos BEAMs em campos de 0–100% na tela MOVIMENTO pelo navegador, ligados aos joysticks nativos. [Mapas vigentes](../wiki/canais-oficiais.md).

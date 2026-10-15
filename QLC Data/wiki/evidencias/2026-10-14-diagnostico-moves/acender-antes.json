@@ -1,0 +1,10 @@
+{
+  "physicalOutput": false,
+  "action": "ACENDER após zerar fader do grupo",
+  "dimmers": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

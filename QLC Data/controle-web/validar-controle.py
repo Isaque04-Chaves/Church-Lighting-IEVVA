@@ -31,7 +31,7 @@ with sync_playwright() as p:
             page.wait_for_function('operatorConnected() && !vcRoot.inert')
             page.wait_for_timeout(100)
             assert page.locator('.operator-par').count() == 1
-            assert page.locator('.operator-page .vc-slider:not([hidden])').count() == 29
+            assert page.locator('.operator-page .vc-slider:not([hidden])').count() == 28
             assert page.locator('.operator-par .vc-slider').count() == 1
             assert page.locator('.operator-move .vc-xypad').count() == 4
             assert page.locator('.operator-move-adjustments .vc-slider').count() == 9
@@ -158,8 +158,8 @@ with sync_playwright() as p:
         assert not safety.get_by_role('button', name='BLACKOUT', exact=True).evaluate('(el) => el.classList.contains("state-active")')
         safety.get_by_role('button', name='PARAR EFEITOS', exact=True).tap()
         page.evaluate('setSelectedPage(0)')
-        page.get_by_role('button', name='APAGAR LUZES', exact=True).tap()
-        report['checks'].append('BLACKOUT ativa/libera; PARAR EFEITOS e APAGAR LUZES enviam comandos')
+        page.get_by_role('button', name='APAGAR CULTO', exact=True).tap()
+        report['checks'].append('BLACKOUT ativa/libera; PARAR EFEITOS e APAGAR CULTO enviam comandos')
         assert not report['errors'], report['errors']
         report['success'] = True
         context.close()

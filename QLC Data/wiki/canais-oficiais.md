@@ -87,3 +87,7 @@ Configure os aparelhos nos modos 10CH/14CH/8CH acima, mantendo seus endereços. 
 Reset do BEAM CH14 (250–255 por 5 s) não tem controle na console. Automático/som CH13 permanece em zero ao abrir. Cores e gobos fixos possuem faixas gerais 0–127, mas não foram fornecidos os valores individuais por cor/padrão; não foram inventados presets de roda.
 
 Focos do palco continuam pendentes de medição. O joystick centraliza visualmente; isso não é calibração do palco nem reset mecânico. Limites e posições numéricos em 0–100% ficam na console pelo navegador, conectados ao mesmo joystick nativo. As direções dos dois eixos são invertidas: uma posição crescente no joystick reduz o DMX do eixo correspondente.
+
+## Operação manual dos MOVEs
+
+Todos os controles ficam em MOVIMENTO. Cenas e ritmos não atribuem valores aos quatro aparelhos. ACENDER/APAGAR e as cinco barras de brilho operam CH6; Pan é espelhado nos grupos, Tilt permanece igual. O slider CH8 foi mantido, sem cores nomeadas por falta das faixas individuais. GERAL/BLACKOUT são controles globais de intensidade. O controlador interno passou a 47 canais, com nova identidade para impedir reutilização do perfil antigo.

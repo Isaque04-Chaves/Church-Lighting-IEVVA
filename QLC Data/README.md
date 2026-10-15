@@ -8,6 +8,10 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 [Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).
 
+**MOVEs manuais:** luz, brilho, posição e efeitos ficam na aba MOVIMENTO. As cenas de culto/formatura e ritmos não alteram os aparelhos. GERAL e BLACKOUT são controles globais de intensidade.
+
+[Baixar o pacote completo — projeto e sete perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
+
 ## Para imprimir
 
 - [Guia ilustrado dos operadores — PDF A4](wiki/impressao/manual-voluntarios-ievva.pdf).

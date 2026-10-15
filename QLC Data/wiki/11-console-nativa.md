@@ -18,12 +18,12 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Mudar a cor dos 20 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
-| Operar MOVEs | CONTROLE MANUAL, pads e ajustes em MOVIMENTO |
+| Operar MOVEs | ACENDER/APAGAR, brilho, pads e ajustes em MOVIMENTO |
 | Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO; INDEPENDENTES libera |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |
 | Parar fumaça | PARAR FUMACA; ventoinhas na barra conjunta |
-| Apagar no encerramento | APAGAR LUZES |
+| Apagar no encerramento | APAGAR CULTO; APAGAR MOVES na aba MOVIMENTO |
 | Suspender a luz | BLACKOUT; ela pode voltar ao liberar |
 
 ## Algo não respondeu…

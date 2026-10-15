@@ -45,7 +45,7 @@ body { margin: 0; background: #111b25; font-family: system-ui, sans-serif; }
 .operator-page .operator-group-bar .vc-slider { height: 130px !important; }
 .operator-group-bar .slider-track { min-height: 60px !important; }
 .operator-page .operator-group-bar .vc-slider input.range-vertical { --slider-length: 60px !important; }
-.operator-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex: 1; }
+.operator-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; flex: 1; }
 .operator-panel { padding: 14px; border-radius: 10px; }
 .operator-panel > .vc-frame-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .operator-panel > .vc-frame-content > .vc-label { grid-column: 1 / -1; }
@@ -134,3 +134,12 @@ body { margin: 0; background: #111b25; font-family: system-ui, sans-serif; }
 .operator-moves .xypad-area { min-height: 180px; }
 .operator-move-adjustments .vc-slider { min-height: 230px; }
 .operator-move-sync .vc-frame-content { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+
+/* Luz e direção dos MOVEs juntos; controles globais do grupo na mesma tela. */
+.operator-move > .vc-frame-content { display:grid; grid-template-columns:minmax(0,1fr) 66px; }
+.operator-move > .vc-frame-content > .vc-label { grid-column:1 / -1; }
+.operator-move > .vc-frame-content > .vc-xypad { grid-column:1; }
+.operator-move > .vc-frame-content > .vc-slider { grid-column:2; min-height:230px; }
+.operator-move-actions { grid-template-columns:repeat(4,minmax(0,1fr)); }
+@media(max-width:1100px) { .operator-move-actions {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:700px) { .operator-move-actions {grid-template-columns:1fr;} }
