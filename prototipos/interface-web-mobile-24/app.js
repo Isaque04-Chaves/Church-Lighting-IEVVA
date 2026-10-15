@@ -41,4 +41,3 @@ document.querySelector('#off').addEventListener('click', () => {
   document.querySelectorAll('.scene').forEach(item => { delete item.dataset.last; });
   announce('apagar luzes e parar efeitos simulados. O nível geral foi preservado, como controle independente.');
 });
-
