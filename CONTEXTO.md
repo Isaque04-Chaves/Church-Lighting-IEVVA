@@ -1,3 +1,11 @@
+## Consolidação do repositório — 15/10/2026
+
+- `main` confirmada como branch principal remota. Antes da integração, o GitHub estava em `681bfab`, muito à frente da base local `0ea8ba4` usada nesta sessão.
+- Versão remota vigente preservada integralmente: projeto, perfis, pacote, controle web e integração Holyrics. O protótipo de 24 aparelhos desta sessão foi separado em `prototipos/interface-web-mobile-24/`, somente demonstração, sem opção de conexão na página. Seus registros/testes são históricos e não validam o projeto atual.
+- README principal identifica a versão oficial e o mapa de diretórios; CONTRIBUTING documenta desenvolvimento/verificação; índices de protótipos e fontes recebidas adicionados. Caminhos de operação e scripts existentes preservados.
+- Verificações desta integração: auditoria estática vigente aprovada (847 funções, 221 widgets, sete perfis, sintaxe de 94 scripts e pacote íntegro); links dos novos índices conferidos; demonstração histórica em Chromium em quatro larguras sem overflow ou erros JS e sem formulário de conexão. Não foi repetida a bateria do motor vigente, pois a integração altera somente documentação e protótipo separado.
+- Esta consolidação não muda cenas, equipamentos, canais ou configuração USB e não constitui liberação física.
+
 # Estado vigente — revisão de 15/10/2026 (UTC)
 
 A referência atual é QLC+ 5.2.2 e `QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw`. Esta seção substitui estados incompatíveis do histórico abaixo.

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101619"><title>IEVVA · Iluminação</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div><span class="brand">IEVVA</span><span class="sub">ILUMINAÇÃO</span></div><span class="badge">● Demonstração</span></header>
+<main>
+<div class="intro"><p class="eyebrow">CONTROLE DO CULTO</p><h1>A luz de cada momento.</h1><p>Escolha a cena combinada e ajuste o brilho aos poucos.</p></div>
+<aside id="mode-note">Protótipo histórico de 24 aparelhos. Somente demonstração; use o controle vigente em QLC Data/controle-web.</aside>
+<section aria-labelledby="momento"><div class="section-heading"><h2 id="momento">Momentos</h2><span>01 — 07</span></div><div id="scenes" class="scenes"></div><p class="hint">A cena reaplica as cores. O brilho e a direção dos moves permanecem.</p></section>
+<section class="level" aria-labelledby="brilho"><div class="section-heading"><div><p class="eyebrow">TODAS AS LUZES</p><h2 id="brilho">Brilho geral</h2></div><output id="percentage" for="brightness">100%</output></div><label for="brightness">Nível</label><input id="brightness" type="range" min="0" max="255" value="255"><div class="range-labels"><span>0% · apagado</span><span>100%</span></div></section>
+<section aria-labelledby="operacao"><h2 id="operacao">Durante a operação</h2><div class="actions"><button id="stop">Parar efeitos</button><button id="blackout" aria-pressed="false">Suspender luz · Blackout</button></div><p class="hint" id="blackout-note">Ao liberar o blackout, a luz pode voltar. Ele não para motores.</p><button id="off" class="danger">Apagar luzes</button></section>
+<p id="feedback" role="status" aria-live="polite">Pronto para experimentar. Nenhuma cena selecionada.</p>
+<details><summary>Outras páginas e liberação</summary><p>PAR LED, OUTRAS LUZES e MOVIMENTO serão implementadas nas próximas etapas. Ritmos aguardam liberação técnica; focos aguardam calibração física.</p></details>
+</main><footer>IEVVA · Console mobile <span>Protótipo / CULTO</span></footer><script src="app.js"></script>
+</body></html>
