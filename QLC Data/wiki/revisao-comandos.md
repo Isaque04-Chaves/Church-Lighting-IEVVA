@@ -1,3 +1,5 @@
+> **Atualização posterior:** a Virtual Console nativa também exibe PAN ENVIADO / TILT ENVIADO (0–100%) abaixo de cada pad. Leituras dos comandos DMX de 16 bits, arredondadas para porcentagem inteira e sem atuação nos aparelhos. Os campos editáveis permanecem no navegador. [Evidências](evidencias/2026-10-15-percentuais-nativos/README.md). Contagem atual: 855 funções e 233 widgets; a revisão abaixo descreve a varredura anterior.
+
 # Revisão dos comandos e pendências — 15/10/2026
 
 Referência: **QLC+ 5.2.2**, projeto `infraestrutura-iluminacao-igreja-univ1.qxw`, quatro telas e mapas oficiais. Esta página descreve o estado vigente; resultados de revisões anteriores estão nas respectivas pastas de evidências e no histórico Git.

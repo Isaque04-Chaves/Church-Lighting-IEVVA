@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "baseline": "681bfab",
+  "physicalOutput": false,
+  "physicalPatchProfilesUSBAnd2DUnchanged": true,
+  "oldFunctionChangesOnly": [
+    643
+  ],
+  "newMarkerFunctions": [
+    847,
+    848,
+    849,
+    850,
+    851,
+    852,
+    853,
+    854
+  ],
+  "sourceSHA256": "257548597ccaefb8dc6c9058e13bc302cd29a2e53edafe70e78176d47b6f607d",
+  "testSHA256": "0b790313c3e911eae6344fcd63b6f8b20d071945804f7602c94f5c7ec7bb9943",
+  "nativeScreenshotSHA256": "f8e320699a85d94008e23d9b94f5f19814386c98c61d50e38d8929ba2543d871",
+  "capture": [
+    1680,
+    1050
+  ],
+  "canvas": [
+    1540,
+    850
+  ]
+}

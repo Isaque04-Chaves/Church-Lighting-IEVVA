@@ -52,7 +52,7 @@ code { font: 9pt/1.4 "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
 .quick h1 { font-size: 21pt; margin-bottom: 4mm; }
 .quick h2 { font-size: 11.5pt; margin: 4mm 0 2mm; }
 .quick table { font-size: 9pt; margin: 2mm 0 3mm; }
-.quick td, .quick th { padding: 1.6mm 2mm; }
+.quick td, .quick th { padding: 1.3mm 2mm; }
 @media print {
  body { max-width: none; margin: 0; padding: 0; }
  .chapter { break-before: page; }

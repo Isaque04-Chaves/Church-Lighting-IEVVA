@@ -11,6 +11,8 @@
 5. Os nove ajustes CH5–13 incluem brilho CH6, estrobo CH7 e roda de cores CH8. O slider de cores foi mantido; ainda faltam os valores individuais da roda. CH14 reset não tem controle.
 6. Pelo navegador, digite posição e limites Pan/Tilt de **0 a 100%**, depois APLICAR.
 
+**PAN ENVIADO / TILT ENVIADO**: leitura de **0–100%** abaixo dos pads, inclusive dos seguidores. Centralizar mostra 50%/50%. Não são ângulos físicos.
+
 **Cenas e ritmos de culto não comandam os MOVEs.** GERAL e BLACKOUT são controles globais de intensidade. Instale o pacote completo com os sete perfis junto do QXW; os controles internos usam Loopback.
 
 **Focos:** pendentes de medição. [Mapas oficiais](canais-oficiais.md) · [Ficha de focos](focos-moves.md).

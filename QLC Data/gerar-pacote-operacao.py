@@ -32,6 +32,7 @@ def gerar():
 6. O Universo 3 utiliza somente Loopback interno (entrada e saída, linha 0). A saída USB física fica no Universo 1, com a configuração anterior.
 
 Se o pad se mover sem mudar o Pan/Tilt no Monitor DMX, confira os perfis locais e CONTROLE MANUAL. Se os valores mudarem no Monitor DMX mas o aparelho não responder, confira modo, endereço e recepção DMX no equipamento.
+PAN ENVIADO / TILT ENVIADO mostram a posição DMX em 0–100% abaixo de cada pad, inclusive dos seguidores. São leituras arredondadas, sem comando de posição e sem medir graus físicos. Campos para digitar posições/limites permanecem no navegador.
 O slider de cores permanece manual; as cores individuais da roda ainda não foram identificadas.
 GERAL e BLACKOUT continuam controles globais de intensidade, independentes das cenas.
 '''.encode('utf-8')

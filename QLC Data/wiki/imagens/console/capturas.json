@@ -17,11 +17,22 @@
   "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
     "culto.png": "88876a4d512b1c825521574efca67a26d97f53e3c3eef22fceb5f0f37b403976",
-    "movimento.png": "216e5fa2a692f43ef86a35786b5b76cf34dcc93ba8c7baad764bfabeb3237a80",
+    "movimento.png": "f8e320699a85d94008e23d9b94f5f19814386c98c61d50e38d8929ba2543d871",
     "outras-luzes.png": "63ac8ce8c7f49004c098c24140383f246598239e1a1baa24a25ac7133af0dd01",
     "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609"
   },
   "image_processing": "captura direta da janela, sem redesenho/anotações",
   "at": "2026-10-15T01:52:56.719850+00:00",
-  "functional_test": "evidencias/2026-10-14-diagnostico-moves/ — 25 verificações de independência, 16 layouts e 8 ações de luz na web"
+  "functional_test": "evidencias/2026-10-14-diagnostico-moves/ — 25 verificações de independência, 16 layouts e 8 ações de luz na web",
+  "screen_updates": {
+    "movimento.png": {
+      "at": "2026-10-15T20:17:37.071483+00:00",
+      "source_sha256": "257548597ccaefb8dc6c9058e13bc302cd29a2e53edafe70e78176d47b6f607d",
+      "test_copy_sha256": "0b790313c3e911eae6344fcd63b6f8b20d071945804f7602c94f5c7ec7bb9943",
+      "physicalOutput": false,
+      "internalIO": "Somente Loopback no Universo 3",
+      "functional_test": "evidencias/2026-10-15-percentuais-nativos/ — 18 verificações de leitura, 24 de MOVEs/fades e 16 layouts"
+    }
+  },
+  "provenance_note": "Campos globais referem-se ao lote inicial. screen_updates registra a origem das imagens atualizadas posteriormente; as demais não foram recapturadas."
 }

@@ -1,0 +1,55 @@
+{
+  "at": "2026-10-15T20:15:02.530Z",
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "testSHA256": "0b790313c3e911eae6344fcd63b6f8b20d071945804f7602c94f5c7ec7bb9943",
+  "checks": [
+    "MOVE 1: pad invertido de 16 bits e centro no próprio joystick",
+    "MOVE 2: pad invertido de 16 bits e centro no próprio joystick",
+    "MOVE 3: pad invertido de 16 bits e centro no próprio joystick",
+    "MOVE 4: pad invertido de 16 bits e centro no próprio joystick",
+    "Sincronismo 638: pad 1 comanda; somente Pan espelhado em dois Tilts",
+    "Sincronismo 638: pad 4 comanda; somente Pan espelhado em dois Tilts",
+    "Sincronismo 639: pad 2 comanda; somente Pan espelhado em dois Tilts",
+    "Sincronismo 639: pad 3 comanda; somente Pan espelhado em dois Tilts",
+    "Sincronismo 640: pad 1 comanda; somente Pan espelhado em dois Tilts",
+    "Sincronismo 640: pad 2 comanda; somente Pan espelhado em dois Tilts",
+    "Sincronismo 640: pad 3 comanda; somente Pan espelhado em dois Tilts",
+    "Sincronismo 640: pad 4 comanda; somente Pan espelhado em dois Tilts",
+    "Limite interno de Pan aplicado pelo roteador e restaurado",
+    "Ajuste manual CH5: 77, 255 e zero nos quatro MOVEs",
+    "Ajuste manual CH6: 77, 255 e zero nos quatro MOVEs",
+    "Ajuste manual CH7: 77, 255 e zero nos quatro MOVEs",
+    "Ajuste manual CH8: 77, 255 e zero nos quatro MOVEs",
+    "Ajuste manual CH9: 77, 255 e zero nos quatro MOVEs",
+    "Ajuste manual CH10: 77, 255 e zero nos quatro MOVEs",
+    "Ajuste manual CH11: 77, 255 e zero nos quatro MOVEs",
+    "Ajuste manual CH12: 77, 255 e zero nos quatro MOVEs",
+    "Ajuste manual CH13: 77, 255 e zero nos quatro MOVEs",
+    "ACENDER/APAGAR repetidos sincronizam CH6 e as cinco barras",
+    "Rápido, padrão, lento e retorno ao padrão medidos no canal de cor"
+  ],
+  "fades": [
+    {
+      "expected_ms": 800,
+      "observed_ms": 830,
+      "threshold": 250
+    },
+    {
+      "expected_ms": 1600,
+      "observed_ms": 1605,
+      "threshold": 250
+    },
+    {
+      "expected_ms": 3200,
+      "observed_ms": 3176,
+      "threshold": 250
+    },
+    {
+      "expected_ms": 1600,
+      "observed_ms": 1616,
+      "threshold": 250
+    }
+  ],
+  "success": true
+}

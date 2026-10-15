@@ -69,3 +69,11 @@ python "QLC Data/verificacao/validar-reconexao-web.py" --workspace integracoes/h
 São 16 layouts, toque/conexão e uma regressão de reconexão com carregamento atrasado, projeto antigo incompatível, campos numéricos e centro do joystick. Rode sequencialmente: a seleção de página é compartilhada com a console do QLC+.
 
 [Resultados da revisão de 15/10/2026](../wiki/evidencias/2026-10-15-revisao-geral/README.md) · [Pendências físicas](../wiki/revisao-comandos.md).
+
+## Percentuais na console nativa
+
+```text
+node "QLC Data/verificacao/validar-percentuais-nativos.cjs" integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw 18776 /CAMINHO/percentuais.json
+```
+
+Confere leitura 0/50/100%, os três sincronismos por todos os pads participantes, recuperação e ausência de alterações físicas ao mexer nos indicadores. Usa exclusivamente uma cópia sem saída física.

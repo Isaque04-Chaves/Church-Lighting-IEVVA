@@ -1,6 +1,6 @@
 {
-  "functions": 847,
-  "widgets": 221,
+  "functions": 855,
+  "widgets": 233,
   "sources": {
     "0": [
       0,
@@ -2529,5 +2529,23 @@
     "mirror_tilt": false,
     "group_tilt": "same values",
     "brightness_input_channel": 46
+  },
+  "position_monitors": {
+    "10": {
+      "pan": 701,
+      "tilt": 702
+    },
+    "11": {
+      "pan": 704,
+      "tilt": 705
+    },
+    "22": {
+      "pan": 707,
+      "tilt": 708
+    },
+    "23": {
+      "pan": 710,
+      "tilt": 711
+    }
   }
 }

@@ -111,6 +111,16 @@ def audit(schema=None):
         require(not functions[id].findall('q:FixtureVal', ns), 'Foco pendente contém posições')
     checks.append('Vínculos de botões, sliders, ajustes e seis focos vazios')
 
+    readouts = [w for w in widgets if w.get('Caption') in ['PAN ENVIADO', 'TILT ENVIADO']]
+    require(len(readouts) == 8, 'Faltam indicadores nativos Pan/Tilt')
+    for widget in readouts:
+        require(not widget.findall('.//q:Channel', ns) and not widget.findall('q:Input', ns), 'Indicador ligado a canais DMX')
+        require(widget.find('q:SliderMode', ns).get('ValueDisplayStyle') == 'Percentage', 'Indicador fora de porcentagem')
+        target = int(widget.find('q:Adjust', ns).get('Function'))
+        require(847 <= target <= 854 and functions[target].get('Type') == 'Script', 'Marcador de leitura inválido')
+        require('setFixture' not in scripts[target] and 'startFunction' not in scripts[target], 'Marcador de leitura atua em equipamentos')
+    checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
+
     metadata = json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())
     require(metadata['widgets'] == len(widgets) and metadata['functions'] == len(functions), 'Contagem da auditoria desatualizada')
     for key in ['cues', 'formatura', 'effects', 'group_commands']:

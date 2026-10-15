@@ -149,6 +149,12 @@ function operatorReflow(vcData) {
       const moves = operatorContainer(pageEl, 'operator-moves', 'Direção dos moves');
       children.filter(w => w.type === 'Frame' && w.caption.startsWith('MOVE ')).forEach((w, i) => {
         const card = operatorFrame(w, 'operator-move'); moves.appendChild(card);
+        // Os campos web já exibem percentuais; este quadro é a leitura da mesa nativa.
+        const readout = w.children.find(child => child.type === 'Frame' && child.caption === 'POSICAO ENVIADA');
+        if (readout) {
+          operatorEl(readout).hidden = true;
+          readout.children.forEach(child => { const el = operatorEl(child); if (el) el.hidden = true; });
+        }
         const pad = w.children.find(child => (child.type === 'XY Pad' || child.type === 'XYPad'));
         if (pad) installMoveNumbers(pad, card, i);
         const home = children.find(c => c.caption === `CENTRALIZAR ${String(i + 1).padStart(2, '0')}`);
