@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "FADE RAPIDO / 0,8s",
+    "FADE PADRAO / 1,6s",
+    "FADE LENTO / 3,2s",
+    "FADE PADRAO / 1,6s"
+  ]
+}

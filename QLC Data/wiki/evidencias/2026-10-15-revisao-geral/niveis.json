@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-15T02:29:40.615Z",
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "measurement": "complete ArtDMX frames; 127.0.0.1 → 127.0.0.2 only",
+  "sourceSHA256": "6b7bbf9015bb8ee95162a2152b24908a39a7558ecb800b1b64d872ae8226809e",
+  "testSHA256": "e7d4ae443031e12a62cc9797e70996adad58fd2eb788d4f609cf3f41dac5124e",
+  "checks": [
+    "COB: quatro níveis individuais em zero e 173 sem afetar os demais",
+    "ESTROBOS: quatro níveis individuais em zero e 173 sem afetar os demais",
+    "PAR: nível coletivo em 128 e retorno a 255",
+    "COB: nível coletivo em 128 e retorno a 255",
+    "ESTROBOS: nível coletivo em 128 e retorno a 255",
+    "GERAL: 128, zero e recuperação; Pan/Tilt preservados",
+    "BLACKOUT apaga intensidades, preserva direção e recupera os valores ao liberar"
+  ],
+  "frames": 635,
+  "checkedFrames": 0,
+  "success": true
+}

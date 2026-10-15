@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Slider 502 controla CH5 dos quatro BEAMs",
+    "Slider 503 controla CH6 dos quatro BEAMs",
+    "Slider 504 controla CH7 dos quatro BEAMs",
+    "Slider 505 controla CH8 dos quatro BEAMs",
+    "Slider 506 controla CH9 dos quatro BEAMs",
+    "Slider 507 controla CH10 dos quatro BEAMs",
+    "Slider 508 controla CH11 dos quatro BEAMs",
+    "Slider 509 controla CH12 dos quatro BEAMs",
+    "Slider 510 controla CH13 dos quatro BEAMs",
+    "CH7=1 em faixa de estrobo, sem alterar CH6",
+    "APAGAR preserva CH7, que não é um canal de apagamento",
+    "Mudança posterior do fader retoma comando de CH7",
+    "APAGAR LUZES zera dimmer CH6 e não usa CH7 para apagar"
+  ],
+  "sourceSHA256": "95144d8105eb164e5f03af807db7f615d548a57775d361e530573632f07cb20f",
+  "engine": "QLC+ 5.2.2"
+}

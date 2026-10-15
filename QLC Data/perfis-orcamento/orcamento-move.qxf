@@ -1,97 +1,95 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE FixtureDefinition>
 <FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
   <Creator>
     <Name>Q Light Controller Plus</Name>
     <Version>5.2.2</Version>
-    <Author>Projeto Igreja - fontes locais 2026-10-03</Author>
+    <Author>IEVVA - manual oficial fornecido pelo operador em 14/10/2026; fumaça conforme teste relatado</Author>
   </Creator>
   <Manufacturer>IEVV - perfil local</Manufacturer>
-  <Model>MOV 230W</Model>
+  <Model>BEAM 230W - oficial 14CH</Model>
   <Type>Moving Head</Type>
-  <Channel Name="Roda de cores">
-    <Group Byte="0">Colour</Group>
-    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
-  </Channel>
-  <Channel Name="Shutter e strobo">
-    <Group Byte="0">Shutter</Group>
-    <Capability Min="0" Max="0">Fechado - perfil FreeStyler</Capability>
-    <Capability Min="1" Max="254">Faixas intermediarias nao documentadas</Capability>
-    <Capability Min="255" Max="255">Aberto - perfil FreeStyler</Capability>
-  </Channel>
-  <Channel Name="Intensidade">
-    <Group Byte="0">Intensity</Group>
-    <Capability Min="0" Max="255">0 a 100%</Capability>
-  </Channel>
-  <Channel Name="Gobos">
-    <Group Byte="0">Gobo</Group>
-    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
-  </Channel>
-  <Channel Name="Prisma">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
-  </Channel>
-  <Channel Name="Rotacao prisma">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
-  </Channel>
-  <Channel Name="Efeito e macro">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
-  </Channel>
-  <Channel Name="Foco">
-    <Group Byte="0">Beam</Group>
-    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
-  </Channel>
   <Channel Name="Pan">
     <Group Byte="0">Pan</Group>
-    <Capability Min="0" Max="255">0 a 100%</Capability>
+    <Capability Min="0" Max="255">Controle 0–255</Capability>
   </Channel>
   <Channel Name="Pan fino">
     <Group Byte="1">Pan</Group>
-    <Capability Min="0" Max="255">0 a 100%</Capability>
+    <Capability Min="0" Max="255">Controle 0–255</Capability>
   </Channel>
   <Channel Name="Tilt">
     <Group Byte="0">Tilt</Group>
-    <Capability Min="0" Max="255">0 a 100%</Capability>
+    <Capability Min="0" Max="255">Controle 0–255</Capability>
   </Channel>
   <Channel Name="Tilt fino">
     <Group Byte="1">Tilt</Group>
-    <Capability Min="0" Max="255">0 a 100%</Capability>
+    <Capability Min="0" Max="255">Controle 0–255</Capability>
   </Channel>
-  <Channel Name="Velocidade movimento">
+  <Channel Name="Velocidade Pan Tilt">
     <Group Byte="0">Speed</Group>
-    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+    <Capability Min="0" Max="255">Controle 0–255</Capability>
   </Channel>
-  <Channel Name="Lampada e reset">
+  <Channel Name="Dimmer">
+    <Group Byte="0">Intensity</Group>
+    <Capability Min="0" Max="255">0 apagado; 255 intensidade máxima</Capability>
+  </Channel>
+  <Channel Name="Estrobo">
+    <Group Byte="0">Shutter</Group>
+    <Capability Min="0" Max="0">Luz contínua / shutter aberto</Capability><Capability Min="1" Max="250">Estrobo do lento ao rápido</Capability><Capability Min="251" Max="255">Luz contínua / shutter aberto 100%</Capability></Channel>
+  <Channel Name="Roda de cores">
+    <Group Byte="0">Colour</Group>
+    <Capability Min="0" Max="127">Cores fixas; valores por cor não informados</Capability>
+    <Capability Min="128" Max="191">Rotação rápido ao lento</Capability>
+    <Capability Min="192" Max="255">Rotação inversa lento ao rápido</Capability>
+  </Channel>
+  <Channel Name="Gobos">
+    <Group Byte="0">Gobo</Group>
+    <Capability Min="0" Max="127">Padrões fixos; valores por padrão não informados</Capability>
+    <Capability Min="128" Max="191">Rotação progressiva rápido ao lento</Capability>
+    <Capability Min="192" Max="255">Rotação inversa lento ao rápido</Capability>
+  </Channel>
+  <Channel Name="Prisma e rotação">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="7">Desligado</Capability>
+    <Capability Min="8" Max="127">Prisma ativado</Capability>
+    <Capability Min="128" Max="255">Rotação com velocidade crescente</Capability>
+  </Channel>
+  <Channel Name="Foco">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="255">Controle 0–255</Capability>
+  </Channel>
+  <Channel Name="Luz uniforme e colorido">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="7">Desligado</Capability>
+    <Capability Min="8" Max="127">Homogeneização</Capability>
+    <Capability Min="128" Max="255">Efeito colorido</Capability>
+  </Channel>
+  <Channel Name="Modo automático">
+    <Group Byte="0">Effect</Group>
+    <Capability Min="0" Max="9">Outros efeitos dos canais</Capability>
+    <Capability Min="10" Max="104">Automático rápido</Capability>
+    <Capability Min="105" Max="255">Ativado por som</Capability>
+  </Channel>
+  <Channel Name="Reset">
     <Group Byte="0">Maintenance</Group>
-    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
+    <Capability Min="0" Max="249">Sem reset</Capability>
+    <Capability Min="250" Max="255">Reset após 5 segundos; sem controle na console</Capability>
   </Channel>
-  <Channel Name="CH15 - nao documentado">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
-  </Channel>
-  <Channel Name="CH16 - nao documentado">
-    <Group Byte="0">Effect</Group>
-    <Capability Min="0" Max="255">Valores 0-255; consultar fontes e validar faixas</Capability>
-  </Channel>
-  <Mode Name="16 canais">
-    <Channel Number="0">Roda de cores</Channel>
-    <Channel Number="1">Shutter e strobo</Channel>
-    <Channel Number="2">Intensidade</Channel>
-    <Channel Number="3">Gobos</Channel>
-    <Channel Number="4">Prisma</Channel>
-    <Channel Number="5">Rotacao prisma</Channel>
-    <Channel Number="6">Efeito e macro</Channel>
-    <Channel Number="7">Foco</Channel>
-    <Channel Number="8">Pan</Channel>
-    <Channel Number="9">Pan fino</Channel>
-    <Channel Number="10">Tilt</Channel>
-    <Channel Number="11">Tilt fino</Channel>
-    <Channel Number="12">Velocidade movimento</Channel>
-    <Channel Number="13">Lampada e reset</Channel>
-    <Channel Number="14">CH15 - nao documentado</Channel>
-    <Channel Number="15">CH16 - nao documentado</Channel>
+  <Mode Name="14 canais">
+    <Channel Number="0">Pan</Channel>
+    <Channel Number="1">Pan fino</Channel>
+    <Channel Number="2">Tilt</Channel>
+    <Channel Number="3">Tilt fino</Channel>
+    <Channel Number="4">Velocidade Pan Tilt</Channel>
+    <Channel Number="5">Dimmer</Channel>
+    <Channel Number="6">Estrobo</Channel>
+    <Channel Number="7">Roda de cores</Channel>
+    <Channel Number="8">Gobos</Channel>
+    <Channel Number="9">Prisma e rotação</Channel>
+    <Channel Number="10">Foco</Channel>
+    <Channel Number="11">Luz uniforme e colorido</Channel>
+    <Channel Number="12">Modo automático</Channel>
+    <Channel Number="13">Reset</Channel>
     <Head>
       <Channel>0</Channel>
       <Channel>1</Channel>
@@ -107,9 +105,6 @@
       <Channel>11</Channel>
       <Channel>12</Channel>
       <Channel>13</Channel>
-      <Channel>14</Channel>
-      <Channel>15</Channel>
     </Head>
   </Mode>
 </FixtureDefinition>
-

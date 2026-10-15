@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "checks": {
+    "patch_preservado": true,
+    "USB_preservado": true,
+    "funcoes_preservadas_exceto_roteador": true
+  }
+}

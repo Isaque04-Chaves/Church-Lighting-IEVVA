@@ -1,21 +1,27 @@
 {
   "engine": "QLC+ 5.2.2",
   "Qt": "6.8.2",
-  "interface": "nativa, modo de operação/kiosk",
   "platform": "Linux",
+  "interface": "Virtual Console nativa, modo kiosk",
   "capture_size": [
-    1212,
-    724
+    1680,
+    1050
   ],
-  "source_sha256": "085dbe81fac9a5351ebf110939cb5de249c9e3ecf50e0ec5c8042e6811faa2c7",
-  "test_copy_sha256": "c745d2b837ab834236e5517b0bb4017b8b2f9f6d7848b3dbfd25bff72a43ae27",
+  "console_canvas": [
+    1540,
+    850
+  ],
+  "source_sha256": "bcabb50fb698b6c36c6636655822cf26910771ba4aa620185c421dc4f818a2ae",
+  "test_copy_sha256": "238e69a60cd7826e9c4807b30467d059f5c81e3ffe6987537b0150e4eaf4e940",
   "physicalOutput": false,
+  "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
-    "par-led.png": "7d653d7d069ed540eeefd3760ca3d6308e9aa7f202f232fd9fa8d4d4d9115a06",
-    "outras-luzes.png": "091386aadd7f26f10a5eec3220fb3b316f6a8f4eda05bbf3d29ed8b0fb7f5de3",
-    "movimento.png": "e80bc1cbe8c389242ddfa1f26419e21e6ca49668a49c359727667ea74c811d11",
-    "culto.png": "dfd9ca5482b132bb4dcc3693f77648510b89c767d12995fc8b725ca66700d874"
+    "culto.png": "88876a4d512b1c825521574efca67a26d97f53e3c3eef22fceb5f0f37b403976",
+    "movimento.png": "216e5fa2a692f43ef86a35786b5b76cf34dcc93ba8c7baad764bfabeb3237a80",
+    "outras-luzes.png": "63ac8ce8c7f49004c098c24140383f246598239e1a1baa24a25ac7133af0dd01",
+    "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609"
   },
-  "image_processing": "captura direta da região da janela; sem redesenho ou anotações",
-  "functional_test": "não executado nesta revisão; captura visual somente"
+  "image_processing": "captura direta da janela, sem redesenho/anotações",
+  "at": "2026-10-15T01:52:56.719850+00:00",
+  "functional_test": "evidencias/2026-10-14-diagnostico-moves/ — 25 verificações de independência, 16 layouts e 8 ações de luz na web"
 }

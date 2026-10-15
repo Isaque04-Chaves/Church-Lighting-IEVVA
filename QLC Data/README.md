@@ -1,8 +1,16 @@
 # Guia dos operadores da mesa — IEVVA
 
-**QLC+ 5.2.2 · Arquivo: infraestrutura-24-aparelhos-centralizado.qxw**
+**QLC+ 5.2.2 · Arquivo: infraestrutura-iluminacao-igreja-univ1.qxw**
 
-Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
+**MAPAS OFICIAIS VIGENTES:** [PAR 10CH · ESTROBO 10CH · BEAM 14CH · COB 8CH](wiki/canais-oficiais.md). BEAMs: CH6 dimmer confirmado pelo operador; CH7=0/251–255 contínua, 1–250 estrobo.
+
+Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
+
+[Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).
+
+**MOVEs manuais:** luz, brilho, posição e efeitos ficam na aba MOVIMENTO. As cenas de culto/formatura e ritmos não alteram os aparelhos. GERAL e BLACKOUT são controles globais de intensidade.
+
+[Baixar o pacote completo — projeto e sete perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
 
 ## Para imprimir
 
@@ -10,21 +18,35 @@ Escolha a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Est
 - [Consulta rápida da mesa — uma folha A4](wiki/impressao/consulta-rapida-ievva.pdf).
 - [Guia ilustrado no navegador](wiki/impressao/manual-voluntarios-ievva.html).
 
+[Operar as duas cenas da formatura — azul e vermelho](wiki/formatura.md).
+
 ## Ler por tela
 
 1. [Antes de começar](wiki/01-preparacao.md).
 2. [CULTO: cenas e brilho geral](wiki/05-operacao-culto.md).
-3. [PAR LED: uma luz por vez](wiki/02-operacao.md).
+3. [PAR LED: todos juntos](wiki/02-operacao.md).
 4. [OUTRAS LUZES: ajustar por grupo](wiki/12-outras-luzes.md).
-5. [MOVIMENTO: direção dos moves](wiki/09-ritmos-focos.md).
+5. [MOVIMENTO: direção e ajustes dos moves](wiki/09-ritmos-focos.md).
 6. [Consulta rápida](wiki/11-console-nativa.md).
 
-**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. Use movimento somente nos aparelhos instalados e liberados para operação.
+[Controle pelo celular — preparação e operação](controle-web/README.md).
+
+[Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: duas barras conjuntas de ventoinhas e ejeção contínua, com PARAR FUMACA.
+
+Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
+
+**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
 
 Os valores mostrados nos prints são exemplos, não níveis recomendados para o culto. Os prints foram capturados no QLC+ nativo, em uma cópia sem saída para os aparelhos.
+
+[Revisão dos comandos e pendências](wiki/revisao-comandos.md) · [Verificações técnicas atuais](verificacao/README.md)
 
 [Praticar com o responsável](wiki/08-console-avancada.md)
 
 ---
 
 [Referência do responsável técnico](wiki/tecnico/README.md) · [Histórico](wiki/historico/README.md)
+
+**MOVEs:** mantenha [o perfil oficial 14CH](IEVV---perfil-local-BEAM-230W---oficial-14CH.qxf) na mesma pasta do projeto. Feche e reabra o QLC+ após atualizar os arquivos. Essa identificação evita reutilizar o perfil antigo sem Pan/Tilt.
+
+[MOVEs: sincronização e ficha dos seis focos pendentes](wiki/focos-moves.md). Atualize também [o perfil interno dos pads](IEVV---perfil-local-PAD-VIRTUAL-PAN-TILT.qxf), mantendo os QXFs fornecidos junto do projeto.

@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-13T21:45:11.995Z",
+  "physicalOutput": false,
+  "holyricsRuntime": false,
+  "engine": "QLC+ 5.2.2 Linux",
+  "status": "passed",
+  "stages": [
+    {
+      "momento": "RECEPÇÃO",
+      "cena": "RECEPCAO",
+      "result": "passed"
+    },
+    {
+      "momento": "LOUVOR",
+      "cena": "LOUVOR",
+      "result": "passed"
+    },
+    {
+      "momento": "ORAÇÃO",
+      "cena": "ORACAO",
+      "result": "passed"
+    },
+    {
+      "momento": "PREGAÇÃO",
+      "cena": "PREGACAO",
+      "result": "passed"
+    },
+    {
+      "momento": "AVISOS",
+      "cena": "AVISOS",
+      "result": "passed"
+    },
+    {
+      "momento": "ENCERRAMENTO",
+      "cena": "ENCERRAMENTO",
+      "result": "passed"
+    }
+  ],
+  "manualOverride": "passed",
+  "explicitResume": "passed"
+}

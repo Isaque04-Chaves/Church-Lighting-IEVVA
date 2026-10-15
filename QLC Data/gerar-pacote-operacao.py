@@ -1,0 +1,50 @@
+"""Empacota o projeto vigente com todos os perfis locais necessários ao QLC+."""
+from pathlib import Path
+from lxml import etree as E
+import hashlib,json,zipfile
+BASE=Path(__file__).resolve().parent
+
+def gerar():
+    project=BASE/'infraestrutura-iluminacao-igreja-univ1.qxw'
+    files={project.name:project.read_bytes()}
+    models={}
+    for profile in sorted((BASE/'perfis-orcamento').glob('*.qxf')):
+        root=E.parse(str(profile)).getroot();ns={'q':root.nsmap[None]}
+        manufacturer=root.findtext('q:Manufacturer',namespaces=ns);model=root.findtext('q:Model',namespaces=ns)
+        name=(manufacturer+'-'+model).replace(' ','-')+'.qxf'
+        if name in files:
+            raise ValueError('Perfil duplicado no pacote: '+name)
+        files[name]=profile.read_bytes()
+        models[manufacturer,model]={mode.get('Name'):len(mode.findall('q:Channel',ns)) for mode in root.findall('q:Mode',ns)}
+    root=E.parse(str(project)).getroot();ns={'q':root.nsmap[None]}
+    for fixture in root.findall('q:Engine/q:Fixture',ns):
+        key=tuple(fixture.findtext('q:'+tag,namespaces=ns) for tag in ['Manufacturer','Model'])
+        mode=fixture.findtext('q:Mode',namespaces=ns)
+        if models.get(key,{}).get(mode)!=int(fixture.findtext('q:Channels',namespaces=ns)):
+            raise ValueError('Perfil/modo incompatível no pacote: '+str(key)+' / '+str(mode))
+    files['LEIA-ME.txt']='''IEVVA — QLC+ 5.2.2
+
+1. Feche o QLC+, extraia TODOS os arquivos deste ZIP para uma pasta e abra o QXW dessa pasta. Não abra dentro do ZIP e mantenha os sete QXFs junto do projeto.
+2. Use modo de operação. Os MOVEs são manuais e abrem apagados, com seus canais em zero.
+3. Na aba MOVIMENTO: ACENDER MOVES liga os quatro e atualiza as barras; BRILHO ajusta cada um, BRILHO / TODOS ajusta o grupo. APAGAR MOVES apaga somente os quatro, sem alterar a posição.
+4. CONTROLE MANUAL libera os pads. Os grupos 1/4, 2/3 e A 1/2 x B 3/4 centralizam primeiro; espelham apenas Pan e mantêm Tilt igual. As cenas de culto e os ritmos não comandam MOVEs.
+5. Endereços preservados: MOVE 01 A201; MOVE 02 A221; MOVE 03 A241; MOVE 04 A261. Modo do projeto: 14CH. CH6 dimmer; CH7=0/251–255 contínua, 1–250 estrobo. Reset CH14 sem controle. Conferir modo/endereço no aparelho.
+6. O Universo 3 utiliza somente Loopback interno (entrada e saída, linha 0). A saída USB física fica no Universo 1, com a configuração anterior.
+
+Se o pad se mover sem mudar o Pan/Tilt no Monitor DMX, confira os perfis locais e CONTROLE MANUAL. Se os valores mudarem no Monitor DMX mas o aparelho não responder, confira modo, endereço e recepção DMX no equipamento.
+O slider de cores permanece manual; as cores individuais da roda ainda não foram identificadas.
+GERAL e BLACKOUT continuam controles globais de intensidade, independentes das cenas.
+'''.encode('utf-8')
+    files['manifesto.json']=(json.dumps({name:hashlib.sha256(data).hexdigest() for name,data in files.items()},ensure_ascii=False,indent=2)+'\n').encode()
+    archive=BASE/'pacote-operacao-ievva.zip'
+    with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
+        for name,data in files.items():
+            # Metadados fixos evitam diferenças binárias sem mudança no conteúdo.
+            info=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0))
+            info.create_system=3
+            info.external_attr=0o100644 << 16
+            info.compress_type=zipfile.ZIP_DEFLATED
+            z.writestr(info,data)
+    print('Pacote gerado:',archive.name,'com',len(models),'perfis locais')
+    return archive
+if __name__=='__main__':gerar()

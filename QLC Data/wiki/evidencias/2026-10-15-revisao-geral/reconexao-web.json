@@ -1,0 +1,13 @@
+{
+  "physicalOutput": false,
+  "browser": "Chromium",
+  "checks": [
+    "Reconexão mantém controles e BLACKOUT bloqueados até conferir /vc.json",
+    "Projeto compatível recarregado libera controles e remove aviso",
+    "Projeto antigo com as mesmas quatro páginas é rejeitado se falta controle interno",
+    "Limites inválidos rejeitados sem comandos",
+    "Campos 25%/75% e limites enviados ao motor; Pan/Tilt invertidos com bytes finos corretos",
+    "CENTRALIZAR atualiza o joystick e os campos para 50%/50%"
+  ],
+  "success": true
+}

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.2.2</Version>
+    <Author>IEVVA - fonte interna dos pads, sem saída física</Author>
+  </Creator>
+  <Manufacturer>IEVV - perfil local</Manufacturer>
+  <Model>PAD VIRTUAL PAN TILT</Model>
+  <Type>Other</Type>
+  <Channel Name="Pan">
+    <Group Byte="0">Pan</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Pan fino">
+    <Group Byte="1">Pan</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Tilt">
+    <Group Byte="0">Tilt</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Channel Name="Tilt fino">
+    <Group Byte="1">Tilt</Group>
+    <Capability Min="0" Max="255">0 a 100%</Capability>
+  </Channel>
+  <Mode Name="4 canais">
+    <Channel Number="0">Pan</Channel>
+    <Channel Number="1">Pan fino</Channel>
+    <Channel Number="2">Tilt</Channel>
+    <Channel Number="3">Tilt fino</Channel>
+    <Head>
+      <Channel>0</Channel>
+      <Channel>1</Channel>
+      <Channel>2</Channel>
+      <Channel>3</Channel>
+      </Head>
+  </Mode>
+</FixtureDefinition>

@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "checks": {
+    "34_equipamentos_reais_preservados": true,
+    "USB_preservado": true,
+    "universo_interno_sem_entrada_saida": true,
+    "monitor34_posicoes_preservadas": true,
+    "focos_continuam_vazios_e_desabilitados": true,
+    "pads_ligados_fontes_internas": true,
+    "perfil_virtual_sincronizado": true,
+    "funcoes_anteriores_preservadas_exceto_manual": true
+  },
+  "source_sha256": "84b22c41d7f101ae6e374e95a6572b3d01491c08e81057c4fd96514a521ca136"
+}

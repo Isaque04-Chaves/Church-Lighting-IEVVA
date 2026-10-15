@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-06T00:54:46.828Z",
+  "physicalOutput": false,
+  "apiSamples": 500,
+  "divergentApiSamples": 1,
+  "checkedOutputFrames": 504,
+  "examples": [
+    [
+      {
+        "channel": 286,
+        "api": 0,
+        "output": 95
+      },
+      {
+        "channel": 301,
+        "api": 0,
+        "output": 95
+      },
+      {
+        "channel": 316,
+        "api": 0,
+        "output": 95
+      }
+    ]
+  ],
+  "success": true
+}

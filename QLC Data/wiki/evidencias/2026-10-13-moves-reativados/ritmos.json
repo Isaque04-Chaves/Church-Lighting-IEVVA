@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "measurement": "API interna; amostras dos canais MOVE, sem saída física",
+  "checks": [
+    "MOVES:CAUDA: dimmer varia; Pan/Tilt e ajustes preservados",
+    "TODOS:CAUDA: dimmer varia; Pan/Tilt e ajustes preservados",
+    "MOVES:PULSO SUAVE: dimmer varia; Pan/Tilt e ajustes preservados"
+  ]
+}

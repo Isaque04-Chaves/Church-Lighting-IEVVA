@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "1680px: ACENDER MOVES, cinco barras em 255",
+    "1680px: APAGAR MOVES, cinco barras em 0",
+    "1680px: ACENDER MOVES, cinco barras em 255",
+    "1680px: APAGAR MOVES, cinco barras em 0",
+    "390px: ACENDER MOVES, cinco barras em 255",
+    "390px: APAGAR MOVES, cinco barras em 0",
+    "390px: ACENDER MOVES, cinco barras em 255",
+    "390px: APAGAR MOVES, cinco barras em 0"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-12T11:08:26.684Z",
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "measurement": "complete ArtDMX frames on loopback",
+  "checks": [
+    "Cena 402: 28 RGB corretos; níveis/direções preservados; moves fechados",
+    "Cena 403: 28 RGB corretos; níveis/direções preservados; moves fechados",
+    "Cena 402: 28 RGB corretos; níveis/direções preservados; moves fechados",
+    "Cena 403: 28 RGB corretos; níveis/direções preservados; moves fechados",
+    "Formatura interrompe ritmo e mantém luz estática",
+    "Cena de culto remove novas cores sem resíduos",
+    "APAGAR LUZES remove ambas as cenas",
+    "PAR 20 muda para vermelho sem alterar PAR 19 azul",
+    "PAR 11 apaga sem alterar PAR 12"
+  ],
+  "success": true,
+  "frames": 549
+}

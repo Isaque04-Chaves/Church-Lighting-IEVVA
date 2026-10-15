@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "checks": [
+    "4 pads Pan/Tilt independentes depois de liberar centralizacao",
+    "Quatro barras comandam somente CH6 em 0/77/255, preservando posição e canais não confirmados",
+    "APAGAR e liberar luz respeitam CH6 com as barras em 100%",
+    "Centralizar um move preserva a posicao dos outros",
+    "Pad escreve bytes finos: Pan 77/128 e Tilt 188/64",
+    "Grandmaster responde a zero e retorna a 100%"
+  ]
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Iluminação IEVVA</title>
+  <link rel="stylesheet" href="webaccess-v5.css">
+  <link rel="stylesheet" href="operadores.css">
+</head>
+<body>
+  <div id="app">
+    <form id="loadForm" hidden><input id="loadTrigger" type="file"><input id="submitTrigger" type="submit"></form>
+    <button id="loadProjectBtn" hidden></button>
+    <header class="topbar">
+      <div class="brand"><div class="brand-title">Iluminação IEVVA</div><div id="appMeta" class="brand-sub"></div></div>
+      <div id="pagesWrap" class="pages-wrap"><nav id="pagesBar" class="pages" aria-label="Telas de operação"></nav><select id="pagesSelect" class="pages-select" aria-label="Tela de operação"></select></div>
+      <div id="wsStatus" class="status disconnected" role="status" aria-live="polite">Conectando…</div>
+    </header>
+    <div id="connectionNotice" role="status">Conectando à mesa. Os controles serão liberados após a conexão.</div>
+    <main id="vcRoot" class="vc-stage" inert></main>
+  </div>
+  <script src="webaccess-v5.js"></script>
+  <script src="posicoes-moves.js"></script>
+  <script src="operadores.js"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@ import xml.etree.ElementTree as E
 from urllib.parse import quote
 
 base=Path(__file__).resolve().parents[1]
-path=base/'infraestrutura-24-aparelhos-centralizado.qxw'
+path=base/'infraestrutura-iluminacao-igreja-univ1.qxw'
 ns='http://www.qlcplus.org/Workspace';q=lambda n:'{'+ns+'}'+n
 r=E.parse(path).getroot();eng=r.find(q('Engine'));vc=r.find(q('VirtualConsole'))
 assert not any(p.get('Caption')=='PAR INDIVIDUAIS' for p in vc),'Upgrade já aplicado'

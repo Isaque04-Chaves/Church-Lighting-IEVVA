@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "checks": {
+    "fixture_patch_e_USB_preservados": true,
+    "fumaca_633_preservada": true,
+    "fumaca_634_preservada": true,
+    "fumaca_635_preservada": true,
+    "fumaca_636_preservada": true,
+    "fumaca_637_preservada": true,
+    "fumaca_622_preservada": true,
+    "focos_desabilitados": true,
+    "nenhum_macro_reset_em_cenas": true,
+    "9_ajustes_CH5_CH7_14": true
+  },
+  "source_sha256": "8aad06bf50ca60dd6a9a9d6aaa0069760dc8d8a639cfdacf7949adcd061e89b2"
+}

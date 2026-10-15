@@ -1,0 +1,224 @@
+{
+  "physicalOutput": false,
+  "browser": "Chromium",
+  "layouts": [
+    {
+      "width": 360,
+      "height": 800,
+      "page": "CULTO",
+      "scrollWidth": 360,
+      "minWidth": 139,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "page": "PAR LED",
+      "scrollWidth": 360,
+      "minWidth": 153,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 360,
+      "minWidth": 155,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "page": "MOVIMENTO",
+      "scrollWidth": 360,
+      "minWidth": 153,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "CULTO",
+      "scrollWidth": 390,
+      "minWidth": 154,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "PAR LED",
+      "scrollWidth": 390,
+      "minWidth": 168,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 390,
+      "minWidth": 170,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "MOVIMENTO",
+      "scrollWidth": 390,
+      "minWidth": 168,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "CULTO",
+      "scrollWidth": 768,
+      "minWidth": 114.328125,
+      "minHeight": 64,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "PAR LED",
+      "scrollWidth": 768,
+      "minWidth": 114.328125,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 768,
+      "minWidth": 349,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "MOVIMENTO",
+      "scrollWidth": 768,
+      "minWidth": 230.65625,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "CULTO",
+      "scrollWidth": 1920,
+      "minWidth": 306.328125,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "PAR LED",
+      "scrollWidth": 1920,
+      "minWidth": 306.328125,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 1920,
+      "minWidth": 290.328125,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "MOVIMENTO",
+      "scrollWidth": 1920,
+      "minWidth": 437.5,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0
+    }
+  ],
+  "checks": [
+    "Toque real em cena, cor do grupo PAR e fader; comandos enviados aos widgets existentes",
+    "Desconexão bloqueia controles e reconexão preserva o nível",
+    "Toque na barra de ajustes dos quatro MOVEs envia valor DMX ao widget nativo",
+    "Pad responde ao toque; focos CALIBRAR permanecem bloqueados",
+    "Toque nas duas barras de fumaça; PARAR zera ejeção e preserva ventoinhas",
+    "BLACKOUT ativa/libera; PARAR EFEITOS e APAGAR LUZES enviam comandos"
+  ],
+  "errors": [],
+  "success": true
+}

@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "measurement": "API interna, apenas Loopback interno, sem aparelhos",
+  "checks": [
+    "Quatro BEAMs iniciam com todos os 14 canais em zero",
+    "Pan e Tilt invertidos, com precisão de 16 bits",
+    "Centralizar move o joystick real para 50%/50% e comanda Pan/Tilt",
+    "Modo 638: centro antes e sincronização correta por qualquer pad",
+    "Modo 639: centro antes e sincronização correta por qualquer pad",
+    "Modo 640: centro antes e sincronização correta por qualquer pad",
+    "Limites individuais valem na saída física simulada",
+    "Ventoinhas em CH2, emissão em CH1 das duas máquinas",
+    "PARAR FUMACA zera CH1 e preserva ventoinhas CH2",
+    "Reset dos BEAMs permanece em zero"
+  ],
+  "sourceSHA256": "95144d8105eb164e5f03af807db7f615d548a57775d361e530573632f07cb20f"
+}

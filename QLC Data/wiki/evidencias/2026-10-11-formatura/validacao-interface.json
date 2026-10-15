@@ -1,0 +1,16 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "buttons": 2,
+    "horizontalOverflow": false,
+    "clicks": true
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "buttons": 2,
+    "horizontalOverflow": false,
+    "clicks": true
+  }
+]

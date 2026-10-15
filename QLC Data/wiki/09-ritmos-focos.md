@@ -1,19 +1,16 @@
-# MOVIMENTO — direção dos moves
+# MOVIMENTO — controles manuais dos MOVEs
 
 [Guia dos operadores](../README.md)
 
 ![Tela MOVIMENTO da Virtual Console](imagens/console/movimento.png)
 
-## Operar esta tela
+1. **ACENDER MOVES** liga os quatro e atualiza as barras. **BRILHO**, ao lado de cada pad, ajusta um aparelho; **BRILHO / TODOS** ajusta o conjunto. **APAGAR MOVES** apaga somente os quatro e mantém suas posições.
+2. **CONTROLE MANUAL** libera os pads. Os dois eixos estão invertidos: aumentar o joystick reduz o valor DMX. Na abertura, todos os canais dos MOVEs ficam em zero.
+3. **CENTRALIZAR** leva o próprio joystick ao meio, sem reset ou calibração do palco.
+4. **1/4** e **2/3** espelham somente Pan e mantêm Tilt igual. Em **A 1/2 × B 3/4**, cada par se move junto, com Pan espelhado entre A/B e Tilt igual nos quatro. Cada modo centraliza primeiro; qualquer pad participante comanda. **INDEPENDENTES** libera.
+5. Os nove ajustes CH5–13 incluem brilho CH6, estrobo CH7 e roda de cores CH8. O slider de cores foi mantido; ainda faltam os valores individuais da roda. CH14 reset não tem controle.
+6. Pelo navegador, digite posição e limites Pan/Tilt de **0 a 100%**, depois APLICAR.
 
-1. Use somente os aparelhos instalados e liberados pelo responsável.
-2. Pressione **CONTROLE MANUAL / LIBERAR FOCOS**, abaixo dos quatro quadros.
-3. No quadro do move desejado, arraste o **ponto azul** aos poucos e observe o feixe. Horizontal muda Pan; vertical muda Tilt.
-4. **CENTRALIZAR 01–04** atua somente no aparelho indicado. **CENTRALIZAR OS QUATRO** atua em todos.
-5. Para voltar aos quadros manuais, pressione CONTROLE MANUAL / LIBERAR FOCOS.
+**Cenas e ritmos de culto não comandam os MOVEs.** GERAL e BLACKOUT são controles globais de intensidade. Instale o pacote completo com os sete perfis junto do QXW; os controles internos usam Loopback.
 
-Use o ponto azul para a operação habitual; as barras de limite ficam sob orientação do responsável.
-
-**Centralizar não garante apontar ao centro do palco e não é reset mecânico.** Ao voltar ao controle manual, o aparelho pode retomar uma posição anterior.
-
-Os seis botões com **CALIBRAR**, na parte inferior, aguardam preparação técnica. Não habilite nem use esses botões. BLACKOUT suspende o brilho, mas não garante parada de movimento.
+**Focos:** pendentes de medição. [Mapas oficiais](canais-oficiais.md) · [Ficha de focos](focos-moves.md).

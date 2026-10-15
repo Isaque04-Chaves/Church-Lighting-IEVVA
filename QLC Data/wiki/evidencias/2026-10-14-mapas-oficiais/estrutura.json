@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "sourceSHA256": "e75c152da6484bff876f78ccf1e20d92d300028a25e07adb1a7dc86aad835d97",
+  "checks": [
+    "34 aparelhos físicos, 332 canais ocupados; endereços preservados, sem sobreposição",
+    "Saída USB Universo 1 idêntica à versão anterior",
+    "Todas as cenas usam canais existentes nos modos novos",
+    "Sete perfis locais aprovados pelo XSD oficial",
+    "Seis focos permanecem vazios, sem ângulos inventados",
+    "Reset CH14 sem fader ou botão",
+    "Somente os três sincronismos pedidos e INDEPENDENTES",
+    "Fades das cores em 1600 ms",
+    "CH7 atualizado: contínua 0/251–255; estrobo 1–250"
+  ]
+}

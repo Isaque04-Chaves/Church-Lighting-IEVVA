@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "measurement": "API interna de canais; sem saída física",
+  "checks": [
+    "Abertura: 64 canais reservados em zero",
+    "Comandos antigos de pads e sliders não alteram MOVEs",
+    "Função 192 preserva MOVEs em zero",
+    "Função 193 preserva MOVEs em zero",
+    "Função 194 preserva MOVEs em zero",
+    "Função 195 preserva MOVEs em zero",
+    "Função 196 preserva MOVEs em zero",
+    "Função 197 preserva MOVEs em zero",
+    "Função 198 preserva MOVEs em zero",
+    "Função 216 preserva MOVEs em zero",
+    "Função 217 preserva MOVEs em zero",
+    "Função 378 preserva MOVEs em zero",
+    "Função 379 preserva MOVEs em zero",
+    "Função 380 preserva MOVEs em zero",
+    "Função 381 preserva MOVEs em zero",
+    "Função 382 preserva MOVEs em zero",
+    "Fade concluído preserva MOVEs",
+    "Cena continua acionando PAR 01",
+    "Ritmo 617 não atua nos MOVEs",
+    "Ritmo 583 não atua nos MOVEs",
+    "Apagar geral não escreve mapa revogado"
+  ]
+}

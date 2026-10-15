@@ -1,0 +1,54 @@
+{
+  "port": "18774",
+  "physicalOutput": false,
+  "moves": [
+    {
+      "address": 201,
+      "pan": [
+        0,
+        0
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "dimmer": 200
+    },
+    {
+      "address": 221,
+      "pan": [
+        0,
+        0
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "dimmer": 200
+    },
+    {
+      "address": 241,
+      "pan": [
+        0,
+        0
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "dimmer": 200
+    },
+    {
+      "address": 261,
+      "pan": [
+        0,
+        0
+      ],
+      "tilt": [
+        0,
+        0
+      ],
+      "dimmer": 200
+    }
+  ]
+}

@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import unquote
 import xml.etree.ElementTree as E,json,re
 from lxml import etree
-b=Path(__file__).resolve().parents[1];p=b/'infraestrutura-24-aparelhos-centralizado.qxw'
+b=Path(__file__).resolve().parents[1];p=b/'infraestrutura-iluminacao-igreja-univ1.qxw'
 x=etree.parse(str(p));assert x.docinfo.doctype=='<!DOCTYPE Workspace>'
 r=E.parse(p).getroot();q=lambda s:'{http://www.qlcplus.org/Workspace}'+s;e=r.find(q('Engine'));v=r.find(q('VirtualConsole'));fs={int(f.get('ID')):f for f in e.findall(q('Function'))};a=json.loads((b/'wiki/revisao-operacao-audit.json').read_text(encoding='utf-8'))
 assert len(fs)==len(e.findall(q('Function')))==416

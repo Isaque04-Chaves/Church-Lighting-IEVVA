@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "checks": [
+    "Abertura sem comandos automáticos de Pan/Tilt; dimmers dos MOVEs em 100%",
+    "Macros/reset zero e fumaça zero na abertura"
+  ]
+}

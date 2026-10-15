@@ -1,0 +1,36 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "counts": {
+    "ritmos.json": 42,
+    "fades-bordas.json": 9,
+    "movimento.json": 6,
+    "ajustes-moves.json": 11,
+    "formatura-continua.json": 9,
+    "fumaca.json": 9,
+    "holyrics.json": 28
+  },
+  "automatedChecks": 114,
+  "webLayouts": 16,
+  "webChecks": [
+    "Toque real em cena, cor do grupo PAR e fader; comandos enviados aos widgets existentes",
+    "Desconexão bloqueia controles e reconexão preserva o nível",
+    "Toque na barra de ajustes dos quatro MOVEs envia valor DMX ao widget nativo",
+    "Pad responde ao toque; focos CALIBRAR permanecem bloqueados",
+    "Toque nas duas barras de fumaça; PARAR zera ejeção e preserva ventoinhas",
+    "BLACKOUT ativa/libera; PARAR EFEITOS e APAGAR LUZES enviam comandos"
+  ],
+  "hashes": {
+    "QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw": "e2d1174bb4f5f3b8c8c4a86c668753044b6522931cc02e17d41acd696a050d70",
+    "QLC Data/perfis-orcamento/orcamento-move.qxf": "21d6fd0b50ab1dd33c2ed70b5b3475aeb33846b71b84132fab7c724191495215",
+    "QLC Data/controle-web/operadores.js": "ffaba7546f5a6c2310d760e07c14ec54c58b1c90f117142b2d7db6769293ca67",
+    "QLC Data/controle-web/operadores.css": "ee3141c383b7f61bf9cb4d535595a284ae3990786f5e75298d7dbdd60fad3830",
+    "/workspace/.cloud-setup/test/workspace.qxw": "e4b93be35b8e568fade913a5dfd3232f0ccc6121d77b8d05aeca4dec6b4044b3",
+    "/workspace/.cloud-setup/test/loopback.qxw": "54533c84292a21680c03fb8bafa84beee0aa562e4f489d4b02fab0dcf4931708"
+  },
+  "limitations": [
+    "Sem aparelhos físicos",
+    "Holyrics via adaptação da API h, não novo ensaio Windows",
+    "Iluminação preservada; refinamento final de fumaça revalidado especificamente"
+  ]
+}

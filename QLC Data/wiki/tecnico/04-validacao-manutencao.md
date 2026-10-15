@@ -4,6 +4,8 @@
 
 **Capítulo técnico.** O voluntário usa as rotinas de preparação, operação e consulta rápida. Alterar perfis, endereços, funções, saídas e calibrações exige o responsável pelo projeto.
 
+**Bateria vigente:** [como executar](../../verificacao/README.md) e [resultados/pendências atuais](../revisao-comandos.md). As tabelas de onboarding abaixo são históricas. Não execute migrações antigas para reorganizar a console atual.
+
 ## O que cada verificação comprova
 
 | Verificação | Comprova | Não comprova |
@@ -13,7 +15,7 @@
 | Teste no motor QLC+ sem saída | Valores DMX e comportamento observado dos controles | Interface USB, luz real ou percurso mecânico |
 | Ensaio físico | Resposta dos equipamentos naquele ensaio | Todas as sequências e futuras alterações |
 
-## Histórico e nova verificação
+## Histórico do onboarding de 03/10/2026
 
 Os arquivos [validacao-console-nativa.json](../validacao-console-nativa.json) e [validacao-movimento-nativo.json](../validacao-movimento-nativo.json) registram testes anteriores. Foram preservados. Os resultados recentes não os substituem nem repetem automaticamente suas conclusões.
 
@@ -32,13 +34,21 @@ Na preparação do ambiente cloud, foi compilado QLC+ **5.2.2**, a partir da tag
 | Transições rápido → pulso de COB e MOVES em diagnóstico isolado | 12 repetições passaram; escopo restrito à cor do PAR 01 |
 | Interface USB e aparelhos reais | Não executado |
 
-Em ambas as falhas completas, o canal 4, correspondente ao azul do PAR 01, variou inesperadamente de 0 para 255. A causa intermitente **não foi estabelecida**. A aprovação dos testes isolados não equivale à aprovação da bateria completa nem dos ritmos para o culto.
+Em ambas as falhas completas, o canal 4, correspondente ao azul do PAR 01, variou inesperadamente de 0 para 255. Naquele ensaio, a causa intermitente **não havia sido estabelecida**. A aprovação dos testes isolados não equivale à aprovação da bateria completa nem dos ritmos para o culto.
 
 Evidências desta execução: [resumo](../evidencias/2026-10-03-nuvem/resumo.json), [primeira bateria](../evidencias/2026-10-03-nuvem/console-execucao-1.json), [segunda bateria](../evidencias/2026-10-03-nuvem/console-execucao-2.json), [movimento](../evidencias/2026-10-03-nuvem/movimento.json) e [bateria isolada](../evidencias/2026-10-03-nuvem/console-isolada.json).
 
+## Revisão Full HD, ritmos e web
+
+O diagnóstico posterior identificou que a API lê valores preGM durante a recomposição da intensidade. A medição foi corrigida para receber quadros ArtDMX completos, exclusivamente em loopback, sem alterar as asserções de preservação de cor. Duas baterias completas passaram, com 30 ritmos e 37 verificações por bateria; movimentos e controle web também passaram. [Diagnóstico e relatórios](../evidencias/2026-10-06-console-web/README.md). Os resultados antigos são históricos e permanecem preservados. O motor oficial não foi modificado.
+
+A console está dimensionada para Full HD em tela inteira/kiosk. Configure o atalho do QLC+ com `--fullscreen --kiosk` e o caminho do arquivo de operação. `organizar-console.py` redimensiona somente geometrias/fontes, mantendo funções e calibrações; não execute o gerador de funções para ajustar tamanho. A área útil depende da densidade de pixels: o perfil testado usa 1888 × 1040 de uma janela 1920 × 1080. Com outra escala do sistema, confira a área disponível e ajuste `--largura`/`--altura` numa cópia antes de aplicar.
+
+Para o celular, veja [instalação do controle web](../../controle-web/README.md). A adaptação usa o servidor e os widgets do QLC+; os arquivos de apresentação precisam ser instalados no computador da mesa.
+
 ## Ensaiar e liberar
 
-Antes de liberar o uso pelos voluntários, confira no local: cores independentes dos PARs; aparelho/grupo/GERAL; APAGAR LUZES e retomada; interface e endereços; percursos e limites dos moves. Para ritmos, investigue a divergência no motor e valide também trocas entre padrões, uso prolongado, parada e preservação das cores.
+Antes de liberar o uso pelos voluntários, confira no local: cores independentes dos PARs; aparelho/grupo/GERAL; APAGAR LUZES e retomada; interface e endereços; percursos e limites dos moves. Para ritmos, valide no local também trocas entre padrões, uso prolongado, parada e preservação das cores.
 
 Registre data, responsável, versão do software/projeto, aparelhos presentes, sequência realizada, resultado esperado e resultado observado. Marque cada item como aprovado, falhou ou não testado. Uma parte aprovada não libera automaticamente as demais.
 

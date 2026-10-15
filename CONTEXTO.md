@@ -1,6 +1,35 @@
+# Estado vigente — revisão de 15/10/2026 (UTC)
+
+A referência atual é QLC+ 5.2.2 e `QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw`. Esta seção substitui estados incompatíveis do histórico abaixo.
+
+- 34 aparelhos físicos: 20 PAR 10CH, quatro estrobos 10CH, quatro BEAM 230W 14CH, quatro COB 8CH, duas fumaças 2CH. Endereços mantidos; Universo 1 ocupa 332 canais e termina em 376. USB e vista 2D preservados.
+- 39 fixtures totais: quatro fontes internas de joystick no Universo 4 e um controlador interno CONTROLE INTERNO JOYSTICKS 47CH de 47 canais no Universo 3. Loopback 1, linha 0, entrada/saída apenas no Universo 3; nenhuma conexão física adicional.
+- Mapas oficiais completos e destacados em `QLC Data/wiki/canais-oficiais.md`; dados estruturados em `mapas-oficiais-dados.json`. Perfis com novas identidades para evitar cache dos mapas antigos. Instalar QXW e QXFs atualizados juntos.
+- ESTROBO 03: operador confirmou que está corrigido após a revisão geral de 15/10/2026. Pendência encerrada por relato do operador; causa/procedimento não informados. Mantidos A313 e modo 10CH; não houve novo ensaio físico na nuvem.
+- Fumaça corrigida por informação do operador: CH1 emissão, CH2 ventoinha. Duas máquinas juntas. Faixas anteriores 40–100/180–255 preservadas, aguardando confirmação física.
+- Três botões na tela CULTO: RÁPIDO 800 ms, PADRÃO 1600 ms (abertura) e LENTO 3200 ms. SpeedDial nativo interno 616 atualiza FadeIn/FadeOut das 356 cenas Cores/* por Loopback CH42 do Universo 3; scripts 844–846, botões 617–619. Não altera tempos dos ritmos, fumaça ou movimento. Cinco medições reais dos fades, quatro cliques no Chromium e dezesseis layouts passaram; evidências em `QLC Data/wiki/evidencias/2026-10-14-controle-fades/`. Total 847 funções.
+- Cores com fade padrão 1600 ms (60% de retorno da mudança 1000→2500). Âmbar mais quente: W20 (antes 53); recepção W15 (antes 39); pregação W6 (antes 16), mantendo RGB. Ajuste solicitado após ensaio do operador; aparência física ainda depende de conferência. Pulsos com 22 passos e ciclo aproximado 3,37 s; varredura/cauda com hold zero.
+- BEAM: CH1–4 posição; CH5 velocidade; CH6 dimmer confirmado pelo operador, corrigindo o nome orientação da tabela enviada; CH7 corrigido posteriormente pelo operador: 0/251–255 luz contínua, 1–250 estrobo crescente. CH8 cores, CH9 gobos, CH10 prisma/rotação, CH11 foco, CH12 uniforme/colorido, CH13 automático, CH14 reset sem botão/fader. Não presumir CH7=0 como apagado.
+- MOVEs totalmente retirados de atribuições de cenas/ritmos (640 FixtureVals removidos). Controles de luz, quatro brilhos individuais, brilho coletivo, posição e efeitos manuais na aba MOVIMENTO. ACENDER/APAGAR usam entrada Loopback CH47 para atualizar cinco faders e os quatro dimmers. GERAL e BLACKOUT continuam globais; não são cenas. Paleta de cores cancelada pelo usuário; slider CH8 mantido.
+- Abertura com todos os canais dos MOVEs em zero; joysticks em 100%/100% devido à inversão dos dois eixos. Centralizar atualiza o joystick para 50%/50%, com valores físicos próximos de 127,5, sem cena zero.
+- Nunca espelhar Tilt: os três modos espelham somente Pan, com os mesmos valores de Tilt nos membros.
+- Somente três sincronismos: 1/4 e 2/3 Pan espelhado/Tilt igual; A=[1,2], B=[3,4] iguais internamente, Pan espelhado A/B, Tilt igual. Centralização dos membros ocorre antes do sincronismo. Qualquer pad membro comanda. INDEPENDENTES libera.
+- Campos de posição e limites 0–100% implementados no console do navegador. QLC+ nativo não dispõe de campos numéricos editáveis na Virtual Console; navegador envia aos mesmos pads e impõe limites também aos destinos sincronizados. Seguidores não reposicionam o ponto visual durante o movimento sincronizado.
+- Layout nativo 1540 × 850 para caber na tela Windows enviada de 1680 × 1050 sem reduzir zoom; trilhos maiores, espaçamento e tipografia revisados. Mobile complementar.
+- Focos 383–388 permanecem vazios e indisponíveis até medir posições reais. Cores individuais da roda e gobos exigem confirmação. Não inventar faixas.
+- Revisão geral: corrigidas 632 atribuições de quatro COBs em 158 cenas de máscara. Os ritmos ainda escreviam CH3/CH4 do mapa anterior; agora todas as máscaras atuam só no dimmer CH1. Defeito reproduzido por quadros completos e bateria final aprovada. Perfis, patch, USB, geometria e 2D comparados com 1eac663 e preservados.
+- Web bloqueia controles até recarregar e conferir o projeto após reconexão; exige também os pads/limites/comandos manuais atuais. Guia consolidado com os quatro arquivos web. Auxiliar de teste ArtNet preserva Loopback interno. Pacote valida modos/tamanhos e é reproduzível.
+- Validação atual em `QLC Data/wiki/evidencias/2026-10-15-revisao-geral/`: sete grupos estáticos e sete perfis XSD; 70 verificações de cenas/cores/28 ritmos/bordas/fumaça (4.697 quadros ArtDMX conferidos), sete de níveis/GERAL/BLACKOUT, 24 de MOVEs/fades, 28 Holyrics com adaptação h, 16 layouts e seis verificações web, seis de reconexão/campos/centro. Sem USB ou aparelhos. Bateria de layouts usou cópia anterior à correção das máscaras, com interface idêntica; origem e hashes distinguem cópias. Holyrics Windows, Safari, Wi-Fi e ensaios físicos continuam pendentes. Manual não regenerado: a interface nativa não mudou.
+- Verificação repetível em `QLC Data/verificacao/README.md`; nova auditoria confere sintaxe de 94 scripts, referências e canais e impede ritmos fora do dimmer, cenas com MOVEs e pacote desatualizado. Validador Holyrics atualizado para inversões, separação dos MOVEs e tempos atuais, com `--saida` para preservar evidências históricas.
+- Último commit publicado antes desta revisão: 1eac663, com âmbar mais quente e MOVEs manuais. Diagnóstico: sem perfis locais, movimento dos pads falha; com perfis, comandos passam. Ainda não foi confirmado o modo/endereço no equipamento. O pacote completo reúne QXW e sete QXFs para evitar instalação incompleta. Validação anterior do pacote sem USB: 25 verificações de independência, 16 layouts web, oito ações de luz desktop/celular e sete perfis pelo XSD passaram. Revisão geral autorizada pelo operador para commit e push, incluindo o encerramento da pendência do ESTROBO 03. Manual/prints atualizados; guia continua com seis páginas.
+
+---
+
+# Histórico anterior (pode conter mapas e decisões substituídos)
+
 # Estado do projeto
 
-Atualizado em **03/10/2026** após configuração do ambiente cloud e simplificação do guia ilustrado dos operadores. Esta atualização documental não altera a iluminação nem representa ensaio físico.
+Atualizado em **13/10/2026 (America/Sao_Paulo)** após ampliação para 20 PAR LEDs. O usuário informou montagem na igreja; os novos testes executados pelo agente continuam sem aparelhos físicos.
 
 ## Objetivo
 
@@ -8,14 +37,14 @@ Operar a iluminação da Igreja IEVVA com QLC+ e treinar voluntários com uma do
 
 ## Projeto vigente
 
-- QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-24-aparelhos-centralizado.qxw.
-- 24 equipamentos: 22 luzes e duas máquinas de fumaça sem emissão na console.
-- Universo 1, 260 canais ocupados, último endereço 376.
-- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 390 funções no arquivo inspecionado.
+- QLC+ 5.2.2; arquivo: QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw.
+- 34 equipamentos físicos (32 luzes e duas máquinas de fumaça) e quatro fontes internas dos pads, sem saída física no Universo 4.
+- Universo 1, 360 canais ocupados, último endereço 376; MOVEs em modo de 16 canais, com intervalos livres entre aparelhos.
+- Quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO; 844 funções no arquivo inspecionado.
 - Intensidade por barras nativas de canal, controles por grupo e geral; cenas de cor separadas do brilho.
-- Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. PARs têm escolha independente de cor.
-- Seis padrões de ritmo para cinco alvos. Funcionamento previsto: um ritmo por vez, variando somente dimmer e recuperando níveis ao parar. A validação completa recente falhou; uso em ensaio até investigação/liberação técnica.
-- Quatro pads Pan/Tilt de 16 bits, liberação manual e centralização; sincronização automática antiga foi retirada.
+- Cenas de culto reaplicam cores e preservam barras de nível/direção dos moves. Os 20 PARs têm seleção de cor e intensidade somente pelo grupo TODOS OS PAR.
+- Sete padrões de ritmo para cinco alvos, incluindo CAUDA. Funcionamento previsto: um ritmo por vez, variando somente dimmer e recuperando níveis ao parar. A medição pela API expunha quadros intermediários. Duas baterias completas passaram lendo quadros ArtDMX finalizados no loopback; uso nos aparelhos ainda depende de ensaio e liberação local.
+- MOVEs reativados em 13/10/2026 conforme imagem do operador: Pan CH1/2, Tilt CH3/4, dimmer CH6; nove ajustes CH5/7–14. Endereços 201/221/241/261. Macros/reset sem comandos; faixas de efeitos ainda não informadas.
 - Focos reservados continuam vazios e desabilitados até calibração física.
 - Perfis, equipamentos, endereços e saída USB não foram alterados na revisão documental.
 
@@ -25,7 +54,7 @@ QLC+ 5.2.2 compilado da tag oficial, commit 87a7cdedc00b01cf9f882176d1194d38229b
 
 As instâncias de teste usaram cópias sem saídas físicas. Passaram os cinco perfis pelo XSD oficial, patch de 24 aparelhos/260 canais sem sobreposição, carregamento do motor, interface Web e resposta das quatro páginas. Quatro testes de movimento/geral passaram.
 
-A bateria completa falhou duas vezes: após 24 verificações na primeira, em MOVES:PULSO SUAVE; após 12 na segunda, em COB:PULSO SUAVE. Ambas detectaram alteração inesperada no canal 4 (azul do PAR 01). A causa intermitente não foi estabelecida. Uma bateria isolada passou em dez verificações; 12 repetições isoladas de transição rápido→pulso preservaram a cor do PAR 01. Isso não equivale à aprovação da bateria completa.
+**Histórico de 03/10/2026:** a bateria completa pela API falhou duas vezes: após 24 verificações na primeira, em MOVES:PULSO SUAVE; após 12 na segunda, em COB:PULSO SUAVE. Ambas detectaram alteração inesperada no canal 4 (azul do PAR 01). A causa não havia sido estabelecida naquele momento; o diagnóstico posterior desta revisão está abaixo. Uma bateria isolada passou em dez verificações; 12 repetições isoladas de transição rápido→pulso preservaram a cor do PAR 01. Isso não equivale à aprovação da bateria completa.
 
 Evidências recentes foram copiadas para QLC Data/wiki/evidencias/2026-10-03-nuvem/. Os relatórios anteriores de wiki/validacao-console-nativa.json e wiki/validacao-movimento-nativo.json permanecem preservados e identificados como históricos. Nenhum teste de USB-DMX ou de aparelhos físicos foi executado na nuvem.
 
@@ -42,14 +71,227 @@ Evidências recentes foram copiadas para QLC Data/wiki/evidencias/2026-10-03-nuv
 
 ## Pendências
 
-1. Investigar a divergência de cor durante ritmos e aprovar a bateria completa sem alterar asserções para fazê-la passar.
+1. Ensaiar e liberar os ritmos nos aparelhos; na nuvem, duas baterias completas passaram com quadros finalizados. Usar a medição por quadros nos próximos testes, pois a API preGM pode retornar valores intermediários.
 2. Ensaiar fisicamente cores independentes, níveis, ritmos/recuperação, apagar e retomar; liberar cada recurso conforme resultado.
 3. Conferir modos, endereços, interface USB, cabos e terminação no computador de operação.
 4. Instalar/calibrar os moves e seus percursos; habilitar somente focos aprovados e incorporar calibrações ao gerador antes de regenerar.
 5. Obter as tabelas completas dos canais ainda não documentados, especialmente a roda de cores dos moves.
 6. Conferir o manual impresso com o responsável, treinar voluntários e preencher a ficha de liberação.
-7. Publicar o rascunho do ambiente e verificar restauração em uma nova tarefa quando necessário.
+7. Instalar o controle web no computador da mesa e conferir telefone físico, navegador e rede local; revalidar restauração e inicialização do ambiente quando necessário.
 
 ## Regra de continuidade
 
 Atualize este documento ao terminar uma alteração, distinguindo fonte documental, teste no motor, simulação e ensaio físico. Não declare calibração, treinamento ou teste físico concluído sem confirmação do operador. O gerador da console substitui cenas/controles; preserve alterações manuais e calibrações antes de usá-lo.
+
+## Preparação da integração Holyrics — 05/10/2026
+
+- Branch de trabalho: `feat/integracao-holyrics`, criada localmente a partir de `work`.
+- Ambiente informado pelo usuário: Holyrics 2.29.1 e QLC+ no mesmo computador com Windows 10.
+- Caminho proposto para o primeiro teste: conexão WebSocket local direta. A documentação oficial do Holyrics registra receptor `ws` e `h.ws` desde 2.23.0: https://github.com/holyrics/Scripts/blob/main/InputParam.md e https://github.com/holyrics/jslib#wsreceiver-cacheid-modeltocreate. O cliente retornado permite envio de texto: https://github.com/holyrics/jslib/blob/main/doc/pt/WebSocketClient.md.
+- O material do QLC+ 5.2.2 preservado em `QLC Data/wiki/qlc-5.2.2-source/` e o cliente `qlc-native-api.cjs` documentam o endpoint `/qlcplusWS`. A porta deve ser conferida na instância Windows; 18765 pertence ao cliente de teste cloud e não é uma configuração confirmada do computador de operação.
+- Escopo inicial recomendado: acionamento manual das cenas de CULTO, começando por uma cena em cópia sem saída física. Depois validar comandos repetidos, troca de cenas, preservação de níveis/direção, falha de conexão e retomada manual. Ritmos continuam aguardando liberação.
+- Na preparação inicial, nenhum teste com Holyrics, conexão ao Windows ou ensaio físico foi executado. A proposta de conexão direta tinha base documental. Nenhuma alteração no arquivo de iluminação foi realizada.
+
+### Protótipo e validação na nuvem
+
+- Implementados `integracoes/holyrics/culto.js`, guia Windows e gerador de cópia/ZIP sem Input/Output. O script usa as sete funções existentes de CULTO (192–198), confere seus nomes/IDs e o tipo Script selecionado. TESTE só consulta. APAGAR LUZES e efeitos não fazem parte do protótipo.
+- Uma conexão WebSocket por acionamento; timeout de 5 segundos; logs de envio/falha; sem fila ou repetição automática. A API de acionamento não confirma conclusão: o operador deve conferir a resposta no QLC+. Comandos simultâneos de ações diferentes não foram liberados.
+- `integracoes/holyrics/validar.cjs` executou o próprio script com adaptação da API `h` em Node 24, contra o QLC+ 5.2.2 Linux real na porta de teste 18767. As 17 verificações passaram: bloqueios por mapa/tipo incompatíveis, timeout, desconexão e falha de envio; comando fora do escopo; TESTE sem acionamento; cópia sem Input/Output; consulta no motor; posições Pan/Tilt distintas com bytes finos; sete cenas iguais aos botões nativos, preservando níveis/direção e aceitando repetição. Evidência em `integracoes/holyrics/validacao.json`.
+- A geração preserva o DOCTYPE Workspace exigido pelo carregador QLC+. Comparação estrutural confirmou que a cópia difere do projeto somente pela remoção das associações Input/Output. Sintaxe dos dois scripts JavaScript e `git diff --check` passaram.
+- O arquivo de iluminação original, perfis e USB não foram alterados. Nenhuma saída física foi usada. A execução no Holyrics 2.29.1 Windows, a configuração do receptor, falha/retomada no aplicativo real e o ensaio físico permanecem pendentes.
+
+### Ajuste ao editor de módulos do Holyrics
+
+- O usuário confirmou acesso à interface Web pelo navegador do PC. Ao inserir o JavaScript, relatou `java.lang.NoSuchMethodException: info`.
+- O protótipo inicial fornecia `foo()` como função avulsa. O erro indica uma chamada a `info()`, exigida pelo editor de módulos; a estrutura foi conferida em https://github.com/holyrics/JSCommunity/blob/main/src/modules/example/example.js.
+- `culto.js` agora declara `info()` e `actions()`, expondo TESTE e as sete cenas no módulo IEVVA — Iluminação. Cada botão passa sua cena diretamente à função, sem alterar a variável global CENA. O guia e o ZIP foram atualizados para instalação do módulo completo.
+- A validação automatizada passou a chamar as ações retornadas por `actions()` e conferir os metadados de `info()`.
+
+### Confirmação do usuário no Windows
+
+- O usuário confirmou que, após a correção, os botões no Holyrics enviaram comandos ao QLC+. Isso confirma o funcionamento básico do módulo no ambiente informado (Holyrics 2.29.1, Windows 10, mesmo PC).
+- O relato não discrimina quais cenas foram testadas, o arquivo carregado ou a presença de saída DMX. Não equivale à validação física das luzes, nem confirma preservação de níveis/direção ou falha/retomada no Windows.
+- Próximo ensaio: conferir cada cena e sua repetição, preservar brilho/direção ajustados manualmente, verificar perda/retomada de conexão e controle manual. Registrar separadamente o resultado nos aparelhos. Gatilhos automáticos e ritmos continuam fora do escopo validado.
+
+### Testes de operação confirmados pelo usuário
+
+- O usuário confirmou a conclusão dos testes propostos no Windows: cada cena e acionamento repetido, preservação de brilho/direção, falha e retomada da conexão sem disparo automático ao reabrir o QLC+. Confirmação relatada pelo usuário, sem novos testes executados pelo agente ou evidências capturadas do PC.
+- O ensaio físico permanece pendente porque os equipamentos ainda não estão montados. O funcionamento nos aparelhos, USB-DMX e a calibração física não estão validados.
+- Automação por música/momento do culto pode ser desenvolvida e ensaiada sem saída física, após definir os eventos e o comportamento desejados. Nenhum gatilho automático foi implementado ou liberado nesta confirmação.
+
+### Ampliação autorizada da integração
+
+- O usuário autorizou modos automático/manual, indicador de conexão, configuração pela interface, gatilhos por momento, ensaio completo sem equipamentos e publicação da branch no repositório. Excluiu gatilhos por música.
+- O módulo mantém `info().id = ievva.qlc.culto`. `settings()` permite escolher receptor WebSocket e seis pares título/cena. Os momentos usam exclusivamente `displaying / any_title_subitem`, comparando `evt.title` ao título inteiro configurado. Não há listeners de música/slides nem detecção por nome de música. Fonte do evento: https://github.com/holyrics/jslib#titleinfo.
+- Inicialização/recarregamento em MANUAL. Ativar AUTOMÁTICO não envia cena imediatamente. Entrar em um item de um momento conhecido envia uma vez; os subitens seguintes não repetem. MANUAL cancela validação de envio automático pendente, sem desfazer comando já transmitido. Os botões de cena assumem MANUAL; retomada automática é explícita.
+- Monitor a cada 5 segundos consulta somente o mapa do projeto; indicador ONLINE/FALHA/NÃO VERIFICADO, com expiração após 12 segundos. Configuração, modos e status usam APIs documentadas do Holyrics 2.29.1. Validação impede títulos ambíguos. Acionamentos concorrentes são descartados, sem fila; intervalo mínimo de 350 ms após envio. Entradas que falham não são repetidas após reconexão.
+- As **28 verificações** passaram com adaptação da API `h` em Node 24 e QLC+ 5.2.2 Linux real, numa cópia sem Input/Output. Incluem falhas, modos/configuração/monitor, cancelamento manual antes do envio, sete cenas preservando brilho/Pan/Tilt com bytes finos e ensaio de seis momentos com tomada manual e retomada explícita. Evidências: `integracoes/holyrics/validacao.json` e `ensaio-resultado.json`.
+- `ENSAIO.md` orienta o ensaio completo no PC. `ensaio-culto.json` contém uma sequência de teste, não a programação oficial. O ZIP inclui módulo, cópia sem saída e cinco perfis para uso sem instalar Python no Windows. Fonte original, equipamentos, endereços, USB e perfis não foram modificados.
+- Pendente: conferir os recursos novos na instalação Windows, especialmente o evento de títulos da programação e o indicador visual. A confirmação do usuário no Windows aplica-se à versão básica anterior. O ensaio automatizado usa o motor Linux e não substitui Holyrics real nem o ensaio físico, pendente da montagem.
+- Publicação concluída: implementação commitada em `8312c0f` e branch `feat/integracao-holyrics` enviada a `origin` com rastreamento remoto. Repositório: https://github.com/Isaque04-Chaves/Church-Lighting-IEVVA/tree/feat/integracao-holyrics. Nenhum merge na branch principal foi realizado.
+
+## Centralização do plano 2D — 05/10/2026
+
+As posições X/Z dos 24 ícones foram deslocadas em −150 mm, compensando metade dos ícones de 300 × 300 mm: o QLC+ ancora os ícones pelo canto superior esquerdo. O conjunto permanece com as mesmas linhas, ordem e espaçamento, agora com margens simétricas na grade de 5 × 3 m. Trata-se somente do desenho do monitor; não representa levantamento físico nem altera DMX, movimentos, funções, console ou USB. Comparação XML confirmou mudanças apenas em XPos/ZPos dos FxItem. Perfis passaram pelo XSD e patch manteve 24 aparelhos/260 canais sem sobreposição. Captura real do plano 2D no QLC+ 5.2.2, numa cópia sem Input/Output, confirmou o alinhamento; as quatro margens do conjunto são de 250 mm. Não foram executadas novas baterias funcionais ou ensaios físicos. Após apresentação da captura para conferência, o usuário autorizou o commit da centralização.
+
+## Console Full HD e controle web — revisão de 05/10/2026
+
+- A janela de operação de 1920 × 1080 usa uma console de 1888 × 1040, descontando abas e faixa lateral em modo kiosk. Foram ampliadas geometrias e fontes, sem alterar funções, valores iniciais, calibrações, monitor 2D, perfis, patch ou saída USB. organizar-console.py dimensiona a console existente e não recria funções.
+- controle-web/operadores.html reorganiza os widgets originais em layout fluido: cartões com cor e nível por PAR, grupos empilhados no celular, pads de toque e PARAR EFEITOS/BLACKOUT fixos no topo. Bloqueia controles durante desconexão, não guarda comandos offline e preserva CALIBRAR bloqueado. A instalação exige copiar os três arquivos de apresentação para a pasta web do QLC+ 5.2.2 no computador da mesa; o projeto .qxw sozinho não os instala.
+- A causa das falhas anteriores é uma leitura intermediária de preGM na API enquanto a thread do universo recompõe os canais de intensidade. Uma comparação simultânea registrou divergência em uma de 500 consultas, com 504 quadros de saída mantendo as cores. O motor oficial não foi modificado.
+- validar-console-nativa.cjs --artnet usa somente quadros completos enviados de 127.0.0.1 para 127.0.0.2:6454, em cópia sem outras saídas ou entradas. As asserções de cores, grupo, modulação e restauração foram mantidas e verificam todos os quadros recebidos durante cada período de observação. Duas baterias de 37 verificações passaram, incluindo os 30 ritmos. Os quatro testes de movimento também passaram. Evidências de 03/10 permanecem preservadas; as novas ficam em wiki/evidencias/2026-10-06-console-web/.
+- Chromium passou nas quatro páginas em 360 × 800, 390 × 844, 768 × 1024 e 1920 × 1080: sem rolagem horizontal, 27 faders/quatro pads preservados e alvos de pelo menos 44 × 44 px. Toques em cenas, cores, níveis e pads, BLACKOUT, parada e reconexão foram conferidos numa instância sem Input/Output.
+- Capturas nativas Full HD e prints web foram atualizados; o guia permanece simples para os operadores. Wi-Fi da igreja, Safari/iPhone, Windows, telefone físico, USB-DMX, calibração e percursos reais não foram validados.
+
+- As instruções reutilizáveis install_script/start_skill foram atualizadas no rascunho: compilação do plugin ArtNet oficial, instalação da apresentação web e startup opcional --artnet restrito ao loopback. O startup atualizado foi executado e confirmou quatro páginas, recursos web e quadros completos locais. Salvar o rascunho não publica o ambiente; a ativação exige revisar/salvar e publicar nas configurações.
+
+## Cenas da formatura — 11/10/2026
+
+- Criadas FORMATURA - AZUL (402) e FORMATURA - VERMELHO (403), com botões na página CULTO, aproveitados automaticamente pelo controle web. O arquivo passa de 390 para 404 funções; os IDs existentes, inclusive 192–198 usados pelo Holyrics, foram preservados.
+- Os dez PARs, quatro COBs e quatro estrobos recebem RGB azul ou vermelho puro, com branco e canais auxiliares zerados. As cenas param ritmos e mantêm faders e direção. Os quatro moves ficam com shutter fechado: faltam as faixas documentadas de azul/vermelho da roda para incluí-los com segurança. Fumaça e configurações de equipamentos/USB não foram alteradas.
+- Sete verificações passaram no motor QLC+ 5.2.2 lendo quadros completos ArtDMX restritos ao loopback: alternância repetida, 18 cores, níveis/direções preservados, moves fechados, parada de ritmo, retorno ao culto e apagar sem resíduos. Os dois botões foram acionados em Chromium em 390 × 844 e 1920 × 1080 sem rolagem horizontal. Evidências em QLC Data/wiki/evidencias/2026-10-11-formatura/. Nenhum ensaio físico foi executado.
+- Não regenerar a console pelo script histórico: as novas cenas precisam ser incorporadas antes. Os prints e PDFs anteriores continuam identificando a versão anterior; o guia da formatura complementa a operação. Integração Holyrics permanece com as cenas de culto anteriores.
+
+## Ampliação para 20 PAR LEDs — 12/10/2026
+
+- Acrescentados PAR LED 11–20, IDs 24–33, mesmo perfil SOG-1864F-1 de 10 CH, endereços 101, 111, …, 191. Confirmar modelo e modo nos aparelhos novos; não foi fornecida outra tabela DMX. Os 24 aparelhos anteriores, endereços, perfis, USB, Pan/Tilt e calibrações foram preservados. Universo 1: 34 aparelhos, 360 canais sem sobreposição, último endereço 376. O nome do arquivo contém 24 por razões históricas; continua sendo o arquivo de operação.
+- 20 cartões de cor e 20 faders individuais em PAR LED, controle TODOS OS PAR cobrindo os 20. A tela nativa Full HD tem cinco colunas/quatro linhas, barras em duas linhas inferiores; a web mantém cartões de cor/brilho responsivos. Cenas de culto/grupo/formatura e apagar cobrem os novos PARs. IDs 192–198 permanecem compatíveis com Holyrics. VARREDURA passa por 20 PARs e 32 luzes, uma de cada vez. Máscaras mantêm somente dimmer.
+- Posições dos aparelhos anteriores no monitor foram preservadas; os dez novos não têm FxItem com coordenadas atribuídas. A definição da disposição física depende da montagem, não foi inventada. Gerador reconstruir-console.py continua histórico e não deve ser executado sobre esta versão.
+- Passaram 37 verificações do motor incluindo 30 ritmos, quatro verificações de movimento, nove verificações de formatura/independência (incluindo PAR 20 vermelho sem alterar PAR 19 e PAR 11 apagado sem alterar PAR 12). Medição por quadros ArtDMX completos apenas no loopback. As duas cenas de formatura cobrem 24 aparelhos RGB (20 PARs e quatro estrobos) e quatro COBs segundo os perfis; moves continuam com shutter fechado. Cores reais dos COBs são dependentes do perfil quente/frio e precisam de conferência física; não houve validação física de azul/vermelho dos COBs.
+- Chromium passou nos 16 layouts: 20 cartões PAR, 37 faders, quatro pads, toque, desconexão/retomada e controles gerais. Capturas nativas e guia impresso atualizados. Evidências de 11/10 preservadas; novas em wiki/evidencias/2026-10-12-20-pars/.
+- prepare.py/start.sh executados com 34 aparelhos. install_script/start_skill atualizados no rascunho confirmado pelo backend; a atualização não publica o ambiente, requer revisar/salvar e publicar nas configurações. Nenhum ensaio USB-DMX/aparelhos, calibração física ou ligação na igreja foi executado pelo agente.
+
+- O ZIP de ensaio Holyrics sem DMX foi regenerado com 34 aparelhos. O módulo existente mantém as mesmas sete cenas e seus IDs; não houve novo ensaio dentro do Holyrics nesta revisão.
+
+## Grupo único de PARs e ritmo CAUDA — 12/10/2026
+
+- O usuário retirou o controle individual dos PARs. A página PAR LED agora tem oito botões de cor/APAGAR e uma barra TODOS OS PAR de canal, cobrindo os 20 dimmers com o mesmo valor. Os widgets individuais foram removidos, inclusive na web. As funções de cor por fixture permanecem internas para cenas e efeitos; não são controles individuais da mesa. As cenas de culto e formatura continuam reaplicando suas cores e preservam a barra de brilho.
+- CAUDA criado para PAR, COB, ESTROBOS, MOVES e TODOS. Máscaras exclusivamente nos dimmers, com cabeça 100%, rastro 80%/60%/40% e piso 20% do nível ajustado; passo de 180 ms. Não altera RGB, shutter, Pan/Tilt nem canais técnicos. Barras em zero, emissores apagados e BLACKOUT continuam apagando os aparelhos. PARAR EFEITOS e APAGAR LUZES incluem os novos scripts, chasers e máscaras; seleção de outro ritmo interrompe CAUDA.
+- Projeto com 618 funções; equipamentos, perfis, endereços, USB, monitor e calibrações preservados. Chromium passou nos 16 layouts das quatro páginas com um cartão PAR, 17 faders e quatro pads, incluindo cor de grupo, barra por toque, parada e desconexão/retomada. Capturas nativas e PDFs atualizados; guia de seis páginas e consulta rápida de uma folha.
+- Bateria completa: 42 verificações passaram no QLC+ 5.2.2 com quadros ArtDMX finalizados restritos ao loopback, incluindo 35 ritmos. As cinco CAUDAS foram verificadas em todos os quadros observados: sem mudar cores/direção, sem zerar dimmers ligados e com restauração dos níveis ao parar. Quatro verificações de movimento passaram. Evidências vigentes em wiki/evidencias/2026-10-12-grupo-cauda/. Relatórios anteriores são históricos; não há novo ensaio físico.
+- Controle web exige reinstalar operadores.js/css junto do arquivo de projeto atualizado. ZIP de ensaio Holyrics sem DMX foi regenerado; IDs das cenas de culto preservados. Commit e push autorizados pelo usuário após validação.
+
+## Nome do arquivo e segunda linha de PARs — 12/10/2026
+
+Arquivo vigente renomeado para QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw (Universo 1). Referências de operação, scripts e guias atualizados; evidências históricas preservadas com os nomes originais. Foram adicionados FxItem explícitos para os PARs 11–20, alinhados em X aos PARs 1–10 e em Z=600 mm, abaixo da primeira linha Z=250 mm. São posições ilustrativas solicitadas para o monitor, não coordenadas físicas medidas. Os 24 ícones anteriores, funções, equipamentos, patch, USB e controles foram preservados.
+
+## Mapa conforme imagem — 12/10/2026
+
+Por instrução do usuário, todos os 20 PARs, inclusive os marcados como reservados na imagem, são aparelhos ativos. Os moves agora ocupam 20 canais cada: 201–220, 221–240, 241–260 e 261–280. Demais aparelhos preservados; 34 equipamentos/376 canais contíguos no Universo 1. Reserva somente 377–512.
+
+Foi acrescentado modo local de 20 canais ao perfil MOV 230W, preservando o modo histórico de 16 canais. Os primeiros 16 canais foram mantidos, e CH17–20 acrescentados como não documentados, sem comandos na console. A imagem não contém funções DMX; essa adaptação atende ao endereçamento, mas não comprova compatibilidade funcional do modo físico de 20 canais. Confirmar tabela do aparelho antes de liberar movimentos/manutenção. Cores desconhecidas, reset/lâmpada e CH15–20 não são acionados.
+
+A revisão do mapa passou no XSD dos cinco perfis e no QLC+ 5.2.2: 42 verificações incluindo 35 ritmos, mais quatro verificações de movimento nos endereços novos. Evidências em wiki/evidencias/2026-10-12-moves-20-canais/. Testes restritos à nuvem, sem aparelhos físicos. O perfil MOV 230W atualizado precisa ser instalado junto do projeto no computador de operação.
+
+## Controles de fumaça — 12/10/2026
+
+Solicitação explícita do usuário autoriza criar os controles e fazer commit/push. OUTRAS LUZES ganhou quadro FUMACA, com VENTILACAO 01/02 (CH1, valor inicial zero), PULSO 2s individual (CH2, DMX 80) e PARAR FUMACA. Sequências nativas SingleShot fazem emissão por 2 segundos e depois aplicam emissão zero; não dependem de soltar o botão ou da conexão do celular. Scripts curtos iniciam as sequências e aguardam a entrega dos comandos ao motor. O encerramento e cancelamento aplicam cenas de emissão zero; parar uma cena Effect isoladamente conserva o último valor no motor, por isso a reposição explícita foi necessária. APAGAR LUZES cancela pulsos e aplica zero às duas emissões. Ventilação é independente; BLACKOUT não deve ser usado como parada de fumaça.
+
+627 funções, mesmos equipamentos, endereços, USB, perfis e monitor. Nenhuma fumaça física acionada. O valor 80 não representa volume confirmado, e o perfil não detalha faixas; conferir a resposta dos dois canais nos aparelhos. Operadores devem reinstalar operadores.js/css para ver o quadro responsivo. Guias e cópia de ensaio Holyrics atualizados.
+
+Nesta revisão, oito verificações de fumaça passaram em quadros ArtDMX completos no loopback, mais a regressão completa de 42 verificações de iluminação. Chromium passou nos 16 layouts com 19 faders visíveis e quatro pads. Equipamentos/patch/perfis/USB/monitor e 617 funções de iluminação anteriores preservados; APAGAR LUZES foi ampliado para cancelar emissão. Capturas nativas e PDFs atualizados; evidências em wiki/evidencias/2026-10-12-fumaca/. install_script/start_skill mantêm o ambiente sem saída física, e as instruções de fumaça foram salvas no rascunho; publicar continua sendo ação do usuário.
+
+A conferência final da captura de referência registra emissão 40–100 e ventilação 180–255. Pulso fixado em DMX 80, dentro da faixa registrada; os oito testes específicos foram repetidos com esse valor e passaram. O teste de ventilação usa DMX 204. Essas faixas de configuração não comprovam volume físico.
+
+## Brilho inicial, bordas e fades — 12/10/2026
+
+- O usuário solicitou brilho padrão de 100% durante a investigação física do ESTROBO 03. Todos os 32 dimmers de luzes, grupos e GERAL ficam em 255 na abertura. Emissão e ventilação de fumaça ficam em zero. Não foram acionados aparelhos físicos. O padrão quadriculado do ESTROBO 03 ainda depende de conferir modo/endereço e comunicação no aparelho.
+- BORDA OFF e cinco funções (DMX 0/25/75/125/175/225) e VELOCIDADE BORDA (CH10) controlam os 20 PARs juntos. Faixas do CH9 constam no perfil SOG. Não foram inventados nomes ou aparência dos padrões. Campos CH9/10 foram retirados das cenas de cor para preservar as bordas ao trocar cena. APAGAR do grupo e APAGAR LUZES encerram as bordas explicitamente. Velocidade representa valor DMX; polaridade e aparência precisam de conferência física.
+- Cenas de cor usam FadeIn/FadeOut de 1000 ms. Seletores iniciam novos canais enquanto os antigos ainda fornecem seus valores, aguardam registro e liberam os antigos em fade, sem intervalo escuro. Isso também preserva fontes compartilhadas entre cenas. Ritmos de intensidade recebem FadeIn por passo: lento350, rápido100, pulso90, alternado220, duplo70 e varredura/cauda150 ms. Sustentações foram preservadas; ciclos ficam mais longos ao somar rampas. Canais discretos (shutter, roda, macros e bordas) não recebem interpolação de valores desconhecidos.
+- 633 funções; mesmos equipamentos, endereços, perfis, USB e monitor. Console nativa e web mantêm quatro páginas, um grupo PAR, 20 faders visíveis e quatro pads. Instruções e evidências da revisão ficam em wiki/evidencias/2026-10-12-fades-borda/.
+
+Nesta revisão passaram nove verificações específicas de fades/bordas e 42 da bateria completa incluindo 35 ritmos, em quadros finais no loopback. Chromium passou nos 16 layouts com 20 faders e quatro pads. Perfil/patch/USB/monitor/calibrações preservados; screenshots e guia impresso atualizados. start_skill foi atualizado no rascunho para 633 funções e tempo de teste ampliado; salvar não publica, ativação requer revisar/salvar e publicar nas configurações. Nenhum teste físico novo.
+
+## Investigação dos MOVEs — 13/10/2026
+
+Usuário relata que barras de intensidade movimentam os aparelhos e pads não respondem. Revisão estática do projeto: barras 262–265 comandam somente índice 2 (CH3) dos fixtures 10/11/22/23; pads usam Pan/Tilt semânticos do perfil, CH9/10 e CH11/12. A captura original MOVING 230W 2.png e MOV 230W.fxt documentam exatamente essa ordem para 16 canais. A foto IMG_20261003_093829.jpg.jpeg contém correção manuscrita de 20 para 16 canais; a tabela posterior de endereços de 20 canais não contém funções. Nenhuma fonte disponível confirma outra ordem funcional em 20 canais. Sintoma é compatível com divergência de modo/perfil/endereço no equipamento, mas causa física não comprovada. Não foi alterado o arquivo de operação, perfil ou patch, nem executado novo ensaio no motor/aparelhos. Correção funcional depende de identificar modo/tabela efetivamente usados nos MOVEs; preservar endereços 201/221/241/261 até confirmação.
+
+## Correção conforme mapa informado pelo operador — 12/10/2026 (America/Sao_Paulo)
+
+Após a investigação, o usuário confirmou CH1 Pan rápido, CH2 Pan fino, CH3 Tilt rápido, CH4 Tilt fino e CH5 luz. Essa confirmação substitui o perfil anterior do FreeStyler. Perfil MOV 230W atualizado nos modos locais de 16/20 canais, mantendo os quatro aparelhos com reserva de 20 canais e endereços 201/221/241/261. CH6–20 ficam não confirmados e sem comandos. Barras de intensidade e todas as máscaras de ritmo passaram para índice 4; pads e centralizações usam índices 0. Cenas BRANCO/APAGAR dos MOVEs passaram a máscaras da luz em CH5, sem comandar roda, shutter ou canais técnicos. Assim APAGAR funciona mesmo com barras em 100%, preservando a posição, e BRANCO apenas libera a luz, sem selecionar cor. IDs de funções e widgets foram preservados; mudanças valem para console nativa e web. É necessário instalar o perfil atualizado junto do projeto no computador de operação. Manual de seis páginas e ZIP de ensaio sem DMX regenerados. Sem commit/push nesta solicitação.
+
+Validação desta correção: cinco perfis aprovados pelo XSD oficial; 42 verificações de iluminação passaram no motor QLC+ 5.2.2 por quadros ArtDMX completos no loopback, incluindo os 35 ritmos, preservação de óptica/direção, apagar e centralizar. Seis verificações de movimento passaram, incluindo quatro barras em 0/77/255 sem mexer Pan/Tilt, bytes finos, centralização independente, apagar/liberar luz com barras em 100% e GERAL. Evidências e hashes em wiki/evidencias/2026-10-12-moves-mapa-confirmado/. Primeira execução de movimento falhou porque o teste aguardava 500 ms numa cena com fade de 1000 ms; espera corrigida para 1250 ms e comparação integral preservada. Sem teste físico novo, nova bateria web ou ensaio Holyrics nesta revisão. A correção foi validada no motor, aguardando conferência nos aparelhos pelo operador.
+
+
+## MOVEs conforme tabela ilustrativa de 16 canais — 12/10/2026
+
+O usuário solicitou substituir o mapa anterior de cinco canais pela tabela ilustrativa enviada: Pan/Pan fino CH1/2, Tilt/Tilt fino CH3/4, velocidade CH5, dimmer CH6, shutter/strobo CH7, roda de cores CH8, gobo CH9, rotação de gobo CH10, prisma CH11, rotação prisma CH12, foco CH13, zoom CH14, macros CH15 e controle/reset CH16. Essa tabela foi adotada por solicitação, sem confirmação do fabricante ou ensaio físico; não é evidência da identidade do aparelho. Perfil local agora contém somente o modo de 16 canais, substituindo os modos anteriores.
+
+Os quatro fixtures passam para 16 canais com os mesmos endereços 201/221/241/261. Ocupação real: 360 canais, último 376; lacunas 217–220, 237–240, 257–260 e 277–280, além da reserva 377–512. Barras, cenas de ligar/apagar e todos os ritmos remapeados para CH6; pads e centralização continuam em CH1–4. CH5 e CH7–16 não são acionados, porque a tabela não fornece faixas DMX; especialmente não foi inferido um valor de abertura do shutter. GERAL e grupos iniciam em 100%, ventilação/emissão de fumaça continuam zero. Perfis e projeto precisam ser instalados juntos; configurar modo físico de 16 canais nos MOVEs.
+
+USB, endereços dos demais aparelhos, monitor, IDs de funções/widgets e integração das cenas de culto preservados. Manual e ZIP sem DMX regenerados. Evidências novas separadas em wiki/evidencias/2026-10-12-moves-16-ilustrativo/; a revisão anterior de CH5 ficou histórica. Sem commit/push nesta solicitação.
+
+Validação vigente do modo 16: cinco perfis passaram pelo XSD oficial; seis verificações de movimento e 42 verificações de iluminação passaram no QLC+ 5.2.2, incluindo 35 ritmos, apagar e centralização. Ritmos medidos em quadros ArtDMX completos no loopback, sem equipamentos. Ocupação de 360 canais e USB/monitor preservados foram conferidos estruturalmente. Os scripts de ensaio foram adaptados ao dimmer CH6, e relatórios/hashes foram preservados na nova pasta. A documentação técnica agora mostra o mapa solicitado, inclusive as lacunas. Nenhum ensaio físico, novo teste web ou novo ensaio real no Holyrics foi realizado.
+
+install_script/start_skill foram atualizados e confirmados como salvos no rascunho do ambiente para suportar a ocupação não contígua e registrar o mapa de 16 canais. A preparação/startup atuais foram executados, mas salvar as instruções não publica o ambiente; revisar/salvar e publicar nas configurações continua ação do usuário. Não foi repetida a instalação APT/compilação: as dependências existentes foram reutilizadas; o auxiliar de preparação atualizado foi validado durante o startup.
+
+## Ajustes manuais genéricos dos MOVEs — 12/10/2026
+
+Usuário autorizou usar o comportamento comum como base para criar controles. Em vez de atribuir nomes de cores/efeitos a faixas desconhecidas, criadas nove barras DMX exatas 0–255 em AJUSTES DOS MOVES, na página MOVIMENTO: velocidade CH5, shutter/strobo CH7, cores CH8, gobo CH9, rotação de gobo CH10, prisma CH11, rotação prisma CH12, foco CH13 e zoom CH14. Os quatro aparelhos respondem juntos a cada barra. Todas iniciam em zero, sem presets ou funções disparadas ao abrir. Cenas preservam os ajustes; brilho continua no CH6, direção nos CH1–4. Macros CH15 e reset CH16 ficam sem comandos, pois os valores e percursos não foram confirmados. Não foram inventadas faixas, identidades de cores ou comportamento físico.
+
+Mantidos 633 funções, perfis, patch de 34 aparelhos/360 canais, endereços, USB e monitor. Página MOVIMENTO reorganizada para incluir os controles sem sobrepor os pads; rótulo antigo inferior foi retirado porque sobrepunha os focos desabilitados. Console nativa e web: quatro páginas, 29 faders e quatro pads. Captura nativa de MOVIMENTO atualizada; manual continua com seis páginas, ZIP de ensaio regenerado. Reinstalar operadores.js/css para ver o quadro no celular.
+
+Onze verificações novas de ajustes passaram no motor QLC+ 5.2.2, incluindo cada barra em 0/77/128/255, preservação dos demais canais, três cenas e macros/reset zero. Seis verificações de movimento passaram; Chromium passou nos 16 layouts e no toque na barra nova. Evidências em wiki/evidencias/2026-10-12-controles-moves/. Nenhum teste físico ou Holyrics real. Bateria completa de 42 ritmos da revisão anterior não foi repetida porque funções, dimmer e perfis foram preservados. Sem commit/push nesta solicitação.
+
+start_skill foi atualizado e confirmado no rascunho para 29 faders/nove ajustes dos MOVEs. A gravação não publica o ambiente; revisar/salvar e publicar nas configurações continua ação do usuário.
+
+
+## Console Full HD, fumaça conjunta e revisão dos comandos — 12/10/2026
+
+Usuário solicitou barras para ventoinha/ejeção das duas máquinas juntas, prioridade à console nativa Full HD e revisão dos comandos. Quatro páginas preservadas, margens/colunas/cores/fontes padronizadas; controles gerais na mesma posição. CULTO e três grupos ganharam LUZ CONTINUA, ligado à função 377 existente. Pads, bordas, níveis e focos bloqueados permanecem. A web é complementar e continua responsiva, sem impor geometria à mesa. ACENDER dos MOVEs substitui o rótulo BRANCO na operação; IDs e funções anteriores de luz preservados. Formatura descreve COBs como apoio quente/frio, sem RGB.
+
+FUMACA agora possui duas barras Adjust nativas: VENTOINHAS (471) e EJECAO DE FUMACA (473), com ambas as máquinas. Zero desliga; porcentagem arredondada exibida define valores nas faixas 180–255 e 40–100. A emissão é contínua até zero/parada. Cinco funções novas 633–637: controladores contínuos, observadores que aplicam zero ao parar, e cena de ventoinhas zero. Controladores aguardam 80 ms para registrar a intensidade antes de escrever, evitando pico ao iniciar. PARAR FUMACA (622) foi ampliado para parar o controlador da emissão; o slider nativo retorna a zero pela sinalização de função parada. Ventoinhas preservadas por PARAR FUMACA e APAGAR LUZES; BLACKOUT não é parada de fumaça. Perder conexão do celular mantém emissão escolhida; parada disponível na mesa ou após reconexão. Botões individuais de pulso retirados da console; funções antigas mantidas para preservar IDs.
+
+638 funções, 202 widgets, 29 faders visíveis, quatro pads, mesmos 34 aparelhos/360 canais, perfis, patch, USB e monitor. Comparação estrutural confirmou 632 funções anteriores intactas; somente 622 foi ampliada, além das cinco novas. Capturas nativas Full HD e manual de seis páginas atualizados. Lista de pendências em wiki/revisao-comandos.md; evidências em wiki/evidencias/2026-10-12-console-fumaca-revisao/.
+
+Resultados: 42 verificações de iluminação incluindo 35 ritmos; nove fades/bordas; seis movimento; onze ajustes manuais; nove formatura/LUZ CONTINUA; nove fumaça; 28 integração Holyrics por adaptação da API h. Total 114 verificações automatizadas. Nenhum aparelho físico ou Holyrics Windows foi acionado. A bateria de iluminação foi executada antes do refinamento final de arredondamento/espera dos controladores da fumaça; esses refinamentos foram revalidados na bateria específica, sem alterar funções de iluminação. O teste web foi estabilizado para aguardar botões livres, identificar o pacote do widget correto e variar o valor do toque, mantendo as asserções de envio. Resultado final e relatórios na pasta da revisão.
+
+Pendências físicas: ESTROBO 03 continua sem diagnóstico concluído; mapa ilustrativo dos MOVEs precisa ser confrontado com o relato anterior de luz em CH5; faixas de shutter/cores/efeitos desconhecidas; macros/reset sem comandos; focos/limites sem calibração; faixas reais de fumaça e resposta dos ritmos/bordas precisam de ensaio. COBs quente/frio não produzem azul/vermelho puro. Reinstalar projeto/perfil e apresentação web no Windows. Sem commit/push nesta solicitação.
+
+## MOVEs suspensos — 13/10/2026
+
+Solicitação explícita do operador: revogar o mapeamento provisório e aguardar um novo mapa. Mantidos os quatro aparelhos, IDs 10/11/22/23, endereços 201/221/241/261, reserva de 16 canais e saída USB. Retirados todos os FixtureVals, vínculos de sliders e associações de pads destinados aos MOVEs, incluindo cenas gerais e ritmos TODOS. Controles da coluna MOVES e ajustes de movimento desabilitados/desvinculados. Perfil local MOV 230W conserva identidade e 16 slots, mas todos são canais sem função atribuída, sem semântica de dimmer/Pan/Tilt. Não há comando de apagamento físico validado; reabrir o projeto com o perfil atualizado. Mantidas as alterações anteriores de fumaça conjunta e layout Full HD, ainda sem commit. Testes desta revisão: XSD dos cinco perfis, patch de 34 aparelhos/360 canais e inspeção automática de ausência de comandos MOVE; sem ensaio físico. Resultados funcionais anteriores dos MOVEs são históricos e não validam o novo estado suspenso.
+
+Validação adicional desta suspensão: 21 verificações no motor QLC+ 5.2.2, em cópia sem entradas/saídas físicas. Os 64 canais reservados dos MOVEs permaneceram zero na abertura, após tentativas com pads/barras antigos, 14 funções de cena/centralização, conclusão de fade, CAUDA TODOS/MOVES e apagar geral. PAR 01 continuou respondendo a cena. Medição pela API interna; não é ensaio físico. Prints reais atualizados e PDFs regenerados.
+
+## MOVEs reativados conforme imagem — 13/10/2026
+
+O operador forneceu o mapa de 16 canais e solicitou retomar o controle nos endereços já mapeados. Restaurados dimmers individuais/coletivo CH6, pads Pan/Tilt CH1–4, centralizações, contribuições das cenas/ritmos e nove ajustes conjuntos: CH5 velocidade, CH7 shutter/strobo, CH8 cores, CH9 gobo, CH10 rotação gobo, CH11 prisma, CH12 rotação prisma, CH13 foco, CH14 zoom. CH15 macros e CH16 controle/reset permanecem sem acionamento na console. A imagem informa funções, não faixas DMX; nenhuma faixa de cor, abertura de shutter, macro ou reset foi inventada. Ajustes em valores brutos 0–255, início zero; luz em 100% como solicitado anteriormente. Perfil MOV 230W atualizado junto do projeto. Preservados layout Full HD, fumaça conjunta, focos desabilitados, aparelhos, USB e endereços. Suspensão anterior e suas evidências mantidas como histórico.
+
+Validações desta reativação: cinco perfis aprovados no XSD; patch de 34 aparelhos/360 canais sem sobreposição; 10 verificações estruturais; 20 verificações no motor (6 movimento, 11 ajustes, 3 casos de ritmo), cópia sem saída física, API interna. Teste inicial dos ajustes conflitou com teste web concorrente; reinício e execução separada passaram, conforme README das evidências. Nenhum ensaio físico.
+
+Interface web: 16 layouts e controles de toque/conexão passaram no Chromium. Prints nativos Full HD e PDFs atualizados. Sem commit/push nesta reativação.
+
+## Pads dos MOVEs e perfil antigo — 14/10/2026
+
+Operador relatou pads sem movimentar, com botões funcionando, mesmo após CONTROLE MANUAL. Reproduzido no QLC+ 5.2.2 sem saída física carregando o perfil suspenso do commit 5e34e95: CENTRALIZAR escreve 128/0/128/0; pad não altera esses valores. Código oficial identifica canais por semântica Pan/Tilt; cenas escrevem canais diretamente. A instalação no Windows não foi inspecionada, portanto perfil antigo é causa reproduzida compatível, ainda não confirmada no local. Perfil vigente passa a ter identidade interna “MOV 230W - IEVVA mapa16 v2”; quatro fixtures referenciam essa identidade, mesmo fabricante local, mapa e endereços. QXF com nome reconhecido pelo fallback oficial incluído na mesma pasta do QXW. Instalar ambos juntos e reiniciar QLC+. USB, cenas, pads, funções, faixas e endereço preservados. Correção não garante liberar centralizações sem CONTROLE MANUAL.
+
+Validação da correção dos pads: cinco perfis XSD válidos, 34 aparelhos/360 canais sem sobreposição; reprodução com perfil suspenso e correção com perfil local mapa16 v2, mantendo perfil antigo disponível; seis verificações de movimento passaram, incluindo quatro pads independentes e bytes finos. Três verificações estruturais confirmam que somente as referências de modelo mudaram no QXW, preservando patch/USB/comandos. Teste inicial da correção falhou por referências ainda antigas no workspace; corrigidas e revalidado. PDFs e pacote de teste Holyrics atualizados. Não houve teste físico ou inspeção do Windows. Evidências: wiki/evidencias/2026-10-14-pads-moves/. Sem commit/push nesta solicitação.
+
+## Sincronização dos MOVEs e preparação dos focos — 13/10/2026
+
+Ordem física confirmada pelo operador: 01–04 da esquerda para a direita, olhando da plateia para o palco. Desejo confirmado: qualquer pad do grupo controla todos os membros. Sem referência Pan/Tilt medida, o operador preferiu manter seis focos pendentes. Preparados JSON e ficha CSV para MINISTRO, IGREJA, MUSICOS, PULPITO, CENTRO DO ALTAR e LATERAIS, usando áreas qualitativas da foto, sem gravar ângulos estimados. Cenas 383–388 vazias e botões desabilitados.
+
+Restauradas combinações 1/2, 1/4, 2/3, 3/4, 1/2/3/4 e INDEPENDENTES na página MOVIMENTO. Seletores 638–642 exclusivos; 643 roteia entradas dos pads. Manual 389 para sincronizações/focos e recupera o roteador se necessário. Cinco seletores contínuos não comandam canais diretamente. Quatro fontes internas 34–37, quatro canais por fonte, no Universo 4 sem entradas/saídas, recebem pads 283/287/291/295. Perfil interno separado e QXF junto do workspace. Roteador inicializa sem escrever posições físicas, observa alterações nas entradas e escreve apenas CH1–4 dos MOVEs reais. Sincronizar assume posição atual do primeiro MOVE do grupo; qualquer entrada com nova posição comanda membros. Ao liberar, últimas posições são mantidas até novo comando. Ponto de cada pad indica sua própria entrada, sem atualização visual automática dos seguidores. Valores iguais não convergem feixes ao mesmo ponto. Endereços físicos 201/221/241/261, USB, monitor de 34 posições e todas as funções anteriores (exceto manual 389 ampliado) preservados.
+
+A primeira tentativa, copiando a saída DMX dos próprios MOVEs, falhou por disputa de controle entre faders. Foi substituída pelo roteamento de entradas internas. Um teste posterior reutilizou a mesma posição de pad, que não gera alteração de entrada; corrigido para usar novas posições em cada caso, mantendo as asserções. Resultados finais da sincronização: 19 verificações no motor, quatro pela interface nativa com cliques reais XTest, 16 layouts web. O teste lê API interna em cópias sem saídas físicas. Sem ensaio físico ou medição de focos. Perfil extra e projeto devem ser atualizados juntos. Helper cloud local prepare.py ajustado para 38 fixtures/6 perfis; configuração salva/publicada do ambiente não atualizada nesta solicitação (skills cloud indisponíveis).
+
+Conclusão documental: ficha dos seis focos disponível; manual permanece em seis páginas A4 e consulta rápida em uma. Testes adicionais: oito verificações estruturais e abertura sem comandos de posição, macros/reset ou fumaça; regressão executada numa instância nova após valores deixados pelo teste web, detalhada nas evidências. Sem commit/push nesta etapa.
+
+## Pares espelhados e posição inicial dos MOVEs
+
+Solicitação do operador: 1/4 e 2/3 espelhados; imagem informa CH1–4 com 85/85/230/50. Implementado espelho horizontal Pan de 16 bits (65535 - Pan), incluindo CH2 fino; Tilt CH3/4 preservado. Qualquer pad do par controla o parceiro espelhado. Demais grupos mantêm cópia direta. Inicialização do roteador 643 passa a escrever esses quatro bytes nos quatro MOVEs; pads iniciam na coordenada correspondente (Pan 85+85/256, Tilt 230+50/256). Valores fornecidos pelo operador, sem calibração inferida da foto. Endereços, USB, intensidade, efeitos, fumaça e focos pendentes preservados. A inicialização agora posiciona os aparelhos ao abrir o projeto; o registro anterior de abertura sem comandos de posição é histórico.
+
+Validação desta alteração: 20 verificações no QLC+ 5.2.2 em cópia sem saída física, incluindo abertura nos quatro aparelhos, todos os pads dos cinco grupos, espelho dos bytes grossos/finos, Tilt preservado, ausência de deriva, modo independente e troca de grupo. Três verificações estruturais confirmam patch/USB e demais funções intactos. Prints e PDFs atualizados. Sem commit/push nesta etapa.
+
+## Cores ampliadas, âmbar clareado e transições mais suaves
+
+Solicitação: suavizar cenas/efeitos, clarear âmbar com branco e ampliar cores dos estrobos. FadeIn/FadeOut das fontes de cor passa de 1000 para 2500 ms. Âmbar dos 20 PARs passa de RGBW 150/38/0/0 para 150/65/8/105. Os tons quentes de RECEPCAO (110/48/6/78) e PREGACAO (45/20/3/32) mantêm proporção mais discreta com branco. COBs quente/frio e roda de cores dos MOVEs não receberam faixas inventadas.
+
+Estrobos passam a ter doze opções na coluna: branco, âmbar, azul, roxo, vermelho, verde, rosa, ciano, turquesa, lavanda, amarelo e apagar. Oito cores novas usam somente RGBW CH2–5 e mantêm programas CH6–15 em zero, dimmers separados. Novas fontes e seletores foram incluídos na exclusividade/limpeza das cenas existentes e APAGAR. Layout de cores 4×3; barras e ritmos preservados na coluna.
+
+PULSO SUAVE dos cinco alvos passa a 32 amostras de cosseno com interpolação de 120 ms, sem hold, ciclo de 3,84 s. Outros ritmos têm rampas ampliadas: lento 700 ms, rápido 180 ms, alternado 550 ms, duplo 120 ms, varredura 320 ms e cauda 420 ms; varredura/cauda sem patamares. Cauda mantém piso de 20%. Canais de cores, Pan/Tilt, macros e reset continuam fora dos ritmos. Novas máscaras incluídas na limpeza de efeitos. A recuperação ao parar continua retornando aos níveis manuais; não foi introduzida fade-out de máscara para zero, que causaria escurecimento.
+
+844 funções e 218 widgets; 34 aparelhos físicos e quatro fontes internas. Preservadas alterações anteriores de pares espelhados e posição inicial 85/85/230/50, ainda sem commit. Endereços, USB, perfis e focos pendentes preservados. Aparência física do âmbar requer conferência no local; só RGBW baseado no perfil atual foi usado.
+
+Validação desta revisão: seis verificações estruturais; 15 verificações no QLC+ 5.2.2 por quadros ArtDMX completos no loopback, e 16 layouts web em instância separada sem saída física. A troca de novas cores para antigas falhou inicialmente por limpeza enfileirada após a última espera; comandos movidos para antes da espera, bateria repetida e passou. Nenhuma nova bateria completa funcional dos 35 ritmos; todos foram inspecionados estruturalmente e o pulso testado com quadros finais. Prints e manual atualizados. Sem aparelhos físicos; sem commit/push nesta solicitação.

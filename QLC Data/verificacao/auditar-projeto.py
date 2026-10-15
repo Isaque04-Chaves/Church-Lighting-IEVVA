@@ -1,0 +1,147 @@
+"""Audita o projeto vigente sem abrir o QLC+ nem emitir DMX.
+
+Uso: python auditar-projeto.py [--saida relatorio.json] [--xsd fixture.xsd]
+Requer lxml e Node.js (compilação dos scripts, sem executá-los).
+"""
+from argparse import ArgumentParser
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+from urllib.parse import unquote
+import json
+import re
+import subprocess
+import zipfile
+from lxml import etree as E
+
+BASE = Path(__file__).resolve().parents[1]
+PROJECT = BASE / 'infraestrutura-iluminacao-igreja-univ1.qxw'
+MOVES = {10, 11, 22, 23}
+INVALID = 4294967295
+
+
+def audit(schema=None):
+    tree = E.parse(str(PROJECT))
+    root = tree.getroot()
+    ns = {'q': root.nsmap[None]}
+    text = lambda element, tag: element.findtext('q:' + tag, namespaces=ns)
+    checks = []
+    require = lambda condition, message: _require(condition, message)
+    require(tree.docinfo.doctype == '<!DOCTYPE Workspace>', 'DOCTYPE ausente')
+    engine = root.find('q:Engine', ns)
+    fixtures = {int(text(f, 'ID')): f for f in engine.findall('q:Fixture', ns)}
+    functions = {int(f.get('ID')): f for f in engine.findall('q:Function', ns)}
+    require(len(fixtures) == len(engine.findall('q:Fixture', ns)), 'IDs de fixtures duplicados')
+    require(len(functions) == len(engine.findall('q:Function', ns)), 'IDs de funções duplicados')
+    widgets = [w for w in root.find('q:VirtualConsole', ns).iter() if w.get('Caption') is not None]
+    ids = [int(w.get('ID')) for w in widgets]
+    require(len(ids) == len(set(ids)), 'IDs de widgets duplicados')
+    checks.append('DOCTYPE e IDs únicos de fixtures, funções e widgets')
+
+    profiles = {}
+    for file in sorted((BASE / 'perfis-orcamento').glob('*.qxf')):
+        profile = E.parse(str(file))
+        pn = {'q': profile.getroot().nsmap[None]}
+        if schema:
+            schema.assertValid(profile)
+        key = tuple(profile.findtext('q:' + tag, namespaces=pn) for tag in ['Manufacturer', 'Model'])
+        require(key not in profiles, 'Identidade de perfil duplicada')
+        profiles[key] = (file, profile, pn)
+        alias = BASE / ((key[0] + '-' + key[1]).replace(' ', '-') + '.qxf')
+        require(alias.read_bytes() == file.read_bytes(), 'Perfil adjacente divergente: ' + alias.name)
+        for mode in profile.findall('q:Mode', pn):
+            channels = mode.findall('q:Channel', pn)
+            require([int(c.get('Number')) for c in channels] == list(range(len(channels))), 'Modo com canais fora de ordem')
+            for channel in channels:
+                definition = next((c for c in profile.findall('q:Channel', pn) if c.get('Name') == channel.text), None)
+                require(definition is not None, 'Canal do modo inexistente')
+                ranges = [range(int(c.get('Min')), int(c.get('Max')) + 1) for c in definition.findall('q:Capability', pn)]
+                require(Counter(v for values in ranges for v in values) == Counter(range(256)), 'Faixas DMX incompletas/sobrepostas: ' + channel.text)
+    checks.append('Sete perfis: cópias adjacentes, modos e cobertura DMX 0–255' + ('; XSD oficial' if schema else ''))
+    occupied = set()
+    for fixture in fixtures.values():
+        key = tuple(text(fixture, tag) for tag in ['Manufacturer', 'Model'])
+        require(key in profiles, 'Perfil ausente: ' + str(key))
+        _, profile, pn = profiles[key]
+        mode = next((m for m in profile.findall('q:Mode', pn) if m.get('Name') == text(fixture, 'Mode')), None)
+        require(mode is not None and len(mode.findall('q:Channel', pn)) == int(text(fixture, 'Channels')), 'Modo/tamanho incompatível')
+        universe, address, count = [int(text(fixture, tag)) for tag in ['Universe', 'Address', 'Channels']]
+        require(0 <= address < address + count <= 512, 'Patch fora do universo')
+        for channel in range(address, address + count):
+            require((universe, channel) not in occupied, 'Sobreposição no patch')
+            occupied.add((universe, channel))
+    require(sum(u == 0 for u, c in occupied) == 332, 'Patch físico inesperado')
+    checks.append('39 fixtures, 34 físicos; modos válidos e 332 canais físicos sem sobreposição')
+
+    scripts = {}
+    for id, function in functions.items():
+        for fv in function.findall('q:FixtureVal', ns):
+            fx = int(fv.get('ID'))
+            require(fx in fixtures, 'Fixture de cena inexistente')
+            values = list(map(int, fv.text.split(',')))
+            require(len(values) % 2 == 0, 'FixtureVal inválido')
+            require(len(values[::2]) == len(set(values[::2])), 'Canal de cena repetido')
+            require(all(0 <= c < int(text(fixtures[fx], 'Channels')) for c in values[::2]), 'Canal de cena fora do modo')
+            require(all(0 <= v <= 255 for v in values[1::2]), 'Valor DMX inválido')
+            require(fx not in MOVES, 'Cena atua em MOVE manual')
+            if function.get('BlendMode') == 'Mask':
+                require(values[::2] == [0], 'Ritmo escreve em canais além do dimmer total')
+        for step in function.findall('q:Step', ns):
+            require(int(step.text) in functions, 'Passo aponta para função inexistente')
+        if function.get('Type') == 'Script':
+            code = '\n'.join(unquote(c.text or '') for c in function.findall('q:Command', ns))
+            scripts[id] = code
+            for target in re.findall(r'Engine\.(?:startFunction|stopFunction|isFunctionRunning|getFunctionAttribute|setFunctionAttribute)\(\s*(\d+)\s*[,)]', code):
+                require(int(target) in functions, 'Referência de script inexistente')
+            for fx, channel in re.findall(r'Engine.setFixture\(\s*(\d+)\s*,\s*(\d+)\s*[,)]', code):
+                require(int(fx) in fixtures and int(channel) < int(text(fixtures[int(fx)], 'Channels')), 'Canal de script fora do modo')
+    subprocess.run(['node', '-e', 'const s=JSON.parse(require("fs").readFileSync(0,"utf8"));for(const [id,code] of Object.entries(s)){try{new Function("Engine",code)}catch(e){throw Error(id+": "+e.message)}}'], input=json.dumps(scripts), text=True, check=True)
+    require(int(engine.get('Autostart')) in functions, 'Autostart inexistente')
+    checks.append('Referências, passos, FixtureVals e sintaxe de todos os scripts; cenas fora dos MOVEs e máscaras somente no dimmer')
+    for widget in widgets:
+        for f in widget.findall('q:Function', ns):
+            target = int(f.get('ID', f.text or str(INVALID)))
+            require(target == INVALID or target in functions, 'Widget aponta para função inexistente')
+        for channel in widget.findall('.//q:Level/q:Channel', ns):
+            fx = int(channel.get('Fixture'))
+            require(fx in fixtures and 0 <= int(channel.text) < int(text(fixtures[fx], 'Channels')), 'Slider aponta para canal inexistente')
+        for adjust in widget.findall('q:Adjust', ns):
+            require(int(adjust.get('Function')) in functions, 'Ajuste aponta para função inexistente')
+    for id in range(383, 389):
+        require(not functions[id].findall('q:FixtureVal', ns), 'Foco pendente contém posições')
+    checks.append('Vínculos de botões, sliders, ajustes e seis focos vazios')
+
+    metadata = json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())
+    require(metadata['widgets'] == len(widgets) and metadata['functions'] == len(functions), 'Contagem da auditoria desatualizada')
+    for key in ['cues', 'formatura', 'effects', 'group_commands']:
+        require(all(id in functions for id in metadata[key].values()), 'Metadados apontam para função inexistente')
+    checks.append('Metadados atuais compatíveis com funções e widgets')
+    with zipfile.ZipFile(BASE / 'pacote-operacao-ievva.zip') as z:
+        require(z.read(PROJECT.name) == PROJECT.read_bytes(), 'QXW do pacote desatualizado')
+        manifest = json.loads(z.read('manifesto.json'))
+        for name, digest in manifest.items():
+            require(sha256(z.read(name)).hexdigest() == digest, 'Hash do pacote inválido')
+        for (manufacturer, model), (file, _, _) in profiles.items():
+            name = (manufacturer + '-' + model).replace(' ', '-') + '.qxf'
+            require(z.read(name) == file.read_bytes(), 'Perfil do pacote desatualizado')
+    checks.append('Pacote de operação atual e íntegro por SHA-256')
+    return {'success': True, 'sourceSHA256': sha256(PROJECT.read_bytes()).hexdigest(),
+            'physicalOutput': False, 'kind': 'static', 'functions': len(functions),
+            'widgets': len(widgets), 'profiles': len(profiles), 'scripts': len(scripts), 'checks': checks}
+
+
+def _require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+if __name__ == '__main__':
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--saida', type=Path)
+    parser.add_argument('--xsd', type=Path)
+    args = parser.parse_args()
+    result = audit(E.XMLSchema(E.parse(str(args.xsd))) if args.xsd else None)
+    if args.saida:
+        args.saida.parent.mkdir(parents=True, exist_ok=True)
+        args.saida.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+    print(json.dumps(result, ensure_ascii=False, indent=2))

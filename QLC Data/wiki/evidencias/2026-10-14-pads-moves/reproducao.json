@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "profile": "perfil suspenso do commit 5e34e95",
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "button": [
+    128,
+    0,
+    128,
+    0
+  ],
+  "pad": [
+    128,
+    0,
+    128,
+    0
+  ],
+  "resultado": "Centralizar funciona; pad não altera Pan/Tilt mesmo após CONTROLE MANUAL. Simulação de perfil antigo, não inspeção do Windows do operador."
+}

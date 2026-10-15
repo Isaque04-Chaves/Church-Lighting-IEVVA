@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "checks": {
+    "quatro_referencias_novo_perfil": true,
+    "apenas_modelo_mudou_no_projeto": true,
+    "perfil_junto_projeto_identico": true
+  },
+  "workspace_sha256": "df2a3cee324426c65989aa627226c1e21c19e102d2d62189496f151c70124381"
+}
