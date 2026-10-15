@@ -19,6 +19,9 @@ tree = E.parse(str(args.entrada))
 ns = {'q': tree.getroot().nsmap[None]}
 q = lambda name: '{' + ns['q'] + '}' + name
 for node in tree.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback', namespaces=ns):
+    # Os comandos de brilho, centro e fade dependem deste circuito interno.
+    if node.getparent().get('ID') == '2' and node.get('Plugin') == 'Loopback' and node.get('Line') == '0':
+        continue
     node.getparent().remove(node)
 universe = tree.find('.//q:InputOutputMap/q:Universe[@ID="0"]', ns)
 assert universe is not None

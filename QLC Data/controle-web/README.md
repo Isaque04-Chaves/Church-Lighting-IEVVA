@@ -1,76 +1,45 @@
-> **MOVEs:** controles manuais de luz, intensidade e movimento juntos na tela MOVIMENTO. Cenas/ritmos não alteram os MOVEs; os grupos espelham somente Pan, com Tilt igual.
+# Controle da iluminação pelo navegador
 
-> **Fades:** três botões na tela CULTO: Rápido 0,8 s, Padrão 1,6 s e Lento 3,2 s. Valem para as transições de cenas e cores em todas as abas; selecione antes de trocar a cor/cena.
+O computador da mesa mantém o **QLC+ 5.2.2** aberto com o projeto vigente. O celular ou outro computador, na mesma rede, opera os mesmos controles pelo navegador. A console nativa continua sendo a referência principal; o celular é complementar.
 
-> **Versão atual:** mapas oficiais 10CH/14CH/8CH, fade 1,6 s e três sincronismos. Posição e limites dos BEAMs em campos de 0–100% na tela MOVIMENTO pelo navegador, ligados aos joysticks nativos. [Mapas vigentes](../wiki/canais-oficiais.md).
+## Instalar no computador da mesa
 
-# Controle da iluminação pelo celular
-
-O computador da mesa mantém o QLC+ 5.2.2 aberto. O celular usa o navegador, na mesma rede, para operar as mesmas cenas e controles do projeto. Não precisa de aplicativo no celular.
-
-## Preparar no computador da mesa
-
-1. Abra **infraestrutura-iluminacao-igreja-univ1.qxw** no QLC+ **5.2.2**.
-2. Habilite o servidor web do QLC+ e confira a porta configurada.
-3. Instale os três arquivos **operadores.html**, **operadores.css** e **operadores.js** na pasta **web** da instalação do QLC+, junto de **webaccess-v5.js** e **webaccess-v5.css**. Preserve os arquivos originais. Não coloque os arquivos apenas ao lado do `.qxw`: ele não incorpora a página web.
-4. Com Python disponível, o auxiliar faz a cópia e verifica a pasta de destino:
+1. Extraia o [pacote de operação](../pacote-operacao-ievva.zip) inteiro e abra `infraestrutura-iluminacao-igreja-univ1.qxw`. Mantenha os sete QXFs junto dele.
+2. Habilite o servidor web do QLC+ e confira sua porta.
+3. Copie **quatro arquivos** desta pasta para a pasta **web** da instalação do QLC+: `operadores.html`, `operadores.css`, `operadores.js` e `posicoes-moves.js`. Preserve `webaccess-v5.js` e `webaccess-v5.css` originais. Copiar apenas ao lado do QXW não instala a página.
+4. Com Python disponível, o auxiliar faz essa cópia:
 
    ```text
    python instalar-controle.py --web-dir "CAMINHO DA PASTA WEB DO QLC+"
    ```
 
-5. No celular, abra **http://IP-DO-COMPUTADOR:PORTA/operadores.html** e espere aparecer **Conectado**. A porta e o IP são os do computador da mesa; não são os do celular.
+5. No navegador, abra `http://IP-DO-COMPUTADOR:PORTA/operadores.html`. Espere aparecer **Conectado** e os controles serem liberados. Após atualizar os arquivos, recarregue a página; se necessário, use Ctrl+F5.
 
-Se necessário, permita o acesso à porta do QLC+ no firewall do computador apenas na rede local. Use a autenticação e as permissões do servidor QLC+ quando configuradas. Esta página usa o servidor existente; não oferece uma segunda autenticação. Não é necessário publicar a mesa na internet.
+A porta e o IP pertencem ao computador da mesa. Quando necessário, permita a porta no firewall da rede local. Use as permissões/autenticação do servidor QLC+ quando configuradas; esta página não adiciona autenticação própria.
 
 ## Operar
 
-- Escolha **CULTO**, **PAR LED**, **OUTRAS LUZES** ou **MOVIMENTO** no topo.
-- **PARAR EFEITOS** e **BLACKOUT** ficam no topo mesmo ao rolar a página.
-- Em **PAR LED**, cada cartão reúne as cores e o nível daquele aparelho. **TODOS OS PAR** fica ao final.
-- Em **OUTRAS LUZES**, role até o grupo desejado.
-- No celular, toque **Ritmos** para abrir os padrões. A seção começa recolhida para dar espaço às cenas e aos ajustes.
-- Em **MOVIMENTO**, use **CONTROLE MANUAL / LIBERAR FOCOS** antes do pad. **CALIBRAR** permanece bloqueado.
-- Se aparecer **Sem conexão**, os controles ficam bloqueados. Espere reconectar e confira a mesa; os comandos feitos sem conexão não são guardados para executar depois. A perda do celular não apaga nem para automaticamente a iluminação.
+- **CULTO:** escolha RAPIDO (0,8 s), PADRAO (1,6 s) ou LENTO (3,2 s) antes de trocar a cena/cor. O ajuste não altera o ritmo.
+- **PAR LED:** um cartão de cores e uma barra controlam os 20 PARs juntos. BORDA OFF, BORDA 1–5 e VELOCIDADE BORDA controlam os efeitos de borda do grupo.
+- **OUTRAS LUZES:** COBs e estrobos têm cores, barras individuais e de grupo. VENTOINHAS e EJECAO DE FUMACA comandam as duas máquinas juntas. PARAR FUMACA zera a emissão e sua barra, preservando as ventoinhas.
+- **MOVIMENTO:** ACENDER/APAGAR MOVES, brilhos individuais/coletivo, pads e nove ajustes CH5–13. CH6 é dimmer; CH7=0/251–255 é contínua, 1–250 é estrobo. A roda de cores permanece em slider CH8, sem cores nomeadas não confirmadas. Reset CH14 não tem controle.
+- **Sincronismo:** 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam primeiro; qualquer pad participante comanda. Apenas Pan é espelhado; Tilt permanece igual. INDEPENDENTES libera.
+- **Posição e limites:** digite Pan/Tilt e seus limites de 0 a 100%, depois APLICAR. Os eixos estão invertidos; aumentar a posição reduz o DMX. Os pontos dos seguidores não acompanham visualmente o pad que comanda. Esses campos são do navegador; a console nativa mantém os pads.
+- **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas e ritmos não comandam os MOVEs.
+- **PARAR EFEITOS** e **BLACKOUT** permanecem no topo ao rolar. GERAL e BLACKOUT continuam globais; BLACKOUT não para motores nem emissão de fumaça. Para encerrar, use APAGAR CULTO e APAGAR MOVES.
 
-Use ritmos e movimento nos aparelhos somente após o ensaio e a liberação do responsável. Os percentuais exibidos não são uma recomendação de brilho para o culto.
+Os focos CALIBRAR continuam bloqueados até medição física. Os percentuais são ajustes do software, não uma recomendação de intensidade para o culto.
 
-## O que já foi conferido
+## Se a conexão cair
 
-Chromium em telas de 360 × 800, 390 × 844, 768 × 1024 e 1920 × 1080, usando o QLC+ real e uma cópia sem Input/Output. Foram conferidos layout, controles por toque, conexão, focos bloqueados e comandos gerais. Não houve teste em telefone físico, Safari/iPhone, rede da igreja ou interface USB-DMX.
+Os controles ficam bloqueados e nenhum comando é guardado para envio posterior. Ao reconectar, a página só libera a operação após recarregar e conferir o projeto. Se o arquivo estiver desatualizado/incompatível, aparece um aviso. A perda de conexão não apaga a iluminação nem interrompe a emissão contínua de fumaça: pare pela mesa ou após reconectar.
 
-O layout usa os widgets e IDs recebidos do QLC+, sem duplicar funções no projeto. Ele exige o QLC+ 5.2.2 e as quatro páginas vigentes. A interface web padrão continua disponível no endereço principal do servidor.
+## Verificação técnica
 
-## Repetir a validação técnica
+[Revisão e pendências vigentes](../wiki/revisao-comandos.md) · [Como repetir os testes](../verificacao/README.md).
 
-O auxiliar **validar-controle.py** requer Python, lxml, Playwright e Chromium. Inicie o QLC+ com uma cópia sem Input/Output e um servidor web local antes de executar. Ele exige essa cópia como argumento e grava capturas/relatório na pasta indicada:
+Chromium foi conferido em 360 × 800, 390 × 844, 768 × 1024 e 1920 × 1080, com testes de toque, conexão e focos bloqueados. Telefone físico, Safari/iPhone e rede da igreja continuam pendentes. Os testes usam cópias sem saída física; não comprovam os aparelhos.
 
-```text
-python validar-controle.py --porta 18766 --workspace /CAMINHO/copia-sem-saida.qxw --saida /CAMINHO/relatorios
-```
+A interface usa widgets recebidos de `/vc.json`; a entrada numérica também usa os IDs internos dos limites do projeto. Instale projeto e apresentação da mesma revisão. A interface web original continua disponível no endereço principal do servidor.
 
-[Guia dos operadores](../README.md) · [Evidências desta revisão](../wiki/evidencias/2026-10-06-console-web/README.md)
-
-## Ampliação para 20 PARs — 12/10/2026
-
-O projeto vigente fornece um único cartão PAR e uma barra para os 20 aparelhos; são 20 faders no conjunto. A apresentação web lê esses controles diretamente do arquivo; mantenha os mesmos arquivos de apresentação instalados. [Captura histórica da revisão individual](../wiki/evidencias/2026-10-12-20-pars/web/390-1.png) · [Validação atual](../wiki/evidencias/2026-10-12-20-pars/README.md).
-
-## Grupo único e CAUDA
-
-Atualize operadores.js e operadores.css no computador da mesa junto do projeto: a apresentação agora usa o grupo único de PARs e reconhece o sétimo ritmo CAUDA. [Validação vigente](../wiki/evidencias/2026-10-12-grupo-cauda/README.md).
-
-## Fumaça
-
-Em OUTRAS LUZES, VENTOINHAS e EJECAO DE FUMACA controlam ambas as máquinas. A emissão é contínua até zerar a barra ou PARAR FUMACA; a barra volta a zero ao parar. Atualize operadores.js/css junto do projeto. Perda de conexão não interrompe emissão; operar a parada pela mesa.
-
-## Bordas e fades
-
-PAR LED ganhou BORDA OFF, cinco funções e VELOCIDADE BORDA para o grupo inteiro. Reinstale operadores.js/css junto do projeto atualizado. As cenas RGB usam fade de 1,6 segundos, e os ritmos usam rampas nativas. As luzes começam em 100%, com fumaça/ventilação em zero.
-
-MOVIMENTO inclui AJUSTES DOS MOVES com nove barras DMX para os quatro aparelhos juntos: velocidade, shutter/strobo, cores, gobo, rotações, prisma, foco e zoom. São ajustes manuais em 0–255; confirmar resposta dos aparelhos. Macros e reset não têm acionamento. Reinstale operadores.js/css para ver o quadro.
-
-A console nativa Full HD é a referência principal do layout. O celular é uma interface complementar, sem ditar a geometria da mesa. Fumaça agora usa VENTOINHAS e EJECAO DE FUMACA para ambas as máquinas; PARAR FUMACA zera também a barra de ejeção. Perda de conexão não cancela emissão contínua: parar pelo QLC+ ou zerar a barra.
-
-Em MOVIMENTO, SINCRONIZAR MOVES oferece 1/2, 1/4, 2/3, 3/4 e 1/2/3/4. Qualquer pad do grupo controla os membros; INDEPENDENTES libera. Os pontos dos seguidores não se reposicionam automaticamente.
-
-Estrobos: doze opções de cor/apagar na coluna. PULSO SUAVE usa curva contínua e ÂMBAR inclui branco.
+[Guia dos operadores](../README.md)

@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-15",
+  "sourceFiles": {
+    "QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw": "6b7bbf9015bb8ee95162a2152b24908a39a7558ecb800b1b64d872ae8226809e",
+    "QLC Data/controle-web/operadores.css": "f541b1bb711ecc4c13196d1adecbd2d90cdd663938f2d44cd947075ddb16c8d7",
+    "QLC Data/controle-web/operadores.html": "e1f2415636625a0db44ae0a40b0b8a2f0cf0a53788fb006658341ed68182340b",
+    "QLC Data/controle-web/operadores.js": "d56bee9d0738665d74d2ce463c94ac61942783af5665ea47729a7b0536b3aa8b",
+    "QLC Data/controle-web/posicoes-moves.js": "1ffa025255df589a8c1e7d8b1d41d4c15432dbad984f2d7e467a1e1d9dcdeb9a"
+  },
+  "testCopies": {
+    "webLayouts": {
+      "path": "/workspace/.cloud-setup/test/pacote-moves/sem-saida-fisica.qxw",
+      "sha256": "238e69a60cd7826e9c4807b30467d059f5c81e3ffe6987537b0150e4eaf4e940"
+    },
+    "movesFadesHolyricsNumericWeb": {
+      "path": "integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw",
+      "sha256": "9c81cb6a7c5a99b312f6a17cd2d1f90164481e49fc1ebd4d651611ba7fbab773"
+    },
+    "artnetMotorAndLevels": {
+      "path": "/workspace/.cloud-setup/test/revisao-geral/loopback.qxw",
+      "sha256": "e7d4ae443031e12a62cc9797e70996adad58fd2eb788d4f609cf3f41dac5124e"
+    }
+  }
+}

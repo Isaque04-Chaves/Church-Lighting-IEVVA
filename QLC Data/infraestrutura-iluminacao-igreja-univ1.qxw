@@ -8027,17 +8027,17 @@
     </Function>
     <Function ID="252" Name="Passo de intensidade 22" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,255</FixtureVal>
+      <FixtureVal ID="13">0,255</FixtureVal>
+      <FixtureVal ID="14">0,255</FixtureVal>
+      <FixtureVal ID="15">0,255</FixtureVal>
     </Function>
     <Function ID="253" Name="Passo de intensidade 23" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
     </Function>
     <Function ID="254" Name="COB / PISCA LENTO" Type="Script" Path="Ritmos/COB" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -8211,52 +8211,52 @@
       <Step Number="0" FadeIn="153" Hold="0" FadeOut="0">676</Step><Step Number="1" FadeIn="153" Hold="0" FadeOut="0">677</Step><Step Number="2" FadeIn="153" Hold="0" FadeOut="0">678</Step><Step Number="3" FadeIn="153" Hold="0" FadeOut="0">679</Step><Step Number="4" FadeIn="153" Hold="0" FadeOut="0">680</Step><Step Number="5" FadeIn="153" Hold="0" FadeOut="0">681</Step><Step Number="6" FadeIn="153" Hold="0" FadeOut="0">682</Step><Step Number="7" FadeIn="153" Hold="0" FadeOut="0">683</Step><Step Number="8" FadeIn="153" Hold="0" FadeOut="0">684</Step><Step Number="9" FadeIn="153" Hold="0" FadeOut="0">685</Step><Step Number="10" FadeIn="153" Hold="0" FadeOut="0">686</Step><Step Number="11" FadeIn="153" Hold="0" FadeOut="0">687</Step><Step Number="12" FadeIn="153" Hold="0" FadeOut="0">688</Step><Step Number="13" FadeIn="153" Hold="0" FadeOut="0">689</Step><Step Number="14" FadeIn="153" Hold="0" FadeOut="0">690</Step><Step Number="15" FadeIn="153" Hold="0" FadeOut="0">691</Step><Step Number="16" FadeIn="153" Hold="0" FadeOut="0">692</Step><Step Number="17" FadeIn="153" Hold="0" FadeOut="0">693</Step><Step Number="18" FadeIn="153" Hold="0" FadeOut="0">694</Step><Step Number="19" FadeIn="153" Hold="0" FadeOut="0">695</Step><Step Number="20" FadeIn="153" Hold="0" FadeOut="0">696</Step><Step Number="21" FadeIn="153" Hold="0" FadeOut="0">697</Step></Function>
     <Function ID="258" Name="Passo de intensidade 24" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,10,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,10</FixtureVal>
+      <FixtureVal ID="13">0,10</FixtureVal>
+      <FixtureVal ID="14">0,10</FixtureVal>
+      <FixtureVal ID="15">0,10</FixtureVal>
     </Function>
     <Function ID="259" Name="Passo de intensidade 25" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,37,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,37</FixtureVal>
+      <FixtureVal ID="13">0,37</FixtureVal>
+      <FixtureVal ID="14">0,37</FixtureVal>
+      <FixtureVal ID="15">0,37</FixtureVal>
     </Function>
     <Function ID="260" Name="Passo de intensidade 26" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,79,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,79</FixtureVal>
+      <FixtureVal ID="13">0,79</FixtureVal>
+      <FixtureVal ID="14">0,79</FixtureVal>
+      <FixtureVal ID="15">0,79</FixtureVal>
     </Function>
     <Function ID="261" Name="Passo de intensidade 27" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,127,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,127,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,127,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,127,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,127</FixtureVal>
+      <FixtureVal ID="13">0,127</FixtureVal>
+      <FixtureVal ID="14">0,127</FixtureVal>
+      <FixtureVal ID="15">0,127</FixtureVal>
     </Function>
     <Function ID="262" Name="Passo de intensidade 28" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,176,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,176</FixtureVal>
+      <FixtureVal ID="13">0,176</FixtureVal>
+      <FixtureVal ID="14">0,176</FixtureVal>
+      <FixtureVal ID="15">0,176</FixtureVal>
     </Function>
     <Function ID="263" Name="Passo de intensidade 29" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,217,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,217,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,217,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,217,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,217</FixtureVal>
+      <FixtureVal ID="13">0,217</FixtureVal>
+      <FixtureVal ID="14">0,217</FixtureVal>
+      <FixtureVal ID="15">0,217</FixtureVal>
     </Function>
     <Function ID="264" Name="Passo de intensidade 30" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,245,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,245,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,245,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,245,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,245</FixtureVal>
+      <FixtureVal ID="13">0,245</FixtureVal>
+      <FixtureVal ID="14">0,245</FixtureVal>
+      <FixtureVal ID="15">0,245</FixtureVal>
     </Function>
     <Function ID="265" Name="COB / PULSO SUAVE" Type="Script" Path="Ritmos/COB" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -8346,17 +8346,17 @@
     </Function>
     <Function ID="267" Name="Passo de intensidade 31" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,255</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,255</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
     </Function>
     <Function ID="268" Name="Passo de intensidade 32" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,255</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,255</FixtureVal>
     </Function>
     <Function ID="269" Name="COB / ALTERNADO" Type="Script" Path="Ritmos/COB" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -8536,31 +8536,31 @@
     </Function>
     <Function ID="273" Name="Passo de intensidade 33" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,255</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
     </Function>
     <Function ID="274" Name="Passo de intensidade 34" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,255</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
     </Function>
     <Function ID="275" Name="Passo de intensidade 35" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,255</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
     </Function>
     <Function ID="276" Name="Passo de intensidade 36" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,255</FixtureVal>
     </Function>
     <Function ID="277" Name="COB / VARREDURA" Type="Script" Path="Ritmos/COB" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -9846,10 +9846,10 @@
       <FixtureVal ID="7">0,255</FixtureVal>
       <FixtureVal ID="8">0,255</FixtureVal>
       <FixtureVal ID="9">0,255</FixtureVal>
-      <FixtureVal ID="12">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,255</FixtureVal>
+      <FixtureVal ID="13">0,255</FixtureVal>
+      <FixtureVal ID="14">0,255</FixtureVal>
+      <FixtureVal ID="15">0,255</FixtureVal>
       <FixtureVal ID="16">0,255</FixtureVal>
       <FixtureVal ID="17">0,255</FixtureVal>
       <FixtureVal ID="18">0,255</FixtureVal>
@@ -9877,10 +9877,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10078,10 +10078,10 @@
       <FixtureVal ID="7">0,10</FixtureVal>
       <FixtureVal ID="8">0,10</FixtureVal>
       <FixtureVal ID="9">0,10</FixtureVal>
-      <FixtureVal ID="12">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,10,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,10</FixtureVal>
+      <FixtureVal ID="13">0,10</FixtureVal>
+      <FixtureVal ID="14">0,10</FixtureVal>
+      <FixtureVal ID="15">0,10</FixtureVal>
       <FixtureVal ID="16">0,10</FixtureVal>
       <FixtureVal ID="17">0,10</FixtureVal>
       <FixtureVal ID="18">0,10</FixtureVal>
@@ -10109,10 +10109,10 @@
       <FixtureVal ID="7">0,37</FixtureVal>
       <FixtureVal ID="8">0,37</FixtureVal>
       <FixtureVal ID="9">0,37</FixtureVal>
-      <FixtureVal ID="12">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,37,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,37</FixtureVal>
+      <FixtureVal ID="13">0,37</FixtureVal>
+      <FixtureVal ID="14">0,37</FixtureVal>
+      <FixtureVal ID="15">0,37</FixtureVal>
       <FixtureVal ID="16">0,37</FixtureVal>
       <FixtureVal ID="17">0,37</FixtureVal>
       <FixtureVal ID="18">0,37</FixtureVal>
@@ -10140,10 +10140,10 @@
       <FixtureVal ID="7">0,79</FixtureVal>
       <FixtureVal ID="8">0,79</FixtureVal>
       <FixtureVal ID="9">0,79</FixtureVal>
-      <FixtureVal ID="12">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,79,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,79</FixtureVal>
+      <FixtureVal ID="13">0,79</FixtureVal>
+      <FixtureVal ID="14">0,79</FixtureVal>
+      <FixtureVal ID="15">0,79</FixtureVal>
       <FixtureVal ID="16">0,79</FixtureVal>
       <FixtureVal ID="17">0,79</FixtureVal>
       <FixtureVal ID="18">0,79</FixtureVal>
@@ -10171,10 +10171,10 @@
       <FixtureVal ID="7">0,127</FixtureVal>
       <FixtureVal ID="8">0,127</FixtureVal>
       <FixtureVal ID="9">0,127</FixtureVal>
-      <FixtureVal ID="12">0,127,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,127,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,127,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,127,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,127</FixtureVal>
+      <FixtureVal ID="13">0,127</FixtureVal>
+      <FixtureVal ID="14">0,127</FixtureVal>
+      <FixtureVal ID="15">0,127</FixtureVal>
       <FixtureVal ID="16">0,127</FixtureVal>
       <FixtureVal ID="17">0,127</FixtureVal>
       <FixtureVal ID="18">0,127</FixtureVal>
@@ -10202,10 +10202,10 @@
       <FixtureVal ID="7">0,176</FixtureVal>
       <FixtureVal ID="8">0,176</FixtureVal>
       <FixtureVal ID="9">0,176</FixtureVal>
-      <FixtureVal ID="12">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,176,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,176</FixtureVal>
+      <FixtureVal ID="13">0,176</FixtureVal>
+      <FixtureVal ID="14">0,176</FixtureVal>
+      <FixtureVal ID="15">0,176</FixtureVal>
       <FixtureVal ID="16">0,176</FixtureVal>
       <FixtureVal ID="17">0,176</FixtureVal>
       <FixtureVal ID="18">0,176</FixtureVal>
@@ -10233,10 +10233,10 @@
       <FixtureVal ID="7">0,217</FixtureVal>
       <FixtureVal ID="8">0,217</FixtureVal>
       <FixtureVal ID="9">0,217</FixtureVal>
-      <FixtureVal ID="12">0,217,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,217,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,217,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,217,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,217</FixtureVal>
+      <FixtureVal ID="13">0,217</FixtureVal>
+      <FixtureVal ID="14">0,217</FixtureVal>
+      <FixtureVal ID="15">0,217</FixtureVal>
       <FixtureVal ID="16">0,217</FixtureVal>
       <FixtureVal ID="17">0,217</FixtureVal>
       <FixtureVal ID="18">0,217</FixtureVal>
@@ -10264,10 +10264,10 @@
       <FixtureVal ID="7">0,245</FixtureVal>
       <FixtureVal ID="8">0,245</FixtureVal>
       <FixtureVal ID="9">0,245</FixtureVal>
-      <FixtureVal ID="12">0,245,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,245,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,245,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,245,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,245</FixtureVal>
+      <FixtureVal ID="13">0,245</FixtureVal>
+      <FixtureVal ID="14">0,245</FixtureVal>
+      <FixtureVal ID="15">0,245</FixtureVal>
       <FixtureVal ID="16">0,245</FixtureVal>
       <FixtureVal ID="17">0,245</FixtureVal>
       <FixtureVal ID="18">0,245</FixtureVal>
@@ -10381,10 +10381,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,255</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,255</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,255</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,255</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,255</FixtureVal>
@@ -10412,10 +10412,10 @@
       <FixtureVal ID="7">0,255</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,255</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,255</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,255</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,255</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10647,10 +10647,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10678,10 +10678,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10709,10 +10709,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10740,10 +10740,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10771,10 +10771,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10802,10 +10802,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10833,10 +10833,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10864,10 +10864,10 @@
       <FixtureVal ID="7">0,255</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10895,10 +10895,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,255</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10926,10 +10926,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,255</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10957,10 +10957,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,255</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -10988,10 +10988,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,255</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -11019,10 +11019,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,255</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -11050,10 +11050,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,255</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -11081,10 +11081,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,255</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -11112,10 +11112,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,255</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -11143,10 +11143,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,255</FixtureVal>
@@ -11174,10 +11174,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -11205,10 +11205,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -11236,10 +11236,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -11267,10 +11267,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -11298,10 +11298,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -13130,10 +13130,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -13161,10 +13161,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -13192,10 +13192,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -13223,10 +13223,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -13254,10 +13254,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -13285,10 +13285,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -13316,10 +13316,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -13347,10 +13347,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -13378,10 +13378,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -13409,10 +13409,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -14004,31 +14004,31 @@
     </Function>
     <Function ID="567" Name="COB / CAUDA / 1" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,102,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,153,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,204,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,255</FixtureVal>
+      <FixtureVal ID="13">0,102</FixtureVal>
+      <FixtureVal ID="14">0,153</FixtureVal>
+      <FixtureVal ID="15">0,204</FixtureVal>
     </Function>
     <Function ID="568" Name="COB / CAUDA / 2" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,204,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,102,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,153,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,204</FixtureVal>
+      <FixtureVal ID="13">0,255</FixtureVal>
+      <FixtureVal ID="14">0,102</FixtureVal>
+      <FixtureVal ID="15">0,153</FixtureVal>
     </Function>
     <Function ID="569" Name="COB / CAUDA / 3" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,153,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,204,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,102,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,153</FixtureVal>
+      <FixtureVal ID="13">0,204</FixtureVal>
+      <FixtureVal ID="14">0,255</FixtureVal>
+      <FixtureVal ID="15">0,102</FixtureVal>
     </Function>
     <Function ID="570" Name="COB / CAUDA / 4" Type="Scene" Path="Interno/Ritmos" BlendMode="Mask" Hidden="True">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,102,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,153,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,204,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,102</FixtureVal>
+      <FixtureVal ID="13">0,153</FixtureVal>
+      <FixtureVal ID="14">0,204</FixtureVal>
+      <FixtureVal ID="15">0,255</FixtureVal>
     </Function>
     <Function ID="571" Name="COB / CAUDA" Type="Script" Path="Ritmos/COB" Version="2">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -14384,10 +14384,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14415,10 +14415,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14446,10 +14446,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14477,10 +14477,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14508,10 +14508,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14539,10 +14539,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14570,10 +14570,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14601,10 +14601,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14632,10 +14632,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14663,10 +14663,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14694,10 +14694,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14725,10 +14725,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14756,10 +14756,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14787,10 +14787,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14818,10 +14818,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14849,10 +14849,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14880,10 +14880,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14911,10 +14911,10 @@
       <FixtureVal ID="31">0,255</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14942,10 +14942,10 @@
       <FixtureVal ID="31">0,204</FixtureVal>
       <FixtureVal ID="32">0,255</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -14973,10 +14973,10 @@
       <FixtureVal ID="31">0,153</FixtureVal>
       <FixtureVal ID="32">0,204</FixtureVal>
       <FixtureVal ID="33">0,255</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -15004,10 +15004,10 @@
       <FixtureVal ID="31">0,102</FixtureVal>
       <FixtureVal ID="32">0,153</FixtureVal>
       <FixtureVal ID="33">0,204</FixtureVal>
-      <FixtureVal ID="12">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,255</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -15035,10 +15035,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,102</FixtureVal>
       <FixtureVal ID="33">0,153</FixtureVal>
-      <FixtureVal ID="12">0,204,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,204</FixtureVal>
+      <FixtureVal ID="13">0,255</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -15066,10 +15066,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,102</FixtureVal>
-      <FixtureVal ID="12">0,153,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,204,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,153</FixtureVal>
+      <FixtureVal ID="13">0,204</FixtureVal>
+      <FixtureVal ID="14">0,255</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -15097,10 +15097,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,102,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,153,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,204,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,102</FixtureVal>
+      <FixtureVal ID="13">0,153</FixtureVal>
+      <FixtureVal ID="14">0,204</FixtureVal>
+      <FixtureVal ID="15">0,255</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -15128,10 +15128,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,102,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,153,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,204,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,102</FixtureVal>
+      <FixtureVal ID="14">0,153</FixtureVal>
+      <FixtureVal ID="15">0,204</FixtureVal>
       <FixtureVal ID="16">0,255</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -15159,10 +15159,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,102,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,153,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,102</FixtureVal>
+      <FixtureVal ID="15">0,153</FixtureVal>
       <FixtureVal ID="16">0,204</FixtureVal>
       <FixtureVal ID="17">0,255</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -15190,10 +15190,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,102,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,102</FixtureVal>
       <FixtureVal ID="16">0,153</FixtureVal>
       <FixtureVal ID="17">0,204</FixtureVal>
       <FixtureVal ID="18">0,255</FixtureVal>
@@ -15221,10 +15221,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,102</FixtureVal>
       <FixtureVal ID="17">0,153</FixtureVal>
       <FixtureVal ID="18">0,204</FixtureVal>
@@ -15252,10 +15252,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,102</FixtureVal>
       <FixtureVal ID="18">0,153</FixtureVal>
@@ -15283,10 +15283,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,102</FixtureVal>
@@ -15314,10 +15314,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -15345,10 +15345,10 @@
       <FixtureVal ID="31">0,51</FixtureVal>
       <FixtureVal ID="32">0,51</FixtureVal>
       <FixtureVal ID="33">0,51</FixtureVal>
-      <FixtureVal ID="12">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,51,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,51,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,51</FixtureVal>
+      <FixtureVal ID="13">0,51</FixtureVal>
+      <FixtureVal ID="14">0,51</FixtureVal>
+      <FixtureVal ID="15">0,51</FixtureVal>
       <FixtureVal ID="16">0,51</FixtureVal>
       <FixtureVal ID="17">0,51</FixtureVal>
       <FixtureVal ID="18">0,51</FixtureVal>
@@ -16447,227 +16447,227 @@
     </Function>
     <Function ID="676" Name="COB / PULSO SUAVE / CURVA 1" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
     </Function>
     <Function ID="677" Name="COB / PULSO SUAVE / CURVA 2" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,5,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,5</FixtureVal>
+      <FixtureVal ID="13">0,5</FixtureVal>
+      <FixtureVal ID="14">0,5</FixtureVal>
+      <FixtureVal ID="15">0,5</FixtureVal>
     </Function>
     <Function ID="678" Name="COB / PULSO SUAVE / CURVA 3" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,20,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,20</FixtureVal>
+      <FixtureVal ID="13">0,20</FixtureVal>
+      <FixtureVal ID="14">0,20</FixtureVal>
+      <FixtureVal ID="15">0,20</FixtureVal>
     </Function>
     <Function ID="679" Name="COB / PULSO SUAVE / CURVA 4" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,44,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,44</FixtureVal>
+      <FixtureVal ID="13">0,44</FixtureVal>
+      <FixtureVal ID="14">0,44</FixtureVal>
+      <FixtureVal ID="15">0,44</FixtureVal>
     </Function>
     <Function ID="680" Name="COB / PULSO SUAVE / CURVA 5" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,75,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,75</FixtureVal>
+      <FixtureVal ID="13">0,75</FixtureVal>
+      <FixtureVal ID="14">0,75</FixtureVal>
+      <FixtureVal ID="15">0,75</FixtureVal>
     </Function>
     <Function ID="681" Name="COB / PULSO SUAVE / CURVA 6" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,109,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,109</FixtureVal>
+      <FixtureVal ID="13">0,109</FixtureVal>
+      <FixtureVal ID="14">0,109</FixtureVal>
+      <FixtureVal ID="15">0,109</FixtureVal>
     </Function>
     <Function ID="682" Name="COB / PULSO SUAVE / CURVA 7" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,146,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,146</FixtureVal>
+      <FixtureVal ID="13">0,146</FixtureVal>
+      <FixtureVal ID="14">0,146</FixtureVal>
+      <FixtureVal ID="15">0,146</FixtureVal>
     </Function>
     <Function ID="683" Name="COB / PULSO SUAVE / CURVA 8" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,180,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,180</FixtureVal>
+      <FixtureVal ID="13">0,180</FixtureVal>
+      <FixtureVal ID="14">0,180</FixtureVal>
+      <FixtureVal ID="15">0,180</FixtureVal>
     </Function>
     <Function ID="684" Name="COB / PULSO SUAVE / CURVA 9" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,211,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,211</FixtureVal>
+      <FixtureVal ID="13">0,211</FixtureVal>
+      <FixtureVal ID="14">0,211</FixtureVal>
+      <FixtureVal ID="15">0,211</FixtureVal>
     </Function>
     <Function ID="685" Name="COB / PULSO SUAVE / CURVA 10" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,235,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,235</FixtureVal>
+      <FixtureVal ID="13">0,235</FixtureVal>
+      <FixtureVal ID="14">0,235</FixtureVal>
+      <FixtureVal ID="15">0,235</FixtureVal>
     </Function>
     <Function ID="686" Name="COB / PULSO SUAVE / CURVA 11" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,250,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,250</FixtureVal>
+      <FixtureVal ID="13">0,250</FixtureVal>
+      <FixtureVal ID="14">0,250</FixtureVal>
+      <FixtureVal ID="15">0,250</FixtureVal>
     </Function>
     <Function ID="687" Name="COB / PULSO SUAVE / CURVA 12" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,255</FixtureVal>
+      <FixtureVal ID="13">0,255</FixtureVal>
+      <FixtureVal ID="14">0,255</FixtureVal>
+      <FixtureVal ID="15">0,255</FixtureVal>
     </Function>
     <Function ID="688" Name="COB / PULSO SUAVE / CURVA 13" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,250,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,250</FixtureVal>
+      <FixtureVal ID="13">0,250</FixtureVal>
+      <FixtureVal ID="14">0,250</FixtureVal>
+      <FixtureVal ID="15">0,250</FixtureVal>
     </Function>
     <Function ID="689" Name="COB / PULSO SUAVE / CURVA 14" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,235,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,235</FixtureVal>
+      <FixtureVal ID="13">0,235</FixtureVal>
+      <FixtureVal ID="14">0,235</FixtureVal>
+      <FixtureVal ID="15">0,235</FixtureVal>
     </Function>
     <Function ID="690" Name="COB / PULSO SUAVE / CURVA 15" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,211,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,211</FixtureVal>
+      <FixtureVal ID="13">0,211</FixtureVal>
+      <FixtureVal ID="14">0,211</FixtureVal>
+      <FixtureVal ID="15">0,211</FixtureVal>
     </Function>
     <Function ID="691" Name="COB / PULSO SUAVE / CURVA 16" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,180,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,180</FixtureVal>
+      <FixtureVal ID="13">0,180</FixtureVal>
+      <FixtureVal ID="14">0,180</FixtureVal>
+      <FixtureVal ID="15">0,180</FixtureVal>
     </Function>
     <Function ID="692" Name="COB / PULSO SUAVE / CURVA 17" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,146,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,146</FixtureVal>
+      <FixtureVal ID="13">0,146</FixtureVal>
+      <FixtureVal ID="14">0,146</FixtureVal>
+      <FixtureVal ID="15">0,146</FixtureVal>
     </Function>
     <Function ID="693" Name="COB / PULSO SUAVE / CURVA 18" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,109,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,109</FixtureVal>
+      <FixtureVal ID="13">0,109</FixtureVal>
+      <FixtureVal ID="14">0,109</FixtureVal>
+      <FixtureVal ID="15">0,109</FixtureVal>
     </Function>
     <Function ID="694" Name="COB / PULSO SUAVE / CURVA 19" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,75,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,75</FixtureVal>
+      <FixtureVal ID="13">0,75</FixtureVal>
+      <FixtureVal ID="14">0,75</FixtureVal>
+      <FixtureVal ID="15">0,75</FixtureVal>
     </Function>
     <Function ID="695" Name="COB / PULSO SUAVE / CURVA 20" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,44,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,44</FixtureVal>
+      <FixtureVal ID="13">0,44</FixtureVal>
+      <FixtureVal ID="14">0,44</FixtureVal>
+      <FixtureVal ID="15">0,44</FixtureVal>
     </Function>
     <Function ID="696" Name="COB / PULSO SUAVE / CURVA 21" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,20,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,20</FixtureVal>
+      <FixtureVal ID="13">0,20</FixtureVal>
+      <FixtureVal ID="14">0,20</FixtureVal>
+      <FixtureVal ID="15">0,20</FixtureVal>
     </Function>
     <Function ID="697" Name="COB / PULSO SUAVE / CURVA 22" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,5,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,5</FixtureVal>
+      <FixtureVal ID="13">0,5</FixtureVal>
+      <FixtureVal ID="14">0,5</FixtureVal>
+      <FixtureVal ID="15">0,5</FixtureVal>
     </Function>
     <Function ID="698" Name="COB / PULSO SUAVE / CURVA 23" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,176,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,176</FixtureVal>
+      <FixtureVal ID="13">0,176</FixtureVal>
+      <FixtureVal ID="14">0,176</FixtureVal>
+      <FixtureVal ID="15">0,176</FixtureVal>
     </Function>
     <Function ID="699" Name="COB / PULSO SUAVE / CURVA 24" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,152,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,152,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,152,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,152,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,152</FixtureVal>
+      <FixtureVal ID="13">0,152</FixtureVal>
+      <FixtureVal ID="14">0,152</FixtureVal>
+      <FixtureVal ID="15">0,152</FixtureVal>
     </Function>
     <Function ID="700" Name="COB / PULSO SUAVE / CURVA 25" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,128,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,128,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,128,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,128,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,128</FixtureVal>
+      <FixtureVal ID="13">0,128</FixtureVal>
+      <FixtureVal ID="14">0,128</FixtureVal>
+      <FixtureVal ID="15">0,128</FixtureVal>
     </Function>
     <Function ID="701" Name="COB / PULSO SUAVE / CURVA 26" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,103,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,103,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,103,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,103,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,103</FixtureVal>
+      <FixtureVal ID="13">0,103</FixtureVal>
+      <FixtureVal ID="14">0,103</FixtureVal>
+      <FixtureVal ID="15">0,103</FixtureVal>
     </Function>
     <Function ID="702" Name="COB / PULSO SUAVE / CURVA 27" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,79,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,79</FixtureVal>
+      <FixtureVal ID="13">0,79</FixtureVal>
+      <FixtureVal ID="14">0,79</FixtureVal>
+      <FixtureVal ID="15">0,79</FixtureVal>
     </Function>
     <Function ID="703" Name="COB / PULSO SUAVE / CURVA 28" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,57,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,57,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,57,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,57,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,57</FixtureVal>
+      <FixtureVal ID="13">0,57</FixtureVal>
+      <FixtureVal ID="14">0,57</FixtureVal>
+      <FixtureVal ID="15">0,57</FixtureVal>
     </Function>
     <Function ID="704" Name="COB / PULSO SUAVE / CURVA 29" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,37,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,37</FixtureVal>
+      <FixtureVal ID="13">0,37</FixtureVal>
+      <FixtureVal ID="14">0,37</FixtureVal>
+      <FixtureVal ID="15">0,37</FixtureVal>
     </Function>
     <Function ID="705" Name="COB / PULSO SUAVE / CURVA 30" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,21,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,21,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,21,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,21,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,21</FixtureVal>
+      <FixtureVal ID="13">0,21</FixtureVal>
+      <FixtureVal ID="14">0,21</FixtureVal>
+      <FixtureVal ID="15">0,21</FixtureVal>
     </Function>
     <Function ID="706" Name="COB / PULSO SUAVE / CURVA 31" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,10,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,10</FixtureVal>
+      <FixtureVal ID="13">0,10</FixtureVal>
+      <FixtureVal ID="14">0,10</FixtureVal>
+      <FixtureVal ID="15">0,10</FixtureVal>
     </Function>
     <Function ID="707" Name="COB / PULSO SUAVE / CURVA 32" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-      <FixtureVal ID="12">0,2,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,2,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,2,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,2,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,2</FixtureVal>
+      <FixtureVal ID="13">0,2</FixtureVal>
+      <FixtureVal ID="14">0,2</FixtureVal>
+      <FixtureVal ID="15">0,2</FixtureVal>
     </Function>
     <Function ID="708" Name="ESTROBOS / PULSO SUAVE / CURVA 1" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -17001,10 +17001,10 @@
       <FixtureVal ID="7">0,0</FixtureVal>
       <FixtureVal ID="8">0,0</FixtureVal>
       <FixtureVal ID="9">0,0</FixtureVal>
-      <FixtureVal ID="12">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,0,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,0</FixtureVal>
+      <FixtureVal ID="13">0,0</FixtureVal>
+      <FixtureVal ID="14">0,0</FixtureVal>
+      <FixtureVal ID="15">0,0</FixtureVal>
       <FixtureVal ID="16">0,0</FixtureVal>
       <FixtureVal ID="17">0,0</FixtureVal>
       <FixtureVal ID="18">0,0</FixtureVal>
@@ -17032,10 +17032,10 @@
       <FixtureVal ID="7">0,5</FixtureVal>
       <FixtureVal ID="8">0,5</FixtureVal>
       <FixtureVal ID="9">0,5</FixtureVal>
-      <FixtureVal ID="12">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,5,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,5</FixtureVal>
+      <FixtureVal ID="13">0,5</FixtureVal>
+      <FixtureVal ID="14">0,5</FixtureVal>
+      <FixtureVal ID="15">0,5</FixtureVal>
       <FixtureVal ID="16">0,5</FixtureVal>
       <FixtureVal ID="17">0,5</FixtureVal>
       <FixtureVal ID="18">0,5</FixtureVal>
@@ -17063,10 +17063,10 @@
       <FixtureVal ID="7">0,20</FixtureVal>
       <FixtureVal ID="8">0,20</FixtureVal>
       <FixtureVal ID="9">0,20</FixtureVal>
-      <FixtureVal ID="12">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,20,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,20</FixtureVal>
+      <FixtureVal ID="13">0,20</FixtureVal>
+      <FixtureVal ID="14">0,20</FixtureVal>
+      <FixtureVal ID="15">0,20</FixtureVal>
       <FixtureVal ID="16">0,20</FixtureVal>
       <FixtureVal ID="17">0,20</FixtureVal>
       <FixtureVal ID="18">0,20</FixtureVal>
@@ -17094,10 +17094,10 @@
       <FixtureVal ID="7">0,44</FixtureVal>
       <FixtureVal ID="8">0,44</FixtureVal>
       <FixtureVal ID="9">0,44</FixtureVal>
-      <FixtureVal ID="12">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,44,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,44</FixtureVal>
+      <FixtureVal ID="13">0,44</FixtureVal>
+      <FixtureVal ID="14">0,44</FixtureVal>
+      <FixtureVal ID="15">0,44</FixtureVal>
       <FixtureVal ID="16">0,44</FixtureVal>
       <FixtureVal ID="17">0,44</FixtureVal>
       <FixtureVal ID="18">0,44</FixtureVal>
@@ -17125,10 +17125,10 @@
       <FixtureVal ID="7">0,75</FixtureVal>
       <FixtureVal ID="8">0,75</FixtureVal>
       <FixtureVal ID="9">0,75</FixtureVal>
-      <FixtureVal ID="12">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,75,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,75</FixtureVal>
+      <FixtureVal ID="13">0,75</FixtureVal>
+      <FixtureVal ID="14">0,75</FixtureVal>
+      <FixtureVal ID="15">0,75</FixtureVal>
       <FixtureVal ID="16">0,75</FixtureVal>
       <FixtureVal ID="17">0,75</FixtureVal>
       <FixtureVal ID="18">0,75</FixtureVal>
@@ -17156,10 +17156,10 @@
       <FixtureVal ID="7">0,109</FixtureVal>
       <FixtureVal ID="8">0,109</FixtureVal>
       <FixtureVal ID="9">0,109</FixtureVal>
-      <FixtureVal ID="12">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,109,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,109</FixtureVal>
+      <FixtureVal ID="13">0,109</FixtureVal>
+      <FixtureVal ID="14">0,109</FixtureVal>
+      <FixtureVal ID="15">0,109</FixtureVal>
       <FixtureVal ID="16">0,109</FixtureVal>
       <FixtureVal ID="17">0,109</FixtureVal>
       <FixtureVal ID="18">0,109</FixtureVal>
@@ -17187,10 +17187,10 @@
       <FixtureVal ID="7">0,146</FixtureVal>
       <FixtureVal ID="8">0,146</FixtureVal>
       <FixtureVal ID="9">0,146</FixtureVal>
-      <FixtureVal ID="12">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,146,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,146</FixtureVal>
+      <FixtureVal ID="13">0,146</FixtureVal>
+      <FixtureVal ID="14">0,146</FixtureVal>
+      <FixtureVal ID="15">0,146</FixtureVal>
       <FixtureVal ID="16">0,146</FixtureVal>
       <FixtureVal ID="17">0,146</FixtureVal>
       <FixtureVal ID="18">0,146</FixtureVal>
@@ -17218,10 +17218,10 @@
       <FixtureVal ID="7">0,180</FixtureVal>
       <FixtureVal ID="8">0,180</FixtureVal>
       <FixtureVal ID="9">0,180</FixtureVal>
-      <FixtureVal ID="12">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,180,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,180</FixtureVal>
+      <FixtureVal ID="13">0,180</FixtureVal>
+      <FixtureVal ID="14">0,180</FixtureVal>
+      <FixtureVal ID="15">0,180</FixtureVal>
       <FixtureVal ID="16">0,180</FixtureVal>
       <FixtureVal ID="17">0,180</FixtureVal>
       <FixtureVal ID="18">0,180</FixtureVal>
@@ -17249,10 +17249,10 @@
       <FixtureVal ID="7">0,211</FixtureVal>
       <FixtureVal ID="8">0,211</FixtureVal>
       <FixtureVal ID="9">0,211</FixtureVal>
-      <FixtureVal ID="12">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,211,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,211</FixtureVal>
+      <FixtureVal ID="13">0,211</FixtureVal>
+      <FixtureVal ID="14">0,211</FixtureVal>
+      <FixtureVal ID="15">0,211</FixtureVal>
       <FixtureVal ID="16">0,211</FixtureVal>
       <FixtureVal ID="17">0,211</FixtureVal>
       <FixtureVal ID="18">0,211</FixtureVal>
@@ -17280,10 +17280,10 @@
       <FixtureVal ID="7">0,235</FixtureVal>
       <FixtureVal ID="8">0,235</FixtureVal>
       <FixtureVal ID="9">0,235</FixtureVal>
-      <FixtureVal ID="12">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,235,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,235</FixtureVal>
+      <FixtureVal ID="13">0,235</FixtureVal>
+      <FixtureVal ID="14">0,235</FixtureVal>
+      <FixtureVal ID="15">0,235</FixtureVal>
       <FixtureVal ID="16">0,235</FixtureVal>
       <FixtureVal ID="17">0,235</FixtureVal>
       <FixtureVal ID="18">0,235</FixtureVal>
@@ -17311,10 +17311,10 @@
       <FixtureVal ID="7">0,250</FixtureVal>
       <FixtureVal ID="8">0,250</FixtureVal>
       <FixtureVal ID="9">0,250</FixtureVal>
-      <FixtureVal ID="12">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,250,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,250</FixtureVal>
+      <FixtureVal ID="13">0,250</FixtureVal>
+      <FixtureVal ID="14">0,250</FixtureVal>
+      <FixtureVal ID="15">0,250</FixtureVal>
       <FixtureVal ID="16">0,250</FixtureVal>
       <FixtureVal ID="17">0,250</FixtureVal>
       <FixtureVal ID="18">0,250</FixtureVal>
@@ -17342,10 +17342,10 @@
       <FixtureVal ID="7">0,255</FixtureVal>
       <FixtureVal ID="8">0,255</FixtureVal>
       <FixtureVal ID="9">0,255</FixtureVal>
-      <FixtureVal ID="12">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,255,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,255</FixtureVal>
+      <FixtureVal ID="13">0,255</FixtureVal>
+      <FixtureVal ID="14">0,255</FixtureVal>
+      <FixtureVal ID="15">0,255</FixtureVal>
       <FixtureVal ID="16">0,255</FixtureVal>
       <FixtureVal ID="17">0,255</FixtureVal>
       <FixtureVal ID="18">0,255</FixtureVal>
@@ -17373,10 +17373,10 @@
       <FixtureVal ID="7">0,250</FixtureVal>
       <FixtureVal ID="8">0,250</FixtureVal>
       <FixtureVal ID="9">0,250</FixtureVal>
-      <FixtureVal ID="12">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,250,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,250,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,250</FixtureVal>
+      <FixtureVal ID="13">0,250</FixtureVal>
+      <FixtureVal ID="14">0,250</FixtureVal>
+      <FixtureVal ID="15">0,250</FixtureVal>
       <FixtureVal ID="16">0,250</FixtureVal>
       <FixtureVal ID="17">0,250</FixtureVal>
       <FixtureVal ID="18">0,250</FixtureVal>
@@ -17404,10 +17404,10 @@
       <FixtureVal ID="7">0,235</FixtureVal>
       <FixtureVal ID="8">0,235</FixtureVal>
       <FixtureVal ID="9">0,235</FixtureVal>
-      <FixtureVal ID="12">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,235,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,235,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,235</FixtureVal>
+      <FixtureVal ID="13">0,235</FixtureVal>
+      <FixtureVal ID="14">0,235</FixtureVal>
+      <FixtureVal ID="15">0,235</FixtureVal>
       <FixtureVal ID="16">0,235</FixtureVal>
       <FixtureVal ID="17">0,235</FixtureVal>
       <FixtureVal ID="18">0,235</FixtureVal>
@@ -17435,10 +17435,10 @@
       <FixtureVal ID="7">0,211</FixtureVal>
       <FixtureVal ID="8">0,211</FixtureVal>
       <FixtureVal ID="9">0,211</FixtureVal>
-      <FixtureVal ID="12">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,211,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,211,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,211</FixtureVal>
+      <FixtureVal ID="13">0,211</FixtureVal>
+      <FixtureVal ID="14">0,211</FixtureVal>
+      <FixtureVal ID="15">0,211</FixtureVal>
       <FixtureVal ID="16">0,211</FixtureVal>
       <FixtureVal ID="17">0,211</FixtureVal>
       <FixtureVal ID="18">0,211</FixtureVal>
@@ -17466,10 +17466,10 @@
       <FixtureVal ID="7">0,180</FixtureVal>
       <FixtureVal ID="8">0,180</FixtureVal>
       <FixtureVal ID="9">0,180</FixtureVal>
-      <FixtureVal ID="12">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,180,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,180,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,180</FixtureVal>
+      <FixtureVal ID="13">0,180</FixtureVal>
+      <FixtureVal ID="14">0,180</FixtureVal>
+      <FixtureVal ID="15">0,180</FixtureVal>
       <FixtureVal ID="16">0,180</FixtureVal>
       <FixtureVal ID="17">0,180</FixtureVal>
       <FixtureVal ID="18">0,180</FixtureVal>
@@ -17497,10 +17497,10 @@
       <FixtureVal ID="7">0,146</FixtureVal>
       <FixtureVal ID="8">0,146</FixtureVal>
       <FixtureVal ID="9">0,146</FixtureVal>
-      <FixtureVal ID="12">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,146,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,146,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,146</FixtureVal>
+      <FixtureVal ID="13">0,146</FixtureVal>
+      <FixtureVal ID="14">0,146</FixtureVal>
+      <FixtureVal ID="15">0,146</FixtureVal>
       <FixtureVal ID="16">0,146</FixtureVal>
       <FixtureVal ID="17">0,146</FixtureVal>
       <FixtureVal ID="18">0,146</FixtureVal>
@@ -17528,10 +17528,10 @@
       <FixtureVal ID="7">0,109</FixtureVal>
       <FixtureVal ID="8">0,109</FixtureVal>
       <FixtureVal ID="9">0,109</FixtureVal>
-      <FixtureVal ID="12">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,109,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,109,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,109</FixtureVal>
+      <FixtureVal ID="13">0,109</FixtureVal>
+      <FixtureVal ID="14">0,109</FixtureVal>
+      <FixtureVal ID="15">0,109</FixtureVal>
       <FixtureVal ID="16">0,109</FixtureVal>
       <FixtureVal ID="17">0,109</FixtureVal>
       <FixtureVal ID="18">0,109</FixtureVal>
@@ -17559,10 +17559,10 @@
       <FixtureVal ID="7">0,75</FixtureVal>
       <FixtureVal ID="8">0,75</FixtureVal>
       <FixtureVal ID="9">0,75</FixtureVal>
-      <FixtureVal ID="12">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,75,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,75,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,75</FixtureVal>
+      <FixtureVal ID="13">0,75</FixtureVal>
+      <FixtureVal ID="14">0,75</FixtureVal>
+      <FixtureVal ID="15">0,75</FixtureVal>
       <FixtureVal ID="16">0,75</FixtureVal>
       <FixtureVal ID="17">0,75</FixtureVal>
       <FixtureVal ID="18">0,75</FixtureVal>
@@ -17590,10 +17590,10 @@
       <FixtureVal ID="7">0,44</FixtureVal>
       <FixtureVal ID="8">0,44</FixtureVal>
       <FixtureVal ID="9">0,44</FixtureVal>
-      <FixtureVal ID="12">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,44,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,44,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,44</FixtureVal>
+      <FixtureVal ID="13">0,44</FixtureVal>
+      <FixtureVal ID="14">0,44</FixtureVal>
+      <FixtureVal ID="15">0,44</FixtureVal>
       <FixtureVal ID="16">0,44</FixtureVal>
       <FixtureVal ID="17">0,44</FixtureVal>
       <FixtureVal ID="18">0,44</FixtureVal>
@@ -17621,10 +17621,10 @@
       <FixtureVal ID="7">0,20</FixtureVal>
       <FixtureVal ID="8">0,20</FixtureVal>
       <FixtureVal ID="9">0,20</FixtureVal>
-      <FixtureVal ID="12">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,20,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,20,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,20</FixtureVal>
+      <FixtureVal ID="13">0,20</FixtureVal>
+      <FixtureVal ID="14">0,20</FixtureVal>
+      <FixtureVal ID="15">0,20</FixtureVal>
       <FixtureVal ID="16">0,20</FixtureVal>
       <FixtureVal ID="17">0,20</FixtureVal>
       <FixtureVal ID="18">0,20</FixtureVal>
@@ -17652,10 +17652,10 @@
       <FixtureVal ID="7">0,5</FixtureVal>
       <FixtureVal ID="8">0,5</FixtureVal>
       <FixtureVal ID="9">0,5</FixtureVal>
-      <FixtureVal ID="12">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,5,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,5,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,5</FixtureVal>
+      <FixtureVal ID="13">0,5</FixtureVal>
+      <FixtureVal ID="14">0,5</FixtureVal>
+      <FixtureVal ID="15">0,5</FixtureVal>
       <FixtureVal ID="16">0,5</FixtureVal>
       <FixtureVal ID="17">0,5</FixtureVal>
       <FixtureVal ID="18">0,5</FixtureVal>
@@ -17683,10 +17683,10 @@
       <FixtureVal ID="7">0,176</FixtureVal>
       <FixtureVal ID="8">0,176</FixtureVal>
       <FixtureVal ID="9">0,176</FixtureVal>
-      <FixtureVal ID="12">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,176,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,176,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,176</FixtureVal>
+      <FixtureVal ID="13">0,176</FixtureVal>
+      <FixtureVal ID="14">0,176</FixtureVal>
+      <FixtureVal ID="15">0,176</FixtureVal>
       <FixtureVal ID="16">0,176</FixtureVal>
       <FixtureVal ID="17">0,176</FixtureVal>
       <FixtureVal ID="18">0,176</FixtureVal>
@@ -17714,10 +17714,10 @@
       <FixtureVal ID="7">0,152</FixtureVal>
       <FixtureVal ID="8">0,152</FixtureVal>
       <FixtureVal ID="9">0,152</FixtureVal>
-      <FixtureVal ID="12">0,152,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,152,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,152,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,152,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,152</FixtureVal>
+      <FixtureVal ID="13">0,152</FixtureVal>
+      <FixtureVal ID="14">0,152</FixtureVal>
+      <FixtureVal ID="15">0,152</FixtureVal>
       <FixtureVal ID="16">0,152</FixtureVal>
       <FixtureVal ID="17">0,152</FixtureVal>
       <FixtureVal ID="18">0,152</FixtureVal>
@@ -17745,10 +17745,10 @@
       <FixtureVal ID="7">0,128</FixtureVal>
       <FixtureVal ID="8">0,128</FixtureVal>
       <FixtureVal ID="9">0,128</FixtureVal>
-      <FixtureVal ID="12">0,128,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,128,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,128,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,128,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,128</FixtureVal>
+      <FixtureVal ID="13">0,128</FixtureVal>
+      <FixtureVal ID="14">0,128</FixtureVal>
+      <FixtureVal ID="15">0,128</FixtureVal>
       <FixtureVal ID="16">0,128</FixtureVal>
       <FixtureVal ID="17">0,128</FixtureVal>
       <FixtureVal ID="18">0,128</FixtureVal>
@@ -17776,10 +17776,10 @@
       <FixtureVal ID="7">0,103</FixtureVal>
       <FixtureVal ID="8">0,103</FixtureVal>
       <FixtureVal ID="9">0,103</FixtureVal>
-      <FixtureVal ID="12">0,103,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,103,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,103,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,103,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,103</FixtureVal>
+      <FixtureVal ID="13">0,103</FixtureVal>
+      <FixtureVal ID="14">0,103</FixtureVal>
+      <FixtureVal ID="15">0,103</FixtureVal>
       <FixtureVal ID="16">0,103</FixtureVal>
       <FixtureVal ID="17">0,103</FixtureVal>
       <FixtureVal ID="18">0,103</FixtureVal>
@@ -17807,10 +17807,10 @@
       <FixtureVal ID="7">0,79</FixtureVal>
       <FixtureVal ID="8">0,79</FixtureVal>
       <FixtureVal ID="9">0,79</FixtureVal>
-      <FixtureVal ID="12">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,79,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,79,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,79</FixtureVal>
+      <FixtureVal ID="13">0,79</FixtureVal>
+      <FixtureVal ID="14">0,79</FixtureVal>
+      <FixtureVal ID="15">0,79</FixtureVal>
       <FixtureVal ID="16">0,79</FixtureVal>
       <FixtureVal ID="17">0,79</FixtureVal>
       <FixtureVal ID="18">0,79</FixtureVal>
@@ -17838,10 +17838,10 @@
       <FixtureVal ID="7">0,57</FixtureVal>
       <FixtureVal ID="8">0,57</FixtureVal>
       <FixtureVal ID="9">0,57</FixtureVal>
-      <FixtureVal ID="12">0,57,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,57,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,57,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,57,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,57</FixtureVal>
+      <FixtureVal ID="13">0,57</FixtureVal>
+      <FixtureVal ID="14">0,57</FixtureVal>
+      <FixtureVal ID="15">0,57</FixtureVal>
       <FixtureVal ID="16">0,57</FixtureVal>
       <FixtureVal ID="17">0,57</FixtureVal>
       <FixtureVal ID="18">0,57</FixtureVal>
@@ -17869,10 +17869,10 @@
       <FixtureVal ID="7">0,37</FixtureVal>
       <FixtureVal ID="8">0,37</FixtureVal>
       <FixtureVal ID="9">0,37</FixtureVal>
-      <FixtureVal ID="12">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,37,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,37,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,37</FixtureVal>
+      <FixtureVal ID="13">0,37</FixtureVal>
+      <FixtureVal ID="14">0,37</FixtureVal>
+      <FixtureVal ID="15">0,37</FixtureVal>
       <FixtureVal ID="16">0,37</FixtureVal>
       <FixtureVal ID="17">0,37</FixtureVal>
       <FixtureVal ID="18">0,37</FixtureVal>
@@ -17900,10 +17900,10 @@
       <FixtureVal ID="7">0,21</FixtureVal>
       <FixtureVal ID="8">0,21</FixtureVal>
       <FixtureVal ID="9">0,21</FixtureVal>
-      <FixtureVal ID="12">0,21,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,21,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,21,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,21,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,21</FixtureVal>
+      <FixtureVal ID="13">0,21</FixtureVal>
+      <FixtureVal ID="14">0,21</FixtureVal>
+      <FixtureVal ID="15">0,21</FixtureVal>
       <FixtureVal ID="16">0,21</FixtureVal>
       <FixtureVal ID="17">0,21</FixtureVal>
       <FixtureVal ID="18">0,21</FixtureVal>
@@ -17931,10 +17931,10 @@
       <FixtureVal ID="7">0,10</FixtureVal>
       <FixtureVal ID="8">0,10</FixtureVal>
       <FixtureVal ID="9">0,10</FixtureVal>
-      <FixtureVal ID="12">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,10,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,10,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,10</FixtureVal>
+      <FixtureVal ID="13">0,10</FixtureVal>
+      <FixtureVal ID="14">0,10</FixtureVal>
+      <FixtureVal ID="15">0,10</FixtureVal>
       <FixtureVal ID="16">0,10</FixtureVal>
       <FixtureVal ID="17">0,10</FixtureVal>
       <FixtureVal ID="18">0,10</FixtureVal>
@@ -17962,10 +17962,10 @@
       <FixtureVal ID="7">0,2</FixtureVal>
       <FixtureVal ID="8">0,2</FixtureVal>
       <FixtureVal ID="9">0,2</FixtureVal>
-      <FixtureVal ID="12">0,2,2,0,3,0</FixtureVal>
-      <FixtureVal ID="13">0,2,2,0,3,0</FixtureVal>
-      <FixtureVal ID="14">0,2,2,0,3,0</FixtureVal>
-      <FixtureVal ID="15">0,2,2,0,3,0</FixtureVal>
+      <FixtureVal ID="12">0,2</FixtureVal>
+      <FixtureVal ID="13">0,2</FixtureVal>
+      <FixtureVal ID="14">0,2</FixtureVal>
+      <FixtureVal ID="15">0,2</FixtureVal>
       <FixtureVal ID="16">0,2</FixtureVal>
       <FixtureVal ID="17">0,2</FixtureVal>
       <FixtureVal ID="18">0,2</FixtureVal>

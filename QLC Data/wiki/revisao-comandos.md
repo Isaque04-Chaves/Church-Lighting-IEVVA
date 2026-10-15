@@ -1,66 +1,52 @@
-> **Revisão posterior:** MOVEs removidos de todas as cenas e ritmos automáticos. Luz, brilho, pads e efeitos manuais juntos em MOVIMENTO. Sincronismos espelham somente Pan; Tilt igual. Âmbar W20, recepção W15 e pregação W6. Evidências: `evidencias/2026-10-14-diagnostico-moves/`. As notas anteriores abaixo são históricas.
+# Revisão dos comandos e pendências — 15/10/2026
 
-# Revisão vigente — mapas oficiais de 14/10/2026
+Referência: **QLC+ 5.2.2**, projeto `infraestrutura-iluminacao-igreja-univ1.qxw`, quatro telas e mapas oficiais. Esta página descreve o estado vigente; resultados de revisões anteriores estão nas respectivas pastas de evidências e no histórico Git.
 
-Perfis atualizados para PAR 10CH, estrobos 10CH, BEAMs 14CH e COBs 8CH; endereços físicos preservados. Fumaça conjunta corrigida: CH1 emissão, CH2 ventoinhas. Fade de cores 1,6 s; branco do âmbar reduzido para 53.
+## Correções desta revisão
 
-MOVEs iniciam em zero, eixos invertidos, centro real do joystick e três sincronismos: 1/4, 2/3, A 1/2 × B 3/4. Pan espelhado entre pares/grupos; Tilt igual. Posição e limites 0–100% no console do navegador. Interface nativa ajustada a 1540 × 850, com trilhos maiores.
+- **Ritmos dos COBs:** as máscaras ainda escreviam em CH3/CH4 do mapa anterior e mudavam os brancos durante o ritmo. Foram corrigidas 632 atribuições, em 158 cenas de máscara, para controlar somente CH1. O defeito foi reproduzido em quadros DMX completos; a bateria dos 28 ritmos passou após a correção.
+- **Reconexão web:** controles permanecem bloqueados até receber e conferir novamente o projeto. Um arquivo antigo com as mesmas quatro abas é rejeitado quando faltam os controles internos atuais. O aviso acompanha carregamento, perda de conexão e recuperação.
+- **Instalação/documentação:** guia web agora inclui `posicoes-moves.js`, além dos outros três arquivos. Foram retiradas instruções antigas de PARs individuais, cinco sincronismos e MOVEs sem dimmer. CH6 é dimmer, confirmado pelo operador.
+- **Testes/manutenção:** auxiliar ArtNet preserva o Loopback interno dos MOVEs e fades. Validação Holyrics acompanha inversões, fades e isolamento manual atuais, com saída de relatório selecionável. Nova auditoria impede ritmos em canais de cor, referências quebradas e pacote desatualizado.
+- **Distribuição:** pacote completo atualizado; geração valida os modos e tamanhos dos perfis. ZIP reproduzível e manifesto SHA-256 evitam diferenças sem mudança real.
 
-**Pendências:** calibrar seis focos; conferir valores individuais de cores/gobos, fumaça e resposta física. CH6 dimmer foi confirmado pelo operador; CH7 foi corrigido pelo operador: 0/251–255 contínua, 1–250 estrobo. Reset CH14 não tem botão.
+Endereços, 34 aparelhos físicos, sete perfis, saída USB, vista 2D, geometrias e calibrações pendentes foram preservados.
 
-Resultados atuais em `evidencias/2026-10-14-mapas-oficiais/`. Testes em cópia sem saída física; resultados anteriores abaixo são históricos e não validam os novos mapas.
+## Verificação no software
 
----
+| Área | Resultado desta revisão |
+| --- | --- |
+| Estrutura | 847 funções, 221 widgets, 94 scripts com sintaxe válida; sete perfis no XSD oficial; 332 canais físicos sem sobreposição |
+| Cenas/cores/ritmos | 70 verificações: abertura, oito cenas de culto, duas formaturas, 24 comandos de cor, 28 ritmos, bordas e fumaça |
+| Níveis | Sete verificações: aparelhos/grupos, GERAL, BLACKOUT e recuperação |
+| MOVEs/fades | 24 verificações: quatro pads/centros, todos os membros dos três grupos, somente Pan espelhado, limites, nove ajustes CH5–13, ACENDER/APAGAR e fades reais |
+| Holyrics | 28 verificações do módulo com adaptação da API `h`, incluindo sete cenas, falhas e ensaio completo; sem novo ensaio no aplicativo Windows |
+| Web | 16 layouts e seis verificações de toque/conexão; seis regressões de reconexão, compatibilidade, campos numéricos e centro |
+| Pacote | Conteúdo atual, sete perfis e hashes conferidos; duas gerações produziram ZIP idêntico |
 
-> **Cores/transições:** fade de 2,5 s, âmbar com branco, doze opções na coluna dos estrobos e pulsos contínuos. Novas evidências: `evidencias/2026-10-13-cores-transicoes/`. Ensaios físicos continuam pendentes.
+Para os ritmos, foram analisados **4.697 quadros ArtDMX completos**, restritos a `127.0.0.1 → 127.0.0.2`. As leituras de posição/ajustes usam a API interna em cópia sem saída física. Fades medidos até azul atingir DMX 250: aproximadamente 0,83 s / 1,61 s / 3,19 s, com retorno ao padrão em 1,62 s.
 
-> **MOVEs:** 1/4 e 2/3 agora espelham Pan de 16 bits, mantendo Tilt. Valores iniciais CH1–4: 85/85/230/50 nos quatro aparelhos. Os resultados anteriores de abertura e sincronização direta desses pares são históricos.
+[Relatórios e origem dos testes](evidencias/2026-10-15-revisao-geral/README.md) · [Repetir a verificação](../verificacao/README.md).
 
-> **Revisão de sincronização:** cinco grupos restaurados, qualquer pad comanda os membros e INDEPENDENTES libera. Seis focos continuam pendentes de medição por escolha do operador. Evidências: `evidencias/2026-10-13-sincronizacao-moves/`.
+## Operação vigente
 
-> **Correção de 14/10/2026:** pads dos MOVEs usam perfil mapa16 v2, com identidade própria e QXF ao lado do projeto. Evita reutilização do perfil suspenso. Reproduzido e validado em cópia sem saída física; instalação no Windows ainda precisa ser conferida. Evidências: `evidencias/2026-10-14-pads-moves/`.
+MOVEs são manuais na aba MOVIMENTO. Cenas e ritmos não escrevem em nenhum dos seus 14 canais. GERAL e BLACKOUT continuam globais. APAGAR CULTO apaga PARs/COBs/estrobos e interrompe a emissão de fumaça; APAGAR MOVES apaga somente os quatro BEAMs. Ventoinhas têm controle independente.
 
-> **Estado vigente em 13/10/2026:** MOVEs reativados conforme imagem fornecida pelo operador. Endereços 201/221/241/261 mantidos; dimmer CH6, Pan/Tilt CH1–4 e nove ajustes manuais CH5/7–14. Faixas dos efeitos e abertura do shutter ainda não informadas; macros/reset sem comandos. Novas evidências: `evidencias/2026-10-13-moves-reativados/`.
+Sincronismos: 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam antes; qualquer pad participante comanda. Somente Pan é espelhado, Tilt igual. Os eixos manuais estão invertidos; todos os canais dos MOVEs iniciam em zero. Campos de posição/limites 0–100% ficam no navegador. Seguidores não reposicionam visualmente seu ponto durante o movimento sincronizado.
 
-> **Atualização de 13/10/2026:** o mapa provisório dos MOVEs foi revogado pelo operador. Comandos de intensidade, movimento, centralização e efeitos foram desvinculados; cenas e ritmos não atuam nesses aparelhos. Os resultados abaixo são históricos, anteriores à suspensão. A revisão atual consta em `evidencias/2026-10-13-moves-suspensos/validacao.json`.
+Âmbar RGBW 150/65/8/20; recepção W15 e pregação W6. Fade padrão 1,6 s, com opções 0,8 s e 3,2 s. CAUDA preserva piso de 20% do nível ajustado. PARs têm cinco funções de borda; estrobos têm onze cores e APAGAR.
 
-# Revisão dos comandos e pendências — 12/10/2026
+## Confirmação do operador
 
-A console principal foi reorganizada para Full HD, com margens de 24 pixels, colunas alinhadas, cores de identificação e controles gerais nas mesmas posições. O celular permanece complementar; não determina o layout nativo. Os quatro prints e o manual foram atualizados.
-
-## Resultado no software
-
-Não foram encontrados botões com função inexistente, canais fora dos modos configurados ou sobreposição DMX. Os aparelhos, endereços, perfis, USB e vista 2D foram preservados. Os testes usam QLC+ 5.2.2 real em cópias sem saída física; não comprovam resposta dos aparelhos.
-
-| Área | Verificação | Resultado |
-| --- | --- | --- |
-| Iluminação | 42 verificações, incluindo 35 ritmos, recuperação dos níveis, cenas, apagar e centralização | Passou |
-| Fades e bordas | 9 verificações de transições, rampas, bordas e preservação entre cenas | Passou |
-| MOVEs | 6 verificações de direção/dimmer e 11 dos nove ajustes manuais | Passou |
-| Formatura / luz contínua | 9 verificações de cores RGB, direção preservada, parar ritmo e quatro botões LUZ CONTINUA | Passou |
-| Fumaça | 9 verificações de barras conjuntas, zero, parada, retomada, emissão contínua e reconexão | Passou |
-| Holyrics | 28 verificações do módulo com adaptação da API `h`, incluindo cenas no motor e ensaio de momentos | Passou; não é novo ensaio no Holyrics Windows |
-| Web complementar | 16 layouts e testes de toque/conexão | Relatório na pasta de evidências |
-
-As barras de fumaça controlam ambas as máquinas: zero desliga; 1–100% trabalha nas faixas registradas, ventoinhas 180–255 e emissão 40–100. A saída acompanha a porcentagem arredondada exibida: 0% envia zero. Os controladores aguardam registro do valor ao iniciar, evitando um pico no máximo. PARAR FUMACA e APAGAR LUZES interrompem emissão e devolvem sua barra a zero; ventoinhas são independentes. A emissão continua se o celular desconectar e precisa ser parada pela mesa ou após reconectar.
-
-Também foram corrigidas indicações ambíguas: ACENDER dos MOVEs libera o dimmer, sem prometer cor branca; os COBs da formatura são apoio quente/frio, sem RGB. LUZ CONTINUA é um atalho para parar os ritmos e restaurar os níveis, sem mudar a cena escolhida.
-
-Uma repetição do teste web falhou ao verificar a última mensagem e outra ao exigir novo envio quando o toque repetia o valor já ajustado. O teste agora aguarda botões Toggle livres, identifica a mensagem do widget exato e toca numa posição diferente do valor atual. As verificações de comando foram preservadas; a repetição e o teste das duas barras de fumaça constam no relatório. Isso não demonstrou defeito no motor.
+**ESTROBO 03 corrigido**, conforme confirmação do operador após esta revisão. Pendência encerrada; causa e procedimento não foram informados. Projeto mantido em A313, 10CH. Esta confirmação não substitui os demais ensaios pendentes.
 
 ## Pendências nos aparelhos
 
-1. **Mapa dos MOVEs:** o modo atual de 16 canais segue a tabela ilustrativa solicitada, com dimmer no CH6. Antes disso o operador havia informado luz no CH5. Confirmar no aparelho a ordem efetiva e o modo selecionado; em especial, CH5 velocidade / CH6 dimmer / CH7 shutter. Os testes só confirmam os canais que o programa envia.
-2. **Shutter, cores e efeitos dos MOVEs:** nove barras manuais funcionam no software, mas faltam as faixas reais e o valor de abertura do shutter. Não há presets nomeados de cores. Macros CH15 e reset CH16 continuam sem acionamento.
-3. **ESTROBO 03:** permanece o relato de padrão quadriculado multicolor e ausência de resposta. No projeto ele está em A313, 15 canais, com o mesmo perfil dos outros três. Conferir modo/endereço, comparar resposta e testar cabeamento/posição na linha; não foi declarado corrigido.
-4. **Focos e percursos:** os seis destinos CALIBRAR continuam vazios e bloqueados. Calibrar posições, inversões e limites dos MOVEs no local antes de habilitar.
-5. **Fumaça:** confirmar aquecimento, resposta dos dois canais e velocidades/volume reais. As faixas vêm da configuração recebida; porcentagem do controle não é volume medido. Confirmar que as duas máquinas usam o mesmo mapa.
-6. **PARs e estrobos:** conferir fisicamente cores, cinco funções de borda, sentido da velocidade e todos os ritmos. CAUDA mantém um piso de 20% do brilho ajustado no software; a percepção real depende dos aparelhos.
-7. **COBs:** os equipamentos descritos são quente/frio, não RGB. Para azul/vermelho puro nesses pontos seria necessário equipamento compatível; os presets atuais usam os COBs como apoio.
-8. **Ensaio no Windows:** instalar projeto, perfil MOV atualizado e operadores.js/css, conferir escala da tela e saída SL1000. Repetir operação e integração no PC da igreja. Telefone físico, Safari e Wi-Fi ficam em segundo plano nesta revisão.
+1. **MOVEs:** conferir modo **14CH** e endereços A201/A221/A241/A261, percursos, inversões e limites reais. CH6 dimmer e CH7 foram corrigidos pelo operador; falta ensaio de todas as funções. Reset CH14 permanece sem botão.
+2. **Focos:** os seis focos continuam vazios e desabilitados até medir posições no local. A foto da igreja não permite calibrar ângulos.
+3. **Roda de cores/gobos:** faltam valores para nomear posições individuais de CH8/CH9. Não foram inventados presets de cores.
+4. **Fumaça:** CH1 emissão, CH2 ventoinhas. Confirmar as faixas herdadas, emissão 40–100 e ventilação 180–255, aquecimento e resposta das duas máquinas. Percentual é ajuste do software, não volume medido. A desconexão do navegador não cancela a emissão contínua; BLACKOUT não a interrompe.
+5. **Cores e ritmos:** conferir no local o âmbar, temperatura dos COBs, bordas dos PARs, efeitos dos estrobos e suavidade das transições. Os testes de DMX não comprovam a aparência da luz. Ritmos aguardam liberação do responsável.
+6. **Computador da igreja:** atualizar QXW e sete QXFs juntos, reinstalar os quatro arquivos web e ensaiar SL1000/Windows, escala da tela, Holyrics, Wi-Fi e celular físico. Safari/iPhone não foi testado.
 
-## Arquivos e evidências
-
-[Relatórios e scripts da revisão](evidencias/2026-10-12-console-fumaca-revisao/README.md) · [Operação da fumaça](fumaca.md) · [Guia impresso](impressao/manual-voluntarios-ievva.pdf)
-
-A liberação dos recursos físicos deve ser registrada pelo responsável após o ensaio. Esta revisão não realizou commit nem push.
+Nenhum aparelho físico, fumaça real ou reset foi acionado nesta revisão.

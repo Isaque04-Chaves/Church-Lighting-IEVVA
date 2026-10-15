@@ -35,11 +35,11 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
-**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. BEAMs em 14CH; Pan/Tilt CH1–4, estrobo CH7, sem dimmer confirmado.
+**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
 
 Os valores mostrados nos prints são exemplos, não níveis recomendados para o culto. Os prints foram capturados no QLC+ nativo, em uma cópia sem saída para os aparelhos.
 
-[Revisão dos comandos e pendências](wiki/revisao-comandos.md)
+[Revisão dos comandos e pendências](wiki/revisao-comandos.md) · [Verificações técnicas atuais](verificacao/README.md)
 
 [Praticar com o responsável](wiki/08-console-avancada.md)
 

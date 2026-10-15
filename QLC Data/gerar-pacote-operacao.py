@@ -7,13 +7,21 @@ BASE=Path(__file__).resolve().parent
 def gerar():
     project=BASE/'infraestrutura-iluminacao-igreja-univ1.qxw'
     files={project.name:project.read_bytes()}
-    models=set()
+    models={}
     for profile in sorted((BASE/'perfis-orcamento').glob('*.qxf')):
         root=E.parse(str(profile)).getroot();ns={'q':root.nsmap[None]}
         manufacturer=root.findtext('q:Manufacturer',namespaces=ns);model=root.findtext('q:Model',namespaces=ns)
-        name=(manufacturer+'-'+model).replace(' ','-')+'.qxf';files[name]=profile.read_bytes();models.add((manufacturer,model))
+        name=(manufacturer+'-'+model).replace(' ','-')+'.qxf'
+        if name in files:
+            raise ValueError('Perfil duplicado no pacote: '+name)
+        files[name]=profile.read_bytes()
+        models[manufacturer,model]={mode.get('Name'):len(mode.findall('q:Channel',ns)) for mode in root.findall('q:Mode',ns)}
     root=E.parse(str(project)).getroot();ns={'q':root.nsmap[None]}
-    assert all((f.findtext('q:Manufacturer',namespaces=ns),f.findtext('q:Model',namespaces=ns)) in models for f in root.findall('q:Engine/q:Fixture',ns))
+    for fixture in root.findall('q:Engine/q:Fixture',ns):
+        key=tuple(fixture.findtext('q:'+tag,namespaces=ns) for tag in ['Manufacturer','Model'])
+        mode=fixture.findtext('q:Mode',namespaces=ns)
+        if models.get(key,{}).get(mode)!=int(fixture.findtext('q:Channels',namespaces=ns)):
+            raise ValueError('Perfil/modo incompatível no pacote: '+str(key)+' / '+str(mode))
     files['LEIA-ME.txt']='''IEVVA — QLC+ 5.2.2
 
 1. Feche o QLC+, extraia TODOS os arquivos deste ZIP para uma pasta e abra o QXW dessa pasta. Não abra dentro do ZIP e mantenha os sete QXFs junto do projeto.
@@ -30,7 +38,13 @@ GERAL e BLACKOUT continuam controles globais de intensidade, independentes das c
     files['manifesto.json']=(json.dumps({name:hashlib.sha256(data).hexdigest() for name,data in files.items()},ensure_ascii=False,indent=2)+'\n').encode()
     archive=BASE/'pacote-operacao-ievva.zip'
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
-        for name,data in files.items():z.writestr(name,data)
+        for name,data in files.items():
+            # Metadados fixos evitam diferenças binárias sem mudança no conteúdo.
+            info=zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0))
+            info.create_system=3
+            info.external_attr=0o100644 << 16
+            info.compress_type=zipfile.ZIP_DEFLATED
+            z.writestr(info,data)
     print('Pacote gerado:',archive.name,'com',len(models),'perfis locais')
     return archive
 if __name__=='__main__':gerar()

@@ -9,7 +9,7 @@ Em **OUTRAS LUZES**, o quadro **FUMACA / DUAS MAQUINAS JUNTAS** tem duas barras:
 
 Zero desliga o respectivo canal. De 1 a 100%, as barras variam dentro das faixas registradas: ventoinhas DMX 180–255; emissão DMX 40–100. A porcentagem representa ajuste dentro da faixa, não volume físico medido. Ambos os controles começam em zero ao abrir o projeto.
 
-**PARAR FUMACA** zera a emissão e a barra de ejeção, mantendo as ventoinhas no ajuste escolhido. **APAGAR LUZES** também interrompe a emissão. Para retomar, aumente novamente a barra de ejeção; para desligar as ventoinhas, zere sua barra.
+**PARAR FUMACA** zera a emissão e a barra de ejeção, mantendo as ventoinhas no ajuste escolhido. **APAGAR CULTO** também interrompe a emissão. Para retomar, aumente novamente a barra de ejeção; para desligar as ventoinhas, zere sua barra.
 
 A emissão não é mais um pulso de dois segundos: continua até zerar ou parar. Se o celular perder conexão, o QLC+ mantém o último ajuste; a mesa continua responsável pela parada. **BLACKOUT não é parada de fumaça.**
 

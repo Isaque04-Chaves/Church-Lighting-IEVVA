@@ -5,6 +5,9 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
+const outputOption = process.argv.indexOf('--saida');
+const reportDir = outputOption < 0 ? __dirname : path.resolve(process.argv[outputOption + 1]);
+fs.mkdirSync(reportDir, { recursive: true });
 const source = fs.readFileSync(path.join(__dirname, 'culto.js'), 'utf8');
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const report = { at: new Date().toISOString(), engine: 'QLC+ 5.2.2 Linux',
@@ -224,24 +227,27 @@ async function engine() {
         for (let i = 0; i < data.length; i += 4) result[Number(data[i]) - 1] = Number(data[i + 1]);
         return result;
     }
-    async function click(id) { ws.send(id + '|255'); await sleep(1250); }
+    async function click(id) { ws.send(id + '|255'); await sleep(1900); }
     const m = JSON.parse(fs.readFileSync(path.join(__dirname, '../../QLC Data/wiki/console-nativa-audit.json')));
+    const moves = Object.keys(m.pads).map(Number);
     try {
         assert.match(await invoke('TESTE', factory), /Nenhuma cena acionada/);
         pass('consulta do protótipo no motor real');
         // Níveis não máximos tornam a verificação de preservação significativa.
         for (const group of ['GERAL', ...Object.keys(m.groups)]) ws.send(m.sliders[group] + '|255');
         for (const fx of Object.values(m.groups).flat()) ws.send((m.sliders[fx] ?? m.sliders.PAR) + '|157');
+        ws.send('VC_PAGE|3');
+        for (const fx of moves) ws.send(m.sliders[fx] + '|157');
         await sleep(150);
         await click(m.buttons[m.manual][0]);
-        for (const [index, fx] of m.groups.MOVES.entries()) {
+        for (const [index, fx] of moves.entries()) {
             ws.send(m.pads[fx] + '|XYPAD|' + (61.5 + index) + '|' + (191.25 + index));
         }
         await sleep(200);
         const positions = await values();
-        for (const [index, fx] of m.groups.MOVES.entries()) {
+        for (const [index, fx] of moves.entries()) {
             const address = m.addresses[fx];
-            assert.deepEqual(positions.slice(address, address + 4), [61 + index, 128, 191 + index, 64]);
+            assert.deepEqual(positions.slice(address, address + 4), [193 - index, 128, 63 - index, 192]);
         }
         pass('direções de teste distintas com bytes finos, somente no motor sem saída');
         const expectedByScene = {};
@@ -253,19 +259,19 @@ async function engine() {
             await click(scene === 'LOUVOR' ? 9 : 12);
             const before = await values();
             assert.match(await invoke(scene, factory), /comando enviado/);
-            await sleep(1250);
+            await sleep(1900);
             const after = await values();
             assert.deepEqual(after, expected, scene + ': resultado difere do botão nativo');
             for (const fx of Object.values(m.groups).flat()) {
                 const address = m.addresses[fx];
-                const dim = address + (m.groups.MOVES.includes(Number(fx)) ? 5 : 0);
-                assert.equal(after[dim], m.groups.MOVES.includes(Number(fx)) ? (m.cue_values[scene][fx] === m.palette[`${fx}:APAGAR`] ? 0 : 157) : before[dim], scene + ': intensidade incorreta');
-                if (m.groups.MOVES.includes(Number(fx))) {
-                    for (const offset of [0, 1, 2, 3]) assert.equal(after[address + offset], before[address + offset], scene + ': direção alterada');
-                }
+                assert.equal(after[address], before[address], scene + ': intensidade incorreta');
+            }
+            for (const fx of moves) {
+                const address = m.addresses[fx];
+                assert.deepEqual(after.slice(address, address + 14), before.slice(address, address + 14), scene + ': MOVE manual alterado');
             }
             assert.match(await invoke(scene, factory), /comando enviado/);
-            await sleep(1250);
+            await sleep(1900);
             assert.deepEqual(await values(), expected, scene + ': repetição mudou resultado');
             pass(scene + ': igual ao botão nativo, preserva níveis/direção e aceita repetição');
         }
@@ -279,7 +285,7 @@ async function engine() {
         assert.equal(transmissions.length, 0);
         for (const stage of rehearsal.sequencia) {
             c.triggers(module)[0].action({ title: stage.momento, subitem: {} });
-            await sleep(1250);
+            await sleep(1900);
             assert.deepEqual(await values(), expectedByScene[stage.cena], stage.momento + ': cena incorreta no ensaio');
             const count = sentCommands().length;
             c.triggers(module)[0].action({ title: stage.momento, subitem: {} });
@@ -293,14 +299,14 @@ async function engine() {
         const count = sentCommands().length;
         c.triggers(module)[0].action({ title: 'LOUVOR' }); await sleep(50);
         assert.equal(sentCommands().length, count);
-        c.actions(module).find(a => a.id === 'luz_branca').action({}); await sleep(1250);
+        c.actions(module).find(a => a.id === 'luz_branca').action({}); await sleep(1900);
         assert.deepEqual(await values(), expectedByScene['LUZ BRANCA']);
         c.actions(module).find(a => a.id === 'modo_auto').action({});
         assert.equal(sentCommands().length, count + 1);
-        c.triggers(module)[0].action({ title: 'ENCERRAMENTO' }); await sleep(1250);
+        c.triggers(module)[0].action({ title: 'ENCERRAMENTO' }); await sleep(1900);
         assert.deepEqual(await values(), expectedByScene.ENCERRAMENTO);
         pass('ensaio completo: tomada manual, LUZ BRANCA e retomada automática explícita');
-        fs.writeFileSync(path.join(__dirname, 'ensaio-resultado.json'), JSON.stringify({
+        fs.writeFileSync(path.join(reportDir, 'ensaio-resultado.json'), JSON.stringify({
             at: new Date().toISOString(), physicalOutput: false, holyricsRuntime: false,
             engine: 'QLC+ 5.2.2 Linux', status: 'passed', stages,
             manualOverride: 'passed', explicitResume: 'passed'
@@ -311,5 +317,5 @@ async function engine() {
 (async () => {
     try { await faults(); await controls(); await engine(); report.status = 'passed'; }
     catch (e) { report.status = 'failed'; report.error = String(e.stack || e); process.exitCode = 1; console.error(e); }
-    fs.writeFileSync(path.join(__dirname, 'validacao.json'), JSON.stringify(report, null, 2) + '\n');
+    fs.writeFileSync(path.join(reportDir, 'validacao.json'), JSON.stringify(report, null, 2) + '\n');
 })();

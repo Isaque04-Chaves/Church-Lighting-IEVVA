@@ -4,6 +4,8 @@
 
 **Capítulo técnico.** O voluntário usa as rotinas de preparação, operação e consulta rápida. Alterar perfis, endereços, funções, saídas e calibrações exige o responsável pelo projeto.
 
+**Bateria vigente:** [como executar](../../verificacao/README.md) e [resultados/pendências atuais](../revisao-comandos.md). As tabelas de onboarding abaixo são históricas. Não execute migrações antigas para reorganizar a console atual.
+
 ## O que cada verificação comprova
 
 | Verificação | Comprova | Não comprova |

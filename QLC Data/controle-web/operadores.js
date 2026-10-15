@@ -1,5 +1,5 @@
-/* Adaptação de apresentação. A comunicação e os controles são os do QLC+ 5.2.2.
- * Nenhum ID é fixado: usamos os widgets recebidos em /vc.json.
+/* Apresentação para o projeto IEVVA no QLC+ 5.2.2.
+ * Widgets vêm de /vc.json; os campos de limites usam os IDs internos do projeto.
  */
 const nativeRenderPages = renderPages;
 const nativeSetStatus = setStatus;
@@ -13,11 +13,15 @@ function operatorConnected() {
 }
 
 setStatus = function (connected) {
+  // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
+  if (!connected) operatorCompatible = false;
   nativeSetStatus(connected);
   wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
   wsStatus.setAttribute('aria-label', wsStatus.textContent);
-  document.getElementById('connectionNotice').hidden = connected;
-  document.getElementById('connectionNotice').textContent = 'Sem conexão com a mesa. Reconectando…';
+  document.getElementById('connectionNotice').hidden = connected && operatorCompatible;
+  document.getElementById('connectionNotice').textContent = connected
+    ? 'Conferindo o projeto da mesa…'
+    : 'Sem conexão com a mesa. Reconectando…';
   vcRoot.inert = !connected || !operatorCompatible;
   const safety = document.querySelector('.operator-safety-host');
   if (safety) safety.inert = vcRoot.inert;
@@ -57,15 +61,25 @@ function operatorFrame(widget, className) {
 }
 
 function operatorReflow(vcData) {
+  const widgets = new Map();
+  const collect = source => (source.children || []).forEach(widget => {
+    widgets.set(widget.id, widget);
+    collect(widget);
+  });
+  (vcData.pages || []).forEach(collect);
+  const numericControls = [283, 287, 291, 295].every(id => widgets.get(id)?.type === 'XY Pad') &&
+    Array.from({length: 16}, (_, i) => 600 + i).every(id => widgets.get(id)?.type === 'Slider');
+  const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   operatorCompatible = vcData.app?.version === '5.2.2' &&
-    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']);
+    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']) &&
+    numericControls && manualControls;
   if (!operatorCompatible) {
     vcRoot.inert = true;
     const safetyHost = document.querySelector('.operator-safety-host');
     if (safetyHost) { safetyHost.inert = true; safetyHost.replaceChildren(); }
     const notice = document.getElementById('connectionNotice');
     notice.hidden = false;
-    notice.textContent = 'Abra o projeto IEVVA de quatro telas no QLC+ 5.2.2 para usar este controle.';
+    notice.textContent = 'Abra o projeto IEVVA atualizado, com os controles manuais dos MOVEs, no QLC+ 5.2.2.';
     return;
   }
   let safetyHost = document.querySelector('.operator-safety-host');
@@ -177,6 +191,7 @@ function operatorReflow(vcData) {
   });
   vcRoot.inert = !operatorConnected();
   safetyHost.inert = vcRoot.inert;
+  document.getElementById('connectionNotice').hidden = operatorConnected();
   operatorUpdateSafety();
   document.querySelector('.brand-title').textContent = 'Iluminação IEVVA';
 }
