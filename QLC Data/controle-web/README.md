@@ -32,7 +32,7 @@ A porta e o IP pertencem ao computador da mesa. Quando necessário, permita a po
 - **OUTRAS LUZES:** COBs e estrobos têm cores, barras individuais e de grupo. VENTOINHAS e EJECAO DE FUMACA comandam as duas máquinas juntas. PARAR FUMACA zera a emissão e sua barra, preservando as ventoinhas.
 - **MOVIMENTO:** ACENDER/APAGAR MOVES, brilhos individuais/coletivo, pads e nove ajustes CH5–13. CH6 é dimmer; CH7=0/251–255 é contínua, 1–250 é estrobo. A roda de cores permanece em slider CH8, sem cores nomeadas não confirmadas. Reset CH14 não tem controle.
 - **Sincronismo:** 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam primeiro; qualquer pad participante comanda. Apenas Pan é espelhado; Tilt permanece igual. INDEPENDENTES libera.
-- **Posição e limites:** digite Pan/Tilt e seus limites de 0 a 100%, depois APLICAR. Os eixos estão invertidos; aumentar a posição reduz o DMX. Os pontos dos seguidores não acompanham visualmente o pad que comanda. Esses campos são do navegador; a console nativa mantém os pads.
+- **Posição e limites:** digite Pan/Tilt e seus limites de 0 a 100%, depois APLICAR. Os limites aceitam porcentagens inteiras; começam em **Pan 40–60%, Tilt 20–50%**, para os quatro MOVEs. Também podem ser alterados no desktop, em **MOVIMENTO → AJUSTES DOS MOVEs → LIMITES**; mesa e web compartilham os valores. Os eixos estão invertidos; aumentar a posição reduz o DMX. Os pontos dos seguidores não acompanham visualmente o pad que comanda.
 - **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas e ritmos não comandam os MOVEs.
 - **PARAR EFEITOS** e **BLACKOUT** permanecem no topo ao rolar. GERAL e BLACKOUT continuam globais; BLACKOUT não para motores nem emissão de fumaça. Para encerrar, use APAGAR CULTO e APAGAR MOVES.
 
@@ -59,5 +59,7 @@ Todos os 127 controles operacionais visíveis do XML vigente foram conferidos na
 Chromium foi conferido em 360 × 800, 390 × 844, 768 × 1024 e 1920 × 1080, com testes de toque, conexão e focos bloqueados. Telefone físico, Safari/iPhone e rede da igreja continuam pendentes. Os testes usam cópias sem saída física; não comprovam os aparelhos.
 
 A interface usa widgets recebidos de `/vc.json`; a entrada numérica também usa os IDs internos dos limites do projeto. Instale projeto e apresentação da mesma revisão. A interface web original continua disponível no endereço principal do servidor.
+
+Os controles 600–615 armazenam limites de 0–100; o roteador aplica a faixa de cada aparelho, inclusive nos grupos. Os campos e as alças de limite da página de operadores escrevem nesses mesmos controles. A janela nativa do pad permanece de curso completo, para não deixar uma restrição antiga ao ampliar os limites pelo desktop. Um par mínimo > máximo conserva a última faixa válida no motor. As leituras PAN/TILT ENVIADOS mostram o DMX após inversão: Tilt 20–50% no pad resulta em 80–50% na saída. Os limites não são ângulos nem uma calibração física.
 
 [Guia dos operadores](../README.md)

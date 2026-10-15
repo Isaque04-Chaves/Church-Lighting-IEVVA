@@ -25,14 +25,14 @@ def gerar():
     files['LEIA-ME.txt']='''IEVVA — QLC+ 5.2.2
 
 1. Feche o QLC+, extraia TODOS os arquivos deste ZIP para uma pasta e abra o QXW dessa pasta. Não abra dentro do ZIP e mantenha os sete QXFs junto do projeto.
-2. Use modo de operação. Os MOVEs são manuais e abrem apagados, com seus canais em zero.
+2. Use modo de operação. Os MOVEs são manuais e abrem apagados, com Pan 50%/Tilt 40% no joystick e os demais canais em zero.
 3. Na aba MOVIMENTO: ACENDER MOVES liga os quatro e atualiza as barras; BRILHO ajusta cada um, BRILHO / TODOS ajusta o grupo. APAGAR MOVES apaga somente os quatro, sem alterar a posição.
 4. CONTROLE MANUAL libera os pads. Os grupos 1/4, 2/3 e A 1/2 x B 3/4 centralizam primeiro; espelham apenas Pan e mantêm Tilt igual. As cenas de culto e os ritmos não comandam MOVEs.
 5. Endereços preservados: MOVE 01 A201; MOVE 02 A221; MOVE 03 A241; MOVE 04 A261. Modo do projeto: 14CH. CH6 dimmer; CH7=0/251–255 contínua, 1–250 estrobo. Reset CH14 sem controle. Conferir modo/endereço no aparelho.
 6. O Universo 3 utiliza somente Loopback interno (entrada e saída, linha 0). A saída USB física fica no Universo 1, com a configuração anterior.
 
 Se o pad se mover sem mudar o Pan/Tilt no Monitor DMX, confira os perfis locais e CONTROLE MANUAL. Se os valores mudarem no Monitor DMX mas o aparelho não responder, confira modo, endereço e recepção DMX no equipamento.
-PAN ENVIADO / TILT ENVIADO mostram a posição DMX em 0–100% abaixo de cada pad, inclusive dos seguidores. São leituras arredondadas, sem comando de posição e sem medir graus físicos. Campos para digitar posições/limites permanecem no navegador.
+PAN ENVIADO / TILT ENVIADO mostram a posição DMX em 0–100% abaixo de cada pad, inclusive dos seguidores. São leituras arredondadas, sem comando de posição e sem medir graus físicos. Em MOVIMENTO > AJUSTES DOS MOVEs > LIMITES, ajuste mínimo/máximo por aparelho (0–100%). Padrões do joystick: Pan 40–60%, Tilt 20–50%; abertura Pan 50%/Tilt 40%, feixes apagados. Os dois eixos são invertidos: a leitura DMX enviada é complementar à posição do pad. Mínimo deve ser menor ou igual ao máximo. Digitação de posições/limites disponível no navegador.
 O slider de cores permanece manual; as cores individuais da roda ainda não foram identificadas.
 GERAL e BLACKOUT continuam controles globais de intensidade, independentes das cenas.
 '''.encode('utf-8')

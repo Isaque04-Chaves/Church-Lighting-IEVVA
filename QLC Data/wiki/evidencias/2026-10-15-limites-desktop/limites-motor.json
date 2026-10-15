@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-15T21:26:10.193Z",
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "testSHA256": "1dafa20f4370d2d7ae77ff8485580c674f2a19f0a138e4964d86f851dd63e58c",
+  "checks": [
+    "Abertura: quatro pads em 50%/40%, limites 40–60/30–50, feixes e demais canais apagados",
+    "Página LIMITES nativa torna visíveis os quatro conjuntos de controles percentuais",
+    "MOVE 1: mínimos/máximos aplicados aos dois eixos, sem alterar outros canais",
+    "MOVE 2: mínimos/máximos aplicados aos dois eixos, sem alterar outros canais",
+    "MOVE 3: mínimos/máximos aplicados aos dois eixos, sem alterar outros canais",
+    "MOVE 4: mínimos/máximos aplicados aos dois eixos, sem alterar outros canais",
+    "Limite nativo altera imediatamente a faixa; mínimo maior que máximo conserva a última faixa válida",
+    "Grupo 638: qualquer pad respeita limites dos seguidores, Pan espelhado e Tilt igual",
+    "Grupo 639: qualquer pad respeita limites dos seguidores, Pan espelhado e Tilt igual",
+    "Grupo 640: qualquer pad respeita limites dos seguidores, Pan espelhado e Tilt igual",
+    "Centralizar mantém o joystick em 50%/50% dentro das faixas"
+  ],
+  "success": true
+}

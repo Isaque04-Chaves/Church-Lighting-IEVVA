@@ -4,6 +4,11 @@
 const nativeRenderPages = renderPages;
 const nativeSetStatus = setStatus;
 const nativeSelectPage = setSelectedPage;
+const nativeApplyFramePage = applyFramePage;
+// Os limites nativos ficam na segunda página; a web usa os campos de cada pad.
+applyFramePage = function (id, pageIndex) {
+  nativeApplyFramePage(id, Number(id) === 500 ? 0 : pageIndex);
+};
 let operatorCompatible = false;
 const operatorRhythmsOpen = new Map();
 const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNADO', 'DUPLO FLASH', 'VARREDURA', 'CAUDA', 'LUZ CONTINUA'];
@@ -68,7 +73,10 @@ function operatorReflow(vcData) {
   });
   (vcData.pages || []).forEach(collect);
   const numericControls = [283, 287, 291, 295].every(id => widgets.get(id)?.type === 'XY Pad') &&
-    Array.from({length: 16}, (_, i) => 600 + i).every(id => widgets.get(id)?.type === 'Slider');
+    Array.from({length: 16}, (_, i) => 600 + i).every(id => {
+      const w = widgets.get(id);
+      return w?.type === 'Slider' && w.rangeLow === 0 && w.rangeHigh === 100;
+    });
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   operatorCompatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']) &&
@@ -168,7 +176,15 @@ function operatorReflow(vcData) {
       const sync = children.find(w => w.caption === 'SINCRONIZAR MOVES');
       if (sync) { const el = operatorFrame(sync, 'operator-panel'); el.classList.add('operator-move-sync'); pageEl.appendChild(el); }
       const adjustments = children.find(w => w.caption === 'AJUSTES DOS MOVES');
-      if (adjustments) { const el = operatorFrame(adjustments, 'operator-panel'); el.classList.add('operator-move-adjustments'); pageEl.appendChild(el); }
+      if (adjustments) {
+        const el = operatorFrame(adjustments, 'operator-panel');
+        el.classList.add('operator-move-adjustments');
+        el.querySelector(':scope > .vc-frame-header')?.remove();
+        // Mantém os dados no estado para sincronizar os formulários, sem duplicar controles.
+        (adjustments.children || []).filter(w => w.type === 'Frame' && w.caption.startsWith('LIMITES MOVE ')).forEach(w => operatorEl(w)?.remove());
+        applyFramePage(adjustments.id, 0);
+        pageEl.appendChild(el);
+      }
       const focus = children.find(w => w.caption === 'FOCOS - CALIBRAR');
       if (focus) {
         const el = operatorFrame(focus, 'operator-focus');

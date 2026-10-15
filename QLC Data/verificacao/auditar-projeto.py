@@ -121,6 +121,20 @@ def audit(schema=None):
         require('setFixture' not in scripts[target] and 'startFunction' not in scripts[target], 'Marcador de leitura atua em equipamentos')
     checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
 
+    by_id = {int(w.get('ID')): w for w in widgets}
+    limits_frame = by_id[500]
+    require(limits_frame.find('q:Multipage', ns).get('PagesNum') == '2', 'Página nativa de limites ausente')
+    for i in range(16):
+        widget = by_id[600 + i]
+        level = widget.find('q:Level', ns)
+        require([level.get(k) for k in ['LowLimit', 'HighLimit', 'Value']] == ['0', '100', str([40, 60, 20, 50][i % 4])], 'Limite percentual/padrão incorreto')
+        require(widget.find('q:WindowState', ns).get('Visible') == 'True', 'Limite nativo oculto')
+        group = widget.getparent()
+        require(group.getparent() is limits_frame and group.get('Page') == '1', 'Limite fora da página LIMITES')
+        channel = level.find('q:Channel', ns)
+        require(channel.get('Fixture') == '38' and channel.text == str(21 + i), 'Limite sem vínculo com roteador')
+    checks.append('16 limites nativos de 0–100% na página LIMITES, padrões Pan 40–60/Tilt 20–50 e canais internos corretos')
+
     metadata = json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())
     require(metadata['widgets'] == len(widgets) and metadata['functions'] == len(functions), 'Contagem da auditoria desatualizada')
     for key in ['cues', 'formatura', 'effects', 'group_commands']:

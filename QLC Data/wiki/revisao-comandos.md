@@ -1,5 +1,12 @@
 > **Atualização posterior:** a Virtual Console nativa também exibe PAN ENVIADO / TILT ENVIADO (0–100%) abaixo de cada pad. Leituras dos comandos DMX de 16 bits, arredondadas para porcentagem inteira e sem atuação nos aparelhos. Os campos editáveis permanecem no navegador. [Evidências](evidencias/2026-10-15-percentuais-nativos/README.md). Contagem atual: 855 funções e 233 widgets; a revisão abaixo descreve a varredura anterior.
 
+## Limites no desktop — 15/10/2026
+
+**MOVIMENTO → AJUSTES DOS MOVEs → LIMITES** oferece mínimo/máximo Pan e Tilt por aparelho, de 0 a 100%. Os quatro iniciam com **Pan 40–60%, Tilt 20–50%**. Os valores são compartilhados com a web; os limites valem também para seguidores, preservando espelho somente no Pan. Abertura em Pan 50%/Tilt 40% no pad, feixes apagados. Leituras ENVIADO mostram DMX após inversão. EFEITOS mantém os nove ajustes CH5–13.
+
+[Verificações desta alteração](evidencias/2026-10-15-limites-desktop/README.md). Total atual: 855 funções e 241 widgets. Os resultados históricos abaixo identificam as revisões anteriores.
+
+
 # Revisão dos comandos e pendências — 15/10/2026
 
 Referência: **QLC+ 5.2.2**, projeto `infraestrutura-iluminacao-igreja-univ1.qxw`, quatro telas e mapas oficiais. Esta página descreve o estado vigente; resultados de revisões anteriores estão nas respectivas pastas de evidências e no histórico Git.
@@ -34,7 +41,7 @@ Para os ritmos, foram analisados **4.697 quadros ArtDMX completos**, restritos a
 
 MOVEs são manuais na aba MOVIMENTO. Cenas e ritmos não escrevem em nenhum dos seus 14 canais. GERAL e BLACKOUT continuam globais. APAGAR CULTO apaga PARs/COBs/estrobos e interrompe a emissão de fumaça; APAGAR MOVES apaga somente os quatro BEAMs. Ventoinhas têm controle independente.
 
-Sincronismos: 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam antes; qualquer pad participante comanda. Somente Pan é espelhado, Tilt igual. Os eixos manuais estão invertidos; todos os canais dos MOVEs iniciam em zero. Campos de posição/limites 0–100% ficam no navegador. Seguidores não reposicionam visualmente seu ponto durante o movimento sincronizado.
+Sincronismos: 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam antes; qualquer pad participante comanda. Somente Pan é espelhado, Tilt igual. Os eixos manuais estão invertidos; os pads iniciam em Pan 50%/Tilt 40%, com feixes apagados. Limites nativos em AJUSTES DOS MOVEs → LIMITES: Pan 40–60%, Tilt 20–50%, por aparelho; a web compartilha os mesmos valores e permite digitação. Seguidores não reposicionam visualmente seu ponto durante o movimento sincronizado.
 
 Âmbar RGBW 150/65/8/20; recepção W15 e pregação W6. Fade padrão 1,6 s, com opções 0,8 s e 3,2 s. CAUDA preserva piso de 20% do nível ajustado. PARs têm cinco funções de borda; estrobos têm onze cores e APAGAR.
 

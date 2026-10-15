@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "baselineCommit": "04472007381a9a14ff33f439b72bc462189eba1b",
+  "sourceSHA256": "420833d7150ab3fed071a163ff66ddf76643e3b82c77b466559cd8d685e8568d",
+  "testSHA256": "b450f3b38f67ead1cd5b06b72a002e7d768ee9508b7e1c6279cd4c2bea0b2057",
+  "captureSHA256": "b2f50420b324d1b6539bfa4ba84abc35427eabe00ea3c7e5ce853bd354feb6a0",
+  "changedFunctions": [
+    "643"
+  ],
+  "fixturesPreserved": 39,
+  "inputOutputPreserved": true,
+  "profilesPreserved": true
+}

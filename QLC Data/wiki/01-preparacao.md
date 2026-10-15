@@ -9,7 +9,7 @@
 1. Abra **infraestrutura-iluminacao-igreja-univ1.qxw**, dentro de **QLC Data**.
 2. Entre na **Virtual Console**, em **modo de operação**.
 3. Confira as quatro abas: **CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO**.
-4. PARs/COBs/estrobos: níveis iniciais 100%; MOVEs: canais em zero; use ACENDER MOVES na aba MOVIMENTO; fumaça/ventilação: zero. Confira os níveis antes de liberar BLACKOUT.
+4. Níveis iniciais: PARs/COBs/estrobos 100%; MOVEs apagados (pad Pan 50%/Tilt 40%); fumaça/ventilação zero. Confira os níveis antes de liberar BLACKOUT.
 5. Escolha a cena combinada para o início do culto e observe os aparelhos.
 
 Use o atalho em tela inteira preparado pelo responsável para a tela Full HD da mesa.

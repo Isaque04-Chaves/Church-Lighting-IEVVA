@@ -18,6 +18,8 @@ const vc=async()=> (await fetch(`http://127.0.0.1:${port}/vc.json`)).json();
 const addr=[200,220,240,260],pads=[283,287,291,295];
 const ok=label=>{report.checks.push(label);console.log('PASS '+label);};
 ws.onopen=async()=>{try{
+ // Exercita o curso completo em cópia sem saída; os padrões são verificados no teste de limites.
+ for(let i=0;i<16;i++) ws.send(`${600+i}|${i%2?100:0}`); await sleep(250);
  ws.send('VC_PAGE|3');await sleep(200);await fn(389);
  for(let i=0;i<4;i++){
   ws.send(`${pads[i]}|XYPAD|61.5|191.25`);await sleep(300);const v=await values();assert.deepEqual(v.slice(addr[i],addr[i]+4),[193,128,63,192]);
@@ -35,7 +37,7 @@ ws.onopen=async()=>{try{
    }
   }ok(`Sincronismo ${mode}: pad ${member+1} comanda; somente Pan espelhado em dois Tilts`);}
  }
- await fn(389);ws.send('600|51');ws.send('601|204');await sleep(200);ws.send('283|XYPAD|0|120');await sleep(400);let v=await values();assert.deepEqual(v.slice(200,202),[204,0]);ws.send('600|0');ws.send('601|255');await sleep(200);ok('Limite interno de Pan aplicado pelo roteador e restaurado');
+ await fn(389);ws.send('600|20');ws.send('601|80');await sleep(200);ws.send('283|XYPAD|0|120');await sleep(400);let v=await values();assert.deepEqual(v.slice(200,202),[204,0]);ws.send('600|0');ws.send('601|100');await sleep(200);ok('Limite interno de Pan aplicado pelo roteador e restaurado');
  for(let id=502;id<=510;id++){
   const channel=id-498; // 502→CH5 (índice 4), até 510→CH13.
   for(const value of [77,255,0]){ws.send(`${id}|${value}`);await sleep(250);v=await values();for(const p of addr)assert.equal(v[p+channel],value,`Ajuste ${id}`);}
@@ -52,5 +54,5 @@ ws.onopen=async()=>{try{
   assert(sample>=250&&Math.abs(elapsed-time)<300,`${time}: ${elapsed}`);report.fades.push({expected_ms:time,observed_ms:Math.round(elapsed),threshold:250});
  }
  ok('Rápido, padrão, lento e retorno ao padrão medidos no canal de cor');report.success=true;
-}catch(e){report.success=false;report.error=e.stack;console.error(e.stack);process.exitCode=1;}finally{fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');ws.close();}};
+}catch(e){report.success=false;report.error=e.stack;console.error(e.stack);process.exitCode=1;}finally{for(let i=0;i<16;i++) ws.send(`${600+i}|${[40,60,20,50][i%4]}`); await sleep(250);fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');ws.close();}};
 ws.onerror=e=>{console.error(e.message);process.exitCode=1;ws.close();};

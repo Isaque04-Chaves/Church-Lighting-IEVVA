@@ -15709,7 +15709,7 @@
       <FixtureVal ID="20">1,0</FixtureVal>
       <FixtureVal ID="21">1,0</FixtureVal>
     </Function>
-  <Function ID="638" Name="SINCRONIZAR 1/4" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28639%29%3B</Command><Command>Engine.stopFunction%28640%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="639" Name="SINCRONIZAR 2/3" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28638%29%3B</Command><Command>Engine.stopFunction%28640%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="640" Name="SINCRONIZAR A 1/2 × B 3/4" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28638%29%3B</Command><Command>Engine.stopFunction%28639%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="641" Name="RESERVADO - SINCRONISMO REMOVIDO" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command></Function><Function ID="642" Name="RESERVADO - SINCRONISMO REMOVIDO" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command></Function><Function ID="643" Name="ROTEAR PADS DOS MOVES" Type="Script" Path="Interno/Movimento" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>if%20%28%21Engine.waitTime%28300%29%29%20return%3B</Command><Command>var%20fixtures%20%3D%20%5B10%2C%2011%2C%2022%2C%2023%5D%3B</Command><Command>var%20groups%20%3D%20%5B%5B0%2C%203%5D%2C%20%5B1%2C%202%5D%2C%20%5B0%2C%201%2C%202%2C%203%5D%5D%3B</Command><Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20Engine.setFixture%28fixtures%5Bi%5D%2C%20ch%2C%200%29%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20Engine.setFixture%2838%2C%20i%20%2A%204%20%2B%20j%2C%20j%20%25%202%20%3F%200%20%3A%20255%29%3B%20%7D</Command><Command>if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command><Command>function%20inputPositions%28%29%20%7B%20var%20r%20%3D%20%5B%5D%3B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20var%20p%20%3D%20%5B%5D%3B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20p.push%28Engine.getChannelValue%283%2C%20i%20%2A%204%20%2B%20ch%29%29%3B%20r.push%28p%29%3B%20%7D%20return%20r%3B%20%7D%0Afunction%20center%28index%29%20%7B%20var%20list%20%3D%20index%20%3D%3D%3D%204%20%3F%20%5B0%2C1%2C2%2C3%5D%20%3A%20%5Bindex%5D%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%20list.length%3B%20j%2B%2B%29%20%7B%20for%20%28var%20a%20%3D%200%3B%20a%20%3C%204%3B%20a%2B%2B%29%20Engine.setFixture%2838%2Clist%5Bj%5D%20%2A%204%20%2B%20a%2C%20a%20%25%202%20%3F%20127%20%3A%20126%29%3B%20%7D%20if%20%28%21Engine.waitTime%2880%29%29%20return%20false%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%20list.length%3B%20j%2B%2B%29%20%7B%20for%20%28var%20a%20%3D%200%3B%20a%20%3C%204%3B%20a%2B%2B%29%20Engine.setFixture%2838%2Clist%5Bj%5D%20%2A%204%20%2B%20a%2C%20a%20%25%202%20%3F%20128%20%3A%20127%29%3B%20%7D%20return%20Engine.waitTime%28160%29%3B%20%7D</Command><Command>function%20inverse%28p%29%20%7B%20var%20x%20%3D%2065280%20-%20Math.min%2865280%2C%20p%5B0%5D%20%2A%20256%20%2B%20p%5B1%5D%29%3B%20var%20y%20%3D%2065280%20-%20Math.min%2865280%2C%20p%5B2%5D%20%2A%20256%20%2B%20p%5B3%5D%29%3B%20return%20%5BMath.floor%28x%20%2F%20256%29%2C%20x%20%25%20256%2C%20Math.floor%28y%20%2F%20256%29%2C%20y%20%25%20256%5D%3B%20%7D</Command><Command>function%20mirror%28p%29%20%7B%20var%20x%20%3D%2065280%20-%20%28p%5B0%5D%20%2A%20256%20%2B%20p%5B1%5D%29%3B%20return%20%5BMath.floor%28x%20%2F%20256%29%2C%20x%20%25%20256%2C%20p%5B2%5D%2C%20p%5B3%5D%5D%3B%20%7D</Command><Command>function%20writePosition%28index%2C%20p%29%20%7B%20requests%5Bindex%5D%20%3D%20p.slice%28%29%3B%20var%20v%20%3D%20p.slice%28%29%3B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20lo%20%3D%20Engine.getChannelValue%282%2C%2021%20%2B%20index%20%2A%204%20%2B%20axis%20%2A%202%29%3B%20var%20hi%20%3D%20Engine.getChannelValue%282%2C%2022%20%2B%20index%20%2A%204%20%2B%20axis%20%2A%202%29%3B%20if%20%28hi%20%3C%20lo%29%20%7B%20var%20swap%20%3D%20lo%3B%20lo%20%3D%20hi%3B%20hi%20%3D%20swap%3B%20%7D%20var%20x%20%3D%20v%5Baxis%20%2A%202%5D%20%2A%20256%20%2B%20v%5Baxis%20%2A%202%20%2B%201%5D%3B%20x%20%3D%20Math.max%2865280%20-%20hi%20%2A%20256%2C%20Math.min%2865280%20-%20lo%20%2A%20256%2C%20x%29%29%3B%20v%5Baxis%20%2A%202%5D%20%3D%20Math.floor%28x%20%2F%20256%29%3B%20v%5Baxis%20%2A%202%20%2B%201%5D%20%3D%20x%20%25%20256%3B%20%7D%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20Engine.setFixture%28fixtures%5Bindex%5D%2C%20ch%2C%20v%5Bch%5D%29%3B%20%7D</Command><Command>function%20route%28source%2C%20p%29%20%7B%20var%20out%20%3D%20inverse%28p%29%3B%20if%20%28mode%20%3E%3D%200%20%26%26%20groups%5Bmode%5D.indexOf%28source%29%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20%7B%20var%20dest%20%3D%20groups%5Bmode%5D%5Bg%5D%3B%20var%20reflected%20%3D%20mode%20%3C%202%20%3F%20dest%20%21%3D%3D%20source%20%3A%20Math.floor%28dest%20%2F%202%29%20%21%3D%3D%20Math.floor%28source%20%2F%202%29%3B%20writePosition%28dest%2C%20reflected%20%3F%20mirror%28out%29%20%3A%20out%29%3B%20%7D%20%7D%20else%20writePosition%28source%2C%20out%29%3B%20%7D</Command><Command>var%20requests%20%3D%20%5B%5B0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%5D%5D%3B%20function%20readLimits%28%29%20%7B%20var%20a%20%3D%20%5B%5D%3B%20for%20%28var%20j%20%3D%2021%3B%20j%20%3C%2037%3B%20j%2B%2B%29%20a.push%28Engine.getChannelValue%282%2Cj%29%29%3B%20return%20a%3B%20%7D%20var%20previousLimits%20%3D%20readLimits%28%29%3B%20var%20previous%20%3D%20inputPositions%28%29%3B%20var%20mode%20%3D%20-1%3B%20var%20centers%20%3D%20%5B0%2C0%2C0%2C0%2C0%5D%3B%20var%20shutterInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20offSeen%20%3D%200%3B%20var%20dimmerInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B</Command><Command>while%20%28true%29%20%7B</Command><Command>var%20nextMode%20%3D%20-1%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%203%3B%20j%2B%2B%29%20if%20%28Engine.isFunctionRunning%28638%20%2B%20j%29%29%20nextMode%20%3D%20j%3B</Command><Command>if%20%28nextMode%20%21%3D%3D%20mode%29%20%7B%20if%20%28nextMode%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5BnextMode%5D.length%3B%20g%2B%2B%29%20if%20%28%21center%28groups%5BnextMode%5D%5Bg%5D%29%29%20return%3B%20mode%20%3D%20nextMode%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20route%28groups%5Bmode%5D%5Bg%5D%2C%20p%5Bgroups%5Bmode%5D%5Bg%5D%5D%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20else%20mode%20%3D%20-1%3B%20%7D</Command><Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%205%3B%20i%2B%2B%29%20%7B%20var%20v%20%3D%20Engine.getChannelValue%282%2C%2016%2Bi%29%3B%20if%20%28v%20%3D%3D%3D%20255%20%26%26%20centers%5Bi%5D%20%21%3D%3D%20255%29%20%7B%20if%20%28%21center%28i%29%29%20return%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20if%20%28i%20%3D%3D%3D%204%29%20%7B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20route%28j%2Cp%5Bj%5D%29%3B%20%7D%20else%20route%28i%2Cp%5Bi%5D%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20centers%5Bi%5D%20%3D%20v%3B%20%7D</Command><Command>var%20first%20%3D%20inputPositions%28%29%3B%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B%20var%20current%20%3D%20inputPositions%28%29%3B</Command><Command>if%20%28JSON.stringify%28first%29%20%3D%3D%3D%20JSON.stringify%28current%29%29%20%7B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20if%20%28JSON.stringify%28current%5Bi%5D%29%20%21%3D%3D%20JSON.stringify%28previous%5Bi%5D%29%29%20route%28i%2C%20current%5Bi%5D%29%3B%20previous%20%3D%20current%3B%20%7D</Command><Command>for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20dimmer%20%3D%20Engine.getChannelValue%282%2C42%2Bj%29%3B%20if%20%28dimmer%20%21%3D%3D%20dimmerInputs%5Bj%5D%29%20%7B%20Engine.setFixture%28fixtures%5Bj%5D%2C5%2Cdimmer%29%3B%20%7D%20dimmerInputs%5Bj%5D%3Ddimmer%3B%20%7D%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20level%20%3D%20Engine.getChannelValue%282%2C37%2Bj%29%3B%20if%20%28level%20%21%3D%3D%20shutterInputs%5Bj%5D%29%20Engine.setFixture%28fixtures%5Bj%5D%2C6%2Clevel%29%3B%20shutterInputs%5Bj%5D%3Dlevel%3B%20%7D%20var%20nextLimits%20%3D%20readLimits%28%29%3B%20if%20%28JSON.stringify%28nextLimits%29%20%21%3D%3D%20JSON.stringify%28previousLimits%29%29%20%7B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20writePosition%28j%2C%20requests%5Bj%5D%29%3B%20previousLimits%20%3D%20nextLimits%3B%20%7D%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command><Command>var%20readoutAddresses%20%3D%20%5B200%2C220%2C240%2C260%5D%3B%20for%20%28var%20r%20%3D%200%3B%20r%20%3C%204%3B%20r%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20base%20%3D%20readoutAddresses%5Br%5D%20%2B%20axis%20%2A%202%3B%20var%20position%20%3D%20Engine.getChannelValue%280%2Cbase%29%20%2A%20256%20%2B%20Engine.getChannelValue%280%2Cbase%20%2B%201%29%3B%20var%20readout%20%3D%20847%20%2B%20r%20%2A%202%20%2B%20axis%3B%20if%20%28%21Engine.isFunctionRunning%28readout%29%29%20%7B%20Engine.setFunctionAttribute%28readout%2C0%2C0.99%29%3B%20Engine.setFunctionAttribute%28readout%2C0%2C1%29%3B%20Engine.startFunction%28readout%29%3B%20%7D%20var%20displayed%20%3D%20Math.round%28Math.min%281%2Cposition%20%2F%2065280%29%20%2A%20100%29%3B%20var%20percent%20%3D%20%28Math.max%281%2CMath.round%28displayed%20%2A%20255%20%2F%20100%29%29%20-%201%29%20%2F%20254%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20Engine.setFunctionAttribute%28readout%2C128%2Cpercent%29%3B%20%7D%20%7D</Command><Command>%7D</Command></Function><Function ID="644" Name="PAR / PULSO SUAVE / CURVA 1" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
+  <Function ID="638" Name="SINCRONIZAR 1/4" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28639%29%3B</Command><Command>Engine.stopFunction%28640%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="639" Name="SINCRONIZAR 2/3" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28638%29%3B</Command><Command>Engine.stopFunction%28640%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="640" Name="SINCRONIZAR A 1/2 × B 3/4" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>Engine.stopFunction%28638%29%3B</Command><Command>Engine.stopFunction%28639%29%3B</Command><Command>Engine.stopFunction%28641%29%3B</Command><Command>Engine.stopFunction%28642%29%3B</Command><Command>Engine.stopFunction%28378%29%3B</Command><Command>Engine.stopFunction%28379%29%3B</Command><Command>Engine.stopFunction%28380%29%3B</Command><Command>Engine.stopFunction%28381%29%3B</Command><Command>Engine.stopFunction%28382%29%3B</Command><Command>Engine.stopFunction%28383%29%3B</Command><Command>Engine.stopFunction%28384%29%3B</Command><Command>Engine.stopFunction%28385%29%3B</Command><Command>Engine.stopFunction%28386%29%3B</Command><Command>Engine.stopFunction%28387%29%3B</Command><Command>Engine.stopFunction%28388%29%3B</Command><Command>while%20%28true%29%20%7B%20if%20%28%21Engine.waitTime%28100%29%29%20return%3B%20%7D</Command></Function><Function ID="641" Name="RESERVADO - SINCRONISMO REMOVIDO" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command></Function><Function ID="642" Name="RESERVADO - SINCRONISMO REMOVIDO" Type="Script" Path="Movimento/Sincronizacao" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command></Function><Function ID="643" Name="ROTEAR PADS DOS MOVES" Type="Script" Path="Interno/Movimento" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Direction>Forward</Direction><RunOrder>SingleShot</RunOrder><Command>Engine.stopOnExit%28false%29%3B</Command><Command>if%20%28%21Engine.waitTime%28300%29%29%20return%3B</Command><Command>var%20fixtures%20%3D%20%5B10%2C%2011%2C%2022%2C%2023%5D%3B</Command><Command>var%20groups%20%3D%20%5B%5B0%2C%203%5D%2C%20%5B1%2C%202%5D%2C%20%5B0%2C%201%2C%202%2C%203%5D%5D%3B</Command><Command>var%20initialPosition%20%3D%20%5B127%2C128%2C153%2C0%5D%3B%20var%20initialInput%20%3D%20%5B127%2C128%2C102%2C0%5D%3B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20Engine.setFixture%28fixtures%5Bi%5D%2C%20ch%2C%20initialPosition%5Bch%5D%29%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20Engine.setFixture%2838%2C%20i%20%2A%204%20%2B%20j%2C%20initialInput%5Bj%5D%29%3B%20%7D</Command><Command>if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command><Command>function%20inputPositions%28%29%20%7B%20var%20r%20%3D%20%5B%5D%3B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20var%20p%20%3D%20%5B%5D%3B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20p.push%28Engine.getChannelValue%283%2C%20i%20%2A%204%20%2B%20ch%29%29%3B%20r.push%28p%29%3B%20%7D%20return%20r%3B%20%7D%0Afunction%20center%28index%29%20%7B%20var%20list%20%3D%20index%20%3D%3D%3D%204%20%3F%20%5B0%2C1%2C2%2C3%5D%20%3A%20%5Bindex%5D%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%20list.length%3B%20j%2B%2B%29%20%7B%20for%20%28var%20a%20%3D%200%3B%20a%20%3C%204%3B%20a%2B%2B%29%20Engine.setFixture%2838%2Clist%5Bj%5D%20%2A%204%20%2B%20a%2C%20a%20%25%202%20%3F%20127%20%3A%20126%29%3B%20%7D%20if%20%28%21Engine.waitTime%2880%29%29%20return%20false%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%20list.length%3B%20j%2B%2B%29%20%7B%20for%20%28var%20a%20%3D%200%3B%20a%20%3C%204%3B%20a%2B%2B%29%20Engine.setFixture%2838%2Clist%5Bj%5D%20%2A%204%20%2B%20a%2C%20a%20%25%202%20%3F%20128%20%3A%20127%29%3B%20%7D%20return%20Engine.waitTime%28160%29%3B%20%7D</Command><Command>function%20inverse%28p%29%20%7B%20var%20x%20%3D%2065280%20-%20Math.min%2865280%2C%20p%5B0%5D%20%2A%20256%20%2B%20p%5B1%5D%29%3B%20var%20y%20%3D%2065280%20-%20Math.min%2865280%2C%20p%5B2%5D%20%2A%20256%20%2B%20p%5B3%5D%29%3B%20return%20%5BMath.floor%28x%20%2F%20256%29%2C%20x%20%25%20256%2C%20Math.floor%28y%20%2F%20256%29%2C%20y%20%25%20256%5D%3B%20%7D</Command><Command>function%20mirror%28p%29%20%7B%20var%20x%20%3D%2065280%20-%20%28p%5B0%5D%20%2A%20256%20%2B%20p%5B1%5D%29%3B%20return%20%5BMath.floor%28x%20%2F%20256%29%2C%20x%20%25%20256%2C%20p%5B2%5D%2C%20p%5B3%5D%5D%3B%20%7D</Command><Command>function%20writePosition%28index%2C%20p%29%20%7B%20requests%5Bindex%5D%20%3D%20p.slice%28%29%3B%20var%20v%20%3D%20p.slice%28%29%3B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20lo%20%3D%20acceptedLimits%5Bindex%20%2A%204%20%2B%20axis%20%2A%202%5D%3B%20var%20hi%20%3D%20acceptedLimits%5Bindex%20%2A%204%20%2B%20axis%20%2A%202%20%2B%201%5D%3B%20var%20x%20%3D%20v%5Baxis%20%2A%202%5D%20%2A%20256%20%2B%20v%5Baxis%20%2A%202%20%2B%201%5D%3B%20x%20%3D%20Math.max%28Math.round%2865280%20%2A%20%281%20-%20hi%20%2F%20100%29%29%2C%20Math.min%28Math.round%2865280%20%2A%20%281%20-%20lo%20%2F%20100%29%29%2C%20x%29%29%3B%20v%5Baxis%20%2A%202%5D%20%3D%20Math.floor%28x%20%2F%20256%29%3B%20v%5Baxis%20%2A%202%20%2B%201%5D%20%3D%20x%20%25%20256%3B%20%7D%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20Engine.setFixture%28fixtures%5Bindex%5D%2C%20ch%2C%20v%5Bch%5D%29%3B%20%7D</Command><Command>function%20route%28source%2C%20p%29%20%7B%20var%20out%20%3D%20inverse%28p%29%3B%20if%20%28mode%20%3E%3D%200%20%26%26%20groups%5Bmode%5D.indexOf%28source%29%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20%7B%20var%20dest%20%3D%20groups%5Bmode%5D%5Bg%5D%3B%20var%20reflected%20%3D%20mode%20%3C%202%20%3F%20dest%20%21%3D%3D%20source%20%3A%20Math.floor%28dest%20%2F%202%29%20%21%3D%3D%20Math.floor%28source%20%2F%202%29%3B%20writePosition%28dest%2C%20reflected%20%3F%20mirror%28out%29%20%3A%20out%29%3B%20%7D%20%7D%20else%20writePosition%28source%2C%20out%29%3B%20%7D</Command><Command>var%20requests%20%3D%20%5BinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%5D%3B%20var%20acceptedLimits%20%3D%20%5B40%2C60%2C20%2C50%2C40%2C60%2C20%2C50%2C40%2C60%2C20%2C50%2C40%2C60%2C20%2C50%5D%3B%20function%20readLimits%28%29%20%7B%20var%20a%20%3D%20acceptedLimits.slice%28%29%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%2016%3B%20j%20%2B%3D%202%29%20%7B%20var%20lo%20%3D%20Math.max%280%2C%20Math.min%28100%2C%20Engine.getChannelValue%282%2C21%2Bj%29%29%29%3B%20var%20hi%20%3D%20Math.max%280%2C%20Math.min%28100%2C%20Engine.getChannelValue%282%2C22%2Bj%29%29%29%3B%20if%20%28lo%20%3C%3D%20hi%29%20%7B%20a%5Bj%5D%20%3D%20lo%3B%20a%5Bj%2B1%5D%20%3D%20hi%3B%20%7D%20%7D%20return%20a%3B%20%7D%20acceptedLimits%20%3D%20readLimits%28%29%3B%20var%20previousLimits%20%3D%20acceptedLimits.slice%28%29%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20writePosition%28j%2C%20requests%5Bj%5D%29%3B%20var%20previous%20%3D%20inputPositions%28%29%3B%20var%20mode%20%3D%20-1%3B%20var%20centers%20%3D%20%5B0%2C0%2C0%2C0%2C0%5D%3B%20var%20shutterInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20offSeen%20%3D%200%3B%20var%20dimmerInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B</Command><Command>while%20%28true%29%20%7B</Command><Command>var%20nextMode%20%3D%20-1%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%203%3B%20j%2B%2B%29%20if%20%28Engine.isFunctionRunning%28638%20%2B%20j%29%29%20nextMode%20%3D%20j%3B</Command><Command>if%20%28nextMode%20%21%3D%3D%20mode%29%20%7B%20if%20%28nextMode%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5BnextMode%5D.length%3B%20g%2B%2B%29%20if%20%28%21center%28groups%5BnextMode%5D%5Bg%5D%29%29%20return%3B%20mode%20%3D%20nextMode%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20route%28groups%5Bmode%5D%5Bg%5D%2C%20p%5Bgroups%5Bmode%5D%5Bg%5D%5D%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20else%20mode%20%3D%20-1%3B%20%7D</Command><Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%205%3B%20i%2B%2B%29%20%7B%20var%20v%20%3D%20Engine.getChannelValue%282%2C%2016%2Bi%29%3B%20if%20%28v%20%3D%3D%3D%20255%20%26%26%20centers%5Bi%5D%20%21%3D%3D%20255%29%20%7B%20if%20%28%21center%28i%29%29%20return%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20if%20%28i%20%3D%3D%3D%204%29%20%7B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20route%28j%2Cp%5Bj%5D%29%3B%20%7D%20else%20route%28i%2Cp%5Bi%5D%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20centers%5Bi%5D%20%3D%20v%3B%20%7D</Command><Command>var%20first%20%3D%20inputPositions%28%29%3B%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B%20var%20current%20%3D%20inputPositions%28%29%3B</Command><Command>if%20%28JSON.stringify%28first%29%20%3D%3D%3D%20JSON.stringify%28current%29%29%20%7B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20if%20%28JSON.stringify%28current%5Bi%5D%29%20%21%3D%3D%20JSON.stringify%28previous%5Bi%5D%29%29%20route%28i%2C%20current%5Bi%5D%29%3B%20previous%20%3D%20current%3B%20%7D</Command><Command>for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20dimmer%20%3D%20Engine.getChannelValue%282%2C42%2Bj%29%3B%20if%20%28dimmer%20%21%3D%3D%20dimmerInputs%5Bj%5D%29%20%7B%20Engine.setFixture%28fixtures%5Bj%5D%2C5%2Cdimmer%29%3B%20%7D%20dimmerInputs%5Bj%5D%3Ddimmer%3B%20%7D%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20level%20%3D%20Engine.getChannelValue%282%2C37%2Bj%29%3B%20if%20%28level%20%21%3D%3D%20shutterInputs%5Bj%5D%29%20Engine.setFixture%28fixtures%5Bj%5D%2C6%2Clevel%29%3B%20shutterInputs%5Bj%5D%3Dlevel%3B%20%7D%20var%20nextLimits%20%3D%20readLimits%28%29%3B%20if%20%28JSON.stringify%28nextLimits%29%20%21%3D%3D%20JSON.stringify%28previousLimits%29%29%20%7B%20acceptedLimits%20%3D%20nextLimits%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20writePosition%28j%2C%20requests%5Bj%5D%29%3B%20previousLimits%20%3D%20nextLimits%3B%20%7D%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command><Command>var%20readoutAddresses%20%3D%20%5B200%2C220%2C240%2C260%5D%3B%20for%20%28var%20r%20%3D%200%3B%20r%20%3C%204%3B%20r%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20base%20%3D%20readoutAddresses%5Br%5D%20%2B%20axis%20%2A%202%3B%20var%20position%20%3D%20Engine.getChannelValue%280%2Cbase%29%20%2A%20256%20%2B%20Engine.getChannelValue%280%2Cbase%20%2B%201%29%3B%20var%20readout%20%3D%20847%20%2B%20r%20%2A%202%20%2B%20axis%3B%20if%20%28%21Engine.isFunctionRunning%28readout%29%29%20%7B%20Engine.setFunctionAttribute%28readout%2C0%2C0.99%29%3B%20Engine.setFunctionAttribute%28readout%2C0%2C1%29%3B%20Engine.startFunction%28readout%29%3B%20%7D%20var%20displayed%20%3D%20Math.round%28Math.min%281%2Cposition%20%2F%2065280%29%20%2A%20100%29%3B%20var%20percent%20%3D%20%28Math.max%281%2CMath.round%28displayed%20%2A%20255%20%2F%20100%29%29%20-%201%29%20%2F%20254%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20Engine.setFunctionAttribute%28readout%2C128%2Cpercent%29%3B%20%7D%20%7D</Command><Command>%7D</Command></Function><Function ID="644" Name="PAR / PULSO SUAVE / CURVA 1" Type="Scene" Path="Interno/Ritmos" Hidden="True" BlendMode="Mask">
       <Speed FadeIn="0" FadeOut="0" Duration="0"/>
       <FixtureVal ID="0">0,0</FixtureVal>
       <FixtureVal ID="1">0,0</FixtureVal>
@@ -19753,8 +19753,8 @@
             <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
           </Fixture>
           <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-          <Pan Position="255"><Input ID="0" Universe="2" Channel="0" LowerValue="0" UpperValue="255"/></Pan>
-          <Tilt Position="255"><Input ID="2" Universe="2" Channel="2" LowerValue="0" UpperValue="255"/></Tilt>
+          <Pan Position="127.5"><Input ID="0" Universe="2" Channel="0" LowerValue="0" UpperValue="255"/></Pan>
+          <Tilt Position="102"><Input ID="2" Universe="2" Channel="2" LowerValue="0" UpperValue="255"/></Tilt>
         <Preset ID="0"><Type>Position</Type><Name>CENTRO</Name><X>127.5</X><Y>127.5</Y></Preset><PanFine><Input ID="1" Universe="2" Channel="1" LowerValue="0" UpperValue="255"/></PanFine><TiltFine><Input ID="3" Universe="2" Channel="3" LowerValue="0" UpperValue="255"/></TiltFine></XYPad>
       <Slider ID="262" Caption="BRILHO" WidgetStyle="Slider" InvertedAppearance="false">
             <WindowState Visible="True" X="292" Y="34" Width="66" Height="230"/>
@@ -19837,8 +19837,8 @@
             <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
           </Fixture>
           <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-          <Pan Position="255"><Input ID="0" Universe="2" Channel="4" LowerValue="0" UpperValue="255"/></Pan>
-          <Tilt Position="255"><Input ID="2" Universe="2" Channel="6" LowerValue="0" UpperValue="255"/></Tilt>
+          <Pan Position="127.5"><Input ID="0" Universe="2" Channel="4" LowerValue="0" UpperValue="255"/></Pan>
+          <Tilt Position="102"><Input ID="2" Universe="2" Channel="6" LowerValue="0" UpperValue="255"/></Tilt>
         <Preset ID="0"><Type>Position</Type><Name>CENTRO</Name><X>127.5</X><Y>127.5</Y></Preset><PanFine><Input ID="1" Universe="2" Channel="5" LowerValue="0" UpperValue="255"/></PanFine><TiltFine><Input ID="3" Universe="2" Channel="7" LowerValue="0" UpperValue="255"/></TiltFine></XYPad>
       <Slider ID="263" Caption="BRILHO" WidgetStyle="Slider" InvertedAppearance="false">
             <WindowState Visible="True" X="292" Y="34" Width="66" Height="230"/>
@@ -19921,8 +19921,8 @@
             <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
           </Fixture>
           <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-          <Pan Position="255"><Input ID="0" Universe="2" Channel="8" LowerValue="0" UpperValue="255"/></Pan>
-          <Tilt Position="255"><Input ID="2" Universe="2" Channel="10" LowerValue="0" UpperValue="255"/></Tilt>
+          <Pan Position="127.5"><Input ID="0" Universe="2" Channel="8" LowerValue="0" UpperValue="255"/></Pan>
+          <Tilt Position="102"><Input ID="2" Universe="2" Channel="10" LowerValue="0" UpperValue="255"/></Tilt>
         <Preset ID="0"><Type>Position</Type><Name>CENTRO</Name><X>127.5</X><Y>127.5</Y></Preset><PanFine><Input ID="1" Universe="2" Channel="9" LowerValue="0" UpperValue="255"/></PanFine><TiltFine><Input ID="3" Universe="2" Channel="11" LowerValue="0" UpperValue="255"/></TiltFine></XYPad>
       <Slider ID="264" Caption="BRILHO" WidgetStyle="Slider" InvertedAppearance="false">
             <WindowState Visible="True" X="292" Y="34" Width="66" Height="230"/>
@@ -20005,8 +20005,8 @@
             <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
           </Fixture>
           <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-          <Pan Position="255"><Input ID="0" Universe="2" Channel="12" LowerValue="0" UpperValue="255"/></Pan>
-          <Tilt Position="255"><Input ID="2" Universe="2" Channel="14" LowerValue="0" UpperValue="255"/></Tilt>
+          <Pan Position="127.5"><Input ID="0" Universe="2" Channel="12" LowerValue="0" UpperValue="255"/></Pan>
+          <Tilt Position="102"><Input ID="2" Universe="2" Channel="14" LowerValue="0" UpperValue="255"/></Tilt>
         <Preset ID="0"><Type>Position</Type><Name>CENTRO</Name><X>127.5</X><Y>127.5</Y></Preset><PanFine><Input ID="1" Universe="2" Channel="13" LowerValue="0" UpperValue="255"/></PanFine><TiltFine><Input ID="3" Universe="2" Channel="15" LowerValue="0" UpperValue="255"/></TiltFine></XYPad>
       <Slider ID="265" Caption="BRILHO" WidgetStyle="Slider" InvertedAppearance="false">
             <WindowState Visible="True" X="292" Y="34" Width="66" Height="230"/>
@@ -20077,7 +20077,7 @@
         <Action>Toggle</Action>
       <Function ID="389"/>
         </Button>
-      <Label ID="299" Caption="PAN/TILT ENVIADOS: 0–100% / FOCOS PENDENTES / DIGITAR POSICAO E LIMITES: NAVEGADOR">
+      <Label ID="299" Caption="LIMITES: AJUSTES DOS MOVES → LIMITES / PAN 40–60% / TILT 20–50% / FOCOS PENDENTES">
         <WindowState Visible="True" X="16" Y="788" Width="1508" Height="30"/>
         <Appearance>
           <ForegroundColor>4289050307</ForegroundColor>
@@ -20166,12 +20166,12 @@
           <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
         </Appearance>
         <AllowResize>False</AllowResize>
-        <ShowHeader>False</ShowHeader>
+        <ShowHeader>True</ShowHeader>
         <ShowEnableButton>False</ShowEnableButton>
         <Collapsed>False</Collapsed>
         <Disabled>False</Disabled>
         <Label ID="501" Caption="BEAM 14CH / ajustes CH5-13; reset sem controle">
-          <WindowState Visible="True" X="12" Y="4" Width="1484" Height="24"/>
+          <WindowState Visible="True" X="-9000" Y="4" Width="1484" Height="24"/>
           <Appearance>
             <ForegroundColor>4289050307</ForegroundColor>
             <BackgroundColor>4279311398</BackgroundColor>
@@ -20305,7 +20305,235 @@
             <Channel Fixture="23">12</Channel>
           </Level>
         </Slider>
-      </Frame>
+      <Multipage PagesNum="2" CurrentPage="0"/><Shortcut Page="0" Name="EFEITOS"/><Shortcut Page="1" Name="LIMITES"/><Frame ID="720" Caption="LIMITES MOVE 01" Page="1"><WindowState Visible="True" X="8" Y="32" Width="364" Height="122"/><Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279970616</BackgroundColor>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <AllowResize>False</AllowResize><ShowHeader>False</ShowHeader><ShowEnableButton>False</ShowEnableButton><Collapsed>False</Collapsed><Disabled>False</Disabled><Label ID="721" Caption="MOVE 01 / MIN ≤ MAX">
+          <WindowState Visible="True" X="4" Y="4" Width="356" Height="22"/>
+          <Appearance>
+            <ForegroundColor>4289050307</ForegroundColor>
+            <BackgroundColor>4279311398</BackgroundColor>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+        </Label>
+        <Slider ID="600" Caption="PAN MIN (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="4" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="40">
+            <Channel Fixture="38">21</Channel></Level>
+        </Slider>
+        <Slider ID="601" Caption="PAN MAX (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="92" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="60">
+            <Channel Fixture="38">22</Channel></Level>
+        </Slider>
+        <Slider ID="602" Caption="TILT MIN (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="180" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="20">
+            <Channel Fixture="38">23</Channel></Level>
+        </Slider>
+        <Slider ID="603" Caption="TILT MAX (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="268" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="50">
+            <Channel Fixture="38">24</Channel></Level>
+        </Slider>
+        </Frame><Frame ID="722" Caption="LIMITES MOVE 02" Page="1"><WindowState Visible="True" X="384" Y="32" Width="364" Height="122"/><Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279970616</BackgroundColor>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <AllowResize>False</AllowResize><ShowHeader>False</ShowHeader><ShowEnableButton>False</ShowEnableButton><Collapsed>False</Collapsed><Disabled>False</Disabled><Label ID="723" Caption="MOVE 02 / MIN ≤ MAX">
+          <WindowState Visible="True" X="4" Y="4" Width="356" Height="22"/>
+          <Appearance>
+            <ForegroundColor>4289050307</ForegroundColor>
+            <BackgroundColor>4279311398</BackgroundColor>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+        </Label>
+        <Slider ID="604" Caption="PAN MIN (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="4" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="40">
+            <Channel Fixture="38">25</Channel></Level>
+        </Slider>
+        <Slider ID="605" Caption="PAN MAX (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="92" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="60">
+            <Channel Fixture="38">26</Channel></Level>
+        </Slider>
+        <Slider ID="606" Caption="TILT MIN (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="180" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="20">
+            <Channel Fixture="38">27</Channel></Level>
+        </Slider>
+        <Slider ID="607" Caption="TILT MAX (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="268" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="50">
+            <Channel Fixture="38">28</Channel></Level>
+        </Slider>
+        </Frame><Frame ID="724" Caption="LIMITES MOVE 03" Page="1"><WindowState Visible="True" X="760" Y="32" Width="364" Height="122"/><Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279970616</BackgroundColor>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <AllowResize>False</AllowResize><ShowHeader>False</ShowHeader><ShowEnableButton>False</ShowEnableButton><Collapsed>False</Collapsed><Disabled>False</Disabled><Label ID="725" Caption="MOVE 03 / MIN ≤ MAX">
+          <WindowState Visible="True" X="4" Y="4" Width="356" Height="22"/>
+          <Appearance>
+            <ForegroundColor>4289050307</ForegroundColor>
+            <BackgroundColor>4279311398</BackgroundColor>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+        </Label>
+        <Slider ID="608" Caption="PAN MIN (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="4" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="40">
+            <Channel Fixture="38">29</Channel></Level>
+        </Slider>
+        <Slider ID="609" Caption="PAN MAX (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="92" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="60">
+            <Channel Fixture="38">30</Channel></Level>
+        </Slider>
+        <Slider ID="610" Caption="TILT MIN (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="180" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="20">
+            <Channel Fixture="38">31</Channel></Level>
+        </Slider>
+        <Slider ID="611" Caption="TILT MAX (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="268" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="50">
+            <Channel Fixture="38">32</Channel></Level>
+        </Slider>
+        </Frame><Frame ID="726" Caption="LIMITES MOVE 04" Page="1"><WindowState Visible="True" X="1136" Y="32" Width="364" Height="122"/><Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279970616</BackgroundColor>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <AllowResize>False</AllowResize><ShowHeader>False</ShowHeader><ShowEnableButton>False</ShowEnableButton><Collapsed>False</Collapsed><Disabled>False</Disabled><Label ID="727" Caption="MOVE 04 / MIN ≤ MAX">
+          <WindowState Visible="True" X="4" Y="4" Width="356" Height="22"/>
+          <Appearance>
+            <ForegroundColor>4289050307</ForegroundColor>
+            <BackgroundColor>4279311398</BackgroundColor>
+            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+        </Label>
+        <Slider ID="612" Caption="PAN MIN (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="4" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="40">
+            <Channel Fixture="38">33</Channel></Level>
+        </Slider>
+        <Slider ID="613" Caption="PAN MAX (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="92" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="60">
+            <Channel Fixture="38">34</Channel></Level>
+        </Slider>
+        <Slider ID="614" Caption="TILT MIN (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="180" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="20">
+            <Channel Fixture="38">35</Channel></Level>
+        </Slider>
+        <Slider ID="615" Caption="TILT MAX (%)" WidgetStyle="Knob" InvertedAppearance="false" Page="0">
+          <WindowState Visible="True" X="268" Y="28" Width="84" Height="90"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4280893777</BackgroundColor>
+            <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+          </Appearance>
+          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+          <Level LowLimit="0" HighLimit="100" Value="50">
+            <Channel Fixture="38">36</Channel></Level>
+        </Slider>
+        </Frame></Frame>
     <Frame ID="516" Caption="SINCRONIZAR MOVES">
         <WindowState Visible="True" X="16" Y="532" Width="1508" Height="76"/>
         <Appearance>
@@ -20367,183 +20595,7 @@
       <Function ID="389"/>
         </Button>
       </Frame>
-    <Slider ID="600" Caption="INTERNO LIMITE 0" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="0">
-            <Channel Fixture="38">21</Channel></Level>
-        </Slider>
-        <Slider ID="601" Caption="INTERNO LIMITE 1" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="255">
-            <Channel Fixture="38">22</Channel></Level>
-        </Slider>
-        <Slider ID="602" Caption="INTERNO LIMITE 2" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="0">
-            <Channel Fixture="38">23</Channel></Level>
-        </Slider>
-        <Slider ID="603" Caption="INTERNO LIMITE 3" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="255">
-            <Channel Fixture="38">24</Channel></Level>
-        </Slider>
-        <Slider ID="604" Caption="INTERNO LIMITE 4" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="0">
-            <Channel Fixture="38">25</Channel></Level>
-        </Slider>
-        <Slider ID="605" Caption="INTERNO LIMITE 5" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="255">
-            <Channel Fixture="38">26</Channel></Level>
-        </Slider>
-        <Slider ID="606" Caption="INTERNO LIMITE 6" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="0">
-            <Channel Fixture="38">27</Channel></Level>
-        </Slider>
-        <Slider ID="607" Caption="INTERNO LIMITE 7" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="255">
-            <Channel Fixture="38">28</Channel></Level>
-        </Slider>
-        <Slider ID="608" Caption="INTERNO LIMITE 8" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="0">
-            <Channel Fixture="38">29</Channel></Level>
-        </Slider>
-        <Slider ID="609" Caption="INTERNO LIMITE 9" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="255">
-            <Channel Fixture="38">30</Channel></Level>
-        </Slider>
-        <Slider ID="610" Caption="INTERNO LIMITE 10" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="0">
-            <Channel Fixture="38">31</Channel></Level>
-        </Slider>
-        <Slider ID="611" Caption="INTERNO LIMITE 11" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="255">
-            <Channel Fixture="38">32</Channel></Level>
-        </Slider>
-        <Slider ID="612" Caption="INTERNO LIMITE 12" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="0">
-            <Channel Fixture="38">33</Channel></Level>
-        </Slider>
-        <Slider ID="613" Caption="INTERNO LIMITE 13" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="255">
-            <Channel Fixture="38">34</Channel></Level>
-        </Slider>
-        <Slider ID="614" Caption="INTERNO LIMITE 14" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="0">
-            <Channel Fixture="38">35</Channel></Level>
-        </Slider>
-        <Slider ID="615" Caption="INTERNO LIMITE 15" WidgetStyle="Slider" InvertedAppearance="false">
-          <WindowState Visible="False" X="-9000" Y="38" Width="194" Height="140"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4280893777</BackgroundColor>
-            <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-          </Appearance>
-          <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-          <Level LowLimit="0" HighLimit="255" Value="255">
-            <Channel Fixture="38">36</Channel></Level>
-        </Slider>
-        <Button ID="258" Caption="ACENDER MOVES">
+    <Button ID="258" Caption="ACENDER MOVES">
           <WindowState Visible="True" X="776" Y="484" Width="368" Height="40"/>
           <Appearance>
             <ForegroundColor>4293455603</ForegroundColor>

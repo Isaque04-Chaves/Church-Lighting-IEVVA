@@ -88,7 +88,7 @@ Quando a conexão cai, os controles são bloqueados. A interface tenta reconecta
 ## Limites e pendências
 
 - Disponibilidade dos mesmos controles não comprova atualização visual bidirecional de todos os estados. Os pontos dos pads seguidores ainda não acompanham visualmente o pad que comanda o sincronismo.
-- Posição e limites numéricos são complementos da interface web. Focos CALIBRAR continuam bloqueados até calibração física.
+- A digitação de posição e limites é um complemento da web. Os limites também estão no desktop em MOVIMENTO → AJUSTES DOS MOVEs → LIMITES, com padrões Pan 40–60% e Tilt 20–50%. Focos CALIBRAR continuam bloqueados até calibração física.
 - BLACKOUT não para motores nem emissão de fumaça. Não use fumaça, ritmos ou movimentos apenas para testar a conexão.
 - Telefone físico, Safari/iPhone, Wi-Fi da igreja e uso simultâneo da console com múltiplos celulares aguardam conferência local.
 

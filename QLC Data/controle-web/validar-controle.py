@@ -21,6 +21,10 @@ expected_controls = {}
 for widget in tree.xpath('//q:VirtualConsole//*[@ID and @Caption]', namespaces=ns):
     if E.QName(widget).localname not in {'Button', 'Slider', 'XYPad', 'SpeedDial'}:
         continue
+    # Indicadores nativos sem saída; a bateria de percentuais confere estas leituras.
+    adjust = widget.find('q:Adjust', ns)
+    if adjust is not None and 847 <= int(adjust.get('Function')) <= 854 and not widget.findall('.//q:Channel', ns):
+        continue
     lineage = [widget, *widget.iterancestors()]
     def hidden_native(node):
         win = node.find('q:WindowState', ns)
@@ -76,7 +80,11 @@ with sync_playwright() as p:
                     hiddenSourceButtons: [...current.querySelectorAll('.vc-button')].filter(el => el.textContent.includes('Cor da cena') && el.checkVisibility()).length};
                 }''')
                 missing_controls = page.evaluate("""controls => controls.filter(w => {
-                  const el = document.querySelector(`[data-id="${w.id}"]`);
+                  const id = Number(w.id);
+                  // Limites têm campos numéricos equivalentes, ligados aos mesmos IDs.
+                  const el = id >= 600 && id <= 615
+                    ? document.querySelectorAll('.move-numbers')[Math.floor((id-600)/4)]?.querySelector(`[name="${['panMin','panMax','tiltMin','tiltMax'][(id-600)%4]}"]`)
+                    : document.querySelector(`[data-id="${w.id}"]`);
                   return !el || !el.checkVisibility();
                 })""", expected_controls.get(name, []))
                 assert not missing_controls, (width, name, 'controles nativos ausentes', missing_controls)

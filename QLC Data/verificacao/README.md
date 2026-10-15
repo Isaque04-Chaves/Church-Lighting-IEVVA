@@ -55,7 +55,7 @@ node "QLC Data/verificacao/validar-motor.cjs" /PASTA-DE-TESTE/loopback.qxw 18775
 node "QLC Data/verificacao/validar-motor.cjs" /PASTA-DE-TESTE/loopback.qxw 18775 /CAMINHO/niveis.json --niveis
 ```
 
-A primeira bateria requer uma instância recém-aberta: confere abertura em zero, cenas, todas as cores, 28 ritmos, bordas e fumaça. A segunda confere níveis individuais/de grupo, GERAL e BLACKOUT. Execute uma bateria por vez em cada instância.
+A primeira bateria requer uma instância recém-aberta: confere abertura com posição limitada/feixes apagados, cenas, todas as cores, 28 ritmos, bordas e fumaça. A segunda confere níveis individuais/de grupo, GERAL e BLACKOUT. Execute uma bateria por vez em cada instância.
 
 ## Navegador
 
@@ -77,3 +77,14 @@ node "QLC Data/verificacao/validar-percentuais-nativos.cjs" integracoes/holyrics
 ```
 
 Confere leitura 0/50/100%, os três sincronismos por todos os pads participantes, recuperação e ausência de alterações físicas ao mexer nos indicadores. Usa exclusivamente uma cópia sem saída física.
+
+## Limites compartilhados entre desktop e web
+
+Logo após abrir uma cópia nova sem saída física, antes de outras baterias:
+
+```text
+node "QLC Data/verificacao/validar-limites-moves.cjs" integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw 18776 /CAMINHO/limites-motor.json
+python "QLC Data/verificacao/validar-limites-web.py" --workspace integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw --porta 18776 --saida /CAMINHO/limites-web.json
+```
+
+Confere padrões 40–60/20–50, posição inicial dentro da faixa, página nativa LIMITES, extremos por aparelho, pares inválidos, seguidores e sincronização com os campos/alças web. Controles 600–615 agora armazenam porcentagens inteiras 0–100. Os testes de curso completo MOVEs/fades e percentuais abrem explicitamente os limites 0–100 e restauram os padrões ao sair. A regressão de limites requer uma instância recém-aberta; testes não devem concorrer na mesma instância.

@@ -1,4 +1,15 @@
 /* Entrada numérica em percentagem, ligada aos pads nativos do QLC+ 5.2.2. */
+const nativeSendMoveCommand = sendWidgetCommand;
+sendWidgetCommand = function (id, command, ...args) {
+  const index = [283, 287, 291, 295].indexOf(Number(id));
+  if (index >= 0 && ['XYPAD_RANGE_H', 'XYPAD_RANGE_V'].includes(command)) {
+    const offset = command === 'XYPAD_RANGE_H' ? 0 : 2;
+    args.slice(0, 2).forEach((value, axis) => nativeSendMoveCommand(600 + index * 4 + offset + axis, String(Math.round(Number(value) * 100 / 255))));
+    return;
+  }
+  nativeSendMoveCommand(id, command, ...args);
+};
+
 function installMoveNumbers(widget, card, index) {
   const box = document.createElement('form');
   box.className = 'move-numbers';
@@ -6,7 +17,7 @@ function installMoveNumbers(widget, card, index) {
   const fields = {};
   for (const [name, label] of [['pan','Pan (%)'],['tilt','Tilt (%)'],['panMin','Pan mínimo (%)'],['panMax','Pan máximo (%)'],['tiltMin','Tilt mínimo (%)'],['tiltMax','Tilt máximo (%)']]) {
     const wrapper = document.createElement('label'); wrapper.textContent = label;
-    const input = document.createElement('input'); input.type = 'number'; input.min = '0'; input.max = '100'; input.step = '0.1'; input.required = true; input.setAttribute('aria-label', label);
+    const input = document.createElement('input'); input.type = 'number'; input.min = '0'; input.max = '100'; input.step = ['pan','tilt'].includes(name) ? '0.1' : '1'; input.required = true; input.setAttribute('aria-label', label);
     input.name = name; fields[name] = input; wrapper.appendChild(input); box.appendChild(wrapper);
   }
   const button = document.createElement('button'); button.type = 'submit'; button.textContent = 'APLICAR POSIÇÃO E LIMITES'; box.appendChild(button);
@@ -23,11 +34,21 @@ function installMoveNumbers(widget, card, index) {
   let dirty = false;
   box.addEventListener('input',()=>{ dirty = true; });
   function refresh() {
-    if (dirty || box.contains(document.activeElement)) return;
     const data = state.widgets[widget.id]?.data || widget;
-    const pos = data.position || {x:255,y:255};
-    const h = data.horizontalRange || {min:0,max:255}, v = data.verticalRange || {min:0,max:255};
-    for (const [name,value] of Object.entries({pan:pos.x,tilt:pos.y,panMin:h.min,panMax:h.max,tiltMin:v.min,tiltMax:v.max})) fields[name].value = (value * 100 / 255).toFixed(1);
+    const limits = [40,60,20,50].map((fallback, i) => Number(state.widgets[600 + index * 4 + i]?.data?.value ?? fallback));
+    if (limits[0] <= limits[1] && limits[2] <= limits[3]) {
+      data.horizontalRange = {min:limits[0]*2.55,max:limits[1]*2.55};
+      data.verticalRange = {min:limits[2]*2.55,max:limits[3]*2.55};
+      const current = state.widgets[widget.id];
+      current?.updateRangeWindow?.();
+      const inputs = current?.rangeInputs;
+      if (inputs) [inputs.rangeTopMin,inputs.rangeTopMax,inputs.rangeLeftMin,inputs.rangeLeftMax].forEach((input, i) => { input.value = limits[i]*2.55; });
+    }
+    if (dirty || box.contains(document.activeElement)) return;
+    const pos = data.position || {x:127.5,y:102};
+    fields.pan.value = (pos.x*100/255).toFixed(1);
+    fields.tilt.value = (pos.y*100/255).toFixed(1);
+    ['panMin','panMax','tiltMin','tiltMax'].forEach((name, i) => { fields[name].value = limits[i]; });
   }
   box.addEventListener('submit',event=>{
     event.preventDefault();
@@ -39,9 +60,7 @@ function installMoveNumbers(widget, card, index) {
     current.data.verticalRange = {min:values.tiltMin*2.55,max:values.tiltMax*2.55};
     current.updateRangeWindow?.();
     values.pan=Math.max(values.panMin,Math.min(values.panMax,values.pan)); values.tilt=Math.max(values.tiltMin,Math.min(values.tiltMax,values.tilt));
-    sendWidgetCommand(widget.id,'XYPAD_RANGE_H',(values.panMin*2.55).toFixed(3),(values.panMax*2.55).toFixed(3));
-    sendWidgetCommand(widget.id,'XYPAD_RANGE_V',(values.tiltMin*2.55).toFixed(3),(values.tiltMax*2.55).toFixed(3));
-    [values.panMin,values.panMax,values.tiltMin,values.tiltMax].forEach((value,i)=>sendWidgetCommand(600+index*4+i,String(Math.round(value*2.55))));
+    [values.panMin,values.panMax,values.tiltMin,values.tiltMax].forEach((value,i)=>sendWidgetCommand(600+index*4+i,String(Math.round(value))));
     sendWidgetCommand(widget.id,'XYPAD',(values.pan*2.55).toFixed(3),(values.tilt*2.55).toFixed(3));
     status.textContent='Posição e limites enviados.'; dirty=false;
     fields.pan.value=values.pan.toFixed(1); fields.tilt.value=values.tilt.toFixed(1);
