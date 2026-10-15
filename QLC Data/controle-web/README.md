@@ -1,6 +1,12 @@
 # Controle da iluminação pelo navegador
 
+[Galeria das quatro telas nas duas orientações e guia inicial na wiki](../wiki/13-interface-mobile-web.md).
+
 O computador da mesa mantém o **QLC+ 5.2.2** aberto com o projeto vigente. O celular ou outro computador, na mesma rede, opera os mesmos controles pelo navegador. A console nativa continua sendo a referência principal; o celular é complementar.
+
+[Passo a passo completo: QLC+, rede, celular e espelhamento](CONFIGURACAO.md).
+
+O tema da interface é azul escuro; as paletas conservam as cores que identificam a luz.
 
 ## Instalar no computador da mesa
 
@@ -33,6 +39,16 @@ Os focos CALIBRAR continuam bloqueados até medição física. Os percentuais s�
 ## Se a conexão cair
 
 Os controles ficam bloqueados e nenhum comando é guardado para envio posterior. Ao reconectar, a página só libera a operação após recarregar e conferir o projeto. Se o arquivo estiver desatualizado/incompatível, aparece um aviso. A perda de conexão não apaga a iluminação nem interrompe a emissão contínua de fumaça: pare pela mesa ou após reconectar.
+
+## Vertical e horizontal
+
+A rotação adapta o layout sem recriar os controles. Na vertical, o nível geral fica acima das cenas e os três fades ficam lado a lado. Na horizontal de celular, seletor de página, conexão e controles gerais cabem numa linha; as cenas ficam em duas colunas e o geral à direita. MOVEs ficam em duas colunas. Os botões mantêm área mínima de toque; conteúdo adicional usa rolagem vertical.
+
+Conferidas as quatro páginas em sete tamanhos (28 layouts), incluindo 667×375, 844×390 e 932×430 na horizontal. [Capturas e verificações](../wiki/evidencias/2026-10-15-mobile-responsivo/README.md).
+
+## Espelhamento da Virtual Console
+
+Todos os 127 controles operacionais visíveis do XML vigente foram conferidos na interface web: CULTO 24, PAR LED 25, OUTRAS LUZES 47 e MOVIMENTO 31. A disposição se adapta ao celular; fontes internas ocultas não viram controles extras e focos sem calibração continuam bloqueados. A cobertura inclui ritmos expandidos. Isso não comprova sincronização visual completa de todos os estados: os pontos dos pads seguidores ainda não acompanham o sincronismo. Consulte o [guia de configuração e limites](CONFIGURACAO.md).
 
 ## Verificação técnica
 

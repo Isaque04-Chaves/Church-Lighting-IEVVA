@@ -31,6 +31,8 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 [Controle pelo celular — preparação e operação](controle-web/README.md).
 
+[Interface mobile web — galeria vertical/horizontal e guia inicial](wiki/13-interface-mobile-web.md).
+
 [Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: duas barras conjuntas de ventoinhas e ejeção contínua, com PARAR FUMACA.
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
