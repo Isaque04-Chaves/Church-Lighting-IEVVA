@@ -1,0 +1,210 @@
+{
+  "capturedAt": "2026-10-15T20:54:54.292Z",
+  "engine": "QLC+ 5.2.2",
+  "browser": "151.0.7922.173",
+  "physicalOutput": false,
+  "internalLoopback": true,
+  "theme": "azul escuro",
+  "captures": [
+    {
+      "file": "vertical-culto.png",
+      "page": "culto",
+      "orientation": "vertical",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "rhythms": "collapsed",
+      "sha256": "817777ed174cd13fc93ba7a47298ec822e668a760f14a2e4d445496f51689b30"
+    },
+    {
+      "file": "vertical-culto-completa.png",
+      "page": "culto",
+      "orientation": "vertical",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "rhythms": "expanded",
+      "sha256": "5b99e2b69aea536293b66d19d1e5df54029d4151079e89b6e22cb34d24036caa"
+    },
+    {
+      "file": "vertical-par-led.png",
+      "page": "par-led",
+      "orientation": "vertical",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "rhythms": "collapsed",
+      "sha256": "1867d66a9771e9bd350b43052cf1d72aaf9a4e9911d586d2b49f7947b2775e61"
+    },
+    {
+      "file": "vertical-par-led-completa.png",
+      "page": "par-led",
+      "orientation": "vertical",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "rhythms": "expanded",
+      "sha256": "6ed12fe8366eb7011d48d2ef2b8e4977e49dccd129488ac2676170525057be43"
+    },
+    {
+      "file": "vertical-outras-luzes.png",
+      "page": "outras-luzes",
+      "orientation": "vertical",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "rhythms": "collapsed",
+      "sha256": "8113cb5f5688c7981f7fbd971a4e5035a64d867d25c136b893b30aefc2f05910"
+    },
+    {
+      "file": "vertical-outras-luzes-completa.png",
+      "page": "outras-luzes",
+      "orientation": "vertical",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "rhythms": "expanded",
+      "sha256": "f9adfaf4d349c583fa5840272247d237a3efb22fe961db5ca946a56385c00ef0"
+    },
+    {
+      "file": "vertical-movimento.png",
+      "page": "movimento",
+      "orientation": "vertical",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "rhythms": "collapsed",
+      "sha256": "d675c01d0f3b9ecb24d557692ba0a0e6bcdd053ca33726c1579f0a5d16568d97"
+    },
+    {
+      "file": "vertical-movimento-completa.png",
+      "page": "movimento",
+      "orientation": "vertical",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": true,
+      "rhythms": "expanded",
+      "sha256": "353849de689dc73e73e9801b693dfad99c2058fc3016a9db5eb696f9bd35ab9e"
+    },
+    {
+      "file": "horizontal-culto.png",
+      "page": "culto",
+      "orientation": "horizontal",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "fullPage": false,
+      "rhythms": "collapsed",
+      "sha256": "1ec463ea2907a9a4a384141f11853be614ba42b3ebcd13dc86a54b7ea8ff8dc2"
+    },
+    {
+      "file": "horizontal-culto-completa.png",
+      "page": "culto",
+      "orientation": "horizontal",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "fullPage": true,
+      "rhythms": "expanded",
+      "sha256": "1d28c4ac421be5976891c7cf3bbc22340984b67fb6d83943a9782ec66b287739"
+    },
+    {
+      "file": "horizontal-par-led.png",
+      "page": "par-led",
+      "orientation": "horizontal",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "fullPage": false,
+      "rhythms": "collapsed",
+      "sha256": "288002cd3085e6fc41c2d926bcc9c5a6974cfd56259e77e0bcb8ce4e80137360"
+    },
+    {
+      "file": "horizontal-par-led-completa.png",
+      "page": "par-led",
+      "orientation": "horizontal",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "fullPage": true,
+      "rhythms": "expanded",
+      "sha256": "19f8301b666323e9cb42c2857c5fc014fabc6df6e398c76406d0836a97c70b3d"
+    },
+    {
+      "file": "horizontal-outras-luzes.png",
+      "page": "outras-luzes",
+      "orientation": "horizontal",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "fullPage": false,
+      "rhythms": "collapsed",
+      "sha256": "270688b611e4b17a9f134689d292338941ebc34e42d552d25a07baf9c6ebd922"
+    },
+    {
+      "file": "horizontal-outras-luzes-completa.png",
+      "page": "outras-luzes",
+      "orientation": "horizontal",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "fullPage": true,
+      "rhythms": "expanded",
+      "sha256": "24c91628bfc48b2200c851216587c552dd6323fb2ef0b47224bf00088614dfcc"
+    },
+    {
+      "file": "horizontal-movimento.png",
+      "page": "movimento",
+      "orientation": "horizontal",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "fullPage": false,
+      "rhythms": "collapsed",
+      "sha256": "a50fc02cdb96313406224b52e5008332e966a75dcf2ad4d39ea2d2297d51a62e"
+    },
+    {
+      "file": "horizontal-movimento-completa.png",
+      "page": "movimento",
+      "orientation": "horizontal",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "fullPage": true,
+      "rhythms": "expanded",
+      "sha256": "36d90adde26c3cfee8c5397ac7eae6ddb4ee370c330aa6bf4a2dbc80840a7e37"
+    }
+  ],
+  "density": "compacta",
+  "sourceProjectSHA256": "6b7bbf9015bb8ee95162a2152b24908a39a7558ecb800b1b64d872ae8226809e",
+  "interfaceSHA256": {
+    "operadores.html": "7c5c2a7c190e0825bca7c0459babd2cb1342f6e671435558ed287dd57a6efc02",
+    "operadores.css": "a6be3f30e3bc7bdb011d71d612e04fea21d72c8430d62e7e348ed0b753ef5096",
+    "operadores.js": "9d69e8f0df0a61f04ffb6193827bfd2c9e5d5197286b5bf164648bbf1d3c16e9",
+    "posicoes-moves.js": "1ffa025255df589a8c1e7d8b1d41d4c15432dbad984f2d7e467a1e1d9dcdeb9a"
+  }
+}

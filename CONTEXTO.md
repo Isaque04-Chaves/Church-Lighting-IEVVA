@@ -1,3 +1,32 @@
+## Densidade compacta após uso no celular — 15/10/2026
+
+- Operador enviou capturas de iPhone com interface grande e aviso Sem conexão. Reduzidos tipografia, espaçamento, faders e pads; topo vertical em duas linhas; pads 290→210 px. Botões operacionais mantêm mínimo 44×44 px. Campos numéricos ficam em 16 px para evitar zoom automático de foco no Safari; zoom manual não bloqueado.
+- HTML inclui versão nas referências a CSS/JS próprios. Atualizar os quatro arquivos na pasta Web e recarregar o HTML; capturas do operador parecem usar a apresentação anterior. A origem da desconexão não foi estabelecida nem considerada resolvida pela alteração visual.
+- 28 layouts e seis verificações de toque/conexão passaram, com cobertura dos 127 controles e sem saída física. Galeria atualizada com 16 capturas; evidências em `wiki/evidencias/2026-10-15-mobile-compacto/`. Conferência real no iPhone/Safari continua pendente.
+
+## Wiki inicial e galeria mobile completa — 15/10/2026
+
+- Criada `QLC Data/wiki/13-interface-mobile-web.md`, com as quatro telas em vertical/horizontal, descrição dos controles, configuração resumida, cobertura, reconexão e limites atuais.
+- 16 capturas em `wiki/imagens/web/mobile-azul/`: oito áreas iniciais e oito páginas inteiras com ritmos expandidos. Capturas em Chromium, 390×844 e 844×390, na cópia de teste do motor sem saída física; valores são exemplos da sessão.
+- Origem, versão e hashes de projeto/interface/imagens em `capturas.json`. As oito visualizações iniciais foram inspecionadas; captura sem overflow horizontal ou erros JS. Testes funcionais anteriores não foram repetidos nesta alteração documental.
+- Índice do manual, README da interface e índice de imagens ligam à nova galeria. Capturas antigas preservadas como histórico. Pendências de telefone físico, Safari/rede local e sincronização visual dos pads seguidores permanecem.
+
+## Layout mobile nas duas orientações — 15/10/2026
+
+- Topo compacto em uma linha na horizontal de celular; três fades agrupados numa linha nas duas orientações. Título passa a anteceder os controles. Geral acima das cenas na vertical e à direita na horizontal; cenas e MOVEs em duas colunas na horizontal. Áreas seguras de tela consideradas no espaçamento.
+- Rotação via CSS, sem recriar controles. Os mesmos widgets nativos e IDs são preservados; nenhuma alteração no projeto QXW ou na lógica DMX.
+- 28 layouts aprovados nas quatro páginas em sete tamanhos, cobertura dos 127 controles visíveis do XML, alvos de toque mínimos, topo horizontal até 80 px e cenas acessíveis na primeira área de tela. Seis verificações de toque/conexão e auditoria estática aprovadas. Rotação nos dois sentidos preservou página e elementos.
+- Evidências e capturas em `QLC Data/wiki/evidencias/2026-10-15-mobile-responsivo/`. Testes no motor em cópia sem saída física; aparelho físico/Safari/rede local e espelhamento visual dos pads seguidores continuam pendentes.
+
+## Frente mobile web — tema e configuração / 15/10/2026
+
+- Este chat fica dedicado exclusivamente à integração mobile web, conforme orientação do usuário. Trabalho atual na branch `feat/mobile-tema-azul`.
+- Interface vigente em `QLC Data/controle-web/` recebeu tema azul escuro em fundos, painéis, botões e faders. Cores das paletas e sinalização de blackout preservadas. Não altera projeto, perfis, patch ou USB.
+- Guia `controle-web/CONFIGURACAO.md` descreve instalação no QLC+, servidor Web, rede/firewall, endereço no celular, conferência e solução de falhas. Documento diferencia espelhamento dos controles de sincronização visual completa.
+- Validador web agora compara controles operacionais visíveis do XML com a interface em cada página. Confirmados 127: CULTO 24, PAR LED 25, OUTRAS LUZES 47, MOVIMENTO 31; fontes internas ocultas excluídas e focos bloqueados preservados.
+- Passaram 16 layouts, seis verificações de toque/conexão e auditoria estática vigente. Teste no QLC+ 5.2.2 com cópia sem saída física, somente Loopback interno. Evidências em `QLC Data/wiki/evidencias/2026-10-15-mobile-azul/`.
+- Pendente: atualização visual dos pads seguidores durante sincronismo, conferir todos os estados em uso simultâneo da console/celular, Safari e telefone físico na rede local. Nenhum ensaio físico nesta tarefa.
+
 ## Consolidação do repositório — 15/10/2026
 
 - `main` confirmada como branch principal remota. Antes da integração, o GitHub estava em `681bfab`, muito à frente da base local `0ea8ba4` usada nesta sessão.

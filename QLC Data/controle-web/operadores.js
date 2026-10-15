@@ -102,6 +102,7 @@ function operatorReflow(vcData) {
     pageEl.classList.add('operator-page');
     pageEl.dataset.console = page.caption;
     const header = operatorContainer(pageEl, 'operator-heading');
+    pageEl.prepend(header);
     const safety = operatorContainer(safetyHost, 'operator-safety', 'Controles gerais');
     safety.dataset.pageIndex = index;
     children.filter(w => w.type === 'Label').slice(0, 2).forEach(w => header.appendChild(operatorEl(w)));
@@ -120,6 +121,8 @@ function operatorReflow(vcData) {
       return grid;
     };
     if (page.caption === 'CULTO') {
+      const fades = operatorContainer(pageEl, 'operator-fades', 'Tempo das transições');
+      children.filter(w => w.type === 'Button' && w.caption.startsWith('FADE ')).forEach(w => fades.appendChild(operatorEl(w)));
       const body = operatorContainer(pageEl, 'operator-cult-body');
       const scenes = operatorContainer(body, 'operator-scenes', 'Momentos do culto');
       children.filter(w => w.type === 'Frame' && w.caption !== 'MASTER').forEach(w => scenes.appendChild(operatorFrame(w, 'operator-scene')));
@@ -183,7 +186,11 @@ function operatorReflow(vcData) {
       if (el.classList.contains('vc-label')) el.hidden = true;
     });
   });
+  const colorNames = new Set(['AMARELO', 'AMBAR', 'AZUL', 'BRANCO', 'CIANO', 'FRIO', 'LAVANDA', 'NEUTRO', 'QUENTE', 'ROSA', 'ROXO', 'TURQUESA', 'VERDE', 'VERMELHO']);
   document.querySelectorAll('.vc-button').forEach(el => {
+    const caption = state.widgets[el.dataset.id]?.data?.caption || '';
+    el.classList.toggle('operator-color', colorNames.has(caption));
+    el.classList.toggle('operator-danger', caption === 'BLACKOUT');
     el.setAttribute('role', 'button'); el.tabIndex = 0;
     el.setAttribute('aria-label', el.textContent.trim());
     el.addEventListener('keydown', ev => {

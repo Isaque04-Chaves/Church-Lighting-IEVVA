@@ -16,13 +16,28 @@ args = parser.parse_args()
 tree = E.parse(str(args.workspace))
 ns = {'q': tree.getroot().nsmap[None]}
 assert all(e.get('Plugin') == 'Loopback' and e.get('Line') == '0' and e.getparent().get('ID') == '2' for e in tree.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback', namespaces=ns))
+# Every visible operational widget in the native XML must remain reachable on web.
+expected_controls = {}
+for widget in tree.xpath('//q:VirtualConsole//*[@ID and @Caption]', namespaces=ns):
+    if E.QName(widget).localname not in {'Button', 'Slider', 'XYPad', 'SpeedDial'}:
+        continue
+    lineage = [widget, *widget.iterancestors()]
+    def hidden_native(node):
+        win = node.find('q:WindowState', ns)
+        return win is not None and (win.get('Visible') == 'False' or float(win.get('X', '0')) < 0 or float(win.get('Y', '0')) < 0)
+    if any(hidden_native(node) for node in lineage):
+        continue
+    page_node = next((node for node in lineage if E.QName(node).localname == 'Frame' and node.get('Caption') in {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO'}), None)
+    if page_node is not None:
+        expected_controls.setdefault(page_node.get('Caption'), []).append({'id': widget.get('ID'), 'caption': widget.get('Caption')})
+assert set(expected_controls) == {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO'}, 'Falha ao identificar páginas operacionais do XML'
 args.saida.mkdir(parents=True, exist_ok=True)
-report = {'physicalOutput': False, 'browser': 'Chromium', 'layouts': [], 'checks': [], 'errors': []}
+report = {'nativeControls': expected_controls, 'physicalOutput': False, 'browser': 'Chromium', 'layouts': [], 'checks': [], 'errors': []}
 url = f'http://127.0.0.1:{args.porta}/operadores.html'
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox', '--disable-dev-shm-usage'])
     try:
-        for width, height in [(360, 800), (390, 844), (768, 1024), (1920, 1080)]:
+        for width, height in [(360, 800), (390, 844), (667, 375), (844, 390), (932, 430), (768, 1024), (1920, 1080)]:
             context = browser.new_context(viewport={'width': width, 'height': height}, has_touch=width < 1000, is_mobile=width < 700)
             page = context.new_page()
             page.on('pageerror', lambda e: report['errors'].append(str(e)))
@@ -52,22 +67,36 @@ with sync_playwright() as p:
                   const current = document.querySelector(`.operator-page[data-page-index="${state.selectedPage}"]`);
                   const buttons = [...current.querySelectorAll('.vc-button')].filter(el => el.checkVisibility());
                   return {scrollWidth: document.documentElement.scrollWidth,
+                    headerHeight: document.querySelector('.topbar').getBoundingClientRect().height,
+                    firstSceneY: current.querySelector('.operator-scene')?.getBoundingClientRect().top,
+                    fadeRows: new Set([...current.querySelectorAll('.operator-fades .vc-button')].map(el => Math.round(el.getBoundingClientRect().top))).size,
                     minWidth: Math.min(...buttons.map(el => el.getBoundingClientRect().width)),
                     minHeight: Math.min(...buttons.map(el => el.getBoundingClientRect().height)),
                     safety: [...document.querySelectorAll('.operator-safety:not([hidden]) .vc-button')].map(el => el.textContent.trim()),
                     hiddenSourceButtons: [...current.querySelectorAll('.vc-button')].filter(el => el.textContent.includes('Cor da cena') && el.checkVisibility()).length};
                 }''')
+                missing_controls = page.evaluate("""controls => controls.filter(w => {
+                  const el = document.querySelector(`[data-id="${w.id}"]`);
+                  return !el || !el.checkVisibility();
+                })""", expected_controls.get(name, []))
+                assert not missing_controls, (width, name, 'controles nativos ausentes', missing_controls)
+                metrics['mirroredControls'] = len(expected_controls.get(name, []))
                 assert metrics['scrollWidth'] <= width, (width, name, metrics)
                 assert metrics['minWidth'] >= 44 and metrics['minHeight'] >= 44, (width, name, metrics)
                 assert set(metrics['safety']) == {'PARAR EFEITOS', 'BLACKOUT'}
                 assert metrics['hiddenSourceButtons'] == 0
+                if width > height and width <= 1100 and height <= 600:
+                    assert metrics['headerHeight'] <= 80, (width, name, 'cabeçalho alto', metrics)
+                    if name == 'CULTO':
+                        assert metrics['fadeRows'] == 1
+                        assert metrics['firstSceneY'] < height - 80, (width, metrics)
                 page.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)')
                 assert page.locator('.operator-safety:not([hidden])').bounding_box()['y'] < height
                 page.evaluate('window.scrollTo(0, 0)')
                 report['layouts'].append({'width': width, 'height': height, 'page': name, **metrics})
                 if width < 700 and current.locator('.operator-rhythms').count():
                     current.locator('.operator-rhythms').evaluate_all('(els) => els.forEach(el => el.open = false)')
-                if width in (390, 1920):
+                if width in (390, 844, 1920):
                     page.screenshot(path=str(args.saida / f'{width}-{index}.png'), full_page=True)
             context.close()
 
@@ -169,4 +198,4 @@ with sync_playwright() as p:
     finally:
         browser.close()
         (args.saida / 'validacao-web.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-print('16 layouts e controles de toque/conexão validados, sem saída física.')
+print(f"{len(report['layouts'])} layouts e controles de toque/conexão validados, sem saída física.")
