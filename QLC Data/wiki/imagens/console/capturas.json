@@ -17,22 +17,56 @@
   "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
     "culto.png": "88876a4d512b1c825521574efca67a26d97f53e3c3eef22fceb5f0f37b403976",
-    "movimento.png": "fa8cc189bb89e6011568dce1d744115dc217c34c7897d8d7854a2fb55944ad6e",
+    "movimento.png": "555acc4705d1e2480f1d6ac6b715ee540bfb67721ce261d6bd5778ae88d0ca87",
     "outras-luzes.png": "63ac8ce8c7f49004c098c24140383f246598239e1a1baa24a25ac7133af0dd01",
-    "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609"
+    "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609",
+    "movimento-avancado-posicoes.png": "3039a3c1f5d3e62cd863d9901b06bdd0433d7f51c1c2045f81ca2b1bb58a6578",
+    "movimento-avancado-efeitos.png": "1bd2985c4d678601a028613a3630c8d33307fd74efafb523a1491c231b3daf8c",
+    "movimentos.png": "4f2d0414655c94055108aa2f42dce63853641101ca4832f0a16c93d3dc50d4cb"
   },
   "image_processing": "captura direta da janela, sem redesenho/anotações",
   "at": "2026-10-15T01:52:56.719850+00:00",
   "functional_test": "evidencias/2026-10-14-diagnostico-moves/ — 25 verificações de independência, 16 layouts e 8 ações de luz na web",
   "screen_updates": {
     "movimento.png": {
-      "at": "2026-10-16T20:27:07.870541+00:00",
-      "source_sha256": "9e82c01d6ce3c335be546ccb11fc35e85254f24ce1e27fdf26fd2bc5c8715609",
-      "test_copy_sha256": "c7dbbf4332c8f3fc6245374cd593bbc107937bd822edfe70bcc02fd93082e850",
+      "at": "2026-10-16T21:54:18.423640+00:00",
+      "source_sha256": "7fd3a5740f972496d302359360dd2b356e9ed20a8357a1d4a94b18ac5ee56929",
+      "test_copy_sha256": "35361ecf7736f9a3fd6b082f15e0e2e8bdefee4530c4e4d78e721c6ea9750d77",
+      "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
-      "internalIO": "Somente Loopback no Universo 3; controlador virtual 144CH",
-      "state": "Pan/Tilt físicos em 0°/0° (CH1/CH3=127); focos não calibrados em 50%/50%; barras turquesa recortadas; sem presets internos duplicados",
-      "functional_test": "evidencias/2026-10-16-limites-graus/"
+      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
+      "state": "Cinco abas acessíveis; Pan/Tilt em 0°/0°, focos de referência em 50%/50%; feixes apagados",
+      "functional_test": "evidencias/2026-10-16-movimentos/"
+    },
+    "movimento-avancado-posicoes.png": {
+      "at": "2026-10-16T21:54:18.427243+00:00",
+      "source_sha256": "7fd3a5740f972496d302359360dd2b356e9ed20a8357a1d4a94b18ac5ee56929",
+      "test_copy_sha256": "35361ecf7736f9a3fd6b082f15e0e2e8bdefee4530c4e4d78e721c6ea9750d77",
+      "interface": "Virtual Console nativa, janela normal, 1680×1050",
+      "physicalOutput": false,
+      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
+      "state": "Cinco abas acessíveis; Pan/Tilt em 0°/0°, focos de referência em 50%/50%; feixes apagados",
+      "functional_test": "evidencias/2026-10-16-movimentos/"
+    },
+    "movimento-avancado-efeitos.png": {
+      "at": "2026-10-16T21:54:18.429499+00:00",
+      "source_sha256": "7fd3a5740f972496d302359360dd2b356e9ed20a8357a1d4a94b18ac5ee56929",
+      "test_copy_sha256": "35361ecf7736f9a3fd6b082f15e0e2e8bdefee4530c4e4d78e721c6ea9750d77",
+      "interface": "Virtual Console nativa, janela normal, 1680×1050",
+      "physicalOutput": false,
+      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
+      "state": "Cinco abas acessíveis; Pan/Tilt em 0°/0°, focos de referência em 50%/50%; feixes apagados",
+      "functional_test": "evidencias/2026-10-16-movimentos/"
+    },
+    "movimentos.png": {
+      "at": "2026-10-16T21:54:18.432515+00:00",
+      "source_sha256": "7fd3a5740f972496d302359360dd2b356e9ed20a8357a1d4a94b18ac5ee56929",
+      "test_copy_sha256": "35361ecf7736f9a3fd6b082f15e0e2e8bdefee4530c4e4d78e721c6ea9750d77",
+      "interface": "Virtual Console nativa, janela normal, 1680×1050",
+      "physicalOutput": false,
+      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
+      "state": "Cinco abas acessíveis; Pan/Tilt em 0°/0°, focos de referência em 50%/50%; feixes apagados",
+      "functional_test": "evidencias/2026-10-16-movimentos/"
     }
   },
   "provenance_note": "Campos globais referem-se ao lote inicial. screen_updates registra a origem das imagens atualizadas posteriormente; as demais não foram recapturadas."

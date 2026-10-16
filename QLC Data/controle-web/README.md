@@ -1,6 +1,6 @@
 # Controle da iluminação pelo navegador
 
-[Galeria das quatro telas nas duas orientações e guia inicial na wiki](../wiki/13-interface-mobile-web.md).
+[Galeria das cinco telas nas duas orientações e guia inicial na wiki](../wiki/13-interface-mobile-web.md).
 
 O computador da mesa mantém o **QLC+ 5.2.2** aberto com o projeto vigente. O celular ou outro computador, na mesma rede, opera os mesmos controles pelo navegador. A console nativa continua sendo a referência principal; o celular é complementar.
 
@@ -30,7 +30,7 @@ A porta e o IP pertencem ao computador da mesa. Quando necessário, permita a po
 - **CULTO:** escolha RAPIDO (0,8 s), PADRAO (1,6 s) ou LENTO (3,2 s) antes de trocar a cena/cor. O ajuste não altera o ritmo.
 - **PAR LED:** um cartão de cores e uma barra controlam os 20 PARs juntos. BORDA OFF, BORDA 1–5 e VELOCIDADE BORDA controlam os efeitos de borda do grupo.
 - **OUTRAS LUZES:** COBs e estrobos têm cores, barras individuais e de grupo. VENTOINHAS e EJECAO DE FUMACA comandam as duas máquinas juntas. PARAR FUMACA zera a emissão e sua barra, preservando as ventoinhas.
-- **MOVIMENTO:** ACENDER/APAGAR MOVES, brilhos individuais/coletivo, pads e nove ajustes CH5–13. CH6 é dimmer; CH7=0/251–255 é contínua, 1–250 é estrobo. A roda de cores permanece em slider CH8, sem cores nomeadas não confirmadas. Reset CH14 não tem controle.
+- **MOVIMENTO AVANÇADO:** ACENDER/APAGAR MOVES, brilhos individuais/coletivo, pads e nove ajustes CH5–13. CH6 é dimmer; CH7=0/251–255 é contínua, 1–250 é estrobo. A roda de cores permanece em slider CH8, sem cores nomeadas não confirmadas. Reset CH14 não tem controle.
 - **Sincronismo:** 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam primeiro; qualquer pad participante comanda. Apenas Pan é espelhado; Tilt permanece igual. INDEPENDENTES libera.
 - **Posição:** digite Pan/Tilt de 0 a 100% e toque APLICAR POSIÇÃO. Não há mais limites de percurso no software; os eixos continuam invertidos.
 - **Focos:** AJUSTES DOS MOVEs tem EFEITOS, EDITAR POSIÇÕES e CENAS. Em EDITAR POSIÇÕES, escolha um dos oito focos e digite os valores individuais dos quatro MOVEs; ATUALIZAR POSIÇÕES envia os valores ao projeto aberto sem movimentar. Em CENAS, chame o foco para testar. Use **Salvar no QLC+ (Ctrl+S)** para manter após fechar; a página não salva o arquivo por conta própria.
@@ -47,7 +47,7 @@ Os controles ficam bloqueados e nenhum comando é guardado para envio posterior.
 
 A rotação adapta o layout sem recriar os controles. Na vertical, o nível geral fica acima das cenas e os três fades ficam lado a lado. Na horizontal de celular, seletor de página, conexão e controles gerais cabem numa linha; as cenas ficam em duas colunas e o geral à direita. MOVEs ficam em duas colunas. Os botões mantêm área mínima de toque; conteúdo adicional usa rolagem vertical.
 
-Conferidas as quatro páginas em sete tamanhos (28 layouts), incluindo 667×375, 844×390 e 932×430 na horizontal. [Capturas e verificações](../wiki/evidencias/2026-10-15-mobile-responsivo/README.md).
+Conferidas as cinco páginas em sete tamanhos (28 layouts), incluindo 667×375, 844×390 e 932×430 na horizontal. [Capturas e verificações](../wiki/evidencias/2026-10-15-mobile-responsivo/README.md).
 
 ## Espelhamento da Virtual Console
 
@@ -67,4 +67,4 @@ Os controles 800–863 armazenam as 64 porcentagens, quatro pares por foco. O QL
 
 ## Limites em graus no próprio PC
 
-Abra `http://localhost:9999/operadores.html` no navegador da mesa (ajuste a porta se configurada diferente). Em MOVIMENTO, cada cartão tem quatro campos de limites em graus e APLICAR LIMITES. Eles controlam também os comandos feitos na Virtual Console nativa e os focos. Use Salvar no QLC+ para gravar no projeto. [Faixas e calibração](../wiki/limites-graus.md).
+Abra `http://localhost:9999/operadores.html` no navegador da mesa (ajuste a porta se configurada diferente). Em MOVIMENTO AVANÇADO, cada cartão tem quatro campos de limites em graus e APLICAR LIMITES. Eles controlam também os comandos feitos na Virtual Console nativa e os focos. Use Salvar no QLC+ para gravar no projeto. [Faixas e calibração](../wiki/limites-graus.md).

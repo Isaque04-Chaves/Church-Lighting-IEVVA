@@ -5,7 +5,7 @@ Referência: **QLC+ 5.2.2** e projeto `infraestrutura-iluminacao-igreja-univ1.qx
 ## No computador da mesa
 
 1. Baixe a mesma revisão do projeto e de `QLC Data/controle-web/`. Extraia o [pacote de operação](../pacote-operacao-ievva.zip) completo em uma pasta local. Mantenha os sete QXFs ao lado do QXW.
-2. Abra o QXW no QLC+ 5.2.2. Confira as quatro páginas da Virtual Console: **CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO**. Entre em modo de operação para usar os controles. Preserve o patch e a configuração USB existentes.
+2. Abra o QXW no QLC+ 5.2.2. Confira as cinco páginas da Virtual Console: **CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO AVANÇADO**. Entre em modo de operação para usar os controles. Preserve o patch e a configuração USB existentes.
 3. Localize a pasta **web** da instalação do QLC+. Ela deve conter `webaccess-v5.js` e `webaccess-v5.css`. Não é a pasta onde foi extraído o QXW. O caminho depende de como o QLC+ foi instalado.
 4. Copie para essa pasta `operadores.html`, `operadores.css`, `operadores.js` e `posicoes-moves.js`. Preserve os dois arquivos originais `webaccess-v5.*`. Se a pasta da instalação exigir permissão de administrador, use essa permissão somente para a cópia. Com Python, também é possível executar, dentro de `QLC Data/controle-web/`:
 
@@ -24,7 +24,7 @@ Referência: **QLC+ 5.2.2** e projeto `infraestrutura-iluminacao-igreja-univ1.qx
 1. Conecte-se ao Wi-Fi da **mesma rede local** do computador. Evite a rede de convidados se ela bloquear comunicação entre clientes. O computador pode estar no cabo e o celular no Wi-Fi do mesmo roteador.
 2. Abra Chrome ou Safari e digite `http://IP-DO-COMPUTADOR:PORTA/operadores.html`. Exemplo: `http://192.168.1.50:9999/operadores.html`. Não use `localhost` nem `127.0.0.1` no telefone: eles apontam para o próprio celular.
 3. Se a autenticação do QLC+ estiver habilitada, use o usuário e a senha configurados pelo responsável. Espere **Conectado**, a conferência do projeto e a liberação dos controles.
-4. Navegue pelas quatro páginas no seletor superior. Expanda **Ritmos** para ver os respectivos botões. Focos continuam bloqueados até calibração.
+4. Navegue pelas cinco páginas no seletor superior. Expanda **Ritmos** para ver os respectivos botões. Focos continuam bloqueados até calibração.
 5. Após atualizar a interface, recarregue a página; se o tema antigo persistir, limpe os dados/cache desse endereço. Opcionalmente adicione o endereço à tela inicial. Isso é um atalho: o computador continua necessário e a interface não opera offline.
 
 ## Conferir o espelhamento
@@ -36,7 +36,7 @@ Os controles são construídos a partir de `/vc.json` do QLC+, usando os IDs da 
 | CULTO | Cenas, formatura, três tempos de fade, geral e ritmos |
 | PAR LED | Cores e nível dos 20 PARs, bordas/velocidade e ritmos |
 | OUTRAS LUZES | Cores, níveis individuais e de grupo, ritmos e controles existentes de fumaça |
-| MOVIMENTO | Quatro pads, brilhos, centralização, sincronismos, acender/apagar e ajustes existentes |
+| MOVIMENTO AVANÇADO | Quatro pads, brilhos, centralização, sincronismos, acender/apagar e ajustes existentes |
 | Todas | PARAR EFEITOS e BLACKOUT no topo |
 
 A exigência é espelhar todos os **controles operacionais visíveis** da console. Fontes internas ocultas, controles fora da tela e o SpeedDial interno não se tornam comandos extras no celular. Os focos reservados mantêm o bloqueio. A verificação de navegador compara os controles visíveis do XML com os elementos disponíveis em cada página, inclusive ao expandir os ritmos.

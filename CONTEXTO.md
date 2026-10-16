@@ -1,3 +1,15 @@
+## MOVIMENTOS e MOVIMENTO AVANÇADO — 16/10/2026
+
+- Pedido vigente: configuração e controle manual em MOVIMENTO AVANÇADO; nova aba MOVIMENTOS com oito focos, quatro opções de pisca e seis combinações ópticas sem Automático/Som. As 64 memórias continuam nos mesmos widgets e são salvas com Ctrl+S; nenhuma calibração física foi inventada.
+- Correção efetiva do gesto Tilt: removida a segunda inversão do roteador. O slider vertical nativo já inverte o eixo; agora arrastar para cima reduz CH3, em oposição à versão 71e31db. Pan preservado. Campos e indicadores usam a mesma referência direta. Teste com gesto real XTest comparou antes/depois nos quatro sliders, monitorando DMX, sem aparelhos. Esta revisão substitui a descrição anterior de compensação/inversão numérica do Tilt.
+- Centro/abertura: CH1/CH3=127, finos zero; limites mantidos Pan −90°/+90°, Tilt −100°/0°. Sincronismos espelham somente Pan. Focos permanecem em 50%/50% aguardando calibração local.
+- Roteador 643 aplica focos e centro fisicamente mesmo com os pads na aba oculta; sincroniza os pads ao retornar, sem enviar pulsos privados para os equipamentos. QLC+ entrega Input somente à página visível, condição coberta pela regressão.
+- Óptica usa único escritor no roteador: sliders MANUAL enviam ao controlador interno; botões enviam comando/serial nos índices 144/145. Perfil virtual 38 ampliado a 146CH; nenhum outro perfil, patch físico, USB ou vista 2D alterado. As barras mostram seu último ajuste manual; movê-las assume o canal, repetir o botão retoma a combinação.
+- Scripts 863–868: seis combinações dentro das faixas documentadas de CH8/9/10/12, CH13=0; preservam Pan/Tilt, dimmer, CH5, foco, CH7 e reset. Scripts 869–872: somente CH7=0/25/90/180. PARAR EFEITOS da nova aba (873) limpa somente óptica/estrobo dos MOVEs. Identidade das cores e gobos ainda precisa ser conferida no local.
+- Fonte: 874 funções, 411 widgets, 121 scripts e sete perfis. Validação QLC+ 5.2.2 em cópias somente Loopback: 13 verificações de combinações/controle manual/estrobo/escopo, 11 de focos, 18 de indicadores, 23 de graus/limites/grupos; Chromium: três de edição/chamada de foco e 35 layouts com toque/conexão. Auditoria estática com XSD oficial aprovada. Não houve ensaio físico ou novo teste Holyrics; ZIP de teste apenas regenerado.
+- Prints reais em wiki/imagens/console/movimentos.png e movimento-avancado-{posicoes,efeitos}.png, cinco abas conferidas na abertura normal do QLC+ e por clique nativo. Inicialização --kiosk do QLC+ pode reter quatro cabeçalhos: usar abertura normal e selecionar Virtual Console; nenhum binário foi modificado.
+- Evidências em wiki/evidencias/2026-10-16-movimentos/. Documentação, manual e pacotes atualizados; nenhum commit/push solicitado nesta tarefa.
+
 ## Pan padrão e Tilt invertido — 16/10/2026
 
 - Usuário esclareceu o pedido: Pan deve voltar ao sentido padrão, mas Tilt deve permanecer invertido. Esta definição substitui a interpretação temporária de retirar a inversão dos dois eixos. Não houve commit nem push dessa interpretação temporária.

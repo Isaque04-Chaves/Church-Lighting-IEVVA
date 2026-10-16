@@ -7,14 +7,14 @@ Os quatro MOVEs abrem em **Pan 0° e Tilt 0°**, com canais principais em **127*
 | Pan | −90° a +90° | Canal 1: 0 ≈ −180°, 127 = 0°, 255 ≈ +180° |
 | Tilt | −100° a 0° | Canal 3: 30 ≈ −100°, 127 = 0° |
 
-**Sentido dos controles:** Pan está no padrão (posição maior → DMX maior); Tilt está invertido (posição maior → DMX menor), respeitando os limites. O espelhamento de grupos continua sendo somente no Pan.
+**Sentido dos controles:** Pan segue o padrão; subir o slider vertical do Tilt reduz DMX, respeitando os limites. O espelhamento de grupos continua sendo somente no Pan.
 
 São referências de calibração fornecidas pelo operador, não medição de sensores. Tilt usa interpolação linear aproximada entre 30 e 127. Pan usa interpolação em cada lado de 127; por isso o espelho corresponde aos graus, sem inverter Tilt.
 
 ## Digitar no PC da mesa
 
 1. Ative o servidor web do QLC+ e abra **http://localhost:9999/operadores.html** no navegador do próprio PC; use a porta configurada caso seja diferente.
-2. Em **MOVIMENTO**, digite Pan mínimo/máximo e Tilt mínimo/máximo no cartão de cada aparelho.
+2. Em **MOVIMENTO AVANÇADO**, digite Pan mínimo/máximo e Tilt mínimo/máximo no cartão de cada aparelho.
 3. Clique **APLICAR LIMITES**. A posição atual pode ser ajustada para ficar dentro da faixa permitida.
 4. Use **Salvar / Ctrl+S no QLC+** para manter os limites após fechar.
 
@@ -26,4 +26,4 @@ Pan permite configurações entre −180° e +180°. Tilt permite −100° a 0°
 
 As oito cenas continuam editáveis em porcentagem. Os limites prevalecem sobre posições fora da faixa, sem alterar a memória da cena. As referências ainda não calibradas do arquivo passam a 50%/50%; os indicadores mostram a posição efetivamente aplicada.
 
-Atualize o **pacote completo** e os quatro arquivos web: o perfil virtual interno agora tem 144 canais para guardar os limites. Endereços e perfis dos aparelhos físicos não mudam. Preserve as calibrações salvas em um QXW local antes de substituí-lo; o repositório não contém alterações feitas somente no PC da mesa.
+Atualize o **pacote completo** e os quatro arquivos web: o perfil virtual interno agora tem 146 canais para guardar os limites. Endereços e perfis dos aparelhos físicos não mudam. Preserve as calibrações salvas em um QXW local antes de substituí-lo; o repositório não contém alterações feitas somente no PC da mesa.

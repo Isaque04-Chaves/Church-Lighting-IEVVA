@@ -321,3 +321,13 @@ body { margin: 0; background: #0c1930; font-family: system-ui, sans-serif; }
 .move-degree-limits label {display:flex;flex-direction:column;gap:4px;min-width:0;}
 .move-degree-limits input {width:100%;box-sizing:border-box;min-height:44px;font-size:16px;}
 .operator-page [hidden] {display:none !important;}
+
+.operator-scene-window {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.operator-scene-window .vc-button {min-height:150px;font-size:20px;}
+@media(max-width:1100px){.operator-scene-window{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:500px){.operator-scene-window .vc-button{min-height:90px;font-size:16px;}}
+
+.operator-move-strobes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.operator-move-combinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.operator-move-strobes .vc-button,.operator-move-combinations .vc-button{min-height:70px;}
+@media(max-width:700px){.operator-move-strobes,.operator-move-combinations{grid-template-columns:repeat(2,minmax(0,1fr));}}

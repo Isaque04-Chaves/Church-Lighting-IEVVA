@@ -78,7 +78,7 @@ function operatorReflow(vcData) {
     Array.from({length:8},(_,i)=>900+i).every((id,i)=>widgets.get(id)?.functionId===855+i);
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   operatorCompatible = vcData.app?.version === '5.2.2' &&
-    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']) &&
+    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO AVANÇADO', 'MOVIMENTOS']) &&
     numericControls && manualControls;
   if (!operatorCompatible) {
     vcRoot.inert = true;
@@ -155,7 +155,7 @@ function operatorReflow(vcData) {
         if (w.caption === 'FUMACA') { panel.classList.add('operator-smoke'); w.children.filter(c => c.caption.startsWith('BASE EMISSAO')).forEach(c => operatorEl(c)?.remove()); }
         if (w.caption !== 'FUMACA') effects(panel.querySelector(':scope > .vc-frame-content'), operatorSort(w.children));
       });
-    } else if (page.caption === 'MOVIMENTO') {
+    } else if (page.caption === 'MOVIMENTO AVANÇADO') {
       const moves = operatorContainer(pageEl, 'operator-moves', 'Direção dos moves');
       children.filter(w => w.type === 'Frame' && w.caption.startsWith('MOVE ')).forEach((w, i) => {
         const card = operatorFrame(w, 'operator-move'); moves.appendChild(card);
@@ -189,6 +189,19 @@ function operatorReflow(vcData) {
         const el = operatorFrame(focus, 'operator-focus');
         el.inert = true;
         pageEl.appendChild(el);
+      }
+    } else if (page.caption === 'MOVIMENTOS') {
+      for (const [title,ids,classes] of [
+        ['Cenas de posição',[900,901,902,903,904,905,906,907],'operator-scene-window operator-move-scene-buttons'],
+        ['Pisca dos quatro MOVEs',[2130,2131,2132,2133],'operator-move-strobes'],
+        ['Combinações ópticas',[2120,2121,2122,2123,2124,2125],'operator-move-combinations']
+      ]) {
+        const titleEl=document.createElement('h2');titleEl.textContent=title;pageEl.appendChild(titleEl);
+        const grid=operatorContainer(pageEl,classes,title);
+        children.filter(w=>ids.includes(w.id)).sort((a,b)=>a.id-b.id).forEach(w=>{
+          const el=operatorEl(w);grid.appendChild(el);
+          el.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();if(operatorConnected()&&!vcRoot.inert)state.socket.send(`QLC+API|setFunctionStatus|${w.functionId}|1`);},true);
+        });
       }
     }
     // These buttons exist only to preserve SoloFrame exclusivity; never expose them.

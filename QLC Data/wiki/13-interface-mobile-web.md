@@ -1,12 +1,13 @@
 # Interface mobile web — guia inicial
 
+> A galeria abaixo registra a revisão anterior de quatro abas. A versão atual tem MOVIMENTO AVANÇADO e MOVIMENTOS; veja a [nova operação](14-movimentos.md). Os hashes e datas das capturas antigas permanecem preservados.
 **QLC+ 5.2.2 · tema azul escuro compacto · revisão visual de 15/10/2026**
 
-A interface abre no navegador do celular e controla os mesmos widgets da Virtual Console do computador. As quatro páginas são CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO. O layout se adapta à orientação; não é necessário abrir outra página ao girar o telefone.
+A interface abre no navegador do celular e controla os mesmos widgets da Virtual Console do computador. As cinco páginas são CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO AVANÇADO. O layout se adapta à orientação; não é necessário abrir outra página ao girar o telefone.
 
 [Voltar ao manual](../README.md) · [Configurar QLC+ e celular](../controle-web/CONFIGURACAO.md) · [Instalar/atualizar interface](../controle-web/README.md)
 
-## Galeria das quatro telas
+## Galeria das cinco telas
 
 As prévias mostram a área inicial em **390 × 844 px na vertical** e **844 × 390 px na horizontal**. A página inteira contém o restante dos controles por rolagem; nessas capturas completas, os ritmos foram expandidos para documentação. O topo mantém PARAR EFEITOS e BLACKOUT acessíveis.
 
@@ -42,13 +43,13 @@ COBs e estrobos têm cores, níveis individuais e de grupo. A seção FUMAÇA re
 
 [Página inteira na vertical](imagens/web/mobile-azul/vertical-outras-luzes-completa.png) · [Página inteira na horizontal](imagens/web/mobile-azul/horizontal-outras-luzes-completa.png)
 
-## MOVIMENTO
+## MOVIMENTO AVANÇADO
 
 Cada MOVE reúne pad e brilho; abaixo ficam posições numéricas e os oito focos, centralização, sincronismos, comandos de luz e ajustes existentes. Na vertical há um cartão por linha; na horizontal, dois. Configure os destinos no local antes de chamar os focos.
 
 | Vertical — área inicial | Horizontal — área inicial |
 | --- | --- |
-| ![MOVIMENTO na vertical](imagens/web/mobile-azul/vertical-movimento.png) | ![MOVIMENTO na horizontal](imagens/web/mobile-azul/horizontal-movimento.png) |
+| ![MOVIMENTO AVANÇADO na vertical](imagens/web/mobile-azul/vertical-movimento.png) | ![MOVIMENTO AVANÇADO na horizontal](imagens/web/mobile-azul/horizontal-movimento.png) |
 
 [Página inteira na vertical](imagens/web/mobile-azul/vertical-movimento-completa.png) · [Página inteira na horizontal](imagens/web/mobile-azul/horizontal-movimento-completa.png)
 
@@ -60,12 +61,12 @@ Para atualizar, copie os quatro arquivos da interface novamente para a pasta Web
 
 ## Preparação resumida
 
-1. No computador, abra o projeto vigente `infraestrutura-iluminacao-igreja-univ1.qxw` no QLC+ 5.2.2 com os sete QXFs adjacentes. Confira as quatro páginas e o modo de operação.
+1. No computador, abra o projeto vigente `infraestrutura-iluminacao-igreja-univ1.qxw` no QLC+ 5.2.2 com os sete QXFs adjacentes. Confira as cinco páginas e o modo de operação.
 2. Copie `operadores.html`, `operadores.css`, `operadores.js` e `posicoes-moves.js` para a pasta **web da instalação do QLC+**. Preserve `webaccess-v5.js` e `webaccess-v5.css` originais.
 3. Habilite **Web server** no menu de configuração do servidor. Confira estado em execução e porta; a porta padrão é 9999 quando não sobrescrita.
 4. Teste no computador `http://127.0.0.1:9999/operadores.html`, ajustando a porta. Espere Conectado e a liberação dos controles.
 5. Conecte o telefone à mesma rede local. Abra `http://IP-DO-COMPUTADOR:PORTA/operadores.html` com o IPv4 real da mesa. Não use localhost no celular.
-6. Confira as quatro páginas e experimente a rotação. Se houver atualização dos arquivos, recarregue o navegador. O computador precisa continuar ligado, com QLC+ aberto.
+6. Confira as cinco páginas e experimente a rotação. Se houver atualização dos arquivos, recarregue o navegador. O computador precisa continuar ligado, com QLC+ aberto.
 
 O [passo a passo completo](../controle-web/CONFIGURACAO.md) inclui instalação, firewall, localização do IP, autenticação e solução de falhas. Faça o primeiro ensaio em cópia sem saída física; a operação nos equipamentos depende de conferência e liberação do responsável.
 
@@ -78,7 +79,7 @@ Os controles vêm de `/vc.json`, vinculados aos IDs do projeto nativo. A apresen
 | CULTO | 24 |
 | PAR LED | 25 |
 | OUTRAS LUZES | 47 |
-| MOVIMENTO | 31 |
+| MOVIMENTO AVANÇADO | 31 |
 | Total | 127 |
 
 A contagem inclui os controles de topo de cada página e os focos visíveis que permanecem bloqueados. Fontes internas ocultas e SpeedDial interno não viram controles extras. No celular, expanda Ritmos para acessar os respectivos botões.
@@ -94,7 +95,7 @@ Quando a conexão cai, os controles são bloqueados. A interface tenta reconecta
 
 ## Evidências e manutenção
 
-Foram aprovados 28 layouts (quatro páginas em sete tamanhos), seis verificações de toque/conexão e auditoria estática do projeto. A cobertura compara os controles visíveis do XML com a interface, com ritmos expandidos. Isso não substitui ensaio físico.
+Foram aprovados 28 layouts (cinco páginas em sete tamanhos), seis verificações de toque/conexão e auditoria estática do projeto. A cobertura compara os controles visíveis do XML com a interface, com ritmos expandidos. Isso não substitui ensaio físico.
 
 - [Tema azul e cobertura da console](evidencias/2026-10-15-mobile-azul/README.md).
 - [Layouts nas duas orientações](evidencias/2026-10-15-mobile-responsivo/README.md).

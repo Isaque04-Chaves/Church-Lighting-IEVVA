@@ -1,6 +1,6 @@
 {
-  "functions": 863,
-  "widgets": 391,
+  "functions": 874,
+  "widgets": 411,
   "sources": {
     "0": [
       0,
@@ -1710,7 +1710,8 @@
     "CULTO": 1,
     "PAR LED": 44,
     "OUTRAS LUZES": 210,
-    "MOVIMENTO": 275
+    "MOVIMENTO AVANÇADO": 275,
+    "MOVIMENTOS": 2100
   },
   "pads": {
     "10": 283,
@@ -2639,5 +2640,20 @@
       862,
       863
     ]
-  }
+  },
+  "move_combinations": {
+    "COR + GOBO": 863,
+    "COR + PRISMA": 864,
+    "GOBO + PRISMA": 865,
+    "PRISMA GIRANDO": 866,
+    "UNIFORME COM COR": 867,
+    "COLORIDO + PRISMA": 868
+  },
+  "move_strobes": {
+    "LUZ CONTINUA": 869,
+    "PISCA LENTO": 870,
+    "PISCA MEDIO": 871,
+    "PISCA RAPIDO": 872
+  },
+  "move_stop_effects": 873
 }

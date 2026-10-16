@@ -8,7 +8,7 @@ Responda em português. Priorize precisão, clareza e execução. Diferencie fat
 
 Leia CONTEXTO.md, QLC Data/README.md e QLC Data/wiki/11-console-nativa.md antes de modificar a iluminação. O arquivo de operação é QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw; a versão de referência é QLC+ 5.2.2.
 
-As páginas vigentes são CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO. Guias antigos e scripts de migração são históricos; não os execute sobre o projeto atual sem avaliar suas consequências.
+As páginas vigentes são CULTO, PAR LED, OUTRAS LUZES, MOVIMENTO AVANÇADO e MOVIMENTOS. Guias antigos e scripts de migração são históricos; não os execute sobre o projeto atual sem avaliar suas consequências.
 
 ## Alterações e validação
 

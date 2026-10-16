@@ -16,7 +16,7 @@ function installMoveNumbers(widget, card, index) {
   // As barras turquesa são substituídas pelos campos de limites em graus.
   native?.el.querySelectorAll('.xypad-range-top,.xypad-range-left').forEach(el=>{el.hidden=true;});
   let dirty=false;box.addEventListener('input',()=>{dirty=true;});
-  function refresh(){if(dirty||box.contains(document.activeElement))return;const pos=state.widgets[widget.id]?.data.position||{x:127,y:128};fields.pan.value=(pos.x*100/255).toFixed(1);fields.tilt.value=(pos.y*100/255).toFixed(1);}
+  function refresh(){if(dirty||box.contains(document.activeElement))return;const pos=state.widgets[widget.id]?.data.position||{x:127,y:127};fields.pan.value=(pos.x*100/255).toFixed(1);fields.tilt.value=(pos.y*100/255).toFixed(1);}
   box.addEventListener('submit',event=>{event.preventDefault();if(!operatorConnected()||vcRoot.inert){status.textContent='Sem conexão com a mesa.';return;}
     const p=Number(fields.pan.value),t=Number(fields.tilt.value);if(!box.reportValidity()||![p,t].every(v=>Number.isFinite(v)&&v>=0&&v<=100)){status.textContent='Use posições de 0 a 100%.';return;}
     sendWidgetCommand(widget.id,'XYPAD',(p*2.55).toFixed(3),(t*2.55).toFixed(3));status.textContent='Posição enviada.';dirty=false;
@@ -32,12 +32,6 @@ function installMoveSceneEditor(frame, panel) {
   const effects=document.createElement('div');effects.className='operator-move-effects';
   [...frame.children.filter(w=>w.type==='Slider'),{id:503}].sort((a,b)=>a.id-b.id).forEach(w=>effects.appendChild(operatorEl(w)));
   const form=document.createElement('form');form.className='move-scene-editor';
-  const sceneGrid=document.createElement('div');sceneGrid.className='operator-move-scene-buttons';
-  frame.children.filter(w=>w.type==='Button'&&w.id>=900&&w.id<=907).sort((a,b)=>a.id-b.id).forEach(w=>{const el=operatorEl(w);el.style.display='';el.hidden=false;
-    // A página CENAS do desktop pode estar oculta. Chama a mesma função,
-    // sem trocar a área que o operador está usando na mesa.
-    el.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();if(operatorConnected()&&!vcRoot.inert)state.socket.send(`QLC+API|setFunctionStatus|${w.functionId}|1`);},true);
-    sceneGrid.appendChild(el);});
   const selectLabel=document.createElement('label');selectLabel.textContent='Cena para editar';
   const select=document.createElement('select');select.setAttribute('aria-label','Cena para editar');moveSceneNames.forEach((name,i)=>select.add(new Option(name,String(i))));selectLabel.appendChild(select);form.appendChild(selectLabel);
   const grid=document.createElement('div');grid.className='move-scene-fields';const inputs=[];
@@ -53,8 +47,8 @@ function installMoveSceneEditor(frame, panel) {
   form.addEventListener('input',e=>{if(e.target!==select){dirty=true;status.textContent='Alterações pendentes: toque ATUALIZAR POSIÇÕES.';}});
   select.addEventListener('change',()=>{if(dirty&&!apply()){select.value=String(selected);return;}selected=Number(select.value);inputs.forEach((input,i)=>{input.dataset.widgetId=String(800+selected*8+i);input.value=state.widgets[800+selected*8+i]?.data.value??[50,50][i%2];});});
   form.addEventListener('submit',e=>{e.preventDefault();apply();});
-  const panes=[effects,form,sceneGrid];
-  const buttons=['EFEITOS','EDITAR POSIÇÕES','CENAS'].map((title,index)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.setAttribute('role','tab');b.addEventListener('click',()=>show(index));tabs.appendChild(b);return b;});
+  const panes=[effects,form];
+  const buttons=['EFEITOS','EDITAR POSIÇÕES'].map((title,index)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.setAttribute('role','tab');b.addEventListener('click',()=>show(index));tabs.appendChild(b);return b;});
   function show(index){panes.forEach((pane,i)=>{pane.hidden=i!==index;});buttons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));});}
   content.append(tabs,...panes);show(0);refresh();const timer=setInterval(()=>{if(!form.isConnected)clearInterval(timer);else refresh();},250);
 }

@@ -6,7 +6,7 @@
 
 ## Antes do culto
 
-Abra o arquivo vigente → Virtual Console em modo de operação → confira as quatro abas → confira níveis e BLACKOUT → escolha a cena combinada.
+Abra o arquivo vigente → Virtual Console em modo de operação → confira as cinco abas → confira níveis e BLACKOUT → escolha a cena combinada.
 
 ## Quero fazer…
 
@@ -18,13 +18,14 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Mudar a cor dos 20 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
-| Operar MOVEs | ACENDER/APAGAR, brilho, pads e ajustes em MOVIMENTO |
+| Configurar MOVEs | ACENDER/APAGAR, brilho, pads e ajustes em MOVIMENTO AVANÇADO |
+| Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: oito focos, pisca e seis combinações |
 | Ver posição Pan/Tilt | Leituras abaixo dos pads; posição percentual após os limites em graus |
-| Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO; INDEPENDENTES libera |
+| Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO AVANÇADO; INDEPENDENTES libera |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |
 | Parar fumaça | PARAR FUMACA; ventoinhas na barra conjunta |
-| Apagar no encerramento | APAGAR CULTO; APAGAR MOVES na aba MOVIMENTO |
+| Apagar no encerramento | APAGAR CULTO; APAGAR MOVES na aba MOVIMENTO AVANÇADO |
 | Suspender a luz | BLACKOUT; ela pode voltar ao liberar |
 
 ## Algo não respondeu…
@@ -36,9 +37,9 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Barra não arrasta | Modo de operação da Virtual Console |
 | Cor muda ao usar ritmo | PARAR EFEITOS, escolha novamente a cena e avise o responsável |
 | Move não responde | Confira modo 14CH, estrobo CH7 e CONTROLE MANUAL; peça ajuda |
-| Foco aponta errado | Ajuste em POSICOES, teste em CENAS e salve no QLC+ |
+| Foco aponta errado | Ajuste em POSICOES, teste em MOVIMENTOS e salve no QLC+ |
 | A tela responde, aparelhos não | Chame o responsável pela interface e pelos equipamentos |
 
-**Lembretes:** focos editáveis em POSICOES; chamar em CENAS; Ctrl+S para salvar. Ritmos aguardam liberação. BLACKOUT não para motores. Centralizar não é reset. Não altere a configuração técnica durante o culto.
+**Lembretes:** focos editáveis em POSICOES; chamar em MOVIMENTOS; Ctrl+S para salvar. Ritmos aguardam liberação. BLACKOUT não para motores. Centralizar não é reset. Não altere a configuração técnica durante o culto.
 
 Responsável: _____________________ · Contato: _____________________

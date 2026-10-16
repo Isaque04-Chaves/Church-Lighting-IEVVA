@@ -8,9 +8,9 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 [Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).
 
-**Limites dos MOVEs em graus:** Pan −90°/+90°, Tilt −100°/0°; abertura em 0°/0°. Pan no sentido padrão e Tilt invertido. [Digitar limites no PC da mesa ou celular](wiki/limites-graus.md).
+**Limites dos MOVEs em graus:** Pan −90°/+90°, Tilt −100°/0°; abertura em 0°/0°. Pan no padrão; subir o slider do Tilt reduz DMX. [Digitar limites no PC da mesa ou celular](wiki/limites-graus.md).
 
-**MOVEs manuais e focos editáveis:** luz, brilho, posição e efeitos ficam na aba MOVIMENTO. Oito focos de posição são editados e chamados na própria aba; use Salvar no QLC+ para manter os valores. Cenas de culto/formatura e ritmos não alteram os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
+**MOVEs manuais e focos editáveis:** luz, brilho, posição e efeitos ficam na aba MOVIMENTO AVANÇADO. Oito focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. Cenas de culto/formatura e ritmos não alteram os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
 
 [Baixar o pacote completo — projeto e sete perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
 
@@ -28,7 +28,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 2. [CULTO: cenas e brilho geral](wiki/05-operacao-culto.md).
 3. [PAR LED: todos juntos](wiki/02-operacao.md).
 4. [OUTRAS LUZES: ajustar por grupo](wiki/12-outras-luzes.md).
-5. [MOVIMENTO: direção e ajustes dos moves](wiki/09-ritmos-focos.md).
+5. [MOVIMENTO AVANÇADO: direção e ajustes dos moves](wiki/09-ritmos-focos.md).
 6. [Consulta rápida](wiki/11-console-nativa.md).
 
 [Controle pelo celular — preparação e operação](controle-web/README.md).
@@ -36,6 +36,8 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 [Interface mobile web — galeria vertical/horizontal e guia inicial](wiki/13-interface-mobile-web.md).
 
 [Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: duas barras conjuntas de ventoinhas e ejeção contínua, com PARAR FUMACA.
+
+[MOVIMENTOS: oito focos, pisca e seis combinações](wiki/14-movimentos.md).
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 

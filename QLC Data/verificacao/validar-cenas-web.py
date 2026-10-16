@@ -18,7 +18,7 @@ with sync_playwright() as pw:
    select.select_option(str(scene));assert form.locator('input').count()==8
    for i,value in enumerate([50,50]*4):
     el=form.locator('input').nth(i);assert int(el.input_value())==value;assert el.get_attribute('data-widget-id')==str(800+scene*8+i)
-  r['checks'].append('Três áreas; oito focos, 64 campos vinculados, referência inicial 50%/50%, com limites em graus no roteamento')
+  r['checks'].append('Duas áreas de configuração e nova página MOVIMENTOS; oito focos, 64 campos vinculados, referência inicial 50%/50%, com limites em graus no roteamento')
   select.select_option('6');before=page.evaluate('[283,287,291,295].map(id=>({...state.widgets[id].data.position}))');values=[0,100,10,20,33,44,55,66]
   for i,value in enumerate(values):form.locator('input').nth(i).fill(str(value))
   form.get_by_role('button',name='ATUALIZAR POSIÇÕES').click()
@@ -26,8 +26,9 @@ with sync_playwright() as pw:
   assert page.evaluate('[283,287,291,295].map(id=>state.widgets[id].data.position)')==before
   assert 'Salvar no QLC+' in form.locator('[role=status]').inner_text()
   r['checks'].append('Edição do Teto atualiza as oito memórias sem mover; informa salvar no QLC+')
-  page.get_by_role('tab',name='CENAS',exact=True).click();assert page.locator('.operator-move-scene-buttons .vc-button:visible').count()==8
+  page.locator('.page-tab').filter(has_text='MOVIMENTOS').click();assert page.locator('.operator-move-scene-buttons .vc-button:visible').count()==8
   page.get_by_role('button',name='TETO',exact=True).click()
+  page.locator('.page-tab').filter(has_text='MOVIMENTO AVANÇADO').click()
   page.wait_for_function('(values)=>[283,287,291,295].every((id,i)=>Math.abs(state.widgets[id].data.position.x-values[i*2]*2.55)<.01&&Math.abs(state.widgets[id].data.position.y-values[i*2+1]*2.55)<.01)',arg=values)
   r['checks'].append('Botão TETO chama quatro posições individuais editadas, inclusive extremos 0%/100%')
   page.get_by_role('tab',name='EFEITOS',exact=True).click();assert page.locator('.operator-move-effects .vc-slider:visible').count()==9

@@ -109,3 +109,13 @@ python "QLC Data/verificacao/validar-limites-graus-web.py" --workspace COPIA_SEM
 ```
 
 Execute sequencialmente. O primeiro modifica memórias na cópia de teste. Reabra uma cópia fresca antes do teste web, que exige os padrões. Persistência: após editar os limites na web, Ctrl+S no QLC+, fechar e reabrir; conferir bytes 2004–2035 e a restrição física correspondente. [Resultados e limitações](../wiki/evidencias/2026-10-16-limites-graus/README.md).
+
+## Nova aba MOVIMENTOS — 16/10/2026
+
+```text
+node "QLC Data/verificacao/validar-movimentos.cjs" COPIA_SEM_SAIDA.qxw 18780 /CAMINHO/movimentos.json
+```
+
+Treze verificações de focos com a aba avançada oculta, seis combinações, retomada manual, repetição, quatro opções de CH7 e parada com escopo restrito aos MOVEs. Testa preservação de todos os demais canais. Execute somente em cópia isolada, sem saída física, sem outras baterias simultâneas. As áreas de configuração atuais são EFEITOS e POSICOES; chamar focos ocorre na quinta aba MOVIMENTOS. O validador web atual percorre cinco páginas e sete resoluções (35 layouts). Relatos anteriores de três áreas/quatro abas são históricos.
+
+[Resultados atuais, gesto Tilt e prints](../wiki/evidencias/2026-10-16-movimentos/README.md).
