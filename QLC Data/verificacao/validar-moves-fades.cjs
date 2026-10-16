@@ -21,9 +21,9 @@ ws.onopen=async()=>{try{
 
  ws.send('VC_PAGE|3');await sleep(200);await fn(389);
  for(let i=0;i<4;i++){
-  ws.send(`${pads[i]}|XYPAD|61.5|191.25`);await sleep(300);const v=await values();assert.deepEqual(v.slice(addr[i],addr[i]+4),[191,0,63,192]);
-  await fn(378+i,500);const data=await vc();assert.deepEqual(find(data,pads[i]).position,{x:128,y:128});
-  ok(`MOVE ${i+1}: pad invertido de 16 bits e centro no próprio joystick`);
+  ws.send(`${pads[i]}|XYPAD|61.5|191.25`);await sleep(300);const v=await values();assert.deepEqual(v.slice(addr[i],addr[i]+4),[63,128,63,192]);
+  await fn(378+i,500);const data=await vc();assert.deepEqual(find(data,pads[i]).position,{x:127,y:128});
+  ok(`MOVE ${i+1}: Pan padrão e Tilt invertido de 16 bits e centro no próprio joystick`);
  }
  for(const [mode,members]of [[638,[0,3]],[639,[1,2]],[640,[0,1,2,3]]]){
   await fn(mode,1500);

@@ -16,7 +16,7 @@ function installMoveNumbers(widget, card, index) {
   // As barras turquesa são substituídas pelos campos de limites em graus.
   native?.el.querySelectorAll('.xypad-range-top,.xypad-range-left').forEach(el=>{el.hidden=true;});
   let dirty=false;box.addEventListener('input',()=>{dirty=true;});
-  function refresh(){if(dirty||box.contains(document.activeElement))return;const pos=state.widgets[widget.id]?.data.position||{x:128,y:128};fields.pan.value=(pos.x*100/255).toFixed(1);fields.tilt.value=(pos.y*100/255).toFixed(1);}
+  function refresh(){if(dirty||box.contains(document.activeElement))return;const pos=state.widgets[widget.id]?.data.position||{x:127,y:128};fields.pan.value=(pos.x*100/255).toFixed(1);fields.tilt.value=(pos.y*100/255).toFixed(1);}
   box.addEventListener('submit',event=>{event.preventDefault();if(!operatorConnected()||vcRoot.inert){status.textContent='Sem conexão com a mesa.';return;}
     const p=Number(fields.pan.value),t=Number(fields.tilt.value);if(!box.reportValidity()||![p,t].every(v=>Number.isFinite(v)&&v>=0&&v<=100)){status.textContent='Use posições de 0 a 100%.';return;}
     sendWidgetCommand(widget.id,'XYPAD',(p*2.55).toFixed(3),(t*2.55).toFixed(3));status.textContent='Posição enviada.';dirty=false;

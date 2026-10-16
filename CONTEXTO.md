@@ -1,3 +1,11 @@
+## Pan padrão e Tilt invertido — 16/10/2026
+
+- Usuário esclareceu o pedido: Pan deve voltar ao sentido padrão, mas Tilt deve permanecer invertido. Esta definição substitui a interpretação temporária de retirar a inversão dos dois eixos. Não houve commit nem push dessa interpretação temporária.
+- Roteador 643: Pan acompanha aumento do pad/DMX; Tilt reduz DMX quando a posição aumenta. Mesma regra para manual e focos; indicadores compensam somente a inversão do Tilt para continuar na referência dos campos de cena.
+- Centro/abertura continuam em Pan 0° e Tilt 0°, CH1/CH3=127 com finos zero. Inputs do pad 127/128. Limites Pan −90°/+90°, Tilt −100°/0°, sincronismos com espelho somente no Pan, perfis, fixtures e USB preservados.
+- Na regressão, parar os oito marcadores reproduziu um indicador sem recuperação: o QLC+ recriou um override com ID 129, enquanto o roteador assumia 128. Corrigida procura do override do próprio marcador, sem escrita em canais físicos; incluído ensaio de cinco recuperações.
+- Memórias do repositório permanecem em 50%/50%. Sem calibrações locais importadas, sem alteração do QLC+ ou novos campos nativos. Testes em cópia só Loopback, guias e pacotes atualizados. Evidências em wiki/evidencias/2026-10-16-pan-padrao-tilt-invertido/.
+
 ## Publicação autorizada — 16/10/2026
 
 - Usuário optou por deixar sem campos de digitação nativos no desktop por enquanto e autorizou commit/push do estado atual. Mantidos limites em graus, painel web disponível no PC/celular e recorte das barras nativas. Nenhuma versão personalizada do QLC+ foi criada ou incluída.

@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-16T21:13:21.299Z",
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "testSHA256": "b1b16e98dd858d7862a22985b984da2683a90ec3d7ed4d67b5f8494de585b1f3",
+  "checks": [
+    "Recuperação 1: oito marcadores, saída física preservada",
+    "Recuperação 2: oito marcadores, saída física preservada",
+    "Recuperação 3: oito marcadores, saída física preservada",
+    "Recuperação 4: oito marcadores, saída física preservada",
+    "Recuperação 5: oito marcadores, saída física preservada"
+  ],
+  "success": true
+}

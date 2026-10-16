@@ -306,8 +306,9 @@ MOVEs</strong>, à direita, permanece disponível em todas as áreas. As
 cenas de foco alteram somente a posição.</li>
 <li><strong>CONTROLE MANUAL</strong> libera os pads. Os pads respeitam
 limites angulares por MOVE: <strong>Pan −90° a +90° e Tilt −100° a
-0°</strong>, por padrão. Digite novos limites no <a href="../limites-graus.md">painel local em graus</a>. Os eixos continuam
-invertidos: aumentar o pad reduz o DMX.</li>
+0°</strong>, por padrão. Digite novos limites no <a href="../limites-graus.md">painel local em graus</a>. Pan está no
+sentido padrão (posição maior → DMX maior) e Tilt está invertido
+(posição maior → DMX menor), até os limites configurados.</li>
 <li><strong>CENTRALIZAR</strong> leva os dois eixos a 0° (CH1/CH3=127),
 respeitando os limites configurados, sem reset. Nos sincronismos,
 somente Pan é espelhado; Tilt permanece igual. Qualquer pad participante
@@ -333,7 +334,7 @@ cena é chamada automaticamente.</p>
 <p><strong>PAN (%) / TILT (%)</strong> usam a mesma referência dos pads
 e dos campos de edição das cenas. Ao chamar um foco, os indicadores
 mostram os percentuais aplicados para cada MOVE, após os limites; a
-inversão dos canais DMX continua interna. Não medem ângulos reais. As
+leitura compensa a inversão somente do Tilt. Não medem ângulos reais. As
 cenas e ritmos de culto continuam separados dos focos. <a href="../focos-moves.md">Ficha dos focos</a>.</p>
 </section>
 <section id="capitulo-11" class="chapter quick">

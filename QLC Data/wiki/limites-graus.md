@@ -7,6 +7,8 @@ Os quatro MOVEs abrem em **Pan 0° e Tilt 0°**, com canais principais em **127*
 | Pan | −90° a +90° | Canal 1: 0 ≈ −180°, 127 = 0°, 255 ≈ +180° |
 | Tilt | −100° a 0° | Canal 3: 30 ≈ −100°, 127 = 0° |
 
+**Sentido dos controles:** Pan está no padrão (posição maior → DMX maior); Tilt está invertido (posição maior → DMX menor), respeitando os limites. O espelhamento de grupos continua sendo somente no Pan.
+
 São referências de calibração fornecidas pelo operador, não medição de sensores. Tilt usa interpolação linear aproximada entre 30 e 127. Pan usa interpolação em cada lado de 127; por isso o espelho corresponde aos graus, sem inverter Tilt.
 
 ## Digitar no PC da mesa

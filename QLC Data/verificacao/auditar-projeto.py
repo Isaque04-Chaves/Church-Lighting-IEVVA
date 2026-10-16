@@ -120,7 +120,8 @@ def audit(schema=None):
         target = int(widget.find('q:Adjust', ns).get('Function'))
         require(847 <= target <= 854 and functions[target].get('Type') == 'Script', 'Marcador de leitura inválido')
         require('setFixture' not in scripts[target] and 'startFunction' not in scripts[target], 'Marcador de leitura atua em equipamentos')
-    require('(1 - Math.min(1,position / 65280)) * 100' in scripts[643], 'Indicadores devem usar a mesma referência percentual das cenas')
+    require('var displayed = Math.round((axis === 1 ? 1 - Math.min(1,position / 65280) : Math.min(1,position / 65280)) * 100)'   in scripts[643], 'Indicadores devem usar a mesma referência percentual das cenas')
+    require('function positionValues(p) { var x = Math.min(65280,' in scripts[643] and 'var y = 65280 - Math.min(65280,' in scripts[643], 'Pan deve ser padrão e Tilt invertido')
     checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
 
     by_id = {int(w.get('ID')): w for w in widgets}
