@@ -32,7 +32,7 @@ A **barra deslizante** controla o brilho. **Grupo** controla um conjunto de apar
 - Use as cenas e os níveis combinados para o culto.
 - **Ritmos:** não use até a liberação do responsável. Se um ritmo estiver ligado, use PARAR EFEITOS.
 - **Movimento:** somente nos aparelhos instalados e liberados para uso.
-- **CALIBRAR:** deixe os botões desabilitados como estão.
+- **Focos:** configure as posições no local e salve no QLC+ antes de usar.
 - Se algo não responder, use a consulta rápida e chame o responsável. Não altere cabos, perfis ou endereços durante a operação.
 
 ## Como usar este guia

@@ -19,7 +19,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
 | Operar MOVEs | ACENDER/APAGAR, brilho, pads e ajustes em MOVIMENTO |
-| Ver posição / limitar Pan/Tilt | Leituras abaixo dos pads; AJUSTES DOS MOVEs → LIMITES |
+| Ver posição Pan/Tilt | Leituras abaixo dos pads; curso completo 0–100% |
 | Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO; INDEPENDENTES libera |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |
@@ -36,9 +36,9 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Barra não arrasta | Modo de operação da Virtual Console |
 | Cor muda ao usar ritmo | PARAR EFEITOS, escolha novamente a cena e avise o responsável |
 | Move não responde | Confira modo 14CH, estrobo CH7 e CONTROLE MANUAL; peça ajuda |
-| Botão CALIBRAR não funciona | É previsto; deixe desabilitado |
+| Foco aponta errado | Ajuste em POSICOES, teste em CENAS e salve no QLC+ |
 | A tela responde, aparelhos não | Chame o responsável pela interface e pelos equipamentos |
 
-**Lembretes:** limites do pad: Pan 40–60%, Tilt 20–50%. Ritmos aguardam liberação. BLACKOUT não para motores. Centralizar não é reset. Não altere a configuração técnica durante o culto.
+**Lembretes:** focos editáveis em POSICOES; chamar em CENAS; Ctrl+S para salvar. Ritmos aguardam liberação. BLACKOUT não para motores. Centralizar não é reset. Não altere a configuração técnica durante o culto.
 
 Responsável: _____________________ · Contato: _____________________

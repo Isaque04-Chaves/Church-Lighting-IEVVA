@@ -72,11 +72,9 @@ function operatorReflow(vcData) {
     collect(widget);
   });
   (vcData.pages || []).forEach(collect);
-  const numericControls = [283, 287, 291, 295].every(id => widgets.get(id)?.type === 'XY Pad') &&
-    Array.from({length: 16}, (_, i) => 600 + i).every(id => {
-      const w = widgets.get(id);
-      return w?.type === 'Slider' && w.rangeLow === 0 && w.rangeHigh === 100;
-    });
+  const numericControls = [283,287,291,295].every(id=>widgets.get(id)?.type==='XY Pad') &&
+    Array.from({length:64},(_,i)=>800+i).every(id=>widgets.get(id)?.rangeHigh===100) &&
+    Array.from({length:8},(_,i)=>900+i).every((id,i)=>widgets.get(id)?.functionId===855+i);
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   operatorCompatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']) &&
@@ -179,10 +177,7 @@ function operatorReflow(vcData) {
       if (adjustments) {
         const el = operatorFrame(adjustments, 'operator-panel');
         el.classList.add('operator-move-adjustments');
-        el.querySelector(':scope > .vc-frame-header')?.remove();
-        // Mantém os dados no estado para sincronizar os formulários, sem duplicar controles.
-        (adjustments.children || []).filter(w => w.type === 'Frame' && w.caption.startsWith('LIMITES MOVE ')).forEach(w => operatorEl(w)?.remove());
-        applyFramePage(adjustments.id, 0);
+        installMoveSceneEditor(adjustments, el);
         pageEl.appendChild(el);
       }
       const focus = children.find(w => w.caption === 'FOCOS - CALIBRAR');

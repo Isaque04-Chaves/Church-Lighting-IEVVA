@@ -122,18 +122,22 @@ def audit(schema=None):
     checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
 
     by_id = {int(w.get('ID')): w for w in widgets}
-    limits_frame = by_id[500]
-    require(limits_frame.find('q:Multipage', ns).get('PagesNum') == '2', 'Página nativa de limites ausente')
-    for i in range(16):
-        widget = by_id[600 + i]
-        level = widget.find('q:Level', ns)
-        require([level.get(k) for k in ['LowLimit', 'HighLimit', 'Value']] == ['0', '100', str([40, 60, 20, 50][i % 4])], 'Limite percentual/padrão incorreto')
-        require(widget.find('q:WindowState', ns).get('Visible') == 'True', 'Limite nativo oculto')
-        group = widget.getparent()
-        require(group.getparent() is limits_frame and group.get('Page') == '1', 'Limite fora da página LIMITES')
+    require(by_id[500].find('q:Multipage', ns).get('PagesNum') == '3', 'Faltam três áreas dos MOVEs')
+    for i in range(64):
+        widget = by_id[800+i]; level = widget.find('q:Level', ns)
+        require(level.get('LowLimit') == '0' and level.get('HighLimit') == '100', 'Posição fora de porcentagem')
+        require(0 <= int(level.get('Value')) <= 100, 'Memória inválida')
         channel = level.find('q:Channel', ns)
-        require(channel.get('Fixture') == '38' and channel.text == str(21 + i), 'Limite sem vínculo com roteador')
-    checks.append('16 limites nativos de 0–100% na página LIMITES, padrões Pan 40–60/Tilt 20–50 e canais internos corretos')
+        require(channel.get('Fixture') == '38' and int(channel.text) == 47+i, 'Memória sem vínculo correto')
+    for i in range(8):
+        require(by_id[900+i].find('q:Function', ns).get('ID') == str(855+i), 'Botão de foco incorreto')
+        require('Engine.setFixture(38,' + str(21+i) + ',255)' in scripts[855+i], 'Pedido de foco incorreto')
+    require('47+scene*8+move*2+axis' in scripts[643], 'Roteador não lê posições individuais')
+    require('readLimits' not in scripts[643] and not any(i in by_id for i in range(600,616)), 'Limites antigos permanecem ativos')
+    for id, code in scripts.items():
+        if functions[id].get('Path','').startswith('Ritmos/'):
+            require('while (Engine.waitTime(120))' in code, 'Ritmo sem supervisão contínua')
+    checks.append('64 posições persistentes, oito focos, três áreas nativas, ausência de limites e supervisores de ritmos contínuos')
 
     metadata = json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())
     require(metadata['widgets'] == len(widgets) and metadata['functions'] == len(functions), 'Contagem da auditoria desatualizada')

@@ -44,7 +44,7 @@ COBs e estrobos têm cores, níveis individuais e de grupo. A seção FUMAÇA re
 
 ## MOVIMENTO
 
-Cada MOVE reúne pad e brilho; abaixo ficam posição/limites numéricos, centralização, sincronismos, comandos de luz e ajustes existentes. Na vertical há um cartão por linha; na horizontal, dois. Focos sem calibração permanecem bloqueados.
+Cada MOVE reúne pad e brilho; abaixo ficam posições numéricas e os oito focos, centralização, sincronismos, comandos de luz e ajustes existentes. Na vertical há um cartão por linha; na horizontal, dois. Configure os destinos no local antes de chamar os focos.
 
 | Vertical — área inicial | Horizontal — área inicial |
 | --- | --- |
@@ -88,7 +88,7 @@ Quando a conexão cai, os controles são bloqueados. A interface tenta reconecta
 ## Limites e pendências
 
 - Disponibilidade dos mesmos controles não comprova atualização visual bidirecional de todos os estados. Os pontos dos pads seguidores ainda não acompanham visualmente o pad que comanda o sincronismo.
-- A digitação de posição e limites é um complemento da web. Os limites também estão no desktop em MOVIMENTO → AJUSTES DOS MOVEs → LIMITES, com padrões Pan 40–60% e Tilt 20–50%. Focos CALIBRAR continuam bloqueados até calibração física.
+- A digitação de posições é um complemento da web. O desktop oferece POSICOES para os oito focos; a web oferece EDITAR POSIÇÕES. Não há limites de Pan/Tilt; após editar, salve no QLC+.
 - BLACKOUT não para motores nem emissão de fumaça. Não use fumaça, ritmos ou movimentos apenas para testar a conexão.
 - Telefone físico, Safari/iPhone, Wi-Fi da igreja e uso simultâneo da console com múltiplos celulares aguardam conferência local.
 

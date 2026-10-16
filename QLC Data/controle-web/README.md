@@ -6,7 +6,7 @@ O computador da mesa mantém o **QLC+ 5.2.2** aberto com o projeto vigente. O ce
 
 [Passo a passo completo: QLC+, rede, celular e espelhamento](CONFIGURACAO.md).
 
-A interface usa densidade compacta no celular, com topo reduzido e pads de 210 px. Após atualizar os quatro arquivos, recarregue; se necessário abra `/operadores.html?v=compacto2` para buscar o HTML novo.
+A interface usa densidade compacta no celular, com topo reduzido e pads de 210 px. Após atualizar os quatro arquivos, recarregue; se necessário abra `/operadores.html?v=cenas-moves` para buscar o HTML novo.
 
 O tema da interface é azul escuro; as paletas conservam as cores que identificam a luz.
 
@@ -32,11 +32,12 @@ A porta e o IP pertencem ao computador da mesa. Quando necessário, permita a po
 - **OUTRAS LUZES:** COBs e estrobos têm cores, barras individuais e de grupo. VENTOINHAS e EJECAO DE FUMACA comandam as duas máquinas juntas. PARAR FUMACA zera a emissão e sua barra, preservando as ventoinhas.
 - **MOVIMENTO:** ACENDER/APAGAR MOVES, brilhos individuais/coletivo, pads e nove ajustes CH5–13. CH6 é dimmer; CH7=0/251–255 é contínua, 1–250 é estrobo. A roda de cores permanece em slider CH8, sem cores nomeadas não confirmadas. Reset CH14 não tem controle.
 - **Sincronismo:** 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam primeiro; qualquer pad participante comanda. Apenas Pan é espelhado; Tilt permanece igual. INDEPENDENTES libera.
-- **Posição e limites:** digite Pan/Tilt e seus limites de 0 a 100%, depois APLICAR. Os limites aceitam porcentagens inteiras; começam em **Pan 40–60%, Tilt 20–50%**, para os quatro MOVEs. Também podem ser alterados no desktop, em **MOVIMENTO → AJUSTES DOS MOVEs → LIMITES**; mesa e web compartilham os valores. Os eixos estão invertidos; aumentar a posição reduz o DMX. Os pontos dos seguidores não acompanham visualmente o pad que comanda.
+- **Posição:** digite Pan/Tilt de 0 a 100% e toque APLICAR POSIÇÃO. Não há mais limites de percurso no software; os eixos continuam invertidos.
+- **Focos:** AJUSTES DOS MOVEs tem EFEITOS, EDITAR POSIÇÕES e CENAS. Em EDITAR POSIÇÕES, escolha um dos oito focos e digite os valores individuais dos quatro MOVEs; ATUALIZAR POSIÇÕES envia os valores ao projeto aberto sem movimentar. Em CENAS, chame o foco para testar. Use **Salvar no QLC+ (Ctrl+S)** para manter após fechar; a página não salva o arquivo por conta própria.
 - **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas e ritmos não comandam os MOVEs.
 - **PARAR EFEITOS** e **BLACKOUT** permanecem no topo ao rolar. GERAL e BLACKOUT continuam globais; BLACKOUT não para motores nem emissão de fumaça. Para encerrar, use APAGAR CULTO e APAGAR MOVES.
 
-Os focos CALIBRAR continuam bloqueados até medição física. Os percentuais são ajustes do software, não uma recomendação de intensidade para o culto.
+Os oito focos começam na referência Pan 50%/Tilt 40%; configure no local antes de usar. Os percentuais são ajustes do software, não uma recomendação de intensidade para o culto.
 
 ## Se a conexão cair
 
@@ -50,16 +51,16 @@ Conferidas as quatro páginas em sete tamanhos (28 layouts), incluindo 667×375,
 
 ## Espelhamento da Virtual Console
 
-Todos os 127 controles operacionais visíveis do XML vigente foram conferidos na interface web: CULTO 24, PAR LED 25, OUTRAS LUZES 47 e MOVIMENTO 31. A disposição se adapta ao celular; fontes internas ocultas não viram controles extras e focos sem calibração continuam bloqueados. A cobertura inclui ritmos expandidos. Isso não comprova sincronização visual completa de todos os estados: os pontos dos pads seguidores ainda não acompanham o sincronismo. Consulte o [guia de configuração e limites](CONFIGURACAO.md).
+Os comandos da mesa também estão acessíveis na web, com edição numérica das 64 posições e oito botões de foco. A troca de áreas é local ao navegador e não muda a área selecionada no desktop. Os pontos dos seguidores ainda não acompanham continuamente o pad que comanda o sincronismo; os indicadores nativos mostram o DMX enviado.
 
 ## Verificação técnica
 
 [Revisão e pendências vigentes](../wiki/revisao-comandos.md) · [Como repetir os testes](../verificacao/README.md).
 
-Chromium foi conferido em 360 × 800, 390 × 844, 768 × 1024 e 1920 × 1080, com testes de toque, conexão e focos bloqueados. Telefone físico, Safari/iPhone e rede da igreja continuam pendentes. Os testes usam cópias sem saída física; não comprovam os aparelhos.
+Chromium foi conferido em 360 × 800, 390 × 844, 768 × 1024 e 1920 × 1080, com testes de toque, conexão e edição/chamada dos focos. Telefone físico, Safari/iPhone e rede da igreja continuam pendentes. Os testes usam cópias sem saída física; não comprovam os aparelhos.
 
-A interface usa widgets recebidos de `/vc.json`; a entrada numérica também usa os IDs internos dos limites do projeto. Instale projeto e apresentação da mesma revisão. A interface web original continua disponível no endereço principal do servidor.
+A interface usa widgets recebidos de `/vc.json`; a edição numérica usa os mesmos controles internos de memória do projeto. Instale projeto e apresentação da mesma revisão. A interface web original continua disponível no endereço principal do servidor.
 
-Os controles 600–615 armazenam limites de 0–100; o roteador aplica a faixa de cada aparelho, inclusive nos grupos. Os campos e as alças de limite da página de operadores escrevem nesses mesmos controles. A janela nativa do pad permanece de curso completo, para não deixar uma restrição antiga ao ampliar os limites pelo desktop. Um par mínimo > máximo conserva a última faixa válida no motor. As leituras PAN/TILT ENVIADOS mostram o DMX após inversão: Tilt 20–50% no pad resulta em 80–50% na saída. Os limites não são ângulos nem uma calibração física.
+Os controles 800–863 armazenam as 64 porcentagens, quatro pares por foco. O QLC+ os salva como valores dos widgets no QXW. Ao chamar um foco, o software lê esses valores, libera os sincronismos e atualiza os pads; não escreve em cor, dimmer ou efeitos. O controlador virtual foi ampliado para 111 canais no Universo 3, sem saída física. Por isso o projeto precisa do perfil interno atualizado do pacote.
 
 [Guia dos operadores](../README.md)

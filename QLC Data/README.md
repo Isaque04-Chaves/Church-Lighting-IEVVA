@@ -8,7 +8,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 [Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).
 
-**MOVEs manuais:** luz, brilho, posição e efeitos ficam na aba MOVIMENTO. As cenas de culto/formatura e ritmos não alteram os aparelhos. GERAL e BLACKOUT são controles globais de intensidade.
+**MOVEs manuais e focos editáveis:** luz, brilho, posição e efeitos ficam na aba MOVIMENTO. Oito focos de posição são editados e chamados na própria aba; use Salvar no QLC+ para manter os valores. Cenas de culto/formatura e ritmos não alteram os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
 
 [Baixar o pacote completo — projeto e sete perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
 
@@ -37,7 +37,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
-**Ritmos:** não use até a liberação do responsável. **CALIBRAR:** mantenha desabilitado. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
+**Ritmos:** não use até a liberação do responsável. **Focos:** configure os oito destinos no local antes de usar. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
 
 Os valores mostrados nos prints são exemplos, não níveis recomendados para o culto. Os prints foram capturados no QLC+ nativo, em uma cópia sem saída para os aparelhos.
 
@@ -51,4 +51,4 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 
 **MOVEs:** mantenha [o perfil oficial 14CH](IEVV---perfil-local-BEAM-230W---oficial-14CH.qxf) na mesma pasta do projeto. Feche e reabra o QLC+ após atualizar os arquivos. Essa identificação evita reutilizar o perfil antigo sem Pan/Tilt.
 
-[MOVEs: sincronização e ficha dos seis focos pendentes](wiki/focos-moves.md). Atualize também [o perfil interno dos pads](IEVV---perfil-local-PAD-VIRTUAL-PAN-TILT.qxf), mantendo os QXFs fornecidos junto do projeto.
+[MOVEs: sincronização e edição dos oito focos](wiki/focos-moves.md). Atualize também [o perfil interno dos pads](IEVV---perfil-local-PAD-VIRTUAL-PAN-TILT.qxf), mantendo os QXFs fornecidos junto do projeto.

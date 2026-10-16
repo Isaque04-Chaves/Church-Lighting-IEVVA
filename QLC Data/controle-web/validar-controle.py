@@ -79,14 +79,24 @@ with sync_playwright() as p:
                     safety: [...document.querySelectorAll('.operator-safety:not([hidden]) .vc-button')].map(el => el.textContent.trim()),
                     hiddenSourceButtons: [...current.querySelectorAll('.vc-button')].filter(el => el.textContent.includes('Cor da cena') && el.checkVisibility()).length};
                 }''')
-                missing_controls = page.evaluate("""controls => controls.filter(w => {
-                  const id = Number(w.id);
-                  // Limites têm campos numéricos equivalentes, ligados aos mesmos IDs.
-                  const el = id >= 600 && id <= 615
-                    ? document.querySelectorAll('.move-numbers')[Math.floor((id-600)/4)]?.querySelector(`[name="${['panMin','panMax','tiltMin','tiltMax'][(id-600)%4]}"]`)
-                    : document.querySelector(`[data-id="${w.id}"]`);
-                  return !el || !el.checkVisibility();
-                })""", expected_controls.get(name, []))
+                missing_controls = page.evaluate("""controls => {
+                  const missing=[];
+                  function tab(name) { document.querySelectorAll('.operator-move-tabs button').forEach(b=>{if(b.textContent===name)b.click();}); }
+                  for(const w of controls) {
+                    const id=Number(w.id);let el;
+                    if(id>=800&&id<=863) {
+                      tab('EDITAR POSIÇÕES');
+                      const select=document.querySelector('.move-scene-editor select');select.value=String(Math.floor((id-800)/8));select.dispatchEvent(new Event('change',{bubbles:true}));
+                      el=document.querySelector(`.move-scene-editor input[data-widget-id="${id}"]`);
+                    } else {
+                      if(id>=900&&id<=907)tab('CENAS');
+                      else if(id>=502&&id<=510)tab('EFEITOS');
+                      el=document.querySelector(`[data-id="${w.id}"]`);
+                    }
+                    if(!el||!el.checkVisibility())missing.push(w);
+                  }
+                  tab('EFEITOS');return missing;
+                }""", expected_controls.get(name, []))
                 assert not missing_controls, (width, name, 'controles nativos ausentes', missing_controls)
                 metrics['mirroredControls'] = len(expected_controls.get(name, []))
                 assert metrics['scrollWidth'] <= width, (width, name, metrics)

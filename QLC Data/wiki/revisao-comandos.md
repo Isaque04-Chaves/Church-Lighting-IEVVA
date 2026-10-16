@@ -1,3 +1,18 @@
+# Revisão vigente — cenas editáveis e ritmos
+
+- **MOVEs:** EFEITOS, POSICOES e CENAS na mesa; oito focos (Ministro, Igreja, Músicos, Púlpito, Centro do altar, Laterais, Teto e Fundo da igreja). Cada foco armazena Pan/Tilt de quatro aparelhos, em 0–100%. Sem limites de percurso. Editar não move; chamar aplica somente posição e libera sincronismos. Ctrl+S grava no QXW. A web permite digitação dos mesmos valores.
+- **Referência inicial:** todos os focos em Pan 50%/Tilt 40%, sem apontamento físico presumido; configurar no local. Abertura com feixes apagados, sem chamar foco.
+- **Persistência:** testados edição de 64 valores, Ctrl+S, fechamento, reabertura e chamada de foco usando os dados salvos. O controlador interno passa de 47 para 111 canais; apenas o perfil virtual muda. Atualizar pacote completo e quatro arquivos web.
+- **Ritmos:** supervisores permanecem ativos até parada do operador e reiniciam sequenciadores interrompidos. Retirada a dependência de verificar o início do chaser após apenas 80 ms. A falha exata relatada na igreja não se reproduziu na nuvem; a correção elimina essa fragilidade de inicialização. Os 28 ritmos foram medidos no motor com recuperação de brilho e cores preservadas.
+
+[Resultados e limites dos testes](evidencias/2026-10-15-cenas-editaveis/README.md).
+
+Pendências físicas: configurar os oito focos no local, conferir percurso sem limites, resposta dos ritmos na mesa Windows/SL1000 e as funções de cor/gobos/fumaça ainda não medidas. Os ensaios na nuvem não comprovam os aparelhos.
+
+---
+
+## Revisão anterior (substituída onde houver conflito)
+
 > **Atualização posterior:** a Virtual Console nativa também exibe PAN ENVIADO / TILT ENVIADO (0–100%) abaixo de cada pad. Leituras dos comandos DMX de 16 bits, arredondadas para porcentagem inteira e sem atuação nos aparelhos. Os campos editáveis permanecem no navegador. [Evidências](evidencias/2026-10-15-percentuais-nativos/README.md). Contagem atual: 855 funções e 233 widgets; a revisão abaixo descreve a varredura anterior.
 
 ## Limites no desktop — 15/10/2026
