@@ -15,18 +15,18 @@ async function values(){const a=(await query('QLC+API|getChannelsValues|1|1|376'
 function find(o,id){if(!o||typeof o!=='object')return;if(o.id===id)return o;for(const x of Object.values(o)){const f=find(x,id);if(f)return f;}}
 async function read(){return(await fetch(`http://127.0.0.1:${port}/vc.json`)).json();}
 const addr=[200,220,240,260],pads=[283,287,291,295];const ok=s=>{report.checks.push(s);console.log('PASS '+s);};
-async function readings(){const v=await values(),data=await read();for(let i=0;i<4;i++)for(let axis=0;axis<2;axis++){const widget=find(data,701+i*3+axis);assert.equal(widget.valueDisplay,'Percentage');assert.equal(widget.sliderMode,'Adjust');const p=addr[i]+axis*2,expected=Math.min(100,(v[p]*256+v[p+1])*100/65280);assert(Math.round(widget.value*100/255)===Math.round(expected),`MOVE ${i+1} ${axis}: leitura ${widget.value}, esperado ${expected}%`);}return v;}
+async function readings(){const v=await values(),data=await read();for(let i=0;i<4;i++)for(let axis=0;axis<2;axis++){const widget=find(data,701+i*3+axis);assert.equal(widget.valueDisplay,'Percentage');assert.equal(widget.sliderMode,'Adjust');const p=addr[i]+axis*2,expected=100-Math.min(100,(v[p]*256+v[p+1])*100/65280);assert(Math.round(widget.value*100/255)===Math.round(expected),`MOVE ${i+1} ${axis}: leitura ${widget.value}, esperado ${expected}%`);}return v;}
 ws.onopen=async()=>{try{
 
  ws.send('VC_PAGE|3');ws.send('QLC+API|setFunctionStatus|389|1');await sleep(350);
  for(let i=0;i<4;i++){
   for(const [x,y]of [[255,255],[0,0],[63.75,191.25],[252.45,249.9]]){ws.send(`${pads[i]}|XYPAD|${x}|${y}`);await sleep(450);await readings();}
-  ok(`MOVE ${i+1}: leituras nativas em 0%, 100%, 75%/25% e 1%/2%`);
+  ok(`MOVE ${i+1}: leituras nativas após limites em graus, extremos e intermediários`);
   ws.send(`QLC+API|setFunctionStatus|${378+i}|1`);await sleep(600);await readings();const data=await read();for(const id of [701+i*3,702+i*3])assert.equal(Math.round(find(data,id).value*100/255),50);ok(`MOVE ${i+1}: centralização mostra 50%/50%`);
  }
  for(const [mode,members]of [[638,[0,3]],[639,[1,2]],[640,[0,1,2,3]]]){
   ws.send(`QLC+API|setFunctionStatus|${mode}|1`);await sleep(1600);
-  for(const member of members){ws.send(`${pads[member]}|XYPAD|51|153`);await sleep(450);const v=await readings();const data=await read();for(const dest of members){assert.deepEqual(v.slice(addr[dest]+2,addr[dest]+4),v.slice(addr[member]+2,addr[member]+4));assert.equal(Math.round(find(data,702+dest*3).value*100/255),40);}ok(`Grupo ${mode}, pad ${member+1}: indicadores acompanham seguidores e Tilt igual`);}
+  for(const member of members){ws.send(`${pads[member]}|XYPAD|51|153`);await sleep(450);const v=await readings();const data=await read();for(const dest of members){assert.deepEqual(v.slice(addr[dest]+2,addr[dest]+4),v.slice(addr[member]+2,addr[member]+4));assert.equal(Math.round(find(data,702+dest*3).value*100/255),60);}ok(`Grupo ${mode}, pad ${member+1}: indicadores acompanham seguidores e Tilt igual`);}
  }
  ws.send('QLC+API|setFunctionStatus|389|1');await sleep(300);
  const before=await values();for(let i=0;i<4;i++)for(let axis=0;axis<2;axis++){

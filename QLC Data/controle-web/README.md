@@ -37,7 +37,7 @@ A porta e o IP pertencem ao computador da mesa. Quando necessário, permita a po
 - **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas e ritmos não comandam os MOVEs.
 - **PARAR EFEITOS** e **BLACKOUT** permanecem no topo ao rolar. GERAL e BLACKOUT continuam globais; BLACKOUT não para motores nem emissão de fumaça. Para encerrar, use APAGAR CULTO e APAGAR MOVES.
 
-Os oito focos começam na referência Pan 50%/Tilt 40%; configure no local antes de usar. Os percentuais são ajustes do software, não uma recomendação de intensidade para o culto.
+Os oito focos começam na referência Pan 50%/Tilt 50%; configure no local antes de usar. Os percentuais são ajustes do software, não uma recomendação de intensidade para o culto.
 
 ## Se a conexão cair
 
@@ -64,3 +64,7 @@ A interface usa widgets recebidos de `/vc.json`; a edição numérica usa os mes
 Os controles 800–863 armazenam as 64 porcentagens, quatro pares por foco. O QLC+ os salva como valores dos widgets no QXW. Ao chamar um foco, o software lê esses valores, libera os sincronismos e atualiza os pads; não escreve em cor, dimmer ou efeitos. O controlador virtual foi ampliado para 111 canais no Universo 3, sem saída física. Por isso o projeto precisa do perfil interno atualizado do pacote.
 
 [Guia dos operadores](../README.md)
+
+## Limites em graus no próprio PC
+
+Abra `http://localhost:9999/operadores.html` no navegador da mesa (ajuste a porta se configurada diferente). Em MOVIMENTO, cada cartão tem quatro campos de limites em graus e APLICAR LIMITES. Eles controlam também os comandos feitos na Virtual Console nativa e os focos. Use Salvar no QLC+ para gravar no projeto. [Faixas e calibração](../wiki/limites-graus.md).

@@ -111,14 +111,16 @@ def audit(schema=None):
         require(not functions[id].findall('q:FixtureVal', ns), 'Foco pendente contém posições')
     checks.append('Vínculos de botões, sliders, ajustes e seis focos vazios')
 
-    readouts = [w for w in widgets if w.get('Caption') in ['PAN ENVIADO', 'TILT ENVIADO']]
+    readouts = [w for w in widgets if int(w.get('ID')) in [701 + move * 3 + axis for move in range(4) for axis in range(2)]]
     require(len(readouts) == 8, 'Faltam indicadores nativos Pan/Tilt')
     for widget in readouts:
+        require(widget.get('Caption') in ['PAN (%)', 'TILT (%)'], 'Indicador fora da referência das cenas')
         require(not widget.findall('.//q:Channel', ns) and not widget.findall('q:Input', ns), 'Indicador ligado a canais DMX')
         require(widget.find('q:SliderMode', ns).get('ValueDisplayStyle') == 'Percentage', 'Indicador fora de porcentagem')
         target = int(widget.find('q:Adjust', ns).get('Function'))
         require(847 <= target <= 854 and functions[target].get('Type') == 'Script', 'Marcador de leitura inválido')
         require('setFixture' not in scripts[target] and 'startFunction' not in scripts[target], 'Marcador de leitura atua em equipamentos')
+    require('(1 - Math.min(1,position / 65280)) * 100' in scripts[643], 'Indicadores devem usar a mesma referência percentual das cenas')
     checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
 
     by_id = {int(w.get('ID')): w for w in widgets}
@@ -133,11 +135,16 @@ def audit(schema=None):
         require(by_id[900+i].find('q:Function', ns).get('ID') == str(855+i), 'Botão de foco incorreto')
         require('Engine.setFixture(38,' + str(21+i) + ',255)' in scripts[855+i], 'Pedido de foco incorreto')
     require('47+scene*8+move*2+axis' in scripts[643], 'Roteador não lê posições individuais')
-    require('readLimits' not in scripts[643] and not any(i in by_id for i in range(600,616)), 'Limites antigos permanecem ativos')
+    require('loadDegreeLimits' in scripts[643] and not any(i in by_id for i in range(600,616)), 'Limites em graus ausentes ou controles antigos presentes')
     for id, code in scripts.items():
         if functions[id].get('Path','').startswith('Ritmos/'):
             require('while (Engine.waitTime(120))' in code, 'Ritmo sem supervisão contínua')
-    checks.append('64 posições persistentes, oito focos, três áreas nativas, ausência de limites e supervisores de ritmos contínuos')
+    require(int(text(fixtures[38], 'Channels')) == 144, 'Controlador sem memória de limites em graus')
+    for i in range(33):
+        require(int(by_id[2004+i].find('q:Level/q:Channel', ns).text) == 111+i, 'Banco de limites sem vínculo correto')
+    for move, pad in enumerate([283,287,291,295]):
+        require(by_id[pad].getparent().get('ID') == str(2000+move), 'Pad fora do recorte sem barras de limites')
+    checks.append('64 posições persistentes, oito focos, três áreas nativas, limites em graus e supervisores de ritmos contínuos')
 
     metadata = json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())
     require(metadata['widgets'] == len(widgets) and metadata['functions'] == len(functions), 'Contagem da auditoria desatualizada')

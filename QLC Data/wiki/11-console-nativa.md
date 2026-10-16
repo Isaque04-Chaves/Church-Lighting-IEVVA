@@ -19,7 +19,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
 | Operar MOVEs | ACENDER/APAGAR, brilho, pads e ajustes em MOVIMENTO |
-| Ver posição Pan/Tilt | Leituras abaixo dos pads; curso completo 0–100% |
+| Ver posição Pan/Tilt | Leituras abaixo dos pads; posição percentual após os limites em graus |
 | Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO; INDEPENDENTES libera |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |

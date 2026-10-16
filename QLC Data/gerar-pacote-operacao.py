@@ -25,14 +25,14 @@ def gerar():
     files['LEIA-ME.txt']='''IEVVA — QLC+ 5.2.2
 
 1. Feche o QLC+, extraia TODOS os arquivos deste ZIP para uma pasta e abra o QXW dessa pasta. Não abra dentro do ZIP e mantenha os sete QXFs junto do projeto.
-2. Use modo de operação. Os MOVEs são manuais e abrem apagados, com Pan 50%/Tilt 40% no joystick e os demais canais em zero.
+2. Use modo de operação. Os MOVEs são manuais e abrem apagados, com Pan 0°/Tilt 0° (CH1/CH3=127) e os demais canais em zero.
 3. Na aba MOVIMENTO: ACENDER MOVES liga os quatro e atualiza as barras; BRILHO ajusta cada um, BRILHO / TODOS ajusta o grupo. APAGAR MOVES apaga somente os quatro, sem alterar a posição.
 4. CONTROLE MANUAL libera os pads. Os grupos 1/4, 2/3 e A 1/2 x B 3/4 centralizam primeiro; espelham apenas Pan e mantêm Tilt igual. As cenas de culto e os ritmos não comandam MOVEs.
 5. Endereços preservados: MOVE 01 A201; MOVE 02 A221; MOVE 03 A241; MOVE 04 A261. Modo do projeto: 14CH. CH6 dimmer; CH7=0/251–255 contínua, 1–250 estrobo. Reset CH14 sem controle. Conferir modo/endereço no aparelho.
 6. O Universo 3 utiliza somente Loopback interno (entrada e saída, linha 0). A saída USB física fica no Universo 1, com a configuração anterior.
 
 Se o pad se mover sem mudar o Pan/Tilt no Monitor DMX, confira os perfis locais e CONTROLE MANUAL. Se os valores mudarem no Monitor DMX mas o aparelho não responder, confira modo, endereço e recepção DMX no equipamento.
-PAN ENVIADO / TILT ENVIADO mostram o DMX após inversão em 0–100%. MOVIMENTO > AJUSTES DOS MOVEs tem EFEITOS, POSICOES e CENAS. Em POSICOES, escolha um dos oito focos e ajuste Pan/Tilt de cada MOVE. Editar não movimenta; chame o foco em CENAS para testar. Use Salvar no QLC+ (Ctrl+S) para gravar no QXW. No navegador, EDITAR POSIÇÕES permite digitar os mesmos valores e ATUALIZAR POSIÇÕES os envia ao projeto aberto. Sem limites Pan/Tilt. Todos os focos começam em 50%/40%, referência não calibrada; configure no local. Nenhum foco é chamado na abertura.
+PAN (%) / TILT (%) mostram a posição lógica aplicada após os limites. MOVIMENTO > AJUSTES DOS MOVEs tem EFEITOS, POSICOES e CENAS. Em POSICOES, escolha um dos oito focos e ajuste Pan/Tilt de cada MOVE. Editar não movimenta; chame o foco em CENAS para testar. Use Salvar no QLC+ (Ctrl+S) para gravar no QXW. No navegador, EDITAR POSIÇÕES permite digitar os mesmos valores e ATUALIZAR POSIÇÕES os envia ao projeto aberto. Limites padrão: Pan -90°/+90°, Tilt -100°/0°. Digite os limites no painel local http://localhost:9999/operadores.html e salve no QLC+. Todos os focos começam em 50%/50%, referência não calibrada; configure no local. Nenhum foco é chamado na abertura.
 O slider de cores permanece manual; as cores individuais da roda ainda não foram identificadas.
 GERAL e BLACKOUT continuam controles globais de intensidade, independentes das cenas.
 '''.encode('utf-8')

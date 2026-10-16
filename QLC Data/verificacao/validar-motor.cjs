@@ -90,8 +90,8 @@ ws.onopen=async()=>{try{
  const data=await(await fetch(`http://127.0.0.1:${port}/vc.json`)).json();assert.equal(data.app.version,'5.2.2');
  assert.equal((await query('QLC+API|getFunctionsNumber')).split('|').at(-1),String(m.functions));
  if(mode==='--niveis'){await levels();report.success=true;return;}
- let v=await frame();for(const p of moveAddresses){assert.deepEqual(v.slice(p,p+4),[127,128,153,0]);assert(v.slice(p+4,p+14).every(x=>x===0));};
- assert.equal(v[280],0);assert.equal(v[281],0);assert.equal(v[342],0);assert.equal(v[343],0);ok('Abertura: MOVEs em 50%/40% lógico, feixes e fumaça em zero');
+ let v=await frame();for(const p of moveAddresses){assert.deepEqual(v.slice(p,p+4),[127,0,127,0]);assert(v.slice(p+4,p+14).every(x=>x===0));};
+ assert.equal(v[280],0);assert.equal(v[281],0);assert.equal(v[342],0);assert.equal(v[343],0);ok('Abertura: MOVEs em Pan 0°/Tilt 0°, feixes e fumaça em zero');
  ws.send('VC_PAGE|3');await sleep(200);await start(216,800);v=await frame();for(const p of moveAddresses)assert.equal(v[p+5],255);ok('ACENDER MOVEs escreve CH6 nos quatro');
  for(const [id,value]of [[262,117],[263,139],[264,161],[265,183]])await slider(id,value);
  await slider(505,51);await slider(509,90);ws.send('283|XYPAD|60.5|195.25');await sleep(250);

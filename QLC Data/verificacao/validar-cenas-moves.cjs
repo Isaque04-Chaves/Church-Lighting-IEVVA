@@ -16,12 +16,13 @@ function query(q){return new Promise((resolve,reject)=>{assert(!pending);pending
 async function values(){const a=(await query('QLC+API|getChannelsValues|1|1|376')).split('|').slice(2),v=[];for(let i=0;i<a.length;i+=4)v[Number(a[i])-1]=Number(a[i+1]);return v;}
 function find(o,id){if(!o||typeof o!=='object')return;if(o.id===id)return o;for(const v of Object.values(o)){const x=find(v,id);if(x)return x;}}
 const read=async()=>(await fetch(`http://127.0.0.1:${port}/vc.json`)).json(),addr=[200,220,240,260],pads=[283,287,291,295];
+function limited(scene,move,axis){const raw=65280-Math.round(65280*report.positions[scene*8+move*2+axis]/100);return axis===0?Math.max(16256,Math.min(48896,raw)):Math.max(7680,Math.min(32512,raw));}
 const ok=s=>{console.log('PASS '+s);report.checks.push(s);};
 ws.onopen=async()=>{try{
  ws.send('VC_PAGE|3');ws.send('QLC+API|setFunctionStatus|389|1');await sleep(250);
  // Percurso sem os limites antigos.
- for(const pos of [0,255]){for(const id of pads)ws.send(`${id}|XYPAD|${pos}|${pos}`);await sleep(350);const v=await values();for(const a of addr)assert.deepEqual(v.slice(a,a+4),pos===0?[255,0,255,0]:[0,0,0,0]);}
- ok('Quatro pads percorrem 0–100% nos dois eixos, sem limites antigos');
+ for(const pos of [0,255]){for(const id of pads)ws.send(`${id}|XYPAD|${pos}|${pos}`);await sleep(350);const v=await values();for(const a of addr)assert.deepEqual(v.slice(a,a+4),pos===0?[191,0,127,0]:[63,128,30,0]);}
+ ok('Quatro pads respeitam os padrões Pan -90/+90 e Tilt -100/0');
  const before=await values();
  for(let scene=0;scene<8;scene++)for(let move=0;move<4;move++)for(let axis=0;axis<2;axis++){
   const i=scene*8+move*2+axis,value=i===0?0:i===1?100:(scene*11+move*7+axis*19)%101;
@@ -33,15 +34,16 @@ ws.onopen=async()=>{try{
  for(let scene=0;scene<8;scene++){
   ws.send(`${900+scene}|255`);await sleep(800);const v=await values(),d=await read();
   for(let move=0;move<4;move++)for(let axis=0;axis<2;axis++){
-   const expected=65280-Math.round(65280*report.positions[scene*8+move*2+axis]/100),p=addr[move]+axis*2;
+   const expected=limited(scene,move,axis),p=addr[move]+axis*2;
    assert.equal(v[p]*256+v[p+1],expected,`Foco ${scene}, MOVE ${move+1}, eixo ${axis}`);
+   const indicator=find(d,701+move*3+axis);assert.equal(Math.round(indicator.value*100/255),Math.round(100-100*limited(scene,move,axis)/65280),`Foco ${scene}: indicador superior deve coincidir com editor`);
    const actual=find(d,pads[move]).position[axis===0?'x':'y'];assert(Math.abs(actual-report.positions[scene*8+move*2+axis]*2.55)<.01);
   }
   for(let channel=0;channel<376;channel++)if(!addr.some(a=>channel>=a&&channel<a+4))assert.equal(v[channel],before[channel]);
   ws.send('283|XYPAD|76.5|178.5');await sleep(250);ws.send(`${900+scene}|255`);await sleep(850);const recalled=await values();
-  for(let move=0;move<4;move++)for(let axis=0;axis<2;axis++){const p=addr[move]+axis*2;assert.equal(recalled[p]*256+recalled[p+1],65280-Math.round(65280*report.positions[scene*8+move*2+axis]/100),'Repetir foco depois do manual');}
-  ws.send('QLC+API|setFunctionStatus|382|1');await sleep(800);const centered=await values();for(const a of addr)assert.deepEqual(centered.slice(a,a+4),[127,128,127,128]);
+  for(let move=0;move<4;move++)for(let axis=0;axis<2;axis++){const p=addr[move]+axis*2;assert.equal(recalled[p]*256+recalled[p+1],limited(scene,move,axis),'Repetir foco depois do manual');}
+  ws.send('QLC+API|setFunctionStatus|382|1');await sleep(800);const centered=await values();for(const a of addr)assert.deepEqual(centered.slice(a,a+4),[127,0,127,0]);
   ok(`Foco ${scene+1}: quatro posições independentes; centro depois da chamada e óptica preservados`);
  }
- ws.send('QLC+API|setFunctionStatus|389|1');await sleep(200);ws.send('283|XYPAD|127.5|127.5');await sleep(300);const v=await values();assert.deepEqual(v.slice(200,204),[127,128,127,128]);ok('Retorno ao manual depois dos focos');report.success=true;
+ ws.send('QLC+API|setFunctionStatus|389|1');await sleep(200);ws.send('283|XYPAD|128|128');await sleep(300);const v=await values();assert.deepEqual(v.slice(200,204),[127,0,127,0]);ok('Retorno ao manual depois dos focos');report.success=true;
 }catch(e){report.success=false;report.error=e.stack;console.error(e.stack);process.exitCode=1;}finally{fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');ws.close();}};

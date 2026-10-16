@@ -315,3 +315,9 @@ body { margin: 0; background: #0c1930; font-family: system-ui, sans-serif; }
 .operator-move-adjustments [hidden] { display: none !important; }
 @media(max-width:1100px) { .operator-move-effects { grid-template-columns: repeat(3,minmax(0,1fr)); } .move-scene-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:700px) { .operator-move-effects, .operator-move-scene-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); } .move-scene-fields { grid-template-columns:1fr; } }
+
+.move-degree-limits { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;grid-column:1 / -1; }
+.move-degree-limits h3,.move-degree-limits button,.move-degree-limits p {grid-column:1 / -1;margin:0;}
+.move-degree-limits label {display:flex;flex-direction:column;gap:4px;min-width:0;}
+.move-degree-limits input {width:100%;box-sizing:border-box;min-height:44px;font-size:16px;}
+.operator-page [hidden] {display:none !important;}

@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "method": "Ctrl+S nativo via XTest; fechar e reabrir cópia no QLC+ 5.2.2",
+  "savedBytes": [
+    150,
+    0,
+    225,
+    0,
+    120,
+    0,
+    170,
+    0
+  ],
+  "response": "QLC+API|getChannelsValues|201|127|4|0|202|0|4|0|203|117|5|0|204|77|5|0",
+  "restartOutput": {
+    "panCoarse": 127,
+    "panFine": 0,
+    "tiltCoarse": 117,
+    "tiltFine": 77,
+    "tiltDegrees": -9.999194587628866
+  }
+}

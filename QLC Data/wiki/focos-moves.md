@@ -15,4 +15,6 @@ Em **MOVIMENTO → AJUSTES DOS MOVEs → POSICOES**, selecione o destino e ajust
 | Teto | Área escolhida do teto |
 | Fundo da igreja | Área escolhida no fundo |
 
-Todos começam em Pan 50%/Tilt 40%, referência neutra de configuração, sem apontamentos estimados a partir da foto. Não há limites de software. Os eixos estão invertidos e os percentuais não são ângulos. As cenas de foco liberam os grupos sincronizados e alteram somente posição, mantendo luz e efeitos. Os seis antigos slots CALIBRAR continuam vazios apenas por compatibilidade; os controles ativos são os oito focos editáveis.
+**Os indicadores superiores e o editor usam a mesma porcentagem.** Depois de chamar a cena, os valores devem coincidir quando a posição estiver dentro dos limites (por exemplo, Pan 67% e Tilt 10% nas duas áreas). Editar uma cena ou selecionar outro destino não move os equipamentos; os indicadores continuam mostrando a posição atual até chamar o foco. Se o valor gravado exceder os limites, a saída e o indicador ficam na borda permitida; a memória não é sobrescrita.
+
+Todos começam em Pan 50%/Tilt 50%, referência neutra de configuração, sem apontamentos estimados a partir da foto. Os [limites em graus](limites-graus.md) são aplicados também aos focos. Os eixos estão invertidos e os percentuais não são ângulos. As cenas de foco liberam os grupos sincronizados e alteram somente posição, mantendo luz e efeitos. Os seis antigos slots CALIBRAR continuam vazios apenas por compatibilidade; os controles ativos são os oito focos editáveis.

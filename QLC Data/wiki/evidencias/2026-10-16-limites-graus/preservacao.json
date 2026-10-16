@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "baseline": "cópia imediatamente anterior à solicitação de limites em graus",
+  "onlyChangedFunction": "643",
+  "onlyChangedFixture": "38, virtual",
+  "preservedProfiles": [
+    "orcamento-cob.qxf",
+    "orcamento-estrobo.qxf",
+    "orcamento-fumaca.qxf",
+    "orcamento-led.qxf",
+    "orcamento-move.qxf",
+    "pad-virtual-pan-tilt.qxf"
+  ],
+  "usb": "idêntico",
+  "physicalPatch": "idêntico",
+  "note": "Oito referências não calibradas de Tilt foram atualizadas de 40% para 50%; geometria e widgets alterados como documentado."
+}

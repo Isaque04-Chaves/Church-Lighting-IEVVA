@@ -88,7 +88,7 @@ Quando a conexão cai, os controles são bloqueados. A interface tenta reconecta
 ## Limites e pendências
 
 - Disponibilidade dos mesmos controles não comprova atualização visual bidirecional de todos os estados. Os pontos dos pads seguidores ainda não acompanham visualmente o pad que comanda o sincronismo.
-- A digitação de posições é um complemento da web. O desktop oferece POSICOES para os oito focos; a web oferece EDITAR POSIÇÕES. Não há limites de Pan/Tilt; após editar, salve no QLC+.
+- A digitação de posições é um complemento da web. O desktop oferece POSICOES para os oito focos; a web oferece EDITAR POSIÇÕES. [Limites em graus](limites-graus.md) são digitados no painel de navegador, inclusive no próprio PC da mesa; Pan −90°/+90° e Tilt −100°/0° por padrão. Após editar, salve no QLC+.
 - BLACKOUT não para motores nem emissão de fumaça. Não use fumaça, ritmos ou movimentos apenas para testar a conexão.
 - Telefone físico, Safari/iPhone, Wi-Fi da igreja e uso simultâneo da console com múltiplos celulares aguardam conferência local.
 

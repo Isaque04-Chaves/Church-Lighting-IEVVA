@@ -8,6 +8,8 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 [Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).
 
+**Limites dos MOVEs em graus:** Pan −90°/+90°, Tilt −100°/0°; abertura em 0°/0°. [Digitar limites no PC da mesa ou celular](wiki/limites-graus.md).
+
 **MOVEs manuais e focos editáveis:** luz, brilho, posição e efeitos ficam na aba MOVIMENTO. Oito focos de posição são editados e chamados na própria aba; use Salvar no QLC+ para manter os valores. Cenas de culto/formatura e ritmos não alteram os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
 
 [Baixar o pacote completo — projeto e sete perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.

@@ -98,3 +98,14 @@ node "QLC Data/verificacao/validar-supervisao-ritmos.cjs" COPIA_SEM_SAIDA.qxw 18
 ```
 
 Testa acionamento pelo widget PISCA LENTO, retorno repetido do brilho, reinício após interrupção deliberada do chaser e recuperação sustentada ao parar. Somente Loopback interno; não execute em equipamento conectado.
+
+## Limites em graus — revisão de 16/10/2026
+
+Os testes de curso completo sem limites são históricos. O motor vigente aplica Pan −90°/+90° e Tilt −100°/0° por padrão, com centro em CH1/CH3=127. Em uma cópia isolada, recém-aberta, só Loopback:
+
+```text
+node "QLC Data/verificacao/validar-limites-graus.cjs" COPIA_SEM_SAIDA.qxw 18780 /CAMINHO/graus.json
+python "QLC Data/verificacao/validar-limites-graus-web.py" --workspace COPIA_SEM_SAIDA.qxw --porta 18780 --saida /CAMINHO/web.json
+```
+
+Execute sequencialmente. O primeiro modifica memórias na cópia de teste. Reabra uma cópia fresca antes do teste web, que exige os padrões. Persistência: após editar os limites na web, Ctrl+S no QLC+, fechar e reabrir; conferir bytes 2004–2035 e a restrição física correspondente. [Resultados e limitações](../wiki/evidencias/2026-10-16-limites-graus/README.md).

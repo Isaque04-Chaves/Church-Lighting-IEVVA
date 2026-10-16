@@ -72,7 +72,8 @@ function operatorReflow(vcData) {
     collect(widget);
   });
   (vcData.pages || []).forEach(collect);
-  const numericControls = [283,287,291,295].every(id=>widgets.get(id)?.type==='XY Pad') &&
+  const degreeControls = Array.from({length:33},(_,i)=>2004+i).every(id=>widgets.get(id)?.rangeHigh===255);
+  const numericControls = degreeControls && [283,287,291,295].every(id=>widgets.get(id)?.type==='XY Pad') &&
     Array.from({length:64},(_,i)=>800+i).every(id=>widgets.get(id)?.rangeHigh===100) &&
     Array.from({length:8},(_,i)=>900+i).every((id,i)=>widgets.get(id)?.functionId===855+i);
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
@@ -164,11 +165,14 @@ function operatorReflow(vcData) {
           operatorEl(readout).hidden = true;
           readout.children.forEach(child => { const el = operatorEl(child); if (el) el.hidden = true; });
         }
-        const pad = w.children.find(child => (child.type === 'XY Pad' || child.type === 'XYPad'));
-        if (pad) installMoveNumbers(pad, card, i);
+        const viewport = w.children.find(child => child.id === 2000 + i);
+        const pad = (viewport?.children || w.children).find(child => (child.type === 'XY Pad' || child.type === 'XYPad'));
+        if (viewport && pad) operatorEl(viewport).replaceWith(operatorEl(pad));
+        if (pad) { installMoveNumbers(pad, card, i); installMoveDegreeLimits(card, i); }
         const home = children.find(c => c.caption === `CENTRALIZAR ${String(i + 1).padStart(2, '0')}`);
         if (home) card.appendChild(operatorEl(home));
       });
+      for (let id=2004;id<=2036;id++) { const bank=operatorEl({id}); if(bank) bank.hidden=true; }
       const actions = operatorContainer(pageEl, 'operator-move-actions');
       children.filter(w => w.caption === 'CENTRALIZAR OS QUATRO' || w.caption.startsWith('CONTROLE MANUAL') || w.caption === 'ACENDER MOVES' || w.caption === 'APAGAR MOVES').forEach(w => actions.appendChild(operatorEl(w)));
       const sync = children.find(w => w.caption === 'SINCRONIZAR MOVES');
@@ -190,7 +194,7 @@ function operatorReflow(vcData) {
     // These buttons exist only to preserve SoloFrame exclusivity; never expose them.
     pageEl.querySelectorAll('.vc-widget').forEach(el => {
       const w = state.widgets[el.dataset.id]?.data;
-      if (w && (w.geometry.x < 0 || w.geometry.y < 0)) el.hidden = true;
+      if (w && (w.geometry.x < 0 || w.geometry.y < 0) && ![283,287,291,295].includes(w.id)) el.hidden = true;
     });
     // Hide decorative copy that does not participate in the new layout.
     [...pageEl.children].filter(el => el.classList.contains('vc-widget')).forEach(el => {

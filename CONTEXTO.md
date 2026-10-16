@@ -1,3 +1,32 @@
+## Publicação autorizada — 16/10/2026
+
+- Usuário optou por deixar sem campos de digitação nativos no desktop por enquanto e autorizou commit/push do estado atual. Mantidos limites em graus, painel web disponível no PC/celular e recorte das barras nativas. Nenhuma versão personalizada do QLC+ foi criada ou incluída.
+
+## Limites em graus e pads sem barras turquesa — 16/10/2026
+
+- Usuário confirmou correção de digitação: Tilt 127 = 0°, 30 ≈ −100°. Pan 127 = 0°, extremos −180°/+180°. Padrões por MOVE: Pan −90°/+90°, Tilt −100°/0°; abertura e centro em CH1/CH3=127, finos zero. Pan usa interpolação por lado do zero; Tilt é aproximação linear entre os dois pontos relatados, sem medição física.
+- Roteador 643 limita manual, centros, oito focos e grupos por destino. Espelho do Pan calculado em graus em torno do zero real 127; Tilt permanece igual. Se limites personalizados excluírem zero, centralizar respeita a borda. Limites diferentes podem restringir seguidores individualmente.
+- Barras turquesa do QLC+ nativo ocultadas por recorte em quatro quadros 2000–2003; área de operação ampliada e alinhada. Presets CENTRO internos removidos para evitar botão duplicado/cortado; quatro botões CENTRALIZAR existentes continuam. Não foi alterado o binário do QLC+.
+- QLC+ 5.2.2 não oferece campos de texto nativos: limitação comunicada ao usuário antes da implementação. Digitação real em graus está em quatro cartões do painel web, utilizável no navegador do próprio PC da mesa e no celular. Fornecido atalho PAINEL-NO-PC.url (porta padrão 9999). Os mesmos limites valem na console nativa.
+- Banco interno de 32 bytes + pedido de aplicação, canais zero-based 111–143 do controlador 38, que passa a 144CH. 16 ângulos inteiros codificados como grau+180 em dois bytes; widgets 2004–2035 guardam os bytes e 2036 aplica. Nomes e endereços dos equipamentos físicos, USB, 2D e demais seis perfis preservados.
+- Memórias dos oito focos ainda sem calibração no repositório passam de 50%/40% para 50%/50% como referência aproximada próxima do novo centro. Campos de cena continuam percentuais; limites prevalecem sem sobrescrever posições salvas. Não foram importadas calibrações feitas somente no PC do usuário.
+- Testes QLC+ 5.2.2 em cópias só Loopback: 23 verificações de graus/limites/grupos/focos, 11 de cenas, 18 de indicadores e 23 de MOVEs/fades aprovadas. Navegador: cinco verificações de 16 campos, desktop 1680×1050 e mobile 390×844, gravação de -30/+45 e -60/-10, rejeição de inválidos e ausência de erros JS. Ctrl+S nativo, fechar/reabrir preservou os oito bytes personalizados; saída na reabertura respeitou Tilt máximo -10°. Captura nativa inspecionada e guias/pacotes atualizados; sem USB/aparelhos ou nova bateria dos 28 ritmos.
+- Evidências: wiki/evidencias/2026-10-16-limites-graus/. Pacote completo e quatro arquivos web precisam ser atualizados juntos por causa do novo modo virtual; preservar alterações locais antes de substituir QXW. Nenhum commit/push solicitado nesta alteração.
+
+## Mesma referência percentual no editor e nos indicadores — 15/10/2026
+
+- Operador apontou complementos (67/10 no editor, 33/90 nos indicadores). Causa: memórias/joysticks em porcentagem lógica, indicadores lendo DMX após inversão. Roteador 643 agora desfaz a inversão somente no cálculo dos indicadores, com rótulos PAN (%) e TILT (%).
+- Roteamento, DMX físico, inversão dos sliders, sincronismos Pan espelhado/Tilt igual, 64 memórias e posições de todas as cenas preservados. Ao chamar um foco os percentuais superiores correspondem aos campos salvos; editar/selecionar um foco continua sem movimentar nem substituir a leitura da posição atual.
+- QLC+ 5.2.2, cópia só Loopback: 18 verificações de indicadores e 11 de focos aprovadas. As oito chamadas comparam os oito indicadores diretamente às memórias, incluindo 0/100%. Captura nativa com exemplo do operador 67/10, 72/12, 61/14, 65/15 confirma igualdade visual. Perfis, patch, USB e demais funções preservados por comparação XML. Evidências em wiki/evidencias/2026-10-15-percentuais-cenas/; sem aparelhos físicos.
+- Pacotes, captura MOVIMENTO e guias impressos atualizados. Não altera a pendência independente da temperatura física dos COBs.
+
+## Investigação da temperatura dos COBs — 16/10/2026 UTC
+
+- Operador relata que QUENTE/NEUTRO/FRIO não alteram a temperatura dos quatro COBs; confirmou modo 8CH e endereços 345/353/361/369. Não conseguiu conferir o Monitor DMX nesta sessão.
+- Inspeção do projeto: botões 218/219/220 chamam scripts 208/209/210; canais CH2/CH4 são quente e CH3/CH5 frio. Quente=255/0/255/0, neutro=190/190/190/190, frio=0/255/0/255 nos quatro emissores. CH6/CH7 permanecem zero para controle direto.
+- Teste no QLC+ 5.2.2, cópia restrita a ArtNet no loopback, confirma alternância pelos widgets nos três fades. Sem alteração no QXW, perfis, patch, USB ou valores de temperatura: falha física não reproduzida. 30 verificações aprovadas, incluindo alternância após sete cenas de culto e duas de formatura; relatório em wiki/evidencias/2026-10-16-temperatura-cobs/.
+- Próximo diagnóstico no PC: comparar canais absolutos 346/348 e 347/349 ao alternar QUENTE/FRIO, após o fade. Se alternarem corretamente, conferir comportamento dos emissores e tabela/modo real do COB; se não alternarem, investigar arquivo/perfis carregados e funções ativas nessa instalação. Não presumir defeito de hardware ou inventar outro mapa.
+
 ## Cenas editáveis dos MOVEs e supervisão dos ritmos — 15/10/2026
 
 - Usuário solicitou oito focos e confirmou os nomes: MINISTRO, IGREJA, MUSICOS, PULPITO, CENTRO DO ALTAR, LATERAIS, TETO, FUNDO DA IGREJA. Solicitou explicitamente remover os limites de Pan/Tilt. Esta decisão substitui os padrões 40–60/20–50 do histórico.

@@ -16,9 +16,9 @@ with sync_playwright() as pw:
   page.get_by_role('tab',name='EDITAR POSIÇÕES',exact=True).click();form=page.locator('.move-scene-editor');select=form.locator('select');assert select.locator('option').count()==8
   for scene in range(8):
    select.select_option(str(scene));assert form.locator('input').count()==8
-   for i,value in enumerate([50,40]*4):
+   for i,value in enumerate([50,50]*4):
     el=form.locator('input').nth(i);assert int(el.input_value())==value;assert el.get_attribute('data-widget-id')==str(800+scene*8+i)
-  r['checks'].append('Três áreas; oito focos, 64 campos vinculados, referência inicial 50%/40% e sem limites antigos')
+  r['checks'].append('Três áreas; oito focos, 64 campos vinculados, referência inicial 50%/50%, com limites em graus no roteamento')
   select.select_option('6');before=page.evaluate('[283,287,291,295].map(id=>({...state.widgets[id].data.position}))');values=[0,100,10,20,33,44,55,66]
   for i,value in enumerate(values):form.locator('input').nth(i).fill(str(value))
   form.get_by_role('button',name='ATUALIZAR POSIÇÕES').click()
@@ -33,5 +33,5 @@ with sync_playwright() as pw:
   page.get_by_role('tab',name='EFEITOS',exact=True).click();assert page.locator('.operator-move-effects .vc-slider:visible').count()==9
   assert not errors,errors;r['success']=True
  finally:
-  page.evaluate('for(let i=0;i<64;i++)state.socket.send(`${800+i}|${[50,40][i%2]}`)');page.wait_for_timeout(250);browser.close()
+  page.evaluate('for(let i=0;i<64;i++)state.socket.send(`${800+i}|${[50,50][i%2]}`)');page.wait_for_timeout(250);browser.close()
 a.saida.parent.mkdir(parents=True,exist_ok=True);a.saida.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n');print(json.dumps(r,ensure_ascii=False))

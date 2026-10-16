@@ -17,7 +17,7 @@
   "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
     "culto.png": "88876a4d512b1c825521574efca67a26d97f53e3c3eef22fceb5f0f37b403976",
-    "movimento.png": "4398edee5edcb99380dcee94ed0cb8e25496aa7d12998e36d9a4e8fe0f79a8bf",
+    "movimento.png": "fa8cc189bb89e6011568dce1d744115dc217c34c7897d8d7854a2fb55944ad6e",
     "outras-luzes.png": "63ac8ce8c7f49004c098c24140383f246598239e1a1baa24a25ac7133af0dd01",
     "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609"
   },
@@ -26,13 +26,13 @@
   "functional_test": "evidencias/2026-10-14-diagnostico-moves/ — 25 verificações de independência, 16 layouts e 8 ações de luz na web",
   "screen_updates": {
     "movimento.png": {
-      "at": "2026-10-15T23:58:30.789906+00:00",
-      "source_sha256": "7880d658835b0e795c226b6a40163ef63a846dc9e48c00e987b71bb9d34ad307",
-      "test_copy_sha256": "8f440a47e929e7028524d9539d2016fca1d6f8a3fbab5855f9f21a0d2c2ec150",
+      "at": "2026-10-16T20:27:07.870541+00:00",
+      "source_sha256": "9e82c01d6ce3c335be546ccb11fc35e85254f24ce1e27fdf26fd2bc5c8715609",
+      "test_copy_sha256": "c7dbbf4332c8f3fc6245374cd593bbc107937bd822edfe70bcc02fd93082e850",
       "physicalOutput": false,
-      "internalIO": "Somente Loopback no Universo 3; controlador virtual 111CH",
-      "state": "Referências de posição restauradas em 50%/40%; edição do Ministro; feixes apagados",
-      "functional_test": "evidencias/2026-10-15-cenas-editaveis/ — oito focos, 64 memórias, Ctrl+S/reabertura, ritmos, regressões e layouts"
+      "internalIO": "Somente Loopback no Universo 3; controlador virtual 144CH",
+      "state": "Pan/Tilt físicos em 0°/0° (CH1/CH3=127); focos não calibrados em 50%/50%; barras turquesa recortadas; sem presets internos duplicados",
+      "functional_test": "evidencias/2026-10-16-limites-graus/"
     }
   },
   "provenance_note": "Campos globais referem-se ao lote inicial. screen_updates registra a origem das imagens atualizadas posteriormente; as demais não foram recapturadas."

@@ -21,8 +21,8 @@ ws.onopen=async()=>{try{
 
  ws.send('VC_PAGE|3');await sleep(200);await fn(389);
  for(let i=0;i<4;i++){
-  ws.send(`${pads[i]}|XYPAD|61.5|191.25`);await sleep(300);const v=await values();assert.deepEqual(v.slice(addr[i],addr[i]+4),[193,128,63,192]);
-  await fn(378+i,500);const data=await vc();assert.deepEqual(find(data,pads[i]).position,{x:127.5,y:127.5});
+  ws.send(`${pads[i]}|XYPAD|61.5|191.25`);await sleep(300);const v=await values();assert.deepEqual(v.slice(addr[i],addr[i]+4),[191,0,63,192]);
+  await fn(378+i,500);const data=await vc();assert.deepEqual(find(data,pads[i]).position,{x:128,y:128});
   ok(`MOVE ${i+1}: pad invertido de 16 bits e centro no próprio joystick`);
  }
  for(const [mode,members]of [[638,[0,3]],[639,[1,2]],[640,[0,1,2,3]]]){
@@ -32,7 +32,7 @@ ws.onopen=async()=>{try{
    for(const dest of members){assert.deepEqual(v.slice(addr[dest]+2,addr[dest]+4),v.slice(addr[member]+2,addr[member]+4));
     const pan=v[addr[dest]]*256+v[addr[dest]+1],source=v[addr[member]]*256+v[addr[member]+1];
     const mirrored=mode===640?Math.floor(dest/2)!==Math.floor(member/2):dest!==member;
-    assert.equal(mirrored?pan+source:pan-source,mirrored?65280:0);
+    const deg=v=>(v-32512)*180/(v<32512?32512:32768);assert(Math.abs(deg(pan)-(mirrored?-deg(source):deg(source)))<.01);
    }
   }ok(`Sincronismo ${mode}: pad ${member+1} comanda; somente Pan espelhado em dois Tilts`);}
  }
