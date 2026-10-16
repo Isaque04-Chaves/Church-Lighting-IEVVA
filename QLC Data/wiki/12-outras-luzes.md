@@ -19,6 +19,6 @@ Para as luzes, escolha a cor do grupo e ajuste as barras **01–04**. **GRUPO** 
 
 Confirme aquecimento, líquido e resposta no local. [Detalhes dos controles de fumaça](fumaca.md).
 
-**BEAMs:** CH7: 0 e 251–255 deixam luz contínua; 1–250 pisca. CH6 regula a intensidade e apaga em zero, conforme confirmação do operador. Luz, direção e ajustes ficam na página MOVIMENTO AVANÇADO, independentes das cenas.
+**BEAMs:** CH7: 0 e 251–255 deixam luz contínua; 1–250 pisca. CH6 regula a intensidade e apaga em zero, conforme confirmação do operador. Acender/apagar ficam em MOVIMENTOS; brilho, direção e ajustes manuais ficam em MOVIMENTO AVANÇADO, independentes das cenas de culto.
 
 **Cores:** fade de 1,6 segundos. Âmbar usa menos branco (20/255), mantendo um tom mais quente. PULSO SUAVE tem curva contínua; VARREDURA e CAUDA usam rampas sem pausa. A aparência final depende dos equipamentos.

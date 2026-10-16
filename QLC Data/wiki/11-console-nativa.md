@@ -18,14 +18,14 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Mudar a cor dos 20 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
-| Configurar MOVEs | ACENDER/APAGAR, brilho, pads e ajustes em MOVIMENTO AVANÇADO |
-| Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: oito focos, pisca e seis combinações |
+| Configurar MOVEs | Brilho, pads e ajustes em MOVIMENTO AVANÇADO |
+| Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, oito focos, pisca e combinações |
 | Ver posição Pan/Tilt | Leituras abaixo dos pads; posição percentual após os limites em graus |
 | Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO AVANÇADO; INDEPENDENTES libera |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |
 | Parar fumaça | PARAR FUMACA; ventoinhas na barra conjunta |
-| Apagar no encerramento | APAGAR CULTO; APAGAR MOVES na aba MOVIMENTO AVANÇADO |
+| Apagar no encerramento | APAGAR CULTO; APAGAR MOVES na aba MOVIMENTOS |
 | Suspender a luz | BLACKOUT; ela pode voltar ao liberar |
 
 ## Algo não respondeu…

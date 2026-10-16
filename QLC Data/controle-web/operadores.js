@@ -174,7 +174,7 @@ function operatorReflow(vcData) {
       });
       for (let id=2004;id<=2036;id++) { const bank=operatorEl({id}); if(bank) bank.hidden=true; }
       const actions = operatorContainer(pageEl, 'operator-move-actions');
-      children.filter(w => w.caption === 'CENTRALIZAR OS QUATRO' || w.caption.startsWith('CONTROLE MANUAL') || w.caption === 'ACENDER MOVES' || w.caption === 'APAGAR MOVES').forEach(w => actions.appendChild(operatorEl(w)));
+      children.filter(w => w.caption === 'CENTRALIZAR OS QUATRO' || w.caption.startsWith('CONTROLE MANUAL')).forEach(w => actions.appendChild(operatorEl(w)));
       const sync = children.find(w => w.caption === 'SINCRONIZAR MOVES');
       if (sync) { const el = operatorFrame(sync, 'operator-panel'); el.classList.add('operator-move-sync'); pageEl.appendChild(el); }
       const adjustments = children.find(w => w.caption === 'AJUSTES DOS MOVES');
@@ -192,6 +192,7 @@ function operatorReflow(vcData) {
       }
     } else if (page.caption === 'MOVIMENTOS') {
       for (const [title,ids,classes] of [
+        ['Luz dos quatro MOVEs',[258,259],'operator-move-actions'],
         ['Cenas de posição',[900,901,902,903,904,905,906,907],'operator-scene-window operator-move-scene-buttons'],
         ['Pisca dos quatro MOVEs',[2130,2131,2132,2133],'operator-move-strobes'],
         ['Combinações ópticas',[2120,2121,2122,2123,2124,2125],'operator-move-combinations']

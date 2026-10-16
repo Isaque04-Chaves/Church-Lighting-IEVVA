@@ -1,3 +1,7 @@
+## Acender e apagar na aba MOVIMENTOS — 16/10/2026
+
+- Botões 258/259 movidos de MOVIMENTO AVANÇADO para MOVIMENTOS, acima das oito cenas. Vínculos 216/217 preservados; scripts agora enviam comandos 20/21 ao roteador para que CH6 responda com a aba avançada oculta. Barras sincronizadas ao retornar. Mesma mudança no painel web. Centralizar os quatro e Controle manual ampliados na aba avançada. Perfis, endereços e mapa de saída preservados. Três verificações específicas de luz/retorno às barras, 13 regressões de combinações/cenas e auditoria XSD aprovadas no QLC+ real sem saída física. Evidências: wiki/evidencias/2026-10-16-luz-movimentos/.
+
 ## MOVIMENTOS e MOVIMENTO AVANÇADO — 16/10/2026
 
 - Pedido vigente: configuração e controle manual em MOVIMENTO AVANÇADO; nova aba MOVIMENTOS com oito focos, quatro opções de pisca e seis combinações ópticas sem Automático/Som. As 64 memórias continuam nos mesmos widgets e são salvas com Ctrl+S; nenhuma calibração física foi inventada.

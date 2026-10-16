@@ -1,0 +1,21 @@
+{
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "checks": [
+    "Chamar cena na nova página antes de visitar Avançado aplica os quatro focos",
+    "Combinação 1: vence ajuste manual, preserva posição/brilho/foco/velocidade e CH13=0; manual assume e preset pode ser repetido",
+    "Combinação 2: vence ajuste manual, preserva posição/brilho/foco/velocidade e CH13=0; manual assume e preset pode ser repetido",
+    "Combinação 3: vence ajuste manual, preserva posição/brilho/foco/velocidade e CH13=0; manual assume e preset pode ser repetido",
+    "Combinação 4: vence ajuste manual, preserva posição/brilho/foco/velocidade e CH13=0; manual assume e preset pode ser repetido",
+    "Combinação 5: vence ajuste manual, preserva posição/brilho/foco/velocidade e CH13=0; manual assume e preset pode ser repetido",
+    "Combinação 6: vence ajuste manual, preserva posição/brilho/foco/velocidade e CH13=0; manual assume e preset pode ser repetido",
+    "Estrobo 0: só CH7, preserva todo o restante",
+    "Estrobo 1: só CH7, preserva todo o restante",
+    "Estrobo 2: só CH7, preserva todo o restante",
+    "Estrobo 3: só CH7, preserva todo o restante",
+    "PARAR EFEITOS de Movimentos limpa só óptica e estrobo dos MOVEs",
+    "Voltar ao Avançado sincroniza os pads e libera movimento manual sem voltar ao foco"
+  ],
+  "positions": [],
+  "success": true
+}

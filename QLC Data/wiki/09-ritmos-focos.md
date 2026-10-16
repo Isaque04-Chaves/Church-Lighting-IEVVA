@@ -4,7 +4,7 @@
 
 ![Tela MOVIMENTO AVANÇADO da Virtual Console](imagens/console/movimento.png)
 
-1. **ACENDER / APAGAR MOVES** e as barras de **BRILHO** controlam a luz. A barra **BRILHO / 4 MOVEs**, à direita, permanece disponível em todas as áreas. As cenas de foco alteram somente a posição.
+1. **ACENDER / APAGAR MOVES** ficam em **MOVIMENTOS**. Aqui, as barras de **BRILHO** ajustam a intensidade. A barra **BRILHO / 4 MOVEs**, à direita, permanece disponível em todas as áreas. As cenas de foco alteram somente a posição.
 2. **CONTROLE MANUAL** libera os pads. Os pads respeitam limites angulares por MOVE: **Pan −90° a +90° e Tilt −100° a 0°**, por padrão. Digite novos limites no [painel local em graus](limites-graus.md). Pan está no padrão. No slider vertical do Tilt, subir reduz o DMX e descer aumenta, até os limites.
 3. **CENTRALIZAR** leva os dois eixos a 0° (CH1/CH3=127), respeitando os limites configurados, sem reset. Nos sincronismos, somente Pan é espelhado; Tilt permanece igual. Qualquer pad participante comanda.
 4. Em **AJUSTES DOS MOVEs → EFEITOS**, ajuste velocidade, estrobo, cores, gobos, prisma, foco, uniforme e automático. Reset não tem controle.

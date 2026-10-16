@@ -4,7 +4,7 @@
 
 ![Tela MOVIMENTOS da Virtual Console](imagens/console/movimentos.png)
 
-Primeiro acenda os MOVEs e ajuste o brilho em **MOVIMENTO AVANÇADO**. Em **MOVIMENTOS**, escolha **Ministro, Igreja, Músicos, Púlpito, Centro do altar, Laterais, Teto ou Fundo da igreja**. Configure as posições em **MOVIMENTO AVANÇADO → POSICOES** e salve no QLC+; esta aba apenas chama as posições gravadas.
+Use **ACENDER MOVES / APAGAR MOVES** nesta aba. Ajuste o brilho em **MOVIMENTO AVANÇADO**. Em **MOVIMENTOS**, escolha **Ministro, Igreja, Músicos, Púlpito, Centro do altar, Laterais, Teto ou Fundo da igreja**. Configure as posições em **MOVIMENTO AVANÇADO → POSICOES** e salve no QLC+; esta aba apenas chama as posições gravadas.
 
 **LUZ CONTINUA / PISCA LENTO / MEDIO / RAPIDO** controlam o estrobo dos quatro MOVEs juntos, sem mudar posição, brilho ou combinação. **PARAR EFEITOS** desta aba zera estrobo e funções ópticas dos MOVEs, mantendo posição e brilho; não altera os demais aparelhos.
 
