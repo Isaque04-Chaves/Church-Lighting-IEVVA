@@ -1710,8 +1710,8 @@
     "CULTO": 1,
     "PAR LED": 44,
     "OUTRAS LUZES": 210,
-    "MOVIMENTO AVANÇADO": 275,
-    "MOVIMENTOS": 2100
+    "MOVIMENTOS": 2100,
+    "MOVIMENTO AVANÇADO": 275
   },
   "pads": {
     "10": 283,

@@ -1,3 +1,7 @@
+## Ordem das abas — 16/10/2026
+
+- MOVIMENTOS agora precede MOVIMENTO AVANÇADO: índices 3 e 4 (zero-based), respectivamente. Mesma ordem no painel web e nos validadores. Apenas os dois Frames raiz foram reordenados; conteúdo, funções, fixtures, perfis e configuração de saída preservados. Auditoria XSD e navegação web aprovadas em cópia somente Loopback; prints, manual e pacotes atualizados. Evidências: wiki/evidencias/2026-10-16-ordem-abas/. Commit e push autorizados.
+
 ## Acender e apagar na aba MOVIMENTOS — 16/10/2026
 
 - Botões 258/259 movidos de MOVIMENTO AVANÇADO para MOVIMENTOS, acima das oito cenas. Vínculos 216/217 preservados; scripts agora enviam comandos 20/21 ao roteador para que CH6 responda com a aba avançada oculta. Barras sincronizadas ao retornar. Mesma mudança no painel web. Centralizar os quatro e Controle manual ampliados na aba avançada. Perfis, endereços e mapa de saída preservados. Três verificações específicas de luz/retorno às barras, 13 regressões de combinações/cenas e auditoria XSD aprovadas no QLC+ real sem saída física. Evidências: wiki/evidencias/2026-10-16-luz-movimentos/.

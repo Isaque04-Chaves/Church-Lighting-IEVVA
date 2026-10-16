@@ -17,56 +17,56 @@
   "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
     "culto.png": "88876a4d512b1c825521574efca67a26d97f53e3c3eef22fceb5f0f37b403976",
-    "movimento.png": "13ec757bf5a238809eed4273f769711ab9a5bb2a71b6831d3b61e6f75ef9246c",
+    "movimento.png": "a10acd608581fbc98ff3d01db65dc4761eec63e65871a6940328fe75b8b03b1a",
     "outras-luzes.png": "63ac8ce8c7f49004c098c24140383f246598239e1a1baa24a25ac7133af0dd01",
     "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609",
-    "movimento-avancado-posicoes.png": "13ec757bf5a238809eed4273f769711ab9a5bb2a71b6831d3b61e6f75ef9246c",
-    "movimento-avancado-efeitos.png": "1ce7ae0b248124c908c3bbcf13eee931cd7da2c8e95eee99e5f87e4d146a7cf0",
-    "movimentos.png": "958aa2f4f230542ed74d7a63619c47b83fbe138a81b07c186b85d471341ed180"
+    "movimento-avancado-posicoes.png": "8cd207afeaf535d27690ce1104b38ab3af3262d13e617cbee5801d9eb05b257d",
+    "movimento-avancado-efeitos.png": "2f2297ac77e0c001b1e2ff7d0d8c54b7d0586d32cc8b19181f0304e7d18d4c0d",
+    "movimentos.png": "73800e5ddc80470c91d743132db2e66227a2b72c55dee44791a219d006ebbdaf"
   },
   "image_processing": "captura direta da janela, sem redesenho/anotações",
   "at": "2026-10-15T01:52:56.719850+00:00",
   "functional_test": "evidencias/2026-10-14-diagnostico-moves/ — 25 verificações de independência, 16 layouts e 8 ações de luz na web",
   "screen_updates": {
     "movimento.png": {
-      "at": "2026-10-16T23:39:14.653259+00:00",
-      "source_sha256": "ec8b3e2b9bad7cdafc07cb92e98dbb5efde4aac8c6efebf3ac08d878e6a8f82a",
-      "test_copy_sha256": "9ef8d3d24c1ca6d373d64007b91e6938c83b4fec095289f35bee647771daa458",
+      "at": "2026-10-16T23:53:54.070124+00:00",
+      "source_sha256": "62335d49f235c895d1f3f328cb9b996132d4d2751837648cfbdb27a336a13fb7",
+      "test_copy_sha256": "4e486ce693ab5e76f65a968f9dc733de3d788c2d29809e6e67c4c5ec1a78da70",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
       "state": "Acender/apagar na aba Movimentos; Pan/Tilt inicial 0°/0°, feixes apagados; cinco abas visíveis",
-      "functional_test": "evidencias/2026-10-16-luz-movimentos/"
+      "functional_test": "evidencias/2026-10-16-ordem-abas/"
     },
     "movimento-avancado-posicoes.png": {
-      "at": "2026-10-16T23:39:14.655695+00:00",
-      "source_sha256": "ec8b3e2b9bad7cdafc07cb92e98dbb5efde4aac8c6efebf3ac08d878e6a8f82a",
-      "test_copy_sha256": "9ef8d3d24c1ca6d373d64007b91e6938c83b4fec095289f35bee647771daa458",
+      "at": "2026-10-16T23:53:54.072485+00:00",
+      "source_sha256": "62335d49f235c895d1f3f328cb9b996132d4d2751837648cfbdb27a336a13fb7",
+      "test_copy_sha256": "4e486ce693ab5e76f65a968f9dc733de3d788c2d29809e6e67c4c5ec1a78da70",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
       "state": "Acender/apagar na aba Movimentos; Pan/Tilt inicial 0°/0°, feixes apagados; cinco abas visíveis",
-      "functional_test": "evidencias/2026-10-16-luz-movimentos/"
+      "functional_test": "evidencias/2026-10-16-ordem-abas/"
     },
     "movimento-avancado-efeitos.png": {
-      "at": "2026-10-16T23:39:14.657946+00:00",
-      "source_sha256": "ec8b3e2b9bad7cdafc07cb92e98dbb5efde4aac8c6efebf3ac08d878e6a8f82a",
-      "test_copy_sha256": "9ef8d3d24c1ca6d373d64007b91e6938c83b4fec095289f35bee647771daa458",
+      "at": "2026-10-16T23:53:54.074885+00:00",
+      "source_sha256": "62335d49f235c895d1f3f328cb9b996132d4d2751837648cfbdb27a336a13fb7",
+      "test_copy_sha256": "4e486ce693ab5e76f65a968f9dc733de3d788c2d29809e6e67c4c5ec1a78da70",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
       "state": "Acender/apagar na aba Movimentos; Pan/Tilt inicial 0°/0°, feixes apagados; cinco abas visíveis",
-      "functional_test": "evidencias/2026-10-16-luz-movimentos/"
+      "functional_test": "evidencias/2026-10-16-ordem-abas/"
     },
     "movimentos.png": {
-      "at": "2026-10-16T23:39:14.649748+00:00",
-      "source_sha256": "ec8b3e2b9bad7cdafc07cb92e98dbb5efde4aac8c6efebf3ac08d878e6a8f82a",
-      "test_copy_sha256": "9ef8d3d24c1ca6d373d64007b91e6938c83b4fec095289f35bee647771daa458",
+      "at": "2026-10-16T23:53:54.066630+00:00",
+      "source_sha256": "62335d49f235c895d1f3f328cb9b996132d4d2751837648cfbdb27a336a13fb7",
+      "test_copy_sha256": "4e486ce693ab5e76f65a968f9dc733de3d788c2d29809e6e67c4c5ec1a78da70",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
       "state": "Acender/apagar na aba Movimentos; Pan/Tilt inicial 0°/0°, feixes apagados; cinco abas visíveis",
-      "functional_test": "evidencias/2026-10-16-luz-movimentos/"
+      "functional_test": "evidencias/2026-10-16-ordem-abas/"
     }
   },
   "provenance_note": "Campos globais referem-se ao lote inicial. screen_updates registra a origem das imagens atualizadas posteriormente; as demais não foram recapturadas."

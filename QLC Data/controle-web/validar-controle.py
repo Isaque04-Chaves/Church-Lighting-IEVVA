@@ -31,10 +31,10 @@ for widget in tree.xpath('//q:VirtualConsole//*[@ID and @Caption]', namespaces=n
         return win is not None and (win.get('Visible') == 'False' or float(win.get('X', '0')) < 0 or float(win.get('Y', '0')) < 0)
     if any(hidden_native(node) for node in lineage):
         continue
-    page_node = next((node for node in lineage if E.QName(node).localname == 'Frame' and node.get('Caption') in {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO AVANÇADO', 'MOVIMENTOS'}), None)
+    page_node = next((node for node in lineage if E.QName(node).localname == 'Frame' and node.get('Caption') in {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO'}), None)
     if page_node is not None:
         expected_controls.setdefault(page_node.get('Caption'), []).append({'id': widget.get('ID'), 'caption': widget.get('Caption')})
-assert set(expected_controls) == {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO AVANÇADO', 'MOVIMENTOS'}, 'Falha ao identificar páginas operacionais do XML'
+assert set(expected_controls) == {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO'}, 'Falha ao identificar páginas operacionais do XML'
 args.saida.mkdir(parents=True, exist_ok=True)
 report = {'nativeControls': expected_controls, 'physicalOutput': False, 'browser': 'Chromium', 'layouts': [], 'checks': [], 'errors': []}
 url = f'http://127.0.0.1:{args.porta}/operadores.html'
@@ -54,7 +54,7 @@ with sync_playwright() as p:
             assert page.locator('.operator-par .vc-slider').count() == 1
             assert page.locator('.operator-move .vc-xypad').count() == 4
             assert page.locator('.operator-move-adjustments .vc-slider').count() == 9
-            for index, name in enumerate(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO AVANÇADO', 'MOVIMENTOS']):
+            for index, name in enumerate(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']):
                 if page.locator('#pagesSelect').is_visible():
                     page.locator('#pagesSelect').select_option(str(index))
                 else:

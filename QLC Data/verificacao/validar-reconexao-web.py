@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     report['checks'].append('Projeto antigo com as mesmas quatro páginas é rejeitado se falta controle interno')
     page.evaluate("async () => renderPages(await (await fetch('/vc.json')).json())")
     page.wait_for_function('operatorCompatible && !vcRoot.inert')
-    page.locator('.page-tab').nth(3).click()
+    page.locator('.page-tab').filter(has_text='MOVIMENTO AVANÇADO').click()
     page.wait_for_timeout(200)
     assert page.locator('.move-numbers').count() == 4
     box = page.locator('.move-numbers').first

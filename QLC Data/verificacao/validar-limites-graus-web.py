@@ -10,7 +10,7 @@ result={'physicalOutput':False,'checks':[]}
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);page=browser.new_page(viewport={'width':1680,'height':1050});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  try:
-  page.goto(f'http://127.0.0.1:{a.porta}/operadores.html');page.wait_for_function('operatorCompatible && !vcRoot.inert');page.locator('.page-tab').nth(3).click()
+  page.goto(f'http://127.0.0.1:{a.porta}/operadores.html');page.wait_for_function('operatorCompatible && !vcRoot.inert');page.locator('.page-tab').filter(has_text='MOVIMENTO AVANÇADO').click()
   forms=page.locator('.move-degree-limits');assert forms.count()==4
   for i in range(4):assert forms.nth(i).locator('input').evaluate_all('(a)=>a.map(x=>Number(x.value))')==[-90,90,-100,0]
   assert page.locator('.vc-xypad:visible').count()==4

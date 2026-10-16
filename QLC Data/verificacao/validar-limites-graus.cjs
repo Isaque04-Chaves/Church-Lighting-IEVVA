@@ -22,7 +22,7 @@ ws.onopen=async()=>{try{
  const positions=async()=>{const v=await values();return addr.map(a=>[pan(v[a]*256+v[a+1]),tilt(v[a+2]*256+v[a+3])]);};
  function near(a,b){assert(Math.abs(a-b)<.01,`${a} != ${b}`);}
  const initial=await values();for(const a of addr)assert.deepEqual(initial.slice(a,a+4),[127,0,127,0]);ok('Abertura dos quatro MOVEs em Pan 0° e Tilt 0°, CH1/CH3=127');
- ws.send('VC_PAGE|3');await sleep(300);ws.send('QLC+API|setFunctionStatus|389|1');await sleep(300);
+ ws.send('VC_PAGE|4');await sleep(300);ws.send('QLC+API|setFunctionStatus|389|1');await sleep(300);
  for(let i=0;i<4;i++){
   for(const [x,y,ep,et] of [[0,0,-90,-100],[255,255,90,0],[127,127,0,0]]){ws.send(`${pads[i]}|XYPAD|${x}|${y}`);await sleep(350);const p=await positions();near(p[i][0],ep);near(p[i][1],et);}
   ws.send(`${pads[i]}|XYPAD|80|50`);await sleep(350);const lower=(await positions())[i];ws.send(`${pads[i]}|XYPAD|100|100`);await sleep(350);const upper=(await positions())[i];assert(upper[0]>lower[0]&&upper[1]>lower[1],'Pan direto e coordenada Y do pad devem aumentar DMX; o slider vertical inverte Y no QLC');
@@ -34,6 +34,6 @@ ws.onopen=async()=>{try{
  await limits(0,[-30,45,-60,-10]);ws.send('283|XYPAD|0|0');await sleep(400);let p=await positions();near(p[0][0],-30);near(p[0][1],-60);ws.send('283|XYPAD|255|255');await sleep(400);p=await positions();near(p[0][0],45);near(p[0][1],-10);ok('Campos de limites internos aplicam faixas individuais em graus');
  await limits(0,[45,-30,-60,-10]);ws.send('283|XYPAD|0|0');await sleep(400);p=await positions();near(p[0][0],-30);near(p[0][1],-60);ok('Mínimo maior que máximo é rejeitado pelo motor');
  await limits(0,[-90,90,-100,0]);
- const before=await values();ws.send('VC_PAGE|4');for(let scene=0;scene<8;scene++){for(let move=0;move<4;move++){ws.send(`${800+scene*8+move*2}|0`);ws.send(`${801+scene*8+move*2}|100`);}await sleep(120);ws.send(`${900+scene}|255`);await sleep(850);p=await positions();const v=await values();for(let m=0;m<4;m++){near(p[m][0],-90);near(p[m][1],0);}for(let ch=0;ch<376;ch++)if(!addr.some(a=>ch>=a&&ch<a+4))assert.equal(v[ch],before[ch]);ok(`Foco ${scene+1}: respeita limites em graus e preserva demais canais`);}
+ const before=await values();ws.send('VC_PAGE|3');for(let scene=0;scene<8;scene++){for(let move=0;move<4;move++){ws.send(`${800+scene*8+move*2}|0`);ws.send(`${801+scene*8+move*2}|100`);}await sleep(120);ws.send(`${900+scene}|255`);await sleep(850);p=await positions();const v=await values();for(let m=0;m<4;m++){near(p[m][0],-90);near(p[m][1],0);}for(let ch=0;ch<376;ch++)if(!addr.some(a=>ch>=a&&ch<a+4))assert.equal(v[ch],before[ch]);ok(`Foco ${scene+1}: respeita limites em graus e preserva demais canais`);}
  report.success=true;
 }catch(e){report.success=false;report.error=e.stack;console.error(e.stack);process.exitCode=1;}finally{fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');ws.close();}};

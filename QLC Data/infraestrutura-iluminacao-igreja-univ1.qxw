@@ -19665,7 +19665,288 @@
         </Label>
       </Frame>
     </Frame>
-    <Frame ID="275" Caption="MOVIMENTO AVANÇADO">
+    <Frame ID="2100" Caption="MOVIMENTOS"><WindowState Visible="True" X="0" Y="0" Width="1540" Height="850"/><Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4279970616</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <AllowResize>False</AllowResize><ShowHeader>False</ShowHeader><ShowEnableButton>False</ShowEnableButton><Collapsed>False</Collapsed><Disabled>False</Disabled><Label ID="2101" Caption="MOVIMENTOS / CENAS E EFEITOS DOS MOVEs">
+        <WindowState Visible="True" X="16" Y="8" Width="916" Height="32"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279311398</BackgroundColor>
+          <Font>Segoe UI,18,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <Label ID="2102" Caption="Chame um foco e combine os efeitos. Configure as posicoes em MOVIMENTO AVANCADO &gt; POSICOES.">
+        <WindowState Visible="True" X="16" Y="52" Width="1508" Height="32"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279311398</BackgroundColor>
+          <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <Button ID="2103" Caption="PARAR EFEITOS">
+        <WindowState Visible="True" X="948" Y="8" Width="280" Height="40"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4287449404</BackgroundColor>
+          <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Function ID="873"/>
+        <Action>Toggle</Action>
+      </Button>
+      <Button ID="2104" Caption="BLACKOUT">
+        <WindowState Visible="True" X="1244" Y="8" Width="280" Height="40"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4285085511</BackgroundColor>
+          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Function ID="4294967295"/>
+        <Action>Blackout</Action>
+      </Button>
+      <Button ID="900" Caption="MINISTRO">
+        <WindowState Visible="True" X="16" Y="190" Width="368" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="855"/>
+        </Button>
+      <Button ID="901" Caption="IGREJA">
+        <WindowState Visible="True" X="396" Y="190" Width="368" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="856"/>
+        </Button>
+      <Button ID="902" Caption="MUSICOS">
+        <WindowState Visible="True" X="776" Y="190" Width="368" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="857"/>
+        </Button>
+      <Button ID="903" Caption="PULPITO">
+        <WindowState Visible="True" X="1156" Y="190" Width="368" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="858"/>
+        </Button>
+      <Button ID="904" Caption="CENTRO DO ALTAR">
+        <WindowState Visible="True" X="16" Y="294" Width="368" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="859"/>
+        </Button>
+      <Button ID="905" Caption="LATERAIS">
+        <WindowState Visible="True" X="396" Y="294" Width="368" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="860"/>
+        </Button>
+      <Button ID="906" Caption="TETO">
+        <WindowState Visible="True" X="776" Y="294" Width="368" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="861"/>
+        </Button>
+      <Button ID="907" Caption="FUNDO DA IGREJA">
+        <WindowState Visible="True" X="1156" Y="294" Width="368" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="862"/>
+        </Button>
+      <Label ID="2105" Caption="Acenda/apague aqui; ajuste o brilho em MOVIMENTO AVANCADO. Cenas mudam a posicao; combinacoes nao movimentam.">
+        <WindowState Visible="True" X="16" Y="772" Width="1508" Height="24"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279311398</BackgroundColor>
+          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <Label ID="2106" Caption="COMBINACOES SEM AUTOMATICO/SOM / CORES E GOBOS: POSICOES DA RODA A CONFERIR NO LOCAL">
+        <WindowState Visible="True" X="16" Y="810" Width="1508" Height="24"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279311398</BackgroundColor>
+          <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <Label ID="2150" Caption="01 / CENAS DE POSICAO">
+        <WindowState Visible="True" X="16" Y="154" Width="1508" Height="28"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279311398</BackgroundColor>
+          <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <Label ID="2151" Caption="02 / PISCA DOS QUATRO MOVEs">
+        <WindowState Visible="True" X="16" Y="396" Width="1508" Height="28"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279311398</BackgroundColor>
+          <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <Label ID="2152" Caption="03 / COMBINACOES OPTICAS DOS QUATRO MOVEs">
+        <WindowState Visible="True" X="16" Y="506" Width="1508" Height="28"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4279311398</BackgroundColor>
+          <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+      </Label>
+      <Button ID="2120" Caption="COR + GOBO">
+        <WindowState Visible="True" X="16" Y="542" Width="492" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="863"/>
+        </Button>
+      <Button ID="2121" Caption="COR + PRISMA">
+        <WindowState Visible="True" X="524" Y="542" Width="492" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4281949320</BackgroundColor>
+          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="864"/>
+        </Button>
+      <Button ID="2122" Caption="GOBO + PRISMA">
+        <WindowState Visible="True" X="1032" Y="542" Width="492" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4282868802</BackgroundColor>
+          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="865"/>
+        </Button>
+      <Button ID="2123" Caption="PRISMA GIRANDO">
+        <WindowState Visible="True" X="16" Y="654" Width="492" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4282339426</BackgroundColor>
+          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="866"/>
+        </Button>
+      <Button ID="2124" Caption="UNIFORME COM COR">
+        <WindowState Visible="True" X="524" Y="654" Width="492" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4281621880</BackgroundColor>
+          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="867"/>
+        </Button>
+      <Button ID="2125" Caption="COLORIDO + PRISMA">
+        <WindowState Visible="True" X="1032" Y="654" Width="492" Height="92"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4282027128</BackgroundColor>
+          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="868"/>
+        </Button>
+      <Button ID="2130" Caption="LUZ CONTINUA">
+        <WindowState Visible="True" X="16" Y="432" Width="368" Height="56"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280712592</BackgroundColor>
+          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="869"/>
+        </Button>
+      <Button ID="2131" Caption="PISCA LENTO">
+        <WindowState Visible="True" X="396" Y="432" Width="368" Height="56"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="870"/>
+        </Button>
+      <Button ID="2132" Caption="PISCA MEDIO">
+        <WindowState Visible="True" X="776" Y="432" Width="368" Height="56"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="871"/>
+        </Button>
+      <Button ID="2133" Caption="PISCA RAPIDO">
+        <WindowState Visible="True" X="1156" Y="432" Width="368" Height="56"/>
+        <Appearance>
+          <ForegroundColor>4293455603</ForegroundColor>
+          <BackgroundColor>4280893777</BackgroundColor>
+          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+        </Appearance>
+        <Action>Toggle</Action>
+      <Function ID="872"/>
+        </Button>
+      <Button ID="258" Caption="ACENDER MOVES">
+          <WindowState Visible="True" X="16" Y="94" Width="748" Height="48"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4283523954</BackgroundColor>
+            <Font>Segoe UI,13,-1,5,600,0,0,0,0,0</Font>
+          </Appearance>
+          <Action>Toggle</Action>
+        <Function ID="216"/>
+          </Button>
+        <Button ID="259" Caption="APAGAR MOVES">
+          <WindowState Visible="True" X="776" Y="94" Width="748" Height="48"/>
+          <Appearance>
+            <ForegroundColor>4293455603</ForegroundColor>
+            <BackgroundColor>4287449404</BackgroundColor>
+            <Font>Segoe UI,13,-1,5,600,0,0,0,0,0</Font>
+          </Appearance>
+          <Action>Toggle</Action>
+        <Function ID="217"/>
+          </Button>
+        </Frame><Frame ID="275" Caption="MOVIMENTO AVANÇADO">
       <WindowState Visible="True" X="0" Y="0" Width="1540" Height="850"/>
       <Appearance>
         <ForegroundColor>4293455603</ForegroundColor>
@@ -21856,286 +22137,5 @@
             <Channel Fixture="38">143</Channel></Level>
         </Slider>
         </Frame>
-  <Frame ID="2100" Caption="MOVIMENTOS"><WindowState Visible="True" X="0" Y="0" Width="1540" Height="850"/><Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4279970616</BackgroundColor>
-        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <AllowResize>False</AllowResize><ShowHeader>False</ShowHeader><ShowEnableButton>False</ShowEnableButton><Collapsed>False</Collapsed><Disabled>False</Disabled><Label ID="2101" Caption="MOVIMENTOS / CENAS E EFEITOS DOS MOVEs">
-        <WindowState Visible="True" X="16" Y="8" Width="916" Height="32"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4279311398</BackgroundColor>
-          <Font>Segoe UI,18,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-      </Label>
-      <Label ID="2102" Caption="Chame um foco e combine os efeitos. Configure as posicoes em MOVIMENTO AVANCADO &gt; POSICOES.">
-        <WindowState Visible="True" X="16" Y="52" Width="1508" Height="32"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4279311398</BackgroundColor>
-          <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-      </Label>
-      <Button ID="2103" Caption="PARAR EFEITOS">
-        <WindowState Visible="True" X="948" Y="8" Width="280" Height="40"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4287449404</BackgroundColor>
-          <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Function ID="873"/>
-        <Action>Toggle</Action>
-      </Button>
-      <Button ID="2104" Caption="BLACKOUT">
-        <WindowState Visible="True" X="1244" Y="8" Width="280" Height="40"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4285085511</BackgroundColor>
-          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Function ID="4294967295"/>
-        <Action>Blackout</Action>
-      </Button>
-      <Button ID="900" Caption="MINISTRO">
-        <WindowState Visible="True" X="16" Y="190" Width="368" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="855"/>
-        </Button>
-      <Button ID="901" Caption="IGREJA">
-        <WindowState Visible="True" X="396" Y="190" Width="368" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="856"/>
-        </Button>
-      <Button ID="902" Caption="MUSICOS">
-        <WindowState Visible="True" X="776" Y="190" Width="368" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="857"/>
-        </Button>
-      <Button ID="903" Caption="PULPITO">
-        <WindowState Visible="True" X="1156" Y="190" Width="368" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="858"/>
-        </Button>
-      <Button ID="904" Caption="CENTRO DO ALTAR">
-        <WindowState Visible="True" X="16" Y="294" Width="368" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="859"/>
-        </Button>
-      <Button ID="905" Caption="LATERAIS">
-        <WindowState Visible="True" X="396" Y="294" Width="368" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="860"/>
-        </Button>
-      <Button ID="906" Caption="TETO">
-        <WindowState Visible="True" X="776" Y="294" Width="368" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="861"/>
-        </Button>
-      <Button ID="907" Caption="FUNDO DA IGREJA">
-        <WindowState Visible="True" X="1156" Y="294" Width="368" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="862"/>
-        </Button>
-      <Label ID="2105" Caption="Acenda/apague aqui; ajuste o brilho em MOVIMENTO AVANCADO. Cenas mudam a posicao; combinacoes nao movimentam.">
-        <WindowState Visible="True" X="16" Y="772" Width="1508" Height="24"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4279311398</BackgroundColor>
-          <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-      </Label>
-      <Label ID="2106" Caption="COMBINACOES SEM AUTOMATICO/SOM / CORES E GOBOS: POSICOES DA RODA A CONFERIR NO LOCAL">
-        <WindowState Visible="True" X="16" Y="810" Width="1508" Height="24"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4279311398</BackgroundColor>
-          <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-      </Label>
-      <Label ID="2150" Caption="01 / CENAS DE POSICAO">
-        <WindowState Visible="True" X="16" Y="154" Width="1508" Height="28"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4279311398</BackgroundColor>
-          <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-      </Label>
-      <Label ID="2151" Caption="02 / PISCA DOS QUATRO MOVEs">
-        <WindowState Visible="True" X="16" Y="396" Width="1508" Height="28"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4279311398</BackgroundColor>
-          <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-      </Label>
-      <Label ID="2152" Caption="03 / COMBINACOES OPTICAS DOS QUATRO MOVEs">
-        <WindowState Visible="True" X="16" Y="506" Width="1508" Height="28"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4279311398</BackgroundColor>
-          <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-      </Label>
-      <Button ID="2120" Caption="COR + GOBO">
-        <WindowState Visible="True" X="16" Y="542" Width="492" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="863"/>
-        </Button>
-      <Button ID="2121" Caption="COR + PRISMA">
-        <WindowState Visible="True" X="524" Y="542" Width="492" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4281949320</BackgroundColor>
-          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="864"/>
-        </Button>
-      <Button ID="2122" Caption="GOBO + PRISMA">
-        <WindowState Visible="True" X="1032" Y="542" Width="492" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4282868802</BackgroundColor>
-          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="865"/>
-        </Button>
-      <Button ID="2123" Caption="PRISMA GIRANDO">
-        <WindowState Visible="True" X="16" Y="654" Width="492" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4282339426</BackgroundColor>
-          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="866"/>
-        </Button>
-      <Button ID="2124" Caption="UNIFORME COM COR">
-        <WindowState Visible="True" X="524" Y="654" Width="492" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4281621880</BackgroundColor>
-          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="867"/>
-        </Button>
-      <Button ID="2125" Caption="COLORIDO + PRISMA">
-        <WindowState Visible="True" X="1032" Y="654" Width="492" Height="92"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4282027128</BackgroundColor>
-          <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="868"/>
-        </Button>
-      <Button ID="2130" Caption="LUZ CONTINUA">
-        <WindowState Visible="True" X="16" Y="432" Width="368" Height="56"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280712592</BackgroundColor>
-          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="869"/>
-        </Button>
-      <Button ID="2131" Caption="PISCA LENTO">
-        <WindowState Visible="True" X="396" Y="432" Width="368" Height="56"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="870"/>
-        </Button>
-      <Button ID="2132" Caption="PISCA MEDIO">
-        <WindowState Visible="True" X="776" Y="432" Width="368" Height="56"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="871"/>
-        </Button>
-      <Button ID="2133" Caption="PISCA RAPIDO">
-        <WindowState Visible="True" X="1156" Y="432" Width="368" Height="56"/>
-        <Appearance>
-          <ForegroundColor>4293455603</ForegroundColor>
-          <BackgroundColor>4280893777</BackgroundColor>
-          <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-        </Appearance>
-        <Action>Toggle</Action>
-      <Function ID="872"/>
-        </Button>
-      <Button ID="258" Caption="ACENDER MOVES">
-          <WindowState Visible="True" X="16" Y="94" Width="748" Height="48"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4283523954</BackgroundColor>
-            <Font>Segoe UI,13,-1,5,600,0,0,0,0,0</Font>
-          </Appearance>
-          <Action>Toggle</Action>
-        <Function ID="216"/>
-          </Button>
-        <Button ID="259" Caption="APAGAR MOVES">
-          <WindowState Visible="True" X="776" Y="94" Width="748" Height="48"/>
-          <Appearance>
-            <ForegroundColor>4293455603</ForegroundColor>
-            <BackgroundColor>4287449404</BackgroundColor>
-            <Font>Segoe UI,13,-1,5,600,0,0,0,0,0</Font>
-          </Appearance>
-          <Action>Toggle</Action>
-        <Function ID="217"/>
-          </Button>
-        </Frame></VirtualConsole>
+  </VirtualConsole>
 </Workspace>

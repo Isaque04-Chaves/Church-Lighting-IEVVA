@@ -116,6 +116,6 @@ Execute sequencialmente. O primeiro modifica memórias na cópia de teste. Reabr
 node "QLC Data/verificacao/validar-movimentos.cjs" COPIA_SEM_SAIDA.qxw 18780 /CAMINHO/movimentos.json
 ```
 
-Treze verificações de focos com a aba avançada oculta, seis combinações, retomada manual, repetição, quatro opções de CH7 e parada com escopo restrito aos MOVEs. Testa preservação de todos os demais canais. Execute somente em cópia isolada, sem saída física, sem outras baterias simultâneas. As áreas de configuração atuais são EFEITOS e POSICOES; chamar focos ocorre na quinta aba MOVIMENTOS. O validador web atual percorre cinco páginas e sete resoluções (35 layouts). Relatos anteriores de três áreas/quatro abas são históricos.
+Treze verificações de focos com a aba avançada oculta, seis combinações, retomada manual, repetição, quatro opções de CH7 e parada com escopo restrito aos MOVEs. Testa preservação de todos os demais canais. Execute somente em cópia isolada, sem saída física, sem outras baterias simultâneas. As áreas de configuração atuais são EFEITOS e POSICOES; chamar focos ocorre na quarta aba MOVIMENTOS. O validador web atual percorre cinco páginas e sete resoluções (35 layouts). Relatos anteriores de três áreas/quatro abas são históricos.
 
 [Resultados atuais, gesto Tilt e prints](../wiki/evidencias/2026-10-16-movimentos/README.md).

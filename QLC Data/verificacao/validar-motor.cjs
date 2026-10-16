@@ -60,7 +60,7 @@ async function levels(){
  await start(m.stop_effects,250);await slider(43,255);await start(m.cues['LUZ BRANCA']);
  for(const group of Object.keys(m.groups))await slider(m.sliders[group],255);
  for(const fx of [...m.groups.COB,...m.groups.ESTROBOS])await slider(m.sliders[fx],255);
- ws.send('VC_PAGE|3');await sleep(200);await start(216,500);
+ ws.send('VC_PAGE|4');await sleep(200);await start(216,500);
  for(const group of ['COB','ESTROBOS']){
   for(const fx of m.groups[group]){
    const before=await frame();await slider(m.sliders[fx],0);const after=await frame();assert.equal(after[m.addresses[fx]],0);
@@ -92,7 +92,7 @@ ws.onopen=async()=>{try{
  if(mode==='--niveis'){await levels();report.success=true;return;}
  let v=await frame();for(const p of moveAddresses){assert.deepEqual(v.slice(p,p+4),[127,0,127,0]);assert(v.slice(p+4,p+14).every(x=>x===0));};
  assert.equal(v[280],0);assert.equal(v[281],0);assert.equal(v[342],0);assert.equal(v[343],0);ok('Abertura: MOVEs em Pan 0°/Tilt 0°, feixes e fumaça em zero');
- ws.send('VC_PAGE|3');await sleep(200);await start(216,800);v=await frame();for(const p of moveAddresses)assert.equal(v[p+5],255);ok('ACENDER MOVEs escreve CH6 nos quatro');
+ ws.send('VC_PAGE|4');await sleep(200);await start(216,800);v=await frame();for(const p of moveAddresses)assert.equal(v[p+5],255);ok('ACENDER MOVEs escreve CH6 nos quatro');
  for(const [id,value]of [[262,117],[263,139],[264,161],[265,183]])await slider(id,value);
  await slider(505,51);await slider(509,90);ws.send('283|XYPAD|60.5|195.25');await sleep(250);
  let baseline=await frame();
@@ -126,7 +126,7 @@ ws.onopen=async()=>{try{
  const fan=find(smoke,'VENTOINHAS'),emission=find(smoke,'EJECAO DE FUMACA');assert(fan&&emission);
  for(const value of [0,1,128,255,0]){await slider(fan.id,value);await slider(emission.id,value);v=await frame();const percent=Math.round(value/255*100);for(const p of [280,342]){assert.equal(v[p],percent>0?Math.round(40+60*percent/100):0);assert.equal(v[p+1],percent>0?Math.round(180+75*percent/100):0);}}ok('Fumaça: CH1 emissão, CH2 ventoinha, zero e três níveis nas duas máquinas');
  await slider(fan.id,150);await slider(emission.id,128);await start(m.cues['APAGAR LUZES']);v=await frame();assert.equal(v[280],0);assert.equal(v[342],0);assert(v[281]>0 && v[343]>0);ok('APAGAR CULTO interrompe emissão e preserva ventoinhas');
- await slider(fan.id,0);ws.send('VC_PAGE|3');await sleep(200);await start(217,500);v=await frame();for(const p of moveAddresses)assert.equal(v[p+5],0);ok('APAGAR MOVEs zera CH6');
+ await slider(fan.id,0);ws.send('VC_PAGE|4');await sleep(200);await start(217,500);v=await frame();for(const p of moveAddresses)assert.equal(v[p+5],0);ok('APAGAR MOVEs zera CH6');
  report.success=true;
 }catch(e){report.success=false;report.error=e.stack;console.error(e.stack);process.exitCode=1;}
 finally{fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');ws.close();udp.close();}};

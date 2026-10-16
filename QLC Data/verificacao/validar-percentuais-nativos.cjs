@@ -18,7 +18,7 @@ const addr=[200,220,240,260],pads=[283,287,291,295];const ok=s=>{report.checks.p
 async function readings(){const v=await values(),data=await read();for(let i=0;i<4;i++)for(let axis=0;axis<2;axis++){const widget=find(data,701+i*3+axis);assert.equal(widget.valueDisplay,'Percentage');assert.equal(widget.sliderMode,'Adjust');const p=addr[i]+axis*2,expected=Math.min(100,(v[p]*256+v[p+1])*100/65280);assert(Math.round(widget.value*100/255)===Math.round(expected),`MOVE ${i+1} ${axis}: leitura ${widget.value}, esperado ${expected}%`);}return v;}
 ws.onopen=async()=>{try{
 
- ws.send('VC_PAGE|3');ws.send('QLC+API|setFunctionStatus|389|1');await sleep(350);
+ ws.send('VC_PAGE|4');ws.send('QLC+API|setFunctionStatus|389|1');await sleep(350);
  for(let i=0;i<4;i++){
   for(const [x,y]of [[255,255],[0,0],[63.75,191.25],[252.45,249.9]]){ws.send(`${pads[i]}|XYPAD|${x}|${y}`);await sleep(450);await readings();}
   ok(`MOVE ${i+1}: leituras nativas após limites em graus, extremos e intermediários`);

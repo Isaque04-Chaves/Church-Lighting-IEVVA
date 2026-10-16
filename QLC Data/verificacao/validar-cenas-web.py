@@ -11,7 +11,7 @@ r={'physicalOutput':False,'browser':'Chromium','checks':[]}
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);page=browser.new_page(viewport={'width':1680,'height':1050});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  try:
-  page.goto(f'http://127.0.0.1:{a.porta}/operadores.html');page.wait_for_function('operatorCompatible && !vcRoot.inert');page.locator('.page-tab').nth(3).click()
+  page.goto(f'http://127.0.0.1:{a.porta}/operadores.html');page.wait_for_function('operatorCompatible && !vcRoot.inert');page.locator('.page-tab').filter(has_text='MOVIMENTO AVANÇADO').click()
   assert page.locator('.move-numbers').count()==4;assert page.locator('[name=panMin]').count()==0
   page.get_by_role('tab',name='EDITAR POSIÇÕES',exact=True).click();form=page.locator('.move-scene-editor');select=form.locator('select');assert select.locator('option').count()==8
   for scene in range(8):

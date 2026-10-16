@@ -19,7 +19,7 @@ const read=async()=>(await fetch(`http://127.0.0.1:${port}/vc.json`)).json(),add
 function limited(scene,move,axis){const requested=Math.round(65280*report.positions[scene*8+move*2+axis]/100),raw=requested;return axis===0?Math.max(16256,Math.min(48896,raw)):Math.max(7680,Math.min(32512,raw));}
 const ok=s=>{console.log('PASS '+s);report.checks.push(s);};
 ws.onopen=async()=>{try{
- ws.send('VC_PAGE|3');ws.send('QLC+API|setFunctionStatus|389|1');await sleep(250);
+ ws.send('VC_PAGE|4');ws.send('QLC+API|setFunctionStatus|389|1');await sleep(250);
  // Percurso sem os limites antigos.
  for(const pos of [0,255]){for(const id of pads)ws.send(`${id}|XYPAD|${pos}|${pos}`);await sleep(350);const v=await values();for(const a of addr)assert.deepEqual(v.slice(a,a+4),pos===0?[63,128,30,0]:[191,0,127,0]);}
  ok('Quatro pads respeitam os padrões Pan -90/+90 e Tilt -100/0');
@@ -30,9 +30,9 @@ ws.onopen=async()=>{try{
  }
  await sleep(350);assert.deepEqual(await values(),before);const data=await read();for(let i=0;i<64;i++)assert.equal(find(data,800+i).value,report.positions[i]);
  ok('64 valores individuais editados e lidos; editar memória não move nem acende aparelhos');
- ws.send('QLC+API|setFunctionStatus|640|1');await sleep(1600);ws.send('VC_PAGE|4');
+ ws.send('QLC+API|setFunctionStatus|640|1');await sleep(1600);ws.send('VC_PAGE|3');
  for(let scene=0;scene<8;scene++){
-  ws.send('VC_PAGE|4');ws.send(`${900+scene}|255`);await sleep(800);const v=await values();ws.send('VC_PAGE|3');const syncDeadline=Date.now()+1600;let d;do{await sleep(50);d=await read();}while(!pads.every((id,m)=>['x','y'].every((key,axis)=>Math.abs(find(d,id).position[key]-report.positions[scene*8+m*2+axis]*2.55)<.01))&&Date.now()<syncDeadline);
+  ws.send('VC_PAGE|3');ws.send(`${900+scene}|255`);await sleep(800);const v=await values();ws.send('VC_PAGE|4');const syncDeadline=Date.now()+1600;let d;do{await sleep(50);d=await read();}while(!pads.every((id,m)=>['x','y'].every((key,axis)=>Math.abs(find(d,id).position[key]-report.positions[scene*8+m*2+axis]*2.55)<.01))&&Date.now()<syncDeadline);
   for(let move=0;move<4;move++)for(let axis=0;axis<2;axis++){
    const expected=limited(scene,move,axis),p=addr[move]+axis*2;
    assert.equal(v[p]*256+v[p+1],expected,`Foco ${scene}, MOVE ${move+1}, eixo ${axis}`);
@@ -40,7 +40,7 @@ ws.onopen=async()=>{try{
    const actual=find(d,pads[move]).position[axis===0?'x':'y'];assert(Math.abs(actual-report.positions[scene*8+move*2+axis]*2.55)<.01);
   }
   for(let channel=0;channel<376;channel++)if(!addr.some(a=>channel>=a&&channel<a+4))assert.equal(v[channel],before[channel]);
-  ws.send('283|XYPAD|76.5|178.5');await sleep(250);ws.send('VC_PAGE|4');ws.send(`${900+scene}|255`);await sleep(850);const recalled=await values();
+  ws.send('283|XYPAD|76.5|178.5');await sleep(250);ws.send('VC_PAGE|3');ws.send(`${900+scene}|255`);await sleep(850);const recalled=await values();
   for(let move=0;move<4;move++)for(let axis=0;axis<2;axis++){const p=addr[move]+axis*2;assert.equal(recalled[p]*256+recalled[p+1],limited(scene,move,axis),'Repetir foco depois do manual');}
   ws.send('QLC+API|setFunctionStatus|382|1');await sleep(800);const centered=await values();for(const a of addr)assert.deepEqual(centered.slice(a,a+4),[127,0,127,0]);
   ok(`Foco ${scene+1}: quatro posições independentes; centro depois da chamada e óptica preservados`);

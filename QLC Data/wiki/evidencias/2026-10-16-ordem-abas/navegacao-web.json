@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "pages": [
+    "CULTO",
+    "PAR LED",
+    "OUTRAS LUZES",
+    "MOVIMENTOS",
+    "MOVIMENTO AVANÇADO"
+  ],
+  "checks": [
+    "Ordem das cinco abas e compatibilidade web",
+    "Movimentos abre cenas e acender/apagar",
+    "Movimento Avançado abre quatro controles de posição"
+  ],
+  "errors": []
+}

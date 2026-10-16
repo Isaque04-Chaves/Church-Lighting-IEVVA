@@ -19,7 +19,7 @@ const addr=[200,220,240,260],pads=[283,287,291,295];
 const ok=label=>{report.checks.push(label);console.log('PASS '+label);};
 ws.onopen=async()=>{try{
 
- ws.send('VC_PAGE|3');await sleep(200);await fn(389);
+ ws.send('VC_PAGE|4');await sleep(200);await fn(389);
  for(let i=0;i<4;i++){
   ws.send(`${pads[i]}|XYPAD|61.5|191.25`);await sleep(300);const v=await values();assert.deepEqual(v.slice(addr[i],addr[i]+4),[63,128,127,0]);
   await fn(378+i,500);const data=await vc();assert.deepEqual(find(data,pads[i]).position,{x:127,y:127});
