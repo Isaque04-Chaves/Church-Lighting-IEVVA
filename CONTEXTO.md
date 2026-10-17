@@ -1,3 +1,11 @@
+## Movimentos: nomes, cor preservada, Padrão e prévia — 17/10/2026
+
+- Atualizado por fast-forward ao commit do operador f11592e antes de editar. Os 64 valores dos widgets 800–863 foram preservados integralmente, assim como limites, posições dos pads salvas, fixtures e mapa de saída. Cenas 859/862 e botões 904/907 apenas renomeados: CENTRO DO ALTAR → LATERAIS CRUZADAS, FUNDO DA IGREJA → FRENTE DO ALTAR; mesmos IDs e comandos.
+- Apenas COR + GOBO e COR + PRISMA escrevem CH8. As quatro combinações restantes omitem esse canal e usam CH12 até 127, preservando cor por aparelho. UNIFORME COM COR agora UNIFORME; COLORIDO + PRISMA agora UNIFORME + PRISMA. CH13 continua zero.
+- Botão local 2103 renomeado PADRÃO, mesma função 873: zera CH7/8/9/10/12/13, preserva Pan/Tilt, dimmer, velocidade e foco, sem reset. Web e documentação acompanham.
+- Validação em cópia somente Loopback: 64 valores carregados e oito focos aplicados (nove verificações); 13 regressões de combinações/cor/Padrão/estrobo; web com 35 layouts e toque/conexão; nove grupos de auditoria estática com XSD oficial. Evidências em wiki/evidencias/2026-10-17-movimentos/. Sem aparelhos ou alteração de calibração.
+- Diagnóstico da prévia: perfil BEAM possuía faixas CH7 corretas, sem presets semânticos. Acrescentados ShutterOpen/StrobeSlowToFast/ShutterOpen em 0 / 1–250 / 251–255, sem alterar DMX. Revisado código 5.2.2 (mainview3d → FixtureUtils::shutterTimings → ShutterAnimator); rotina real testada em oito valores. Isso valida interpretação do perfil, não renderização 3D completa nem hardware. Solicitar atualizar perfil junto ao QXW e reabrir o QLC+; taxas/aparência reais exigem teste físico.
+
 ## Ordem das abas — 16/10/2026
 
 - MOVIMENTOS agora precede MOVIMENTO AVANÇADO: índices 3 e 4 (zero-based), respectivamente. Mesma ordem no painel web e nos validadores. Apenas os dois Frames raiz foram reordenados; conteúdo, funções, fixtures, perfis e configuração de saída preservados. Auditoria XSD e navegação web aprovadas em cópia somente Loopback; prints, manual e pacotes atualizados. Evidências: wiki/evidencias/2026-10-16-ordem-abas/. Commit e push autorizados.

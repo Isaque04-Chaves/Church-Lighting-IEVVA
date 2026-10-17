@@ -16,9 +16,10 @@ with sync_playwright() as pw:
   page.get_by_role('tab',name='EDITAR POSIÇÕES',exact=True).click();form=page.locator('.move-scene-editor');select=form.locator('select');assert select.locator('option').count()==8
   for scene in range(8):
    select.select_option(str(scene));assert form.locator('input').count()==8
-   for i,value in enumerate([50,50]*4):
+   for i in range(8):
+    value=int(t.xpath('//q:VirtualConsole//*[@ID=$i]/q:Level/@Value',namespaces=n,i=str(800+scene*8+i))[0])
     el=form.locator('input').nth(i);assert int(el.input_value())==value;assert el.get_attribute('data-widget-id')==str(800+scene*8+i)
-  r['checks'].append('Duas áreas de configuração e nova página MOVIMENTOS; oito focos, 64 campos vinculados, referência inicial 50%/50%, com limites em graus no roteamento')
+  r['checks'].append('Duas áreas de configuração e nova página MOVIMENTOS; oito focos, 64 campos vinculados, valores salvos no QXW preservados, com limites em graus no roteamento')
   select.select_option('6');before=page.evaluate('[283,287,291,295].map(id=>({...state.widgets[id].data.position}))');values=[0,100,10,20,33,44,55,66]
   for i,value in enumerate(values):form.locator('input').nth(i).fill(str(value))
   form.get_by_role('button',name='ATUALIZAR POSIÇÕES').click()

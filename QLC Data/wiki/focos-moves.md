@@ -10,11 +10,11 @@ Em **MOVIMENTO AVANÇADO → AJUSTES DOS MOVEs → POSICOES**, selecione o desti
 | Igreja | Área da plateia |
 | Músicos | Posições dos músicos |
 | Púlpito | Posição do púlpito |
-| Centro do altar | Centro do palco |
+| Laterais Cruzadas | Posição gravada pelo operador |
 | Laterais | Laterais do palco |
 | Teto | Área escolhida do teto |
-| Fundo da igreja | Área escolhida no fundo |
+| Frente do Altar | Posição gravada pelo operador |
 
 **Os indicadores superiores e o editor usam a mesma porcentagem.** Depois de chamar a cena, os valores devem coincidir quando a posição estiver dentro dos limites (por exemplo, Pan 67% e Tilt 10% nas duas áreas). Editar uma cena ou selecionar outro destino não move os equipamentos; os indicadores continuam mostrando a posição atual até chamar o foco. Se o valor gravado exceder os limites, a saída e o indicador ficam na borda permitida; a memória não é sobrescrita.
 
-Todos começam em Pan 50%/Tilt 50%, referência neutra de configuração, sem apontamentos estimados a partir da foto. Os [limites em graus](limites-graus.md) são aplicados também aos focos. Pan segue o padrão e o sentido do slider vertical do Tilt foi invertido; os percentuais não são ângulos. As cenas de foco liberam os grupos sincronizados e alteram somente posição, mantendo luz e efeitos. Os seis antigos slots CALIBRAR continuam vazios apenas por compatibilidade; os controles ativos são os oito focos editáveis.
+As oito posições foram calibradas pelo operador e preservadas do commit f11592e. Os [limites em graus](limites-graus.md) são aplicados também aos focos. Pan segue o padrão e o sentido do slider vertical do Tilt foi invertido; os percentuais não são ângulos. As cenas de foco liberam os grupos sincronizados e alteram somente posição, mantendo luz e efeitos. Os seis antigos slots CALIBRAR continuam vazios apenas por compatibilidade; os controles ativos são os oito focos editáveis.

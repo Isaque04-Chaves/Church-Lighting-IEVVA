@@ -101,7 +101,7 @@ with sync_playwright() as p:
                 metrics['mirroredControls'] = len(expected_controls.get(name, []))
                 assert metrics['scrollWidth'] <= width, (width, name, metrics)
                 assert metrics['minWidth'] >= 44 and metrics['minHeight'] >= 44, (width, name, metrics)
-                assert set(metrics['safety']) == {'PARAR EFEITOS', 'BLACKOUT'}
+                assert set(metrics['safety']) == ({'PADRÃO', 'BLACKOUT'} if name == 'MOVIMENTOS' else {'PARAR EFEITOS', 'BLACKOUT'})
                 assert metrics['hiddenSourceButtons'] == 0
                 if width > height and width <= 1100 and height <= 600:
                     assert metrics['headerHeight'] <= 80, (width, name, 'cabeçalho alto', metrics)
@@ -161,7 +161,7 @@ with sync_playwright() as p:
         page.evaluate('setSelectedPage(1)')
         assert page.locator('.operator-par').first.locator('input[type="range"]').input_value() == level
         report['checks'].append('Desconexão bloqueia controles e reconexão preserva o nível')
-        page.evaluate('setSelectedPage(3)')
+        page.evaluate('setSelectedPage(4)')
         pad = page.locator('.operator-move .xypad-area').first
         page.get_by_role('button', name='CONTROLE MANUAL / LIBERAR FOCOS', exact=True).tap(); page.wait_for_timeout(200)
         pad.scroll_into_view_if_needed(); rect = pad.bounding_box()

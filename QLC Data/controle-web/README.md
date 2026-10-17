@@ -36,7 +36,7 @@ A porta e o IP pertencem ao computador da mesa. Quando necessário, permita a po
 - **Posição:** digite Pan/Tilt de 0 a 100% e toque APLICAR POSIÇÃO. Não há mais limites de percurso no software; os eixos continuam invertidos.
 - **Focos:** AJUSTES DOS MOVEs tem EFEITOS, EDITAR POSIÇÕES e CENAS. Em EDITAR POSIÇÕES, escolha um dos oito focos e digite os valores individuais dos quatro MOVEs; ATUALIZAR POSIÇÕES envia os valores ao projeto aberto sem movimentar. Em CENAS, chame o foco para testar. Use **Salvar no QLC+ (Ctrl+S)** para manter após fechar; a página não salva o arquivo por conta própria.
 - **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas e ritmos não comandam os MOVEs.
-- **PARAR EFEITOS** e **BLACKOUT** permanecem no topo ao rolar. GERAL e BLACKOUT continuam globais; BLACKOUT não para motores nem emissão de fumaça. Para encerrar, use APAGAR CULTO e APAGAR MOVES.
+- **PADRÃO** em MOVIMENTOS, **PARAR EFEITOS** nas outras abas e **BLACKOUT** permanecem no topo ao rolar. GERAL e BLACKOUT continuam globais; BLACKOUT não para motores nem emissão de fumaça. Para encerrar, use APAGAR CULTO e APAGAR MOVES.
 
 Os oito focos começam na referência Pan 50%/Tilt 50%; configure no local antes de usar. Os percentuais são ajustes do software, não uma recomendação de intensidade para o culto.
 

@@ -113,7 +113,7 @@ function operatorReflow(vcData) {
     const safety = operatorContainer(safetyHost, 'operator-safety', 'Controles gerais');
     safety.dataset.pageIndex = index;
     children.filter(w => w.type === 'Label').slice(0, 2).forEach(w => header.appendChild(operatorEl(w)));
-    children.filter(w => w.caption === 'PARAR EFEITOS' || w.caption === 'BLACKOUT').forEach(w => safety.appendChild(operatorEl(w)));
+    children.filter(w => w.caption === 'PARAR EFEITOS' || w.caption === 'PADRÃO' || w.caption === 'BLACKOUT').forEach(w => safety.appendChild(operatorEl(w)));
     const effects = (parent, source) => {
       const details = document.createElement('details');
       details.className = 'operator-rhythms';

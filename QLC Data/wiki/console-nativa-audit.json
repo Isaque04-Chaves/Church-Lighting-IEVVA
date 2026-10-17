@@ -1921,7 +1921,7 @@
   "moves_status": {
     "status": "mapa oficial 14CH",
     "perfil": "BEAM 230W - oficial 14CH",
-    "pendencia": "luz contínua não identificada; CH7=1 hipótese do operador, no manual estrobo lento"
+    "pendencia": "Conferir resposta física; CH6 dimmer, CH7=0/251–255 contínua e 1–250 estrobo confirmados pelo operador."
   },
   "sincronizacao_moves": {
     "1/4": {
@@ -2554,10 +2554,10 @@
     "IGREJA": 856,
     "MUSICOS": 857,
     "PULPITO": 858,
-    "CENTRO DO ALTAR": 859,
+    "LATERAIS CRUZADAS": 859,
     "LATERAIS": 860,
     "TETO": 861,
-    "FUNDO DA IGREJA": 862
+    "FRENTE DO ALTAR": 862
   },
   "move_scene_values": {
     "MINISTRO": [
@@ -2600,7 +2600,7 @@
       830,
       831
     ],
-    "CENTRO DO ALTAR": [
+    "LATERAIS CRUZADAS": [
       832,
       833,
       834,
@@ -2630,7 +2630,7 @@
       854,
       855
     ],
-    "FUNDO DA IGREJA": [
+    "FRENTE DO ALTAR": [
       856,
       857,
       858,
@@ -2646,8 +2646,8 @@
     "COR + PRISMA": 864,
     "GOBO + PRISMA": 865,
     "PRISMA GIRANDO": 866,
-    "UNIFORME COM COR": 867,
-    "COLORIDO + PRISMA": 868
+    "UNIFORME": 867,
+    "UNIFORME + PRISMA": 868
   },
   "move_strobes": {
     "LUZ CONTINUA": 869,
@@ -2655,5 +2655,5 @@
     "PISCA MEDIO": 871,
     "PISCA RAPIDO": 872
   },
-  "move_stop_effects": 873
+  "move_default_effects": 873
 }

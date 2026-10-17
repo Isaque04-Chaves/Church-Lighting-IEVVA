@@ -1,5 +1,5 @@
 /* Posições percentuais dos pads e memórias gravadas no próprio QXW. */
-const moveSceneNames = ['MINISTRO','IGREJA','MUSICOS','PULPITO','CENTRO DO ALTAR','LATERAIS','TETO','FUNDO DA IGREJA'];
+const moveSceneNames = ['MINISTRO','IGREJA','MUSICOS','PULPITO','LATERAIS CRUZADAS','LATERAIS','TETO','FRENTE DO ALTAR'];
 function installMoveNumbers(widget, card, index) {
   const box = document.createElement('form'); box.className = 'move-numbers';
   box.setAttribute('aria-label', `Posição MOVE ${index + 1}`);
