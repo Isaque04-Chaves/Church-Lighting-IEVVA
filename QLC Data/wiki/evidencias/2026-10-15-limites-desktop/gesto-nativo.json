@@ -1,0 +1,10 @@
+{
+  "engine": "QLC+ 5.2.2",
+  "display": ":103",
+  "physicalOutput": false,
+  "widget": 600,
+  "before": 40,
+  "after": 41,
+  "gesture": "Roda do mouse (XTest) sobre PAN MIN % na página LIMITES nativa",
+  "success": true
+}

@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-15T23:45:21.933Z",
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "testSHA256": "27d535282111f43eecfaee3be1272cc5a7a42dc65e87cb3745bdad157b117b43",
+  "checks": [
+    "MOVE 1: leituras nativas em 0%, 100%, 75%/25% e 1%/2%",
+    "MOVE 1: centralização mostra 50%/50%",
+    "MOVE 2: leituras nativas em 0%, 100%, 75%/25% e 1%/2%",
+    "MOVE 2: centralização mostra 50%/50%",
+    "MOVE 3: leituras nativas em 0%, 100%, 75%/25% e 1%/2%",
+    "MOVE 3: centralização mostra 50%/50%",
+    "MOVE 4: leituras nativas em 0%, 100%, 75%/25% e 1%/2%",
+    "MOVE 4: centralização mostra 50%/50%",
+    "Grupo 638, pad 1: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 638, pad 4: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 639, pad 2: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 639, pad 3: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 640, pad 1: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 640, pad 2: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 640, pad 3: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 640, pad 4: indicadores acompanham seguidores e Tilt igual",
+    "Mexer nos oito indicadores (mínimo, máximo e zero pela API) não altera nenhum canal físico e a leitura se recupera",
+    "Leituras retomam após parar seus marcadores, sem alterar equipamentos"
+  ],
+  "success": true
+}

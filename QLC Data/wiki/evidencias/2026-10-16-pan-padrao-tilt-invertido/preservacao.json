@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "baseline": "f3c33a4",
+  "changedFunction": "643",
+  "fixtures": "todos idênticos",
+  "inputOutput": "idêntico",
+  "profiles": "sete idênticos",
+  "sceneMemories": "64 valores idênticos",
+  "padInitial": "Pan 127, Tilt 128; DMX físico 127/127 em 0°/0°"
+}

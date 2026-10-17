@@ -21,16 +21,20 @@ expected_controls = {}
 for widget in tree.xpath('//q:VirtualConsole//*[@ID and @Caption]', namespaces=ns):
     if E.QName(widget).localname not in {'Button', 'Slider', 'XYPad', 'SpeedDial'}:
         continue
+    # Indicadores nativos sem saída; a bateria de percentuais confere estas leituras.
+    adjust = widget.find('q:Adjust', ns)
+    if adjust is not None and 847 <= int(adjust.get('Function')) <= 854 and not widget.findall('.//q:Channel', ns):
+        continue
     lineage = [widget, *widget.iterancestors()]
     def hidden_native(node):
         win = node.find('q:WindowState', ns)
         return win is not None and (win.get('Visible') == 'False' or float(win.get('X', '0')) < 0 or float(win.get('Y', '0')) < 0)
     if any(hidden_native(node) for node in lineage):
         continue
-    page_node = next((node for node in lineage if E.QName(node).localname == 'Frame' and node.get('Caption') in {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO'}), None)
+    page_node = next((node for node in lineage if E.QName(node).localname == 'Frame' and node.get('Caption') in {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO'}), None)
     if page_node is not None:
         expected_controls.setdefault(page_node.get('Caption'), []).append({'id': widget.get('ID'), 'caption': widget.get('Caption')})
-assert set(expected_controls) == {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO'}, 'Falha ao identificar páginas operacionais do XML'
+assert set(expected_controls) == {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO'}, 'Falha ao identificar páginas operacionais do XML'
 args.saida.mkdir(parents=True, exist_ok=True)
 report = {'nativeControls': expected_controls, 'physicalOutput': False, 'browser': 'Chromium', 'layouts': [], 'checks': [], 'errors': []}
 url = f'http://127.0.0.1:{args.porta}/operadores.html'
@@ -50,7 +54,7 @@ with sync_playwright() as p:
             assert page.locator('.operator-par .vc-slider').count() == 1
             assert page.locator('.operator-move .vc-xypad').count() == 4
             assert page.locator('.operator-move-adjustments .vc-slider').count() == 9
-            for index, name in enumerate(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']):
+            for index, name in enumerate(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']):
                 if page.locator('#pagesSelect').is_visible():
                     page.locator('#pagesSelect').select_option(str(index))
                 else:
@@ -75,15 +79,29 @@ with sync_playwright() as p:
                     safety: [...document.querySelectorAll('.operator-safety:not([hidden]) .vc-button')].map(el => el.textContent.trim()),
                     hiddenSourceButtons: [...current.querySelectorAll('.vc-button')].filter(el => el.textContent.includes('Cor da cena') && el.checkVisibility()).length};
                 }''')
-                missing_controls = page.evaluate("""controls => controls.filter(w => {
-                  const el = document.querySelector(`[data-id="${w.id}"]`);
-                  return !el || !el.checkVisibility();
-                })""", expected_controls.get(name, []))
+                missing_controls = page.evaluate("""controls => {
+                  const missing=[];
+                  function tab(name) { document.querySelectorAll('.operator-move-tabs button').forEach(b=>{if(b.textContent===name)b.click();}); }
+                  for(const w of controls) {
+                    const id=Number(w.id);let el;
+                    if(id>=800&&id<=863) {
+                      tab('EDITAR POSIÇÕES');
+                      const select=document.querySelector('.move-scene-editor select');select.value=String(Math.floor((id-800)/8));select.dispatchEvent(new Event('change',{bubbles:true}));
+                      el=document.querySelector(`.move-scene-editor input[data-widget-id="${id}"]`);
+                    } else {
+                      // Os oito focos agora ficam em MOVIMENTOS.
+                      if(id>=502&&id<=510)tab('EFEITOS');
+                      el=document.querySelector(`[data-id="${w.id}"]`);
+                    }
+                    if(!el||!el.checkVisibility())missing.push(w);
+                  }
+                  tab('EFEITOS');return missing;
+                }""", expected_controls.get(name, []))
                 assert not missing_controls, (width, name, 'controles nativos ausentes', missing_controls)
                 metrics['mirroredControls'] = len(expected_controls.get(name, []))
                 assert metrics['scrollWidth'] <= width, (width, name, metrics)
                 assert metrics['minWidth'] >= 44 and metrics['minHeight'] >= 44, (width, name, metrics)
-                assert set(metrics['safety']) == {'PARAR EFEITOS', 'BLACKOUT'}
+                assert set(metrics['safety']) == ({'PADRÃO', 'BLACKOUT'} if name == 'MOVIMENTOS' else {'PARAR EFEITOS', 'BLACKOUT'})
                 assert metrics['hiddenSourceButtons'] == 0
                 if width > height and width <= 1100 and height <= 600:
                     assert metrics['headerHeight'] <= 80, (width, name, 'cabeçalho alto', metrics)
@@ -143,7 +161,7 @@ with sync_playwright() as p:
         page.evaluate('setSelectedPage(1)')
         assert page.locator('.operator-par').first.locator('input[type="range"]').input_value() == level
         report['checks'].append('Desconexão bloqueia controles e reconexão preserva o nível')
-        page.evaluate('setSelectedPage(3)')
+        page.evaluate('setSelectedPage(4)')
         pad = page.locator('.operator-move .xypad-area').first
         page.get_by_role('button', name='CONTROLE MANUAL / LIBERAR FOCOS', exact=True).tap(); page.wait_for_timeout(200)
         pad.scroll_into_view_if_needed(); rect = pad.bounding_box()

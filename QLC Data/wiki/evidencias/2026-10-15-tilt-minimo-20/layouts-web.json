@@ -1,0 +1,1074 @@
+{
+  "nativeControls": {
+    "CULTO": [
+      {
+        "id": "9",
+        "caption": "RECEPCAO"
+      },
+      {
+        "id": "12",
+        "caption": "LOUVOR"
+      },
+      {
+        "id": "15",
+        "caption": "PREGACAO"
+      },
+      {
+        "id": "18",
+        "caption": "ORACAO"
+      },
+      {
+        "id": "21",
+        "caption": "AVISOS"
+      },
+      {
+        "id": "24",
+        "caption": "ENCERRAMENTO"
+      },
+      {
+        "id": "27",
+        "caption": "LUZ BRANCA"
+      },
+      {
+        "id": "30",
+        "caption": "APAGAR CULTO"
+      },
+      {
+        "id": "33",
+        "caption": "PISCA LENTO"
+      },
+      {
+        "id": "34",
+        "caption": "PISCA RAPIDO"
+      },
+      {
+        "id": "35",
+        "caption": "PULSO SUAVE"
+      },
+      {
+        "id": "36",
+        "caption": "ALTERNADO"
+      },
+      {
+        "id": "37",
+        "caption": "DUPLO FLASH"
+      },
+      {
+        "id": "38",
+        "caption": "VARREDURA"
+      },
+      {
+        "id": "43",
+        "caption": "NIVEL"
+      },
+      {
+        "id": "309",
+        "caption": "FORMATURA - AZUL"
+      },
+      {
+        "id": "312",
+        "caption": "FORMATURA - VERMELHO"
+      },
+      {
+        "id": "464",
+        "caption": "CAUDA"
+      },
+      {
+        "id": "512",
+        "caption": "LUZ CONTINUA"
+      },
+      {
+        "id": "617",
+        "caption": "FADE RAPIDO / 0,8s"
+      },
+      {
+        "id": "618",
+        "caption": "FADE PADRAO / 1,6s"
+      },
+      {
+        "id": "619",
+        "caption": "FADE LENTO / 3,2s"
+      },
+      {
+        "id": "4",
+        "caption": "PARAR EFEITOS"
+      },
+      {
+        "id": "5",
+        "caption": "BLACKOUT"
+      }
+    ],
+    "PAR LED": [
+      {
+        "id": "47",
+        "caption": "PARAR EFEITOS"
+      },
+      {
+        "id": "48",
+        "caption": "BLACKOUT"
+      },
+      {
+        "id": "50",
+        "caption": "PISCA LENTO"
+      },
+      {
+        "id": "51",
+        "caption": "PISCA RAPIDO"
+      },
+      {
+        "id": "52",
+        "caption": "PULSO SUAVE"
+      },
+      {
+        "id": "53",
+        "caption": "ALTERNADO"
+      },
+      {
+        "id": "54",
+        "caption": "DUPLO FLASH"
+      },
+      {
+        "id": "55",
+        "caption": "VARREDURA"
+      },
+      {
+        "id": "58",
+        "caption": "BRANCO"
+      },
+      {
+        "id": "59",
+        "caption": "AMBAR"
+      },
+      {
+        "id": "60",
+        "caption": "AZUL"
+      },
+      {
+        "id": "61",
+        "caption": "ROXO"
+      },
+      {
+        "id": "62",
+        "caption": "VERMELHO"
+      },
+      {
+        "id": "63",
+        "caption": "VERDE"
+      },
+      {
+        "id": "64",
+        "caption": "ROSA"
+      },
+      {
+        "id": "65",
+        "caption": "APAGAR"
+      },
+      {
+        "id": "209",
+        "caption": "TODOS OS PAR"
+      },
+      {
+        "id": "465",
+        "caption": "CAUDA"
+      },
+      {
+        "id": "477",
+        "caption": "BORDA OFF"
+      },
+      {
+        "id": "478",
+        "caption": "BORDA 1"
+      },
+      {
+        "id": "479",
+        "caption": "BORDA 2"
+      },
+      {
+        "id": "480",
+        "caption": "BORDA 3"
+      },
+      {
+        "id": "481",
+        "caption": "BORDA 4"
+      },
+      {
+        "id": "482",
+        "caption": "BORDA 5"
+      },
+      {
+        "id": "483",
+        "caption": "VELOCIDADE BORDA"
+      }
+    ],
+    "OUTRAS LUZES": [
+      {
+        "id": "213",
+        "caption": "PARAR EFEITOS"
+      },
+      {
+        "id": "214",
+        "caption": "BLACKOUT"
+      },
+      {
+        "id": "218",
+        "caption": "QUENTE"
+      },
+      {
+        "id": "219",
+        "caption": "NEUTRO"
+      },
+      {
+        "id": "220",
+        "caption": "FRIO"
+      },
+      {
+        "id": "221",
+        "caption": "APAGAR"
+      },
+      {
+        "id": "223",
+        "caption": "01"
+      },
+      {
+        "id": "224",
+        "caption": "02"
+      },
+      {
+        "id": "225",
+        "caption": "03"
+      },
+      {
+        "id": "226",
+        "caption": "04"
+      },
+      {
+        "id": "228",
+        "caption": "GRUPO"
+      },
+      {
+        "id": "230",
+        "caption": "PISCA LENTO"
+      },
+      {
+        "id": "231",
+        "caption": "PISCA RAPIDO"
+      },
+      {
+        "id": "232",
+        "caption": "PULSO SUAVE"
+      },
+      {
+        "id": "233",
+        "caption": "ALTERNADO"
+      },
+      {
+        "id": "234",
+        "caption": "DUPLO FLASH"
+      },
+      {
+        "id": "235",
+        "caption": "VARREDURA"
+      },
+      {
+        "id": "466",
+        "caption": "CAUDA"
+      },
+      {
+        "id": "513",
+        "caption": "LUZ CONTINUA"
+      },
+      {
+        "id": "238",
+        "caption": "BRANCO"
+      },
+      {
+        "id": "239",
+        "caption": "AZUL"
+      },
+      {
+        "id": "240",
+        "caption": "ROXO"
+      },
+      {
+        "id": "241",
+        "caption": "APAGAR"
+      },
+      {
+        "id": "243",
+        "caption": "01"
+      },
+      {
+        "id": "244",
+        "caption": "02"
+      },
+      {
+        "id": "245",
+        "caption": "03"
+      },
+      {
+        "id": "246",
+        "caption": "04"
+      },
+      {
+        "id": "248",
+        "caption": "GRUPO"
+      },
+      {
+        "id": "250",
+        "caption": "PISCA LENTO"
+      },
+      {
+        "id": "251",
+        "caption": "PISCA RAPIDO"
+      },
+      {
+        "id": "252",
+        "caption": "PULSO SUAVE"
+      },
+      {
+        "id": "253",
+        "caption": "ALTERNADO"
+      },
+      {
+        "id": "254",
+        "caption": "DUPLO FLASH"
+      },
+      {
+        "id": "255",
+        "caption": "VARREDURA"
+      },
+      {
+        "id": "467",
+        "caption": "CAUDA"
+      },
+      {
+        "id": "514",
+        "caption": "LUZ CONTINUA"
+      },
+      {
+        "id": "524",
+        "caption": "VERMELHO"
+      },
+      {
+        "id": "525",
+        "caption": "VERDE"
+      },
+      {
+        "id": "526",
+        "caption": "ROSA"
+      },
+      {
+        "id": "527",
+        "caption": "CIANO"
+      },
+      {
+        "id": "528",
+        "caption": "TURQUESA"
+      },
+      {
+        "id": "529",
+        "caption": "LAVANDA"
+      },
+      {
+        "id": "530",
+        "caption": "AMARELO"
+      },
+      {
+        "id": "531",
+        "caption": "AMBAR"
+      },
+      {
+        "id": "471",
+        "caption": "VENTOINHAS"
+      },
+      {
+        "id": "473",
+        "caption": "EJECAO DE FUMACA"
+      },
+      {
+        "id": "475",
+        "caption": "PARAR FUMACA"
+      }
+    ],
+    "MOVIMENTO": [
+      {
+        "id": "278",
+        "caption": "PARAR EFEITOS"
+      },
+      {
+        "id": "279",
+        "caption": "BLACKOUT"
+      },
+      {
+        "id": "283",
+        "caption": "PAN / TILT"
+      },
+      {
+        "id": "262",
+        "caption": "BRILHO"
+      },
+      {
+        "id": "284",
+        "caption": "CENTRALIZAR 01"
+      },
+      {
+        "id": "287",
+        "caption": "PAN / TILT"
+      },
+      {
+        "id": "263",
+        "caption": "BRILHO"
+      },
+      {
+        "id": "288",
+        "caption": "CENTRALIZAR 02"
+      },
+      {
+        "id": "291",
+        "caption": "PAN / TILT"
+      },
+      {
+        "id": "264",
+        "caption": "BRILHO"
+      },
+      {
+        "id": "292",
+        "caption": "CENTRALIZAR 03"
+      },
+      {
+        "id": "295",
+        "caption": "PAN / TILT"
+      },
+      {
+        "id": "265",
+        "caption": "BRILHO"
+      },
+      {
+        "id": "296",
+        "caption": "CENTRALIZAR 04"
+      },
+      {
+        "id": "297",
+        "caption": "CENTRALIZAR OS QUATRO"
+      },
+      {
+        "id": "298",
+        "caption": "CONTROLE MANUAL / LIBERAR FOCOS"
+      },
+      {
+        "id": "502",
+        "caption": "VELOCIDADE"
+      },
+      {
+        "id": "503",
+        "caption": "BRILHO / TODOS"
+      },
+      {
+        "id": "504",
+        "caption": "ESTROBO"
+      },
+      {
+        "id": "505",
+        "caption": "CORES"
+      },
+      {
+        "id": "506",
+        "caption": "GOBOS"
+      },
+      {
+        "id": "507",
+        "caption": "PRISMA"
+      },
+      {
+        "id": "508",
+        "caption": "FOCO"
+      },
+      {
+        "id": "509",
+        "caption": "UNIFORME"
+      },
+      {
+        "id": "510",
+        "caption": "AUTO / SOM"
+      },
+      {
+        "id": "600",
+        "caption": "PAN MIN (%)"
+      },
+      {
+        "id": "601",
+        "caption": "PAN MAX (%)"
+      },
+      {
+        "id": "602",
+        "caption": "TILT MIN (%)"
+      },
+      {
+        "id": "603",
+        "caption": "TILT MAX (%)"
+      },
+      {
+        "id": "604",
+        "caption": "PAN MIN (%)"
+      },
+      {
+        "id": "605",
+        "caption": "PAN MAX (%)"
+      },
+      {
+        "id": "606",
+        "caption": "TILT MIN (%)"
+      },
+      {
+        "id": "607",
+        "caption": "TILT MAX (%)"
+      },
+      {
+        "id": "608",
+        "caption": "PAN MIN (%)"
+      },
+      {
+        "id": "609",
+        "caption": "PAN MAX (%)"
+      },
+      {
+        "id": "610",
+        "caption": "TILT MIN (%)"
+      },
+      {
+        "id": "611",
+        "caption": "TILT MAX (%)"
+      },
+      {
+        "id": "612",
+        "caption": "PAN MIN (%)"
+      },
+      {
+        "id": "613",
+        "caption": "PAN MAX (%)"
+      },
+      {
+        "id": "614",
+        "caption": "TILT MIN (%)"
+      },
+      {
+        "id": "615",
+        "caption": "TILT MAX (%)"
+      },
+      {
+        "id": "517",
+        "caption": "1/4 / ESPELHO"
+      },
+      {
+        "id": "518",
+        "caption": "2/3 / ESPELHO"
+      },
+      {
+        "id": "519",
+        "caption": "A 1/2 x B 3/4"
+      },
+      {
+        "id": "522",
+        "caption": "INDEPENDENTES"
+      },
+      {
+        "id": "258",
+        "caption": "ACENDER MOVES"
+      },
+      {
+        "id": "259",
+        "caption": "APAGAR MOVES"
+      }
+    ]
+  },
+  "physicalOutput": false,
+  "browser": "Chromium",
+  "layouts": [
+    {
+      "width": 360,
+      "height": 800,
+      "page": "CULTO",
+      "scrollWidth": 360,
+      "headerHeight": 89,
+      "firstSceneY": 192.1875,
+      "fadeRows": 1,
+      "minWidth": 110.65625,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 24
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "page": "PAR LED",
+      "scrollWidth": 360,
+      "headerHeight": 89,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 163,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 25
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 360,
+      "headerHeight": 89,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 163,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "page": "MOVIMENTO",
+      "scrollWidth": 360,
+      "headerHeight": 89,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 162,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "CULTO",
+      "scrollWidth": 390,
+      "headerHeight": 89,
+      "firstSceneY": 297.1875,
+      "fadeRows": 1,
+      "minWidth": 120.65625,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 24
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "PAR LED",
+      "scrollWidth": 390,
+      "headerHeight": 89,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 178,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 25
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 390,
+      "headerHeight": 89,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 178,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "MOVIMENTO",
+      "scrollWidth": 390,
+      "headerHeight": 89,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 177,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "page": "CULTO",
+      "scrollWidth": 667,
+      "headerHeight": 53,
+      "firstSceneY": -171,
+      "fadeRows": 1,
+      "minWidth": 213,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 24
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "page": "PAR LED",
+      "scrollWidth": 667,
+      "headerHeight": 53,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 316.5,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 25
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 667,
+      "headerHeight": 53,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 316.5,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "page": "MOVIMENTO",
+      "scrollWidth": 667,
+      "headerHeight": 53,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 312.5,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "page": "CULTO",
+      "scrollWidth": 844,
+      "headerHeight": 53,
+      "firstSceneY": 144,
+      "fadeRows": 1,
+      "minWidth": 130.328125,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 24
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "page": "PAR LED",
+      "scrollWidth": 844,
+      "headerHeight": 53,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 130.328125,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 25
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 844,
+      "headerHeight": 53,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 405,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "page": "MOVIMENTO",
+      "scrollWidth": 844,
+      "headerHeight": 53,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 401,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 932,
+      "height": 430,
+      "page": "CULTO",
+      "scrollWidth": 932,
+      "headerHeight": 53,
+      "firstSceneY": 144,
+      "fadeRows": 1,
+      "minWidth": 145,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 24
+    },
+    {
+      "width": 932,
+      "height": 430,
+      "page": "PAR LED",
+      "scrollWidth": 932,
+      "headerHeight": 53,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 145,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 25
+    },
+    {
+      "width": 932,
+      "height": 430,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 932,
+      "headerHeight": 53,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 449,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 932,
+      "height": 430,
+      "page": "MOVIMENTO",
+      "scrollWidth": 932,
+      "headerHeight": 53,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 445,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "CULTO",
+      "scrollWidth": 768,
+      "headerHeight": 141,
+      "firstSceneY": 269.59375,
+      "fadeRows": 1,
+      "minWidth": 117.65625,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 24
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "PAR LED",
+      "scrollWidth": 768,
+      "headerHeight": 141,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 117.65625,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 25
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 768,
+      "headerHeight": 141,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 367,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "MOVIMENTO",
+      "scrollWidth": 768,
+      "headerHeight": 141,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 363,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "CULTO",
+      "scrollWidth": 1920,
+      "headerHeight": 77,
+      "firstSceneY": 266.1875,
+      "fadeRows": 1,
+      "minWidth": 306.328125,
+      "minHeight": 48,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 24
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "PAR LED",
+      "scrollWidth": 1920,
+      "headerHeight": 77,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 306.328125,
+      "minHeight": 44,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 25
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "OUTRAS LUZES",
+      "scrollWidth": 1920,
+      "headerHeight": 77,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 449,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "MOVIMENTO",
+      "scrollWidth": 1920,
+      "headerHeight": 77,
+      "firstSceneY": null,
+      "fadeRows": 0,
+      "minWidth": 437.5,
+      "minHeight": 52,
+      "safety": [
+        "PARAR EFEITOS",
+        "BLACKOUT"
+      ],
+      "hiddenSourceButtons": 0,
+      "mirroredControls": 47
+    }
+  ],
+  "checks": [
+    "Toque real em cena, cor do grupo PAR e fader; comandos enviados aos widgets existentes",
+    "Desconexão bloqueia controles e reconexão preserva o nível",
+    "Toque na barra de ajustes dos quatro MOVEs envia valor DMX ao widget nativo",
+    "Pad responde ao toque; focos CALIBRAR permanecem bloqueados",
+    "Toque nas duas barras de fumaça; PARAR zera ejeção e preserva ventoinhas",
+    "BLACKOUT ativa/libera; PARAR EFEITOS e APAGAR CULTO enviam comandos"
+  ],
+  "errors": [],
+  "success": true
+}

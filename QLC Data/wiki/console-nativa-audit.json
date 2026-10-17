@@ -1,6 +1,6 @@
 {
-  "functions": 855,
-  "widgets": 233,
+  "functions": 874,
+  "widgets": 411,
   "sources": {
     "0": [
       0,
@@ -1710,7 +1710,8 @@
     "CULTO": 1,
     "PAR LED": 44,
     "OUTRAS LUZES": 210,
-    "MOVIMENTO": 275
+    "MOVIMENTOS": 2100,
+    "MOVIMENTO AVANÇADO": 275
   },
   "pads": {
     "10": 283,
@@ -1920,7 +1921,7 @@
   "moves_status": {
     "status": "mapa oficial 14CH",
     "perfil": "BEAM 230W - oficial 14CH",
-    "pendencia": "luz contínua não identificada; CH7=1 hipótese do operador, no manual estrobo lento"
+    "pendencia": "Conferir resposta física; CH6 dimmer, CH7=0/251–255 contínua e 1–250 estrobo confirmados pelo operador."
   },
   "sincronizacao_moves": {
     "1/4": {
@@ -2547,5 +2548,112 @@
       "pan": 710,
       "tilt": 711
     }
-  }
+  },
+  "move_scenes": {
+    "MINISTRO": 855,
+    "IGREJA": 856,
+    "MUSICOS": 857,
+    "PULPITO": 858,
+    "LATERAIS CRUZADAS": 859,
+    "LATERAIS": 860,
+    "TETO": 861,
+    "FRENTE DO ALTAR": 862
+  },
+  "move_scene_values": {
+    "MINISTRO": [
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807
+    ],
+    "IGREJA": [
+      808,
+      809,
+      810,
+      811,
+      812,
+      813,
+      814,
+      815
+    ],
+    "MUSICOS": [
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823
+    ],
+    "PULPITO": [
+      824,
+      825,
+      826,
+      827,
+      828,
+      829,
+      830,
+      831
+    ],
+    "LATERAIS CRUZADAS": [
+      832,
+      833,
+      834,
+      835,
+      836,
+      837,
+      838,
+      839
+    ],
+    "LATERAIS": [
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847
+    ],
+    "TETO": [
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855
+    ],
+    "FRENTE DO ALTAR": [
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863
+    ]
+  },
+  "move_combinations": {
+    "COR + GOBO": 863,
+    "COR + PRISMA": 864,
+    "GOBO + PRISMA": 865,
+    "PRISMA GIRANDO": 866,
+    "UNIFORME": 867,
+    "UNIFORME + PRISMA": 868
+  },
+  "move_strobes": {
+    "LUZ CONTINUA": 869,
+    "PISCA LENTO": 870,
+    "PISCA MEDIO": 871,
+    "PISCA RAPIDO": 872
+  },
+  "move_default_effects": 873
 }

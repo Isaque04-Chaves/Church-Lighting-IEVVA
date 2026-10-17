@@ -1,0 +1,98 @@
+[
+  {
+    "move": 1,
+    "before": [
+      127,
+      0,
+      55,
+      0
+    ],
+    "after": [
+      127,
+      0,
+      98,
+      224
+    ],
+    "gesture": "slider vertical para cima",
+    "pixelFrom": [
+      246,
+      296
+    ],
+    "pixelTo": [
+      246,
+      266
+    ]
+  },
+  {
+    "move": 2,
+    "before": [
+      127,
+      0,
+      55,
+      0
+    ],
+    "after": [
+      127,
+      0,
+      98,
+      224
+    ],
+    "gesture": "slider vertical para cima",
+    "pixelFrom": [
+      592,
+      296
+    ],
+    "pixelTo": [
+      592,
+      266
+    ]
+  },
+  {
+    "move": 3,
+    "before": [
+      127,
+      0,
+      55,
+      0
+    ],
+    "after": [
+      127,
+      0,
+      98,
+      224
+    ],
+    "gesture": "slider vertical para cima",
+    "pixelFrom": [
+      938,
+      296
+    ],
+    "pixelTo": [
+      938,
+      266
+    ]
+  },
+  {
+    "move": 4,
+    "before": [
+      127,
+      0,
+      55,
+      0
+    ],
+    "after": [
+      127,
+      0,
+      98,
+      224
+    ],
+    "gesture": "slider vertical para cima",
+    "pixelFrom": [
+      1284,
+      296
+    ],
+    "pixelTo": [
+      1284,
+      266
+    ]
+  }
+]

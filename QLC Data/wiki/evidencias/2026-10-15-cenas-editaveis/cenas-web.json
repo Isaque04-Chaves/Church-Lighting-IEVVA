@@ -1,0 +1,10 @@
+{
+  "physicalOutput": false,
+  "browser": "Chromium",
+  "checks": [
+    "Três áreas; oito focos, 64 campos vinculados, referência inicial 50%/40% e sem limites antigos",
+    "Edição do Teto atualiza as oito memórias sem mover; informa salvar no QLC+",
+    "Botão TETO chama quatro posições individuais editadas, inclusive extremos 0%/100%"
+  ],
+  "success": true
+}

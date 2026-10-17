@@ -4,6 +4,11 @@
 const nativeRenderPages = renderPages;
 const nativeSetStatus = setStatus;
 const nativeSelectPage = setSelectedPage;
+const nativeApplyFramePage = applyFramePage;
+// Os limites nativos ficam na segunda página; a web usa os campos de cada pad.
+applyFramePage = function (id, pageIndex) {
+  nativeApplyFramePage(id, Number(id) === 500 ? 0 : pageIndex);
+};
 let operatorCompatible = false;
 const operatorRhythmsOpen = new Map();
 const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNADO', 'DUPLO FLASH', 'VARREDURA', 'CAUDA', 'LUZ CONTINUA'];
@@ -69,11 +74,13 @@ function operatorReflow(vcData) {
     collect(widget);
   });
   (vcData.pages || []).forEach(collect);
-  const numericControls = [283, 287, 291, 295].every(id => widgets.get(id)?.type === 'XY Pad') &&
-    Array.from({length: 16}, (_, i) => 600 + i).every(id => widgets.get(id)?.type === 'Slider');
+  const degreeControls = Array.from({length:33},(_,i)=>2004+i).every(id=>widgets.get(id)?.rangeHigh===255);
+  const numericControls = degreeControls && [283,287,291,295].every(id=>widgets.get(id)?.type==='XY Pad') &&
+    Array.from({length:64},(_,i)=>800+i).every(id=>widgets.get(id)?.rangeHigh===100) &&
+    Array.from({length:8},(_,i)=>900+i).every((id,i)=>widgets.get(id)?.functionId===855+i);
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   operatorCompatible = vcData.app?.version === '5.2.2' &&
-    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTO']) &&
+    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
     numericControls && manualControls;
   if (!operatorCompatible) {
     vcRoot.inert = true;
@@ -108,7 +115,7 @@ function operatorReflow(vcData) {
     const safety = operatorContainer(safetyHost, 'operator-safety', 'Controles gerais');
     safety.dataset.pageIndex = index;
     children.filter(w => w.type === 'Label').slice(0, 2).forEach(w => header.appendChild(operatorEl(w)));
-    children.filter(w => w.caption === 'PARAR EFEITOS' || w.caption === 'BLACKOUT').forEach(w => safety.appendChild(operatorEl(w)));
+    children.filter(w => w.caption === 'PARAR EFEITOS' || w.caption === 'PADRÃO' || w.caption === 'BLACKOUT').forEach(w => safety.appendChild(operatorEl(w)));
     const effects = (parent, source) => {
       const details = document.createElement('details');
       details.className = 'operator-rhythms';
@@ -150,7 +157,7 @@ function operatorReflow(vcData) {
         if (w.caption === 'FUMACA') { panel.classList.add('operator-smoke'); w.children.filter(c => c.caption.startsWith('BASE EMISSAO')).forEach(c => operatorEl(c)?.remove()); }
         if (w.caption !== 'FUMACA') effects(panel.querySelector(':scope > .vc-frame-content'), operatorSort(w.children));
       });
-    } else if (page.caption === 'MOVIMENTO') {
+    } else if (page.caption === 'MOVIMENTO AVANÇADO') {
       const moves = operatorContainer(pageEl, 'operator-moves', 'Direção dos moves');
       children.filter(w => w.type === 'Frame' && w.caption.startsWith('MOVE ')).forEach((w, i) => {
         const card = operatorFrame(w, 'operator-move'); moves.appendChild(card);
@@ -161,40 +168,51 @@ function operatorReflow(vcData) {
           output.classList.add('operator-position-readout');
           output.inert = true;
         }
-        const pad = w.children.find(child => (child.type === 'XY Pad' || child.type === 'XYPad'));
-        if (pad) {
-          installMoveNumbers(pad, card, i);
-          const numbers = card.querySelector('.move-numbers');
-          if (numbers) {
-            const details = document.createElement('details');
-            details.className = 'operator-precision';
-            details.open = window.matchMedia('(min-width: 1101px)').matches;
-            const summary = document.createElement('summary');
-            summary.textContent = 'Posição e limites';
-            details.append(summary, numbers);
-            card.appendChild(details);
-          }
-        }
+        const viewport = w.children.find(child => child.id === 2000 + i);
+        const pad = (viewport?.children || w.children).find(child => (child.type === 'XY Pad' || child.type === 'XYPad'));
+        if (viewport && pad) operatorEl(viewport).replaceWith(operatorEl(pad));
+        if (pad) { installMoveNumbers(pad, card, i); installMoveDegreeLimits(card, i); }
+
         const home = children.find(c => c.caption === `CENTRALIZAR ${String(i + 1).padStart(2, '0')}`);
         if (home) card.appendChild(operatorEl(home));
       });
+      for (let id=2004;id<=2036;id++) { const bank=operatorEl({id}); if(bank) bank.hidden=true; }
       const actions = operatorContainer(pageEl, 'operator-move-actions');
-      children.filter(w => w.caption === 'CENTRALIZAR OS QUATRO' || w.caption.startsWith('CONTROLE MANUAL') || w.caption === 'ACENDER MOVES' || w.caption === 'APAGAR MOVES').forEach(w => actions.appendChild(operatorEl(w)));
+      children.filter(w => w.caption === 'CENTRALIZAR OS QUATRO' || w.caption.startsWith('CONTROLE MANUAL')).forEach(w => actions.appendChild(operatorEl(w)));
       const sync = children.find(w => w.caption === 'SINCRONIZAR MOVES');
       if (sync) { const el = operatorFrame(sync, 'operator-panel'); el.classList.add('operator-move-sync'); pageEl.appendChild(el); }
       const adjustments = children.find(w => w.caption === 'AJUSTES DOS MOVES');
-      if (adjustments) { const el = operatorFrame(adjustments, 'operator-panel'); el.classList.add('operator-move-adjustments'); pageEl.appendChild(el); }
+      if (adjustments) {
+        const el = operatorFrame(adjustments, 'operator-panel');
+        el.classList.add('operator-move-adjustments');
+        installMoveSceneEditor(adjustments, el);
+        pageEl.appendChild(el);
+      }
       const focus = children.find(w => w.caption === 'FOCOS - CALIBRAR');
       if (focus) {
         const el = operatorFrame(focus, 'operator-focus');
         el.inert = true;
         pageEl.appendChild(el);
       }
+    } else if (page.caption === 'MOVIMENTOS') {
+      for (const [title,ids,classes] of [
+        ['Luz dos quatro MOVEs',[258,259],'operator-move-actions'],
+        ['Cenas de posição',[900,901,902,903,904,905,906,907],'operator-scene-window operator-move-scene-buttons'],
+        ['Pisca dos quatro MOVEs',[2130,2131,2132,2133],'operator-move-strobes'],
+        ['Combinações ópticas',[2120,2121,2122,2123,2124,2125],'operator-move-combinations']
+      ]) {
+        const titleEl=document.createElement('h2');titleEl.textContent=title;pageEl.appendChild(titleEl);
+        const grid=operatorContainer(pageEl,classes,title);
+        children.filter(w=>ids.includes(w.id)).sort((a,b)=>a.id-b.id).forEach(w=>{
+          const el=operatorEl(w);grid.appendChild(el);
+          el.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();if(operatorConnected()&&!vcRoot.inert)state.socket.send(`QLC+API|setFunctionStatus|${w.functionId}|1`);},true);
+        });
+      }
     }
     // These buttons exist only to preserve SoloFrame exclusivity; never expose them.
     pageEl.querySelectorAll('.vc-widget').forEach(el => {
       const w = state.widgets[el.dataset.id]?.data;
-      if (w && (w.geometry.x < 0 || w.geometry.y < 0)) el.hidden = true;
+      if (w && (w.geometry.x < 0 || w.geometry.y < 0) && ![283,287,291,295].includes(w.id)) el.hidden = true;
     });
     // Hide decorative copy that does not participate in the new layout.
     [...pageEl.children].filter(el => el.classList.contains('vc-widget')).forEach(el => {

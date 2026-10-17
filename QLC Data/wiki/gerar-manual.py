@@ -15,13 +15,13 @@ WIKI = Path(__file__).resolve().parent
 SAIDA = WIKI / 'impressao'
 CAPITULOS = [
     '01-preparacao.md', '05-operacao-culto.md', '02-operacao.md',
-    '12-outras-luzes.md', '09-ritmos-focos.md', '11-console-nativa.md',
+    '12-outras-luzes.md', '09-ritmos-focos.md', '14-movimentos.md', '11-console-nativa.md',
 ]
 
 CSS = '''
 @page {
  size: A4; margin: 17mm 16mm 19mm;
- @bottom-left { content: "IEVVA · Iluminação · Revisão de 14/10/2026";
+ @bottom-left { content: "IEVVA · Iluminação · Revisão de 16/10/2026";
   font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }
  @bottom-right { content: counter(page) " / " counter(pages);
   font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }
@@ -51,8 +51,8 @@ code { font: 9pt/1.4 "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
 .quick { font-size: 9.5pt; line-height: 1.28; }
 .quick h1 { font-size: 21pt; margin-bottom: 4mm; }
 .quick h2 { font-size: 11.5pt; margin: 4mm 0 2mm; }
-.quick table { font-size: 9pt; margin: 2mm 0 3mm; }
-.quick td, .quick th { padding: 1.3mm 2mm; }
+.quick table { font-size: 8.5pt; margin: 2mm 0 3mm; }
+.quick td, .quick th { padding: 0.9mm 1.8mm; }
 @media print {
  body { max-width: none; margin: 0; padding: 0; }
  .chapter { break-before: page; }

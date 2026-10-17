@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "baseline": "16e4867",
+  "changes": [
+    "643: somente fórmula dos indicadores",
+    "oito legendas PAN (%) / TILT (%)"
+  ],
+  "preserved": "Todo o restante do XML, incluindo memórias, canais físicos, perfis associados, cenas, USB e monitor"
+}

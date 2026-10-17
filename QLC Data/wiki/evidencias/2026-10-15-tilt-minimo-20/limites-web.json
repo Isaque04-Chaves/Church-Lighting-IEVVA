@@ -1,0 +1,14 @@
+{
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "browser": "Chromium",
+  "testSHA256": "b450f3b38f67ead1cd5b06b72a002e7d768ee9508b7e1c6279cd4c2bea0b2057",
+  "checks": [
+    "Quatro formulários iniciam com Pan 40–60% e Tilt 20–50%",
+    "Alteração no controle nativo aparece no campo e na janela do pad web",
+    "APLICAR da web atualiza os quatro controles percentuais nativos",
+    "Alça do pad web altera o mesmo limite nativo, sem deixar janela antiga restringindo a mesa",
+    "Abrir a web com LIMITES selecionado na mesa preserva a página desktop e exibe os nove efeitos web"
+  ],
+  "success": true
+}

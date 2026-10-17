@@ -1,18 +1,18 @@
-# MOVIMENTO — controles manuais dos MOVEs
+# MOVIMENTO AVANÇADO — configuração dos MOVEs
 
 [Guia dos operadores](../README.md)
 
-![Tela MOVIMENTO da Virtual Console](imagens/console/movimento.png)
+![Tela MOVIMENTO AVANÇADO da Virtual Console](imagens/console/movimento.png)
 
-1. **ACENDER MOVES** liga os quatro e atualiza as barras. **BRILHO**, ao lado de cada pad, ajusta um aparelho; **BRILHO / TODOS** ajusta o conjunto. **APAGAR MOVES** apaga somente os quatro e mantém suas posições.
-2. **CONTROLE MANUAL** libera os pads. Os dois eixos estão invertidos: aumentar o joystick reduz o valor DMX. Na abertura, todos os canais dos MOVEs ficam em zero.
-3. **CENTRALIZAR** leva o próprio joystick ao meio, sem reset ou calibração do palco.
-4. **1/4** e **2/3** espelham somente Pan e mantêm Tilt igual. Em **A 1/2 × B 3/4**, cada par se move junto, com Pan espelhado entre A/B e Tilt igual nos quatro. Cada modo centraliza primeiro; qualquer pad participante comanda. **INDEPENDENTES** libera.
-5. Os nove ajustes CH5–13 incluem brilho CH6, estrobo CH7 e roda de cores CH8. O slider de cores foi mantido; ainda faltam os valores individuais da roda. CH14 reset não tem controle.
-6. Pelo navegador, digite posição e limites Pan/Tilt de **0 a 100%**, depois APLICAR.
+1. **ACENDER / APAGAR MOVES** ficam em **MOVIMENTOS**. Aqui, as barras de **BRILHO** ajustam a intensidade. A barra **BRILHO / 4 MOVEs**, à direita, permanece disponível em todas as áreas. As cenas de foco alteram somente a posição.
+2. **CONTROLE MANUAL** libera os pads. Os pads respeitam limites angulares por MOVE: **Pan −90° a +90° e Tilt −100° a 0°**, por padrão. Digite novos limites no [painel local em graus](limites-graus.md). Pan está no padrão. No slider vertical do Tilt, subir reduz o DMX e descer aumenta, até os limites.
+3. **CENTRALIZAR** leva os dois eixos a 0° (CH1/CH3=127), respeitando os limites configurados, sem reset. Nos sincronismos, somente Pan é espelhado; Tilt permanece igual. Qualquer pad participante comanda.
+4. Em **AJUSTES DOS MOVEs → EFEITOS**, ajuste velocidade, estrobo, cores, gobos, prisma, foco, uniforme e automático. Reset não tem controle.
+5. Em **POSICOES**, selecione um foco e ajuste **PAN (%) / TILT (%)** de cada MOVE. Editar esses controles não movimenta os aparelhos. No navegador, os mesmos valores podem ser digitados em EDITAR POSIÇÕES; toque ATUALIZAR POSIÇÕES.
+6. Na aba **MOVIMENTOS**, chame **Ministro, Igreja, Músicos, Púlpito, Laterais Cruzadas, Laterais, Teto ou Frente do Altar** para testar. A chamada libera o sincronismo e aplica as quatro posições individuais. Depois de ajustar, use **Salvar no QLC+ (Ctrl+S)**. Fechar sem salvar perde as alterações.
 
-**PAN ENVIADO / TILT ENVIADO**: leitura de **0–100%** abaixo dos pads, inclusive dos seguidores. Centralizar mostra 50%/50%. Não são ângulos físicos.
+As posições calibradas pelo operador estão gravadas no projeto e foram preservadas. A abertura continua em 0°/0°. Na abertura, os feixes ficam apagados e nenhuma cena é chamada automaticamente.
 
-**Cenas e ritmos de culto não comandam os MOVEs.** GERAL e BLACKOUT são controles globais de intensidade. Instale o pacote completo com os sete perfis junto do QXW; os controles internos usam Loopback.
+**PAN (%) / TILT (%)** usam a mesma referência dos pads e dos campos de edição das cenas. Ao chamar um foco, os indicadores mostram os percentuais aplicados para cada MOVE, após os limites; os percentuais acompanham as coordenadas do pad. Não medem ângulos reais. As cenas e ritmos de culto continuam separados dos focos. [Ficha dos focos](focos-moves.md).
 
-**Focos:** pendentes de medição. [Mapas oficiais](canais-oficiais.md) · [Ficha de focos](focos-moves.md).
+[Chamar os oito focos, usar pisca e combinações em MOVIMENTOS](14-movimentos.md). Os ajustes ópticos com indicação MANUAL mostram o último ajuste feito naquela barra; movê-la assume o respectivo canal. Uma combinação pode aplicar outros valores sem deslocar essas barras.

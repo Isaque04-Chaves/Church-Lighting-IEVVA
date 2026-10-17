@@ -17,21 +17,56 @@
   "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
     "culto.png": "88876a4d512b1c825521574efca67a26d97f53e3c3eef22fceb5f0f37b403976",
-    "movimento.png": "f8e320699a85d94008e23d9b94f5f19814386c98c61d50e38d8929ba2543d871",
+    "movimento.png": "ff6b8d73d4c24a2512c41922f4ff3cfa2d720513e5774b68fb952c1ed7b206ad",
     "outras-luzes.png": "63ac8ce8c7f49004c098c24140383f246598239e1a1baa24a25ac7133af0dd01",
-    "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609"
+    "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609",
+    "movimento-avancado-posicoes.png": "54f3d146e323a0480926ea603b3af96d75299f6a1b93df74d7c1edc811f0127e",
+    "movimento-avancado-efeitos.png": "1b1b5c45cf720ba60a0c0763855d8d16557911868279406905ab0ea80184ae75",
+    "movimentos.png": "c222855a8d5fcd20d6e64af2195adf36ced248e49b20870957fc61e724d379cc"
   },
   "image_processing": "captura direta da janela, sem redesenho/anotações",
   "at": "2026-10-15T01:52:56.719850+00:00",
   "functional_test": "evidencias/2026-10-14-diagnostico-moves/ — 25 verificações de independência, 16 layouts e 8 ações de luz na web",
   "screen_updates": {
     "movimento.png": {
-      "at": "2026-10-15T20:17:37.071483+00:00",
-      "source_sha256": "257548597ccaefb8dc6c9058e13bc302cd29a2e53edafe70e78176d47b6f607d",
-      "test_copy_sha256": "0b790313c3e911eae6344fcd63b6f8b20d071945804f7602c94f5c7ec7bb9943",
+      "at": "2026-10-17T14:12:06.260822+00:00",
+      "source_sha256": "c1507c2b41371e975df663265a5ba46d91a3fed8ad2590cfecdd9319ef929935",
+      "test_copy_sha256": "fca341db3fc1a017f439842e6e621d25deb02959c570ac0e8a20244d6cfd5f0e",
+      "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
-      "internalIO": "Somente Loopback no Universo 3",
-      "functional_test": "evidencias/2026-10-15-percentuais-nativos/ — 18 verificações de leitura, 24 de MOVEs/fades e 16 layouts"
+      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
+      "state": "Cenas calibradas preservadas de f11592e; dois nomes atualizados; PADRÃO; duas combinações com cor e quatro neutras. Estado visível do ensaio isolado.",
+      "functional_test": "evidencias/2026-10-17-movimentos/"
+    },
+    "movimento-avancado-posicoes.png": {
+      "at": "2026-10-17T14:12:06.263092+00:00",
+      "source_sha256": "c1507c2b41371e975df663265a5ba46d91a3fed8ad2590cfecdd9319ef929935",
+      "test_copy_sha256": "fca341db3fc1a017f439842e6e621d25deb02959c570ac0e8a20244d6cfd5f0e",
+      "interface": "Virtual Console nativa, janela normal, 1680×1050",
+      "physicalOutput": false,
+      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
+      "state": "Cenas calibradas preservadas de f11592e; dois nomes atualizados; PADRÃO; duas combinações com cor e quatro neutras. Estado visível do ensaio isolado.",
+      "functional_test": "evidencias/2026-10-17-movimentos/"
+    },
+    "movimento-avancado-efeitos.png": {
+      "at": "2026-10-17T14:12:06.265224+00:00",
+      "source_sha256": "c1507c2b41371e975df663265a5ba46d91a3fed8ad2590cfecdd9319ef929935",
+      "test_copy_sha256": "fca341db3fc1a017f439842e6e621d25deb02959c570ac0e8a20244d6cfd5f0e",
+      "interface": "Virtual Console nativa, janela normal, 1680×1050",
+      "physicalOutput": false,
+      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
+      "state": "Cenas calibradas preservadas de f11592e; dois nomes atualizados; PADRÃO; duas combinações com cor e quatro neutras. Estado visível do ensaio isolado.",
+      "functional_test": "evidencias/2026-10-17-movimentos/"
+    },
+    "movimentos.png": {
+      "at": "2026-10-17T14:12:06.257299+00:00",
+      "source_sha256": "c1507c2b41371e975df663265a5ba46d91a3fed8ad2590cfecdd9319ef929935",
+      "test_copy_sha256": "fca341db3fc1a017f439842e6e621d25deb02959c570ac0e8a20244d6cfd5f0e",
+      "interface": "Virtual Console nativa, janela normal, 1680×1050",
+      "physicalOutput": false,
+      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
+      "state": "Cenas calibradas preservadas de f11592e; dois nomes atualizados; PADRÃO; duas combinações com cor e quatro neutras. Estado visível do ensaio isolado.",
+      "functional_test": "evidencias/2026-10-17-movimentos/"
     }
   },
   "provenance_note": "Campos globais referem-se ao lote inicial. screen_updates registra a origem das imagens atualizadas posteriormente; as demais não foram recapturadas."

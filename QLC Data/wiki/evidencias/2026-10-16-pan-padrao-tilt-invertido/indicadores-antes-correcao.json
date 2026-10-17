@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-16T21:10:36.170Z",
+  "engine": "QLC+ 5.2.2",
+  "physicalOutput": false,
+  "testSHA256": "032121810d93f59c78a5c24bfe10fe1e696de9951a1cc40f0e705abb128babce",
+  "checks": [
+    "MOVE 1: leituras nativas após limites em graus, extremos e intermediários",
+    "MOVE 1: centralização mostra 50%/50%",
+    "MOVE 2: leituras nativas após limites em graus, extremos e intermediários",
+    "MOVE 2: centralização mostra 50%/50%",
+    "MOVE 3: leituras nativas após limites em graus, extremos e intermediários",
+    "MOVE 3: centralização mostra 50%/50%",
+    "MOVE 4: leituras nativas após limites em graus, extremos e intermediários",
+    "MOVE 4: centralização mostra 50%/50%",
+    "Grupo 638, pad 1: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 638, pad 4: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 639, pad 2: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 639, pad 3: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 640, pad 1: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 640, pad 2: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 640, pad 3: indicadores acompanham seguidores e Tilt igual",
+    "Grupo 640, pad 4: indicadores acompanham seguidores e Tilt igual",
+    "Mexer nos oito indicadores (mínimo, máximo e zero pela API) não altera nenhum canal físico e a leitura se recupera"
+  ],
+  "success": false,
+  "error": "AssertionError [ERR_ASSERTION]: MOVE 4 1: leitura 1, esperado 60%\n    at readings (/workspace/Ilumina-o-Igreja---IEVVA/QLC Data/verificacao/validar-percentuais-nativos.cjs:18:372)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async ws.onopen (/workspace/Ilumina-o-Igreja---IEVVA/QLC Data/verificacao/validar-percentuais-nativos.cjs:37:128)"
+}

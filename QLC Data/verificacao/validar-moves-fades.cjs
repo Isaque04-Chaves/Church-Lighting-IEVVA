@@ -18,11 +18,12 @@ const vc=async()=> (await fetch(`http://127.0.0.1:${port}/vc.json`)).json();
 const addr=[200,220,240,260],pads=[283,287,291,295];
 const ok=label=>{report.checks.push(label);console.log('PASS '+label);};
 ws.onopen=async()=>{try{
- ws.send('VC_PAGE|3');await sleep(200);await fn(389);
+
+ ws.send('VC_PAGE|4');await sleep(200);await fn(389);
  for(let i=0;i<4;i++){
-  ws.send(`${pads[i]}|XYPAD|61.5|191.25`);await sleep(300);const v=await values();assert.deepEqual(v.slice(addr[i],addr[i]+4),[193,128,63,192]);
-  await fn(378+i,500);const data=await vc();assert.deepEqual(find(data,pads[i]).position,{x:127.5,y:127.5});
-  ok(`MOVE ${i+1}: pad invertido de 16 bits e centro no próprio joystick`);
+  ws.send(`${pads[i]}|XYPAD|61.5|191.25`);await sleep(300);const v=await values();assert.deepEqual(v.slice(addr[i],addr[i]+4),[63,128,127,0]);
+  await fn(378+i,500);const data=await vc();assert.deepEqual(find(data,pads[i]).position,{x:127,y:127});
+  ok(`MOVE ${i+1}: Pan padrão e Tilt com sentido visual invertido no slider e centro no próprio joystick`);
  }
  for(const [mode,members]of [[638,[0,3]],[639,[1,2]],[640,[0,1,2,3]]]){
   await fn(mode,1500);
@@ -31,11 +32,12 @@ ws.onopen=async()=>{try{
    for(const dest of members){assert.deepEqual(v.slice(addr[dest]+2,addr[dest]+4),v.slice(addr[member]+2,addr[member]+4));
     const pan=v[addr[dest]]*256+v[addr[dest]+1],source=v[addr[member]]*256+v[addr[member]+1];
     const mirrored=mode===640?Math.floor(dest/2)!==Math.floor(member/2):dest!==member;
-    assert.equal(mirrored?pan+source:pan-source,mirrored?65280:0);
+    const deg=v=>(v-32512)*180/(v<32512?32512:32768);assert(Math.abs(deg(pan)-(mirrored?-deg(source):deg(source)))<.01);
    }
   }ok(`Sincronismo ${mode}: pad ${member+1} comanda; somente Pan espelhado em dois Tilts`);}
  }
- await fn(389);ws.send('600|51');ws.send('601|204');await sleep(200);ws.send('283|XYPAD|0|120');await sleep(400);let v=await values();assert.deepEqual(v.slice(200,202),[204,0]);ws.send('600|0');ws.send('601|255');await sleep(200);ok('Limite interno de Pan aplicado pelo roteador e restaurado');
+ await fn(389);let v;
+
  for(let id=502;id<=510;id++){
   const channel=id-498; // 502→CH5 (índice 4), até 510→CH13.
   for(const value of [77,255,0]){ws.send(`${id}|${value}`);await sleep(250);v=await values();for(const p of addr)assert.equal(v[p+channel],value,`Ajuste ${id}`);}

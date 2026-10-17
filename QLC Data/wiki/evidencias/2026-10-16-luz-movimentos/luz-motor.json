@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "258: CH6 dos quatro MOVEs=255; demais canais preservados",
+    "259: CH6 dos quatro MOVEs=0; demais canais preservados",
+    "Retorno ao Avançado sincroniza as cinco barras; brilho manual retoma em 140"
+  ]
+}

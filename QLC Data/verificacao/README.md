@@ -38,7 +38,7 @@ node "QLC Data/verificacao/validar-moves-fades.cjs" integracoes/holyrics/teste-s
 node integracoes/holyrics/validar.cjs --workspace integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw --port 18776 --saida /CAMINHO/holyrics
 ```
 
-A primeira bateria testa quatro pads/centros, todos os membros dos três sincronismos, limites, CH5–13, ACENDER/APAGAR e quatro medições de fade. A segunda executa o módulo real com adaptação da API `h` e verifica cenários de falha, controle manual/automático, cenas e ensaio. Não é execução no Holyrics Windows.
+A primeira bateria testa quatro pads/centros, todos os membros dos três sincronismos, curso completo, CH5–13, ACENDER/APAGAR e quatro medições de fade. A segunda executa o módulo real com adaptação da API `h` e verifica cenários de falha, controle manual/automático, cenas e ensaio. Não é execução no Holyrics Windows.
 
 ## Cores e os 28 ritmos por quadros completos
 
@@ -55,7 +55,7 @@ node "QLC Data/verificacao/validar-motor.cjs" /PASTA-DE-TESTE/loopback.qxw 18775
 node "QLC Data/verificacao/validar-motor.cjs" /PASTA-DE-TESTE/loopback.qxw 18775 /CAMINHO/niveis.json --niveis
 ```
 
-A primeira bateria requer uma instância recém-aberta: confere abertura em zero, cenas, todas as cores, 28 ritmos, bordas e fumaça. A segunda confere níveis individuais/de grupo, GERAL e BLACKOUT. Execute uma bateria por vez em cada instância.
+A primeira bateria requer uma instância recém-aberta: confere abertura com posição limitada/feixes apagados, cenas, todas as cores, 28 ritmos, bordas e fumaça. A segunda confere níveis individuais/de grupo, GERAL e BLACKOUT. Execute uma bateria por vez em cada instância.
 
 ## Navegador
 
@@ -77,3 +77,45 @@ node "QLC Data/verificacao/validar-percentuais-nativos.cjs" integracoes/holyrics
 ```
 
 Confere leitura 0/50/100%, os três sincronismos por todos os pads participantes, recuperação e ausência de alterações físicas ao mexer nos indicadores. Usa exclusivamente uma cópia sem saída física.
+
+## Cenas editáveis dos MOVEs e persistência
+
+```text
+node "QLC Data/verificacao/validar-cenas-moves.cjs" COPIA_SEM_SAIDA.qxw 18778 /CAMINHO/cenas-motor.json
+python "QLC Data/verificacao/validar-cenas-web.py" --workspace COPIA_SEM_SAIDA.qxw --porta 18778 --saida /CAMINHO/cenas-web.json
+```
+
+O primeiro testa curso completo dos pads, 64 valores, edição sem movimento, oito chamadas individuais e retorno ao manual. Deixa valores na memória da **cópia de teste**. Para conferir persistência, salve essa cópia com Ctrl+S, feche, reabra e compare os 64 valores (widgets 800–863); chame um foco para verificar que usa os dados salvos. Nunca faça isso sobre o arquivo de operação conectado aos aparelhos.
+
+O segundo confere as três áreas web, os oito focos, envio sem movimento, chamada da cena e indicação de salvar no QLC+. O validador de layouts percorre os oito conjuntos de campos e botões das áreas. Os antigos testes de limites foram arquivados junto das evidências da revisão de 20%; esses limites foram removidos por solicitação do operador.
+
+[Resultados de cenas editáveis e ritmos](../wiki/evidencias/2026-10-15-cenas-editaveis/README.md).
+
+## Supervisão dos ritmos
+
+```text
+node "QLC Data/verificacao/validar-supervisao-ritmos.cjs" COPIA_SEM_SAIDA.qxw 18778 /CAMINHO/supervisao.json
+```
+
+Testa acionamento pelo widget PISCA LENTO, retorno repetido do brilho, reinício após interrupção deliberada do chaser e recuperação sustentada ao parar. Somente Loopback interno; não execute em equipamento conectado.
+
+## Limites em graus — revisão de 16/10/2026
+
+Os testes de curso completo sem limites são históricos. O motor vigente aplica Pan −90°/+90° e Tilt −100°/0° por padrão, com centro em CH1/CH3=127. Em uma cópia isolada, recém-aberta, só Loopback:
+
+```text
+node "QLC Data/verificacao/validar-limites-graus.cjs" COPIA_SEM_SAIDA.qxw 18780 /CAMINHO/graus.json
+python "QLC Data/verificacao/validar-limites-graus-web.py" --workspace COPIA_SEM_SAIDA.qxw --porta 18780 --saida /CAMINHO/web.json
+```
+
+Execute sequencialmente. O primeiro modifica memórias na cópia de teste. Reabra uma cópia fresca antes do teste web, que exige os padrões. Persistência: após editar os limites na web, Ctrl+S no QLC+, fechar e reabrir; conferir bytes 2004–2035 e a restrição física correspondente. [Resultados e limitações](../wiki/evidencias/2026-10-16-limites-graus/README.md).
+
+## Nova aba MOVIMENTOS — 16/10/2026
+
+```text
+node "QLC Data/verificacao/validar-movimentos.cjs" COPIA_SEM_SAIDA.qxw 18780 /CAMINHO/movimentos.json
+```
+
+Treze verificações de focos com a aba avançada oculta, seis combinações, retomada manual, repetição, quatro opções de CH7 e parada com escopo restrito aos MOVEs. Testa preservação de todos os demais canais. Execute somente em cópia isolada, sem saída física, sem outras baterias simultâneas. As áreas de configuração atuais são EFEITOS e POSICOES; chamar focos ocorre na quarta aba MOVIMENTOS. O validador web atual percorre cinco páginas e sete resoluções (35 layouts). Relatos anteriores de três áreas/quatro abas são históricos.
+
+[Resultados atuais, gesto Tilt e prints](../wiki/evidencias/2026-10-16-movimentos/README.md).

@@ -1,18 +1,20 @@
-# Preparação dos focos dos MOVEs
+# Focos dos MOVEs — configuração no projeto
 
-Ordem confirmada: olhando da plateia para o palco, **01, 02, 03, 04 da esquerda para a direita**. Endereços: **201, 221, 241, 261**.
+[Guia dos operadores](../README.md)
 
-A foto permite organizar as áreas; não determina zero mecânico, altura, alcance angular, montagem ou inversão dos eixos. O operador confirmou que ainda não mediu a referência e preferiu manter os focos pendentes. Nenhum valor DMX estimado foi gravado. Os seis botões CALIBRAR continuam desabilitados.
+Em **MOVIMENTO AVANÇADO → AJUSTES DOS MOVEs → POSICOES**, selecione o destino e ajuste Pan/Tilt de cada aparelho (0–100%). Para digitar valores exatos, use EDITAR POSIÇÕES na página web de operadores. Na aba MOVIMENTOS, chame o destino para testar. Salve o projeto no QLC+ para preservar os oito pares de cada destino.
 
-| Foco | Referência para a medição |
+| Foco | Conferir no local |
 | --- | --- |
-| MINISTRO | Posição usada por quem ministra; marcar no local |
-| IGREJA | Cadeiras da plateia; definir a área de cobertura |
-| MUSICOS | Banda no palco; conferir bateria e instrumentos |
-| PULPITO | Informar e marcar a posição do púlpito |
-| CENTRO DO ALTAR | Centro da área útil do palco, abaixo da tela |
-| LATERAIS | Definir pontos à esquerda e à direita do palco |
+| Ministro | Posição de quem ministra |
+| Igreja | Área da plateia |
+| Músicos | Posições dos músicos |
+| Púlpito | Posição do púlpito |
+| Laterais Cruzadas | Posição gravada pelo operador |
+| Laterais | Laterais do palco |
+| Teto | Área escolhida do teto |
+| Frente do Altar | Posição gravada pelo operador |
 
-Para medir, use **INDEPENDENTES / CONTROLE MANUAL**, posicione cada MOVE devagar pelo seu pad e leia CH1–4 no monitor DMX do QLC+. Registre os quatro bytes (0–255) na [ficha de focos](ficha-focos-moves.csv). Faça isso para cada aparelho e cada foco; valores iguais não garantem apontar ao mesmo ponto. A instalação e os percursos devem estar liberados pelo responsável.
+**Os indicadores superiores e o editor usam a mesma porcentagem.** Depois de chamar a cena, os valores devem coincidir quando a posição estiver dentro dos limites (por exemplo, Pan 67% e Tilt 10% nas duas áreas). Editar uma cena ou selecionar outro destino não move os equipamentos; os indicadores continuam mostrando a posição atual até chamar o foco. Se o valor gravado exceder os limites, a saída e o indicador ficam na borda permitida; a memória não é sobrescrita.
 
-Envie a ficha preenchida para gravar as cenas. [Registro estruturado das pendências](focos-pendentes.json). [Operação e sincronização](09-ritmos-focos.md).
+As oito posições foram calibradas pelo operador e preservadas do commit f11592e. Os [limites em graus](limites-graus.md) são aplicados também aos focos. Pan segue o padrão e o sentido do slider vertical do Tilt foi invertido; os percentuais não são ângulos. As cenas de foco liberam os grupos sincronizados e alteram somente posição, mantendo luz e efeitos. Os seis antigos slots CALIBRAR continuam vazios apenas por compatibilidade; os controles ativos são os oito focos editáveis.
