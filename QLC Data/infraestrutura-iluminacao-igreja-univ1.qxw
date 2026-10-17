@@ -29172,10 +29172,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="247.355">
+      <Pan Position="204">
        <Input ID="0" Universe="2" Channel="4"/>
       </Pan>
-      <Tilt Position="102">
+      <Tilt Position="17.8477">
        <Input ID="2" Universe="2" Channel="6"/>
       </Tilt>
       <PanFine>
@@ -29279,10 +29279,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="131.381">
+      <Pan Position="38.25">
        <Input ID="0" Universe="2" Channel="8"/>
       </Pan>
-      <Tilt Position="211.652">
+      <Tilt Position="33.1523">
        <Input ID="2" Universe="2" Channel="10"/>
       </Tilt>
       <PanFine>
@@ -29421,10 +29421,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="185.711">
+      <Pan Position="61.1992">
        <Input ID="0" Universe="2" Channel="12"/>
       </Pan>
-      <Tilt Position="207.817">
+      <Tilt Position="27.6488">
        <Input ID="2" Universe="2" Channel="14"/>
       </Tilt>
       <PanFine>
@@ -29493,10 +29493,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="212.1">
+      <Pan Position="175.949">
        <Input ID="0" Universe="2" Channel="0"/>
       </Pan>
-      <Tilt Position="193.805">
+      <Tilt Position="17.8477">
        <Input ID="2" Universe="2" Channel="2"/>
       </Tilt>
       <PanFine>
@@ -29756,7 +29756,7 @@
      <ShowEnableButton>False</ShowEnableButton>
      <Collapsed>False</Collapsed>
      <Disabled>False</Disabled>
-     <Multipage PagesNum="10" CurrentPage="2"/>
+     <Multipage PagesNum="10" CurrentPage="4"/>
      <Shortcut Page="0" Name="1 MINISTRO"/>
      <Shortcut Page="1" Name="2 IGREJA"/>
      <Shortcut Page="2" Name="3 MUSICOS"/>
@@ -29953,7 +29953,7 @@
        <BackgroundColor>4279970616</BackgroundColor>
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <WindowState Visible="True" X="376" Y="32" Width="368" Height="122"/>
+      <WindowState Visible="False" X="376" Y="32" Width="368" Height="122"/>
       <AllowResize>True</AllowResize>
       <ShowHeader>False</ShowHeader>
       <ShowEnableButton>False</ShowEnableButton>
@@ -30043,7 +30043,7 @@
        <BackgroundColor>4279970616</BackgroundColor>
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <WindowState Visible="True" X="1120" Y="32" Width="368" Height="122"/>
+      <WindowState Visible="False" X="1120" Y="32" Width="368" Height="122"/>
       <AllowResize>True</AllowResize>
       <ShowHeader>False</ShowHeader>
       <ShowEnableButton>False</ShowEnableButton>
@@ -30178,7 +30178,7 @@
        <BackgroundColor>4279970616</BackgroundColor>
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <WindowState Visible="False" X="748" Y="32" Width="368" Height="122"/>
+      <WindowState Visible="True" X="748" Y="32" Width="368" Height="122"/>
       <AllowResize>True</AllowResize>
       <ShowHeader>False</ShowHeader>
       <ShowEnableButton>False</ShowEnableButton>
@@ -30448,7 +30448,7 @@
        <BackgroundColor>4279970616</BackgroundColor>
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <WindowState Visible="False" X="4" Y="32" Width="368" Height="122"/>
+      <WindowState Visible="True" X="4" Y="32" Width="368" Height="122"/>
       <AllowResize>True</AllowResize>
       <ShowHeader>False</ShowHeader>
       <ShowEnableButton>False</ShowEnableButton>
@@ -30493,7 +30493,7 @@
        <BackgroundColor>4279970616</BackgroundColor>
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <WindowState Visible="True" X="4" Y="32" Width="368" Height="122"/>
+      <WindowState Visible="False" X="4" Y="32" Width="368" Height="122"/>
       <AllowResize>True</AllowResize>
       <ShowHeader>False</ShowHeader>
       <ShowEnableButton>False</ShowEnableButton>
@@ -30718,7 +30718,7 @@
        <BackgroundColor>4279970616</BackgroundColor>
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <WindowState Visible="False" X="376" Y="32" Width="368" Height="122"/>
+      <WindowState Visible="True" X="376" Y="32" Width="368" Height="122"/>
       <AllowResize>True</AllowResize>
       <ShowHeader>False</ShowHeader>
       <ShowEnableButton>False</ShowEnableButton>
@@ -30853,7 +30853,7 @@
        <BackgroundColor>4279970616</BackgroundColor>
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <WindowState Visible="False" X="1120" Y="32" Width="368" Height="122"/>
+      <WindowState Visible="True" X="1120" Y="32" Width="368" Height="122"/>
       <AllowResize>True</AllowResize>
       <ShowHeader>False</ShowHeader>
       <ShowEnableButton>False</ShowEnableButton>
@@ -30879,7 +30879,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="13">
+       <Level LowLimit="0" HighLimit="100" Value="11">
         <Channel Fixture="38">86</Channel>
        </Level>
       </Slider>
@@ -31213,7 +31213,7 @@
        <BackgroundColor>4279970616</BackgroundColor>
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <WindowState Visible="True" X="748" Y="32" Width="368" Height="122"/>
+      <WindowState Visible="False" X="748" Y="32" Width="368" Height="122"/>
       <AllowResize>True</AllowResize>
       <ShowHeader>False</ShowHeader>
       <ShowEnableButton>False</ShowEnableButton>
