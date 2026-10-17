@@ -1,0 +1,8 @@
+{
+  "loaded": true,
+  "family": "Inter, system-ui, sans-serif",
+  "buttonWeight": "500",
+  "tabWeight": "500",
+  "valueWeight": "600",
+  "numeric": "lining-nums tabular-nums"
+}

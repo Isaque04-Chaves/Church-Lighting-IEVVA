@@ -1,3 +1,13 @@
+## Inter — revisão atual de tipografia / 17/10/2026
+
+A interface agora usa **Inter**, com peso 500 nos botões/abas, 400 nos rótulos e 600 nos títulos/valores. Algarismos tabulares mantêm percentuais alinhados. A fonte está incorporada no CSS para operação sem Internet. A geometria e as molduras da revisão de alinhamento foram preservadas; as referências a Fira Code abaixo são históricas.
+
+Após atualizar os quatro arquivos, use `/operadores.html?v=inter17`. [Prévias e validação](evidencias/2026-10-17-inter/README.md).
+
+## Revisão de alinhamento — 17/10/2026
+
+Letras menores com Fira Code, molduras uniformes e últimas linhas das grades preenchendo a largura disponível. A varredura conferiu cinco telas e ajustes avançados nas duas orientações, tablet e desktop: [capturas e 63 inspeções](evidencias/2026-10-17-alinhamento-fira/README.md). Sem alteração nos comandos da mesa. URL de atualização: `/operadores.html?v=alinhado17`.
+
 # Revisão atual — controles juntos, sem subpainéis
 
 **17/10/2026:** a paginação interna foi retirada conforme preferência do operador. As cinco abas principais permanecem. Botões compactos aparecem juntos; a rolagem é permitida se o conteúdo exceder a tela. MOVIMENTO AVANÇADO usa o layout contínuo anterior, com rolagem.

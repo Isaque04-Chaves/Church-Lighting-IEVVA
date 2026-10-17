@@ -1,3 +1,9 @@
+# Tipografia da interface
+
+A fonte ativa é [Inter Variable](Inter/README.md), incorporada em operadores.css. Os arquivos FiraCode-Variable.ttf e OFL.txt nesta pasta documentam a fonte da revisão anterior.
+
+---
+
 # Fira Code
 
 Fonte variável Fira Code, pesos 300–700, distribuída localmente para que a interface funcione sem acesso à Internet.
