@@ -8,7 +8,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 [Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).
 
-**Limites dos MOVEs em graus:** Pan −90°/+90°, Tilt −100°/0°; abertura em 0°/0°. Pan no padrão; subir o slider do Tilt reduz DMX. [Digitar limites no PC da mesa ou celular](wiki/limites-graus.md).
+**Limites dos MOVEs em graus:** Pan −90°/+90°, Tilt −100°/0°; abertura em 0°/0°. Pan no padrão; subir o slider do Tilt reduz DMX. [Referência dos limites gravados no projeto](wiki/limites-graus.md).
 
 **Ordem das abas:** CULTO → PAR LED → OUTRAS LUZES → MOVIMENTOS → MOVIMENTO AVANÇADO.
 

@@ -105,10 +105,9 @@ Os testes de curso completo sem limites são históricos. O motor vigente aplica
 
 ```text
 node "QLC Data/verificacao/validar-limites-graus.cjs" COPIA_SEM_SAIDA.qxw 18780 /CAMINHO/graus.json
-python "QLC Data/verificacao/validar-limites-graus-web.py" --workspace COPIA_SEM_SAIDA.qxw --porta 18780 --saida /CAMINHO/web.json
 ```
 
-Execute sequencialmente. O primeiro modifica memórias na cópia de teste. Reabra uma cópia fresca antes do teste web, que exige os padrões. Persistência: após editar os limites na web, Ctrl+S no QLC+, fechar e reabrir; conferir bytes 2004–2035 e a restrição física correspondente. [Resultados e limitações](../wiki/evidencias/2026-10-16-limites-graus/README.md).
+O teste modifica apenas memórias da cópia isolada. A edição de limites na web foi removida em 17/10/2026; os limites do motor continuam ativos. O antigo teste do formulário foi arquivado junto das evidências desta retirada.
 
 ## Nova aba MOVIMENTOS — 16/10/2026
 
@@ -119,3 +118,11 @@ node "QLC Data/verificacao/validar-movimentos.cjs" COPIA_SEM_SAIDA.qxw 18780 /CA
 Treze verificações de focos com a aba avançada oculta, seis combinações, retomada manual, repetição, quatro opções de CH7 e parada com escopo restrito aos MOVEs. Testa preservação de todos os demais canais. Execute somente em cópia isolada, sem saída física, sem outras baterias simultâneas. As áreas de configuração atuais são EFEITOS e POSICOES; chamar focos ocorre na quarta aba MOVIMENTOS. O validador web atual percorre cinco páginas e sete resoluções (35 layouts). Relatos anteriores de três áreas/quatro abas são históricos.
 
 [Resultados atuais, gesto Tilt e prints](../wiki/evidencias/2026-10-16-movimentos/README.md).
+
+## Ritmos após salvar e reabrir — 17/10/2026
+
+```text
+node "QLC Data/verificacao/validar-motor.cjs" COPIA_ARTNET_LOOPBACK.qxw 18780 /CAMINHO/ritmos.json --ritmos
+```
+
+Exclusivamente ArtNet restrito a 127.0.0.1 → 127.0.0.2. Testa os 28 ritmos, variação e retorno do brilho, piso da cauda, preservação de cores, MOVEs e outros canais e recuperação ao parar. Use a cópia salva por Ctrl+S e reaberta para verificar persistência: os 343 mapas de níveis de Interno/Ritmos devem permanecer iguais. Cenas desses passos não podem ser Hidden=True, porque o QLC+ 5.2.2 zera seus valores ao salvar.

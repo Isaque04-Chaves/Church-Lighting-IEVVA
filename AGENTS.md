@@ -12,7 +12,7 @@ As páginas vigentes são CULTO, PAR LED, OUTRAS LUZES, MOVIMENTOS e MOVIMENTO A
 
 ## Alterações e validação
 
-Preserve equipamentos, endereços, perfis e configuração USB salvo solicitação explícita para alterá-los. Trabalhe em cópias de teste sem saída física ao executar testes automáticos. Não confunda validação XML, simulação ou resultados históricos com uma nova validação no motor real ou nos aparelhos.
+Preserve equipamentos, endereços, perfis e configuração USB salvo solicitação explícita para alterá-los. Trabalhe em cópias de teste sem saída física ao executar testes automáticos. As cenas de intensidade de Interno/Ritmos devem permanecer visíveis para o motor (sem Hidden=True): o QLC+ 5.2.2 salva valores de cenas ocultas como zero. Não confunda validação XML, simulação ou resultados históricos com uma nova validação no motor real ou nos aparelhos.
 
 Regenerar a console com wiki/reconstruir-console.py substitui cenas e controles. Antes disso, incorpore ao gerador quaisquer calibrações e alterações manuais que devam ser mantidas.
 

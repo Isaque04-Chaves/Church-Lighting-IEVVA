@@ -13,6 +13,13 @@
 - Branch `fix/mobile-alinhamento-tipografia`; varredura expandida a mobile, tablet e desktop, incluindo cinco telas e ajustes avançados. Nenhuma alteração no QXW/perfis/comandos.
 - Nova versão dos recursos no HTML: 20261017-alinhado. Após instalar os quatro arquivos, usar /operadores.html?v=alinhado17. 63 inspeções de molduras/textos aprovadas (45 telas e 18 estados de ajustes locais), sem cortes horizontais ou erros JS. Evidências em wiki/evidencias/2026-10-17-alinhamento-fira/. Instância de teste sem saída física reiniciada durante a conferência; relatório final concluído. Safari/iPhone físico permanece pendente.
 
+## Ritmos persistentes e retirada dos campos de limites — 17/10/2026
+
+- Base sincronizada a 81d491f, incluindo layout contínuo e Fira Code local. Removidos formulário installMoveDegreeLimits, chamada e CSS; posição numérica, pads, editor de cenas e limites já gravados no motor preservados.
+- Causa dos ritmos apagando: Scene::saveXML do QLC+ 5.2.2 salva valores de cenas Hidden=True como zero. No commit f11592e, os passos de intensidade ocultos foram zerados. Restaurados somente FixtureVals das 343 cenas Interno/Ritmos a partir de fa197f6, após comparar IDs de fixtures/canais; removido Hidden dessas cenas para persistir os níveis. Não foi executado o gerador de console nem restaurado o restante do arquivo antigo. Curvas, tempos atuais, mapas e calibrações dos MOVEs preservados.
+- Evidências em wiki/evidencias/2026-10-17-ritmos-persistentes/. Após Ctrl+S e reabertura, os 28 ritmos passaram em ArtDMX restrito a localhost: variação/retorno do brilho, piso da cauda, cores, escopo e parada. Três testes de supervisão e 30 layouts web sem formulário/botão de limites aprovados; calibração, patch e perfis preservados. Sem aparelhos.
+- Reproduzido antes no motor real: PISCA LENTO não retornou ao brilho. Cópia corrigida salva por Ctrl+S nativo preservou os 343 mapas de níveis, e foi fechada/reaberta para os testes de ritmos. Adicionada guarda estática para cenas internas ocultas/chasers sem variação e modo --ritmos na bateria ArtNet restrita ao loopback. Gerador histórico ajustado para não criar novas máscaras ocultas.
+
 ## Preferência corrigida: controles juntos e Fira Code — 17/10/2026
 
 - Operador rejeitou paginação interna. Removida função installMobilePanels e suas regras de viewport fixa. Os controles permanecem juntos nas respectivas janelas; rolagem vertical permitida quando necessário. MOVIMENTO AVANÇADO restaurado ao layout contínuo com pads/posição/limites/ajustes locais anteriores.

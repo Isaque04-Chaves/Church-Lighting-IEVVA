@@ -1,11 +1,11 @@
 /* Apresentação para o projeto IEVVA no QLC+ 5.2.2.
- * Widgets vêm de /vc.json; os campos de limites usam os IDs internos do projeto.
+ * Widgets vêm de /vc.json; limites gravados no projeto não são editáveis nesta interface.
  */
 const nativeRenderPages = renderPages;
 const nativeSetStatus = setStatus;
 const nativeSelectPage = setSelectedPage;
 const nativeApplyFramePage = applyFramePage;
-// Os limites nativos ficam na segunda página; a web usa os campos de cada pad.
+// A apresentação usa suas abas próprias para efeitos e posições.
 applyFramePage = function (id, pageIndex) {
   nativeApplyFramePage(id, Number(id) === 500 ? 0 : pageIndex);
 };
@@ -172,7 +172,7 @@ function operatorReflow(vcData) {
         const viewport = w.children.find(child => child.id === 2000 + i);
         const pad = (viewport?.children || w.children).find(child => (child.type === 'XY Pad' || child.type === 'XYPad'));
         if (viewport && pad) operatorEl(viewport).replaceWith(operatorEl(pad));
-        if (pad) { installMoveNumbers(pad, card, i); installMoveDegreeLimits(card, i); }
+        if (pad) { installMoveNumbers(pad, card, i); }
 
         const home = children.find(c => c.caption === `CENTRALIZAR ${String(i + 1).padStart(2, '0')}`);
         if (home) card.appendChild(operatorEl(home));

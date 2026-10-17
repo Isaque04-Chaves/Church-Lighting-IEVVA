@@ -4,7 +4,12 @@ const [workspace,port,output]=process.argv.slice(2);assert(workspace&&port&&outp
 execFileSync('python3',['-c',`from lxml import etree as E
 import sys
 r=E.parse(sys.argv[1]);n={'q':r.getroot().nsmap[None]}
-assert all(x.get('Plugin')=='Loopback' and x.getparent().get('ID')=='2' for x in r.xpath('//q:InputOutputMap//*[@Plugin]',namespaces=n))`,workspace]);
+for x in r.xpath('//q:InputOutputMap//*[@Plugin]',namespaces=n):
+ if x.get('Plugin')=='Loopback':assert x.getparent().get('ID')=='2' and x.get('Line')=='0'
+ else:
+  assert x.get('Plugin')=='ArtNet' and x.getparent().get('ID')=='0' and x.get('Line')=='0'
+  assert x.get('UID')=='127.0.0.1' or (x.get('UID','')=='' and x.get('Name')=='127.0.0.1')
+  p=x.find('q:PluginParameters',n);assert p.get('outputIP')=='127.0.0.2' and p.get('transmitMode')=='Full'`,workspace]);
 const report={physicalOutput:false,engine:'QLC+ 5.2.2',checks:[]};const ws=new WebSocket(`ws://127.0.0.1:${port}/qlcplusWS`),sleep=ms=>new Promise(r=>setTimeout(r,ms));let pending;
 ws.onmessage=e=>{const s=String(e.data);if(pending&&s.startsWith(pending.prefix)){const p=pending;pending=null;clearTimeout(p.timer);p.resolve(s);}};
 function query(q){return new Promise((resolve,reject)=>{assert(!pending);pending={prefix:q.split('|').slice(0,2).join('|')+'|',resolve,timer:setTimeout(()=>{pending=null;reject(Error(q));},5000)};ws.send(q);});}

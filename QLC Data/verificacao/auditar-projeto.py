@@ -97,6 +97,12 @@ def audit(schema=None):
                 require(int(fx) in fixtures and int(channel) < int(text(fixtures[int(fx)], 'Channels')), 'Canal de script fora do modo')
     subprocess.run(['node', '-e', 'const s=JSON.parse(require("fs").readFileSync(0,"utf8"));for(const [id,code] of Object.entries(s)){try{new Function("Engine",code)}catch(e){throw Error(id+": "+e.message)}}'], input=json.dumps(scripts), text=True, check=True)
     require(int(engine.get('Autostart')) in functions, 'Autostart inexistente')
+    rhythm_scenes = [f for f in functions.values() if f.get('Type') == 'Scene' and f.get('Path') == 'Interno/Ritmos']
+    require(all(f.get('Hidden', 'False') != 'True' for f in rhythm_scenes), 'Cenas ocultas perdem níveis quando o QLC+ salva o projeto')
+    active_chasers = set(json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())['chasers'].values())
+    for chaser in [f for i, f in functions.items() if i in active_chasers]:
+        levels = [int(v) for step in chaser.findall('q:Step', ns) for fv in functions[int(step.text)].findall('q:FixtureVal', ns) for v in fv.text.split(',')[1::2]]
+        require(levels and max(levels) > min(levels), 'Ritmo sem variação de intensidade: ' + chaser.get('Name', ''))
     checks.append('Referências, passos, FixtureVals e sintaxe de todos os scripts; cenas fora dos MOVEs e máscaras somente no dimmer')
     for widget in widgets:
         for f in widget.findall('q:Function', ns):

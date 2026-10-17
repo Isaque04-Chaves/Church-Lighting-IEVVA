@@ -1,0 +1,7 @@
+{
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "checks": [],
+  "success": false,
+  "error": "AssertionError [ERR_ASSERTION]: [object Object]\n    at ws.onopen (/workspace/Ilumina-o-Igreja---IEVVA/QLC Data/verificacao/validar-supervisao-ritmos.cjs:17:2)"
+}
