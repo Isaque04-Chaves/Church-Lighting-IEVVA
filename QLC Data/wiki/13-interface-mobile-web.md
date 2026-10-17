@@ -2,6 +2,10 @@
 
 **QLC+ 5.2.2 · tema azul escuro compacto · revisão visual de 15/10/2026**
 
+**Atualização de 17/10/2026 — iPhone 16e:** a interface usa quatro abas fixas numa linha superior, sem seletor no celular. CULTO ganhou geral horizontal e cenas compactas. MOVEs usam pads de 176 px; posição e limites ficam em seção expansível. As leituras nativas Pan/Tilt permanecem visíveis como indicadores de posição enviada. A troca de aba retorna ao início da página. São controles do software; não representam medição física.
+
+[Prévias e validação da revisão para iPhone](evidencias/2026-10-17-iphone16e/README.md). As galerias abaixo documentam a revisão de 15/10, preservada para comparação.
+
 A interface abre no navegador do celular e controla os mesmos widgets da Virtual Console do computador. As quatro páginas são CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO. O layout se adapta à orientação; não é necessário abrir outra página ao girar o telefone.
 
 [Voltar ao manual](../README.md) · [Configurar QLC+ e celular](../controle-web/CONFIGURACAO.md) · [Instalar/atualizar interface](../controle-web/README.md)

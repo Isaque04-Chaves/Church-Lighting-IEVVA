@@ -6,7 +6,7 @@ O computador da mesa mantém o **QLC+ 5.2.2** aberto com o projeto vigente. O ce
 
 [Passo a passo completo: QLC+, rede, celular e espelhamento](CONFIGURACAO.md).
 
-A interface usa densidade compacta no celular, com topo reduzido e pads de 210 px. Após atualizar os quatro arquivos, recarregue; se necessário abra `/operadores.html?v=compacto2` para buscar o HTML novo.
+A revisão de 17/10 prioriza iPhone 16e: quatro abas sempre visíveis no topo, geral horizontal em CULTO e pads de 176 px. Posição e limites dos MOVEs ficam em seção expansível; leituras de Pan/Tilt permanecem como indicadores. Após atualizar os quatro arquivos, recarregue; se necessário abra `/operadores.html?v=iphone17` para buscar o HTML novo.
 
 O tema da interface é azul escuro; as paletas conservam as cores que identificam a luz.
 

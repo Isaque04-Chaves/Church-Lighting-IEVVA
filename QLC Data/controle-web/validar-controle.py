@@ -37,7 +37,7 @@ url = f'http://127.0.0.1:{args.porta}/operadores.html'
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox', '--disable-dev-shm-usage'])
     try:
-        for width, height in [(360, 800), (390, 844), (667, 375), (844, 390), (932, 430), (768, 1024), (1920, 1080)]:
+        for width, height in [(360, 800), (390, 844), (390, 664), (780, 300), (667, 375), (844, 390), (932, 430), (768, 1024), (1920, 1080)]:
             context = browser.new_context(viewport={'width': width, 'height': height}, has_touch=width < 1000, is_mobile=width < 700)
             page = context.new_page()
             page.on('pageerror', lambda e: report['errors'].append(str(e)))
@@ -46,7 +46,7 @@ with sync_playwright() as p:
             page.wait_for_function('operatorConnected() && !vcRoot.inert')
             page.wait_for_timeout(100)
             assert page.locator('.operator-par').count() == 1
-            assert page.locator('.operator-page .vc-slider:not([hidden])').count() == 28
+            assert page.locator('.operator-page .vc-slider:not([hidden])').count() == 28 + sum(w['caption'] in {'PAN ENVIADO', 'TILT ENVIADO'} for ws in expected_controls.values() for w in ws)
             assert page.locator('.operator-par .vc-slider').count() == 1
             assert page.locator('.operator-move .vc-xypad').count() == 4
             assert page.locator('.operator-move-adjustments .vc-slider').count() == 9

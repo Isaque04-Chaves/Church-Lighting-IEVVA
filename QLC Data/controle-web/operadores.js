@@ -36,6 +36,8 @@ function operatorUpdateSafety() {
 setSelectedPage = function (index) {
   nativeSelectPage(index);
   operatorUpdateSafety();
+  document.querySelectorAll('.page-tab').forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'page' : 'false'));
+  window.scrollTo({ top: 0, behavior: 'instant' });
 };
 
 function operatorContainer(parent, className, label) {
@@ -152,14 +154,27 @@ function operatorReflow(vcData) {
       const moves = operatorContainer(pageEl, 'operator-moves', 'Direção dos moves');
       children.filter(w => w.type === 'Frame' && w.caption.startsWith('MOVE ')).forEach((w, i) => {
         const card = operatorFrame(w, 'operator-move'); moves.appendChild(card);
-        // Os campos web já exibem percentuais; este quadro é a leitura da mesa nativa.
+        // Preserve native position feedback as a compact, read-only pair.
         const readout = w.children.find(child => child.type === 'Frame' && child.caption === 'POSICAO ENVIADA');
         if (readout) {
-          operatorEl(readout).hidden = true;
-          readout.children.forEach(child => { const el = operatorEl(child); if (el) el.hidden = true; });
+          const output = operatorEl(readout);
+          output.classList.add('operator-position-readout');
+          output.inert = true;
         }
         const pad = w.children.find(child => (child.type === 'XY Pad' || child.type === 'XYPad'));
-        if (pad) installMoveNumbers(pad, card, i);
+        if (pad) {
+          installMoveNumbers(pad, card, i);
+          const numbers = card.querySelector('.move-numbers');
+          if (numbers) {
+            const details = document.createElement('details');
+            details.className = 'operator-precision';
+            details.open = window.matchMedia('(min-width: 1101px)').matches;
+            const summary = document.createElement('summary');
+            summary.textContent = 'Posição e limites';
+            details.append(summary, numbers);
+            card.appendChild(details);
+          }
+        }
         const home = children.find(c => c.caption === `CENTRALIZAR ${String(i + 1).padStart(2, '0')}`);
         if (home) card.appendChild(operatorEl(home));
       });
@@ -207,6 +222,7 @@ function operatorReflow(vcData) {
   document.getElementById('connectionNotice').hidden = operatorConnected();
   operatorUpdateSafety();
   document.querySelector('.brand-title').textContent = 'Iluminação IEVVA';
+  document.querySelectorAll('.page-tab').forEach((tab, i) => tab.setAttribute('aria-current', i === state.selectedPage ? 'page' : 'false'));
 }
 
 renderPages = function (vcData) {

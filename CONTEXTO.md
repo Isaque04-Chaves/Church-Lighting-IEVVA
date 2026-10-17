@@ -1,3 +1,10 @@
+## Revisão UI para iPhone 16e — 17/10/2026
+
+- Branch `feat/mobile-iphone16e`: quatro abas sempre visíveis em linha no topo, botão de seleção removido apenas da apresentação mobile; troca de aba retorna ao topo. Feedback de conexão e PARAR EFEITOS/BLACKOUT permanecem acessíveis.
+- Geral de CULTO convertido visualmente em fader horizontal, reaproveitando o input/comando nativo. Cenas compactas sem legendas decorativas repetidas; pads dos MOVEs 176 px e posição/limites em seção expansível. Zoom manual continua permitido; campos numéricos mantêm 16 px para evitar autozoom no Safari.
+- Identificada diferença em relação à base de 15/10: a main tem oito leituras PAN/TILT ENVIADO (855 funções, 233 widgets). A web as ocultava. Agora são expostas compactamente e sem interação como feedback de posição enviada; não representam posição física medida.
+- Testes iniciais passaram em 36 layouts na base anterior; validação final também aprovada em 36 layouts na revisão vigente, cobrindo 135 elementos (incluindo oito leituras de posição), seis verificações de toque/conexão, fader horizontal por toque, abas e expansão. Cópia sem saída física, preservando apenas Loopback interno. Relatório e capturas finais em `wiki/evidencias/2026-10-17-iphone16e/`. Conferência em iPhone/Safari físico permanece pendente.
+
 ## Densidade compacta após uso no celular — 15/10/2026
 
 - Operador enviou capturas de iPhone com interface grande e aviso Sem conexão. Reduzidos tipografia, espaçamento, faders e pads; topo vertical em duas linhas; pads 290→210 px. Botões operacionais mantêm mínimo 44×44 px. Campos numéricos ficam em 16 px para evitar zoom automático de foco no Safari; zoom manual não bloqueado.

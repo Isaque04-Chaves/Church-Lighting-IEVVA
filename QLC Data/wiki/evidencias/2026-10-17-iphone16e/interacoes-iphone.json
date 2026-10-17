@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Fader horizontal por toque envia valor ao widget 43",
+    "Quatro abas visíveis e acionáveis sem seletor",
+    "Posição e limites abrem e fecham por toque",
+    "Rotação permite navegação"
+  ],
+  "viewports": [
+    "390x664",
+    "780x300"
+  ]
+}
