@@ -1,0 +1,466 @@
+{
+  "physicalOutput": false,
+  "checks": [
+    {
+      "width": 360,
+      "height": 600,
+      "page": "CULTO",
+      "issues": [],
+      "scrollWidth": 360
+    },
+    {
+      "width": 360,
+      "height": 600,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 360
+    },
+    {
+      "width": 360,
+      "height": 600,
+      "page": "OUTRAS LUZES",
+      "issues": [],
+      "scrollWidth": 360
+    },
+    {
+      "width": 360,
+      "height": 600,
+      "page": "MOVIMENTOS",
+      "issues": [],
+      "scrollWidth": 360
+    },
+    {
+      "width": 360,
+      "height": 600,
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 360
+    },
+    {
+      "width": 360,
+      "height": 600,
+      "localTab": "EFEITOS",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 360
+    },
+    {
+      "width": 360,
+      "height": 600,
+      "localTab": "EDITAR POSIÇÕES",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 360
+    },
+    {
+      "width": 390,
+      "height": 664,
+      "page": "CULTO",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 664,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 664,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 664,
+      "page": "MOVIMENTOS",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 664,
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 664,
+      "localTab": "EFEITOS",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 664,
+      "localTab": "EDITAR POSIÇÕES",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "CULTO",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "OUTRAS LUZES",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "MOVIMENTOS",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "localTab": "EFEITOS",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "localTab": "EDITAR POSIÇÕES",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 390
+    },
+    {
+      "width": 667,
+      "height": 300,
+      "page": "CULTO",
+      "issues": [],
+      "scrollWidth": 667
+    },
+    {
+      "width": 667,
+      "height": 300,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 667
+    },
+    {
+      "width": 667,
+      "height": 300,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 667
+    },
+    {
+      "width": 667,
+      "height": 300,
+      "page": "MOVIMENTOS",
+      "issues": [],
+      "scrollWidth": 667
+    },
+    {
+      "width": 667,
+      "height": 300,
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 667
+    },
+    {
+      "width": 667,
+      "height": 300,
+      "localTab": "EFEITOS",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 667
+    },
+    {
+      "width": 667,
+      "height": 300,
+      "localTab": "EDITAR POSIÇÕES",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 667
+    },
+    {
+      "width": 780,
+      "height": 300,
+      "page": "CULTO",
+      "issues": [],
+      "scrollWidth": 780
+    },
+    {
+      "width": 780,
+      "height": 300,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 780
+    },
+    {
+      "width": 780,
+      "height": 300,
+      "page": "OUTRAS LUZES",
+      "issues": [],
+      "scrollWidth": 780
+    },
+    {
+      "width": 780,
+      "height": 300,
+      "page": "MOVIMENTOS",
+      "issues": [],
+      "scrollWidth": 780
+    },
+    {
+      "width": 780,
+      "height": 300,
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 780
+    },
+    {
+      "width": 780,
+      "height": 300,
+      "localTab": "EFEITOS",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 780
+    },
+    {
+      "width": 780,
+      "height": 300,
+      "localTab": "EDITAR POSIÇÕES",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 780
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "page": "CULTO",
+      "issues": [],
+      "scrollWidth": 844
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 844
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "page": "OUTRAS LUZES",
+      "issues": [],
+      "scrollWidth": 844
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "page": "MOVIMENTOS",
+      "issues": [],
+      "scrollWidth": 844
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 844
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "localTab": "EFEITOS",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 844
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "localTab": "EDITAR POSIÇÕES",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 844
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "CULTO",
+      "issues": [],
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "OUTRAS LUZES",
+      "issues": [],
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "MOVIMENTOS",
+      "issues": [],
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "localTab": "EFEITOS",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 768
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "localTab": "EDITAR POSIÇÕES",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 768
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 1024
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 1024
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 1024
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "page": "MOVIMENTOS",
+      "issues": [],
+      "scrollWidth": 1024
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 1024
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "localTab": "EFEITOS",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 1024
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "localTab": "EDITAR POSIÇÕES",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 1024
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "CULTO",
+      "issues": [],
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "PAR LED",
+      "issues": [],
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "OUTRAS LUZES",
+      "issues": [],
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "MOVIMENTOS",
+      "issues": [],
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "localTab": "EFEITOS",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 1920
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "localTab": "EDITAR POSIÇÕES",
+      "page": "MOVIMENTO AVANÇADO",
+      "issues": [],
+      "scrollWidth": 1920
+    }
+  ],
+  "errors": [],
+  "success": true
+}

@@ -1,3 +1,18 @@
+## Inter como tipografia ativa — 17/10/2026
+
+- Substituída Fira Code por Inter variável, conforme escolha do operador. Pesos: 400 em rótulos/textos, 500 em botões/abas, 600 em títulos/valores; percentuais e campos numéricos usam algarismos tabulares.
+- Inter WOFF2 original e licença SIL OFL preservados em controle-web/fonts/Inter. Fonte incorporada no CSS para funcionar sem rede externa ou instalação no celular. Fira Code permanece apenas como fonte histórica no repositório.
+- Mantidos alinhamento das molduras, controles juntos, cinco abas, áreas de toque e rolagem no avançado. Campos numéricos continuam em 16 px para evitar autozoom no Safari.
+- 63 inspeções de molduras/textos aprovadas com Inter; carregamento local e pesos 500/600/algarismos tabulares confirmados no navegador. Evidências em wiki/evidencias/2026-10-17-inter/.
+- Recursos próprios versionados como 20261017-inter. Atualizar os quatro arquivos habituais e abrir /operadores.html?v=inter17.
+
+## Alinhamento geral e letras menores — 17/10/2026
+
+- Fonte Fira Code reduzida nos rótulos/botões e títulos da interface; áreas de toque mantidas. Campos numéricos preservados em 16 px para evitar autozoom no Safari.
+- Identificada causa visual de molduras sobrepostas: outlines nativos avançavam para fora das células. Substituídos por bordas no fluxo, com box-sizing, larguras mínimas e raios consistentes. Estado ativo e foco de teclado preservados.
+- Branch `fix/mobile-alinhamento-tipografia`; varredura expandida a mobile, tablet e desktop, incluindo cinco telas e ajustes avançados. Nenhuma alteração no QXW/perfis/comandos.
+- Nova versão dos recursos no HTML: 20261017-alinhado. Após instalar os quatro arquivos, usar /operadores.html?v=alinhado17. 63 inspeções de molduras/textos aprovadas (45 telas e 18 estados de ajustes locais), sem cortes horizontais ou erros JS. Evidências em wiki/evidencias/2026-10-17-alinhamento-fira/. Instância de teste sem saída física reiniciada durante a conferência; relatório final concluído. Safari/iPhone físico permanece pendente.
+
 ## Ritmos persistentes e retirada dos campos de limites — 17/10/2026
 
 - Base sincronizada a 81d491f, incluindo layout contínuo e Fira Code local. Removidos formulário installMoveDegreeLimits, chamada e CSS; posição numérica, pads, editor de cenas e limites já gravados no motor preservados.

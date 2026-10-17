@@ -16,8 +16,8 @@ with sync_playwright() as pw:
  try:
   p=b.new_page(viewport={'width':390,'height':664},has_touch=True,is_mobile=True)
   p.on('pageerror',lambda e:r['errors'].append(str(e)))
-  p.goto(f'http://127.0.0.1:{a.porta}/operadores.html');p.evaluate("""document.fonts.load('400 12px \"Fira Code\"')""");p.wait_for_function('operatorCompatible && !vcRoot.inert')
-  for w,h in [(360,600),(390,664),(390,844),(667,300),(780,300),(844,390)]:
+  p.goto(f'http://127.0.0.1:{a.porta}/operadores.html');p.evaluate("""document.fonts.load('400 12px \"Inter\"')""");p.wait_for_function('operatorCompatible && !vcRoot.inert')
+  for w,h in [(360,600),(390,664),(390,844),(667,300),(780,300),(844,390),(768,1024),(1024,768),(1920,1080)]:
    p.set_viewport_size({'width':w,'height':h})
    for i in range(5):
     p.locator('.page-tab').nth(i).tap();p.wait_for_function('(i)=>state.selectedPage===i',arg=i);p.wait_for_timeout(100)

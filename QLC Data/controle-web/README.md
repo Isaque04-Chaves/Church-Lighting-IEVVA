@@ -1,3 +1,19 @@
+## Fonte ativa: Inter — 17/10/2026
+
+A tipografia vigente é **Inter**, incorporada no CSS e servida localmente pelo QLC+. Botões e abas usam Medium (500), rótulos Regular (400), títulos e valores Semibold (600). Percentuais e campos numéricos têm algarismos tabulares.
+
+Mantidos os ajustes de alinhamento e a apresentação contínua, com rolagem quando necessária. Os textos abaixo sobre Fira Code descrevem a revisão anterior.
+
+Atualize os quatro arquivos da interface e abra `/operadores.html?v=inter17`. [Prévia e 63 verificações com Inter](../wiki/evidencias/2026-10-17-inter/README.md).
+
+## Revisão de alinhamento e tipografia — 17/10/2026
+
+Letras menores, mantendo Fira Code e áreas de toque de 44 px. Molduras usam bordas que fazem parte do layout, no lugar de outlines que avançavam para fora das células. Grades, margens, formulários e títulos foram alinhados; textos dos botões permanecem centralizados, sem espaçamento artificial entre palavras.
+
+[Galeria e 63 verificações de alinhamento](../wiki/evidencias/2026-10-17-alinhamento-fira/README.md).
+
+O zoom manual permanece disponível; campos numéricos mantêm fonte de 16 px para evitar autozoom no Safari. Atualize os quatro arquivos e abra `/operadores.html?v=alinhado17` para carregar esta revisão.
+
 # Interface atual — controles juntos e Fira Code
 
 Revisão de 17/10/2026: removida a paginação mobile por solicitação do operador. As cinco abas principais permanecem no topo. Dentro de cada tela, os controles aparecem juntos em grades compactas; há rolagem vertical quando o conteúdo não cabe. MOVIMENTO AVANÇADO voltou à apresentação contínua com rolagem e aos ajustes locais que já existiam antes da paginação.
