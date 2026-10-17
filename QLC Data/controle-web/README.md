@@ -1,3 +1,24 @@
+# Interface web mobile — cinco telas
+
+Atualizada em 17/10/2026 para o desktop da main `d5b8049`.
+
+- **CULTO**, **PAR LED**, **OUTRAS LUZES**, **MOVIMENTOS**, **MOVIMENTO AVANÇADO** (aba curta AVANÇADO).
+- MOVIMENTOS chama as cenas/comandos dos MOVEs existentes no projeto. Pads e ajustes detalhados ficam em MOVIMENTO AVANÇADO.
+- No celular, os controles são divididos em painéis: use as setas ou o seletor fixo para acessar o próximo conjunto. Não é necessário rolar para encontrar botões. Há subpáginas também nos formulários longos.
+- A paginação preserva os nós e comandos nativos, as calibrações e os bloqueios existentes. Não modifica o QXW nem os perfis.
+
+[Prévias e verificação sem rolagem](../wiki/evidencias/2026-10-17-mobile-cinco-telas/README.md).
+
+Para instalar, atualize os quatro arquivos próprios na pasta Web usada pelo QLC+ e abra `/operadores.html?v=paineis17`. Use o IP/porta reais do computador. [Configuração de servidor e celular](CONFIGURACAO.md).
+
+**Verificação:** `validar-paineis-mobile.py` percorre todos os painéis e campos e verifica que cabem na viewport. A aprovação refere-se ao navegador de teste; confira no iPhone/Safari físico. A auditoria detectou que o ZIP de operação recebido da main está desatualizado em relação ao QXW solto; não foi regenerado neste trabalho.
+
+---
+
+## Documentação da revisão anterior
+
+O texto abaixo descreve a apresentação anterior com rolagem e fica preservado como histórico. Para o layout mobile atual, prevalecem as instruções acima.
+
 # Controle da iluminação pelo navegador
 
 [Galeria das cinco telas nas duas orientações e guia inicial na wiki](../wiki/13-interface-mobile-web.md).

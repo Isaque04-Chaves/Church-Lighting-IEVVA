@@ -396,3 +396,45 @@ body { margin: 0; background: #0c1930; font-family: system-ui, sans-serif; }
 .operator-move-strobes .vc-button,.operator-move-combinations .vc-button{min-height:70px;}
 @media(max-width:700px){.operator-move-strobes,.operator-move-combinations{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
+.mobile-original { display:contents; }
+.mobile-deck { display:none; }
+@media(max-width:1100px) {
+  html, body { height:100%; overflow:hidden; }
+  #app { height:100dvh; min-height:0; overflow:hidden; }
+  .topbar { flex:none; }
+  #pagesBar { grid-template-columns:.7fr .85fr 1.2fr 1.1fr 1fr; }
+  .page-tab { font-size:9px; white-space:normal; padding:8px 1px; }
+  #vcRoot { flex:1; min-height:0; height:0; overflow:hidden; padding:4px 6px max(4px,env(safe-area-inset-bottom)); }
+  .operator-page { min-height:0; height:100% !important; }
+  .mobile-deck:not([hidden]) { display:flex; flex-direction:column; height:100%; min-height:0; gap:5px; }
+  .mobile-panel-nav { display:grid; grid-template-columns:44px minmax(0,1fr) 44px;gap:5px;flex:none; }
+  .mobile-panel-nav button, .mobile-panel-nav select, .mobile-form-nav select { min-height:44px; width:100%; color:#e7f1ff; background:#173557; border:1px solid #3c5c84;border-radius:5px; font:12px system-ui; }
+  .mobile-panel-nav button { font-size:24px; }
+  .mobile-panel-nav button:disabled { opacity:.3; }
+  .mobile-panel-stage { flex:1;min-height:0; }
+  .mobile-panel { height:100%;min-height:0;display:grid;gap:6px;align-content:start; }
+  .mobile-panel-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .operator-page .mobile-panel-buttons .vc-button { min-height:44px; height:clamp(44px,15dvh,72px) !important;font-size:12px !important; }
+  .mobile-panel-sliders { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .operator-page .mobile-panel-sliders .vc-slider { height:min(190px,100%) !important;margin:0;min-height:0; }
+  .operator-page .mobile-panel-pad .vc-xypad { width:100% !important;height:min(240px,100%) !important;min-height:0; }
+  .mobile-panel-pad .xypad-area { min-height:60px; }
+  .mobile-panel form { width:100%;padding:0;margin:0;min-width:0; }
+  .mobile-panel form h3 {font-size:12px;margin:0;}
+  .mobile-panel form p {font-size:10px;line-height:1.2;margin:2px 0;}
+  .mobile-panel form label {font-size:11px;margin:0;gap:2px;}
+  .mobile-panel form input,.mobile-panel form select {min-height:36px;font-size:16px;padding:4px;width:100%;}
+  .mobile-panel form button {min-height:44px;font-size:12px;padding:6px;}
+  .mobile-panel .move-scene-fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:2px 0;}
+  .mobile-panel .move-scene-fields fieldset {padding:3px;}
+  .mobile-panel .move-scene-fields label {display:grid;grid-template-columns:1fr 1fr;align-items:center;}
+  .mobile-panel .mobile-form-nav {grid-column:1/-1;}
+  .mobile-panel [hidden] {display:none !important;}
+}
+@media(max-width:1100px) {
+  .mobile-scene-navigation {display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end;}
+  .mobile-panel .move-scene-fields {grid-template-columns:1fr;}
+  .mobile-panel .move-scene-fields fieldset {display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+  .mobile-panel .move-scene-fields legend {font-size:10px;}
+  .mobile-panel .move-scene-fields label {display:flex;flex-direction:column;gap:1px;}
+}

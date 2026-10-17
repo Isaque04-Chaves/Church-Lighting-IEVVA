@@ -1,3 +1,11 @@
+## Base atual do desktop e mobile sem rolagem — 17/10/2026
+
+- Branch mobile atualizada pela main `d5b8049`; preservados QXW, perfis e calibrações. Cinco telas: CULTO, PAR LED, OUTRAS LUZES, MOVIMENTOS e MOVIMENTO AVANÇADO. Interface usa AVANÇADO como rótulo curto da última aba.
+- Paginação mobile de controles, sem exigir rolagem para apertar botões. Setas/seletor fixos dividem grupos e formulários. Os nós e seus listeners são movidos; bloqueios inertes preservados. Desktop retorna ao layout existente.
+- 402 painéis/subpáginas conferidos nas cinco telas em seis áreas úteis. Botões, campos e pads dentro da viewport; sem erros JavaScript. Teste em cópia sem saída física, apenas Loopback interno. Evidências em `wiki/evidencias/2026-10-17-mobile-cinco-telas/`.
+- Auditoria completa detectou pacote de operação recebido da main desatualizado: QXW do ZIP difere do QXW solto de d5b8049. Não foi regenerado, pois esta frente modifica somente a interface mobile. Não declarar auditoria/pacote aprovados para esta base.
+- Safari/iPhone físico, teclado virtual e rede local ainda precisam de conferência; não houve ensaio físico nesta tarefa.
+
 ## Movimentos: nomes, cor preservada, Padrão e prévia — 17/10/2026
 
 - Atualizado por fast-forward ao commit do operador f11592e antes de editar. Os 64 valores dos widgets 800–863 foram preservados integralmente, assim como limites, posições dos pads salvas, fixtures e mapa de saída. Cenas 859/862 e botões 904/907 apenas renomeados: CENTRO DO ALTAR → LATERAIS CRUZADAS, FUNDO DA IGREJA → FRENTE DO ALTAR; mesmos IDs e comandos.
