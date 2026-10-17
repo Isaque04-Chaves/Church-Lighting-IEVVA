@@ -2674,7 +2674,10 @@
         127
       ]
     },
-    "manualAxesReversed": false,
+    "manualAxesReversed": {
+      "pan": true,
+      "tilt": false
+    },
     "mirrorPanCenter": 170
   }
 }

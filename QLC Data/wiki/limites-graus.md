@@ -7,7 +7,7 @@ Valores DMX medidos nos aparelhos e confirmados pelo operador em 17/10/2026, vá
 | Pan (CH1) | 170 | mínimo 210 / máximo 130 | 130–210 |
 | Tilt (CH3) | 127 | máximo 17 | 17–127 |
 
-Abertura e CENTRALIZAR usam Pan 170 / Tilt 127, com os canais finos em zero. Nos controles manuais não há inversão adicional: InvertedAppearance=0 e Reverse=False nos dois eixos. O espelhamento solicitado dos grupos é somente no Pan e usa 170 como centro (Pan espelhado = 340 − Pan); Tilt continua igual.
+Abertura e CENTRALIZAR usam Pan 170 / Tilt 127, com os canais finos em zero. O controle manual inverte somente Pan, uma vez no roteador, em torno de 170 (340−entrada). Tilt permanece direto. As flags InvertedAppearance=0 e Reverse=False são mantidas para evitar dupla inversão. O espelhamento solicitado dos grupos é somente no Pan e usa 170 como centro (Pan espelhado = 340 − Pan); Tilt continua igual.
 
 As porcentagens representam o DMX absoluto (0–255), sem remapear as memórias das cenas. Assim, o zero físico aparece aproximadamente como Pan 66,7% / Tilt 49,8%, arredondado nos indicadores da mesa para 67% / 50%. Não corresponde necessariamente ao centro geométrico do pad. Os extremos não significam que 210 seja numericamente menor que 130: são nomes dos extremos físicos informados.
 
@@ -24,3 +24,5 @@ Os campos de posição em porcentagem e o editor dos oito focos permanecem dispo
 As oito cenas continuam editáveis em porcentagem. Os limites prevalecem sobre posições fora da faixa, sem alterar a memória da cena. Os 64 valores das cenas foram preservados; uma posição fora dos novos limites é restringida na saída, sem sobrescrever a memória.
 
 Atualize o **pacote completo** e os quatro arquivos web: o perfil virtual interno agora tem 146 canais para guardar os limites. Endereços e perfis dos aparelhos físicos não mudam. Preserve as calibrações salvas em um QXW local antes de substituí-lo; o repositório não contém alterações feitas somente no PC da mesa.
+
+A inversão afeta somente o controle manual. As cenas mantêm seus destinos físicos e memórias anteriores. Ao chamar um foco, o pad recebe a coordenada manual inversa do destino aplicado para permitir retomar o controle sem salto.

@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "baseline": "87c128c",
+  "scenePositionsUnchanged": 64,
+  "changedFunctions": [
+    "643"
+  ],
+  "ioMapUnchanged": true
+}

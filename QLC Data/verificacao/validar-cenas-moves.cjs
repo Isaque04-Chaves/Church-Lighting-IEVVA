@@ -21,7 +21,7 @@ const ok=s=>{console.log('PASS '+s);report.checks.push(s);};
 ws.onopen=async()=>{try{
  ws.send('VC_PAGE|4');ws.send('QLC+API|setFunctionStatus|389|1');await sleep(250);
  // Percurso sem os limites antigos.
- for(const pos of [0,255]){for(const id of pads)ws.send(`${id}|XYPAD|${pos}|${pos}`);await sleep(350);const v=await values();for(const a of addr)assert.deepEqual(v.slice(a,a+4),pos===0?[130,0,17,0]:[210,0,127,0]);}
+ for(const pos of [0,255]){for(const id of pads)ws.send(`${id}|XYPAD|${pos}|${pos}`);await sleep(350);const v=await values();for(const a of addr)assert.deepEqual(v.slice(a,a+4),pos===0?[210,0,17,0]:[130,0,127,0]);}
  ok('Quatro pads respeitam os padrões Pan -90/+90 e Tilt -100/0');
  const before=await values();
  for(let scene=0;scene<8;scene++)for(let move=0;move<4;move++)for(let axis=0;axis<2;axis++){
@@ -32,7 +32,7 @@ ws.onopen=async()=>{try{
  ok('64 valores individuais editados e lidos; editar memória não move nem acende aparelhos');
  ws.send('QLC+API|setFunctionStatus|640|1');await sleep(1600);ws.send('VC_PAGE|3');
  for(let scene=0;scene<8;scene++){
-  ws.send('VC_PAGE|3');ws.send(`${900+scene}|255`);await sleep(800);const v=await values();ws.send('VC_PAGE|4');const syncDeadline=Date.now()+1600;let d;do{await sleep(50);d=await read();}while(!pads.every((id,m)=>['x','y'].every((key,axis)=>Math.abs(find(d,id).position[key]-report.positions[scene*8+m*2+axis]*2.55)<.01))&&Date.now()<syncDeadline);
+  ws.send('VC_PAGE|3');ws.send(`${900+scene}|255`);await sleep(800);const v=await values();ws.send('VC_PAGE|4');const syncDeadline=Date.now()+1600;let d;do{await sleep(50);d=await read();}while(!pads.every((id,m)=>['x','y'].every((key,axis)=>Math.abs(find(d,id).position[key]-(axis===0?340-limited(scene,m,0)/256:limited(scene,m,1)/256))<.01))&&Date.now()<syncDeadline);
   for(let move=0;move<4;move++)for(let axis=0;axis<2;axis++){
    const expected=limited(scene,move,axis),p=addr[move]+axis*2;
    assert.equal(v[p]*256+v[p+1],expected,`Foco ${scene}, MOVE ${move+1}, eixo ${axis}`);

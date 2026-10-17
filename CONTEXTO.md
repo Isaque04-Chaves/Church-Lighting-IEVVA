@@ -1,3 +1,9 @@
+## Pan manual invertido nos quatro MOVEs — 17/10/2026
+
+- Pan manual invertido uma vez no roteador, em torno do zero físico 170 (340−Pan), tanto na mesa quanto na web. Tilt permanece direto; flags dos pads continuam desligadas para evitar dupla inversão. Centro 170/127 e limites Pan 130–210 / Tilt 17–127 mantidos.
+- Teste no motor real, cópia somente Loopback: 16 verificações de quatro controles/centros, três grupos, oito cenas e retorno ao manual aprovadas; auditoria XSD e preservação das 64 memórias aprovadas. Evidências em wiki/evidencias/2026-10-17-pan-manual-invertido/. Sem teste físico.
+- A inversão é do controle manual: os 64 valores e a posição física das cenas gravadas não mudam. Ao chamar foco, o roteador aplica o destino físico e sincroniza o pad à coordenada manual inversa, depois do limite, evitando salto ao retomar. Grupos continuam espelhando somente Pan.
+
 ## Correção do mapa físico dos COBs — 17/10/2026
 
 - Evidências em wiki/evidencias/2026-10-17-referencias-dmx-cobs/: 23 verificações de referências/limites/grupos/focos, 18 de indicadores, quatro gestos nativos e nove alternâncias COB aprovadas em cópias só Loopback. Auditoria XSD e preservação das 64 memórias aprovadas; pacotes e manual atualizados. Sem teste físico nesta tarefa.

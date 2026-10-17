@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "MOVE 1: Pan invertido 340−entrada, Tilt intacto e centro 170/127",
+    "MOVE 2: Pan invertido 340−entrada, Tilt intacto e centro 170/127",
+    "MOVE 3: Pan invertido 340−entrada, Tilt intacto e centro 170/127",
+    "MOVE 4: Pan invertido 340−entrada, Tilt intacto e centro 170/127",
+    "Grupo 638: qualquer pad comanda; somente Pan espelhado",
+    "Grupo 639: qualquer pad comanda; somente Pan espelhado",
+    "Grupo 640: qualquer pad comanda; somente Pan espelhado",
+    "Cena 1: destino físico preservado, sem inverter a calibração",
+    "Cena 2: destino físico preservado, sem inverter a calibração",
+    "Cena 3: destino físico preservado, sem inverter a calibração",
+    "Cena 4: destino físico preservado, sem inverter a calibração",
+    "Cena 5: destino físico preservado, sem inverter a calibração",
+    "Cena 6: destino físico preservado, sem inverter a calibração",
+    "Cena 7: destino físico preservado, sem inverter a calibração",
+    "Cena 8: destino físico preservado, sem inverter a calibração",
+    "Retorno ao manual sincroniza o pad à coordenada inversa, sem salto no foco"
+  ]
+}

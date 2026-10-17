@@ -21,9 +21,9 @@ ws.onopen=async()=>{try{
 
  ws.send('VC_PAGE|4');await sleep(200);await fn(389);
  for(let i=0;i<4;i++){
-  ws.send(`${pads[i]}|XYPAD|61.5|191.25`);await sleep(300);const v=await values();assert.deepEqual(v.slice(addr[i],addr[i]+4),[130,0,127,0]);
+  ws.send(`${pads[i]}|XYPAD|61.5|191.25`);await sleep(300);const v=await values();assert.deepEqual(v.slice(addr[i],addr[i]+4),[210,0,127,0]);
   await fn(378+i,500);const data=await vc();assert.deepEqual(find(data,pads[i]).position,{x:170,y:127});
-  ok(`MOVE ${i+1}: Pan/Tilt diretos, sem flags de inversão; centro físico DMX 170/127`);
+  ok(`MOVE ${i+1}: Pan manual invertido no roteador, Tilt direto; centro físico DMX 170/127`);
  }
  for(const [mode,members]of [[638,[0,3]],[639,[1,2]],[640,[0,1,2,3]]]){
   await fn(mode,1500);

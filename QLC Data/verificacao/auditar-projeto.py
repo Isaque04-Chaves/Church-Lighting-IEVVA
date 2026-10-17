@@ -128,6 +128,8 @@ def audit(schema=None):
         require('setFixture' not in scripts[target] and 'startFunction' not in scripts[target], 'Marcador de leitura atua em equipamentos')
     require('var displayed = Math.round(Math.min(1,position / 65280) * 100)'    in scripts[643], 'Indicadores devem usar a mesma referência percentual das cenas')
     require('function positionValues(p) { var x = Math.min(65280,' in scripts[643] and 'var y = Math.min(65280,' in scripts[643], 'Pan e Tilt devem usar coordenadas diretas, sem inversão adicional')
+    require('var out = mirror(positionValues(p));' in scripts[643], 'Pan manual deve ser invertido em torno de 170')
+    require('writePosition(move,positionValues(targets.slice' in scripts[643], 'Cenas não devem receber a inversão manual')
     require('var initialPosition = [170,0,127,0]' in scripts[643], 'Referência física inicial dos MOVEs incorreta')
     require('return (43520-v)*90/10240' in scripts[643] and 'return (v-32512)*100/28160' in scripts[643], 'Referências físicas DMX incorretas')
     for pad in root.findall('.//q:XYPad', ns):
