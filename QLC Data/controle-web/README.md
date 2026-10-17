@@ -1,3 +1,9 @@
+## Tablet Samsung e fade dos MOVEs — 17/10/2026
+
+As cinco janelas ficam na linha superior também no Samsung Internet, sem dropdown, em todas as larguras. ACENDER/APAGAR MOVEs usam fade fixo de **0,8s**, independente da seleção em CULTO. O fade ocorre no motor QLC+, inclusive nos botões nativos; brilho manual continua direto.
+
+Atualize o projeto pelo pacote de operação, feche/reabra o QLC+ e copie os quatro arquivos web. Abra `/operadores.html?v=tablet-fade17` para recarregar esta revisão. O cache dos recursos está versionado como20261017-tablet-fade.
+
 ## Dez cenas de posição — 17/10/2026
 
 MOVIMENTOS oferece os oito focos já calibrados mais **CENTRALIZAR OS QUATRO** e **FUNDO DA IGREJA**. As duas novas são cenas editáveis, com Pan/Tilt dos quatro aparelhos, e aguardam calibração física. Começam provisoriamente em50%/100%; não representam posições medidas na igreja.

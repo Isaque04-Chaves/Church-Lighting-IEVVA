@@ -1,0 +1,10 @@
+{
+  "motivo": "Pedido do operador: ACENDER/APAGAR MOVEs com fade fixo0,8s independente do CULTO. Apenas CH6 dos quatro aparelhos; coordenadas e abertura apagada preservadas.",
+  "roteador_sha256": "c29e53716c3e225edbc2bd7ce9593599cc7309068880dbad0764c3190b4bbbfe",
+  "comandos_roteador": [
+    {
+      "antes": "var opticRequest=Engine.getChannelValue(2,145);if(opticRequest!==lastOpticRequest){var command=Engine.getChannelValue(2,144);if(command>=1&&command<=7){var options=[[16,16,0,0,0],[40,0,64,0,0],[null,32,96,0,0],[null,48,180,0,0],[null,0,0,64,0],[null,64,200,96,0],[0,0,0,0,0]];var settings=options[command-1];for(var m=0;m<4;m++)for(var k=0;k<5;k++)if(settings[k]!==null)Engine.setFixture(fixtures[m],opticPhysicalChannels[k],settings[k]);if(command===7)for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,0);}else if(command>=10&&command<=13){var strobe=[0,25,90,180][command-10];for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,strobe);}if(command===20||command===21){powerTarget=command===20?255:0;pendingPowerSync=true;for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],5,powerTarget);}lastOpticRequest=opticRequest;}",
+      "depois": "var opticRequest=Engine.getChannelValue(2,145);if(opticRequest!==lastOpticRequest){var command=Engine.getChannelValue(2,144);if(command>=1&&command<=7){var options=[[16,16,0,0,0],[40,0,64,0,0],[null,32,96,0,0],[null,48,180,0,0],[null,0,0,64,0],[null,64,200,96,0],[0,0,0,0,0]];var settings=options[command-1];for(var m=0;m<4;m++)for(var k=0;k<5;k++)if(settings[k]!==null)Engine.setFixture(fixtures[m],opticPhysicalChannels[k],settings[k]);if(command===7)for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,0);}else if(command>=10&&command<=13){var strobe=[0,25,90,180][command-10];for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,strobe);}if(command===20||command===21){powerTarget=command===20?255:0;pendingPowerSync=true;for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],5,powerTarget,800);}lastOpticRequest=opticRequest;}"
+    }
+  ]
+}

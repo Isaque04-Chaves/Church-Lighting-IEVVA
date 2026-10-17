@@ -26,7 +26,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |
 | Parar fumaça | PARAR FUMACA; ventoinhas na barra conjunta |
-| Apagar no encerramento | APAGAR CULTO; APAGAR MOVES na aba MOVIMENTOS |
+| Apagar no encerramento | APAGAR CULTO; APAGAR MOVES na aba MOVIMENTOS (fade fixo0,8s) |
 | Suspender a luz | BLACKOUT; ela pode voltar ao liberar |
 
 ## Algo não respondeu…

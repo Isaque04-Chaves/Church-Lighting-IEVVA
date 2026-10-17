@@ -1,3 +1,10 @@
+## Abas no tablet e fade fixo dos MOVEs — 17/10/2026
+
+- Pedido corrigido pelo operador: ACENDER/APAGAR MOVEs usam fade fixo de0,8s, independente da opção escolhida em CULTO. Apenas o comando20/21 do roteador643 passa800ms ao fader nativo Engine.setFixture; abertura apagada, brilho manual, posição e demais canais preservados. Não há temporizador no navegador nem mudança nas cenas de CULTO.
+- Samsung Internet: dropdown vinha da classe automática is-compact do QLC+, que podia atuar acima do breakpoint1100px. CSS da apresentação mantém cinco abas visíveis em linha em todas as larguras, inclusive com is-compact. Não altera arquivos nativos do QLC+. Cache20261017-tablet-fade.
+- Extensão de intensidade explicitada em calibracao/extensao-fade-moves-800ms.json, sem sobrescrever checkpoint físico ou extensão anterior. A guarda reverte somente esse comando em memória e continua comparando snapshots,64 memórias, fixtures/saídas/perfis à referência física. As16 memórias novas também permanecem iguais à main desta tarefa.
+- Pacote regenerado. Seis rampas (acender/apagar para as três seleções de CULTO), reversão durante a rampa e preservação dos demais canais aprovadas no QLC+5.2.2 em cópia somente Loopback. Navegação aprovada em10 combinações de viewport/identificador de navegador,63 inspeções de alinhamento e19 testes da regressão de posição. Auditoria/XSD,80 memórias idênticas à main e guarda de calibração aprovados. Evidências em wiki/evidencias/2026-10-17-tablet-fade/. Sem teste no Samsung/Safari físicos.
+
 ## Dez focos editáveis e checkpoint físico — 17/10/2026
 
 - Base física e7c9add enviada pelo operador. Checkpoint imutável em QLC Data/calibracao/2026-10-17-e7c9add: ZIP original QXW+sete QXFs, tabela dos oito focos/64 coordenadas, destinos DMX e SHA-256. Não houve nova medição física nem inferência de planta/dimensões da igreja.

@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "memoria: alteração rejeitada",
+    "roteador: alteração rejeitada"
+  ]
+}

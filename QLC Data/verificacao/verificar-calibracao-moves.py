@@ -11,6 +11,13 @@ def extract(project):
     widgets={int(w.get('ID')):w for w in tree.xpath('//q:VirtualConsole//*[@ID and @Caption]',namespaces=ns)}
     memories={str(i):dict(widgets[i].find('q:Level',ns).attrib) for i in range(800,864)}
     router=tree.xpath('//q:Engine/q:Function[@ID="643"]',namespaces=ns)[0]
+    # Authorized intensity-only change: normalize before the ten-scene extension.
+    fade=json.loads((BASE/'calibracao/extensao-fade-moves-800ms.json').read_text())
+    if digest(E.tostring(router,method='c14n'))==fade['roteador_sha256']:
+        replacements={x['depois']:x['antes'] for x in fade['comandos_roteador']}
+        for command in router.findall('q:Command',ns):
+            decoded=unquote(command.text or '')
+            if decoded in replacements:command.text=quote(replacements[decoded],safe='')
     # Normalize only the four explicitly authorized extension commands back to
     # their original bytes before checking the immutable physical checkpoint.
     extension=json.loads((BASE/'calibracao/extensao-dez-cenas.json').read_text())

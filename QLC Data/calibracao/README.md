@@ -9,3 +9,5 @@ Nunca substitua um checkpoint existente. Uma recalibração autorizada deve gera
 Git e SHA-256 permitem detectar mudanças e recuperar versões; não são criptografia nem cópia externa independente. Publicar o commit que contém este checkpoint no repositório remoto fornece outra cópia. Para maior resiliência, mantenha também uma cópia externa do ZIP e de mapa.json em local controlado pelo responsável.
 
 [Extensão técnica autorizada para dez cenas](extensao-dez-cenas.json): os oito focos originais continuam protegidos; Centralizar os Quatro e Fundo da Igreja aguardam a próxima calibração do operador.
+
+[Fade fixo autorizado dos MOVEs](extensao-fade-moves-800ms.json): um único comando de intensidade usa800ms; snapshots e memórias de posição permanecem iguais.

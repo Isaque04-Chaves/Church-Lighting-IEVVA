@@ -135,6 +135,7 @@ def audit(schema=None):
     require('var pendingPowerSync=true;var powerTarget=0;' in scripts[643] and 'for(var boot=0;boot<4;boot++)Engine.setFixture([10,11,22,23][boot],5,0);' in scripts[643], 'MOVEs devem iniciar apagados mesmo após salvar acesos')
     require('function sceneTilt(' in scripts[643] and '4352+(v[2]*256+v[3])*28160/65280' in scripts[643] and '(position-4352)*100/28160' in scripts[643], 'Tilt deve ocupar todo o mapa e usar a referência relativa nas cenas e indicadores')
     require('function scenePan(' in scripts[643] and 'if(percent===50)return 43520' in scripts[643], 'Editor Pan50% deve chamar centro170')
+    require('Engine.setFixture(fixtures[m],5,powerTarget,800);' in scripts[643], 'ACENDER/APAGAR MOVEs devem usar fade fixo de800ms')
     require('var initialPosition = [170,0,127,0]' in scripts[643], 'Referência física inicial dos MOVEs incorreta')
     require('return (43520-v)*90/10240' in scripts[643] and 'return (v-32512)*100/28160' in scripts[643], 'Referências físicas DMX incorretas')
     for pad in root.findall('.//q:XYPad', ns):

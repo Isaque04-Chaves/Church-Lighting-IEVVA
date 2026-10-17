@@ -517,3 +517,16 @@ body {font-optical-sizing:auto;font-weight:400;}
 .operator-move-tabs button,.move-numbers button,.move-degree-limits button,.move-scene-editor button {font-weight:500 !important;}
 .operator-page h2,.operator-page h3,.brand-title,.operator-page .slider-value {font-weight:600 !important;}
 .operator-page .slider-value,input[type="number"],output,.move-number-status {font-variant-numeric:tabular-nums lining-nums;}
+
+/* Todas as larguras: navegação direta, inclusive quando o QLC+ marca is-compact. */
+#pagesSelect { display: none !important; }
+#pagesBar { display: grid !important; grid-template-columns: repeat(5,minmax(0,1fr)); width: 100%; min-width: 0; overflow: visible; }
+#pagesBar .page-tab { min-width: 0; width: 100%; white-space: normal; overflow-wrap: anywhere; }
+/* Tablets em modo paisagem: a linha de janelas ocupa toda a largura. */
+@media (min-width:1101px) and (max-width:1400px) {
+  .topbar { display:grid; grid-template-columns:92px minmax(0,1fr); gap:6px 12px; }
+  .brand { display:none; }
+  .pages-wrap { grid-column:1 / -1; grid-row:1; width:100%; }
+  #wsStatus { grid-column:1; grid-row:2; min-width:0; }
+  .operator-safety-host { grid-column:2; grid-row:2; min-width:0; }
+}

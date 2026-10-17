@@ -1,3 +1,14 @@
+## Tablet Samsung e fade fixo dos MOVEs
+
+Execute sequencialmente, somente em cópia separada com Loopback interno e sem equipamentos:
+
+```text
+node "QLC Data/verificacao/validar-fade-moves-800ms.cjs" COPIA_LOOPBACK.qxw 18780 /CAMINHO/fade.json
+python "QLC Data/verificacao/validar-abas-tablet.py" --workspace COPIA_LOOPBACK.qxw --porta 18780 --saida /CAMINHO/abas
+```
+
+O primeiro mede seis rampas e reversão no motor e confere preservação dos outros canais. O segundo usa Chromium com identificadores de Samsung Internet/Safari, cinco resoluções, toque e classe is-compact forçada; não substitui teste nesses aparelhos/navegadores reais.
+
 ## Dez focos e preservação do mapa físico — 17/10/2026
 
 ```text

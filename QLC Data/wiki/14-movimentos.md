@@ -4,7 +4,7 @@
 
 ![Tela MOVIMENTOS da Virtual Console](imagens/console/movimentos.png)
 
-Use **ACENDER MOVES / APAGAR MOVES** nesta aba; ajuste o brilho em **MOVIMENTO AVANÇADO**. Em MOVIMENTOS, escolha **Ministro, Igreja, Músicos, Púlpito, Laterais Cruzadas, Laterais, Teto, Frente do Altar, Centralizar os Quatro ou Fundo da Igreja**.
+Use **ACENDER MOVES / APAGAR MOVES** nesta aba, com fade fixo de **0,8s**, independente da seleção em CULTO; ajuste o brilho em **MOVIMENTO AVANÇADO**. Em MOVIMENTOS, escolha **Ministro, Igreja, Músicos, Púlpito, Laterais Cruzadas, Laterais, Teto, Frente do Altar, Centralizar os Quatro ou Fundo da Igreja**.
 
 As dez opções são cenas de posição editáveis. As oito primeiras preservam o mapa físico do commit e7c9add. **Centralizar os Quatro** e **Fundo da Igreja** aguardam calibração: iniciam provisoriamente em Pan50%/Tilt100% nos quatro aparelhos. Centralizar nesta aba aplica a cena configurada; o botão antigo no avançado continua o centro fixo dos joysticks.
 
