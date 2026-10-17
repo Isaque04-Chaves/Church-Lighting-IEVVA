@@ -1,3 +1,15 @@
+# Interface web atual — cinco telas e painéis sem rolagem
+
+**17/10/2026:** atualizada pela interface desktop mais recente. MOVIMENTOS contém os comandos/cenas dos MOVEs; pads, limites e configuração ficam em MOVIMENTO AVANÇADO, com aba curta AVANÇADO no celular.
+
+As cinco abas permanecem no topo. Dentro de cada tela, setas e seletor fixo trocam os painéis. Botões e campos ficam na área visível, com paginação de grupos/formulários em vez de rolagem. Os controles gerais continuam no topo. Nenhuma calibração ou configuração DMX foi alterada.
+
+[Galeria atual e relatório dos painéis](evidencias/2026-10-17-mobile-cinco-telas/README.md) · [Instalar interface](../controle-web/README.md).
+
+Os textos e imagens abaixo documentam revisões anteriores e não representam a estrutura atual de cinco abas.
+
+---
+
 # Interface mobile web — guia inicial
 
 > A galeria abaixo registra a revisão anterior de quatro abas. A versão atual tem MOVIMENTO AVANÇADO e MOVIMENTOS; veja a [nova operação](14-movimentos.md). Os hashes e datas das capturas antigas permanecem preservados.
