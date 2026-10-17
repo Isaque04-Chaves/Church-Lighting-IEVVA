@@ -1,3 +1,13 @@
+# Revisão atual — controles juntos, sem subpainéis
+
+**17/10/2026:** a paginação interna foi retirada conforme preferência do operador. As cinco abas principais permanecem. Botões compactos aparecem juntos; a rolagem é permitida se o conteúdo exceder a tela. MOVIMENTO AVANÇADO usa o layout contínuo anterior, com rolagem.
+
+Tipografia **Fira Code**, incorporada no CSS. Instale os quatro arquivos da interface; a fonte não exige download externo. Nenhum comando DMX foi alterado.
+
+[Instalação e atualização](../controle-web/README.md) · [Capturas e verificação da Fira Code](evidencias/2026-10-17-continuo-fira/README.md). Os registros abaixo descrevem revisões anteriores, preservadas para comparação.
+
+---
+
 # Interface web atual — cinco telas e painéis sem rolagem
 
 **17/10/2026:** atualizada pela interface desktop mais recente. MOVIMENTOS contém os comandos/cenas dos MOVEs; pads, limites e configuração ficam em MOVIMENTO AVANÇADO, com aba curta AVANÇADO no celular.

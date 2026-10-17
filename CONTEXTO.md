@@ -1,3 +1,10 @@
+## Preferência corrigida: controles juntos e Fira Code — 17/10/2026
+
+- Operador rejeitou paginação interna. Removida função installMobilePanels e suas regras de viewport fixa. Os controles permanecem juntos nas respectivas janelas; rolagem vertical permitida quando necessário. MOVIMENTO AVANÇADO restaurado ao layout contínuo com pads/posição/limites/ajustes locais anteriores.
+- Grades compactas: CULTO com três colunas de cenas; PAR LED com quatro colunas e barras horizontais; MOVIMENTOS com cenas/efeitos em quatro colunas. Cinco abas principais preservadas. Ritmos iniciam expandidos.
+- Fonte Fira Code aplicada a texto, controles e campos; arquivo variável e licença OFL distribuídos localmente em controle-web/fonts. A fonte foi incorporada no CSS após confirmar que o servidor não serviu o TTF separado. A pasta fonts guarda fonte/licença para reprodução. Atualização na mesa exige os quatro arquivos habituais; URL /operadores.html?v=fira17.
+- Validação contínua anterior à troca de fonte passou em 30 layouts. Verificação final com Fira Code carregada também passou em 30 layouts; fonte local confirmada e comparada byte a byte com o arquivo licenciado. Evidências em wiki/evidencias/2026-10-17-continuo-fira/. A auditoria do pacote da main continua pendente pelo ZIP desatualizado; nenhum QXW, calibração ou perfil foi modificado.
+
 ## Base atual do desktop e mobile sem rolagem — 17/10/2026
 
 - Branch mobile atualizada pela main `d5b8049`; preservados QXW, perfis e calibrações. Cinco telas: CULTO, PAR LED, OUTRAS LUZES, MOVIMENTOS e MOVIMENTO AVANÇADO. Interface usa AVANÇADO como rótulo curto da última aba.

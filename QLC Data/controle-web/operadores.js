@@ -39,10 +39,11 @@ function operatorUpdateSafety() {
 }
 
 setSelectedPage = function (index) {
+  const previousPage = state.selectedPage;
   nativeSelectPage(index);
   operatorUpdateSafety();
   document.querySelectorAll('.page-tab').forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'page' : 'false'));
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (previousPage !== index) window.scrollTo({ top: 0, behavior: 'instant' });
 };
 
 function operatorContainer(parent, className, label) {
@@ -120,7 +121,7 @@ function operatorReflow(vcData) {
       const details = document.createElement('details');
       details.className = 'operator-rhythms';
       const key = source.filter(w => w.type === 'Button' && operatorPatterns.includes(w.caption)).map(w => w.id).join(',');
-      details.open = operatorRhythmsOpen.has(key) ? operatorRhythmsOpen.get(key) : document.documentElement.clientWidth > 700;
+      details.open = operatorRhythmsOpen.has(key) ? operatorRhythmsOpen.get(key) : true;
       details.addEventListener('toggle', () => operatorRhythmsOpen.set(key, details.open));
       const summary = document.createElement('summary');
       summary.textContent = 'Ritmos · usar após liberação no local';
@@ -232,6 +233,7 @@ function operatorReflow(vcData) {
   });
   vcRoot.querySelectorAll('.vc-slider').forEach(el => {
     const w = state.widgets[el.dataset.id];
+    if (el.closest('.operator-par,.operator-border')) el.classList.add('operator-horizontal');
     const input = el.querySelector('input[type="range"]');
     if (input) input.setAttribute('aria-label', w?.data?.caption || 'Nível');
   });
@@ -246,96 +248,15 @@ function operatorReflow(vcData) {
 renderPages = function (vcData) {
   nativeRenderPages(vcData);
   operatorReflow(vcData);
-  installMobilePanels();
+  configureMobileNavigation();
 };
 
-// Fixed mobile pages: move existing nodes with their listeners, never clone commands.
-function installMobilePanels() {
-  installMobilePanels.cleanup?.();
-  const media = window.matchMedia('(max-width: 1100px)');
-  const controllers = [];
-  const shortNames = ['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'AVANÇADO'];
+// Keep the five top-level destinations; controls remain together in each page.
+function configureMobileNavigation() {
+  const names = ['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'AVANÇADO'];
   document.querySelectorAll('.page-tab').forEach((tab, i) => {
-    tab.setAttribute('aria-label', state.vcData?.pages?.[i]?.caption || tab.textContent);
     tab.title = tab.textContent;
-    if (shortNames[i]) tab.textContent = shortNames[i];
+    tab.setAttribute('aria-label', tab.textContent);
+    tab.textContent = names[i] || tab.textContent;
   });
-  document.querySelectorAll('.operator-page').forEach(page => {
-    const original = document.createElement('div'); original.className = 'mobile-original';
-    while (page.firstChild) original.appendChild(page.firstChild);
-    page.appendChild(original);
-    const deck = document.createElement('section'); deck.className = 'mobile-deck';
-    const nav = document.createElement('nav'); nav.className = 'mobile-panel-nav'; nav.setAttribute('aria-label', 'Painéis desta tela');
-    const prev = document.createElement('button'); prev.textContent = '‹'; prev.setAttribute('aria-label', 'Painel anterior');
-    const select = document.createElement('select'); select.setAttribute('aria-label', 'Escolher painel');
-    const next = document.createElement('button'); next.textContent = '›'; next.setAttribute('aria-label', 'Próximo painel');
-    nav.append(prev, select, next); deck.appendChild(nav);
-    const stage = document.createElement('div'); stage.className = 'mobile-panel-stage';deck.appendChild(stage);page.appendChild(deck);
-    const groups = [];
-    function titleFor(el) {
-      if (el.closest('.operator-scene')) return 'Cenas do culto';
-      if (el.closest('.operator-fades')) return 'Tempo das transições';
-      let p = el.parentElement;
-      while (p && p !== original) {
-        const w = state.widgets[p.dataset.id]?.data;
-        if (w?.caption && !['Frame','MASTER'].includes(w.caption)) return w.caption;
-        if (p.getAttribute('aria-label')) return p.getAttribute('aria-label');
-        p = p.parentElement;
-      }
-      return page.dataset.console;
-    }
-    const all = [...original.querySelectorAll('.vc-button,.vc-slider,.vc-xypad,form')].filter(el => {
-      if (el.closest('form') && el.tagName !== 'FORM') return false;
-      if (el.tagName === 'FORM') return true;
-      const w = state.widgets[el.dataset.id]?.data;
-      if (!w || w.visible === false) return false;
-      if ((w.geometry.x < 0 || w.geometry.y < 0) && ![283,287,291,295].includes(w.id)) return false;
-      // Internal degree-limit banks are not operator-facing widgets.
-      if (w.id >= 2004 && w.id <= 2036) return false;
-      return true;
-    });
-    for (const el of all) {
-      if (el.closest('[inert]')) el.inert = true;
-      const type = el.tagName === 'FORM' ? 'form' : el.classList.contains('vc-button') ? 'buttons' : el.classList.contains('vc-xypad') ? 'pad' : 'sliders';
-      const title = el.getAttribute('aria-label') && type === 'form' ? el.getAttribute('aria-label') : titleFor(el);
-      let group = groups.at(-1);
-      const capacity = type === 'buttons' ? 4 : type === 'sliders' ? 2 : 1;
-      if (!group || group.title !== title || group.type !== type || group.nodes.length >= capacity) {
-        group = { title, type, nodes: [], anchors: [] };groups.push(group);
-      }
-      group.nodes.push(el);
-      const marker = document.createComment('mobile-position');el.before(marker);group.anchors.push(marker);
-    }
-    let selected = 0;
-    for (const [i, g] of groups.entries()) {
-      const panel = document.createElement('section');panel.className = `mobile-panel mobile-panel-${g.type}`;panel.dataset.panel = i;panel.setAttribute('aria-label',g.title);g.panel=panel;stage.appendChild(panel);
-      select.add(new Option(`${i + 1}/${groups.length} · ${g.title}`, String(i)));
-      for(const el of g.nodes) if(el.tagName==='FORM') prepareForm(el);
-    }
-    function prepareForm(form) {
-      if(form.classList.contains('move-scene-editor')) {
-        const sets=[...form.querySelectorAll('fieldset')];
-        const row=document.createElement('div');row.className='mobile-scene-navigation';
-        const label=form.querySelector(':scope > label');const choice=document.createElement('select');choice.setAttribute('aria-label','MOVE a editar');
-        sets.forEach((set,i)=>choice.add(new Option(`MOVE ${i+1}`,String(i))));
-        const show=()=>sets.forEach((set,i)=>set.hidden=i!==Number(choice.value));choice.onchange=show;row.append(label,choice);form.prepend(row);show();return;
-      }
-      const fields = [...form.querySelectorAll(':scope > label, :scope > .move-scene-fields > fieldset')];
-      if(fields.length<=2)return;
-      const tools=document.createElement('div');tools.className='mobile-form-nav';
-      const choice=document.createElement('select');choice.setAttribute('aria-label','Campos do ajuste');
-      const count=Math.ceil(fields.length/2);
-      for(let i=0;i<count;i++)choice.add(new Option(`Campos ${i*2+1}–${Math.min(fields.length,i*2+2)}`,String(i)));
-      const show=()=>fields.forEach((f,i)=>f.hidden=Math.floor(i/2)!==Number(choice.value));choice.addEventListener('change',show);tools.appendChild(choice);form.prepend(tools);show();
-    }
-    function show(i) { selected=Math.max(0,Math.min(groups.length-1,i));select.value=String(selected);groups.forEach((g,n)=>g.panel.hidden=n!==selected);prev.disabled=selected===0;next.disabled=selected===groups.length-1; }
-    prev.onclick=()=>show(selected-1);next.onclick=()=>show(selected+1);select.onchange=()=>show(Number(select.value));show(0);
-    function adapt() {
-      if(media.matches){groups.forEach(g=>g.nodes.forEach(el=>{el.hidden=false;g.panel.appendChild(el);}));original.hidden=true;deck.hidden=false;}
-      else{groups.forEach(g=>g.nodes.forEach((el,i)=>{g.anchors[i].after(el);}));original.hidden=false;deck.hidden=true;}
-    }
-    controllers.push(adapt);adapt();
-  });
-  const adapt=()=>controllers.forEach(fn=>fn());media.addEventListener('change',adapt);
-  installMobilePanels.cleanup=()=>media.removeEventListener('change',adapt);
 }

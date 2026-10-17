@@ -1,3 +1,5 @@
+> **Atualização de 17/10/2026:** ao instalar esta revisão, copie os quatro arquivos da interface. A tipografia Fira Code está incorporada no CSS, sem necessidade de instalar uma fonte no celular. A interface voltou a mostrar os controles juntos; rolagem vertical é permitida, principalmente em MOVIMENTO AVANÇADO. Abra `/operadores.html?v=fira17` após atualizar.
+
 # Configurar QLC+ e celular
 
 Referência: **QLC+ 5.2.2** e projeto `infraestrutura-iluminacao-igreja-univ1.qxw`. O computador executa o projeto; o celular abre a interface servida pelo próprio QLC+. Não é necessário instalar QLC+ no telefone.

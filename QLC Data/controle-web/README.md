@@ -1,3 +1,29 @@
+# Interface atual — controles juntos e Fira Code
+
+Revisão de 17/10/2026: removida a paginação mobile por solicitação do operador. As cinco abas principais permanecem no topo. Dentro de cada tela, os controles aparecem juntos em grades compactas; há rolagem vertical quando o conteúdo não cabe. MOVIMENTO AVANÇADO voltou à apresentação contínua com rolagem e aos ajustes locais que já existiam antes da paginação.
+
+MOVIMENTOS exibe todos os seus botões juntos. CULTO usa três colunas de cenas. PAR LED usa quatro colunas de cores e barras horizontais de nível/velocidade. Ritmos iniciam expandidos. OUTRAS LUZES e o avançado podem precisar de rolagem; nenhum controle é recortado para forçar a tela a caber.
+
+A fonte é **Fira Code**, servida localmente pelo próprio QLC+, inclusive em botões e campos. Não depende do Google Fonts nem da Internet durante a operação.
+
+## Atualizar na mesa
+
+Copie `operadores.html`, `operadores.css`, `operadores.js`, `posicoes-moves.js`  para `C:\QLC+5\Web` (ou a pasta Web da instalação ativa). Preserve os arquivos `webaccess-v5.*` do QLC+.
+
+A fonte está incorporada em `operadores.css`; o instalador copia os quatro arquivos:
+
+```sh
+python instalar-controle.py --web-dir "C:\QLC+5\Web"
+```
+
+Abra `/operadores.html?v=fira17` no mesmo endereço/porta do computador. A referência versionada no HTML força a atualização dos arquivos próprios; a fonte vem incorporada no CSS, sem requisição externa.
+
+Validação da revisão contínua: `validar-layout-continuo.py`. O validador anterior de painéis documenta uma solução substituída e não se aplica a esta apresentação.
+
+---
+
+## Histórico da revisão paginada (substituída)
+
 # Interface web mobile — cinco telas
 
 Atualizada em 17/10/2026 para o desktop da main `d5b8049`.
