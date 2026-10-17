@@ -1,0 +1,54 @@
+{
+  "motivo": "Pedido do operador: duas cenas editáveis adicionais, sem recalibrar as oito existentes.",
+  "checkpoint_fisico": "2026-10-17-e7c9add",
+  "comandos_roteador": [
+    {
+      "antes": "function scenePan(scene,move,percent){if(percent===50)return 43520;var saved=calibratedPanTargets[scene][move];return percent===saved[0]?saved[1]:Math.round(53760-percent*20480/100);}",
+      "depois": "function scenePan(scene,move,percent){if(percent===50)return 43520;var saved=(calibratedPanTargets[scene]||[])[move];return saved&&percent===saved[0]?saved[1]:Math.round(53760-percent*20480/100);}"
+    },
+    {
+      "antes": "function sceneTilt(scene,move,percent){var saved=calibratedTiltTargets[scene][move];return percent===saved[0]?saved[1]:Math.round(4352+percent*28160/100);}",
+      "depois": "function sceneTilt(scene,move,percent){var saved=(calibratedTiltTargets[scene]||[])[move];return saved&&percent===saved[0]?saved[1]:Math.round(4352+percent*28160/100);}"
+    },
+    {
+      "antes": "var requests = [initialPosition.slice(),initialPosition.slice(),initialPosition.slice(),initialPosition.slice()]; var previous = inputPositions(); var mode = -1; var centers = [0,0,0,0,0]; var shutterInputs = [0,0,0,0]; var offSeen = 0; var dimmerInputs = [0,0,0,0]; var sceneTriggers = [0,0,0,0,0,0,0,0];",
+      "depois": "var requests = [initialPosition.slice(),initialPosition.slice(),initialPosition.slice(),initialPosition.slice()]; var previous = inputPositions(); var mode = -1; var centers = [0,0,0,0,0]; var shutterInputs = [0,0,0,0]; var offSeen = 0; var dimmerInputs = [0,0,0,0]; var sceneTriggers = [0,0,0,0,0,0,0,0,0,0];"
+    },
+    {
+      "antes": "for (var scene = 0; scene < 8; scene++) { var trigger = Engine.getChannelValue(2,21+scene); if (trigger === 255 && sceneTriggers[scene] !== 255) { mode = -1; var targets = []; for (var move = 0; move < 4; move++) { for (var axis = 0; axis < 2; axis++) { var percent = Math.max(0,Math.min(100,Engine.getChannelValue(2,47+scene*8+move*2+axis))); var position = axis===0?scenePan(scene,move,percent):sceneTilt(scene,move,percent); targets.push(Math.floor(position/256)); targets.push(position%256); } } for(var move=0;move<4;move++){writePosition(move,positionValues(targets.slice(move*4,move*4+4)));padTargets[move]=manualInput(requests[move]);}pendingPadSync=true; } sceneTriggers[scene] = trigger; }",
+      "depois": "for (var scene = 0; scene < 10; scene++) { var trigger = Engine.getChannelValue(2,scene<8?21+scene:162+scene-8); if (trigger === 255 && sceneTriggers[scene] !== 255) { mode = -1; var targets = []; for (var move = 0; move < 4; move++) { for (var axis = 0; axis < 2; axis++) { var percent = Math.max(0,Math.min(100,Engine.getChannelValue(2,(scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis))); var position = axis===0?scenePan(scene,move,percent):sceneTilt(scene,move,percent); targets.push(Math.floor(position/256)); targets.push(position%256); } } for(var move=0;move<4;move++){writePosition(move,positionValues(targets.slice(move*4,move*4+4)));padTargets[move]=manualInput(requests[move]);}pendingPadSync=true; } sceneTriggers[scene] = trigger; }"
+    }
+  ],
+  "roteador_expandido_sha256": "64d2075a3a8bfa1e15490d3398413404b235641480fba4bce2c66ebbfc751645",
+  "perfil_interno_sha256": "d6351db0c496c6824ff403d512c7ee96d05c347723d1864ffe9dbe3e1181b307",
+  "cenas_pendentes": [
+    "CENTRALIZAR OS QUATRO",
+    "FUNDO DA IGREJA"
+  ],
+  "memorias_novas": [
+    864,
+    865,
+    866,
+    867,
+    868,
+    869,
+    870,
+    871,
+    872,
+    873,
+    874,
+    875,
+    876,
+    877,
+    878,
+    879
+  ],
+  "canais_memoria_novos": [
+    146,
+    161
+  ],
+  "canais_pedido_novos": [
+    162,
+    163
+  ]
+}

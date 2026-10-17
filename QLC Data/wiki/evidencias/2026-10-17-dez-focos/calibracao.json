@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "checkpoint": "e7c9add",
+  "memoriasPreservadas": 64,
+  "physicalOutput": false,
+  "checks": [
+    "memorias",
+    "roteador_sha256",
+    "fixtures_sha256",
+    "entradas_saidas_sha256",
+    "perfis_sha256"
+  ]
+}

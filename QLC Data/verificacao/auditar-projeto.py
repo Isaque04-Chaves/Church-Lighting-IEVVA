@@ -9,6 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import unquote
 import json
+import importlib.util
 import re
 import subprocess
 import zipfile
@@ -142,28 +143,28 @@ def audit(schema=None):
 
     by_id = {int(w.get('ID')): w for w in widgets}
     require(by_id[500].find('q:Multipage', ns).get('PagesNum') == '2', 'MOVIMENTO deve conter apenas EFEITOS e POSICOES')
-    for i in range(64):
+    for i in range(80):
         widget = by_id[800+i]; level = widget.find('q:Level', ns)
         require(level.get('LowLimit') == '0' and level.get('HighLimit') == '100', 'Posição fora de porcentagem')
         require(0 <= int(level.get('Value')) <= 100, 'Memória inválida')
         channel = level.find('q:Channel', ns)
-        require(channel.get('Fixture') == '38' and int(channel.text) == 47+i, 'Memória sem vínculo correto')
+        require(channel.get('Fixture') == '38' and int(channel.text) == (47+i if i<64 else 146+i-64), 'Memória sem vínculo correto')
     require(by_id[2100].get('Caption') == 'MOVIMENTOS', 'Falta página exclusiva das cenas')
-    for i in range(8):
+    for i in range(10):
         require(by_id[900+i].getparent().get('ID') == '2100', 'Botão de cena fora da nova página')
-        require(by_id[900+i].find('q:Function', ns).get('ID') == str(855+i), 'Botão de foco incorreto')
-        require('Engine.setFixture(38,' + str(21+i) + ',255)' in scripts[855+i], 'Pedido de foco incorreto')
-    require('47+scene*8+move*2+axis' in scripts[643], 'Roteador não lê posições individuais')
+        require(by_id[900+i].find('q:Function', ns).get('ID') == str(855+i if i<8 else 874+i-8), 'Botão de foco incorreto')
+        require('Engine.setFixture(38,' + str(21+i if i<8 else 162+i-8) + ',255)' in scripts[855+i if i<8 else 874+i-8], 'Pedido de foco incorreto')
+    require('(scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis' in scripts[643], 'Roteador não lê posições individuais')
     require('loadDegreeLimits' in scripts[643] and not any(i in by_id for i in range(600,616)), 'Limites em graus ausentes ou controles antigos presentes')
     for id, code in scripts.items():
         if functions[id].get('Path','').startswith('Ritmos/'):
             require('while (Engine.waitTime(120))' in code, 'Ritmo sem supervisão contínua')
-    require(int(text(fixtures[38], 'Channels')) == 146, 'Controlador sem memória de limites em graus')
+    require(int(text(fixtures[38], 'Channels')) == 164, 'Controlador sem memória de limites em graus')
     for i in range(33):
         require(int(by_id[2004+i].find('q:Level/q:Channel', ns).text) == 111+i, 'Banco de limites sem vínculo correto')
     for move, pad in enumerate([283,287,291,295]):
         require(by_id[pad].getparent().get('ID') == str(2000+move), 'Pad fora do recorte sem barras de limites')
-    checks.append('64 posições persistentes, oito focos em página própria e duas áreas de configuração, limites em graus e supervisores de ritmos contínuos')
+    checks.append('80 posições persistentes, dez focos em página própria e duas áreas de configuração, limites em graus e supervisores de ritmos contínuos')
 
     metadata = json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())
     require(metadata['widgets'] == len(widgets) and metadata['functions'] == len(functions), 'Contagem da auditoria desatualizada')
@@ -179,6 +180,12 @@ def audit(schema=None):
             name = (manufacturer + '-' + model).replace(' ', '-') + '.qxf'
             require(z.read(name) == file.read_bytes(), 'Perfil do pacote desatualizado')
     checks.append('Pacote de operação atual e íntegro por SHA-256')
+    checkpoint = BASE / 'verificacao/verificar-calibracao-moves.py'
+    spec = importlib.util.spec_from_file_location('calibracao_ievva', checkpoint)
+    calibration = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(calibration)
+    calibration.verify(PROJECT)
+    checks.append('Checkpoint físico e7c9add: 64 memórias, roteador, fixtures, saídas e perfis preservados')
     return {'success': True, 'sourceSHA256': sha256(PROJECT.read_bytes()).hexdigest(),
             'physicalOutput': False, 'kind': 'static', 'functions': len(functions),
             'widgets': len(widgets), 'profiles': len(profiles), 'scripts': len(scripts), 'checks': checks}

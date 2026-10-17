@@ -4,7 +4,11 @@
 
 ![Tela MOVIMENTOS da Virtual Console](imagens/console/movimentos.png)
 
-Use **ACENDER MOVES / APAGAR MOVES** nesta aba. Ajuste o brilho em **MOVIMENTO AVANÇADO**. Em **MOVIMENTOS**, escolha **Ministro, Igreja, Músicos, Púlpito, Laterais Cruzadas, Laterais, Teto ou Frente do Altar**. Configure as posições em **MOVIMENTO AVANÇADO → POSICOES** e salve no QLC+; esta aba apenas chama as posições gravadas.
+Use **ACENDER MOVES / APAGAR MOVES** nesta aba; ajuste o brilho em **MOVIMENTO AVANÇADO**. Em MOVIMENTOS, escolha **Ministro, Igreja, Músicos, Púlpito, Laterais Cruzadas, Laterais, Teto, Frente do Altar, Centralizar os Quatro ou Fundo da Igreja**.
+
+As dez opções são cenas de posição editáveis. As oito primeiras preservam o mapa físico do commit e7c9add. **Centralizar os Quatro** e **Fundo da Igreja** aguardam calibração: iniciam provisoriamente em Pan50%/Tilt100% nos quatro aparelhos. Centralizar nesta aba aplica a cena configurada; o botão antigo no avançado continua o centro fixo dos joysticks.
+
+Configure cada destino em **MOVIMENTO AVANÇADO → POSICOES** (na web, **EDITAR POSIÇÕES**), chame-o em MOVIMENTOS para testar e salve no QLC+ (Ctrl+S). Editar os valores não move os aparelhos. Chamar uma cena altera somente posição, preservando brilho e efeitos. As capturas antigas podem mostrar somente oito focos.
 
 **LUZ CONTINUA / PISCA LENTO / MEDIO / RAPIDO** controlam o estrobo dos quatro MOVEs juntos, sem mudar posição, brilho ou combinação. **PADRÃO** desta aba zera estrobo e funções ópticas dos MOVEs, mantendo posição e brilho; não altera os demais aparelhos.
 

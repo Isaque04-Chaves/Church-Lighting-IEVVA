@@ -1,3 +1,21 @@
+## Dez focos e preservação do mapa físico — 17/10/2026
+
+```text
+node "QLC Data/verificacao/validar-dez-focos.cjs" COPIA_SOMENTE_LOOPBACK.qxw 18780 /CAMINHO/dez-focos.json
+```
+
+A bateria compara as oito cenas com e7c9add, edite/chame as duas novas em valores distintos por aparelho, confere que editar não movimenta e que chamar preserva os demais canais. O teste restaura as16 memórias novas na cópia; não grava o arquivo. Execute sequencialmente, sem outro navegador/teste alterando a página da console.
+
+```text
+python "QLC Data/verificacao/validar-dez-focos-web.py" --workspace COPIA_SOMENTE_LOOPBACK.qxw --porta 18780 --saida /CAMINHO/dez-web
+```
+
+Os validadores antigos validar-cenas-web.py e validar-cenas-moves.cjs descrevem a configuração de oito focos; para esta revisão use as baterias de dez focos acima. A guarda estática normaliza somente a extensão autorizada em calibracao/extensao-dez-cenas.json e preserva o checkpoint original.
+
+## Preservar a calibração física dos MOVEs
+
+Antes e depois de alterações, execute `python "QLC Data/verificacao/verificar-calibracao-moves.py"`. A auditoria estática abaixo também executa a guarda do checkpoint e7c9add. Não sobrescreva o checkpoint para aprovar uma divergência; registre nova calibração autorizada em nova pasta, conservando a anterior. [Checkpoint e tabela](../calibracao/2026-10-17-e7c9add/README.md).
+
 ## Tilt relativo — 17/10/2026
 
 A bateria `validar-pan-relativo.cjs` cobre Pan e Tilt relativos, nove pontos de Tilt por aparelho, centralização física170/127 (50%/100%), grupos e preservação dos oito focos. [Evidências](../wiki/evidencias/2026-10-17-tilt-relativo/README.md). Validadores anteriores que esperam Tilt absoluto são históricos.

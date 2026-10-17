@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE Workspace>
 <Workspace xmlns="http://www.qlcplus.org/Workspace" CurrentWindow="VC">
  <Creator>
@@ -407,12 +407,12 @@
   <Fixture>
    <Manufacturer>IEVV - perfil local</Manufacturer>
    <Model>CONTROLE INTERNO JOYSTICKS E CENAS</Model>
-   <Mode>146 canais internos</Mode>
+   <Mode>164 canais internos</Mode>
    <ID>38</ID>
    <Name>INTERNO - CENTRO E LIMITES</Name>
    <Universe>2</Universe>
    <Address>0</Address>
-   <Channels>146</Channels>
+   <Channels>164</Channels>
   </Fixture>
   <FixtureGroup ID="0">
    <Name>PAR LED</Name>
@@ -22420,9 +22420,9 @@
    <Command>var%20calibratedPanTargets%3D%5B%5B%5B39%2C45696%5D%2C%5B68%2C39821%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%2C%5B%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%2C%5B%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%2C%5B%5B55%2C42432%5D%2C%5B81%2C37210%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%2C%5B%5B71%2C39168%5D%2C%5B52%2C43085%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%2C%5B%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B52%2C43085%5D%2C%5B74%2C38515%5D%5D%2C%5B%5B100%2C33280%5D%2C%5B97%2C33946%5D%2C%5B100%2C33280%5D%2C%5B97%2C33946%5D%5D%2C%5B%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%5D%3B</Command>
    <Command>function%20manualPosition%28p%29%7Bvar%20v%3DpositionValues%28p%29%3Breturn%20pair%2853760-%28v%5B0%5D%2A256%2Bv%5B1%5D%29%2A20480%2F65280%2C4352%2B%28v%5B2%5D%2A256%2Bv%5B3%5D%29%2A28160%2F65280%29%3B%7D</Command>
    <Command>function%20manualInput%28p%29%7Bvar%20y%3Dp%5B2%5D%2A256%2Bp%5B3%5D%3Breturn%20pair%28%2853760-p%5B0%5D%2A256-p%5B1%5D%29%2A65280%2F20480%2C%28y-4352%29%2A65280%2F28160%29%3B%7D</Command>
-   <Command>function%20scenePan%28scene%2Cmove%2Cpercent%29%7Bif%28percent%3D%3D%3D50%29return%2043520%3Bvar%20saved%3DcalibratedPanTargets%5Bscene%5D%5Bmove%5D%3Breturn%20percent%3D%3D%3Dsaved%5B0%5D%3Fsaved%5B1%5D%3AMath.round%2853760-percent%2A20480%2F100%29%3B%7D</Command>
+   <Command>function%20scenePan%28scene%2Cmove%2Cpercent%29%7Bif%28percent%3D%3D%3D50%29return%2043520%3Bvar%20saved%3D%28calibratedPanTargets%5Bscene%5D%7C%7C%5B%5D%29%5Bmove%5D%3Breturn%20saved%26%26percent%3D%3D%3Dsaved%5B0%5D%3Fsaved%5B1%5D%3AMath.round%2853760-percent%2A20480%2F100%29%3B%7D</Command>
    <Command>var%20calibratedTiltTargets%3D%5B%5B%5B47%2C17626%5D%2C%5B61%2C21542%5D%2C%5B61%2C21542%5D%2C%5B47%2C17626%5D%5D%2C%5B%5B31%2C13056%5D%2C%5B31%2C13056%5D%2C%5B31%2C13056%5D%2C%5B31%2C13056%5D%5D%2C%5B%5B96%2C31334%5D%2C%5B96%2C31334%5D%2C%5B96%2C31334%5D%2C%5B96%2C31334%5D%5D%2C%5B%5B43%2C16320%5D%2C%5B54%2C19584%5D%2C%5B54%2C19584%5D%2C%5B43%2C16320%5D%5D%2C%5B%5B22%2C10445%5D%2C%5B22%2C10445%5D%2C%5B22%2C10445%5D%2C%5B22%2C10445%5D%5D%2C%5B%5B19%2C9792%5D%2C%5B22%2C10445%5D%2C%5B22%2C10445%5D%2C%5B22%2C10445%5D%5D%2C%5B%5B12%2C7834%5D%2C%5B12%2C7834%5D%2C%5B12%2C7834%5D%2C%5B12%2C7834%5D%5D%2C%5B%5B70%2C24154%5D%2C%5B70%2C24154%5D%2C%5B70%2C24154%5D%2C%5B70%2C24154%5D%5D%5D%3B</Command>
-   <Command>function%20sceneTilt%28scene%2Cmove%2Cpercent%29%7Bvar%20saved%3DcalibratedTiltTargets%5Bscene%5D%5Bmove%5D%3Breturn%20percent%3D%3D%3Dsaved%5B0%5D%3Fsaved%5B1%5D%3AMath.round%284352%2Bpercent%2A28160%2F100%29%3B%7D</Command>
+   <Command>function%20sceneTilt%28scene%2Cmove%2Cpercent%29%7Bvar%20saved%3D%28calibratedTiltTargets%5Bscene%5D%7C%7C%5B%5D%29%5Bmove%5D%3Breturn%20saved%26%26percent%3D%3D%3Dsaved%5B0%5D%3Fsaved%5B1%5D%3AMath.round%284352%2Bpercent%2A28160%2F100%29%3B%7D</Command>
    <Command>function%20panDegrees%28v%29%20%7B%20return%20%2843520-v%29%2A90%2F10240%3B%20%7D</Command>
    <Command>function%20panValue%28deg%29%20%7B%20return%2043520-deg%2A10240%2F90%3B%20%7D</Command>
    <Command>function%20tiltDegrees%28v%29%20%7B%20return%20%28v-32512%29%2A100%2F28160%3B%20%7D</Command>
@@ -22434,20 +22434,20 @@
    <Command>function%20writePosition%28index%2C%20p%29%20%7B%20var%20l%3DdegreeLimits%5Bindex%5D%3B%20var%20x%3DMath.max%28l%5B0%5D%2CMath.min%28l%5B1%5D%2CpanDegrees%28p%5B0%5D%2A256%2Bp%5B1%5D%29%29%29%3Bvar%20y%3DMath.max%28l%5B2%5D%2CMath.min%28l%5B3%5D%2CtiltDegrees%28p%5B2%5D%2A256%2Bp%5B3%5D%29%29%29%3Bp%3Dpair%28panValue%28x%29%2CtiltValue%28y%29%29%3Brequests%5Bindex%5D%3Dp.slice%28%29%3Bfor%28var%20ch%3D0%3Bch%3C4%3Bch%2B%2B%29Engine.setFixture%28fixtures%5Bindex%5D%2Cch%2Cp%5Bch%5D%29%3B%20%7D</Command>
    <Command>function%20route%28source%2C%20p%29%20%7B%20padTargets%5Bsource%5D%3Dp.slice%28%29%3B%20var%20out%20%3D%20manualPosition%28p%29%3B%20if%20%28mode%20%3E%3D%200%20%26%26%20groups%5Bmode%5D.indexOf%28source%29%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20%7B%20var%20dest%20%3D%20groups%5Bmode%5D%5Bg%5D%3B%20var%20reflected%20%3D%20mode%20%3C%202%20%3F%20dest%20%21%3D%3D%20source%20%3A%20Math.floor%28dest%20%2F%202%29%20%21%3D%3D%20Math.floor%28source%20%2F%202%29%3B%20writePosition%28dest%2C%20reflected%20%3F%20mirror%28out%29%20%3A%20out%29%3B%20%7D%20%7D%20else%20writePosition%28source%2C%20out%29%3B%20%7D</Command>
    <Command>var%20padTargets%3D%5BinitialInput.slice%28%29%2CinitialInput.slice%28%29%2CinitialInput.slice%28%29%2CinitialInput.slice%28%29%5D%3Bvar%20pendingPadSync%3Dtrue%3B</Command>
-   <Command>var%20requests%20%3D%20%5BinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%5D%3B%20var%20previous%20%3D%20inputPositions%28%29%3B%20var%20mode%20%3D%20-1%3B%20var%20centers%20%3D%20%5B0%2C0%2C0%2C0%2C0%5D%3B%20var%20shutterInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20offSeen%20%3D%200%3B%20var%20dimmerInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20sceneTriggers%20%3D%20%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%3B</Command>
+   <Command>var%20requests%20%3D%20%5BinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%5D%3B%20var%20previous%20%3D%20inputPositions%28%29%3B%20var%20mode%20%3D%20-1%3B%20var%20centers%20%3D%20%5B0%2C0%2C0%2C0%2C0%5D%3B%20var%20shutterInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20offSeen%20%3D%200%3B%20var%20dimmerInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20sceneTriggers%20%3D%20%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%3B</Command>
    <Command>var%20readoutOverrideIds%3D%5B129%2C129%2C129%2C129%2C129%2C129%2C129%2C129%5D%3B</Command>
    <Command>var%20opticManualInputs%3D%5B0%2C0%2C0%2C0%2C0%5D%3Bvar%20opticControlChannels%3D%5B30%2C31%2C32%2C34%2C35%5D%3Bvar%20opticPhysicalChannels%3D%5B7%2C8%2C9%2C11%2C12%5D%3Bvar%20lastOpticRequest%3DEngine.getChannelValue%282%2C145%29%3Bvar%20pendingPowerSync%3Dtrue%3Bvar%20powerTarget%3D0%3B</Command>
    <Command>var%20limitsTrigger%3D0%3BloadDegreeLimits%28%29%3B%20for%28var%20init%3D0%3Binit%3C4%3Binit%2B%2B%29writePosition%28init%2CinitialPosition%29%3B</Command>
    <Command>while%20%28true%29%20%7B</Command>
    <Command>for%28var%20optical%3D0%3Boptical%3C5%3Boptical%2B%2B%29%7Bvar%20level%3DEngine.getChannelValue%282%2CopticControlChannels%5Boptical%5D%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Boptical%5D%2Clevel%29%3BopticManualInputs%5Boptical%5D%3Dlevel%3B%7D</Command>
    <Command>var%20opticRequest%3DEngine.getChannelValue%282%2C145%29%3Bif%28opticRequest%21%3D%3DlastOpticRequest%29%7Bvar%20command%3DEngine.getChannelValue%282%2C144%29%3Bif%28command%3E%3D1%26%26command%3C%3D7%29%7Bvar%20options%3D%5B%5B16%2C16%2C0%2C0%2C0%5D%2C%5B40%2C0%2C64%2C0%2C0%5D%2C%5Bnull%2C32%2C96%2C0%2C0%5D%2C%5Bnull%2C48%2C180%2C0%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%2C%5Bnull%2C64%2C200%2C96%2C0%5D%2C%5B0%2C0%2C0%2C0%2C0%5D%5D%3Bvar%20settings%3Doptions%5Bcommand-1%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20k%3D0%3Bk%3C5%3Bk%2B%2B%29if%28settings%5Bk%5D%21%3D%3Dnull%29Engine.setFixture%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Bk%5D%2Csettings%5Bk%5D%29%3Bif%28command%3D%3D%3D7%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C6%2C0%29%3B%7Delse%20if%28command%3E%3D10%26%26command%3C%3D13%29%7Bvar%20strobe%3D%5B0%2C25%2C90%2C180%5D%5Bcommand-10%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C6%2Cstrobe%29%3B%7Dif%28command%3D%3D%3D20%7C%7Ccommand%3D%3D%3D21%29%7BpowerTarget%3Dcommand%3D%3D%3D20%3F255%3A0%3BpendingPowerSync%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C5%2CpowerTarget%29%3B%7DlastOpticRequest%3DopticRequest%3B%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>var%20applyLimits%3DEngine.getChannelValue%282%2C143%29%3Bif%28applyLimits%3D%3D%3D255%26%26limitsTrigger%21%3D%3D255%26%26loadDegreeLimits%28%29%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29writePosition%28m%2Crequests%5Bm%5D%29%3B%7DlimitsTrigger%3DapplyLimits%3B</Command>
    <Command>var%20nextMode%20%3D%20-1%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%203%3B%20j%2B%2B%29%20if%20%28Engine.isFunctionRunning%28638%20%2B%20j%29%29%20nextMode%20%3D%20j%3B</Command>
    <Command>if%20%28nextMode%20%21%3D%3D%20mode%29%20%7B%20if%20%28nextMode%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5BnextMode%5D.length%3B%20g%2B%2B%29%20if%20%28%21center%28groups%5BnextMode%5D%5Bg%5D%29%29%20return%3B%20mode%20%3D%20nextMode%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20route%28groups%5Bmode%5D%5Bg%5D%2C%20initialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20else%20mode%20%3D%20-1%3B%20%7D</Command>
    <Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%205%3B%20i%2B%2B%29%20%7B%20var%20v%20%3D%20Engine.getChannelValue%282%2C%2016%2Bi%29%3B%20if%20%28v%20%3D%3D%3D%20255%20%26%26%20centers%5Bi%5D%20%21%3D%3D%20255%29%20%7B%20if%20%28%21center%28i%29%29%20return%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20if%20%28i%20%3D%3D%3D%204%29%20%7B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20route%28j%2CinitialInput%29%3B%20%7D%20else%20route%28i%2CinitialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20centers%5Bi%5D%20%3D%20v%3B%20%7D</Command>
-   <Command>for%20%28var%20scene%20%3D%200%3B%20scene%20%3C%208%3B%20scene%2B%2B%29%20%7B%20var%20trigger%20%3D%20Engine.getChannelValue%282%2C21%2Bscene%29%3B%20if%20%28trigger%20%3D%3D%3D%20255%20%26%26%20sceneTriggers%5Bscene%5D%20%21%3D%3D%20255%29%20%7B%20mode%20%3D%20-1%3B%20var%20targets%20%3D%20%5B%5D%3B%20for%20%28var%20move%20%3D%200%3B%20move%20%3C%204%3B%20move%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20percent%20%3D%20Math.max%280%2CMath.min%28100%2CEngine.getChannelValue%282%2C47%2Bscene%2A8%2Bmove%2A2%2Baxis%29%29%29%3B%20var%20position%20%3D%20axis%3D%3D%3D0%3FscenePan%28scene%2Cmove%2Cpercent%29%3AsceneTilt%28scene%2Cmove%2Cpercent%29%3B%20targets.push%28Math.floor%28position%2F256%29%29%3B%20targets.push%28position%25256%29%3B%20%7D%20%7D%20for%28var%20move%3D0%3Bmove%3C4%3Bmove%2B%2B%29%7BwritePosition%28move%2CpositionValues%28targets.slice%28move%2A4%2Cmove%2A4%2B4%29%29%29%3BpadTargets%5Bmove%5D%3DmanualInput%28requests%5Bmove%5D%29%3B%7DpendingPadSync%3Dtrue%3B%20%7D%20sceneTriggers%5Bscene%5D%20%3D%20trigger%3B%20%7D</Command>
-   <Command></Command>
+   <Command>for%20%28var%20scene%20%3D%200%3B%20scene%20%3C%2010%3B%20scene%2B%2B%29%20%7B%20var%20trigger%20%3D%20Engine.getChannelValue%282%2Cscene%3C8%3F21%2Bscene%3A162%2Bscene-8%29%3B%20if%20%28trigger%20%3D%3D%3D%20255%20%26%26%20sceneTriggers%5Bscene%5D%20%21%3D%3D%20255%29%20%7B%20mode%20%3D%20-1%3B%20var%20targets%20%3D%20%5B%5D%3B%20for%20%28var%20move%20%3D%200%3B%20move%20%3C%204%3B%20move%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20percent%20%3D%20Math.max%280%2CMath.min%28100%2CEngine.getChannelValue%282%2C%28scene%3C8%3F47%2Bscene%2A8%3A146%2B%28scene-8%29%2A8%29%2Bmove%2A2%2Baxis%29%29%29%3B%20var%20position%20%3D%20axis%3D%3D%3D0%3FscenePan%28scene%2Cmove%2Cpercent%29%3AsceneTilt%28scene%2Cmove%2Cpercent%29%3B%20targets.push%28Math.floor%28position%2F256%29%29%3B%20targets.push%28position%25256%29%3B%20%7D%20%7D%20for%28var%20move%3D0%3Bmove%3C4%3Bmove%2B%2B%29%7BwritePosition%28move%2CpositionValues%28targets.slice%28move%2A4%2Cmove%2A4%2B4%29%29%29%3BpadTargets%5Bmove%5D%3DmanualInput%28requests%5Bmove%5D%29%3B%7DpendingPadSync%3Dtrue%3B%20%7D%20sceneTriggers%5Bscene%5D%20%3D%20trigger%3B%20%7D</Command>
+   <Command/>
    <Command>if%28pendingPadSync%26%26JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D</Command>
    <Command>if%28pendingPadSync%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%3D%3D%3D255%3F254%3ApadTargets%5Bm%5D%5Bc%5D%2B1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bif%28JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D%7D</Command>
    <Command>var%20first%20%3D%20inputPositions%28%29%3B%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B%20var%20current%20%3D%20inputPositions%28%29%3B</Command>
@@ -25768,6 +25768,8 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.stopOnExit%28true%29%3B</Command>
+   <Command>Engine.stopFunction%28875%29%3B</Command>
+   <Command>Engine.stopFunction%28874%29%3B</Command>
    <Command>Engine.stopFunction%28638%29%3B</Command>
    <Command>Engine.stopFunction%28639%29%3B</Command>
    <Command>Engine.stopFunction%28640%29%3B</Command>
@@ -25792,6 +25794,8 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.stopOnExit%28true%29%3B</Command>
+   <Command>Engine.stopFunction%28875%29%3B</Command>
+   <Command>Engine.stopFunction%28874%29%3B</Command>
    <Command>Engine.stopFunction%28638%29%3B</Command>
    <Command>Engine.stopFunction%28639%29%3B</Command>
    <Command>Engine.stopFunction%28640%29%3B</Command>
@@ -25816,6 +25820,8 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.stopOnExit%28true%29%3B</Command>
+   <Command>Engine.stopFunction%28875%29%3B</Command>
+   <Command>Engine.stopFunction%28874%29%3B</Command>
    <Command>Engine.stopFunction%28638%29%3B</Command>
    <Command>Engine.stopFunction%28639%29%3B</Command>
    <Command>Engine.stopFunction%28640%29%3B</Command>
@@ -25840,6 +25846,8 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.stopOnExit%28true%29%3B</Command>
+   <Command>Engine.stopFunction%28875%29%3B</Command>
+   <Command>Engine.stopFunction%28874%29%3B</Command>
    <Command>Engine.stopFunction%28638%29%3B</Command>
    <Command>Engine.stopFunction%28639%29%3B</Command>
    <Command>Engine.stopFunction%28640%29%3B</Command>
@@ -25864,6 +25872,8 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.stopOnExit%28true%29%3B</Command>
+   <Command>Engine.stopFunction%28875%29%3B</Command>
+   <Command>Engine.stopFunction%28874%29%3B</Command>
    <Command>Engine.stopFunction%28638%29%3B</Command>
    <Command>Engine.stopFunction%28639%29%3B</Command>
    <Command>Engine.stopFunction%28640%29%3B</Command>
@@ -25888,6 +25898,8 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.stopOnExit%28true%29%3B</Command>
+   <Command>Engine.stopFunction%28875%29%3B</Command>
+   <Command>Engine.stopFunction%28874%29%3B</Command>
    <Command>Engine.stopFunction%28638%29%3B</Command>
    <Command>Engine.stopFunction%28639%29%3B</Command>
    <Command>Engine.stopFunction%28640%29%3B</Command>
@@ -25912,6 +25924,8 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.stopOnExit%28true%29%3B</Command>
+   <Command>Engine.stopFunction%28875%29%3B</Command>
+   <Command>Engine.stopFunction%28874%29%3B</Command>
    <Command>Engine.stopFunction%28638%29%3B</Command>
    <Command>Engine.stopFunction%28639%29%3B</Command>
    <Command>Engine.stopFunction%28640%29%3B</Command>
@@ -25936,6 +25950,8 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.stopOnExit%28true%29%3B</Command>
+   <Command>Engine.stopFunction%28875%29%3B</Command>
+   <Command>Engine.stopFunction%28874%29%3B</Command>
    <Command>Engine.stopFunction%28638%29%3B</Command>
    <Command>Engine.stopFunction%28639%29%3B</Command>
    <Command>Engine.stopFunction%28640%29%3B</Command>
@@ -26221,6 +26237,58 @@
    <FxItem ID="37" XPos="1050" YPos="1000" ZPos="2800"/>
    <FxItem ID="38" XPos="1400" YPos="1000" ZPos="2800"/>
   </Monitor>
+  <Function ID="874" Type="Script" Name="FOCO / CENTRALIZAR OS QUATRO" Path="MOVEs/Cenas" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>SingleShot</RunOrder>
+   <Command>Engine.stopOnExit%28true%29%3B</Command>
+   <Command>Engine.stopFunction%28638%29%3B</Command>
+   <Command>Engine.stopFunction%28639%29%3B</Command>
+   <Command>Engine.stopFunction%28640%29%3B</Command>
+   <Command>Engine.stopFunction%28641%29%3B</Command>
+   <Command>Engine.stopFunction%28642%29%3B</Command>
+   <Command>Engine.stopFunction%28855%29%3B</Command>
+   <Command>Engine.stopFunction%28856%29%3B</Command>
+   <Command>Engine.stopFunction%28857%29%3B</Command>
+   <Command>Engine.stopFunction%28858%29%3B</Command>
+   <Command>Engine.stopFunction%28859%29%3B</Command>
+   <Command>Engine.stopFunction%28860%29%3B</Command>
+   <Command>Engine.stopFunction%28861%29%3B</Command>
+   <Command>Engine.stopFunction%28862%29%3B</Command>
+   <Command>Engine.stopFunction%28875%29%3B</Command>
+   <Command>Engine.setFixture%2838%2C162%2C0%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
+   <Command>Engine.setFixture%2838%2C162%2C255%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%28400%29%29%20return%3B</Command>
+   <Command>Engine.setFixture%2838%2C162%2C0%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+  </Function>
+  <Function ID="875" Type="Script" Name="FOCO / FUNDO DA IGREJA" Path="MOVEs/Cenas" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>SingleShot</RunOrder>
+   <Command>Engine.stopOnExit%28true%29%3B</Command>
+   <Command>Engine.stopFunction%28638%29%3B</Command>
+   <Command>Engine.stopFunction%28639%29%3B</Command>
+   <Command>Engine.stopFunction%28640%29%3B</Command>
+   <Command>Engine.stopFunction%28641%29%3B</Command>
+   <Command>Engine.stopFunction%28642%29%3B</Command>
+   <Command>Engine.stopFunction%28855%29%3B</Command>
+   <Command>Engine.stopFunction%28856%29%3B</Command>
+   <Command>Engine.stopFunction%28857%29%3B</Command>
+   <Command>Engine.stopFunction%28858%29%3B</Command>
+   <Command>Engine.stopFunction%28859%29%3B</Command>
+   <Command>Engine.stopFunction%28860%29%3B</Command>
+   <Command>Engine.stopFunction%28861%29%3B</Command>
+   <Command>Engine.stopFunction%28862%29%3B</Command>
+   <Command>Engine.stopFunction%28874%29%3B</Command>
+   <Command>Engine.setFixture%2838%2C163%2C0%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
+   <Command>Engine.setFixture%2838%2C163%2C255%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%28400%29%29%20return%3B</Command>
+   <Command>Engine.setFixture%2838%2C163%2C0%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+  </Function>
  </Engine>
  <VirtualConsole>
   <Frame Caption="CULTO" ID="1">
@@ -28220,7 +28288,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="PULPITO" ID="903">
-    <WindowState Visible="True" X="1156" Y="190" Width="368" Height="92"/>
+    <WindowState Visible="True" X="928" Y="190" Width="292" Height="92"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -28250,7 +28318,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="ACENDER MOVES" ID="258">
-    <WindowState Visible="True" X="16" Y="94" Width="748" Height="48"/>
+    <WindowState Visible="True" X="16" Y="94" Width="746" Height="48"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4283523954</BackgroundColor>
@@ -28260,7 +28328,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="LATERAIS" ID="905">
-    <WindowState Visible="True" X="396" Y="294" Width="368" Height="92"/>
+    <WindowState Visible="True" X="16" Y="294" Width="292" Height="92"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -28290,7 +28358,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="MUSICOS" ID="902">
-    <WindowState Visible="True" X="776" Y="190" Width="368" Height="92"/>
+    <WindowState Visible="True" X="624" Y="190" Width="292" Height="92"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -28340,7 +28408,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="LATERAIS CRUZADAS" ID="904">
-    <WindowState Visible="True" X="16" Y="294" Width="368" Height="92"/>
+    <WindowState Visible="True" X="1232" Y="190" Width="292" Height="92"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -28350,7 +28418,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="MINISTRO" ID="900">
-    <WindowState Visible="True" X="16" Y="190" Width="368" Height="92"/>
+    <WindowState Visible="True" X="16" Y="190" Width="292" Height="92"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -28360,7 +28428,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="FRENTE DO ALTAR" ID="907">
-    <WindowState Visible="True" X="1156" Y="294" Width="368" Height="92"/>
+    <WindowState Visible="True" X="624" Y="294" Width="292" Height="92"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -28370,7 +28438,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="APAGAR MOVES" ID="259">
-    <WindowState Visible="True" X="776" Y="94" Width="748" Height="48"/>
+    <WindowState Visible="True" X="778" Y="94" Width="746" Height="48"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4287449404</BackgroundColor>
@@ -28400,7 +28468,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="IGREJA" ID="901">
-    <WindowState Visible="True" X="396" Y="190" Width="368" Height="92"/>
+    <WindowState Visible="True" X="320" Y="190" Width="292" Height="92"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -28410,7 +28478,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="TETO" ID="906">
-    <WindowState Visible="True" X="776" Y="294" Width="368" Height="92"/>
+    <WindowState Visible="True" X="320" Y="294" Width="292" Height="92"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -28428,6 +28496,26 @@
     </Appearance>
     <Function ID="4294967295"/>
     <Action>Blackout</Action>
+   </Button>
+   <Button Caption="CENTRALIZAR OS QUATRO" ID="908">
+    <WindowState Visible="True" X="928" Y="294" Width="292" Height="92"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="874"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="FUNDO DA IGREJA" ID="909">
+    <WindowState Visible="True" X="1232" Y="294" Width="292" Height="92"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="875"/>
+    <Action>Toggle</Action>
    </Button>
   </Frame>
   <Frame Caption="MOVIMENTO AVANÇADO" ID="275">
@@ -28744,15 +28832,17 @@
      <ShowEnableButton>False</ShowEnableButton>
      <Collapsed>False</Collapsed>
      <Disabled>False</Disabled>
-     <Multipage PagesNum="8" CurrentPage="7"/>
+     <Multipage PagesNum="10" CurrentPage="7"/>
      <Shortcut Page="0" Name="1 MINISTRO"/>
      <Shortcut Page="1" Name="2 IGREJA"/>
      <Shortcut Page="2" Name="3 MUSICOS"/>
      <Shortcut Page="3" Name="4 PULPITO"/>
-     <Shortcut Page="4" Name="5 ALTAR"/>
+     <Shortcut Page="4" Name="5 LATERAIS CRUZADAS"/>
      <Shortcut Page="5" Name="6 LATERAIS"/>
      <Shortcut Page="6" Name="7 TETO"/>
-     <Shortcut Page="7" Name="8 FUNDO"/>
+     <Shortcut Page="7" Name="8 FRENTE DO ALTAR"/>
+     <Shortcut Page="8" Name="9 CENTRALIZAR OS QUATRO"/>
+     <Shortcut Page="9" Name="10 FUNDO DA IGREJA"/>
      <Frame Caption="MEMORIA MINISTRO MOVE 3" ID="1004">
       <Appearance>
        <ForegroundColor>4293455603</ForegroundColor>
@@ -28843,7 +28933,7 @@
        </Level>
       </Slider>
      </Frame>
-     <Frame Caption="MEMORIA FUNDO DA IGREJA MOVE 3" ID="1060" Page="7">
+     <Frame Caption="MEMORIA FRENTE DO ALTAR MOVE 3" ID="1060" Page="7">
       <Appearance>
        <ForegroundColor>4293455603</ForegroundColor>
        <BackgroundColor>4279970616</BackgroundColor>
@@ -29293,7 +29383,7 @@
        </Level>
       </Slider>
      </Frame>
-     <Frame Caption="MEMORIA CENTRO DO ALTAR MOVE 1" ID="1032" Page="4">
+     <Frame Caption="MEMORIA LATERAIS CRUZADAS MOVE 1" ID="1032" Page="4">
       <Appearance>
        <ForegroundColor>4293455603</ForegroundColor>
        <BackgroundColor>4279970616</BackgroundColor>
@@ -29428,7 +29518,7 @@
        </Level>
       </Slider>
      </Frame>
-     <Frame Caption="MEMORIA FUNDO DA IGREJA MOVE 2" ID="1058" Page="7">
+     <Frame Caption="MEMORIA FRENTE DO ALTAR MOVE 2" ID="1058" Page="7">
       <Appearance>
        <ForegroundColor>4293455603</ForegroundColor>
        <BackgroundColor>4279970616</BackgroundColor>
@@ -29563,7 +29653,7 @@
        </Level>
       </Slider>
      </Frame>
-     <Frame Caption="MEMORIA CENTRO DO ALTAR MOVE 3" ID="1036" Page="4">
+     <Frame Caption="MEMORIA LATERAIS CRUZADAS MOVE 3" ID="1036" Page="4">
       <Appearance>
        <ForegroundColor>4293455603</ForegroundColor>
        <BackgroundColor>4279970616</BackgroundColor>
@@ -29698,7 +29788,7 @@
        </Level>
       </Slider>
      </Frame>
-     <Frame Caption="MEMORIA FUNDO DA IGREJA MOVE 4" ID="1062" Page="7">
+     <Frame Caption="MEMORIA FRENTE DO ALTAR MOVE 4" ID="1062" Page="7">
       <Appearance>
        <ForegroundColor>4293455603</ForegroundColor>
        <BackgroundColor>4279970616</BackgroundColor>
@@ -29743,7 +29833,7 @@
        </Level>
       </Slider>
      </Frame>
-     <Frame Caption="MEMORIA CENTRO DO ALTAR MOVE 2" ID="1034" Page="4">
+     <Frame Caption="MEMORIA LATERAIS CRUZADAS MOVE 2" ID="1034" Page="4">
       <Appearance>
        <ForegroundColor>4293455603</ForegroundColor>
        <BackgroundColor>4279970616</BackgroundColor>
@@ -29923,7 +30013,7 @@
        </Level>
       </Slider>
      </Frame>
-     <Frame Caption="MEMORIA CENTRO DO ALTAR MOVE 4" ID="1038" Page="4">
+     <Frame Caption="MEMORIA LATERAIS CRUZADAS MOVE 4" ID="1038" Page="4">
       <Appearance>
        <ForegroundColor>4293455603</ForegroundColor>
        <BackgroundColor>4279970616</BackgroundColor>
@@ -30148,7 +30238,7 @@
        </Level>
       </Slider>
      </Frame>
-     <Frame Caption="MEMORIA FUNDO DA IGREJA MOVE 1" ID="1056" Page="7">
+     <Frame Caption="MEMORIA FRENTE DO ALTAR MOVE 1" ID="1056" Page="7">
       <Appearance>
        <ForegroundColor>4293455603</ForegroundColor>
        <BackgroundColor>4279970616</BackgroundColor>
@@ -30190,6 +30280,366 @@
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
        <Level LowLimit="0" HighLimit="100" Value="49">
         <Channel Fixture="38">103</Channel>
+       </Level>
+      </Slider>
+     </Frame>
+     <Frame Caption="MEMORIA CENTRALIZAR OS QUATRO MOVE 1" ID="1064" Page="8">
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4279970616</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <WindowState Visible="False" X="4" Y="32" Width="368" Height="122"/>
+      <AllowResize>True</AllowResize>
+      <ShowHeader>False</ShowHeader>
+      <ShowEnableButton>False</ShowEnableButton>
+      <Collapsed>False</Collapsed>
+      <Disabled>False</Disabled>
+      <Label Caption="MOVE 01" ID="1065">
+       <WindowState Visible="True" X="4" Y="4" Width="360" Height="22"/>
+       <Appearance>
+        <ForegroundColor>4289050307</ForegroundColor>
+        <BackgroundColor>4279311398</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+      </Label>
+      <Slider Caption="TILT (%)" ID="865" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="184" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="100">
+        <Channel Fixture="38">147</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="PAN (%)" ID="864" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="4" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="50">
+        <Channel Fixture="38">146</Channel>
+       </Level>
+      </Slider>
+     </Frame>
+     <Frame Caption="MEMORIA CENTRALIZAR OS QUATRO MOVE 2" ID="1066" Page="8">
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4279970616</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <WindowState Visible="False" X="376" Y="32" Width="368" Height="122"/>
+      <AllowResize>True</AllowResize>
+      <ShowHeader>False</ShowHeader>
+      <ShowEnableButton>False</ShowEnableButton>
+      <Collapsed>False</Collapsed>
+      <Disabled>False</Disabled>
+      <Label Caption="MOVE 02" ID="1067">
+       <WindowState Visible="True" X="4" Y="4" Width="360" Height="22"/>
+       <Appearance>
+        <ForegroundColor>4289050307</ForegroundColor>
+        <BackgroundColor>4279311398</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+      </Label>
+      <Slider Caption="PAN (%)" ID="866" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="4" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="50">
+        <Channel Fixture="38">148</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="TILT (%)" ID="867" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="184" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="100">
+        <Channel Fixture="38">149</Channel>
+       </Level>
+      </Slider>
+     </Frame>
+     <Frame Caption="MEMORIA CENTRALIZAR OS QUATRO MOVE 3" ID="1068" Page="8">
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4279970616</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <WindowState Visible="False" X="748" Y="32" Width="368" Height="122"/>
+      <AllowResize>True</AllowResize>
+      <ShowHeader>False</ShowHeader>
+      <ShowEnableButton>False</ShowEnableButton>
+      <Collapsed>False</Collapsed>
+      <Disabled>False</Disabled>
+      <Label Caption="MOVE 03" ID="1069">
+       <WindowState Visible="True" X="4" Y="4" Width="360" Height="22"/>
+       <Appearance>
+        <ForegroundColor>4289050307</ForegroundColor>
+        <BackgroundColor>4279311398</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+      </Label>
+      <Slider Caption="TILT (%)" ID="869" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="184" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="100">
+        <Channel Fixture="38">151</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="PAN (%)" ID="868" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="4" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="50">
+        <Channel Fixture="38">150</Channel>
+       </Level>
+      </Slider>
+     </Frame>
+     <Frame Caption="MEMORIA CENTRALIZAR OS QUATRO MOVE 4" ID="1070" Page="8">
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4279970616</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <WindowState Visible="False" X="1120" Y="32" Width="368" Height="122"/>
+      <AllowResize>True</AllowResize>
+      <ShowHeader>False</ShowHeader>
+      <ShowEnableButton>False</ShowEnableButton>
+      <Collapsed>False</Collapsed>
+      <Disabled>False</Disabled>
+      <Label Caption="MOVE 04" ID="1071">
+       <WindowState Visible="True" X="4" Y="4" Width="360" Height="22"/>
+       <Appearance>
+        <ForegroundColor>4289050307</ForegroundColor>
+        <BackgroundColor>4279311398</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+      </Label>
+      <Slider Caption="PAN (%)" ID="870" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="4" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="50">
+        <Channel Fixture="38">152</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="TILT (%)" ID="871" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="184" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="100">
+        <Channel Fixture="38">153</Channel>
+       </Level>
+      </Slider>
+     </Frame>
+     <Frame Caption="MEMORIA FUNDO DA IGREJA MOVE 1" ID="1072" Page="9">
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4279970616</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <WindowState Visible="False" X="4" Y="32" Width="368" Height="122"/>
+      <AllowResize>True</AllowResize>
+      <ShowHeader>False</ShowHeader>
+      <ShowEnableButton>False</ShowEnableButton>
+      <Collapsed>False</Collapsed>
+      <Disabled>False</Disabled>
+      <Label Caption="MOVE 01" ID="1073">
+       <WindowState Visible="True" X="4" Y="4" Width="360" Height="22"/>
+       <Appearance>
+        <ForegroundColor>4289050307</ForegroundColor>
+        <BackgroundColor>4279311398</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+      </Label>
+      <Slider Caption="TILT (%)" ID="873" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="184" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="100">
+        <Channel Fixture="38">155</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="PAN (%)" ID="872" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="4" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="50">
+        <Channel Fixture="38">154</Channel>
+       </Level>
+      </Slider>
+     </Frame>
+     <Frame Caption="MEMORIA FUNDO DA IGREJA MOVE 2" ID="1074" Page="9">
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4279970616</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <WindowState Visible="False" X="376" Y="32" Width="368" Height="122"/>
+      <AllowResize>True</AllowResize>
+      <ShowHeader>False</ShowHeader>
+      <ShowEnableButton>False</ShowEnableButton>
+      <Collapsed>False</Collapsed>
+      <Disabled>False</Disabled>
+      <Label Caption="MOVE 02" ID="1075">
+       <WindowState Visible="True" X="4" Y="4" Width="360" Height="22"/>
+       <Appearance>
+        <ForegroundColor>4289050307</ForegroundColor>
+        <BackgroundColor>4279311398</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+      </Label>
+      <Slider Caption="PAN (%)" ID="874" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="4" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="50">
+        <Channel Fixture="38">156</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="TILT (%)" ID="875" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="184" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="100">
+        <Channel Fixture="38">157</Channel>
+       </Level>
+      </Slider>
+     </Frame>
+     <Frame Caption="MEMORIA FUNDO DA IGREJA MOVE 3" ID="1076" Page="9">
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4279970616</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <WindowState Visible="False" X="748" Y="32" Width="368" Height="122"/>
+      <AllowResize>True</AllowResize>
+      <ShowHeader>False</ShowHeader>
+      <ShowEnableButton>False</ShowEnableButton>
+      <Collapsed>False</Collapsed>
+      <Disabled>False</Disabled>
+      <Label Caption="MOVE 03" ID="1077">
+       <WindowState Visible="True" X="4" Y="4" Width="360" Height="22"/>
+       <Appearance>
+        <ForegroundColor>4289050307</ForegroundColor>
+        <BackgroundColor>4279311398</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+      </Label>
+      <Slider Caption="TILT (%)" ID="877" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="184" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="100">
+        <Channel Fixture="38">159</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="PAN (%)" ID="876" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="4" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="50">
+        <Channel Fixture="38">158</Channel>
+       </Level>
+      </Slider>
+     </Frame>
+     <Frame Caption="MEMORIA FUNDO DA IGREJA MOVE 4" ID="1078" Page="9">
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4279970616</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <WindowState Visible="False" X="1120" Y="32" Width="368" Height="122"/>
+      <AllowResize>True</AllowResize>
+      <ShowHeader>False</ShowHeader>
+      <ShowEnableButton>False</ShowEnableButton>
+      <Collapsed>False</Collapsed>
+      <Disabled>False</Disabled>
+      <Label Caption="MOVE 04" ID="1079">
+       <WindowState Visible="True" X="4" Y="4" Width="360" Height="22"/>
+       <Appearance>
+        <ForegroundColor>4289050307</ForegroundColor>
+        <BackgroundColor>4279311398</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+      </Label>
+      <Slider Caption="PAN (%)" ID="878" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="4" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="50">
+        <Channel Fixture="38">160</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="TILT (%)" ID="879" WidgetStyle="Knob" InvertedAppearance="false">
+       <WindowState Visible="True" X="184" Y="28" Width="176" Height="90"/>
+       <Appearance>
+        <ForegroundColor>4293455603</ForegroundColor>
+        <BackgroundColor>4280893777</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="100" Value="100">
+        <Channel Fixture="38">161</Channel>
        </Level>
       </Slider>
      </Frame>

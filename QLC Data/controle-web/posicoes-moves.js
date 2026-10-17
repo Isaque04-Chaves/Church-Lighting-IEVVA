@@ -1,5 +1,5 @@
 /* Posições percentuais dos pads e memórias gravadas no próprio QXW. */
-const moveSceneNames = ['MINISTRO','IGREJA','MUSICOS','PULPITO','LATERAIS CRUZADAS','LATERAIS','TETO','FRENTE DO ALTAR'];
+const moveSceneNames = ['MINISTRO','IGREJA','MUSICOS','PULPITO','LATERAIS CRUZADAS','LATERAIS','TETO','FRENTE DO ALTAR','CENTRALIZAR OS QUATRO','FUNDO DA IGREJA'];
 function installMoveNumbers(widget, card, index) {
   const box = document.createElement('form'); box.className = 'move-numbers';
   box.setAttribute('aria-label', `Posição MOVE ${index + 1}`);
@@ -40,7 +40,7 @@ function installMoveSceneEditor(frame, panel) {
     for(let axis=0;axis<2;axis++){const label=document.createElement('label');label.textContent=['Pan (%)','Tilt (%)'][axis];const input=document.createElement('input');Object.assign(input,{type:'number',min:'0',max:'100',step:'1',required:true});input.setAttribute('aria-label',`MOVE ${move+1} ${['Pan','Tilt'][axis]} (%)`);inputs.push(input);label.appendChild(input);card.appendChild(label);}grid.appendChild(card);
   }form.appendChild(grid);
   const save=document.createElement('button');save.type='submit';save.textContent='ATUALIZAR POSIÇÕES';form.appendChild(save);
-  const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Depois de editar, use Salvar no QLC+ para gravar no arquivo. Alterar valores não move os aparelhos.';form.appendChild(status);
+  const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Cenas 9 e 10 aguardam calibração física. Editar não move os aparelhos. Use Salvar no QLC+ para gravar no arquivo.';form.appendChild(status);
   let selected=0,dirty=false;
   function refresh(){if(dirty||form.contains(document.activeElement))return;inputs.forEach((input,i)=>{input.dataset.widgetId=String(800+selected*8+i);input.value=state.widgets[800+selected*8+i]?.data.value??[50,50][i%2];});}
   function apply(){if(!operatorConnected()||vcRoot.inert){status.textContent='Sem conexão com a mesa.';return false;}if(!form.reportValidity())return false;inputs.forEach((input,i)=>sendWidgetCommand(800+selected*8+i,String(Number(input.value))));dirty=false;status.textContent='Valores atualizados no projeto aberto. Use Salvar no QLC+ para manter após fechar.';return true;}

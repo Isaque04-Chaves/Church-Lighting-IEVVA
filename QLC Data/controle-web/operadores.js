@@ -77,8 +77,8 @@ function operatorReflow(vcData) {
   (vcData.pages || []).forEach(collect);
   const degreeControls = Array.from({length:33},(_,i)=>2004+i).every(id=>widgets.get(id)?.rangeHigh===255);
   const numericControls = widgets.get(277)?.caption.startsWith('Pan 50% = DMX 170 / Tilt 50% = DMX 72.') && degreeControls && [283,287,291,295].every(id=>widgets.get(id)?.type==='XY Pad') &&
-    Array.from({length:64},(_,i)=>800+i).every(id=>widgets.get(id)?.rangeHigh===100) &&
-    Array.from({length:8},(_,i)=>900+i).every((id,i)=>widgets.get(id)?.functionId===855+i);
+    Array.from({length:80},(_,i)=>800+i).every(id=>widgets.get(id)?.rangeHigh===100) &&
+    Array.from({length:10},(_,i)=>900+i).every((id,i)=>widgets.get(id)?.functionId===(i<8?855+i:874+i-8));
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   operatorCompatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
@@ -197,8 +197,8 @@ function operatorReflow(vcData) {
       }
     } else if (page.caption === 'MOVIMENTOS') {
       for (const [title,ids,classes] of [
-        ['Luz dos quatro MOVEs',[258,259],'operator-move-actions'],
-        ['Cenas de posição',[900,901,902,903,904,905,906,907],'operator-scene-window operator-move-scene-buttons'],
+        ['Comandos dos quatro MOVEs',[258,259],'operator-move-actions'],
+        ['Cenas de posição',[900,901,902,903,904,905,906,907,908,909],'operator-scene-window operator-move-scene-buttons'],
         ['Pisca dos quatro MOVEs',[2130,2131,2132,2133],'operator-move-strobes'],
         ['Combinações ópticas',[2120,2121,2122,2123,2124,2125],'operator-move-combinations']
       ]) {

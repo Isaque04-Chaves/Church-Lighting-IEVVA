@@ -12,7 +12,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 **Ordem das abas:** CULTO → PAR LED → OUTRAS LUZES → MOVIMENTOS → MOVIMENTO AVANÇADO.
 
-**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Oito focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. Cenas de culto/formatura e ritmos não alteram os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
+**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Dez focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. Cenas de culto/formatura e ritmos não alteram os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
 
 [Baixar o pacote completo — projeto e sete perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
 
@@ -43,7 +43,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
-**Ritmos:** não use até a liberação do responsável. **Focos:** configure os oito destinos no local antes de usar. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
+**Ritmos:** não use até a liberação do responsável. **Focos:** oito destinos calibrados preservados; Centralizar os Quatro e Fundo da Igreja aguardam calibração. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
 
 Os valores mostrados nos prints são exemplos, não níveis recomendados para o culto. Os prints foram capturados no QLC+ nativo, em uma cópia sem saída para os aparelhos.
 
@@ -58,3 +58,5 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 **MOVEs:** mantenha [o perfil oficial 14CH](IEVV---perfil-local-BEAM-230W---oficial-14CH.qxf) na mesma pasta do projeto. Feche e reabra o QLC+ após atualizar os arquivos. Essa identificação evita reutilizar o perfil antigo sem Pan/Tilt.
 
 [MOVEs: sincronização e edição dos oito focos](wiki/focos-moves.md). Atualize também [o perfil interno dos pads](IEVV---perfil-local-PAD-VIRTUAL-PAN-TILT.qxf), mantendo os QXFs fornecidos junto do projeto.
+
+[Calibração física protegida dos MOVEs — checkpoint e tabela](calibracao/2026-10-17-e7c9add/README.md).

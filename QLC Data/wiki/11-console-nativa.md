@@ -19,8 +19,9 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
 | Configurar MOVEs | Brilho, pads e ajustes em MOVIMENTO AVANÇADO |
-| Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, oito focos, pisca e combinações |
+| Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, dez focos, pisca e combinações |
 | Ver posição Pan/Tilt | Leituras abaixo dos pads; posição percentual após os limites em graus |
+| Centralizar os quatro | Cena editável CENTRALIZAR OS QUATRO em MOVIMENTOS; comando fixo dos joysticks no avançado |
 | Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO AVANÇADO; INDEPENDENTES libera |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |

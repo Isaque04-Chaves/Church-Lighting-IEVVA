@@ -19,3 +19,7 @@ Regenerar a console com wiki/reconstruir-console.py substitui cenas e controles.
 Não acione fumaça, reset/lâmpada ou faixas não documentadas. Focos reservados permanecem desabilitados até calibração real. Consulte Info/ e wiki/07-fontes-infra-real.md para evidências e limitações dos perfis.
 
 Alguns scripts dependem de instalações, caminhos e serviços locais. Verifique essas dependências antes de executar em outro PC ou na nuvem. Relate exatamente quais verificações foram executadas e quais continuam pendentes.
+
+## Calibração física dos MOVEs
+
+O checkpoint confirmado pelo operador está em `QLC Data/calibracao/2026-10-17-e7c9add/`. Antes e depois de editar a interface ou o projeto, execute `python "QLC Data/verificacao/verificar-calibracao-moves.py"`. Preserve as 64 memórias (widgets 800–863), os snapshots/transformações do roteador 643, perfis físicos e patch. A extensão técnica autorizada para dez cenas está delimitada em `QLC Data/calibracao/extensao-dez-cenas.json`: apenas quatro comandos do roteador e o controlador interno 38/perfil164 canais foram ampliados. O verificador desfaz essa extensão em memória e compara o conteúdo original ao checkpoint. Não sobrescreva o checkpoint para fazer a verificação passar. Uma recalibração física autorizada exige novo checkpoint datado, mantendo o anterior e registrando origem/justificativa. O arquivo original e os perfis estão no ZIP com SHA-256 em mapa.json.

@@ -1,0 +1,17 @@
+{
+  "physicalOutput": false,
+  "checks": [
+    "MINISTRO: quatro posições exatas do checkpoint; demais canais preservados",
+    "IGREJA: quatro posições exatas do checkpoint; demais canais preservados",
+    "MUSICOS: quatro posições exatas do checkpoint; demais canais preservados",
+    "PULPITO: quatro posições exatas do checkpoint; demais canais preservados",
+    "LATERAIS CRUZADAS: quatro posições exatas do checkpoint; demais canais preservados",
+    "LATERAIS: quatro posições exatas do checkpoint; demais canais preservados",
+    "TETO: quatro posições exatas do checkpoint; demais canais preservados",
+    "FRENTE DO ALTAR: quatro posições exatas do checkpoint; demais canais preservados",
+    "CENTRALIZAR OS QUATRO: edição independente sem movimento e chamada nas quatro posições configuradas",
+    "FUNDO DA IGREJA: edição independente sem movimento e chamada nas quatro posições configuradas",
+    "Alternância entre cenas novas/antigas e repetição preservadas"
+  ],
+  "success": true
+}

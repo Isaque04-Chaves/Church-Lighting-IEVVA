@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "memoria: divergência rejeitada",
+    "roteador: divergência rejeitada",
+    "endereco_fisico: divergência rejeitada"
+  ]
+}

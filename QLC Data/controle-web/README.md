@@ -1,3 +1,13 @@
+## Dez cenas de posição — 17/10/2026
+
+MOVIMENTOS oferece os oito focos já calibrados mais **CENTRALIZAR OS QUATRO** e **FUNDO DA IGREJA**. As duas novas são cenas editáveis, com Pan/Tilt dos quatro aparelhos, e aguardam calibração física. Começam provisoriamente em50%/100%; não representam posições medidas na igreja.
+
+Em **MOVIMENTO AVANÇADO → EDITAR POSIÇÕES**, selecione uma das dez cenas e use **ATUALIZAR POSIÇÕES**. Editar não move os aparelhos; chame a cena em MOVIMENTOS para testar. Use **Salvar no QLC+ (Ctrl+S)**, faça seu commit do QXW e informe o commit para registrar o próximo checkpoint. O comando fixo antigo no avançado permanece separado da nova cena9.
+
+No seletor nativo, ALTAR tornou-se LATERAIS CRUZADAS e FUNDO tornou-se FRENTE DO ALTAR. [Checkpoint dos oito focos originais](../calibracao/2026-10-17-e7c9add/README.md).
+
+Atualize o **QXW e os sete perfis do pacote** e os quatro arquivos web; feche/reabra o QLC+. URL para recarregar: `/operadores.html?v=focos17`. A web exige as80 memórias/dez botões para impedir o uso com projeto antigo.
+
 ## Fonte ativa: Inter — 17/10/2026
 
 A tipografia vigente é **Inter**, incorporada no CSS e servida localmente pelo QLC+. Botões e abas usam Medium (500), rótulos Regular (400), títulos e valores Semibold (600). Percentuais e campos numéricos têm algarismos tabulares.
