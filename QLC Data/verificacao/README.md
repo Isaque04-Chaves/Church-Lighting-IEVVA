@@ -1,3 +1,7 @@
+## Tilt relativo — 17/10/2026
+
+A bateria `validar-pan-relativo.cjs` cobre Pan e Tilt relativos, nove pontos de Tilt por aparelho, centralização física170/127 (50%/100%), grupos e preservação dos oito focos. [Evidências](../wiki/evidencias/2026-10-17-tilt-relativo/README.md). Validadores anteriores que esperam Tilt absoluto são históricos.
+
 > **Coordenadas vigentes (Pan relativo v2):** para posição/indicadores/cenas dos MOVEs, use `validar-pan-relativo.cjs`, descrito ao fim deste guia. As baterias anteriores com expectativas de Pan absoluto são históricas; a bateria de ritmos `--ritmos` continua válida.
 
 # Verificações do projeto vigente

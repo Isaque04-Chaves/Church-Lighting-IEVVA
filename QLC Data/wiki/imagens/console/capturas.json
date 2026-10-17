@@ -17,56 +17,56 @@
   "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
     "culto.png": "88876a4d512b1c825521574efca67a26d97f53e3c3eef22fceb5f0f37b403976",
-    "movimento.png": "8fc81e201617a62168b957cead59ecf90f3abe19736c51b9af9ea71238f30e2d",
+    "movimento.png": "ea1cef254b237b9e6fe00704d1d1d05e1ffc0f3b4f8e7092f10beaf8c8667f42",
     "outras-luzes.png": "63ac8ce8c7f49004c098c24140383f246598239e1a1baa24a25ac7133af0dd01",
     "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609",
-    "movimento-avancado-posicoes.png": "8fc81e201617a62168b957cead59ecf90f3abe19736c51b9af9ea71238f30e2d",
-    "movimento-avancado-efeitos.png": "7e813cddb158b9ced2cff3020e45577a03334bbec6c0e32ab9c466ad680d151c",
-    "movimentos.png": "2eb3673a58aaa2010cbc49c513a7813f867c844fc5f82b70efe2146b9c91de1f"
+    "movimento-avancado-posicoes.png": "4444324116e476a92e2b4804b7fbfaa4296d2d0466ef0604c14005061f8939dd",
+    "movimento-avancado-efeitos.png": "c6195f4b6b6c83f447e140f5e1368e17c0de91f36417ed7f8406743dadb009b0",
+    "movimentos.png": "09698d47650366027aa967f69ec212ad2ba9e98a0f6d72373530690bfefe101f"
   },
   "image_processing": "captura direta da janela, sem redesenho/anotações",
   "at": "2026-10-15T01:52:56.719850+00:00",
   "functional_test": "evidencias/2026-10-14-diagnostico-moves/ — 25 verificações de independência, 16 layouts e 8 ações de luz na web",
   "screen_updates": {
     "movimento.png": {
-      "at": "2026-10-17T19:51:54.061596+00:00",
-      "source_sha256": "6b952ba06db7391180641093bc1683b5f9ddf23eaf0c43416621312b8208af2e",
-      "test_copy_sha256": "ced7cf3707bcbabccd69e78b5c5fe7c0754066832517cb3344beb720c3fb160e",
+      "at": "2026-10-17T20:08:07.908528+00:00",
+      "source_sha256": "7bf641fbd412f3fa75bb860a96957d412d1d2cf2930c5c4e3899f5b444d061f2",
+      "test_copy_sha256": "a04c5c50c68d210e1a40ce4ec6f04e20d935a441cafed2064ea00f760a373647",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
-      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Centro físico170/127, bolinhas50/50, brilho0. Editor mostra focos migrados sem chamar a cena. Cópia salva acesa e reaberta; sem saída física.",
-      "functional_test": "evidencias/2026-10-17-pan-relativo-abertura/"
+      "internalIO": "Somente Loopback no Universo3",
+      "state": "Zero físico170/127: Pan50%, Tilt100%; brilho0. Editor com valores relativos migrados, sem chamar foco.",
+      "functional_test": "evidencias/2026-10-17-tilt-relativo/"
     },
     "movimento-avancado-posicoes.png": {
-      "at": "2026-10-17T19:51:54.064720+00:00",
-      "source_sha256": "6b952ba06db7391180641093bc1683b5f9ddf23eaf0c43416621312b8208af2e",
-      "test_copy_sha256": "ced7cf3707bcbabccd69e78b5c5fe7c0754066832517cb3344beb720c3fb160e",
+      "at": "2026-10-17T20:08:07.912043+00:00",
+      "source_sha256": "7bf641fbd412f3fa75bb860a96957d412d1d2cf2930c5c4e3899f5b444d061f2",
+      "test_copy_sha256": "a04c5c50c68d210e1a40ce4ec6f04e20d935a441cafed2064ea00f760a373647",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
-      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Centro físico170/127, bolinhas50/50, brilho0. Editor mostra focos migrados sem chamar a cena. Cópia salva acesa e reaberta; sem saída física.",
-      "functional_test": "evidencias/2026-10-17-pan-relativo-abertura/"
+      "internalIO": "Somente Loopback no Universo3",
+      "state": "Zero físico170/127: Pan50%, Tilt100%; brilho0. Editor com valores relativos migrados, sem chamar foco.",
+      "functional_test": "evidencias/2026-10-17-tilt-relativo/"
     },
     "movimento-avancado-efeitos.png": {
-      "at": "2026-10-17T19:51:54.066831+00:00",
-      "source_sha256": "6b952ba06db7391180641093bc1683b5f9ddf23eaf0c43416621312b8208af2e",
-      "test_copy_sha256": "ced7cf3707bcbabccd69e78b5c5fe7c0754066832517cb3344beb720c3fb160e",
+      "at": "2026-10-17T20:08:07.914581+00:00",
+      "source_sha256": "7bf641fbd412f3fa75bb860a96957d412d1d2cf2930c5c4e3899f5b444d061f2",
+      "test_copy_sha256": "a04c5c50c68d210e1a40ce4ec6f04e20d935a441cafed2064ea00f760a373647",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
-      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Centro físico170/127, bolinhas50/50, brilho0. Editor mostra focos migrados sem chamar a cena. Cópia salva acesa e reaberta; sem saída física.",
-      "functional_test": "evidencias/2026-10-17-pan-relativo-abertura/"
+      "internalIO": "Somente Loopback no Universo3",
+      "state": "Zero físico170/127: Pan50%, Tilt100%; brilho0. Editor com valores relativos migrados, sem chamar foco.",
+      "functional_test": "evidencias/2026-10-17-tilt-relativo/"
     },
     "movimentos.png": {
-      "at": "2026-10-17T19:51:54.068934+00:00",
-      "source_sha256": "6b952ba06db7391180641093bc1683b5f9ddf23eaf0c43416621312b8208af2e",
-      "test_copy_sha256": "ced7cf3707bcbabccd69e78b5c5fe7c0754066832517cb3344beb720c3fb160e",
+      "at": "2026-10-17T20:08:07.917195+00:00",
+      "source_sha256": "7bf641fbd412f3fa75bb860a96957d412d1d2cf2930c5c4e3899f5b444d061f2",
+      "test_copy_sha256": "a04c5c50c68d210e1a40ce4ec6f04e20d935a441cafed2064ea00f760a373647",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
-      "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Centro físico170/127, bolinhas50/50, brilho0. Editor mostra focos migrados sem chamar a cena. Cópia salva acesa e reaberta; sem saída física.",
-      "functional_test": "evidencias/2026-10-17-pan-relativo-abertura/"
+      "internalIO": "Somente Loopback no Universo3",
+      "state": "Zero físico170/127: Pan50%, Tilt100%; brilho0. Editor com valores relativos migrados, sem chamar foco.",
+      "functional_test": "evidencias/2026-10-17-tilt-relativo/"
     }
   },
   "provenance_note": "Campos globais referem-se ao lote inicial. screen_updates registra a origem das imagens atualizadas posteriormente; as demais não foram recapturadas."

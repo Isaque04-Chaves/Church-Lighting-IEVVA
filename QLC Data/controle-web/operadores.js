@@ -76,7 +76,7 @@ function operatorReflow(vcData) {
   });
   (vcData.pages || []).forEach(collect);
   const degreeControls = Array.from({length:33},(_,i)=>2004+i).every(id=>widgets.get(id)?.rangeHigh===255);
-  const numericControls = widgets.get(277)?.caption.startsWith('Pan 50% =') && degreeControls && [283,287,291,295].every(id=>widgets.get(id)?.type==='XY Pad') &&
+  const numericControls = widgets.get(277)?.caption.startsWith('Pan 50% = DMX 170 / Tilt 50% = DMX 72.') && degreeControls && [283,287,291,295].every(id=>widgets.get(id)?.type==='XY Pad') &&
     Array.from({length:64},(_,i)=>800+i).every(id=>widgets.get(id)?.rangeHigh===100) &&
     Array.from({length:8},(_,i)=>900+i).every((id,i)=>widgets.get(id)?.functionId===855+i);
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;

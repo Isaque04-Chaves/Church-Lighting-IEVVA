@@ -8,7 +8,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 [Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).
 
-**Referências físicas dos MOVEs:** Pan zero DMX 170, extremos 210 e 130; Tilt zero 127, extremo 17. Pan relativo: 0%=210, 50%=170, 100%=130; Tilt sem inversão. Os MOVEs iniciam apagados. [Referências e limites](wiki/limites-graus.md).
+**Referências físicas dos MOVEs:** Pan zero DMX 170, extremos 210 e 130; Tilt zero 127, extremo 17. Pan relativo: 0%=210, 50%=170, 100%=130; Tilt relativo: 0%=17, 50%=72, 100%=127. Os MOVEs iniciam apagados. [Referências e limites](wiki/limites-graus.md).
 
 **Ordem das abas:** CULTO → PAR LED → OUTRAS LUZES → MOVIMENTOS → MOVIMENTO AVANÇADO.
 

@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "baseline": "fa714c7",
+  "checks": [
+    "Fixtures e mapa de saída idênticos",
+    "Somente função643 alterada",
+    "32 memórias Pan intactas",
+    "32 destinos Tilt preservados na migração com precisão16bit"
+  ]
+}

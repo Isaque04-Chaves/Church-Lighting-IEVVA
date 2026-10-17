@@ -1,3 +1,9 @@
+## Tilt relativo em todo o mapa — 17/10/2026
+
+- Corrigida faixa morta: Tilt agora mapeia todo o pad 0–255 para DMX17–127, com leitura/editor 0–100%. Pan não mudou. Tilt50%=72, zero físico127=100%; abertura/centralização no zero físico170/127 (50%/100%), conforme escolha do operador, dimmers continuam apagados. Sem inversão adicional.
+- Validação final:19 verificações no motorQLC+5.2.2, quatro verificações Chromium em três resoluções, preservação estrutural e auditoria/XSD aprovados em cópia somente Loopback; prints reais e pacotes atualizados. Evidências em wiki/evidencias/2026-10-17-tilt-relativo/. Sem aparelhos físicos.
+- Convertidas as32 memórias Tilt; snapshots [percentual inteiro, alvo16bit] incorporados ao roteador preservam exatamente os destinos físicos anteriores de fa714c7, como já feito com Pan. Campos novos usam escala linear; chamar foco sincroniza pad pela inversa. Configuração física, USB e perfis preservados.
+
 ## Pan relativo 50% e abertura apagada — 17/10/2026
 
 - Pan lógico 0/50/100% corresponde a DMX210/170/130; pad inicial/centro em 127,128 nos dois eixos (127,5), físico170/127. Pan normalizado também nos indicadores e nas 32 memórias de Pan; Tilt mantém os 32 valores anteriores. Header277 marca esta versão e a web exige a marca para evitar usar o projeto antigo com frontend novo.

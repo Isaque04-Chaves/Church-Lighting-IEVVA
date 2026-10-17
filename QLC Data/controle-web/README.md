@@ -96,12 +96,12 @@ A porta e o IP pertencem ao computador da mesa. Quando necessário, permita a po
 - **MOVIMENTOS:** ACENDER/APAGAR MOVES, oito focos, pisca e combinações.
 - **MOVIMENTO AVANÇADO:** brilhos individuais/coletivo, pads e nove ajustes CH5–13. CH6 é dimmer; CH7=0/251–255 é contínua, 1–250 é estrobo. A roda de cores permanece em slider CH8, sem cores nomeadas não confirmadas. Reset CH14 não tem controle.
 - **Sincronismo:** 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam primeiro; qualquer pad participante comanda. Apenas Pan é espelhado; Tilt permanece igual. INDEPENDENTES libera.
-- **Posição:** digite Pan/Tilt de 0 a 100% e toque APLICAR POSIÇÃO. Os limites já gravados no projeto continuam ativos; Pan usa escala relativa invertida: 0%=DMX210, 50%=DMX170, 100%=DMX130; Tilt continua direto. O editor das cenas usa a mesma escala de Pan.
+- **Posição:** digite Pan/Tilt de 0 a 100% e toque APLICAR POSIÇÃO. Os limites já gravados no projeto continuam ativos; Pan usa escala relativa invertida: 0%=DMX210, 50%=DMX170, 100%=DMX130; Tilt usa toda a faixa: 0%=17, 50%=72, 100%=127. O editor das cenas usa as mesmas escalas.
 - **Focos:** AJUSTES DOS MOVEs tem EFEITOS, EDITAR POSIÇÕES e CENAS. Em EDITAR POSIÇÕES, escolha um dos oito focos e digite os valores individuais dos quatro MOVEs; ATUALIZAR POSIÇÕES envia os valores ao projeto aberto sem movimentar. Em CENAS, chame o foco para testar. Use **Salvar no QLC+ (Ctrl+S)** para manter após fechar; a página não salva o arquivo por conta própria.
 - **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas e ritmos não comandam os MOVEs.
 - **PADRÃO** em MOVIMENTOS, **PARAR EFEITOS** nas outras abas e **BLACKOUT** permanecem no topo ao rolar. GERAL e BLACKOUT continuam globais; BLACKOUT não para motores nem emissão de fumaça. Para encerrar, use APAGAR CULTO e APAGAR MOVES.
 
-Os oito focos começam na referência Pan 50%/Tilt 50%; configure no local antes de usar. Os percentuais são ajustes do software, não uma recomendação de intensidade para o culto.
+Os oito focos mantêm as posições físicas calibradas; os valores do editor foram convertidos à escala relativa. Os percentuais são ajustes do software, não uma recomendação de intensidade para o culto.
 
 ## Se a conexão cair
 

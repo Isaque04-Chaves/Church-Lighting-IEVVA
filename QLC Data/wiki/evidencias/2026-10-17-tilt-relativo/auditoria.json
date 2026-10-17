@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "sourceSHA256": "7bf641fbd412f3fa75bb860a96957d412d1d2cf2930c5c4e3899f5b444d061f2",
+  "physicalOutput": false,
+  "kind": "static",
+  "functions": 874,
+  "widgets": 411,
+  "profiles": 7,
+  "scripts": 121,
+  "checks": [
+    "DOCTYPE e IDs únicos de fixtures, funções e widgets",
+    "Sete perfis: cópias adjacentes, modos e cobertura DMX 0–255; XSD oficial",
+    "39 fixtures, 34 físicos; modos válidos e 332 canais físicos sem sobreposição",
+    "Referências, passos, FixtureVals e sintaxe de todos os scripts; cenas fora dos MOVEs e máscaras somente no dimmer",
+    "Vínculos de botões, sliders, ajustes e seis focos vazios",
+    "Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída",
+    "64 posições persistentes, oito focos em página própria e duas áreas de configuração, limites em graus e supervisores de ritmos contínuos",
+    "Metadados atuais compatíveis com funções e widgets",
+    "Pacote de operação atual e íntegro por SHA-256"
+  ]
+}
