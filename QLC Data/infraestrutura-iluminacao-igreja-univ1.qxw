@@ -29206,7 +29206,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="102"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="850"/>
      </Slider>
      <Slider Caption="PAN (%)" ID="704" WidgetStyle="Knob" InvertedAppearance="false">
@@ -29217,7 +29217,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="247"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="849"/>
      </Slider>
     </Frame>
@@ -29313,7 +29313,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="133"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="851"/>
      </Slider>
      <Slider Caption="TILT (%)" ID="708" WidgetStyle="Knob" InvertedAppearance="false">
@@ -29324,7 +29324,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="212"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="852"/>
      </Slider>
     </Frame>
@@ -29382,7 +29382,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="207"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="854"/>
      </Slider>
      <Slider Caption="PAN (%)" ID="710" WidgetStyle="Knob" InvertedAppearance="false">
@@ -29393,7 +29393,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="186"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="853"/>
      </Slider>
     </Frame>
@@ -29527,7 +29527,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="212"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="847"/>
      </Slider>
      <Slider Caption="TILT (%)" ID="702" WidgetStyle="Knob" InvertedAppearance="false">
@@ -29538,7 +29538,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="194"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="848"/>
      </Slider>
     </Frame>
