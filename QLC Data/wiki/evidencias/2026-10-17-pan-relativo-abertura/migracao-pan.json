@@ -1,0 +1,198 @@
+{
+  "baseline": "b6215b0",
+  "panCoordinateVersion": 2,
+  "positions": [
+    {
+      "widget": 800,
+      "beforePercentAbsolute": 70,
+      "afterPercentRelative": 39,
+      "preservedPan16": 45696
+    },
+    {
+      "widget": 802,
+      "beforePercentAbsolute": 61,
+      "afterPercentRelative": 68,
+      "preservedPan16": 39821
+    },
+    {
+      "widget": 804,
+      "beforePercentAbsolute": 39,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 806,
+      "beforePercentAbsolute": 30,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 808,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 810,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 812,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 814,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 816,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 818,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 820,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 822,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 824,
+      "beforePercentAbsolute": 65,
+      "afterPercentRelative": 55,
+      "preservedPan16": 42432
+    },
+    {
+      "widget": 826,
+      "beforePercentAbsolute": 57,
+      "afterPercentRelative": 81,
+      "preservedPan16": 37210
+    },
+    {
+      "widget": 828,
+      "beforePercentAbsolute": 43,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 830,
+      "beforePercentAbsolute": 35,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 832,
+      "beforePercentAbsolute": 60,
+      "afterPercentRelative": 71,
+      "preservedPan16": 39168
+    },
+    {
+      "widget": 834,
+      "beforePercentAbsolute": 66,
+      "afterPercentRelative": 52,
+      "preservedPan16": 43085
+    },
+    {
+      "widget": 836,
+      "beforePercentAbsolute": 34,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 838,
+      "beforePercentAbsolute": 40,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 840,
+      "beforePercentAbsolute": 40,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 842,
+      "beforePercentAbsolute": 34,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 844,
+      "beforePercentAbsolute": 66,
+      "afterPercentRelative": 52,
+      "preservedPan16": 43085
+    },
+    {
+      "widget": 846,
+      "beforePercentAbsolute": 59,
+      "afterPercentRelative": 74,
+      "preservedPan16": 38515
+    },
+    {
+      "widget": 848,
+      "beforePercentAbsolute": 48,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 850,
+      "beforePercentAbsolute": 52,
+      "afterPercentRelative": 97,
+      "preservedPan16": 33946
+    },
+    {
+      "widget": 852,
+      "beforePercentAbsolute": 48,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 854,
+      "beforePercentAbsolute": 52,
+      "afterPercentRelative": 97,
+      "preservedPan16": 33946
+    },
+    {
+      "widget": 856,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 858,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 860,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    },
+    {
+      "widget": 862,
+      "beforePercentAbsolute": 50,
+      "afterPercentRelative": 100,
+      "preservedPan16": 33280
+    }
+  ]
+}

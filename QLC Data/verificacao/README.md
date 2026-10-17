@@ -1,3 +1,5 @@
+> **Coordenadas vigentes (Pan relativo v2):** para posição/indicadores/cenas dos MOVEs, use `validar-pan-relativo.cjs`, descrito ao fim deste guia. As baterias anteriores com expectativas de Pan absoluto são históricas; a bateria de ritmos `--ritmos` continua válida.
+
 # Verificações do projeto vigente
 
 Execute a partir da raiz do repositório. Referência: **QLC+ 5.2.2**. Os scripts antigos de migração e os testes em pastas de evidências registram revisões anteriores; não são a bateria vigente.
@@ -126,3 +128,13 @@ node "QLC Data/verificacao/validar-motor.cjs" COPIA_ARTNET_LOOPBACK.qxw 18780 /C
 ```
 
 Exclusivamente ArtNet restrito a 127.0.0.1 → 127.0.0.2. Testa os 28 ritmos, variação e retorno do brilho, piso da cauda, preservação de cores, MOVEs e outros canais e recuperação ao parar. Use a cópia salva por Ctrl+S e reaberta para verificar persistência: os 343 mapas de níveis de Interno/Ritmos devem permanecer iguais. Cenas desses passos não podem ser Hidden=True, porque o QLC+ 5.2.2 zera seus valores ao salvar.
+
+## Pan relativo e abertura apagada — 17/10/2026
+
+```text
+node "QLC Data/verificacao/validar-pan-relativo.cjs" COPIA_LOOPBACK.qxw 18780 /CAMINHO/pan-relativo.json
+```
+
+É a bateria vigente para a coordenada Pan versão 2. Requer cópia somente Loopback, sem saída física. Verifica abertura apagada, centro 50%/50% físico170/127, Pan0/50/100%, três sincronismos, oito focos e migração precisa, edição Pan50% e ACENDER/APAGAR. Para testar reabertura, ligue os MOVEs na cópia, salve com Ctrl+S (barras255), feche e reabra a mesma cópia; execute a bateria. O teste modifica só a memória da cópia e restaura as quatro memórias de Pan editadas.
+
+Validadores anteriores de Pan absoluto são históricos para a posição dos pads/indicadores e não devem ser usados para declarar regressão da escala relativa. Os testes de ritmos permanecem válidos. [Evidências](../wiki/evidencias/2026-10-17-pan-relativo-abertura/README.md).

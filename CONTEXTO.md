@@ -1,3 +1,10 @@
+## Pan relativo 50% e abertura apagada — 17/10/2026
+
+- Pan lógico 0/50/100% corresponde a DMX210/170/130; pad inicial/centro em 127,128 nos dois eixos (127,5), físico170/127. Pan normalizado também nos indicadores e nas 32 memórias de Pan; Tilt mantém os 32 valores anteriores. Header277 marca esta versão e a web exige a marca para evitar usar o projeto antigo com frontend novo.
+- Migração Pan preserva os destinos físicos exatos já limitados de b6215b0: snapshots [novo valor inteiro, alvo16bit] incorporados ao roteador, sem arquivo externo. Ao campo conservar o valor migrado aplica alvo exato; edição para outro valor usa a nova escala. Pan50% sempre170. Evita mover os focos pela quantização dos campos inteiros. Ao chamar cena, pad sincroniza pela transformação inversa, sem aplicar espelho extra.
+- Evidências em wiki/evidencias/2026-10-17-pan-relativo-abertura/:19 testes na abertura e19 depois de Ctrl+S aceso/reabertura, quatro verificações web em três resoluções e auditoria XSD aprovados sem aparelhos. Snapshots/alvos físicos comparados a b6215b0. Materiais, prints e pacotes atualizados.
+- Barras 262–265/503 zeradas no arquivo. Roteador zera os quatro CH6 antes da espera inicial e inicia pendingPowerSync=true/powerTarget=0; ignora níveis antigos enquanto sincroniza a abertura. Isso também vale se o operador salvar com brilho255. ACENDER/APAGAR continuam pelo protocolo20/21.
+
 ## Pan manual invertido nos quatro MOVEs — 17/10/2026
 
 - Pan manual invertido uma vez no roteador, em torno do zero físico 170 (340−Pan), tanto na mesa quanto na web. Tilt permanece direto; flags dos pads continuam desligadas para evitar dupla inversão. Centro 170/127 e limites Pan 130–210 / Tilt 17–127 mantidos.

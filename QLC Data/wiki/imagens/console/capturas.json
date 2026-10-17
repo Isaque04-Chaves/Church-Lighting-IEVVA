@@ -17,56 +17,56 @@
   "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
     "culto.png": "88876a4d512b1c825521574efca67a26d97f53e3c3eef22fceb5f0f37b403976",
-    "movimento.png": "ca0eb800cad77529ee3eaac2c3d7810ed75c65ab524e07f6f38cd4ab3f20cd8d",
+    "movimento.png": "8fc81e201617a62168b957cead59ecf90f3abe19736c51b9af9ea71238f30e2d",
     "outras-luzes.png": "63ac8ce8c7f49004c098c24140383f246598239e1a1baa24a25ac7133af0dd01",
     "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609",
-    "movimento-avancado-posicoes.png": "4c3676a57c4bf73868aae9ee1847aef931f82aa01afdc8a689bc33a502281323",
-    "movimento-avancado-efeitos.png": "2b7c5ec68a97a7f8319b57539aa5b16a94ad662fa2ddf2c8a8f009933660c68a",
-    "movimentos.png": "e2ca18beda47f4ea2802b39c89f33ebe71bc9bbe9ca6a4f5c774ce798f1db73e"
+    "movimento-avancado-posicoes.png": "8fc81e201617a62168b957cead59ecf90f3abe19736c51b9af9ea71238f30e2d",
+    "movimento-avancado-efeitos.png": "7e813cddb158b9ced2cff3020e45577a03334bbec6c0e32ab9c466ad680d151c",
+    "movimentos.png": "2eb3673a58aaa2010cbc49c513a7813f867c844fc5f82b70efe2146b9c91de1f"
   },
   "image_processing": "captura direta da janela, sem redesenho/anotações",
   "at": "2026-10-15T01:52:56.719850+00:00",
   "functional_test": "evidencias/2026-10-14-diagnostico-moves/ — 25 verificações de independência, 16 layouts e 8 ações de luz na web",
   "screen_updates": {
     "movimento.png": {
-      "at": "2026-10-17T19:08:32.623738+00:00",
-      "source_sha256": "7fc36d69286aeda4a95aba5b2274322f15dd8f95e84b0a323904439d4db50c95",
-      "test_copy_sha256": "4af62e98bf995d407c3a2ddbbd3fa6ef3555a11b3fb063843a5d0f8ef49cf17c",
+      "at": "2026-10-17T19:51:54.061596+00:00",
+      "source_sha256": "6b952ba06db7391180641093bc1683b5f9ddf23eaf0c43416621312b8208af2e",
+      "test_copy_sha256": "ced7cf3707bcbabccd69e78b5c5fe7c0754066832517cb3344beb720c3fb160e",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Referências físicas atualizadas, centro Pan170/Tilt127; memórias das cenas preservadas. Estado do ensaio sem saída física.",
-      "functional_test": "evidencias/2026-10-17-referencias-dmx-cobs/"
+      "state": "Centro físico170/127, bolinhas50/50, brilho0. Editor mostra focos migrados sem chamar a cena. Cópia salva acesa e reaberta; sem saída física.",
+      "functional_test": "evidencias/2026-10-17-pan-relativo-abertura/"
     },
     "movimento-avancado-posicoes.png": {
-      "at": "2026-10-17T19:08:32.627298+00:00",
-      "source_sha256": "7fc36d69286aeda4a95aba5b2274322f15dd8f95e84b0a323904439d4db50c95",
-      "test_copy_sha256": "4af62e98bf995d407c3a2ddbbd3fa6ef3555a11b3fb063843a5d0f8ef49cf17c",
+      "at": "2026-10-17T19:51:54.064720+00:00",
+      "source_sha256": "6b952ba06db7391180641093bc1683b5f9ddf23eaf0c43416621312b8208af2e",
+      "test_copy_sha256": "ced7cf3707bcbabccd69e78b5c5fe7c0754066832517cb3344beb720c3fb160e",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Referências físicas atualizadas, centro Pan170/Tilt127; memórias das cenas preservadas. Estado do ensaio sem saída física.",
-      "functional_test": "evidencias/2026-10-17-referencias-dmx-cobs/"
+      "state": "Centro físico170/127, bolinhas50/50, brilho0. Editor mostra focos migrados sem chamar a cena. Cópia salva acesa e reaberta; sem saída física.",
+      "functional_test": "evidencias/2026-10-17-pan-relativo-abertura/"
     },
     "movimento-avancado-efeitos.png": {
-      "at": "2026-10-17T19:08:32.629881+00:00",
-      "source_sha256": "7fc36d69286aeda4a95aba5b2274322f15dd8f95e84b0a323904439d4db50c95",
-      "test_copy_sha256": "4af62e98bf995d407c3a2ddbbd3fa6ef3555a11b3fb063843a5d0f8ef49cf17c",
+      "at": "2026-10-17T19:51:54.066831+00:00",
+      "source_sha256": "6b952ba06db7391180641093bc1683b5f9ddf23eaf0c43416621312b8208af2e",
+      "test_copy_sha256": "ced7cf3707bcbabccd69e78b5c5fe7c0754066832517cb3344beb720c3fb160e",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Referências físicas atualizadas, centro Pan170/Tilt127; memórias das cenas preservadas. Estado do ensaio sem saída física.",
-      "functional_test": "evidencias/2026-10-17-referencias-dmx-cobs/"
+      "state": "Centro físico170/127, bolinhas50/50, brilho0. Editor mostra focos migrados sem chamar a cena. Cópia salva acesa e reaberta; sem saída física.",
+      "functional_test": "evidencias/2026-10-17-pan-relativo-abertura/"
     },
     "movimentos.png": {
-      "at": "2026-10-17T19:08:32.632134+00:00",
-      "source_sha256": "7fc36d69286aeda4a95aba5b2274322f15dd8f95e84b0a323904439d4db50c95",
-      "test_copy_sha256": "4af62e98bf995d407c3a2ddbbd3fa6ef3555a11b3fb063843a5d0f8ef49cf17c",
+      "at": "2026-10-17T19:51:54.068934+00:00",
+      "source_sha256": "6b952ba06db7391180641093bc1683b5f9ddf23eaf0c43416621312b8208af2e",
+      "test_copy_sha256": "ced7cf3707bcbabccd69e78b5c5fe7c0754066832517cb3344beb720c3fb160e",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Referências físicas atualizadas, centro Pan170/Tilt127; memórias das cenas preservadas. Estado do ensaio sem saída física.",
-      "functional_test": "evidencias/2026-10-17-referencias-dmx-cobs/"
+      "state": "Centro físico170/127, bolinhas50/50, brilho0. Editor mostra focos migrados sem chamar a cena. Cópia salva acesa e reaberta; sem saída física.",
+      "functional_test": "evidencias/2026-10-17-pan-relativo-abertura/"
     }
   },
   "provenance_note": "Campos globais referem-se ao lote inicial. screen_updates registra a origem das imagens atualizadas posteriormente; as demais não foram recapturadas."

@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "baseline": "b6215b0",
+  "migratedPanFields": 32,
+  "unchangedTiltFields": 32,
+  "checks": [
+    "Alvos Pan16bit exatos iguais aos aplicados antes da migração",
+    "Fixture/patch e sete perfis preservados",
+    "Somente função643 alterada; demais funções e ritmos intactos"
+  ]
+}

@@ -30,7 +30,7 @@ with sync_playwright() as pw:
   page.locator('.page-tab').filter(has_text='MOVIMENTOS').click();assert page.locator('.operator-move-scene-buttons .vc-button:visible').count()==8
   page.get_by_role('button',name='TETO',exact=True).click()
   page.locator('.page-tab').filter(has_text='MOVIMENTO AVANÇADO').click()
-  page.wait_for_function('(values)=>[283,287,291,295].every((id,i)=>Math.abs(state.widgets[id].data.position.x-values[i*2]*2.55)<.01&&Math.abs(state.widgets[id].data.position.y-values[i*2+1]*2.55)<.01)',arg=values)
+  page.wait_for_function('(values)=>[283,287,291,295].every((id,i)=>Math.abs(state.widgets[id].data.position.x-values[i*2]*2.55)<.01&&Math.abs(state.widgets[id].data.position.y-(values[i*2+1]*2.55>=127?127.5:Math.max(17,values[i*2+1]*2.55)))<.01)',arg=values)
   r['checks'].append('Botão TETO chama quatro posições individuais editadas, inclusive extremos 0%/100%')
   page.get_by_role('tab',name='EFEITOS',exact=True).click();assert page.locator('.operator-move-effects .vc-slider:visible').count()==9
   assert not errors,errors;r['success']=True

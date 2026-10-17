@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Abertura: quatro dimmers em zero",
+    "CENTRALIZAR: DMX170/127, bolinha exatamente no meio e indicadores50/50",
+    "MOVE1: Pan relativo210/170/130, Tilt preservado",
+    "MOVE2: Pan relativo210/170/130, Tilt preservado",
+    "MOVE3: Pan relativo210/170/130, Tilt preservado",
+    "MOVE4: Pan relativo210/170/130, Tilt preservado",
+    "Grupo638: controle relativo e espelho só no Pan",
+    "Grupo639: controle relativo e espelho só no Pan",
+    "Grupo640: controle relativo e espelho só no Pan",
+    "Cena1: destino físico exato preservado, editor e indicador na mesma escala",
+    "Cena2: destino físico exato preservado, editor e indicador na mesma escala",
+    "Cena3: destino físico exato preservado, editor e indicador na mesma escala",
+    "Cena4: destino físico exato preservado, editor e indicador na mesma escala",
+    "Cena5: destino físico exato preservado, editor e indicador na mesma escala",
+    "Cena6: destino físico exato preservado, editor e indicador na mesma escala",
+    "Cena7: destino físico exato preservado, editor e indicador na mesma escala",
+    "Cena8: destino físico exato preservado, editor e indicador na mesma escala",
+    "Editar Pan50% em cada MOVE chama o zero físico170",
+    "ACENDER e APAGAR continuam operacionais depois da abertura apagada"
+  ]
+}

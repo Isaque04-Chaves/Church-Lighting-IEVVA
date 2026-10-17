@@ -22405,15 +22405,15 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B%0Afor%28var%20boot%3D0%3Bboot%3C4%3Bboot%2B%2B%29Engine.setFixture%28%5B10%2C11%2C22%2C23%5D%5Bboot%5D%2C5%2C0%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28300%29%29%20return%3B</Command>
    <Command>var%20fixtures%20%3D%20%5B10%2C%2011%2C%2022%2C%2023%5D%3B</Command>
    <Command>var%20groups%20%3D%20%5B%5B0%2C%203%5D%2C%20%5B1%2C%202%5D%2C%20%5B0%2C%201%2C%202%2C%203%5D%5D%3B</Command>
-   <Command>var%20initialPosition%20%3D%20%5B170%2C0%2C127%2C0%5D%3B%20var%20initialInput%20%3D%20%5B170%2C0%2C127%2C0%5D%3B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20Engine.setFixture%28fixtures%5Bi%5D%2C%20ch%2C%20initialPosition%5Bch%5D%29%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20Engine.setFixture%2838%2C%20i%20%2A%204%20%2B%20j%2C%20initialInput%5Bj%5D%29%3B%20%7D</Command>
+   <Command>var%20initialPosition%20%3D%20%5B170%2C0%2C127%2C0%5D%3B%20var%20initialInput%20%3D%20%5B127%2C128%2C127%2C128%5D%3B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20Engine.setFixture%28fixtures%5Bi%5D%2C%20ch%2C%20initialPosition%5Bch%5D%29%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20Engine.setFixture%2838%2C%20i%20%2A%204%20%2B%20j%2C%20initialInput%5Bj%5D%29%3B%20%7D</Command>
    <Command>if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
    <Command>function%20inputPositions%28%29%20%7B%20var%20r%20%3D%20%5B%5D%3B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20var%20p%20%3D%20%5B%5D%3B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20p.push%28Engine.getChannelValue%283%2C%20i%20%2A%204%20%2B%20ch%29%29%3B%20r.push%28p%29%3B%20%7D%20return%20r%3B%20%7D</Command>
    <Command>function%20center%28index%29%20%7Bvar%20list%3Dindex%3D%3D%3D4%3F%5B0%2C1%2C2%2C3%5D%3A%5Bindex%5D%3Bfor%28var%20j%3D0%3Bj%3Clist.length%3Bj%2B%2B%29padTargets%5Blist%5Bj%5D%5D%3DinitialInput.slice%28%29%3BpendingPadSync%3Dtrue%3Breturn%20true%3B%7D</Command>
-   <Command>function%20positionValues%28p%29%20%7B%20var%20x%20%3D%20Math.min%2865280%2C%20p%5B0%5D%20%2A%20256%20%2B%20p%5B1%5D%29%3B%20var%20y%20%3D%20Math.min%2865280%2C%20p%5B2%5D%20%2A%20256%20%2B%20p%5B3%5D%29%3B%20return%20%5BMath.floor%28x%20%2F%20256%29%2C%20x%20%25%20256%2C%20Math.floor%28y%20%2F%20256%29%2C%20y%20%25%20256%5D%3B%20%7D</Command>
+   <Command>function%20positionValues%28p%29%20%7B%20var%20x%20%3D%20Math.min%2865280%2C%20p%5B0%5D%20%2A%20256%20%2B%20p%5B1%5D%29%3B%20var%20y%20%3D%20Math.min%2865280%2C%20p%5B2%5D%20%2A%20256%20%2B%20p%5B3%5D%29%3B%20return%20%5BMath.floor%28x%20%2F%20256%29%2C%20x%20%25%20256%2C%20Math.floor%28y%20%2F%20256%29%2C%20y%20%25%20256%5D%3B%20%7D%0Avar%20calibratedPanTargets%3D%5B%5B%5B39%2C45696%5D%2C%5B68%2C39821%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%2C%5B%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%2C%5B%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%2C%5B%5B55%2C42432%5D%2C%5B81%2C37210%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%2C%5B%5B71%2C39168%5D%2C%5B52%2C43085%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%2C%5B%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B52%2C43085%5D%2C%5B74%2C38515%5D%5D%2C%5B%5B100%2C33280%5D%2C%5B97%2C33946%5D%2C%5B100%2C33280%5D%2C%5B97%2C33946%5D%5D%2C%5B%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%2C%5B100%2C33280%5D%5D%5D%3B%0Afunction%20manualPosition%28p%29%7Bvar%20v%3DpositionValues%28p%29%3Breturn%20pair%2853760-%28v%5B0%5D%2A256%2Bv%5B1%5D%29%2A20480%2F65280%2Cv%5B2%5D%2A256%2Bv%5B3%5D%29%3B%7D%0Afunction%20manualInput%28p%29%7Bvar%20y%3Dp%5B2%5D%2A256%2Bp%5B3%5D%3Breturn%20pair%28%2853760-p%5B0%5D%2A256-p%5B1%5D%29%2A65280%2F20480%2Cy%3D%3D%3D32512%3F32640%3Ay%29%3B%7D%0Afunction%20scenePan%28scene%2Cmove%2Cpercent%29%7Bif%28percent%3D%3D%3D50%29return%2043520%3Bvar%20saved%3DcalibratedPanTargets%5Bscene%5D%5Bmove%5D%3Breturn%20percent%3D%3D%3Dsaved%5B0%5D%3Fsaved%5B1%5D%3AMath.round%2853760-percent%2A20480%2F100%29%3B%7D</Command>
    <Command>function%20panDegrees%28v%29%20%7B%20return%20%2843520-v%29%2A90%2F10240%3B%20%7D</Command>
    <Command>function%20panValue%28deg%29%20%7B%20return%2043520-deg%2A10240%2F90%3B%20%7D</Command>
    <Command>function%20tiltDegrees%28v%29%20%7B%20return%20%28v-32512%29%2A100%2F28160%3B%20%7D</Command>
@@ -22423,11 +22423,11 @@
    <Command>function%20loadDegreeLimits%28%29%20%7B%20var%20next%3D%5B%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7Bvar%20a%3D%5B%5D%3Bfor%28var%20k%3D0%3Bk%3C4%3Bk%2B%2B%29%7Bvar%20ch%3D111%2Bm%2A8%2Bk%2A2%3Ba.push%28Engine.getChannelValue%282%2Cch%29%2B256%2AEngine.getChannelValue%282%2Cch%2B1%29-180%29%3B%7Dif%28a%5B0%5D%3C-180%7C%7Ca%5B1%5D%3E180%7C%7Ca%5B0%5D%3E%3Da%5B1%5D%7C%7Ca%5B2%5D%3C-100%7C%7Ca%5B3%5D%3E0%7C%7Ca%5B2%5D%3E%3Da%5B3%5D%29return%20false%3Bnext.push%28a%29%3B%7DdegreeLimits%3Dnext%3Breturn%20true%3B%20%7D</Command>
    <Command>function%20mirror%28p%29%20%7B%20return%20pair%28panValue%28-panDegrees%28p%5B0%5D%2A256%2Bp%5B1%5D%29%29%2Cp%5B2%5D%2A256%2Bp%5B3%5D%29%3B%20%7D</Command>
    <Command>function%20writePosition%28index%2C%20p%29%20%7B%20var%20l%3DdegreeLimits%5Bindex%5D%3B%20var%20x%3DMath.max%28l%5B0%5D%2CMath.min%28l%5B1%5D%2CpanDegrees%28p%5B0%5D%2A256%2Bp%5B1%5D%29%29%29%3Bvar%20y%3DMath.max%28l%5B2%5D%2CMath.min%28l%5B3%5D%2CtiltDegrees%28p%5B2%5D%2A256%2Bp%5B3%5D%29%29%29%3Bp%3Dpair%28panValue%28x%29%2CtiltValue%28y%29%29%3Brequests%5Bindex%5D%3Dp.slice%28%29%3Bfor%28var%20ch%3D0%3Bch%3C4%3Bch%2B%2B%29Engine.setFixture%28fixtures%5Bindex%5D%2Cch%2Cp%5Bch%5D%29%3B%20%7D</Command>
-   <Command>function%20route%28source%2C%20p%29%20%7B%20padTargets%5Bsource%5D%3Dp.slice%28%29%3B%20var%20out%20%3D%20mirror%28positionValues%28p%29%29%3B%20if%20%28mode%20%3E%3D%200%20%26%26%20groups%5Bmode%5D.indexOf%28source%29%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20%7B%20var%20dest%20%3D%20groups%5Bmode%5D%5Bg%5D%3B%20var%20reflected%20%3D%20mode%20%3C%202%20%3F%20dest%20%21%3D%3D%20source%20%3A%20Math.floor%28dest%20%2F%202%29%20%21%3D%3D%20Math.floor%28source%20%2F%202%29%3B%20writePosition%28dest%2C%20reflected%20%3F%20mirror%28out%29%20%3A%20out%29%3B%20%7D%20%7D%20else%20writePosition%28source%2C%20out%29%3B%20%7D</Command>
+   <Command>function%20route%28source%2C%20p%29%20%7B%20padTargets%5Bsource%5D%3Dp.slice%28%29%3B%20var%20out%20%3D%20manualPosition%28p%29%3B%20if%20%28mode%20%3E%3D%200%20%26%26%20groups%5Bmode%5D.indexOf%28source%29%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20%7B%20var%20dest%20%3D%20groups%5Bmode%5D%5Bg%5D%3B%20var%20reflected%20%3D%20mode%20%3C%202%20%3F%20dest%20%21%3D%3D%20source%20%3A%20Math.floor%28dest%20%2F%202%29%20%21%3D%3D%20Math.floor%28source%20%2F%202%29%3B%20writePosition%28dest%2C%20reflected%20%3F%20mirror%28out%29%20%3A%20out%29%3B%20%7D%20%7D%20else%20writePosition%28source%2C%20out%29%3B%20%7D</Command>
    <Command>var%20padTargets%3D%5BinitialInput.slice%28%29%2CinitialInput.slice%28%29%2CinitialInput.slice%28%29%2CinitialInput.slice%28%29%5D%3Bvar%20pendingPadSync%3Dtrue%3B</Command>
    <Command>var%20requests%20%3D%20%5BinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%5D%3B%20var%20previous%20%3D%20inputPositions%28%29%3B%20var%20mode%20%3D%20-1%3B%20var%20centers%20%3D%20%5B0%2C0%2C0%2C0%2C0%5D%3B%20var%20shutterInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20offSeen%20%3D%200%3B%20var%20dimmerInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20sceneTriggers%20%3D%20%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%3B</Command>
    <Command>var%20readoutOverrideIds%3D%5B129%2C129%2C129%2C129%2C129%2C129%2C129%2C129%5D%3B</Command>
-   <Command>var%20opticManualInputs%3D%5B0%2C0%2C0%2C0%2C0%5D%3Bvar%20opticControlChannels%3D%5B30%2C31%2C32%2C34%2C35%5D%3Bvar%20opticPhysicalChannels%3D%5B7%2C8%2C9%2C11%2C12%5D%3Bvar%20lastOpticRequest%3DEngine.getChannelValue%282%2C145%29%3Bvar%20pendingPowerSync%3Dfalse%3Bvar%20powerTarget%3D0%3B</Command>
+   <Command>var%20opticManualInputs%3D%5B0%2C0%2C0%2C0%2C0%5D%3Bvar%20opticControlChannels%3D%5B30%2C31%2C32%2C34%2C35%5D%3Bvar%20opticPhysicalChannels%3D%5B7%2C8%2C9%2C11%2C12%5D%3Bvar%20lastOpticRequest%3DEngine.getChannelValue%282%2C145%29%3Bvar%20pendingPowerSync%3Dtrue%3Bvar%20powerTarget%3D0%3B</Command>
    <Command>var%20limitsTrigger%3D0%3BloadDegreeLimits%28%29%3B%20for%28var%20init%3D0%3Binit%3C4%3Binit%2B%2B%29writePosition%28init%2CinitialPosition%29%3B</Command>
    <Command>while%20%28true%29%20%7B</Command>
    <Command>for%28var%20optical%3D0%3Boptical%3C5%3Boptical%2B%2B%29%7Bvar%20level%3DEngine.getChannelValue%282%2CopticControlChannels%5Boptical%5D%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Boptical%5D%2Clevel%29%3BopticManualInputs%5Boptical%5D%3Dlevel%3B%7D</Command>
@@ -22437,7 +22437,7 @@
    <Command>var%20nextMode%20%3D%20-1%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%203%3B%20j%2B%2B%29%20if%20%28Engine.isFunctionRunning%28638%20%2B%20j%29%29%20nextMode%20%3D%20j%3B</Command>
    <Command>if%20%28nextMode%20%21%3D%3D%20mode%29%20%7B%20if%20%28nextMode%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5BnextMode%5D.length%3B%20g%2B%2B%29%20if%20%28%21center%28groups%5BnextMode%5D%5Bg%5D%29%29%20return%3B%20mode%20%3D%20nextMode%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20route%28groups%5Bmode%5D%5Bg%5D%2C%20initialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20else%20mode%20%3D%20-1%3B%20%7D</Command>
    <Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%205%3B%20i%2B%2B%29%20%7B%20var%20v%20%3D%20Engine.getChannelValue%282%2C%2016%2Bi%29%3B%20if%20%28v%20%3D%3D%3D%20255%20%26%26%20centers%5Bi%5D%20%21%3D%3D%20255%29%20%7B%20if%20%28%21center%28i%29%29%20return%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20if%20%28i%20%3D%3D%3D%204%29%20%7B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20route%28j%2CinitialInput%29%3B%20%7D%20else%20route%28i%2CinitialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20centers%5Bi%5D%20%3D%20v%3B%20%7D</Command>
-   <Command>for%20%28var%20scene%20%3D%200%3B%20scene%20%3C%208%3B%20scene%2B%2B%29%20%7B%20var%20trigger%20%3D%20Engine.getChannelValue%282%2C21%2Bscene%29%3B%20if%20%28trigger%20%3D%3D%3D%20255%20%26%26%20sceneTriggers%5Bscene%5D%20%21%3D%3D%20255%29%20%7B%20mode%20%3D%20-1%3B%20var%20targets%20%3D%20%5B%5D%3B%20for%20%28var%20move%20%3D%200%3B%20move%20%3C%204%3B%20move%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20percent%20%3D%20Math.max%280%2CMath.min%28100%2CEngine.getChannelValue%282%2C47%2Bscene%2A8%2Bmove%2A2%2Baxis%29%29%29%3B%20var%20position%20%3D%20Math.round%2865280%2Apercent%2F100%29%3B%20targets.push%28Math.floor%28position%2F256%29%29%3B%20targets.push%28position%25256%29%3B%20%7D%20%7D%20for%28var%20move%3D0%3Bmove%3C4%3Bmove%2B%2B%29%7BwritePosition%28move%2CpositionValues%28targets.slice%28move%2A4%2Cmove%2A4%2B4%29%29%29%3BpadTargets%5Bmove%5D%3Dmirror%28requests%5Bmove%5D%29%3B%7DpendingPadSync%3Dtrue%3B%20%7D%20sceneTriggers%5Bscene%5D%20%3D%20trigger%3B%20%7D</Command>
+   <Command>for%20%28var%20scene%20%3D%200%3B%20scene%20%3C%208%3B%20scene%2B%2B%29%20%7B%20var%20trigger%20%3D%20Engine.getChannelValue%282%2C21%2Bscene%29%3B%20if%20%28trigger%20%3D%3D%3D%20255%20%26%26%20sceneTriggers%5Bscene%5D%20%21%3D%3D%20255%29%20%7B%20mode%20%3D%20-1%3B%20var%20targets%20%3D%20%5B%5D%3B%20for%20%28var%20move%20%3D%200%3B%20move%20%3C%204%3B%20move%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20percent%20%3D%20Math.max%280%2CMath.min%28100%2CEngine.getChannelValue%282%2C47%2Bscene%2A8%2Bmove%2A2%2Baxis%29%29%29%3B%20var%20position%20%3D%20axis%3D%3D%3D0%3FscenePan%28scene%2Cmove%2Cpercent%29%3AMath.round%2865280%2Apercent%2F100%29%3B%20targets.push%28Math.floor%28position%2F256%29%29%3B%20targets.push%28position%25256%29%3B%20%7D%20%7D%20for%28var%20move%3D0%3Bmove%3C4%3Bmove%2B%2B%29%7BwritePosition%28move%2CpositionValues%28targets.slice%28move%2A4%2Cmove%2A4%2B4%29%29%29%3BpadTargets%5Bmove%5D%3DmanualInput%28requests%5Bmove%5D%29%3B%7DpendingPadSync%3Dtrue%3B%20%7D%20sceneTriggers%5Bscene%5D%20%3D%20trigger%3B%20%7D</Command>
    <Command/>
    <Command>if%28pendingPadSync%26%26JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D</Command>
    <Command>if%28pendingPadSync%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%3D%3D%3D255%3F254%3ApadTargets%5Bm%5D%5Bc%5D%2B1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bif%28JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D%7D</Command>
@@ -22449,7 +22449,7 @@
    <Command>%20if%28matched%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29dimmerInputs%5Bm%5D%3DpowerTarget%3BpendingPowerSync%3Dfalse%3B%7D</Command>
    <Command>%7D</Command>
    <Command>for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20dimmer%20%3D%20Engine.getChannelValue%282%2C42%2Bj%29%3B%20if%20%28%21pendingPowerSync%20%26%26%20dimmer%20%21%3D%3D%20dimmerInputs%5Bj%5D%29%20%7B%20Engine.setFixture%28fixtures%5Bj%5D%2C5%2Cdimmer%29%3B%20%7D%20dimmerInputs%5Bj%5D%3Ddimmer%3B%20%7D%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20level%20%3D%20Engine.getChannelValue%282%2C37%2Bj%29%3B%20if%20%28level%20%21%3D%3D%20shutterInputs%5Bj%5D%29%20Engine.setFixture%28fixtures%5Bj%5D%2C6%2Clevel%29%3B%20shutterInputs%5Bj%5D%3Dlevel%3B%20%7D%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>var%20readoutAddresses%20%3D%20%5B200%2C220%2C240%2C260%5D%3B%20for%20%28var%20r%20%3D%200%3B%20r%20%3C%204%3B%20r%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20base%20%3D%20readoutAddresses%5Br%5D%20%2B%20axis%20%2A%202%3B%20var%20position%20%3D%20Engine.getChannelValue%280%2Cbase%29%20%2A%20256%20%2B%20Engine.getChannelValue%280%2Cbase%20%2B%201%29%3B%20var%20readout%20%3D%20847%20%2B%20r%20%2A%202%20%2B%20axis%3B%20if%20%28%21Engine.isFunctionRunning%28readout%29%29%20%7B%20Engine.setFunctionAttribute%28readout%2C0%2C0.99%29%3B%20Engine.setFunctionAttribute%28readout%2C0%2C1%29%3B%20Engine.startFunction%28readout%29%3B%20%7D%20var%20displayed%20%3D%20Math.round%28Math.min%281%2Cposition%20%2F%2065280%29%20%2A%20100%29%3B%20var%20percent%20%3D%20%28Math.max%281%2CMath.round%28displayed%20%2A%20255%20%2F%20100%29%29%20-%201%29%20%2F%20254%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20%7B%20Engine.setFunctionAttribute%28readout%2C128%2Cpercent%29%3B%20if%20%28Engine.isFunctionRunning%28readout%29%20%26%26%20Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20%7B%20var%20slot%3Dr%2A2%2Baxis%3B%20Engine.setFunctionAttribute%28readout%2CreadoutOverrideIds%5Bslot%5D%2Cpercent%29%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20readoutOverrideIds%5Bslot%5D%3DreadoutOverrideIds%5Bslot%5D%3E%3D4096%3F129%3AreadoutOverrideIds%5Bslot%5D%2B1%3B%20%7D%20%7D%20%7D%20%7D</Command>
+   <Command>var%20readoutAddresses%20%3D%20%5B200%2C220%2C240%2C260%5D%3B%20for%20%28var%20r%20%3D%200%3B%20r%20%3C%204%3B%20r%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20base%20%3D%20readoutAddresses%5Br%5D%20%2B%20axis%20%2A%202%3B%20var%20position%20%3D%20Engine.getChannelValue%280%2Cbase%29%20%2A%20256%20%2B%20Engine.getChannelValue%280%2Cbase%20%2B%201%29%3B%20var%20readout%20%3D%20847%20%2B%20r%20%2A%202%20%2B%20axis%3B%20if%20%28%21Engine.isFunctionRunning%28readout%29%29%20%7B%20Engine.setFunctionAttribute%28readout%2C0%2C0.99%29%3B%20Engine.setFunctionAttribute%28readout%2C0%2C1%29%3B%20Engine.startFunction%28readout%29%3B%20%7D%20var%20displayed%20%3D%20Math.round%28axis%3D%3D%3D0%3FMath.max%280%2CMath.min%28100%2C%2853760-position%29%2A100%2F20480%29%29%3AMath.min%281%2Cposition%2F65280%29%2A100%29%3B%20var%20percent%20%3D%20%28Math.max%281%2CMath.round%28displayed%20%2A%20255%20%2F%20100%29%29%20-%201%29%20%2F%20254%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20%7B%20Engine.setFunctionAttribute%28readout%2C128%2Cpercent%29%3B%20if%20%28Engine.isFunctionRunning%28readout%29%20%26%26%20Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20%7B%20var%20slot%3Dr%2A2%2Baxis%3B%20Engine.setFunctionAttribute%28readout%2CreadoutOverrideIds%5Bslot%5D%2Cpercent%29%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20readoutOverrideIds%5Bslot%5D%3DreadoutOverrideIds%5Bslot%5D%3E%3D4096%3F129%3AreadoutOverrideIds%5Bslot%5D%2B1%3B%20%7D%20%7D%20%7D%20%7D</Command>
    <Command>%7D</Command>
   </Function>
   <Function ID="644" Type="Scene" Name="PAR / PULSO SUAVE / CURVA 1" Path="Interno/Ritmos" BlendMode="Mask">
@@ -28454,7 +28454,7 @@
      </Appearance>
      <Input ID="0" Universe="2" Channel="46"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="255">
+     <Level LowLimit="0" HighLimit="255" Value="0">
       <Channel Fixture="38">44</Channel>
      </Level>
     </Slider>
@@ -28517,10 +28517,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="170">
+      <Pan Position="127.5">
        <Input ID="0" Universe="2" Channel="8"/>
       </Pan>
-      <Tilt Position="127">
+      <Tilt Position="127.5">
        <Input ID="2" Universe="2" Channel="10"/>
       </Tilt>
       <PanFine>
@@ -28611,10 +28611,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="170">
+      <Pan Position="127.5">
        <Input ID="0" Universe="2" Channel="0"/>
       </Pan>
-      <Tilt Position="127">
+      <Tilt Position="127.5">
        <Input ID="2" Universe="2" Channel="2"/>
       </Tilt>
       <PanFine>
@@ -28634,7 +28634,7 @@
      </Appearance>
      <Input ID="0" Universe="2" Channel="46"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="255">
+     <Level LowLimit="0" HighLimit="255" Value="0">
       <Channel Fixture="38">42</Channel>
      </Level>
     </Slider>
@@ -28729,7 +28729,7 @@
      </Appearance>
      <Input ID="0" Universe="2" Channel="46"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="255">
+     <Level LowLimit="0" HighLimit="255" Value="0">
       <Channel Fixture="38">45</Channel>
      </Level>
     </Slider>
@@ -28757,10 +28757,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="170">
+      <Pan Position="127.5">
        <Input ID="0" Universe="2" Channel="12"/>
       </Pan>
-      <Tilt Position="127">
+      <Tilt Position="127.5">
        <Input ID="2" Universe="2" Channel="14"/>
       </Tilt>
       <PanFine>
@@ -28879,7 +28879,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="48">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">95</Channel>
        </Level>
       </Slider>
@@ -28924,7 +28924,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">107</Channel>
        </Level>
       </Slider>
@@ -28981,7 +28981,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">103</Channel>
        </Level>
       </Slider>
@@ -29018,7 +29018,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="40">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">85</Channel>
        </Level>
       </Slider>
@@ -29063,7 +29063,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="66">
+       <Level LowLimit="0" HighLimit="100" Value="52">
         <Channel Fixture="38">81</Channel>
        </Level>
       </Slider>
@@ -29104,7 +29104,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">67</Channel>
        </Level>
       </Slider>
@@ -29161,7 +29161,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="59">
+       <Level LowLimit="0" HighLimit="100" Value="74">
         <Channel Fixture="38">93</Channel>
        </Level>
       </Slider>
@@ -29186,7 +29186,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="48">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">99</Channel>
        </Level>
       </Slider>
@@ -29251,7 +29251,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="34">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">83</Channel>
        </Level>
       </Slider>
@@ -29288,7 +29288,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">109</Channel>
        </Level>
       </Slider>
@@ -29321,7 +29321,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="66">
+       <Level LowLimit="0" HighLimit="100" Value="52">
         <Channel Fixture="38">91</Channel>
        </Level>
       </Slider>
@@ -29374,7 +29374,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="40">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">87</Channel>
        </Level>
       </Slider>
@@ -29431,7 +29431,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">105</Channel>
        </Level>
       </Slider>
@@ -29476,7 +29476,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="34">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">89</Channel>
        </Level>
       </Slider>
@@ -29521,7 +29521,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="52">
+       <Level LowLimit="0" HighLimit="100" Value="97">
         <Channel Fixture="38">97</Channel>
        </Level>
       </Slider>
@@ -29554,7 +29554,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="52">
+       <Level LowLimit="0" HighLimit="100" Value="97">
         <Channel Fixture="38">101</Channel>
        </Level>
       </Slider>
@@ -29611,7 +29611,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="65">
+       <Level LowLimit="0" HighLimit="100" Value="55">
         <Channel Fixture="38">71</Channel>
        </Level>
       </Slider>
@@ -29656,7 +29656,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="39">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">51</Channel>
        </Level>
       </Slider>
@@ -29701,7 +29701,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">57</Channel>
        </Level>
       </Slider>
@@ -29746,7 +29746,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">63</Channel>
        </Level>
       </Slider>
@@ -29791,7 +29791,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">65</Channel>
        </Level>
       </Slider>
@@ -29836,7 +29836,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="43">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">75</Channel>
        </Level>
       </Slider>
@@ -29881,7 +29881,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="57">
+       <Level LowLimit="0" HighLimit="100" Value="81">
         <Channel Fixture="38">73</Channel>
        </Level>
       </Slider>
@@ -29914,7 +29914,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">59</Channel>
        </Level>
       </Slider>
@@ -29959,7 +29959,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="60">
+       <Level LowLimit="0" HighLimit="100" Value="71">
         <Channel Fixture="38">79</Channel>
        </Level>
       </Slider>
@@ -30004,7 +30004,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="30">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">53</Channel>
        </Level>
       </Slider>
@@ -30049,7 +30049,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="61">
+       <Level LowLimit="0" HighLimit="100" Value="68">
         <Channel Fixture="38">49</Channel>
        </Level>
       </Slider>
@@ -30094,7 +30094,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="70">
+       <Level LowLimit="0" HighLimit="100" Value="39">
         <Channel Fixture="38">47</Channel>
        </Level>
       </Slider>
@@ -30151,7 +30151,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">55</Channel>
        </Level>
       </Slider>
@@ -30196,7 +30196,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">61</Channel>
        </Level>
       </Slider>
@@ -30241,7 +30241,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="50">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">69</Channel>
        </Level>
       </Slider>
@@ -30286,7 +30286,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="35">
+       <Level LowLimit="0" HighLimit="100" Value="100">
         <Channel Fixture="38">77</Channel>
        </Level>
       </Slider>
@@ -30550,10 +30550,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="170">
+      <Pan Position="127.5">
        <Input ID="0" Universe="2" Channel="4"/>
       </Pan>
-      <Tilt Position="127">
+      <Tilt Position="127.5">
        <Input ID="2" Universe="2" Channel="6"/>
       </Tilt>
       <PanFine>
@@ -30573,7 +30573,7 @@
      </Appearance>
      <Input ID="0" Universe="2" Channel="46"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="255">
+     <Level LowLimit="0" HighLimit="255" Value="0">
       <Channel Fixture="38">43</Channel>
      </Level>
     </Slider>
@@ -30747,7 +30747,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="46"/>
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="255">
+    <Level LowLimit="0" HighLimit="255" Value="0">
      <Channel Fixture="38">42</Channel>
      <Channel Fixture="38">43</Channel>
      <Channel Fixture="38">44</Channel>
@@ -31078,7 +31078,7 @@
      <Channel Fixture="38">121</Channel>
     </Level>
    </Slider>
-   <Label Caption="Referencias DMX: PAN zero 170 / extremos 210 e 130; TILT zero 127 / extremo 17. Pan manual invertido; Tilt sem inversao." ID="277">
+   <Label Caption="Pan 50% = centro fisico DMX 170 / Tilt zero DMX 127. Pan relativo no pad, indicacao e editor das cenas." ID="277">
     <WindowState Visible="True" X="16" Y="44" Width="916" Height="24"/>
     <Appearance>
      <ForegroundColor>4289050307</ForegroundColor>
@@ -31086,7 +31086,7 @@
      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Label Caption="LIMITES: AJUSTES DOS MOVES → LIMITES / PAN 40–60% / TILT 20–50% / FOCOS PENDENTES" ID="299">
+   <Label Caption="PAN RELATIVO: 0%=210 / 50%=170 / 100%=130; TILT ZERO=127; MOVEs INICIAM APAGADOS" ID="299">
     <WindowState Visible="True" X="-9000" Y="788" Width="1508" Height="30"/>
     <Appearance>
      <ForegroundColor>4289050307</ForegroundColor>

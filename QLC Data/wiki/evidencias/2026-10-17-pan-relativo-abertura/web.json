@@ -1,0 +1,11 @@
+{
+  "physicalOutput": false,
+  "checks": [
+    "1680x1050: centro50/50 nos quatro formulários, sem excesso horizontal",
+    "390x664: centro50/50 nos quatro formulários, sem excesso horizontal",
+    "844x390: centro50/50 nos quatro formulários, sem excesso horizontal",
+    "Editar quatro Pan50 na web e chamar foco retorna centro50 em cada pad"
+  ],
+  "errors": [],
+  "success": true
+}

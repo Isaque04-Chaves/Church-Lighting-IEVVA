@@ -9,7 +9,11 @@ Valores DMX medidos nos aparelhos e confirmados pelo operador em 17/10/2026, vá
 
 Abertura e CENTRALIZAR usam Pan 170 / Tilt 127, com os canais finos em zero. O controle manual inverte somente Pan, uma vez no roteador, em torno de 170 (340−entrada). Tilt permanece direto. As flags InvertedAppearance=0 e Reverse=False são mantidas para evitar dupla inversão. O espelhamento solicitado dos grupos é somente no Pan e usa 170 como centro (Pan espelhado = 340 − Pan); Tilt continua igual.
 
-As porcentagens representam o DMX absoluto (0–255), sem remapear as memórias das cenas. Assim, o zero físico aparece aproximadamente como Pan 66,7% / Tilt 49,8%, arredondado nos indicadores da mesa para 67% / 50%. Não corresponde necessariamente ao centro geométrico do pad. Os extremos não significam que 210 seja numericamente menor que 130: são nomes dos extremos físicos informados.
+**Pan relativo:** 0% = DMX210, 50% = DMX170 e 100% = DMX130, no pad, na indicação e no editor das cenas. O Pan continua no sentido invertido solicitado. CENTRALIZAR coloca a bolinha exatamente no meio (50%/50%) e aplica DMX170/127.
+
+As 32 memórias de Pan foram convertidas à escala relativa. Os destinos DMX originais aplicados foram guardados no próprio roteador para preservar a precisão dos focos já calibrados, inclusive a fração entre dois valores inteiros do editor. Enquanto o campo mantiver o valor migrado, usa esse alvo exato; ao alterar o campo, usa a nova escala. Pan50% sempre significa DMX170. As 32 memórias de Tilt permanecem iguais. Os valores do editor são inteiros e os indicadores arredondam à mesma porcentagem.
+
+Os quatro dimmers iniciam zerados, inclusive ao reabrir um projeto salvo com as luzes ligadas. ACENDER MOVES permanece disponível para ligar depois da abertura.
 
 O motor mantém a normalização interna anterior para guardar os limites; ela foi recalibrada para esses pontos DMX. Não há novos ângulos físicos medidos nesta atualização.
 
@@ -25,4 +29,4 @@ As oito cenas continuam editáveis em porcentagem. Os limites prevalecem sobre p
 
 Atualize o **pacote completo** e os quatro arquivos web: o perfil virtual interno agora tem 146 canais para guardar os limites. Endereços e perfis dos aparelhos físicos não mudam. Preserve as calibrações salvas em um QXW local antes de substituí-lo; o repositório não contém alterações feitas somente no PC da mesa.
 
-A inversão afeta somente o controle manual. As cenas mantêm seus destinos físicos e memórias anteriores. Ao chamar um foco, o pad recebe a coordenada manual inversa do destino aplicado para permitir retomar o controle sem salto.
+A inversão afeta somente o controle manual. As cenas mantêm seus destinos físicos calibrados, com as memórias de Pan convertidas à escala relativa. Ao chamar um foco, o pad recebe a coordenada manual inversa do destino aplicado para permitir retomar o controle sem salto.

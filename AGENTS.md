@@ -2,7 +2,7 @@
 
 ## Comunicação e precisão
 
-Responda em português. Priorize precisão, clareza e execução. Diferencie fatos documentados, inferências e hipóteses. Não invente faixas DMX nem posições físicas. Registre decisões relevantes e pendências em CONTEXTO.md.
+Responda em português. Priorize precisão, clareza e execução. Diferencie fatos documentados, inferências e hipóteses. Não invente faixas DMX nem posições físicas. Registre decisões relevantes e pendências em CONTEXTO.md. A escala vigente de Pan é relativa (0%=DMX210, 50%=DMX170, 100%=DMX130); valide posições com QLC Data/verificacao/validar-pan-relativo.cjs e preserve os snapshots de precisão das cenas migradas.
 
 ## Fontes e versão vigente
 
