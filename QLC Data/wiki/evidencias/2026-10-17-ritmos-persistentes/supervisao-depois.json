@@ -1,0 +1,10 @@
+{
+  "physicalOutput": false,
+  "engine": "QLC+ 5.2.2",
+  "checks": [
+    "Botão PISCA LENTO nativo/web: dois retornos completos de apagado para aceso",
+    "Supervisor reinicia o sequenciador interrompido e recupera o brilho",
+    "PARAR EFEITOS mantém o brilho recuperado e o supervisor não religa o ritmo"
+  ],
+  "success": true
+}

@@ -22,6 +22,9 @@ with sync_playwright() as pw:
    for i in range(5):
     p.locator('.page-tab').nth(i).tap();p.wait_for_function('(i)=>state.selectedPage===i',arg=i);p.wait_for_timeout(100)
     assert p.locator('.mobile-deck,.mobile-panel-nav,.mobile-form-nav').count()==0
+    assert p.locator('.move-degree-limits').count()==0
+    if i==4:assert p.locator('.move-numbers').count()==4
+    assert p.get_by_role('button',name='APLICAR LIMITES',exact=True).count()==0
     m=p.evaluate('''()=>{const root=document.querySelector(`.operator-page[data-page-index="${state.selectedPage}"]`);const buttons=[...root.querySelectorAll('.vc-button')].filter(x=>x.checkVisibility());return {page:root.dataset.console,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,buttons:buttons.length,minWidth:Math.min(...buttons.map(x=>x.getBoundingClientRect().width)),minHeight:Math.min(...buttons.map(x=>x.getBoundingClientRect().height)),lastButton:Math.max(...buttons.map(x=>x.getBoundingClientRect().bottom))}}''')
     assert m['scrollWidth']<=w,(w,h,m)
     assert m['minWidth']>=44 and m['minHeight']>=44,(w,h,m)

@@ -89,7 +89,7 @@ patternnames=['PISCA LENTO','PISCA RAPIDO','PULSO SUAVE','ALTERNADO','DUPLO FLAS
 def mask(fixtures,levels):
  vals={fx:{dim(fx):levels[n]} for n,fx in enumerate(fixtures)};key=tuple((fx,levels[n]) for n,fx in enumerate(fixtures))
  if key not in maskcache:
-  i=scene('Passo de intensidade '+str(len(maskcache)+1),vals,'Interno/Ritmos',True,hidden=True);maskcache[key]=i;maskids.append(i)
+  i=scene('Passo de intensidade '+str(len(maskcache)+1),vals,'Interno/Ritmos',True,hidden=False);maskcache[key]=i;maskids.append(i)
  return maskcache[key]
 for g,fixtures in list(groups.items())+[('TODOS',lights)]:
  n=len(fixtures);on=[255]*n;off=[0]*n

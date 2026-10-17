@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "baseline": "81d491f",
+  "sourceSHA256": "aca4d43f28a517ce8710b0fca0fa452fdca0972c9e925084eb43286ba1804e01",
+  "checks": [
+    "64 memórias dos MOVEs integralmente preservadas",
+    "33 controles de limites internos preservados",
+    "Fixtures e InputOutputMap preservados",
+    "Todos os sete perfis sem alterações",
+    "Funções fora das cenas Interno/Ritmos integralmente preservadas"
+  ]
+}

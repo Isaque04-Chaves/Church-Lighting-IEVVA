@@ -80,7 +80,7 @@ A porta e o IP pertencem ao computador da mesa. Quando necessário, permita a po
 - **MOVIMENTOS:** ACENDER/APAGAR MOVES, oito focos, pisca e combinações.
 - **MOVIMENTO AVANÇADO:** brilhos individuais/coletivo, pads e nove ajustes CH5–13. CH6 é dimmer; CH7=0/251–255 é contínua, 1–250 é estrobo. A roda de cores permanece em slider CH8, sem cores nomeadas não confirmadas. Reset CH14 não tem controle.
 - **Sincronismo:** 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam primeiro; qualquer pad participante comanda. Apenas Pan é espelhado; Tilt permanece igual. INDEPENDENTES libera.
-- **Posição:** digite Pan/Tilt de 0 a 100% e toque APLICAR POSIÇÃO. Não há mais limites de percurso no software; os eixos continuam invertidos.
+- **Posição:** digite Pan/Tilt de 0 a 100% e toque APLICAR POSIÇÃO. Os limites já gravados no projeto continuam ativos; Pan segue o padrão e o slider vertical do Tilt reduz DMX ao subir.
 - **Focos:** AJUSTES DOS MOVEs tem EFEITOS, EDITAR POSIÇÕES e CENAS. Em EDITAR POSIÇÕES, escolha um dos oito focos e digite os valores individuais dos quatro MOVEs; ATUALIZAR POSIÇÕES envia os valores ao projeto aberto sem movimentar. Em CENAS, chame o foco para testar. Use **Salvar no QLC+ (Ctrl+S)** para manter após fechar; a página não salva o arquivo por conta própria.
 - **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas e ritmos não comandam os MOVEs.
 - **PADRÃO** em MOVIMENTOS, **PARAR EFEITOS** nas outras abas e **BLACKOUT** permanecem no topo ao rolar. GERAL e BLACKOUT continuam globais; BLACKOUT não para motores nem emissão de fumaça. Para encerrar, use APAGAR CULTO e APAGAR MOVES.
@@ -113,6 +113,6 @@ Os controles 800–863 armazenam as 64 porcentagens, quatro pares por foco. O QL
 
 [Guia dos operadores](../README.md)
 
-## Limites em graus no próprio PC
+## Limites dos MOVEs
 
-Abra `http://localhost:9999/operadores.html` no navegador da mesa (ajuste a porta se configurada diferente). Em MOVIMENTO AVANÇADO, cada cartão tem quatro campos de limites em graus e APLICAR LIMITES. Eles controlam também os comandos feitos na Virtual Console nativa e os focos. Use Salvar no QLC+ para gravar no projeto. [Faixas e calibração](../wiki/limites-graus.md).
+Os campos de Pan/Tilt mínimo e máximo e o botão APLICAR LIMITES foram removidos da interface web. Os limites já salvos no projeto continuam ativos. Os campos de posição em porcentagem, os pads e o editor das cenas permanecem disponíveis.

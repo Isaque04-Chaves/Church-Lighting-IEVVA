@@ -6,7 +6,7 @@ const fs = require('node:fs'), path = require('node:path'), assert = require('no
 const {execFileSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
 const [workspace, port, output, mode] = process.argv.slice(2);
-assert(mode === undefined || mode === '--niveis');
+assert(mode === undefined || mode === '--niveis' || mode === '--ritmos');
 assert(workspace && /^\d+$/.test(port) && output, 'Informe COPIA PORTA RELATORIO');
 const base = path.resolve(__dirname, '..');
 const source = path.join(base, 'infraestrutura-iluminacao-igreja-univ1.qxw');
@@ -16,7 +16,8 @@ import json,sys
 from lxml import etree as E
 r=E.parse(sys.argv[1]);n={'q':r.getroot().nsmap[None]}
 o=r.xpath('//q:InputOutputMap//q:Output[@Plugin="ArtNet"]',namespaces=n)
-assert len(o)==1 and o[0].get('UID')=='127.0.0.1' and o[0].getparent().get('ID')=='0'
+assert len(o)==1 and o[0].get('Line')=='0' and o[0].getparent().get('ID')=='0'
+assert o[0].get('UID')=='127.0.0.1' or (o[0].get('UID','')=='' and o[0].get('Name')=='127.0.0.1')
 p=o[0].find('q:PluginParameters',n);assert p.get('outputIP')=='127.0.0.2' and p.get('transmitMode')=='Full'
 for x in r.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback',namespaces=n):
  if x is not o[0]:assert x.get('Plugin')=='Loopback' and x.get('Line')=='0' and x.getparent().get('ID')=='2'
@@ -86,22 +87,8 @@ async function levels(){
  ws.send(`${button.id}|0`);await sleep(250);assert.deepEqual(await frame(),before);ok('BLACKOUT apaga intensidades, preserva direção e recupera os valores ao liberar');
  await start(217,500);
 }
-ws.onopen=async()=>{try{
- const data=await(await fetch(`http://127.0.0.1:${port}/vc.json`)).json();assert.equal(data.app.version,'5.2.2');
- assert.equal((await query('QLC+API|getFunctionsNumber')).split('|').at(-1),String(m.functions));
- if(mode==='--niveis'){await levels();report.success=true;return;}
- let v=await frame();for(const p of moveAddresses){assert.deepEqual(v.slice(p,p+4),[127,0,127,0]);assert(v.slice(p+4,p+14).every(x=>x===0));};
- assert.equal(v[280],0);assert.equal(v[281],0);assert.equal(v[342],0);assert.equal(v[343],0);ok('Abertura: MOVEs em Pan 0°/Tilt 0°, feixes e fumaça em zero');
- ws.send('VC_PAGE|4');await sleep(200);await start(216,800);v=await frame();for(const p of moveAddresses)assert.equal(v[p+5],255);ok('ACENDER MOVEs escreve CH6 nos quatro');
- for(const [id,value]of [[262,117],[263,139],[264,161],[265,183]])await slider(id,value);
- await slider(505,51);await slider(509,90);ws.send('283|XYPAD|60.5|195.25');await sleep(250);
- let baseline=await frame();
- for(const [name,id]of Object.entries(m.cues)) {await start(id);v=await frame();sameMoves(v,baseline);for(const source of Object.values(m.cue_values[name]))sceneValues(v,source);ok('CULTO '+name+': cores corretas e MOVEs preservados');}
- for(const [name,id]of Object.entries(m.formatura)){await start(id);v=await frame();sameMoves(v,baseline);ok('FORMATURA '+name+': MOVEs preservados');}
- for(const [name,id]of Object.entries(m.group_commands)){
-  await start(id);v=await frame();sameMoves(v,baseline);const [group,color]=name.split(':');
-  for(const fx of m.groups[group])sceneValues(v,m.palette[`${fx}:${color}`]);ok('Cor '+name);
- }
+async function rhythms(){
+ let v;await slider(43,255);
  await start(m.cues.LOUVOR);await start(m.stop_effects,250);
  await slider(209,173);for(const group of ['COB','ESTROBOS']){await slider(m.sliders[group],255);for(const fx of m.groups[group])await slider(m.sliders[fx],173);}
  for(const [name,id]of Object.entries(m.effects)){
@@ -114,9 +101,28 @@ ws.onopen=async()=>{try{
    for(let ch=0;ch<376;ch++)if(!dimmers.has(ch))assert.equal(a[ch],before[ch],`${name}: óptica CH${ch+1}`);
    for(const fx of lights){const p=m.addresses[fx];if(target.includes(fx)){observed.get(fx).add(a[p]);assert(a[p]<=before[p],name+' excede nível');if(name.endsWith('CAUDA'))assert(a[p]>=Math.floor(before[p]*.19),name+' abaixo do piso');}else assert.equal(a[p],before[p],name+' fora do grupo');}
   }}
-  for(const [fx,seen]of observed)assert(seen.size>2,`${name}: fixture ${fx} não varia`);
+  for(const [fx,seen]of observed){assert(seen.size>2,`${name}: fixture ${fx} não varia`);assert(Math.max(...seen)>=before[m.addresses[fx]]*.85,`${name}: fixture ${fx} não reacende`);}
   await start(m.stop_effects,250);assert.deepEqual(await frame(),before,name+' não recupera níveis');ok('Ritmo '+name+': intensidade, cores, escopo e recuperação');
  }
+}
+ws.onopen=async()=>{try{
+ const data=await(await fetch(`http://127.0.0.1:${port}/vc.json`)).json();assert.equal(data.app.version,'5.2.2');
+ assert.equal((await query('QLC+API|getFunctionsNumber')).split('|').at(-1),String(m.functions));
+ if(mode==='--niveis'){await levels();report.success=true;return;}
+ if(mode==='--ritmos'){await rhythms();report.success=true;return;}
+ let v=await frame();for(const p of moveAddresses){assert.deepEqual(v.slice(p,p+4),[127,0,127,0]);assert(v.slice(p+4,p+14).every(x=>x===0));};
+ assert.equal(v[280],0);assert.equal(v[281],0);assert.equal(v[342],0);assert.equal(v[343],0);ok('Abertura: MOVEs em Pan 0°/Tilt 0°, feixes e fumaça em zero');
+ ws.send('VC_PAGE|4');await sleep(200);await start(216,800);v=await frame();for(const p of moveAddresses)assert.equal(v[p+5],255);ok('ACENDER MOVEs escreve CH6 nos quatro');
+ for(const [id,value]of [[262,117],[263,139],[264,161],[265,183]])await slider(id,value);
+ await slider(505,51);await slider(509,90);ws.send('283|XYPAD|60.5|195.25');await sleep(250);
+ let baseline=await frame();
+ for(const [name,id]of Object.entries(m.cues)) {await start(id);v=await frame();sameMoves(v,baseline);for(const source of Object.values(m.cue_values[name]))sceneValues(v,source);ok('CULTO '+name+': cores corretas e MOVEs preservados');}
+ for(const [name,id]of Object.entries(m.formatura)){await start(id);v=await frame();sameMoves(v,baseline);ok('FORMATURA '+name+': MOVEs preservados');}
+ for(const [name,id]of Object.entries(m.group_commands)){
+  await start(id);v=await frame();sameMoves(v,baseline);const [group,color]=name.split(':');
+  for(const fx of m.groups[group])sceneValues(v,m.palette[`${fx}:${color}`]);ok('Cor '+name);
+ }
+ await rhythms();
  for(let i=0;i<6;i++){await start(m.borda.cenas[i],180);v=await frame();for(const fx of m.groups.PAR)assert.equal(v[m.addresses[fx]+8],[0,25,75,125,175,225][i]);}ok('BORDA OFF e cinco funções nos 20 PARs');
  await slider(m.borda.velocidade,157);await start(m.cues.PREGACAO);v=await frame();for(const fx of m.groups.PAR){assert.equal(v[m.addresses[fx]+8],225);assert.equal(v[m.addresses[fx]+9],157);}ok('Borda e velocidade preservadas entre cenas');
  await start(m.group_commands['PAR:APAGAR']);v=await frame();for(const fx of m.groups.PAR)assert.equal(v[m.addresses[fx]+8],0);ok('APAGAR PAR remove bordas');
