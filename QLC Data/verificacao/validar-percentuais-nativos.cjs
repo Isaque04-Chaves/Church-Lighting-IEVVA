@@ -22,7 +22,7 @@ ws.onopen=async()=>{try{
  for(let i=0;i<4;i++){
   for(const [x,y]of [[255,255],[0,0],[63.75,191.25],[252.45,249.9]]){ws.send(`${pads[i]}|XYPAD|${x}|${y}`);await sleep(450);await readings();}
   ok(`MOVE ${i+1}: leituras nativas após limites em graus, extremos e intermediários`);
-  ws.send(`QLC+API|setFunctionStatus|${378+i}|1`);await sleep(600);await readings();const data=await read();for(const id of [701+i*3,702+i*3])assert.equal(Math.round(find(data,id).value*100/255),50);ok(`MOVE ${i+1}: centralização mostra 50%/50%`);
+  ws.send(`QLC+API|setFunctionStatus|${378+i}|1`);await sleep(600);await readings();const data=await read();for(const [id,percent]of [[701+i*3,67],[702+i*3,50]])assert.equal(Math.round(find(data,id).value*100/255),percent);ok(`MOVE ${i+1}: centralização mostra 67%/50% (DMX 170/127)`);
  }
  for(const [mode,members]of [[638,[0,3]],[639,[1,2]],[640,[0,1,2,3]]]){
   ws.send(`QLC+API|setFunctionStatus|${mode}|1`);await sleep(1600);

@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    {
+      "move": 1,
+      "gesture": "slider vertical para cima, comportamento padrão do QLC sem flag invertida",
+      "before": [
+        150,
+        0,
+        100,
+        0
+      ],
+      "after": [
+        150,
+        0,
+        47,
+        124
+      ]
+    },
+    {
+      "move": 2,
+      "gesture": "slider vertical para cima, comportamento padrão do QLC sem flag invertida",
+      "before": [
+        150,
+        0,
+        100,
+        0
+      ],
+      "after": [
+        150,
+        0,
+        47,
+        124
+      ]
+    },
+    {
+      "move": 3,
+      "gesture": "slider vertical para cima, comportamento padrão do QLC sem flag invertida",
+      "before": [
+        150,
+        0,
+        100,
+        0
+      ],
+      "after": [
+        150,
+        0,
+        47,
+        124
+      ]
+    },
+    {
+      "move": 4,
+      "gesture": "slider vertical para cima, comportamento padrão do QLC sem flag invertida",
+      "before": [
+        150,
+        0,
+        100,
+        0
+      ],
+      "after": [
+        150,
+        0,
+        47,
+        124
+      ]
+    }
+  ]
+}

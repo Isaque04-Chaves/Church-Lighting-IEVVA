@@ -1974,9 +1974,9 @@
     ]
   },
   "moves_initial_channels": [
+    170,
     0,
-    0,
-    0,
+    127,
     0,
     0,
     0,
@@ -2655,5 +2655,26 @@
     "PISCA MEDIO": 871,
     "PISCA RAPIDO": 872
   },
-  "move_default_effects": 873
+  "move_default_effects": 873,
+  "moves_reference_dmx": {
+    "pan": {
+      "zero": 170,
+      "minimumPhysical": 210,
+      "maximumPhysical": 130,
+      "numericRange": [
+        130,
+        210
+      ]
+    },
+    "tilt": {
+      "zero": 127,
+      "maximumPhysical": 17,
+      "numericRange": [
+        17,
+        127
+      ]
+    },
+    "manualAxesReversed": false,
+    "mirrorPanCenter": 170
+  }
 }

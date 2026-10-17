@@ -1,3 +1,14 @@
+## Correção do mapa físico dos COBs — 17/10/2026
+
+- Evidências em wiki/evidencias/2026-10-17-referencias-dmx-cobs/: 23 verificações de referências/limites/grupos/focos, 18 de indicadores, quatro gestos nativos e nove alternâncias COB aprovadas em cópias só Loopback. Auditoria XSD e preservação das 64 memórias aprovadas; pacotes e manual atualizados. Sem teste físico nesta tarefa.
+- Operador confirmou CH2+CH3 quente e CH4+CH5 frio. Trocados índices físicos 2/3 nos FixtureVals dos quatro COBs (12–15), preservando o conteúdo lógico dos dois pares de emissores, inclusive cenas combinadas e formatura. Perfil COB e cópia adjacente ajustados; identidade, 8CH e endereços 345/353/361/369 mantidos. Demais equipamentos e memórias dos MOVEs preservados.
+
+## Novas referências físicas DMX, sem inversão adicional — 17/10/2026
+
+- Base atualizada a 83c50e0 (inclui Inter e alinhamento mobile). Operador confirmou para os quatro MOVEs: Pan 210 → 170 (zero) → 130; Tilt zero 127 → máximo 17. Faixas numéricas Pan 130–210 e Tilt 17–127. Mantidas como coordenadas DMX diretas, sem remapear porcentagens das 64 memórias.
+- Roteador 643: abertura/centro [170,0,127,0]; normalização interna dos limites recalibrada aos pontos medidos. Sem nova medição angular inventada. Mirror apenas nos grupos solicitados, Pan em torno de 170 (340−Pan); Tilt igual.
+- Todos os pads InvertedAppearance=0 e Axis Reverse=False. O centro físico aparece na UI em Pan aproximadamente 66,7% / Tilt 49,8% (indicadores 67%/50%), pois os controles continuam representando DMX absoluto. Valores de cenas fora das novas faixas serão restringidos na saída; os 64 valores salvos não foram regravados.
+
 ## Inter como tipografia ativa — 17/10/2026
 
 - Substituída Fira Code por Inter variável, conforme escolha do operador. Pesos: 400 em rótulos/textos, 500 em botões/abas, 600 em títulos/valores; percentuais e campos numéricos usam algarismos tabulares.

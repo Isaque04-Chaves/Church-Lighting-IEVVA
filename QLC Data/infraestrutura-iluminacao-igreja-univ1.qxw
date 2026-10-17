@@ -800,7 +800,7 @@
   </Function>
   <Function ID="80" Type="Scene" Name="COB 01 / QUENTE" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="12">1,255,2,0,3,255,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="12">1,255,2,255,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="81" Type="Scene" Name="COB 01 / NEUTRO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -808,7 +808,7 @@
   </Function>
   <Function ID="82" Type="Scene" Name="COB 01 / FRIO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="12">1,0,2,255,3,0,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="12">1,0,2,0,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="83" Type="Scene" Name="COB 01 / APAGAR" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -816,7 +816,7 @@
   </Function>
   <Function ID="84" Type="Scene" Name="COB 02 / QUENTE" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="13">1,255,2,0,3,255,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="13">1,255,2,255,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="85" Type="Scene" Name="COB 02 / NEUTRO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -824,7 +824,7 @@
   </Function>
   <Function ID="86" Type="Scene" Name="COB 02 / FRIO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="13">1,0,2,255,3,0,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="13">1,0,2,0,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="87" Type="Scene" Name="COB 02 / APAGAR" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -832,7 +832,7 @@
   </Function>
   <Function ID="88" Type="Scene" Name="COB 03 / QUENTE" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="14">1,255,2,0,3,255,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="14">1,255,2,255,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="89" Type="Scene" Name="COB 03 / NEUTRO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -840,7 +840,7 @@
   </Function>
   <Function ID="90" Type="Scene" Name="COB 03 / FRIO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="14">1,0,2,255,3,0,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="14">1,0,2,0,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="91" Type="Scene" Name="COB 03 / APAGAR" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -848,7 +848,7 @@
   </Function>
   <Function ID="92" Type="Scene" Name="COB 04 / QUENTE" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="15">1,255,2,0,3,255,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="15">1,255,2,255,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="93" Type="Scene" Name="COB 04 / NEUTRO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -856,7 +856,7 @@
   </Function>
   <Function ID="94" Type="Scene" Name="COB 04 / FRIO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="15">1,0,2,255,3,0,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="15">1,0,2,0,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="95" Type="Scene" Name="COB 04 / APAGAR" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -992,35 +992,35 @@
   </Function>
   <Function ID="130" Type="Scene" Name="COB 01 / RECEPCAO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="12">1,110,2,80,3,110,4,80,5,0,6,0</FixtureVal>
+   <FixtureVal ID="12">1,110,2,110,3,80,4,80,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="131" Type="Scene" Name="COB 02 / RECEPCAO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="13">1,110,2,80,3,110,4,80,5,0,6,0</FixtureVal>
+   <FixtureVal ID="13">1,110,2,110,3,80,4,80,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="132" Type="Scene" Name="COB 03 / RECEPCAO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="14">1,110,2,80,3,110,4,80,5,0,6,0</FixtureVal>
+   <FixtureVal ID="14">1,110,2,110,3,80,4,80,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="133" Type="Scene" Name="COB 04 / RECEPCAO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="15">1,110,2,80,3,110,4,80,5,0,6,0</FixtureVal>
+   <FixtureVal ID="15">1,110,2,110,3,80,4,80,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="134" Type="Scene" Name="COB 01 / LOUVOR" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="12">1,190,2,0,3,190,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="12">1,190,2,190,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="135" Type="Scene" Name="COB 02 / LOUVOR" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="13">1,190,2,0,3,190,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="13">1,190,2,190,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="136" Type="Scene" Name="COB 03 / LOUVOR" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="14">1,190,2,0,3,190,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="14">1,190,2,190,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="137" Type="Scene" Name="COB 04 / LOUVOR" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="15">1,190,2,0,3,190,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="15">1,190,2,190,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="138" Type="Scene" Name="ESTROBO 01 / LOUVOR" Path="Cores/ESTROBOS">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -1120,35 +1120,35 @@
   </Function>
   <Function ID="162" Type="Scene" Name="COB 01 / ORACAO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="12">1,95,2,0,3,95,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="12">1,95,2,95,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="163" Type="Scene" Name="COB 02 / ORACAO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="13">1,95,2,0,3,95,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="13">1,95,2,95,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="164" Type="Scene" Name="COB 03 / ORACAO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="14">1,95,2,0,3,95,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="14">1,95,2,95,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="165" Type="Scene" Name="COB 04 / ORACAO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="15">1,95,2,0,3,95,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="15">1,95,2,95,3,0,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="166" Type="Scene" Name="COB 01 / AVISOS" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="12">1,190,2,140,3,190,4,140,5,0,6,0</FixtureVal>
+   <FixtureVal ID="12">1,190,2,190,3,140,4,140,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="167" Type="Scene" Name="COB 02 / AVISOS" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="13">1,190,2,140,3,190,4,140,5,0,6,0</FixtureVal>
+   <FixtureVal ID="13">1,190,2,190,3,140,4,140,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="168" Type="Scene" Name="COB 03 / AVISOS" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="14">1,190,2,140,3,190,4,140,5,0,6,0</FixtureVal>
+   <FixtureVal ID="14">1,190,2,190,3,140,4,140,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="169" Type="Scene" Name="COB 04 / AVISOS" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="15">1,190,2,140,3,190,4,140,5,0,6,0</FixtureVal>
+   <FixtureVal ID="15">1,190,2,190,3,140,4,140,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="170" Type="Scene" Name="PAR LED 01 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -1192,19 +1192,19 @@
   </Function>
   <Function ID="180" Type="Scene" Name="COB 01 / ENCERRAMENTO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="12">1,150,2,100,3,150,4,100,5,0,6,0</FixtureVal>
+   <FixtureVal ID="12">1,150,2,150,3,100,4,100,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="181" Type="Scene" Name="COB 02 / ENCERRAMENTO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="13">1,150,2,100,3,150,4,100,5,0,6,0</FixtureVal>
+   <FixtureVal ID="13">1,150,2,150,3,100,4,100,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="182" Type="Scene" Name="COB 03 / ENCERRAMENTO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="14">1,150,2,100,3,150,4,100,5,0,6,0</FixtureVal>
+   <FixtureVal ID="14">1,150,2,150,3,100,4,100,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="183" Type="Scene" Name="COB 04 / ENCERRAMENTO" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="15">1,150,2,100,3,150,4,100,5,0,6,0</FixtureVal>
+   <FixtureVal ID="15">1,150,2,150,3,100,4,100,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="184" Type="Scene" Name="COB 01 / LUZ BRANCA" Path="Cores/COB">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -17316,19 +17316,19 @@
   </Function>
   <Function ID="390" Type="Scene" Name="FORMATURA / AZUL / APARELHO 12" Path="Cores/Formatura">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="12">1,0,2,255,3,0,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="12">1,0,2,0,3,255,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="391" Type="Scene" Name="FORMATURA / AZUL / APARELHO 13" Path="Cores/Formatura">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="13">1,0,2,255,3,0,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="13">1,0,2,0,3,255,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="392" Type="Scene" Name="FORMATURA / AZUL / APARELHO 14" Path="Cores/Formatura">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="14">1,0,2,255,3,0,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="14">1,0,2,0,3,255,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="393" Type="Scene" Name="FORMATURA / AZUL / APARELHO 15" Path="Cores/Formatura">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
-   <FixtureVal ID="15">1,0,2,255,3,0,4,0,5,0,6,0</FixtureVal>
+   <FixtureVal ID="15">1,0,2,0,3,255,4,0,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="394" Type="Scene" Name="FORMATURA / VERMELHO / APARELHO 12" Path="Cores/Formatura">
    <Speed FadeIn="800" FadeOut="800" Duration="0"/>
@@ -22409,15 +22409,15 @@
    <Command>if%20%28%21Engine.waitTime%28300%29%29%20return%3B</Command>
    <Command>var%20fixtures%20%3D%20%5B10%2C%2011%2C%2022%2C%2023%5D%3B</Command>
    <Command>var%20groups%20%3D%20%5B%5B0%2C%203%5D%2C%20%5B1%2C%202%5D%2C%20%5B0%2C%201%2C%202%2C%203%5D%5D%3B</Command>
-   <Command>var%20initialPosition%20%3D%20%5B127%2C0%2C127%2C0%5D%3B%20var%20initialInput%20%3D%20%5B127%2C0%2C127%2C0%5D%3B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20Engine.setFixture%28fixtures%5Bi%5D%2C%20ch%2C%20initialPosition%5Bch%5D%29%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20Engine.setFixture%2838%2C%20i%20%2A%204%20%2B%20j%2C%20initialInput%5Bj%5D%29%3B%20%7D</Command>
+   <Command>var%20initialPosition%20%3D%20%5B170%2C0%2C127%2C0%5D%3B%20var%20initialInput%20%3D%20%5B170%2C0%2C127%2C0%5D%3B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20Engine.setFixture%28fixtures%5Bi%5D%2C%20ch%2C%20initialPosition%5Bch%5D%29%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20Engine.setFixture%2838%2C%20i%20%2A%204%20%2B%20j%2C%20initialInput%5Bj%5D%29%3B%20%7D</Command>
    <Command>if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
    <Command>function%20inputPositions%28%29%20%7B%20var%20r%20%3D%20%5B%5D%3B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B%20var%20p%20%3D%20%5B%5D%3B%20for%20%28var%20ch%20%3D%200%3B%20ch%20%3C%204%3B%20ch%2B%2B%29%20p.push%28Engine.getChannelValue%283%2C%20i%20%2A%204%20%2B%20ch%29%29%3B%20r.push%28p%29%3B%20%7D%20return%20r%3B%20%7D</Command>
    <Command>function%20center%28index%29%20%7Bvar%20list%3Dindex%3D%3D%3D4%3F%5B0%2C1%2C2%2C3%5D%3A%5Bindex%5D%3Bfor%28var%20j%3D0%3Bj%3Clist.length%3Bj%2B%2B%29padTargets%5Blist%5Bj%5D%5D%3DinitialInput.slice%28%29%3BpendingPadSync%3Dtrue%3Breturn%20true%3B%7D</Command>
    <Command>function%20positionValues%28p%29%20%7B%20var%20x%20%3D%20Math.min%2865280%2C%20p%5B0%5D%20%2A%20256%20%2B%20p%5B1%5D%29%3B%20var%20y%20%3D%20Math.min%2865280%2C%20p%5B2%5D%20%2A%20256%20%2B%20p%5B3%5D%29%3B%20return%20%5BMath.floor%28x%20%2F%20256%29%2C%20x%20%25%20256%2C%20Math.floor%28y%20%2F%20256%29%2C%20y%20%25%20256%5D%3B%20%7D</Command>
-   <Command>function%20panDegrees%28v%29%20%7B%20return%20%28v-32512%29%2A180%2F%28v%3C32512%3F32512%3A32768%29%3B%20%7D</Command>
-   <Command>function%20panValue%28deg%29%20%7B%20return%2032512%2Bdeg%2A%28deg%3C0%3F32512%3A32768%29%2F180%3B%20%7D</Command>
-   <Command>function%20tiltDegrees%28v%29%20%7B%20return%20%28v-32512%29%2A100%2F24832%3B%20%7D</Command>
-   <Command>function%20tiltValue%28deg%29%20%7B%20return%2032512%2Bdeg%2A24832%2F100%3B%20%7D</Command>
+   <Command>function%20panDegrees%28v%29%20%7B%20return%20%2843520-v%29%2A90%2F10240%3B%20%7D</Command>
+   <Command>function%20panValue%28deg%29%20%7B%20return%2043520-deg%2A10240%2F90%3B%20%7D</Command>
+   <Command>function%20tiltDegrees%28v%29%20%7B%20return%20%28v-32512%29%2A100%2F28160%3B%20%7D</Command>
+   <Command>function%20tiltValue%28deg%29%20%7B%20return%2032512%2Bdeg%2A28160%2F100%3B%20%7D</Command>
    <Command>function%20pair%28x%2Cy%29%20%7B%20x%3DMath.round%28x%29%3By%3DMath.round%28y%29%3Breturn%20%5BMath.floor%28x%2F256%29%2Cx%25256%2CMath.floor%28y%2F256%29%2Cy%25256%5D%3B%20%7D</Command>
    <Command>var%20degreeLimits%20%3D%20%5B%5B-90%2C90%2C-100%2C0%5D%2C%5B-90%2C90%2C-100%2C0%5D%2C%5B-90%2C90%2C-100%2C0%5D%2C%5B-90%2C90%2C-100%2C0%5D%5D%3B</Command>
    <Command>function%20loadDegreeLimits%28%29%20%7B%20var%20next%3D%5B%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7Bvar%20a%3D%5B%5D%3Bfor%28var%20k%3D0%3Bk%3C4%3Bk%2B%2B%29%7Bvar%20ch%3D111%2Bm%2A8%2Bk%2A2%3Ba.push%28Engine.getChannelValue%282%2Cch%29%2B256%2AEngine.getChannelValue%282%2Cch%2B1%29-180%29%3B%7Dif%28a%5B0%5D%3C-180%7C%7Ca%5B1%5D%3E180%7C%7Ca%5B0%5D%3E%3Da%5B1%5D%7C%7Ca%5B2%5D%3C-100%7C%7Ca%5B3%5D%3E0%7C%7Ca%5B2%5D%3E%3Da%5B3%5D%29return%20false%3Bnext.push%28a%29%3B%7DdegreeLimits%3Dnext%3Breturn%20true%3B%20%7D</Command>
@@ -28517,10 +28517,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="132.602">
+      <Pan Position="170">
        <Input ID="0" Universe="2" Channel="8"/>
       </Pan>
-      <Tilt Position="30.6016">
+      <Tilt Position="127">
        <Input ID="2" Universe="2" Channel="10"/>
       </Tilt>
       <PanFine>
@@ -28611,10 +28611,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="122.398">
+      <Pan Position="170">
        <Input ID="0" Universe="2" Channel="0"/>
       </Pan>
-      <Tilt Position="30.6016">
+      <Tilt Position="127">
        <Input ID="2" Universe="2" Channel="2"/>
       </Tilt>
       <PanFine>
@@ -28757,10 +28757,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="132.602">
+      <Pan Position="170">
        <Input ID="0" Universe="2" Channel="12"/>
       </Pan>
-      <Tilt Position="30.6016">
+      <Tilt Position="127">
        <Input ID="2" Universe="2" Channel="14"/>
       </Tilt>
       <PanFine>
@@ -30550,10 +30550,10 @@
        <Axis ID="Y" LowLimit="0" HighLimit="1" Reverse="False"/>
       </Fixture>
       <Window hMin="0" hMax="255" vMin="0" vMax="255"/>
-      <Pan Position="122.398">
+      <Pan Position="170">
        <Input ID="0" Universe="2" Channel="4"/>
       </Pan>
-      <Tilt Position="30.6016">
+      <Tilt Position="127">
        <Input ID="2" Universe="2" Channel="6"/>
       </Tilt>
       <PanFine>
@@ -31078,7 +31078,7 @@
      <Channel Fixture="38">121</Channel>
     </Level>
    </Slider>
-   <Label Caption="Pan inicial 0° / limites -90° a +90°; Tilt inicial 0° / limites -100° a 0°." ID="277">
+   <Label Caption="Referencias DMX: PAN zero 170 / extremos 210 e 130; TILT zero 127 / extremo 17. Eixos sem inversao adicional." ID="277">
     <WindowState Visible="True" X="16" Y="44" Width="916" Height="24"/>
     <Appearance>
      <ForegroundColor>4289050307</ForegroundColor>

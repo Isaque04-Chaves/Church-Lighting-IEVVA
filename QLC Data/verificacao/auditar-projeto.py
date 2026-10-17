@@ -127,7 +127,11 @@ def audit(schema=None):
         require(847 <= target <= 854 and functions[target].get('Type') == 'Script', 'Marcador de leitura inválido')
         require('setFixture' not in scripts[target] and 'startFunction' not in scripts[target], 'Marcador de leitura atua em equipamentos')
     require('var displayed = Math.round(Math.min(1,position / 65280) * 100)'    in scripts[643], 'Indicadores devem usar a mesma referência percentual das cenas')
-    require('function positionValues(p) { var x = Math.min(65280,' in scripts[643] and 'var y = Math.min(65280,' in scripts[643], 'Pan deve ser direto e o slider vertical do Tilt deve reduzir DMX ao subir')
+    require('function positionValues(p) { var x = Math.min(65280,' in scripts[643] and 'var y = Math.min(65280,' in scripts[643], 'Pan e Tilt devem usar coordenadas diretas, sem inversão adicional')
+    require('var initialPosition = [170,0,127,0]' in scripts[643], 'Referência física inicial dos MOVEs incorreta')
+    require('return (43520-v)*90/10240' in scripts[643] and 'return (v-32512)*100/28160' in scripts[643], 'Referências físicas DMX incorretas')
+    for pad in root.findall('.//q:XYPad', ns):
+        require(pad.get('InvertedAppearance', '0') == '0' and all(axis.get('Reverse', 'False') == 'False' for axis in pad.findall('q:Fixture/q:Axis', ns)), 'Pad com inversão adicional')
     checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
 
     by_id = {int(w.get('ID')): w for w in widgets}

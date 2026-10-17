@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "baseline": "83c50e0",
+  "checks": [
+    "64 posições das cenas preservadas",
+    "Fixtures, endereços e InputOutputMap preservados",
+    "Fora do roteador 643, somente FixtureVals dos COBs tiveram a troca dos índices 2/3; demais comandos intactos"
+  ]
+}

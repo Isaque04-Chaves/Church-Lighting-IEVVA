@@ -17,56 +17,56 @@
   "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
     "culto.png": "88876a4d512b1c825521574efca67a26d97f53e3c3eef22fceb5f0f37b403976",
-    "movimento.png": "ff6b8d73d4c24a2512c41922f4ff3cfa2d720513e5774b68fb952c1ed7b206ad",
+    "movimento.png": "ca0eb800cad77529ee3eaac2c3d7810ed75c65ab524e07f6f38cd4ab3f20cd8d",
     "outras-luzes.png": "63ac8ce8c7f49004c098c24140383f246598239e1a1baa24a25ac7133af0dd01",
     "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609",
-    "movimento-avancado-posicoes.png": "54f3d146e323a0480926ea603b3af96d75299f6a1b93df74d7c1edc811f0127e",
-    "movimento-avancado-efeitos.png": "1b1b5c45cf720ba60a0c0763855d8d16557911868279406905ab0ea80184ae75",
-    "movimentos.png": "c222855a8d5fcd20d6e64af2195adf36ced248e49b20870957fc61e724d379cc"
+    "movimento-avancado-posicoes.png": "4c3676a57c4bf73868aae9ee1847aef931f82aa01afdc8a689bc33a502281323",
+    "movimento-avancado-efeitos.png": "2b7c5ec68a97a7f8319b57539aa5b16a94ad662fa2ddf2c8a8f009933660c68a",
+    "movimentos.png": "e2ca18beda47f4ea2802b39c89f33ebe71bc9bbe9ca6a4f5c774ce798f1db73e"
   },
   "image_processing": "captura direta da janela, sem redesenho/anotações",
   "at": "2026-10-15T01:52:56.719850+00:00",
   "functional_test": "evidencias/2026-10-14-diagnostico-moves/ — 25 verificações de independência, 16 layouts e 8 ações de luz na web",
   "screen_updates": {
     "movimento.png": {
-      "at": "2026-10-17T14:12:06.260822+00:00",
-      "source_sha256": "c1507c2b41371e975df663265a5ba46d91a3fed8ad2590cfecdd9319ef929935",
-      "test_copy_sha256": "fca341db3fc1a017f439842e6e621d25deb02959c570ac0e8a20244d6cfd5f0e",
+      "at": "2026-10-17T19:08:32.623738+00:00",
+      "source_sha256": "7fc36d69286aeda4a95aba5b2274322f15dd8f95e84b0a323904439d4db50c95",
+      "test_copy_sha256": "4af62e98bf995d407c3a2ddbbd3fa6ef3555a11b3fb063843a5d0f8ef49cf17c",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Cenas calibradas preservadas de f11592e; dois nomes atualizados; PADRÃO; duas combinações com cor e quatro neutras. Estado visível do ensaio isolado.",
-      "functional_test": "evidencias/2026-10-17-movimentos/"
+      "state": "Referências físicas atualizadas, centro Pan170/Tilt127; memórias das cenas preservadas. Estado do ensaio sem saída física.",
+      "functional_test": "evidencias/2026-10-17-referencias-dmx-cobs/"
     },
     "movimento-avancado-posicoes.png": {
-      "at": "2026-10-17T14:12:06.263092+00:00",
-      "source_sha256": "c1507c2b41371e975df663265a5ba46d91a3fed8ad2590cfecdd9319ef929935",
-      "test_copy_sha256": "fca341db3fc1a017f439842e6e621d25deb02959c570ac0e8a20244d6cfd5f0e",
+      "at": "2026-10-17T19:08:32.627298+00:00",
+      "source_sha256": "7fc36d69286aeda4a95aba5b2274322f15dd8f95e84b0a323904439d4db50c95",
+      "test_copy_sha256": "4af62e98bf995d407c3a2ddbbd3fa6ef3555a11b3fb063843a5d0f8ef49cf17c",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Cenas calibradas preservadas de f11592e; dois nomes atualizados; PADRÃO; duas combinações com cor e quatro neutras. Estado visível do ensaio isolado.",
-      "functional_test": "evidencias/2026-10-17-movimentos/"
+      "state": "Referências físicas atualizadas, centro Pan170/Tilt127; memórias das cenas preservadas. Estado do ensaio sem saída física.",
+      "functional_test": "evidencias/2026-10-17-referencias-dmx-cobs/"
     },
     "movimento-avancado-efeitos.png": {
-      "at": "2026-10-17T14:12:06.265224+00:00",
-      "source_sha256": "c1507c2b41371e975df663265a5ba46d91a3fed8ad2590cfecdd9319ef929935",
-      "test_copy_sha256": "fca341db3fc1a017f439842e6e621d25deb02959c570ac0e8a20244d6cfd5f0e",
+      "at": "2026-10-17T19:08:32.629881+00:00",
+      "source_sha256": "7fc36d69286aeda4a95aba5b2274322f15dd8f95e84b0a323904439d4db50c95",
+      "test_copy_sha256": "4af62e98bf995d407c3a2ddbbd3fa6ef3555a11b3fb063843a5d0f8ef49cf17c",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Cenas calibradas preservadas de f11592e; dois nomes atualizados; PADRÃO; duas combinações com cor e quatro neutras. Estado visível do ensaio isolado.",
-      "functional_test": "evidencias/2026-10-17-movimentos/"
+      "state": "Referências físicas atualizadas, centro Pan170/Tilt127; memórias das cenas preservadas. Estado do ensaio sem saída física.",
+      "functional_test": "evidencias/2026-10-17-referencias-dmx-cobs/"
     },
     "movimentos.png": {
-      "at": "2026-10-17T14:12:06.257299+00:00",
-      "source_sha256": "c1507c2b41371e975df663265a5ba46d91a3fed8ad2590cfecdd9319ef929935",
-      "test_copy_sha256": "fca341db3fc1a017f439842e6e621d25deb02959c570ac0e8a20244d6cfd5f0e",
+      "at": "2026-10-17T19:08:32.632134+00:00",
+      "source_sha256": "7fc36d69286aeda4a95aba5b2274322f15dd8f95e84b0a323904439d4db50c95",
+      "test_copy_sha256": "4af62e98bf995d407c3a2ddbbd3fa6ef3555a11b3fb063843a5d0f8ef49cf17c",
       "interface": "Virtual Console nativa, janela normal, 1680×1050",
       "physicalOutput": false,
       "internalIO": "Somente Loopback no Universo 3; controlador virtual 146CH",
-      "state": "Cenas calibradas preservadas de f11592e; dois nomes atualizados; PADRÃO; duas combinações com cor e quatro neutras. Estado visível do ensaio isolado.",
-      "functional_test": "evidencias/2026-10-17-movimentos/"
+      "state": "Referências físicas atualizadas, centro Pan170/Tilt127; memórias das cenas preservadas. Estado do ensaio sem saída física.",
+      "functional_test": "evidencias/2026-10-17-referencias-dmx-cobs/"
     }
   },
   "provenance_note": "Campos globais referem-se ao lote inicial. screen_updates registra a origem das imagens atualizadas posteriormente; as demais não foram recapturadas."

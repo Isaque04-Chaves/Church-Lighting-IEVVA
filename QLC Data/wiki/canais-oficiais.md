@@ -2,7 +2,7 @@
 
 **Fonte: descrição dos canais fornecida pelo responsável em 14/10/2026.** Esta página substitui os mapas ilustrativos anteriores. Identidades dos perfis locais são rótulos do projeto; a marca física dos aparelhos não foi deduzida do mapa.
 
-**Mudanças importantes:** estrobos em modo **10CH**, BEAMs em **14CH**. **CH6 do BEAM é dimmer, confirmado pelo operador após corrigir a tabela.** CH7 atualizado pelo operador: 0 e 251–255 deixam luz contínua; 1–250 produzem estrobo crescente. CH6=0 apaga o feixe; CH6=255 fornece intensidade máxima. Nos COBs, quente em CH2/CH4, frio em CH3/CH5; CH8 é velocidade, não reset.
+**Mudanças importantes:** estrobos em modo **10CH**, BEAMs em **14CH**. **CH6 do BEAM é dimmer, confirmado pelo operador após corrigir a tabela.** CH7 atualizado pelo operador: 0 e 251–255 deixam luz contínua; 1–250 produzem estrobo crescente. CH6=0 apaga o feixe; CH6=255 fornece intensidade máxima. Nos COBs, quente em CH2/CH3, frio em CH4/CH5 (corrigido pelo operador em 17/10/2026); CH8 é velocidade, não reset.
 
 | Aparelhos | Endereços mantidos | Ocupação real |
 | --- | --- | --- |
@@ -69,8 +69,8 @@ Universo 1: **332 canais ocupados**, último endereço 376. Lacunas entre equipa
 | --- | --- | --- |
 | 1 | Dimmer total | 0–255: Controle 0–255 |
 | 2 | Branco quente 1 | 0: Desligado; 1–255: Branco quente |
-| 3 | Branco frio 1 | 0: Desligado; 1–255: Branco frio |
-| 4 | Branco quente 2 | 0: Desligado; 1–255: Branco quente |
+| 3 | Branco quente 2 | 0: Desligado; 1–255: Branco quente |
+| 4 | Branco frio 1 | 0: Desligado; 1–255: Branco frio |
 | 5 | Branco frio 2 | 0: Desligado; 1–255: Branco frio |
 | 6 | Estrobo | 0–255: Controle 0–255 |
 | 7 | Opções de função | 0–50: Controle DMX; 51–100: Cores programadas; 101–150: Jump; 151–200: Fade; 201–250: Pulse; 251–255: Pulse conforme manual |

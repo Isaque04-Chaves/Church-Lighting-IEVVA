@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "inicial → QUENTE: quatro COBs no mapa WW/WW/WH/WH; demais canais preservados",
+    "inicial → NEUTRO: quatro COBs no mapa WW/WW/WH/WH; demais canais preservados",
+    "inicial → FRIO: quatro COBs no mapa WW/WW/WH/WH; demais canais preservados",
+    "LOUVOR → QUENTE: quatro COBs no mapa WW/WW/WH/WH; demais canais preservados",
+    "LOUVOR → NEUTRO: quatro COBs no mapa WW/WW/WH/WH; demais canais preservados",
+    "LOUVOR → FRIO: quatro COBs no mapa WW/WW/WH/WH; demais canais preservados",
+    "FORMATURA AZUL → QUENTE: quatro COBs no mapa WW/WW/WH/WH; demais canais preservados",
+    "FORMATURA AZUL → NEUTRO: quatro COBs no mapa WW/WW/WH/WH; demais canais preservados",
+    "FORMATURA AZUL → FRIO: quatro COBs no mapa WW/WW/WH/WH; demais canais preservados"
+  ]
+}

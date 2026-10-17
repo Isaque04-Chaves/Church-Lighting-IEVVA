@@ -19,17 +19,17 @@
     <Capability Min="0" Max="0">Desligado</Capability>
     <Capability Min="1" Max="255">Branco quente</Capability>
   </Channel>
-  <Channel Name="Branco frio 1">
-    <Group Byte="0">Intensity</Group>
-    <Colour>White</Colour>
-    <Capability Min="0" Max="0">Desligado</Capability>
-    <Capability Min="1" Max="255">Branco frio</Capability>
-  </Channel>
   <Channel Name="Branco quente 2">
     <Group Byte="0">Intensity</Group>
     <Colour>White</Colour>
     <Capability Min="0" Max="0">Desligado</Capability>
     <Capability Min="1" Max="255">Branco quente</Capability>
+  </Channel>
+  <Channel Name="Branco frio 1">
+    <Group Byte="0">Intensity</Group>
+    <Colour>White</Colour>
+    <Capability Min="0" Max="0">Desligado</Capability>
+    <Capability Min="1" Max="255">Branco frio</Capability>
   </Channel>
   <Channel Name="Branco frio 2">
     <Group Byte="0">Intensity</Group>
@@ -57,8 +57,8 @@
   <Mode Name="8 canais">
     <Channel Number="0">Dimmer total</Channel>
     <Channel Number="1">Branco quente 1</Channel>
-    <Channel Number="2">Branco frio 1</Channel>
-    <Channel Number="3">Branco quente 2</Channel>
+    <Channel Number="2">Branco quente 2</Channel>
+    <Channel Number="3">Branco frio 1</Channel>
     <Channel Number="4">Branco frio 2</Channel>
     <Channel Number="5">Estrobo</Channel>
     <Channel Number="6">Opções de função</Channel>

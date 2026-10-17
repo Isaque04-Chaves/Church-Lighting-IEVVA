@@ -16,11 +16,11 @@ function query(q){return new Promise((resolve,reject)=>{assert(!pending);pending
 async function values(){const a=(await query('QLC+API|getChannelsValues|1|1|376')).split('|').slice(2),v=[];for(let i=0;i<a.length;i+=4)v[Number(a[i])-1]=Number(a[i+1]);return v;}
 function find(o,id){if(!o||typeof o!=='object')return;if(o.id===id)return o;for(const v of Object.values(o)){const x=find(v,id);if(x)return x;}}
 const read=async()=>(await fetch(`http://127.0.0.1:${port}/vc.json`)).json(),addr=[200,220,240,260],pads=[283,287,291,295];
-function limited(scene,move,axis){const requested=Math.round(65280*report.positions[scene*8+move*2+axis]/100),raw=requested;return axis===0?Math.max(16256,Math.min(48896,raw)):Math.max(7680,Math.min(32512,raw));}
+function limited(scene,move,axis){const requested=Math.round(65280*report.positions[scene*8+move*2+axis]/100),raw=requested;return axis===0?Math.max(33280,Math.min(53760,raw)):Math.max(4352,Math.min(32512,raw));}
 const ok=s=>{console.log('PASS '+s);report.checks.push(s);};
 ws.onopen=async()=>{try{
  const beforeStart=await values();ws.send('VC_PAGE|3');await sleep(200);
- const mem=[25,35,40,45,55,25,75,30];for(let i=0;i<8;i++)ws.send(`${800+i}|${mem[i]}`);await sleep(250);ws.send('900|255');await sleep(900);let v=await values();for(let m=0;m<4;m++)for(let axis=0;axis<2;axis++){const raw=Math.round(65280*mem[m*2+axis]/100),expected=Math.max(axis?7680:16256,Math.min(axis?32512:48896,raw)),a=addr[m]+axis*2;assert.equal(v[a]*256+v[a+1],expected);}ok('Chamar cena na nova página antes de visitar Avançado aplica os quatro focos');
+ const mem=[25,35,40,45,55,25,75,30];for(let i=0;i<8;i++)ws.send(`${800+i}|${mem[i]}`);await sleep(250);ws.send('900|255');await sleep(900);let v=await values();for(let m=0;m<4;m++)for(let axis=0;axis<2;axis++){const raw=Math.round(65280*mem[m*2+axis]/100),expected=Math.max(axis?4352:33280,Math.min(axis?32512:53760,raw)),a=addr[m]+axis*2;assert.equal(v[a]*256+v[a+1],expected);}ok('Chamar cena na nova página antes de visitar Avançado aplica os quatro focos');
  ws.send('QLC+API|setFunctionStatus|216|1');await sleep(400);
  const presets=[[16,16,0,0],[40,0,64,0],[null,32,96,0],[null,48,180,0],[null,0,0,64],[null,64,200,96]],channels=[7,8,9,11,12];
  for(let i=0;i<6;i++){
@@ -30,6 +30,6 @@ ws.onopen=async()=>{try{
  }
  for(let i=0;i<4;i++){const before=await values();ws.send(`${2130+i}|255`);await sleep(400);v=await values();for(const a of addr)assert.equal(v[a+6],[0,25,90,180][i]);for(let ch=0;ch<376;ch++)if(!addr.some(a=>ch===a+6))assert.equal(v[ch],before[ch]);ok(`Estrobo ${i}: só CH7, preserva todo o restante`);}
  const beforeStop=await values();ws.send('2103|255');await sleep(500);let stopped=await values();for(const a of addr)for(const ch of [6,7,8,9,11,12])assert.equal(stopped[a+ch],0);for(let ch=0;ch<376;ch++)if(!addr.some(a=>[6,7,8,9,11,12].some(c=>ch===a+c)))assert.equal(stopped[ch],beforeStop[ch]);ok('PADRÃO de Movimentos limpa só óptica e estrobo dos MOVEs');
- ws.send('VC_PAGE|4');await sleep(500);let padData=await read();for(let m=0;m<4;m++)for(const [axis,key]of [[0,'x'],[1,'y']])assert(Math.abs(find(padData,pads[m]).position[key]-mem[m*2+axis]*2.55)<.01);ws.send('283|XYPAD|100|70');await sleep(400);let manualPosition=await values();assert.deepEqual(manualPosition.slice(200,204),[100,0,70,0]);ok('Voltar ao Avançado sincroniza os pads e libera movimento manual sem voltar ao foco');
+ ws.send('VC_PAGE|4');await sleep(500);let padData=await read();for(let m=0;m<4;m++)for(const [axis,key]of [[0,'x'],[1,'y']])assert(Math.abs(find(padData,pads[m]).position[key]-mem[m*2+axis]*2.55)<.01);ws.send('283|XYPAD|100|70');await sleep(400);let manualPosition=await values();assert.deepEqual(manualPosition.slice(200,204),[130,0,70,0]);ok('Voltar ao Avançado sincroniza os pads e libera movimento manual sem voltar ao foco');
  ws.send('QLC+API|setFunctionStatus|217|1');await sleep(300);report.success=true;
 }catch(e){report.success=false;report.error=e.stack;console.error(e.stack);process.exitCode=1;}finally{fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');ws.close();}};

@@ -110,7 +110,7 @@ ws.onopen=async()=>{try{
  assert.equal((await query('QLC+API|getFunctionsNumber')).split('|').at(-1),String(m.functions));
  if(mode==='--niveis'){await levels();report.success=true;return;}
  if(mode==='--ritmos'){await rhythms();report.success=true;return;}
- let v=await frame();for(const p of moveAddresses){assert.deepEqual(v.slice(p,p+4),[127,0,127,0]);assert(v.slice(p+4,p+14).every(x=>x===0));};
+ let v=await frame();for(const p of moveAddresses){assert.deepEqual(v.slice(p,p+4),[170,0,127,0]);assert(v.slice(p+4,p+14).every(x=>x===0));};
  assert.equal(v[280],0);assert.equal(v[281],0);assert.equal(v[342],0);assert.equal(v[343],0);ok('Abertura: MOVEs em Pan 0°/Tilt 0°, feixes e fumaça em zero');
  ws.send('VC_PAGE|4');await sleep(200);await start(216,800);v=await frame();for(const p of moveAddresses)assert.equal(v[p+5],255);ok('ACENDER MOVEs escreve CH6 nos quatro');
  for(const [id,value]of [[262,117],[263,139],[264,161],[265,183]])await slider(id,value);
