@@ -1,3 +1,9 @@
+## Grupos revogados —24/10/2026
+
+- Operador revogou a segunda etapa antes de sua publicação. Removidas as alterações locais de Pares, Ímpares, Metade1 e Metade2, seus controles, funções, documentação e pacotes gerados. Nenhuma dessas mudanças chegou à main.
+- Restabelecida a operação publicada em697b3e1: PARs com controle conjunto; COBs e estrobos com controles individuais de intensidade e controle conjunto de cor/temperatura. Não foram removidos os grupos técnicos anteriores de fixtures nem os sincronismos dos MOVEs.
+- Permanecem os ajustes publicados de cenas COB/estrobo em intensidade máxima, paleta e combinações dos MOVEs, foco127 ao usar gobo/prisma e a calibração recebida emfe12e70. Informação operacional mantida:16 PARs em uso,17–20 reservados no cadastro. Sem alteração de patch ou endereços.
+
 - Integração concorrente:fe12e70 recebido antes do push. As11 memórias Pan/Tilt alteradas pelo operador e demais estado salvo foram aplicados sem substituir a óptica. Referência de softwarefe12e70 registrada separadamente; referência0cb6382 e checkpoint físico histórico preservados.
 
 ## Cenas em intensidade máxima e óptica dos MOVEs —24/10/2026
