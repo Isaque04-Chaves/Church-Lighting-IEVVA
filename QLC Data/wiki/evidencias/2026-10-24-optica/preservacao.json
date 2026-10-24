@@ -1,7 +1,7 @@
 {
   "success": true,
   "physicalCheckpoint": false,
-  "softwareBaseline": "0cb6382",
+  "softwareBaseline": "fe12e70",
   "memoriasPreservadas": 80,
   "physicalOutput": false,
   "checks": [

@@ -1,3 +1,5 @@
+- Integração concorrente:fe12e70 recebido antes do push. As11 memórias Pan/Tilt alteradas pelo operador e demais estado salvo foram aplicados sem substituir a óptica. Referência de softwarefe12e70 registrada separadamente; referência0cb6382 e checkpoint físico histórico preservados.
+
 ## Cenas em intensidade máxima e óptica dos MOVEs —24/10/2026
 
 - Base recebida da main0cb6382 preservada:80 memórias/transformações, fixtures, perfis físicos e USB. Verificador históricoe7c9add já falhava em memórias e entrada/saída antes de editar. Não se substituiu checkpoint: referência separada de software0cb6382 e extensão estritamente óptica permitem conferir preservação sem alegar calibração física atualizada.

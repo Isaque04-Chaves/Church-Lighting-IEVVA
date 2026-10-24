@@ -1,6 +1,6 @@
 {
   "success": true,
-  "sourceSHA256": "849c5af2b9fffeac594ccb7c24c18750f4c12527865dc70793b9788957e8830b",
+  "sourceSHA256": "4e778e3b14266bcb6e6119960a0defa4a6f7ab035634e0e3e5573246646b81ef",
   "physicalOutput": false,
   "kind": "static",
   "functions": 880,
@@ -17,6 +17,6 @@
     "80 posições persistentes, dez focos em página própria e duas áreas de configuração, limites em graus e supervisores de ritmos contínuos",
     "Metadados atuais compatíveis com funções e widgets",
     "Pacote de operação atual e íntegro por SHA-256",
-    "Referência de software0cb6382:80 memórias, transformações, fixtures, saídas e perfis preservados; checkpoint físico histórico divergente na base recebida"
+    "Referência de softwarefe12e70:80 memórias, transformações, fixtures, saídas e perfis preservados; checkpoint físico histórico divergente na base recebida"
   ]
 }
