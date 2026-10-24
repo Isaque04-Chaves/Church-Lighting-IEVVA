@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "physicalCheckpoint": false,
+  "softwareBaseline": "0cb6382",
+  "memoriasPreservadas": 80,
+  "physicalOutput": false,
+  "checks": [
+    "memorias",
+    "roteador",
+    "fixtures",
+    "saidas",
+    "perfis"
+  ],
+  "historicalCheckpoint": "e7c9add já divergia em memorias e entradas/saidas na main recebida; não substituído"
+}

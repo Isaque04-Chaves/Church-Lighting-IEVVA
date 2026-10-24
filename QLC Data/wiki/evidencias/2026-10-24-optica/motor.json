@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "CH8 cor 0",
+    "CH8 cor 1",
+    "CH8 cor 2",
+    "CH8 cor 3",
+    "Combinação0: cor/pisca/posição preservadas, foco127, automático0",
+    "Combinação1: cor/pisca/posição preservadas, foco127, automático0",
+    "Combinação2: cor/pisca/posição preservadas, foco127, automático0",
+    "Combinação3: cor/pisca/posição preservadas, foco127, automático0",
+    "Combinação4: cor/pisca/posição preservadas, foco127, automático0",
+    "Combinação5: cor/pisca/posição preservadas, foco127, automático0",
+    "Padrão limpa óptica/pisca preservando cor",
+    "Cena192: COB/estrobo no pico255 ou apagados",
+    "Cena193: COB/estrobo no pico255 ou apagados",
+    "Cena194: COB/estrobo no pico255 ou apagados",
+    "Cena195: COB/estrobo no pico255 ou apagados",
+    "Cena196: COB/estrobo no pico255 ou apagados",
+    "Cena197: COB/estrobo no pico255 ou apagados",
+    "Cena198: COB/estrobo no pico255 ou apagados"
+  ]
+}

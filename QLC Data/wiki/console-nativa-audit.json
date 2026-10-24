@@ -1,6 +1,6 @@
 {
-  "functions": 876,
-  "widgets": 445,
+  "functions": 880,
+  "widgets": 450,
   "sources": {
     "0": [
       0,
@@ -2643,10 +2643,10 @@
     ]
   },
   "move_combinations": {
-    "COR + GOBO": 863,
-    "COR + PRISMA": 864,
-    "GOBO + PRISMA": 865,
-    "PRISMA GIRANDO": 866,
+    "GOBO FIXO": 863,
+    "PRISMA FIXO": 864,
+    "GOBO EM GIRO": 865,
+    "GOBO + PRISMA": 866,
     "UNIFORME": 867,
     "UNIFORME + PRISMA": 868
   },
@@ -2988,5 +2988,13 @@
     }
   },
   "move_pan_coordinate_version": 2,
-  "move_tilt_coordinate_version": 2
+  "move_tilt_coordinate_version": 2,
+  "moves_colors": {
+    "Branco": 0,
+    "Azul": 55,
+    "Ambar": 110,
+    "Vermelho": 20
+  },
+  "moves_effect_focus": 127,
+  "scripts": 127
 }

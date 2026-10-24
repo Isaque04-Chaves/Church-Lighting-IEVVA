@@ -1,0 +1,13 @@
+{
+  "baseline": "0cb6382",
+  "comandos_roteador": [
+    {
+      "antes": "var opticRequest=Engine.getChannelValue(2,145);if(opticRequest!==lastOpticRequest){var command=Engine.getChannelValue(2,144);if(command>=1&&command<=7){var options=[[16,16,0,0,0],[40,0,64,0,0],[null,32,96,0,0],[null,48,180,0,0],[null,0,0,64,0],[null,64,200,96,0],[0,0,0,0,0]];var settings=options[command-1];for(var m=0;m<4;m++)for(var k=0;k<5;k++)if(settings[k]!==null)Engine.setFixture(fixtures[m],opticPhysicalChannels[k],settings[k]);if(command===7)for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,0);}else if(command>=10&&command<=13){var strobe=[0,25,90,180][command-10];for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,strobe);}if(command===20||command===21){powerTarget=command===20?255:0;pendingPowerSync=true;for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],5,powerTarget,800);}lastOpticRequest=opticRequest;}",
+      "depois": "var opticRequest=Engine.getChannelValue(2,145);if(opticRequest!==lastOpticRequest){var command=Engine.getChannelValue(2,144);if(command>=1&&command<=7){var options=[[null,16,0,0,0],[null,0,64,0,0],[null,160,0,0,0],[null,48,180,0,0],[null,0,0,64,0],[null,64,200,96,0],[null,0,0,0,0]];var settings=options[command-1];for(var m=0;m<4;m++)for(var k=0;k<5;k++)if(settings[k]!==null)Engine.setFixture(fixtures[m],opticPhysicalChannels[k],settings[k]);if(command!==7&&(settings[1]>0||settings[2]>7))for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],10,127);if(command===7)for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,0);}else if(command>=10&&command<=13){var strobe=[0,25,90,180][command-10];for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,strobe);}if(command>=30&&command<=33){var color=[0,55,110,20][command-30];for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],7,color);}if(command===20||command===21){powerTarget=command===20?255:0;pendingPowerSync=true;for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],5,powerTarget,800);}lastOpticRequest=opticRequest;}"
+    },
+    {
+      "antes": "for(var optical=0;optical<5;optical++){var level=Engine.getChannelValue(2,opticControlChannels[optical]);if(level!==opticManualInputs[optical])for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],opticPhysicalChannels[optical],level);opticManualInputs[optical]=level;}",
+      "depois": "for(var optical=0;optical<5;optical++){var level=Engine.getChannelValue(2,opticControlChannels[optical]);if(level!==opticManualInputs[optical])for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],opticPhysicalChannels[optical],level);if(level!==opticManualInputs[optical]&&((opticPhysicalChannels[optical]===8&&level>0)||(opticPhysicalChannels[optical]===9&&level>7)))for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],10,127);opticManualInputs[optical]=level;}"
+    }
+  ]
+}

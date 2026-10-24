@@ -181,12 +181,12 @@ def audit(schema=None):
             name = (manufacturer + '-' + model).replace(' ', '-') + '.qxf'
             require(z.read(name) == file.read_bytes(), 'Perfil do pacote desatualizado')
     checks.append('Pacote de operação atual e íntegro por SHA-256')
-    checkpoint = BASE / 'verificacao/verificar-calibracao-moves.py'
+    checkpoint = BASE / 'verificacao/verificar-preservacao-atual.py'
     spec = importlib.util.spec_from_file_location('calibracao_ievva', checkpoint)
     calibration = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(calibration)
     calibration.verify(PROJECT)
-    checks.append('Checkpoint físico e7c9add: 64 memórias, roteador, fixtures, saídas e perfis preservados')
+    checks.append('Referência de software0cb6382:80 memórias, transformações, fixtures, saídas e perfis preservados; checkpoint físico histórico divergente na base recebida')
     return {'success': True, 'sourceSHA256': sha256(PROJECT.read_bytes()).hexdigest(),
             'physicalOutput': False, 'kind': 'static', 'functions': len(functions),
             'widgets': len(widgets), 'profiles': len(profiles), 'scripts': len(scripts), 'checks': checks}

@@ -4,6 +4,8 @@
 
 **MAPAS OFICIAIS VIGENTES:** [PAR 10CH · ESTROBO 10CH · BEAM 14CH · COB 8CH](wiki/canais-oficiais.md). BEAMs: CH6 dimmer confirmado pelo operador; CH7=0/251–255 contínua, 1–250 estrobo.
 
+COBs e estrobos: as cenas usam fontes em intensidade máxima, preservando cor/temperatura; barras manuais, ritmos e BLACKOUT continuam disponíveis.
+
 Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
 
 [Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).

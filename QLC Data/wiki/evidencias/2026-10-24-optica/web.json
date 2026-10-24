@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "1680x1050: paleta e seis combinações visíveis sem corte horizontal",
+    "390x664: paleta e seis combinações visíveis sem corte horizontal",
+    "844x390: paleta e seis combinações visíveis sem corte horizontal"
+  ],
+  "errors": [],
+  "physicalOutput": false,
+  "success": true
+}

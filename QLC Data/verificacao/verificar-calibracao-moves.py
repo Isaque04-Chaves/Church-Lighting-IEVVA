@@ -11,6 +11,12 @@ def extract(project):
     widgets={int(w.get('ID')):w for w in tree.xpath('//q:VirtualConsole//*[@ID and @Caption]',namespaces=ns)}
     memories={str(i):dict(widgets[i].find('q:Level',ns).attrib) for i in range(800,864)}
     router=tree.xpath('//q:Engine/q:Function[@ID="643"]',namespaces=ns)[0]
+    # Only authorized optics clauses can be normalized; position code stays protected.
+    optics=json.loads((BASE/'calibracao/extensao-optica-2026-10-24.json').read_text())
+    replacements={x['depois']:x['antes'] for x in optics['comandos_roteador']}
+    for command in router.findall('q:Command',ns):
+        decoded=unquote(command.text or '')
+        if decoded in replacements:command.text=quote(replacements[decoded],safe='')
     # Authorized intensity-only change: normalize before the ten-scene extension.
     fade=json.loads((BASE/'calibracao/extensao-fade-moves-800ms.json').read_text())
     if digest(E.tostring(router,method='c14n'))==fade['roteador_sha256']:

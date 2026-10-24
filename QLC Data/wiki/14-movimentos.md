@@ -12,21 +12,25 @@ Configure cada destino em **MOVIMENTO AVANÇADO → POSICOES** (na web, **EDITAR
 
 **LUZ CONTINUA / PISCA LENTO / MEDIO / RAPIDO** controlam o estrobo dos quatro MOVEs juntos, sem mudar posição, brilho ou combinação. **PADRÃO** desta aba zera estrobo e funções ópticas dos MOVEs, mantendo posição e brilho; não altera os demais aparelhos.
 
-| Combinação | Resultado solicitado ao equipamento |
+## Cores independentes
+
+Os quatro botões de cor aplicam CH8 aos quatro MOVEs, sem alterar posição, brilho ou efeitos: **Branco0, Azul55, Âmbar110 e Vermelho20**. São valores confirmados pelo operador.
+
+| Combinação | Comandos |
 | --- | --- |
-| COR + GOBO | Posições fixas de cor e desenho |
-| COR + PRISMA | Cor e prisma fixo |
-| GOBO + PRISMA | Desenho e prisma fixo, preservando a cor |
-| PRISMA GIRANDO | Desenho e prisma em rotação, preservando a cor |
-| UNIFORME | Homogeneização do feixe, preservando a cor |
-| UNIFORME + PRISMA | Desenho, prisma em giro e homogeneização, preservando a cor |
+| GOBO FIXO | CH9=16; prisma e uniforme desligados |
+| PRISMA FIXO | CH10=64; gobo e uniforme desligados |
+| GOBO EM GIRO | CH9=160; prisma e uniforme desligados |
+| GOBO + PRISMA | CH9=48, CH10=180 |
+| UNIFORME | CH12=64, gobo/prisma desligados |
+| UNIFORME + PRISMA | CH9=64, CH10=200, CH12=96 |
 
-Somente **COR + GOBO** e **COR + PRISMA** mudam a cor. As outras quatro preservam a posição atual da roda de cores de cada MOVE e não ativam o efeito colorido.
+Todas as combinações preservam **CH8/cor**, posição, brilho, velocidade e pisca. Automático/Som fica desligado. Ao usar gobo ou prisma, o foco **CH11 é127**, inclusive ao ativar esses canais pelas barras manuais. UNIFORME sozinho não altera foco. Nenhum botão aciona reset.
 
-Todas as combinações mantêm **Automático/Som desligado** e preservam Pan/Tilt, brilho, foco e velocidade. Não comandam reset. Elas podem ser mescladas com os botões de pisca. As cores e os desenhos reais precisam ser conferidos no local: ainda não foi fornecida a tabela que associa cada posição das rodas à sua aparência.
+**PADRÃO** limpa estrobo, gobo, prisma, uniforme e automático, preservando a cor selecionada, posição, brilho, velocidade e foco.
 
 Os canais com barras em **MOVIMENTO AVANÇADO → EFEITOS** estão marcados **MANUAL**. O número mostra o último ajuste dessa barra; movê-la assume o canal correspondente. Para voltar à combinação, pressione novamente seu botão em MOVIMENTOS.
 
-**Padrão:** volta ao estrobo desligado/luz contínua e zera roda de cores, gobos, prisma, uniforme e automático/som (CH7/8/9/10/12/13). Preserva as posições, o brilho, o foco e a velocidade de movimento; não aciona reset do aparelho.
+**Padrão:** volta ao estrobo desligado/luz contínua e zera gobos, prisma, uniforme e automático/som (CH7/9/10/12/13), preservando a roda de cores. Preserva as posições, o brilho, o foco e a velocidade de movimento; não aciona reset do aparelho.
 
 **Pisca no 3D:** atualize também o perfil BEAM 14CH fornecido e reabra o QLC+. O CH7 agora identifica luz contínua e estrobo para o simulador. No Monitor DMX, os quatro botões devem enviar 0, 25, 90 e 180 aos endereços 207, 227, 247 e 267. A frequência e a aparência reais precisam ser conferidas nos aparelhos; o 3D é uma aproximação.

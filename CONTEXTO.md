@@ -1,3 +1,10 @@
+## Cenas em intensidade máxima e óptica dos MOVEs —24/10/2026
+
+- Base recebida da main0cb6382 preservada:80 memórias/transformações, fixtures, perfis físicos e USB. Verificador históricoe7c9add já falhava em memórias e entrada/saída antes de editar. Não se substituiu checkpoint: referência separada de software0cb6382 e extensão estritamente óptica permitem conferir preservação sem alegar calibração física atualizada.
+- Fontes COB/estrobo não apagadas normalizadas ao pico255, preservando proporção quente/frio ou RGBW. Apagar, ritmos, fades e faders manuais preservados; reduções manuais e BLACKOUT continuam prevalecendo.
+- Combinações renovadas: Gobo Fixo, Prisma Fixo, Gobo em Giro, Gobo+Prisma, Uniforme e Uniforme+Prisma. Todas preservam cor e pisca; automático continua zero. FocoCH11=127 ao ativar gobo/prisma, inclusive manualmente.
+- Paleta conjunta CH8: Branco0, Azul55, Âmbar110, Vermelho20, fornecidos pelo operador. Padrão preserva cor. Comandos30–33 via escritor único643, sem alterar perfil/patch nem posições. Primeira etapa autorizada para commit/push; grupos virão numa etapa separada sem commit.
+
 ## Abas no tablet e fade fixo dos MOVEs — 17/10/2026
 
 - Pedido corrigido pelo operador: ACENDER/APAGAR MOVEs usam fade fixo de0,8s, independente da opção escolhida em CULTO. Apenas o comando20/21 do roteador643 passa800ms ao fader nativo Engine.setFixture; abertura apagada, brilho manual, posição e demais canais preservados. Não há temporizador no navegador nem mudança nas cenas de CULTO.
