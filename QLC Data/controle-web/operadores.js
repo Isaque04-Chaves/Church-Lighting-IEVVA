@@ -198,11 +198,11 @@ function operatorReflow(vcData) {
     } else if (page.caption === 'MOVIMENTOS') {
       for (const [title,ids,classes] of [
         ['Comandos dos quatro MOVEs',[258,259],'operator-move-actions'],
-        ['Brilho dos quatro MOVEs',[503],'operator-move-brightness'],
         ['Cenas de posição',[900,901,902,903,904,905,906,907,908,909],'operator-scene-window operator-move-scene-buttons'],
         ['Cores dos quatro MOVEs',[2160,2161,2162,2163],'operator-move-strobes'],
         ['Pisca dos quatro MOVEs',[2130,2131,2132,2133],'operator-move-strobes'],
-        ['Combinações ópticas',[2120,2121,2122,2123,2124,2125],'operator-move-combinations']
+        ['Combinações ópticas',[2120,2121,2122,2123,2124,2125],'operator-move-combinations'],
+        ['Brilho dos quatro MOVEs',[503],'operator-move-brightness']
       ]) {
         const titleEl=document.createElement('h2');titleEl.textContent=title;pageEl.appendChild(titleEl);
         const grid=operatorContainer(pageEl,classes,title);

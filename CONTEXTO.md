@@ -1,3 +1,7 @@
+## Brilho dos MOVEs no final da web —04/11/2026
+
+- Apenas na apresentação web, seção BRILHO DOS QUATRO MOVEs (slider503) movida para depois das combinações ópticas, ao final de MOVIMENTOS. Vinculação e comportamento preservados; projeto/console desktop não alterados. Cache do operadores.js atualizado para20261104-brilho-final.
+
 - Validação04/11: cinco sincronizações de abas, saída dos32 aparelhos de luz e redução manual posterior; nove cenas com COBneutro e ACENDER/APAGAR nas duas abas aprovados no motor5.2.2 em cópia somente Loopback. Nove layouts Chromium, auditoria/XSD de oito perfis e preservação de80 memórias aprovados. Sem aparelhos físicos. Prints, manual e pacotes atualizados.
 
 ## Intensidade máxima e COBs neutros —04/11/2026
