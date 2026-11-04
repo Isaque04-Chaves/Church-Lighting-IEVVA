@@ -45,7 +45,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
-**Ritmos:** não use até a liberação do responsável. **Focos:** oito destinos calibrados preservados; Centralizar os Quatro e Fundo da Igreja aguardam calibração. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
+**Ritmos:** não use até a liberação do responsável. **Focos:** dez destinos validados fisicamente pelo operador, incluindo Centralizar os Quatro e Fundo da Igreja. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
 
 Os valores mostrados nos prints são exemplos, não níveis recomendados para o culto. Os prints foram capturados no QLC+ nativo, em uma cópia sem saída para os aparelhos.
 
@@ -61,6 +61,6 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 
 [MOVEs: sincronização e edição dos oito focos](wiki/focos-moves.md). Atualize também [o perfil interno dos pads](IEVV---perfil-local-PAD-VIRTUAL-PAN-TILT.qxf), mantendo os QXFs fornecidos junto do projeto.
 
-[Calibração física protegida dos MOVEs — checkpoint e tabela](calibracao/2026-10-17-e7c9add/README.md).
+[Calibração atual dos dez focos — checkpoint e tabela](calibracao/2026-11-04-bcb3326/README.md). Referências anteriores preservadas.
 
 **Intensidade máxima:** em CULTO, INTENSIDADE/TODOS100% eleva as barras de brilho, inclusive das outras abas. Libera BLACKOUT e para ritmos de intensidade; preserva cores e posições. Cores apagadas continuam apagadas. Não altera fumaça nem ajustes de efeito. BRILHO/4MOVEs fica em MOVIMENTOS. Cenas de culto/formatura usam COBs neutros; QUENTE/FRIO manuais continuam disponíveis.

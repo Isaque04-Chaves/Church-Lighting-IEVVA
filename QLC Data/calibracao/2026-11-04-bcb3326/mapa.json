@@ -1,0 +1,1774 @@
+{
+  "source_commit": "bcb3326",
+  "source_project_sha256": "029d86d3f7fcc433c6b1bea0c540aea5fa31290a1c274a43b468f963003c0b47",
+  "confirmacao_fisica": "dez cenas validadas fisicamente pelo operador",
+  "origem": "Cópia exata da main recebida; valores salvos, sem recalibração ou medição física pelo agente.",
+  "backup_sha256": "a13316a839d125d0c03e487ca924ae9542944f714ca9df8b1c9ccc7edb727a8a",
+  "arquivos_sha256": {
+    "infraestrutura-iluminacao-igreja-univ1.qxw": "029d86d3f7fcc433c6b1bea0c540aea5fa31290a1c274a43b468f963003c0b47",
+    "IEVV---perfil-local-CONTROLE-INTERNO-JOYSTICKS-E-CENAS.qxf": "d6351db0c496c6824ff403d512c7ee96d05c347723d1864ffe9dbe3e1181b307",
+    "IEVV---perfil-local-COB-400W---oficial-8CH.qxf": "4c5e04ac67ef95bcb9e79b070761305f2baf64acbc7b9b0c945ffa13bdf2afb5",
+    "IEVV---perfil-local-STROBO---oficial-10CH.qxf": "2c7cb57a397da1f7ae17b83eb7bcb329c21d1d50aef29882076d670cd62452f9",
+    "IEVV---perfil-local-FOG-HAZER---canais-corrigidos.qxf": "a179d1345ea04c97f7e3e451c99d396d11dbfcf207ba95f021f39a12aec549df",
+    "SOG-SOG-1864F-1---oficial-10CH.qxf": "1084c782c3d62a7c9fdd4556aa706e6e645ee8813b2f6373c98b0cf32229df86",
+    "IEVV---perfil-local-BEAM-230W---oficial-14CH.qxf": "e27fecf47a025eec6315477561baee1b80ed27f966ce2aba6e4299a868dec943",
+    "IEVV---perfil-local-PAD-VIRTUAL-PAN-TILT.qxf": "8722c60b45f75cb64aba6aeda123a9297866735ecf6c2685d1da95e2660d1d15",
+    "IEVV---perfil-local-SINCRONIA-INTENSIDADES-IEVVA.qxf": "b13451fa68e79a8208f03338b64854e0c1b1e477946e88e348204c8d6211776e"
+  },
+  "protegido": {
+    "limites": {
+      "2004": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "90"
+      },
+      "2005": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2006": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "14"
+      },
+      "2007": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "1"
+      },
+      "2008": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "80"
+      },
+      "2009": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2010": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "180"
+      },
+      "2011": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2012": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "90"
+      },
+      "2013": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2014": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "14"
+      },
+      "2015": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "1"
+      },
+      "2016": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "80"
+      },
+      "2017": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2018": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "180"
+      },
+      "2019": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2020": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "90"
+      },
+      "2021": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2022": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "14"
+      },
+      "2023": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "1"
+      },
+      "2024": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "80"
+      },
+      "2025": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2026": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "180"
+      },
+      "2027": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2028": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "90"
+      },
+      "2029": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2030": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "14"
+      },
+      "2031": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "1"
+      },
+      "2032": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "80"
+      },
+      "2033": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2034": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "180"
+      },
+      "2035": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      },
+      "2036": {
+        "LowLimit": "0",
+        "HighLimit": "255",
+        "Value": "0"
+      }
+    },
+    "vinculos_memorias": {
+      "800": [
+        {
+          "Fixture": "38",
+          "canal": "47"
+        }
+      ],
+      "801": [
+        {
+          "Fixture": "38",
+          "canal": "48"
+        }
+      ],
+      "802": [
+        {
+          "Fixture": "38",
+          "canal": "49"
+        }
+      ],
+      "803": [
+        {
+          "Fixture": "38",
+          "canal": "50"
+        }
+      ],
+      "804": [
+        {
+          "Fixture": "38",
+          "canal": "51"
+        }
+      ],
+      "805": [
+        {
+          "Fixture": "38",
+          "canal": "52"
+        }
+      ],
+      "806": [
+        {
+          "Fixture": "38",
+          "canal": "53"
+        }
+      ],
+      "807": [
+        {
+          "Fixture": "38",
+          "canal": "54"
+        }
+      ],
+      "808": [
+        {
+          "Fixture": "38",
+          "canal": "55"
+        }
+      ],
+      "809": [
+        {
+          "Fixture": "38",
+          "canal": "56"
+        }
+      ],
+      "810": [
+        {
+          "Fixture": "38",
+          "canal": "57"
+        }
+      ],
+      "811": [
+        {
+          "Fixture": "38",
+          "canal": "58"
+        }
+      ],
+      "812": [
+        {
+          "Fixture": "38",
+          "canal": "59"
+        }
+      ],
+      "813": [
+        {
+          "Fixture": "38",
+          "canal": "60"
+        }
+      ],
+      "814": [
+        {
+          "Fixture": "38",
+          "canal": "61"
+        }
+      ],
+      "815": [
+        {
+          "Fixture": "38",
+          "canal": "62"
+        }
+      ],
+      "816": [
+        {
+          "Fixture": "38",
+          "canal": "63"
+        }
+      ],
+      "817": [
+        {
+          "Fixture": "38",
+          "canal": "64"
+        }
+      ],
+      "818": [
+        {
+          "Fixture": "38",
+          "canal": "65"
+        }
+      ],
+      "819": [
+        {
+          "Fixture": "38",
+          "canal": "66"
+        }
+      ],
+      "820": [
+        {
+          "Fixture": "38",
+          "canal": "67"
+        }
+      ],
+      "821": [
+        {
+          "Fixture": "38",
+          "canal": "68"
+        }
+      ],
+      "822": [
+        {
+          "Fixture": "38",
+          "canal": "69"
+        }
+      ],
+      "823": [
+        {
+          "Fixture": "38",
+          "canal": "70"
+        }
+      ],
+      "824": [
+        {
+          "Fixture": "38",
+          "canal": "71"
+        }
+      ],
+      "825": [
+        {
+          "Fixture": "38",
+          "canal": "72"
+        }
+      ],
+      "826": [
+        {
+          "Fixture": "38",
+          "canal": "73"
+        }
+      ],
+      "827": [
+        {
+          "Fixture": "38",
+          "canal": "74"
+        }
+      ],
+      "828": [
+        {
+          "Fixture": "38",
+          "canal": "75"
+        }
+      ],
+      "829": [
+        {
+          "Fixture": "38",
+          "canal": "76"
+        }
+      ],
+      "830": [
+        {
+          "Fixture": "38",
+          "canal": "77"
+        }
+      ],
+      "831": [
+        {
+          "Fixture": "38",
+          "canal": "78"
+        }
+      ],
+      "832": [
+        {
+          "Fixture": "38",
+          "canal": "79"
+        }
+      ],
+      "833": [
+        {
+          "Fixture": "38",
+          "canal": "80"
+        }
+      ],
+      "834": [
+        {
+          "Fixture": "38",
+          "canal": "81"
+        }
+      ],
+      "835": [
+        {
+          "Fixture": "38",
+          "canal": "82"
+        }
+      ],
+      "836": [
+        {
+          "Fixture": "38",
+          "canal": "83"
+        }
+      ],
+      "837": [
+        {
+          "Fixture": "38",
+          "canal": "84"
+        }
+      ],
+      "838": [
+        {
+          "Fixture": "38",
+          "canal": "85"
+        }
+      ],
+      "839": [
+        {
+          "Fixture": "38",
+          "canal": "86"
+        }
+      ],
+      "840": [
+        {
+          "Fixture": "38",
+          "canal": "87"
+        }
+      ],
+      "841": [
+        {
+          "Fixture": "38",
+          "canal": "88"
+        }
+      ],
+      "842": [
+        {
+          "Fixture": "38",
+          "canal": "89"
+        }
+      ],
+      "843": [
+        {
+          "Fixture": "38",
+          "canal": "90"
+        }
+      ],
+      "844": [
+        {
+          "Fixture": "38",
+          "canal": "91"
+        }
+      ],
+      "845": [
+        {
+          "Fixture": "38",
+          "canal": "92"
+        }
+      ],
+      "846": [
+        {
+          "Fixture": "38",
+          "canal": "93"
+        }
+      ],
+      "847": [
+        {
+          "Fixture": "38",
+          "canal": "94"
+        }
+      ],
+      "848": [
+        {
+          "Fixture": "38",
+          "canal": "95"
+        }
+      ],
+      "849": [
+        {
+          "Fixture": "38",
+          "canal": "96"
+        }
+      ],
+      "850": [
+        {
+          "Fixture": "38",
+          "canal": "97"
+        }
+      ],
+      "851": [
+        {
+          "Fixture": "38",
+          "canal": "98"
+        }
+      ],
+      "852": [
+        {
+          "Fixture": "38",
+          "canal": "99"
+        }
+      ],
+      "853": [
+        {
+          "Fixture": "38",
+          "canal": "100"
+        }
+      ],
+      "854": [
+        {
+          "Fixture": "38",
+          "canal": "101"
+        }
+      ],
+      "855": [
+        {
+          "Fixture": "38",
+          "canal": "102"
+        }
+      ],
+      "856": [
+        {
+          "Fixture": "38",
+          "canal": "103"
+        }
+      ],
+      "857": [
+        {
+          "Fixture": "38",
+          "canal": "104"
+        }
+      ],
+      "858": [
+        {
+          "Fixture": "38",
+          "canal": "105"
+        }
+      ],
+      "859": [
+        {
+          "Fixture": "38",
+          "canal": "106"
+        }
+      ],
+      "860": [
+        {
+          "Fixture": "38",
+          "canal": "107"
+        }
+      ],
+      "861": [
+        {
+          "Fixture": "38",
+          "canal": "108"
+        }
+      ],
+      "862": [
+        {
+          "Fixture": "38",
+          "canal": "109"
+        }
+      ],
+      "863": [
+        {
+          "Fixture": "38",
+          "canal": "110"
+        }
+      ],
+      "864": [
+        {
+          "Fixture": "38",
+          "canal": "146"
+        }
+      ],
+      "865": [
+        {
+          "Fixture": "38",
+          "canal": "147"
+        }
+      ],
+      "866": [
+        {
+          "Fixture": "38",
+          "canal": "148"
+        }
+      ],
+      "867": [
+        {
+          "Fixture": "38",
+          "canal": "149"
+        }
+      ],
+      "868": [
+        {
+          "Fixture": "38",
+          "canal": "150"
+        }
+      ],
+      "869": [
+        {
+          "Fixture": "38",
+          "canal": "151"
+        }
+      ],
+      "870": [
+        {
+          "Fixture": "38",
+          "canal": "152"
+        }
+      ],
+      "871": [
+        {
+          "Fixture": "38",
+          "canal": "153"
+        }
+      ],
+      "872": [
+        {
+          "Fixture": "38",
+          "canal": "154"
+        }
+      ],
+      "873": [
+        {
+          "Fixture": "38",
+          "canal": "155"
+        }
+      ],
+      "874": [
+        {
+          "Fixture": "38",
+          "canal": "156"
+        }
+      ],
+      "875": [
+        {
+          "Fixture": "38",
+          "canal": "157"
+        }
+      ],
+      "876": [
+        {
+          "Fixture": "38",
+          "canal": "158"
+        }
+      ],
+      "877": [
+        {
+          "Fixture": "38",
+          "canal": "159"
+        }
+      ],
+      "878": [
+        {
+          "Fixture": "38",
+          "canal": "160"
+        }
+      ],
+      "879": [
+        {
+          "Fixture": "38",
+          "canal": "161"
+        }
+      ]
+    },
+    "chamadas_focos": {
+      "855": "d7ba56717b29d4ef4e5128f890e578565e06027c6d43a90ca92a7e38a455e1cd",
+      "856": "370deb90389576bcff7251cf2aa6bad450471e6fcfebffaf322671a02a2eb797",
+      "857": "2f511fb2ac0ebb5ab0e626b6d52c4e51c96a32c3f71bea91acc77c7f97331878",
+      "858": "8750cf3e5278739f86e25ef4858c68355c0cf93f6a3f29b974e253783a22abef",
+      "859": "857f6e26350c85961be25f190d42f3f9cdeb9529bc9345f2e9f1e438a5178b22",
+      "860": "a67bcfd2d90ac0c51b6ffb57a031c33555201f1e1265d644be1fcdb03a405f6d",
+      "861": "820e32d67072ccb214ac2037519312b43a5a97f6550a2798341082662d51c740",
+      "862": "f04834abe51fee4c1e881593e780b5ad0747ffc621189a099a2962b28e10cbda",
+      "874": "0f6a2f104350e379418eebef270aa8717c77fa4515a1799d5af137c3de7c1509",
+      "875": "b77b90c549a3357c606d458bcf27da8af08c217f1a0bb5a600377e71e12954df"
+    },
+    "memorias": {
+      "800": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "81"
+      },
+      "801": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "30"
+      },
+      "802": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "80"
+      },
+      "803": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "36"
+      },
+      "804": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "20"
+      },
+      "805": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "33"
+      },
+      "806": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "14"
+      },
+      "807": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "35"
+      },
+      "808": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "809": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "20"
+      },
+      "810": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "59"
+      },
+      "811": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "16"
+      },
+      "812": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "47"
+      },
+      "813": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "18"
+      },
+      "814": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "815": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "19"
+      },
+      "816": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "86"
+      },
+      "817": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "67"
+      },
+      "818": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "86"
+      },
+      "819": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "61"
+      },
+      "820": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "48"
+      },
+      "821": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "83"
+      },
+      "822": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "61"
+      },
+      "823": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "88"
+      },
+      "824": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "75"
+      },
+      "825": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "26"
+      },
+      "826": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "67"
+      },
+      "827": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "32"
+      },
+      "828": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "31"
+      },
+      "829": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "30"
+      },
+      "830": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "21"
+      },
+      "831": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "30"
+      },
+      "832": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "69"
+      },
+      "833": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "7"
+      },
+      "834": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "80"
+      },
+      "835": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "7"
+      },
+      "836": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "15"
+      },
+      "837": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "13"
+      },
+      "838": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "24"
+      },
+      "839": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "11"
+      },
+      "840": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "34"
+      },
+      "841": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "13"
+      },
+      "842": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "42"
+      },
+      "843": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "8"
+      },
+      "844": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "58"
+      },
+      "845": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "9"
+      },
+      "846": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "61"
+      },
+      "847": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "15"
+      },
+      "848": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "849": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "0"
+      },
+      "850": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "58"
+      },
+      "851": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "0"
+      },
+      "852": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "45"
+      },
+      "853": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "0"
+      },
+      "854": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "855": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "0"
+      },
+      "856": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "51"
+      },
+      "857": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "34"
+      },
+      "858": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "59"
+      },
+      "859": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "30"
+      },
+      "860": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "47"
+      },
+      "861": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "31"
+      },
+      "862": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "52"
+      },
+      "863": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "35"
+      },
+      "864": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "865": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "100"
+      },
+      "866": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "867": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "100"
+      },
+      "868": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "869": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "100"
+      },
+      "870": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "871": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "100"
+      },
+      "872": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "49"
+      },
+      "873": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "7"
+      },
+      "874": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "53"
+      },
+      "875": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "6"
+      },
+      "876": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "47"
+      },
+      "877": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "9"
+      },
+      "878": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "48"
+      },
+      "879": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "10"
+      }
+    },
+    "roteador_sha256": "54ff178a54c55d1acb4fc2f980f2bc4222be3d7e75e25daff0106810152580b8",
+    "fixtures_sha256": "59250fb87becaab05be7dc371bd4bfe4908184a7cb8d1fe6620e6700162967f5",
+    "saidas_sha256": "6a18edfaf90e063e9d2afae3b70dd13973b51130f32fad71d78bf08ed04beaa1",
+    "perfis_sha256": {
+      "controle-joysticks.qxf": "d6351db0c496c6824ff403d512c7ee96d05c347723d1864ffe9dbe3e1181b307",
+      "orcamento-cob.qxf": "4c5e04ac67ef95bcb9e79b070761305f2baf64acbc7b9b0c945ffa13bdf2afb5",
+      "orcamento-estrobo.qxf": "2c7cb57a397da1f7ae17b83eb7bcb329c21d1d50aef29882076d670cd62452f9",
+      "orcamento-fumaca.qxf": "a179d1345ea04c97f7e3e451c99d396d11dbfcf207ba95f021f39a12aec549df",
+      "orcamento-led.qxf": "1084c782c3d62a7c9fdd4556aa706e6e645ee8813b2f6373c98b0cf32229df86",
+      "orcamento-move.qxf": "e27fecf47a025eec6315477561baee1b80ed27f966ce2aba6e4299a868dec943",
+      "pad-virtual-pan-tilt.qxf": "8722c60b45f75cb64aba6aeda123a9297866735ecf6c2685d1da95e2660d1d15",
+      "sincronia-intensidades.qxf": "b13451fa68e79a8208f03338b64854e0c1b1e477946e88e348204c8d6211776e"
+    }
+  },
+  "focos": [
+    {
+      "indice": 0,
+      "nome": "MINISTRO",
+      "moves": [
+        {
+          "move": 1,
+          "pan_percent": 81,
+          "tilt_percent": 30,
+          "destino_dmx_16bit": [
+            37171,
+            12800
+          ],
+          "ch1_a_ch4": [
+            145,
+            51,
+            50,
+            0
+          ]
+        },
+        {
+          "move": 2,
+          "pan_percent": 80,
+          "tilt_percent": 36,
+          "destino_dmx_16bit": [
+            37376,
+            14490
+          ],
+          "ch1_a_ch4": [
+            146,
+            0,
+            56,
+            154
+          ]
+        },
+        {
+          "move": 3,
+          "pan_percent": 20,
+          "tilt_percent": 33,
+          "destino_dmx_16bit": [
+            49664,
+            13645
+          ],
+          "ch1_a_ch4": [
+            194,
+            0,
+            53,
+            77
+          ]
+        },
+        {
+          "move": 4,
+          "pan_percent": 14,
+          "tilt_percent": 35,
+          "destino_dmx_16bit": [
+            50893,
+            14208
+          ],
+          "ch1_a_ch4": [
+            198,
+            205,
+            55,
+            128
+          ]
+        }
+      ],
+      "confirmacao_fisica": "validada pelo operador"
+    },
+    {
+      "indice": 1,
+      "nome": "IGREJA",
+      "moves": [
+        {
+          "move": 1,
+          "pan_percent": 50,
+          "tilt_percent": 20,
+          "destino_dmx_16bit": [
+            43520,
+            9984
+          ],
+          "ch1_a_ch4": [
+            170,
+            0,
+            39,
+            0
+          ]
+        },
+        {
+          "move": 2,
+          "pan_percent": 59,
+          "tilt_percent": 16,
+          "destino_dmx_16bit": [
+            41677,
+            8858
+          ],
+          "ch1_a_ch4": [
+            162,
+            205,
+            34,
+            154
+          ]
+        },
+        {
+          "move": 3,
+          "pan_percent": 47,
+          "tilt_percent": 18,
+          "destino_dmx_16bit": [
+            44134,
+            9421
+          ],
+          "ch1_a_ch4": [
+            172,
+            102,
+            36,
+            205
+          ]
+        },
+        {
+          "move": 4,
+          "pan_percent": 50,
+          "tilt_percent": 19,
+          "destino_dmx_16bit": [
+            43520,
+            9702
+          ],
+          "ch1_a_ch4": [
+            170,
+            0,
+            37,
+            230
+          ]
+        }
+      ],
+      "confirmacao_fisica": "validada pelo operador"
+    },
+    {
+      "indice": 2,
+      "nome": "MUSICOS",
+      "moves": [
+        {
+          "move": 1,
+          "pan_percent": 86,
+          "tilt_percent": 67,
+          "destino_dmx_16bit": [
+            36147,
+            23219
+          ],
+          "ch1_a_ch4": [
+            141,
+            51,
+            90,
+            179
+          ]
+        },
+        {
+          "move": 2,
+          "pan_percent": 86,
+          "tilt_percent": 61,
+          "destino_dmx_16bit": [
+            36147,
+            21530
+          ],
+          "ch1_a_ch4": [
+            141,
+            51,
+            84,
+            26
+          ]
+        },
+        {
+          "move": 3,
+          "pan_percent": 48,
+          "tilt_percent": 83,
+          "destino_dmx_16bit": [
+            43930,
+            27725
+          ],
+          "ch1_a_ch4": [
+            171,
+            154,
+            108,
+            77
+          ]
+        },
+        {
+          "move": 4,
+          "pan_percent": 61,
+          "tilt_percent": 88,
+          "destino_dmx_16bit": [
+            41267,
+            29133
+          ],
+          "ch1_a_ch4": [
+            161,
+            51,
+            113,
+            205
+          ]
+        }
+      ],
+      "confirmacao_fisica": "validada pelo operador"
+    },
+    {
+      "indice": 3,
+      "nome": "PULPITO",
+      "moves": [
+        {
+          "move": 1,
+          "pan_percent": 75,
+          "tilt_percent": 26,
+          "destino_dmx_16bit": [
+            38400,
+            11674
+          ],
+          "ch1_a_ch4": [
+            150,
+            0,
+            45,
+            154
+          ]
+        },
+        {
+          "move": 2,
+          "pan_percent": 67,
+          "tilt_percent": 32,
+          "destino_dmx_16bit": [
+            40038,
+            13363
+          ],
+          "ch1_a_ch4": [
+            156,
+            102,
+            52,
+            51
+          ]
+        },
+        {
+          "move": 3,
+          "pan_percent": 31,
+          "tilt_percent": 30,
+          "destino_dmx_16bit": [
+            47411,
+            12800
+          ],
+          "ch1_a_ch4": [
+            185,
+            51,
+            50,
+            0
+          ]
+        },
+        {
+          "move": 4,
+          "pan_percent": 21,
+          "tilt_percent": 30,
+          "destino_dmx_16bit": [
+            49459,
+            12800
+          ],
+          "ch1_a_ch4": [
+            193,
+            51,
+            50,
+            0
+          ]
+        }
+      ],
+      "confirmacao_fisica": "validada pelo operador"
+    },
+    {
+      "indice": 4,
+      "nome": "LATERAIS CRUZADAS",
+      "moves": [
+        {
+          "move": 1,
+          "pan_percent": 69,
+          "tilt_percent": 7,
+          "destino_dmx_16bit": [
+            39629,
+            6323
+          ],
+          "ch1_a_ch4": [
+            154,
+            205,
+            24,
+            179
+          ]
+        },
+        {
+          "move": 2,
+          "pan_percent": 80,
+          "tilt_percent": 7,
+          "destino_dmx_16bit": [
+            37376,
+            6323
+          ],
+          "ch1_a_ch4": [
+            146,
+            0,
+            24,
+            179
+          ]
+        },
+        {
+          "move": 3,
+          "pan_percent": 15,
+          "tilt_percent": 13,
+          "destino_dmx_16bit": [
+            50688,
+            8013
+          ],
+          "ch1_a_ch4": [
+            198,
+            0,
+            31,
+            77
+          ]
+        },
+        {
+          "move": 4,
+          "pan_percent": 24,
+          "tilt_percent": 11,
+          "destino_dmx_16bit": [
+            48845,
+            7450
+          ],
+          "ch1_a_ch4": [
+            190,
+            205,
+            29,
+            26
+          ]
+        }
+      ],
+      "confirmacao_fisica": "validada pelo operador"
+    },
+    {
+      "indice": 5,
+      "nome": "LATERAIS",
+      "moves": [
+        {
+          "move": 1,
+          "pan_percent": 34,
+          "tilt_percent": 13,
+          "destino_dmx_16bit": [
+            46797,
+            8013
+          ],
+          "ch1_a_ch4": [
+            182,
+            205,
+            31,
+            77
+          ]
+        },
+        {
+          "move": 2,
+          "pan_percent": 42,
+          "tilt_percent": 8,
+          "destino_dmx_16bit": [
+            45158,
+            6605
+          ],
+          "ch1_a_ch4": [
+            176,
+            102,
+            25,
+            205
+          ]
+        },
+        {
+          "move": 3,
+          "pan_percent": 58,
+          "tilt_percent": 9,
+          "destino_dmx_16bit": [
+            41882,
+            6886
+          ],
+          "ch1_a_ch4": [
+            163,
+            154,
+            26,
+            230
+          ]
+        },
+        {
+          "move": 4,
+          "pan_percent": 61,
+          "tilt_percent": 15,
+          "destino_dmx_16bit": [
+            41267,
+            8576
+          ],
+          "ch1_a_ch4": [
+            161,
+            51,
+            33,
+            128
+          ]
+        }
+      ],
+      "confirmacao_fisica": "validada pelo operador"
+    },
+    {
+      "indice": 6,
+      "nome": "TETO",
+      "moves": [
+        {
+          "move": 1,
+          "pan_percent": 50,
+          "tilt_percent": 0,
+          "destino_dmx_16bit": [
+            43520,
+            4352
+          ],
+          "ch1_a_ch4": [
+            170,
+            0,
+            17,
+            0
+          ]
+        },
+        {
+          "move": 2,
+          "pan_percent": 58,
+          "tilt_percent": 0,
+          "destino_dmx_16bit": [
+            41882,
+            4352
+          ],
+          "ch1_a_ch4": [
+            163,
+            154,
+            17,
+            0
+          ]
+        },
+        {
+          "move": 3,
+          "pan_percent": 45,
+          "tilt_percent": 0,
+          "destino_dmx_16bit": [
+            44544,
+            4352
+          ],
+          "ch1_a_ch4": [
+            174,
+            0,
+            17,
+            0
+          ]
+        },
+        {
+          "move": 4,
+          "pan_percent": 50,
+          "tilt_percent": 0,
+          "destino_dmx_16bit": [
+            43520,
+            4352
+          ],
+          "ch1_a_ch4": [
+            170,
+            0,
+            17,
+            0
+          ]
+        }
+      ],
+      "confirmacao_fisica": "validada pelo operador"
+    },
+    {
+      "indice": 7,
+      "nome": "FRENTE DO ALTAR",
+      "moves": [
+        {
+          "move": 1,
+          "pan_percent": 51,
+          "tilt_percent": 34,
+          "destino_dmx_16bit": [
+            43315,
+            13926
+          ],
+          "ch1_a_ch4": [
+            169,
+            51,
+            54,
+            102
+          ]
+        },
+        {
+          "move": 2,
+          "pan_percent": 59,
+          "tilt_percent": 30,
+          "destino_dmx_16bit": [
+            41677,
+            12800
+          ],
+          "ch1_a_ch4": [
+            162,
+            205,
+            50,
+            0
+          ]
+        },
+        {
+          "move": 3,
+          "pan_percent": 47,
+          "tilt_percent": 31,
+          "destino_dmx_16bit": [
+            44134,
+            13082
+          ],
+          "ch1_a_ch4": [
+            172,
+            102,
+            51,
+            26
+          ]
+        },
+        {
+          "move": 4,
+          "pan_percent": 52,
+          "tilt_percent": 35,
+          "destino_dmx_16bit": [
+            43110,
+            14208
+          ],
+          "ch1_a_ch4": [
+            168,
+            102,
+            55,
+            128
+          ]
+        }
+      ],
+      "confirmacao_fisica": "validada pelo operador"
+    },
+    {
+      "indice": 8,
+      "nome": "CENTRALIZAR OS QUATRO",
+      "moves": [
+        {
+          "move": 1,
+          "pan_percent": 50,
+          "tilt_percent": 100,
+          "destino_dmx_16bit": [
+            43520,
+            32512
+          ],
+          "ch1_a_ch4": [
+            170,
+            0,
+            127,
+            0
+          ]
+        },
+        {
+          "move": 2,
+          "pan_percent": 50,
+          "tilt_percent": 100,
+          "destino_dmx_16bit": [
+            43520,
+            32512
+          ],
+          "ch1_a_ch4": [
+            170,
+            0,
+            127,
+            0
+          ]
+        },
+        {
+          "move": 3,
+          "pan_percent": 50,
+          "tilt_percent": 100,
+          "destino_dmx_16bit": [
+            43520,
+            32512
+          ],
+          "ch1_a_ch4": [
+            170,
+            0,
+            127,
+            0
+          ]
+        },
+        {
+          "move": 4,
+          "pan_percent": 50,
+          "tilt_percent": 100,
+          "destino_dmx_16bit": [
+            43520,
+            32512
+          ],
+          "ch1_a_ch4": [
+            170,
+            0,
+            127,
+            0
+          ]
+        }
+      ],
+      "confirmacao_fisica": "validada pelo operador"
+    },
+    {
+      "indice": 9,
+      "nome": "FUNDO DA IGREJA",
+      "moves": [
+        {
+          "move": 1,
+          "pan_percent": 49,
+          "tilt_percent": 7,
+          "destino_dmx_16bit": [
+            43725,
+            6323
+          ],
+          "ch1_a_ch4": [
+            170,
+            205,
+            24,
+            179
+          ]
+        },
+        {
+          "move": 2,
+          "pan_percent": 53,
+          "tilt_percent": 6,
+          "destino_dmx_16bit": [
+            42906,
+            6042
+          ],
+          "ch1_a_ch4": [
+            167,
+            154,
+            23,
+            154
+          ]
+        },
+        {
+          "move": 3,
+          "pan_percent": 47,
+          "tilt_percent": 9,
+          "destino_dmx_16bit": [
+            44134,
+            6886
+          ],
+          "ch1_a_ch4": [
+            172,
+            102,
+            26,
+            230
+          ]
+        },
+        {
+          "move": 4,
+          "pan_percent": 48,
+          "tilt_percent": 10,
+          "destino_dmx_16bit": [
+            43930,
+            7168
+          ],
+          "ch1_a_ch4": [
+            171,
+            154,
+            28,
+            0
+          ]
+        }
+      ],
+      "confirmacao_fisica": "validada pelo operador"
+    }
+  ],
+  "confirmacao_operador": {
+    "data_registro": "2026-11-04",
+    "fonte": "Confirmação explícita nesta conversa",
+    "declaracao": "As cenas dos moves estão validadas",
+    "escopo": "Dez cenas e80 coordenadas existentes; nenhuma alteração pelo agente"
+  }
+}

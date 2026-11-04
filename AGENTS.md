@@ -29,3 +29,7 @@ O fade fixo de0,8s em ACENDER/APAGAR MOVEs está delimitado em `QLC Data/calibra
 Referência recebida em24/10/2026: o checkpointe7c9add já divergia na main0cb6382 em memórias/saídas. Preserve a referência de software com `verificacao/verificar-preservacao-atual.py`; não a confunda com nova calibração física. A extensão óptica em `calibracao/extensao-optica-2026-10-24.json` normaliza somente os dois comandos ópticos alterados, mantendo o restante do roteador protegido.
 
 04/11/2026: a referência de software vigente é b3c3589; banco adicional39 exclusivamente interno faz a sincronização de intensidade. Verificador normaliza apenas esse banco e sua extensão de saída interna; os80 valores e transformações de posição continuam exatos; a extensão de sincronização de brilho normaliza somente os dois comandos autorizados em extensao-sync-brilho-2026-11-04.json. Slider503 fica em MOVIMENTOS.
+
+Checkpoint de software das dez cenas: `QLC Data/calibracao/2026-11-04-bcb3326/`. Execute `verificacao/verificar-checkpoint-atual.py` para proteger80 valores e roteador completo. Não chamar de checkpoint fisicamente validado sem confirmação do operador. Não sobrescrever referências anteriores.
+
+Confirmação do operador registrada em04/11/2026: as dez cenas do checkpoint2026-11-04-bcb3326 estão validadas fisicamente, incluindo cenas9 e10. Não alterar posições ao atualizar a interface; preservar a referência física anterior. O agente não fez ensaio físico.

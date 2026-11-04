@@ -530,3 +530,38 @@ body {font-optical-sizing:auto;font-weight:400;}
   #wsStatus { grid-column:1; grid-row:2; min-width:0; }
   .operator-safety-host { grid-column:2; grid-row:2; min-width:0; }
 }
+
+/* Operação por toque: leitura e alvos maiores, sem paginação adicional. */
+@media(max-width:1100px) {
+ .operator-page .vc-button,.operator-page .operator-scene .vc-button,
+ .operator-page[data-console="MOVIMENTOS"] .vc-button,
+ .operator-page .operator-fades .vc-button {font-size:12px !important;min-height:48px !important;height:auto !important;padding:10px 6px !important;white-space:normal;line-height:1.3;}
+ .operator-page .slider-value {font-size:16px !important;font-weight:600 !important;}
+ .operator-horizontal .slider-caption,.operator-page .operator-master .vc-label {font-size:12px !important;}
+ .operator-page[data-console="MOVIMENTOS"] h2 {font-size:14px;margin:16px 0 8px;}
+ .operator-rhythms summary {font-size:13px;min-height:44px;display:flex;align-items:center;}
+ .page-tab {font-size:10px !important;min-height:44px;padding:8px 4px;white-space:normal;line-height:1.25;}
+ .operator-safety .vc-button {font-size:12px !important;min-height:48px;}
+ .operator-scenes > .operator-scene {flex-basis:calc((100% - 8px)/2);}
+ .operator-page[data-console="MOVIMENTOS"] .operator-scene-window,
+ .operator-move-strobes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+ .operator-move-combinations > .vc-button {flex-basis:calc((100% - 8px)/2);}
+ .operator-move-combinations {gap:8px;}
+ .move-numbers label,.move-scene-editor label {font-size:12px;}
+ .move-numbers button,.move-scene-editor button,.operator-move-tabs button {font-size:12px;min-height:48px;}
+ .operator-move-brightness {border-top:2px solid #587ba5;padding-top:12px;margin-top:8px;}
+ .operator-move-brightness .vc-slider {min-height:180px;}
+}
+@media(min-width:600px) and (max-width:1100px) {
+ .operator-scenes > .operator-scene {flex-basis:calc((100% - 16px)/3);}
+ .operator-page[data-console="MOVIMENTOS"] .operator-scene-window,
+ .operator-move-strobes {grid-template-columns:repeat(3,minmax(0,1fr));}
+ .operator-move-combinations > .vc-button {flex-basis:calc((100% - 16px)/3);}
+}
+@media(max-width:1100px) {
+ #vcRoot .operator-page .vc-button {font-size:12px !important;min-height:48px !important;height:auto !important;line-height:1.3;white-space:normal;padding:10px 6px !important;}
+ #vcRoot .operator-page .slider-value {font-size:16px !important;}
+}
+@media(max-width:400px) {
+ #pagesBar .page-tab {padding:8px 1px !important;font-size:clamp(8.5px,2.5vw,10px) !important;}
+}

@@ -6,7 +6,7 @@
 
 Use **ACENDER MOVES / APAGAR MOVES** nesta aba, com fade fixo de **0,8s**, independente da seleção em CULTO; ajuste o brilho conjunto em **BRILHO / 4 MOVEs**, nesta aba; brilhos individuais ficam em **MOVIMENTO AVANÇADO**. Em MOVIMENTOS, escolha **Ministro, Igreja, Músicos, Púlpito, Laterais Cruzadas, Laterais, Teto, Frente do Altar, Centralizar os Quatro ou Fundo da Igreja**.
 
-As dez opções são cenas de posição editáveis. As oito primeiras preservam o mapa físico do commit e7c9add. **Centralizar os Quatro** e **Fundo da Igreja** aguardam calibração: iniciam provisoriamente em Pan50%/Tilt100% nos quatro aparelhos. Centralizar nesta aba aplica a cena configurada; o botão antigo no avançado continua o centro fixo dos joysticks.
+As dez opções são cenas de posição editáveis, validadas fisicamente pelo operador em confirmação registrada em04/11/2026, incluindo **Centralizar os Quatro** e **Fundo da Igreja**. Os valores atuais estão protegidos no [checkpoint das dez cenas](../calibracao/2026-11-04-bcb3326/README.md). Centralizar nesta aba aplica a cena configurada; o botão do avançado continua o centro fixo dos joysticks.
 
 Configure cada destino em **MOVIMENTO AVANÇADO → POSICOES** (na web, **EDITAR POSIÇÕES**), chame-o em MOVIMENTOS para testar e salve no QLC+ (Ctrl+S). Editar os valores não move os aparelhos. Chamar uma cena altera somente posição, preservando brilho e efeitos. As capturas antigas podem mostrar somente oito focos.
 

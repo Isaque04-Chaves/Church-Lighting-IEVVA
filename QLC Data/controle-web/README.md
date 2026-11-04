@@ -152,3 +152,7 @@ Os campos de Pan/Tilt mínimo e máximo e o botão APLICAR LIMITES foram removid
 ## Atualização04/11/2026
 
 INTENSIDADE/TODOS100% fica em CULTO e sincroniza as barras de brilho das demais abas, preservando posições e cores. BRILHO/4MOVEs agora está em MOVIMENTOS. Atualize QXW, o pacote completo de oito perfis e os arquivos web juntos; recursos web usam a versão20261104-intensidades. Fumaça e efeitos não são elevados.
+
+## Leitura e toque no celular
+
+Botões com texto maior e área mínima48px; porcentagens em16px. Cenas e efeitos usam duas colunas em telas estreitas e três nas mais largas, sem paginação adicional. Todas as ações continuam nas mesmas abas e o brilho conjunto dos MOVEs permanece ao final de MOVIMENTOS. Atualize operadores.css e operadores.html para carregar a versão20261104-toque.

@@ -135,3 +135,7 @@ Foram aprovados 28 layouts (cinco páginas em sete tamanhos), seis verificaçõe
 - [Como repetir as verificações](../verificacao/README.md).
 
 Após mudar widgets, perfis ou interface, mantenha projeto e apresentação na mesma revisão; repita as verificações aplicáveis e atualize as capturas. Não interprete imagens desta página como aprovação de saída USB/DMX ou dos aparelhos.
+
+## Revisão de toque e leitura —04/11/2026
+
+Botões com texto mínimo12px e área de48px; porcentagens em16px. Duas colunas para cenas/efeitos em telas estreitas e três nas mais largas. Controles juntos, sem nova paginação, e brilho dos MOVEs no final da tela. [Registro de verificação e capturas](evidencias/2026-11-04-mobile-checkpoint/README.md).

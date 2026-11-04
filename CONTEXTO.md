@@ -1,3 +1,15 @@
+## Validação física das dez cenas confirmada —04/11/2026
+
+- Operador confirmou expressamente: “As cenas dos moves estão validadas”. Registrada a validação física das dez cenas no checkpoint2026-11-04-bcb3326, incluindo Centralizar os Quatro e Fundo da Igreja.
+- Atualizados somente status, origem da confirmação e tabela.80 coordenadas, destinosDMX, hashes protegidos, QXW, perfis e ZIP de recuperação permanecem iguais. Nenhum ensaio físico foi realizado pelo agente. Referências anteriores preservadas.
+
+## Mobile e dez focos consolidados —04/11/2026
+
+- Mobile: tipografia mínima12px nos botões, porcentagens16px, alvos48px, cenas em duas colunas no celular em pé e três em telas mais largas. Mesmos controles juntos e com rolagem; brilho dos MOVEs mantido no final, sem nova paginação ou mudança de comandos.
+- Verificação concluída em30 layouts, com teste de integridade do backup e quatro mutações rejeitadas. QXW byte a byte preservado; sem aparelhos físicos. Evidências em wiki/evidencias/2026-11-04-mobile-checkpoint/.
+- Checkpoint de software2026-11-04-bcb3326 congela o QXW recebido, oito perfis,80 coordenadas e40 destinosDMX calculados. Backup ZIP/hash/tabela prontos para conferência. Nenhuma posição alterada; checkpoints anteriores preservados. Não se declara calibração física sem confirmação do operador, solicitada nesta tarefa.
+- Verificador atual compara memórias/roteador integral/fixtures/saídas/perfis; auditoria executa essa guarda além da comparação de software anterior. Checkpoint físicoe7c9add permanece histórico e inalterado.
+
 ## Brilho dos MOVEs no final da web —04/11/2026
 
 - Apenas na apresentação web, seção BRILHO DOS QUATRO MOVEs (slider503) movida para depois das combinações ópticas, ao final de MOVIMENTOS. Vinculação e comportamento preservados; projeto/console desktop não alterados. Cache do operadores.js atualizado para20261104-brilho-final.

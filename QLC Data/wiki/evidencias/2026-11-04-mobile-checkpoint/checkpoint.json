@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Alteração da memória800 rejeitada",
+    "Alteração da memória864 rejeitada",
+    "Alteração da memória879 rejeitada",
+    "Alteração do roteador rejeitada",
+    "ZIP e nove arquivos conferidos por SHA256"
+  ]
+}

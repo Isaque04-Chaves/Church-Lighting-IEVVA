@@ -187,6 +187,11 @@ def audit(schema=None):
     spec.loader.exec_module(calibration)
     calibration.verify(PROJECT)
     checks.append('Referência de softwareb3c3589:80 memórias, transformações, fixtures, saídas e perfis preservados; checkpoint físico histórico divergente na base recebida')
+    current_spec = importlib.util.spec_from_file_location('checkpoint_atual_ievva', BASE / 'verificacao/verificar-checkpoint-atual.py')
+    current_checkpoint = importlib.util.module_from_spec(current_spec)
+    current_spec.loader.exec_module(current_checkpoint)
+    current_result = current_checkpoint.verify(PROJECT)
+    checks.append('Checkpoint bcb3326:80 memórias e roteador integral preservados; ' + current_result['confirmacaoFisica'])
     return {'success': True, 'sourceSHA256': sha256(PROJECT.read_bytes()).hexdigest(),
             'physicalOutput': False, 'kind': 'static', 'functions': len(functions),
             'widgets': len(widgets), 'profiles': len(profiles), 'scripts': len(scripts), 'checks': checks}
