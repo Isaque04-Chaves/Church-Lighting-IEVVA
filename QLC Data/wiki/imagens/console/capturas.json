@@ -16,13 +16,13 @@
   "physicalOutput": false,
   "internalIO": "Somente Loopback no Universo 3, sem ligação física",
   "screens": {
-    "culto.png": "88876a4d512b1c825521574efca67a26d97f53e3c3eef22fceb5f0f37b403976",
+    "culto.png": "6fd2d6fec657b675d14f2ac8f95a6e1dbedc6acd3494c1c78547a26c1345252f",
     "movimento.png": "cc747e75439fd81b27c6c7a7eb61881ca6402833b700aedea61bdbc1031b3096",
     "outras-luzes.png": "63ac8ce8c7f49004c098c24140383f246598239e1a1baa24a25ac7133af0dd01",
     "par-led.png": "d5e5aa70b6bc619f3759666b592c813f9d15554be36182d95dfcf83eaf15d609",
     "movimento-avancado-posicoes.png": "34ed51b96cb0acf5f3490db33915a5c7947a9a973ccb7d8709074cdacde9c180",
-    "movimento-avancado-efeitos.png": "9cb8f2c4831ee4e8ca7836df0ea5f89ad99a354953158b73b6f463b445f5da91",
-    "movimentos.png": "fdd83831e1f9f8b2de3c022ad402a9881fd9c050c9e27d2046f5de11fb5110fe"
+    "movimento-avancado-efeitos.png": "f9b61634cdd46b85321fd495da9dae6a6e6515aaf3fa28b0fb4af983a9f76796",
+    "movimentos.png": "667c96296d89817914bbd9e7d6a55b8003d6945fb08de5e6b6bd19348a960684"
   },
   "image_processing": "captura direta da janela, sem redesenho/anotações",
   "at": "2026-10-15T01:52:56.719850+00:00",
@@ -45,20 +45,28 @@
       "functional_test": "evidencias/2026-10-24-optica/"
     },
     "movimento-avancado-efeitos.png": {
-      "at": "2026-10-24T20:57:25.336930+00:00",
-      "source_sha256": "849c5af2b9fffeac594ccb7c24c18750f4c12527865dc70793b9788957e8830b",
-      "test_copy_sha256": "37261b44b7cd2b0c21cdf19a37d05560bed103b18cc7c6188237263896ef8525",
-      "interface": "QLC+5.2.2 nativo, janela normal1680x1050",
+      "at": "2026-11-04T22:57:58.990382+00:00",
+      "source_sha256": "029d86d3f7fcc433c6b1bea0c540aea5fa31290a1c274a43b468f963003c0b47",
+      "test_copy_sha256": "cc55773274c73912a2ac652d16a3b50bcd0615634607a0a1fa74067b866447ba",
+      "interface": "QLC+5.2.2 nativo1680x1050",
       "physicalOutput": false,
-      "functional_test": "evidencias/2026-10-24-optica/"
+      "functional_test": "evidencias/2026-11-04-intensidades/"
     },
     "movimentos.png": {
-      "at": "2026-10-24T20:57:25.339301+00:00",
-      "source_sha256": "849c5af2b9fffeac594ccb7c24c18750f4c12527865dc70793b9788957e8830b",
-      "test_copy_sha256": "37261b44b7cd2b0c21cdf19a37d05560bed103b18cc7c6188237263896ef8525",
-      "interface": "QLC+5.2.2 nativo, janela normal1680x1050",
+      "at": "2026-11-04T22:57:58.987600+00:00",
+      "source_sha256": "029d86d3f7fcc433c6b1bea0c540aea5fa31290a1c274a43b468f963003c0b47",
+      "test_copy_sha256": "cc55773274c73912a2ac652d16a3b50bcd0615634607a0a1fa74067b866447ba",
+      "interface": "QLC+5.2.2 nativo1680x1050",
       "physicalOutput": false,
-      "functional_test": "evidencias/2026-10-24-optica/"
+      "functional_test": "evidencias/2026-11-04-intensidades/"
+    },
+    "culto.png": {
+      "at": "2026-11-04T22:57:58.983812+00:00",
+      "source_sha256": "029d86d3f7fcc433c6b1bea0c540aea5fa31290a1c274a43b468f963003c0b47",
+      "test_copy_sha256": "cc55773274c73912a2ac652d16a3b50bcd0615634607a0a1fa74067b866447ba",
+      "interface": "QLC+5.2.2 nativo1680x1050",
+      "physicalOutput": false,
+      "functional_test": "evidencias/2026-11-04-intensidades/"
     }
   },
   "provenance_note": "Campos globais referem-se ao lote inicial. screen_updates registra a origem das imagens atualizadas posteriormente; as demais não foram recapturadas."

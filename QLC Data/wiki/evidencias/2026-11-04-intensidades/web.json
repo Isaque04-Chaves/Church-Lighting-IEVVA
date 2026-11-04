@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "1680x1050 página0: controles corretos, sem corte horizontal",
+    "1680x1050 página3: controles corretos, sem corte horizontal",
+    "1680x1050 página4: controles corretos, sem corte horizontal",
+    "390x664 página0: controles corretos, sem corte horizontal",
+    "390x664 página3: controles corretos, sem corte horizontal",
+    "390x664 página4: controles corretos, sem corte horizontal",
+    "844x390 página0: controles corretos, sem corte horizontal",
+    "844x390 página3: controles corretos, sem corte horizontal",
+    "844x390 página4: controles corretos, sem corte horizontal"
+  ],
+  "errors": []
+}

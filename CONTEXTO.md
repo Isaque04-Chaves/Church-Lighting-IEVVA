@@ -1,3 +1,12 @@
+- Validação04/11: cinco sincronizações de abas, saída dos32 aparelhos de luz e redução manual posterior; nove cenas com COBneutro e ACENDER/APAGAR nas duas abas aprovados no motor5.2.2 em cópia somente Loopback. Nove layouts Chromium, auditoria/XSD de oito perfis e preservação de80 memórias aprovados. Sem aparelhos físicos. Prints, manual e pacotes atualizados.
+
+## Intensidade máxima e COBs neutros —04/11/2026
+
+- Base recebida b3c3589 preservada:80 memórias e transformações de posição preservadas. Dois comandos de brilho do roteador643 ampliados para sincronizar as abas de MOVEs ao abrir e acender/apagar, conforme extensão reversível em calibracao/extensao-sync-brilho-2026-11-04.json. Nova referência de software datada mantém as anteriores; não representa nova calibração física.
+- Botão2290 em CULTO chama880: libera blackout, para ritmos de intensidade e pede MOVEs100% via216. Cinco sincronizadores881–885 usam um banco virtual39 (12 canais no Universo3 interno, endereço interno164) com confirmação por página; barras de brilho ficam255 ao abrir as abas ocultas. Escritas temporárias de dimmer são zeradas depois da confirmação, permitindo reduzir manualmente. Só sliders de intensidade são sincronizados; não posição, efeito ou fumaça.
+- Slider503 BRILHO/4MOVEs transferido para MOVIMENTOS, com vínculos originais preservados. Interface desktop balanceada com barra vertical lateral; mobile mostra o brilho após acender/apagar. Perfis físicos/USB/endereço físico preservados; oitavo perfil é exclusivamente interno.
+- Cenas acesas de culto/formatura usam COBs neutros nos quatro emissores255. Apagar continua apagado; comandos manuais QUENTE/FRIO continuam disponíveis. Cor atual de PARs/estrobos não é trocada pelo botão de intensidade máxima; uma cor apagada continua sem emissão.
+
 ## Grupos revogados —24/10/2026
 
 - Operador revogou a segunda etapa antes de sua publicação. Removidas as alterações locais de Pares, Ímpares, Metade1 e Metade2, seus controles, funções, documentação e pacotes gerados. Nenhuma dessas mudanças chegou à main.

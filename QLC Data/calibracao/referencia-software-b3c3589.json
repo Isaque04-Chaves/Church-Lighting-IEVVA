@@ -1,0 +1,420 @@
+{
+  "baseline": "b3c3589",
+  "checkpointFisico": false,
+  "protegido": {
+    "memorias": {
+      "800": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "81"
+      },
+      "801": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "30"
+      },
+      "802": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "80"
+      },
+      "803": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "36"
+      },
+      "804": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "20"
+      },
+      "805": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "33"
+      },
+      "806": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "14"
+      },
+      "807": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "35"
+      },
+      "808": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "809": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "20"
+      },
+      "810": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "59"
+      },
+      "811": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "16"
+      },
+      "812": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "47"
+      },
+      "813": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "18"
+      },
+      "814": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "815": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "19"
+      },
+      "816": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "86"
+      },
+      "817": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "67"
+      },
+      "818": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "86"
+      },
+      "819": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "61"
+      },
+      "820": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "48"
+      },
+      "821": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "83"
+      },
+      "822": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "61"
+      },
+      "823": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "88"
+      },
+      "824": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "75"
+      },
+      "825": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "26"
+      },
+      "826": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "67"
+      },
+      "827": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "32"
+      },
+      "828": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "31"
+      },
+      "829": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "30"
+      },
+      "830": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "21"
+      },
+      "831": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "30"
+      },
+      "832": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "69"
+      },
+      "833": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "7"
+      },
+      "834": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "80"
+      },
+      "835": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "7"
+      },
+      "836": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "15"
+      },
+      "837": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "13"
+      },
+      "838": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "24"
+      },
+      "839": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "11"
+      },
+      "840": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "34"
+      },
+      "841": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "13"
+      },
+      "842": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "42"
+      },
+      "843": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "8"
+      },
+      "844": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "58"
+      },
+      "845": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "9"
+      },
+      "846": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "61"
+      },
+      "847": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "15"
+      },
+      "848": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "849": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "0"
+      },
+      "850": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "58"
+      },
+      "851": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "0"
+      },
+      "852": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "45"
+      },
+      "853": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "0"
+      },
+      "854": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "855": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "0"
+      },
+      "856": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "51"
+      },
+      "857": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "34"
+      },
+      "858": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "59"
+      },
+      "859": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "30"
+      },
+      "860": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "47"
+      },
+      "861": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "31"
+      },
+      "862": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "52"
+      },
+      "863": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "35"
+      },
+      "864": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "865": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "100"
+      },
+      "866": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "867": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "100"
+      },
+      "868": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "869": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "100"
+      },
+      "870": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "50"
+      },
+      "871": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "100"
+      },
+      "872": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "49"
+      },
+      "873": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "7"
+      },
+      "874": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "53"
+      },
+      "875": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "6"
+      },
+      "876": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "47"
+      },
+      "877": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "9"
+      },
+      "878": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "48"
+      },
+      "879": {
+        "LowLimit": "0",
+        "HighLimit": "100",
+        "Value": "10"
+      }
+    },
+    "roteador": "c29e53716c3e225edbc2bd7ce9593599cc7309068880dbad0764c3190b4bbbfe",
+    "fixtures": "e5293381c061a9dbbaeff187843d38655838c73efc0e3d8cf1cd3fcd1ea17626",
+    "saidas": "26e8fdf7ee79cc234bd5f674fa47d333ab8ac008cfca9625fe3c4b158e93414e",
+    "perfis": {
+      "controle-joysticks.qxf": "d6351db0c496c6824ff403d512c7ee96d05c347723d1864ffe9dbe3e1181b307",
+      "orcamento-cob.qxf": "4c5e04ac67ef95bcb9e79b070761305f2baf64acbc7b9b0c945ffa13bdf2afb5",
+      "orcamento-estrobo.qxf": "2c7cb57a397da1f7ae17b83eb7bcb329c21d1d50aef29882076d670cd62452f9",
+      "orcamento-fumaca.qxf": "a179d1345ea04c97f7e3e451c99d396d11dbfcf207ba95f021f39a12aec549df",
+      "orcamento-led.qxf": "1084c782c3d62a7c9fdd4556aa706e6e645ee8813b2f6373c98b0cf32229df86",
+      "orcamento-move.qxf": "e27fecf47a025eec6315477561baee1b80ed27f966ce2aba6e4299a868dec943",
+      "pad-virtual-pan-tilt.qxf": "8722c60b45f75cb64aba6aeda123a9297866735ecf6c2685d1da95e2660d1d15"
+    }
+  }
+}

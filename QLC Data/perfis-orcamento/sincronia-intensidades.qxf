@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>5.2.2</Version>
+    <Author>IEVVA - manual oficial fornecido pelo operador em 14/10/2026; fumaça conforme teste relatado</Author>
+  </Creator>
+  <Manufacturer>IEVV - perfil local</Manufacturer>
+  <Model>SINCRONIA INTENSIDADES IEVVA</Model>
+  <Type>Other</Type>
+  <Channel Name="Sincronia 0"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 1"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 2"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 3"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 4"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 5"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 6"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 7"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 8"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 9"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 10"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Channel Name="Sincronia 11"><Group Byte="0">Maintenance</Group><Capability Min="0" Max="255">Interno</Capability></Channel><Mode Name="12 canais internos"><Channel Number="0">Sincronia 0</Channel><Channel Number="1">Sincronia 1</Channel><Channel Number="2">Sincronia 2</Channel><Channel Number="3">Sincronia 3</Channel><Channel Number="4">Sincronia 4</Channel><Channel Number="5">Sincronia 5</Channel><Channel Number="6">Sincronia 6</Channel><Channel Number="7">Sincronia 7</Channel><Channel Number="8">Sincronia 8</Channel><Channel Number="9">Sincronia 9</Channel><Channel Number="10">Sincronia 10</Channel><Channel Number="11">Sincronia 11</Channel></Mode></FixtureDefinition>

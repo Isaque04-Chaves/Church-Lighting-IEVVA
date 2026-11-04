@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Comando217: brilho sincronizado nas duas abas",
+    "Comando216: brilho sincronizado nas duas abas"
+  ]
+}

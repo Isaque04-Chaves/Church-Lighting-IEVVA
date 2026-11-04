@@ -16,7 +16,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 **MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,8s, independente do CULTO; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Dez focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. Cenas de culto/formatura e ritmos não alteram os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
 
-[Baixar o pacote completo — projeto e sete perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
+[Baixar o pacote completo — projeto e oito perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
 
 ## Para imprimir
 
@@ -62,3 +62,5 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 [MOVEs: sincronização e edição dos oito focos](wiki/focos-moves.md). Atualize também [o perfil interno dos pads](IEVV---perfil-local-PAD-VIRTUAL-PAN-TILT.qxf), mantendo os QXFs fornecidos junto do projeto.
 
 [Calibração física protegida dos MOVEs — checkpoint e tabela](calibracao/2026-10-17-e7c9add/README.md).
+
+**Intensidade máxima:** em CULTO, INTENSIDADE/TODOS100% eleva as barras de brilho, inclusive das outras abas. Libera BLACKOUT e para ritmos de intensidade; preserva cores e posições. Cores apagadas continuam apagadas. Não altera fumaça nem ajustes de efeito. BRILHO/4MOVEs fica em MOVIMENTOS. Cenas de culto/formatura usam COBs neutros; QUENTE/FRIO manuais continuam disponíveis.

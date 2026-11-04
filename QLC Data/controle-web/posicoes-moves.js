@@ -30,7 +30,7 @@ function installMoveSceneEditor(frame, panel) {
   const editor=frame.children.find(w=>w.id===720);if(editor)operatorEl(editor)?.remove();
   const tabs=document.createElement('div');tabs.className='operator-move-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Ajustes dos MOVEs');
   const effects=document.createElement('div');effects.className='operator-move-effects';
-  [...frame.children.filter(w=>w.type==='Slider'),{id:503}].sort((a,b)=>a.id-b.id).forEach(w=>effects.appendChild(operatorEl(w)));
+  [...frame.children.filter(w=>w.type==='Slider')].sort((a,b)=>a.id-b.id).forEach(w=>effects.appendChild(operatorEl(w)));
   const form=document.createElement('form');form.className='move-scene-editor';
   const selectLabel=document.createElement('label');selectLabel.textContent='Cena para editar';
   const select=document.createElement('select');select.setAttribute('aria-label','Cena para editar');moveSceneNames.forEach((name,i)=>select.add(new Option(name,String(i))));selectLabel.appendChild(select);form.appendChild(selectLabel);

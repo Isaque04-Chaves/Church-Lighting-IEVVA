@@ -27,3 +27,5 @@ O checkpoint confirmado pelo operador está em `QLC Data/calibracao/2026-10-17-e
 O fade fixo de0,8s em ACENDER/APAGAR MOVEs está delimitado em `QLC Data/calibracao/extensao-fade-moves-800ms.json`. O verificador normaliza esse único comando de intensidade antes de conferir o roteador original; as memórias e transformações de posição permanecem protegidas.
 
 Referência recebida em24/10/2026: o checkpointe7c9add já divergia na main0cb6382 em memórias/saídas. Preserve a referência de software com `verificacao/verificar-preservacao-atual.py`; não a confunda com nova calibração física. A extensão óptica em `calibracao/extensao-optica-2026-10-24.json` normaliza somente os dois comandos ópticos alterados, mantendo o restante do roteador protegido.
+
+04/11/2026: a referência de software vigente é b3c3589; banco adicional39 exclusivamente interno faz a sincronização de intensidade. Verificador normaliza apenas esse banco e sua extensão de saída interna; os80 valores e transformações de posição continuam exatos; a extensão de sincronização de brilho normaliza somente os dois comandos autorizados em extensao-sync-brilho-2026-11-04.json. Slider503 fica em MOVIMENTOS.

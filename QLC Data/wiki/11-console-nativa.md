@@ -12,6 +12,8 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 
 | Ação | Controle |
 | --- | --- |
+| Elevar todos os brilhos | INTENSIDADE / TODOS 100% em CULTO |
+| Brilho conjunto dos MOVEs | BRILHO / 4 MOVEs em MOVIMENTOS |
 | Mudar o fade | RAPIDO / PADRAO / LENTO em CULTO |
 | Trocar a cena | Botão do momento em CULTO |
 | Ajustar todas as luzes | NIVEL, no quadro GERAL |

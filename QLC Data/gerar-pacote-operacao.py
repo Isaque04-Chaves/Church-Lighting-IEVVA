@@ -24,7 +24,7 @@ def gerar():
             raise ValueError('Perfil/modo incompatível no pacote: '+str(key)+' / '+str(mode))
     files['LEIA-ME.txt']='''IEVVA — QLC+ 5.2.2
 
-1. Feche o QLC+, extraia TODOS os arquivos deste ZIP para uma pasta e abra o QXW dessa pasta. Não abra dentro do ZIP e mantenha os sete QXFs junto do projeto.
+1. Feche o QLC+, extraia TODOS os arquivos deste ZIP para uma pasta e abra o QXW dessa pasta. Não abra dentro do ZIP e mantenha os oito QXFs junto do projeto.
 2. Use modo de operação. Os MOVEs são manuais e abrem apagados, com Pan 170 / Tilt 127 (50%/100% no mapa) e os demais canais em zero.
 3. Na aba MOVIMENTOS: ACENDER MOVES liga os quatro e APAGAR MOVES apaga os quatro, ambos com fade fixo de0,8s independente do CULTO; em MOVIMENTO AVANÇADO, BRILHO ajusta cada um, BRILHO / TODOS ajusta o grupo. APAGAR MOVES apaga somente os quatro, sem alterar a posição.
 4. CONTROLE MANUAL libera os pads. Os grupos 1/4, 2/3 e A 1/2 x B 3/4 centralizam primeiro; espelham apenas Pan e mantêm Tilt igual. As cenas de culto e os ritmos não comandam MOVEs.

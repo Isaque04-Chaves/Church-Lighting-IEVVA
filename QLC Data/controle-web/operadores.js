@@ -132,7 +132,7 @@ function operatorReflow(vcData) {
     };
     if (page.caption === 'CULTO') {
       const fades = operatorContainer(pageEl, 'operator-fades', 'Tempo das transições');
-      children.filter(w => w.type === 'Button' && w.caption.startsWith('FADE ')).forEach(w => fades.appendChild(operatorEl(w)));
+      children.filter(w => w.type === 'Button' && (w.caption.startsWith('FADE ') || w.id===2290)).forEach(w => fades.appendChild(operatorEl(w)));
       const body = operatorContainer(pageEl, 'operator-cult-body');
       const scenes = operatorContainer(body, 'operator-scenes', 'Momentos do culto');
       children.filter(w => w.type === 'Frame' && w.caption !== 'MASTER').forEach(w => scenes.appendChild(operatorFrame(w, 'operator-scene')));
@@ -198,6 +198,7 @@ function operatorReflow(vcData) {
     } else if (page.caption === 'MOVIMENTOS') {
       for (const [title,ids,classes] of [
         ['Comandos dos quatro MOVEs',[258,259],'operator-move-actions'],
+        ['Brilho dos quatro MOVEs',[503],'operator-move-brightness'],
         ['Cenas de posição',[900,901,902,903,904,905,906,907,908,909],'operator-scene-window operator-move-scene-buttons'],
         ['Cores dos quatro MOVEs',[2160,2161,2162,2163],'operator-move-strobes'],
         ['Pisca dos quatro MOVEs',[2130,2131,2132,2133],'operator-move-strobes'],
@@ -207,6 +208,7 @@ function operatorReflow(vcData) {
         const grid=operatorContainer(pageEl,classes,title);
         children.filter(w=>ids.includes(w.id)).sort((a,b)=>a.id-b.id).forEach(w=>{
           const el=operatorEl(w);grid.appendChild(el);
+          if(w.type!=='Button')return;
           el.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();if(operatorConnected()&&!vcRoot.inert)state.socket.send(`QLC+API|setFunctionStatus|${w.functionId}|1`);},true);
         });
       }

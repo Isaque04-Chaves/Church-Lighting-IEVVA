@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Pagina0: barras de intensidade sincronizadas255",
+    "Pagina1: barras de intensidade sincronizadas255",
+    "Pagina2: barras de intensidade sincronizadas255",
+    "Pagina3: barras de intensidade sincronizadas255",
+    "Pagina4: barras de intensidade sincronizadas255",
+    "32 aparelhos de luz com dimmer255",
+    "Após sincronizar, barra continua livre para reduzir",
+    "Sete cenas de culto com COBs neutros"
+  ]
+}

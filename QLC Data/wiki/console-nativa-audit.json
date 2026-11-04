@@ -1,6 +1,6 @@
 {
-  "functions": 880,
-  "widgets": 450,
+  "functions": 888,
+  "widgets": 456,
   "sources": {
     "0": [
       0,
@@ -2996,5 +2996,5 @@
     "Vermelho": 20
   },
   "moves_effect_focus": 127,
-  "scripts": 127
+  "scripts": 135
 }

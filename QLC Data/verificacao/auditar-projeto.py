@@ -58,7 +58,7 @@ def audit(schema=None):
                 require(definition is not None, 'Canal do modo inexistente')
                 ranges = [range(int(c.get('Min')), int(c.get('Max')) + 1) for c in definition.findall('q:Capability', pn)]
                 require(Counter(v for values in ranges for v in values) == Counter(range(256)), 'Faixas DMX incompletas/sobrepostas: ' + channel.text)
-    checks.append('Sete perfis: cópias adjacentes, modos e cobertura DMX 0–255' + ('; XSD oficial' if schema else ''))
+    checks.append('Oito perfis: cópias adjacentes, modos e cobertura DMX 0–255' + ('; XSD oficial' if schema else ''))
     occupied = set()
     for fixture in fixtures.values():
         key = tuple(text(fixture, tag) for tag in ['Manufacturer', 'Model'])
@@ -72,7 +72,7 @@ def audit(schema=None):
             require((universe, channel) not in occupied, 'Sobreposição no patch')
             occupied.add((universe, channel))
     require(sum(u == 0 for u, c in occupied) == 332, 'Patch físico inesperado')
-    checks.append('39 fixtures, 34 físicos; modos válidos e 332 canais físicos sem sobreposição')
+    checks.append('40 fixtures, 34 físicos; modos válidos e 332 canais físicos sem sobreposição')
 
     scripts = {}
     for id, function in functions.items():
@@ -186,7 +186,7 @@ def audit(schema=None):
     calibration = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(calibration)
     calibration.verify(PROJECT)
-    checks.append('Referência de softwarefe12e70:80 memórias, transformações, fixtures, saídas e perfis preservados; checkpoint físico histórico divergente na base recebida')
+    checks.append('Referência de softwareb3c3589:80 memórias, transformações, fixtures, saídas e perfis preservados; checkpoint físico histórico divergente na base recebida')
     return {'success': True, 'sourceSHA256': sha256(PROJECT.read_bytes()).hexdigest(),
             'physicalOutput': False, 'kind': 'static', 'functions': len(functions),
             'widgets': len(widgets), 'profiles': len(profiles), 'scripts': len(scripts), 'checks': checks}

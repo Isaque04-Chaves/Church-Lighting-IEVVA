@@ -148,3 +148,7 @@ Os controles 800–863 armazenam as 64 porcentagens, quatro pares por foco. O QL
 ## Limites dos MOVEs
 
 Os campos de Pan/Tilt mínimo e máximo e o botão APLICAR LIMITES foram removidos da interface web. Os limites já salvos no projeto continuam ativos. Os campos de posição em porcentagem, os pads e o editor das cenas permanecem disponíveis.
+
+## Atualização04/11/2026
+
+INTENSIDADE/TODOS100% fica em CULTO e sincroniza as barras de brilho das demais abas, preservando posições e cores. BRILHO/4MOVEs agora está em MOVIMENTOS. Atualize QXW, o pacote completo de oito perfis e os arquivos web juntos; recursos web usam a versão20261104-intensidades. Fumaça e efeitos não são elevados.
