@@ -156,3 +156,7 @@ INTENSIDADE/TODOS100% fica em CULTO e sincroniza as barras de brilho das demais 
 ## Leitura e toque no celular
 
 Botões com texto maior e área mínima48px; porcentagens em16px. Cenas e efeitos usam duas colunas em telas estreitas e três nas mais largas, sem paginação adicional. Todas as ações continuam nas mesmas abas e o brilho conjunto dos MOVEs permanece ao final de MOVIMENTOS. Atualize operadores.css e operadores.html para carregar a versão20261104-toque.
+
+## Alinhamento05/11/2026
+
+Guias mantêm palavras inteiras. Até1400px, navegação usa a primeira linha completa, com status e comandos na segunda, também na horizontal. Cenas e ritmos preenchem as linhas; ACENDER/APAGAR dividem a faixa igualmente. Atualize operadores.css e operadores.html (versão20261105-alinhamento).

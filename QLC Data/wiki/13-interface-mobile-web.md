@@ -139,3 +139,5 @@ Após mudar widgets, perfis ou interface, mantenha projeto e apresentação na m
 ## Revisão de toque e leitura —04/11/2026
 
 Botões com texto mínimo12px e área de48px; porcentagens em16px. Duas colunas para cenas/efeitos em telas estreitas e três nas mais largas. Controles juntos, sem nova paginação, e brilho dos MOVEs no final da tela. [Registro de verificação e capturas](evidencias/2026-11-04-mobile-checkpoint/README.md).
+
+[Correção de palavras e alinhamento05/11/2026: capturas e50 layouts](evidencias/2026-11-05-alinhamento-web/README.md).

@@ -1,3 +1,9 @@
+## Alinhamento integral da web —05/11/2026
+
+- Corrigida quebra interna de MOVIMENTOS/AVANÇADO: removido overflow-wrap:anywhere de guias/labels e adotadas colunas com largura mínima do conteúdo. Até1400px navegação ocupa a primeira linha inteira; status e comandos alinhados abaixo, inclusive na horizontal. Mantidas cinco guias com nomes completos.
+- Grades de cenas/ritmos e acender/apagar justificadas, incluindo últimas linhas; cores/pisca dos MOVEs em duas colunas balanceadas. ÍconeBLACKOUT no fluxo, sem sobrepor texto. Brilho conjunto mantido ao final. Sem mudança de QXW/perfis/comandos/calibração.
+-50 layouts Chromium nas cinco telas em dez tamanhos, com teste por palavra (Range), recorte de guias, excesso horizontal e alinhamento das linhas. Evidências em wiki/evidencias/2026-11-05-alinhamento-web/. Safari/iPhone físico não testado. CacheCSS20261105-alinhamento.
+
 ## Validação física das dez cenas confirmada —04/11/2026
 
 - Operador confirmou expressamente: “As cenas dos moves estão validadas”. Registrada a validação física das dez cenas no checkpoint2026-11-04-bcb3326, incluindo Centralizar os Quatro e Fundo da Igreja.
