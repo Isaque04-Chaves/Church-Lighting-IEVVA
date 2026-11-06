@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Checkpoint e backup reais íntegros",
+    "Backup ausente rejeitado",
+    "Backup truncado rejeitado",
+    "Backup conteudo rejeitado",
+    "Backup duplicado rejeitado"
+  ]
+}

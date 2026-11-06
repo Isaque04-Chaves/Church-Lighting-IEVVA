@@ -22,7 +22,9 @@ Alguns scripts dependem de instalações, caminhos e serviços locais. Verifique
 
 ## Calibração física dos MOVEs
 
-O checkpoint confirmado pelo operador está em `QLC Data/calibracao/2026-10-17-e7c9add/`. Antes e depois de editar a interface ou o projeto, execute `python "QLC Data/verificacao/verificar-calibracao-moves.py"`. Preserve as 64 memórias (widgets 800–863), os snapshots/transformações do roteador 643, perfis físicos e patch. A extensão técnica autorizada para dez cenas está delimitada em `QLC Data/calibracao/extensao-dez-cenas.json`: apenas quatro comandos do roteador e o controlador interno 38/perfil164 canais foram ampliados. O verificador desfaz essa extensão em memória e compara o conteúdo original ao checkpoint. Não sobrescreva o checkpoint para fazer a verificação passar. Uma recalibração física autorizada exige novo checkpoint datado, mantendo o anterior e registrando origem/justificativa. O arquivo original e os perfis estão no ZIP com SHA-256 em mapa.json.
+A referência vigente, confirmada fisicamente pelo operador para as dez cenas, está em `QLC Data/calibracao/2026-11-04-bcb3326/`. Antes e depois de editar a interface/projeto, execute `python "QLC Data/verificacao/verificar-checkpoint-atual.py"`. Essa guarda protege80 memórias, vínculos, limites, chamadas dos focos, roteador completo, fixtures, saídas e oito perfis; confere também o ZIP de recuperação e os hashes de cada arquivo. A auditoria principal executa essa guarda.
+
+O checkpointe7c9add e `verificacao/verificar-calibracao-moves.py` são históricos: comparam64 memórias e um roteador anterior às extensões autorizadas. Sua divergência com a main atual já foi documentada; não restaurar o projeto antigo nem sobrescrever checkpoints para aprovar testes. Uma recalibração física autorizada exige outra pasta datada, mantendo a referência anterior e registrando origem/justificativa.
 
 O fade fixo de0,8s em ACENDER/APAGAR MOVEs está delimitado em `QLC Data/calibracao/extensao-fade-moves-800ms.json`. O verificador normaliza esse único comando de intensidade antes de conferir o roteador original; as memórias e transformações de posição permanecem protegidas.
 

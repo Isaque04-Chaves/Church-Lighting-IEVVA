@@ -1,13 +1,28 @@
 """Protege as dez posições atuais, sem alegar conferência física não confirmada."""
 from pathlib import Path
 from lxml import etree as E
-import hashlib,json,argparse
+import hashlib,json,argparse,zipfile
 BASE=Path(__file__).resolve().parents[1]
 def snapshot(project):
  r=E.parse(str(project),E.XMLParser(remove_blank_text=True));n={'q':r.getroot().nsmap[None]};h=lambda b:hashlib.sha256(b).hexdigest();canon=lambda x:E.tostring(x,method='c14n')
  return {'limites':{str(i):dict(r.xpath('//q:Slider[@ID=$id]/q:Level',namespaces=n,id=str(i))[0].attrib)for i in range(2004,2037)},'vinculos_memorias':{str(i):[dict(c.attrib,canal=c.text)for c in r.xpath('//q:Slider[@ID=$id]/q:Level/q:Channel',namespaces=n,id=str(i))]for i in range(800,880)},'chamadas_focos':{str(i):h(canon(r.find('q:Engine/q:Function[@ID="%d"]'%i,n)))for i in list(range(855,863))+[874,875]},'memorias':{str(i):dict(r.xpath('//q:VirtualConsole//*[@ID=$id and @Caption]/q:Level',namespaces=n,id=str(i))[0].attrib)for i in range(800,880)},'roteador_sha256':h(canon(r.find('q:Engine/q:Function[@ID="643"]',n))),'fixtures_sha256':h(b''.join(canon(x)for x in r.findall('q:Engine/q:Fixture',n))),'saidas_sha256':h(canon(r.find('q:Engine/q:InputOutputMap',n))),'perfis_sha256':{p.name:h(p.read_bytes())for p in sorted((BASE/'perfis-orcamento').glob('*.qxf'))}}
-def verify(project):
- m=json.loads((BASE/'calibracao/2026-11-04-bcb3326/mapa.json').read_text());a=snapshot(project);differences=[k for k,v in m['protegido'].items()if a[k]!=v]
+def verify(project, checkpoint=None):
+ directory=Path(checkpoint) if checkpoint else BASE/'calibracao/2026-11-04-bcb3326'
+ m=json.loads((directory/'mapa.json').read_text())
+ backup=directory/'projeto-e-perfis.zip'
+ if not backup.is_file() or hashlib.sha256(backup.read_bytes()).hexdigest()!=m['backup_sha256']:
+  raise ValueError('Backup do checkpoint ausente ou com SHA256 divergente')
+ try:
+  with zipfile.ZipFile(backup) as z:
+   names=z.namelist()
+   if len(names)!=len(set(names)) or set(names)!=set(m['arquivos_sha256']):
+    raise ValueError('Lista de arquivos do backup diverge do checkpoint')
+   for name,digest in m['arquivos_sha256'].items():
+    if hashlib.sha256(z.read(name)).hexdigest()!=digest:
+     raise ValueError('Arquivo do backup com SHA256 divergente: '+name)
+ except (zipfile.BadZipFile,RuntimeError,KeyError) as exc:
+  raise ValueError('Backup do checkpoint inválido') from exc
+ a=snapshot(project);differences=[k for k,v in m['protegido'].items()if a[k]!=v]
  if differences:raise ValueError('Checkpoint atual diverge: '+', '.join(differences))
  return {'success':True,'checkpoint':'2026-11-04-bcb3326','memoriasPreservadas':80,'confirmacaoFisica':m['confirmacao_fisica'],'physicalOutput':False}
 if __name__=='__main__':

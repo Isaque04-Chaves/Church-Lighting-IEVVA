@@ -68,7 +68,7 @@ function operatorFrame(widget, className) {
   return el;
 }
 
-function operatorReflow(vcData) {
+function operatorCompatibility(vcData) {
   const widgets = new Map();
   const collect = source => (source.children || []).forEach(widget => {
     widgets.set(widget.id, widget);
@@ -80,16 +80,24 @@ function operatorReflow(vcData) {
     Array.from({length:80},(_,i)=>800+i).every(id=>widgets.get(id)?.rangeHigh===100) &&
     Array.from({length:10},(_,i)=>900+i).every((id,i)=>widgets.get(id)?.functionId===(i<8?855+i:874+i-8));
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
-  operatorCompatible = vcData.app?.version === '5.2.2' &&
+  const brightnessControls = widgets.get(2290)?.functionId===880 && (vcData.pages?.[3]?.children || []).some(w=>w.id===503 && w.type==='Slider');
+  const paletteControls = [2160,2161,2162,2163].every((id,i)=>widgets.get(id)?.functionId===876+i);
+  const compatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
-    numericControls && manualControls;
+    numericControls && manualControls && brightnessControls && paletteControls;
+  return {compatible, brightnessControls, paletteControls};
+}
+
+function operatorReflow(vcData) {
+  const compatibility = operatorCompatibility(vcData);
+  operatorCompatible = compatibility.compatible;
   if (!operatorCompatible) {
     vcRoot.inert = true;
     const safetyHost = document.querySelector('.operator-safety-host');
     if (safetyHost) { safetyHost.inert = true; safetyHost.replaceChildren(); }
     const notice = document.getElementById('connectionNotice');
     notice.hidden = false;
-    notice.textContent = 'Abra o projeto IEVVA atualizado, com os controles manuais dos MOVEs, no QLC+ 5.2.2.';
+    notice.textContent = 'Abra o projeto IEVVA atualizado no QLC+ 5.2.2. Confira o pacote completo de projeto e perfis e os arquivos web.' + (!compatibility.brightnessControls ? ' Os controles de intensidade máxima e brilho dos MOVEs não correspondem a esta interface.' : '') + (!compatibility.paletteControls ? ' A paleta de cores dos MOVEs não corresponde a esta interface.' : '');
     return;
   }
   let safetyHost = document.querySelector('.operator-safety-host');

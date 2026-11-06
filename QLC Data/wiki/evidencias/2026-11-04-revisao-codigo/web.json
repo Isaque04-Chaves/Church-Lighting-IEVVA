@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "missing_max: projeto incompatível bloqueado com aviso",
+    "old_brightness: projeto incompatível bloqueado com aviso",
+    "wrong_palette: projeto incompatível bloqueado com aviso",
+    "Editor preenchido ao abrir; vazio/fracionário não altera memória; status de calibração atual",
+    "Sem erros JavaScript"
+  ]
+}

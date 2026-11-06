@@ -1,3 +1,10 @@
+## Revisão de código —04/11/2026
+
+- `verificar-checkpoint-atual.py`: valida também existência, SHA256 do ZIP e integridade/lista dos arquivos internos. `validar-backup-checkpoint.py` exercita perdas/corrupção em cópias temporárias.
+- `validar-pan-relativo.cjs` e `validar-dez-focos.cjs` usam o checkpoint vigente, com supervisão de conexão e prazo máximo. Sem servidor, falham e substituem qualquer relatório antigo por erro.
+- `validar-reconexao-web.py`: expectativas atuais de centroPan50%/Tilt100%, cinco abas e checagem do projeto antes de liberar controles.
+- [Resultados e limitações](../wiki/evidencias/2026-11-04-revisao-codigo/README.md).
+
 ## Tablet Samsung e fade fixo dos MOVEs
 
 Execute sequencialmente, somente em cópia separada com Loopback interno e sem equipamentos:

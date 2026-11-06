@@ -16,7 +16,7 @@ function installMoveNumbers(widget, card, index) {
   // Barras de limites permanecem ocultas; a posição pode ser digitada em porcentagem.
   native?.el.querySelectorAll('.xypad-range-top,.xypad-range-left').forEach(el=>{el.hidden=true;});
   let dirty=false;box.addEventListener('input',()=>{dirty=true;});
-  function refresh(){if(dirty||box.contains(document.activeElement))return;const pos=state.widgets[widget.id]?.data.position||{x:127,y:127};fields.pan.value=(pos.x*100/255).toFixed(1);fields.tilt.value=(pos.y*100/255).toFixed(1);}
+  function refresh(){if(dirty||!operatorConnected()||!box.getClientRects().length||box.contains(document.activeElement))return;const pos=state.widgets[widget.id]?.data.position||{x:127,y:127};fields.pan.value=(pos.x*100/255).toFixed(1);fields.tilt.value=(pos.y*100/255).toFixed(1);}
   box.addEventListener('submit',event=>{event.preventDefault();if(!operatorConnected()||vcRoot.inert){status.textContent='Sem conexão com a mesa.';return;}
     const p=Number(fields.pan.value),t=Number(fields.tilt.value);if(!box.reportValidity()||![p,t].every(v=>Number.isFinite(v)&&v>=0&&v<=100)){status.textContent='Use posições de 0 a 100%.';return;}
     sendWidgetCommand(widget.id,'XYPAD',(p*2.55).toFixed(3),(t*2.55).toFixed(3));status.textContent='Posição enviada.';dirty=false;
@@ -40,15 +40,15 @@ function installMoveSceneEditor(frame, panel) {
     for(let axis=0;axis<2;axis++){const label=document.createElement('label');label.textContent=['Pan (%)','Tilt (%)'][axis];const input=document.createElement('input');Object.assign(input,{type:'number',min:'0',max:'100',step:'1',required:true});input.setAttribute('aria-label',`MOVE ${move+1} ${['Pan','Tilt'][axis]} (%)`);inputs.push(input);label.appendChild(input);card.appendChild(label);}grid.appendChild(card);
   }form.appendChild(grid);
   const save=document.createElement('button');save.type='submit';save.textContent='ATUALIZAR POSIÇÕES';form.appendChild(save);
-  const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Cenas 9 e 10 aguardam calibração física. Editar não move os aparelhos. Use Salvar no QLC+ para gravar no arquivo.';form.appendChild(status);
+  const status=document.createElement('p');status.setAttribute('role','status');status.textContent='A referência das dez cenas foi validada pelo operador. Confira novos ajustes no local e use Salvar no QLC+. Editar não move os aparelhos.';form.appendChild(status);
   let selected=0,dirty=false;
-  function refresh(){if(dirty||form.contains(document.activeElement))return;inputs.forEach((input,i)=>{input.dataset.widgetId=String(800+selected*8+i);input.value=state.widgets[800+selected*8+i]?.data.value??[50,50][i%2];});}
+  function refresh(){if(dirty||!operatorConnected()||!form.getClientRects().length||form.contains(document.activeElement))return;inputs.forEach((input,i)=>{input.dataset.widgetId=String(800+selected*8+i);const value=String(state.widgets[800+selected*8+i]?.data.value??[50,50][i%2]);if(input.value!==value)input.value=value;});}
   function apply(){if(!operatorConnected()||vcRoot.inert){status.textContent='Sem conexão com a mesa.';return false;}if(!form.reportValidity())return false;inputs.forEach((input,i)=>sendWidgetCommand(800+selected*8+i,String(Number(input.value))));dirty=false;status.textContent='Valores atualizados no projeto aberto. Use Salvar no QLC+ para manter após fechar.';return true;}
   form.addEventListener('input',e=>{if(e.target!==select){dirty=true;status.textContent='Alterações pendentes: toque ATUALIZAR POSIÇÕES.';}});
-  select.addEventListener('change',()=>{if(dirty&&!apply()){select.value=String(selected);return;}selected=Number(select.value);inputs.forEach((input,i)=>{input.dataset.widgetId=String(800+selected*8+i);input.value=state.widgets[800+selected*8+i]?.data.value??[50,50][i%2];});});
+  select.addEventListener('change',()=>{if(dirty&&!apply()){select.value=String(selected);return;}selected=Number(select.value);inputs.forEach((input,i)=>{input.dataset.widgetId=String(800+selected*8+i);const value=String(state.widgets[800+selected*8+i]?.data.value??[50,50][i%2]);if(input.value!==value)input.value=value;});});
   form.addEventListener('submit',e=>{e.preventDefault();apply();});
   const panes=[effects,form];
   const buttons=['EFEITOS','EDITAR POSIÇÕES'].map((title,index)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.setAttribute('role','tab');b.addEventListener('click',()=>show(index));tabs.appendChild(b);return b;});
-  function show(index){panes.forEach((pane,i)=>{pane.hidden=i!==index;});buttons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));});}
+  function show(index){panes.forEach((pane,i)=>{pane.hidden=i!==index;});buttons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));});if(index===1)refresh();}
   content.append(tabs,...panes);show(0);refresh();const timer=setInterval(()=>{if(!form.isConnected)clearInterval(timer);else refresh();},250);
 }

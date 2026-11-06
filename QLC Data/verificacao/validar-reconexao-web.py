@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     report['checks'].append('Projeto antigo com as mesmas quatro páginas é rejeitado se falta controle interno')
     page.evaluate("async () => renderPages(await (await fetch('/vc.json')).json())")
     page.wait_for_function('operatorCompatible && !vcRoot.inert')
-    page.locator('.page-tab').filter(has_text='MOVIMENTO AVANÇADO').click()
+    page.locator('.page-tab').nth(4).click()
     page.wait_for_timeout(200)
     assert page.locator('.move-numbers').count() == 4
     box = page.locator('.move-numbers').first
@@ -61,8 +61,8 @@ with sync_playwright() as pw:
     page.wait_for_function('Math.abs(state.widgets[283].data.position.x-63.75)<.01 && Math.abs(state.widgets[283].data.position.y-191.25)<.01')
     report['checks'].append('Posições numéricas 25%/75% enviadas sem limites antigos')
     page.get_by_role('button',name='CENTRALIZAR 01',exact=True).click()
-    page.wait_for_function('Math.abs(state.widgets[283].data.position.x-127.5)<.01 && Math.abs(state.widgets[283].data.position.y-127.5)<.01')
-    report['checks'].append('CENTRALIZAR atualiza joystick e campos para 50%/50%')
+    page.wait_for_function('Math.abs(state.widgets[283].data.position.x-127.5)<.01 && Math.abs(state.widgets[283].data.position.y-255)<.01')
+    report['checks'].append('CENTRALIZAR atualiza joystick e campos para 50%/100%')
     assert not errors, errors
     browser.close()
 report['success'] = True

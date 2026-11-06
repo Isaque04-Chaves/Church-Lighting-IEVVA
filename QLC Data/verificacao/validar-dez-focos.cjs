@@ -8,10 +8,11 @@ t=E.parse(sys.argv[1]);n={'q':t.getroot().nsmap[None]}
 c=t.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback',namespaces=n)
 assert c and all(x.get('Plugin')=='Loopback' and x.get('Line')=='0' and x.getparent().get('ID')=='2' for x in c),'Cópia deve conter somente Loopback interno'
 `,workspace]);
-const snapshot=JSON.parse(fs.readFileSync(path.join(__dirname,'../calibracao/2026-10-17-e7c9add/mapa.json')));
+const current=JSON.parse(fs.readFileSync(path.join(__dirname,'../calibracao/2026-11-04-bcb3326/mapa.json')));
+const snapshot={...current,focos:current.focos.map(s=>({...s,widget_chamada:900+s.indice,foco:s.nome,moves:s.moves.map(m=>({...m,dmx_ch1_a_ch4:m.ch1_a_ch4}))}))};
 const addr=[200,220,240,260],positions=new Set(addr.flatMap(a=>[a,a+1,a+2,a+3]));
 const report={physicalOutput:false,checks:[],success:false},wait=ms=>new Promise(r=>setTimeout(r,ms));
-const ws=new WebSocket(`ws://127.0.0.1:${port}/qlcplusWS`);let pending;
+const ws=new WebSocket(`ws://127.0.0.1:${port}/qlcplusWS`);const finishSocket=require('./guardar-sessao-ws.cjs')(ws,output);let pending;
 ws.onmessage=e=>{const s=String(e.data);if(pending&&s.startsWith('QLC+API|getChannelsValues|')){const p=pending;pending=null;clearTimeout(p.timer);p.resolve(s)}};
 const values=()=>new Promise((resolve,reject)=>{pending={resolve,timer:setTimeout(()=>reject(Error('Timeout motor')),4000)};ws.send('QLC+API|getChannelsValues|1|1|376')}).then(s=>{const a=s.split('|').slice(2),v=[];for(let i=0;i<a.length;i+=4)v[+a[i]-1]=+a[i+1];return v});
 const find=(x,id)=>{if(!x||typeof x!=='object')return;if(x.id===id)return x;for(const v of Object.values(x)){const r=find(v,id);if(r)return r}};
@@ -31,5 +32,5 @@ ws.onopen=async()=>{let saved;
   d=await data();for(let i=0;i<64;i++)assert.equal(find(d,800+i).value,Number(snapshot.protegido.memorias[800+i].Value));
   report.success=true;
  }catch(e){report.error=e.stack;process.exitCode=1;console.error(e.stack)}
- finally{if(saved){saved.forEach((v,i)=>ws.send(`${864+i}|${v}`));await wait(400);}fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));ws.close()}
+ finally{if(saved){saved.forEach((v,i)=>ws.send(`${864+i}|${v}`));await wait(400);}fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));finishSocket();ws.close()}
 };

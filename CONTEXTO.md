@@ -1,3 +1,12 @@
+## Revisão de código —04/11/2026
+
+- Validação:32 verificações no motor(19Pan/Tilt+13dez focos), cinco de reconexão, três incompatibilidades e edição inválida na web, cinco cenários de backup e reprodução original/corrigido sem servidor aprovados. Auditoria/XSD/guarda atual aprovados. Evidências em wiki/evidencias/2026-11-04-revisao-codigo/. QXW byte a byte preservado; sem aparelhos físicos.
+
+- Reproduzido falso sucesso em validar-dez-focos sem servidor: saía0 e mantinha relatório antigo. Supervisão WebSocket compartilhada agora falha/expira explicitamente em Pan e dez focos e remove resultado antigo. Referência desses testes atualizada de e7c9add para as dez cenas confirmadas; memória/roteador operacionais intactos.
+- Compatibilidade web exige também botão2290/880, brilho503 na aba MOVIMENTOS e quatro vínculos da paleta876–879. Antes aceitava projetos sem esses controles; mensagens agora especificam brilho/paleta incompatíveis.
+- Editor deixou de declarar cenas9/10 pendentes; campos ocultos/desconectados não recebem refresh e valores iguais não são reescritos no editor. Ao abrir POSIÇÕES, refresh imediato preserva a edição pendente.
+- Guarda atual confere ZIP existente, checksum do arquivo, nomes únicos e hashes de cada membro. Casos ausente/truncado/conteúdo alterado/entrada duplicada rejeitados sem tocar no backup original. Instruções AGENTS alinhadas à referência atual para evitar uso acidental da guarda histórica.
+
 ## Alinhamento integral da web —05/11/2026
 
 - Corrigida quebra interna de MOVIMENTOS/AVANÇADO: removido overflow-wrap:anywhere de guias/labels e adotadas colunas com largura mínima do conteúdo. Até1400px navegação ocupa a primeira linha inteira; status e comandos alinhados abaixo, inclusive na horizontal. Mantidas cinco guias com nomes completos.

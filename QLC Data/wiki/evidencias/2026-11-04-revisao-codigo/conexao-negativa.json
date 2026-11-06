@@ -1,0 +1,7 @@
+{
+  "success": true,
+  "checks": [
+    "Original encerrou com código0 sem servidor e manteve relatório antigo",
+    "Corrigido encerrou com código1 e substituiu relatório antigo por falha"
+  ]
+}
