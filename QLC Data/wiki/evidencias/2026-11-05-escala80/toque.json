@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "390x664: cabeçalho fixo e quatro pads com ponto/toque corretos em25%/75%",
+    "844x390: cabeçalho fixo e quatro pads com ponto/toque corretos em25%/75%",
+    "1680x1050: cabeçalho fixo e quatro pads com ponto/toque corretos em25%/75%"
+  ]
+}

@@ -1,3 +1,8 @@
+## Escala web80% —05/11/2026
+
+- Pedido do operador: reduzir todos os componentes em aproximadamente20%. Aplicado zoomCSS0,8 em #app, com largura automática e altura mínima compensada; mantém ocupação horizontal sem espaços laterais artificiais. Uma variável central --operator-ui-scale evita reduções desencontradas de fontes/barras/botões. Cache20261105-escala80.
+-50 layouts aprovados com razão0,8, app na largura total, palavras inteiras e grades justificadas. Cabeçalho fixo e coordenadas dos quatro pads conferidos em três tamanhos. Auditoria/XSD/checkpoint aprovados. QXW/perfis/comandos/calibração intactos; sem aparelhos físicos. Evidências em wiki/evidencias/2026-11-05-escala80/. Sem commit/push solicitado nesta etapa.
+
 ## Revisão de código —04/11/2026
 
 - Validação:32 verificações no motor(19Pan/Tilt+13dez focos), cinco de reconexão, três incompatibilidades e edição inválida na web, cinco cenários de backup e reprodução original/corrigido sem servidor aprovados. Auditoria/XSD/guarda atual aprovados. Evidências em wiki/evidencias/2026-11-04-revisao-codigo/. QXW byte a byte preservado; sem aparelhos físicos.

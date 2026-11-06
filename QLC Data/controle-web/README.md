@@ -160,3 +160,7 @@ Botões com texto maior e área mínima48px; porcentagens em16px. Cenas e efeito
 ## Alinhamento05/11/2026
 
 Guias mantêm palavras inteiras. Até1400px, navegação usa a primeira linha completa, com status e comandos na segunda, também na horizontal. Cenas e ritmos preenchem as linhas; ACENDER/APAGAR dividem a faixa igualmente. Atualize operadores.css e operadores.html (versão20261105-alinhamento).
+
+## Escala reduzida
+
+A interface utiliza escala visual80%, preservando a largura disponível, as palavras inteiras das guias e o alinhamento das linhas. Atualize operadores.css e operadores.html juntos (CSS20261105-escala80). A redução também abrange fontes, barras, ícones e espaçamentos. [Verificações e capturas](../wiki/evidencias/2026-11-05-escala80/README.md).

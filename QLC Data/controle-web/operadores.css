@@ -610,3 +610,11 @@ body {font-optical-sizing:auto;font-weight:400;}
 }
 #pagesBar .page-tab {display:flex;align-items:center;justify-content:center;text-align:center;}
 .operator-move-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;}
+
+/* Escala única: reduz todos os componentes e mantém a largura útil completa. */
+:root { --operator-ui-scale: .8; }
+#app {
+ zoom: var(--operator-ui-scale);
+ width: auto;
+ min-height: calc(100dvh / var(--operator-ui-scale));
+}
