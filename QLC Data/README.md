@@ -8,7 +8,7 @@ COBs e estrobos: as cenas usam fontes em intensidade máxima, preservando cor/te
 
 Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
 
-[Endereços DMX dos 20 PARs e dos demais aparelhos](wiki/enderecos-dmx.md).
+[Endereços DMX dos 16 PARs ativos e dos demais aparelhos](wiki/enderecos-dmx.md).
 
 **Referências físicas dos MOVEs:** Pan zero DMX 170, extremos 210 e 130; Tilt zero 127, extremo 17. Pan relativo: 0%=210, 50%=170, 100%=130; Tilt relativo: 0%=17, 50%=72, 100%=127. Os MOVEs iniciam apagados. [Referências e limites](wiki/limites-graus.md).
 

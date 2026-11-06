@@ -6,12 +6,12 @@
 
 ## Operar esta tela
 
-1. Escolha a cor no quadro **TODOS OS PAR**: os 20 aparelhos mudam juntos.
-2. Ajuste a barra **TODOS OS PAR** para definir a mesma intensidade nos 20 aparelhos.
+1. Escolha a cor no quadro **TODOS OS PAR**: os 16 aparelhos mudam juntos.
+2. Ajuste a barra **TODOS OS PAR** para definir a mesma intensidade nos 16 aparelhos.
 3. **APAGAR** apaga o grupo inteiro. Para suspender toda a iluminação, use BLACKOUT.
 4. Escolher outra cena em CULTO reaplica as cores previstas; a barra mantém o brilho escolhido.
 
-**Borda:** BORDA OFF desliga; BORDA 1–5 selecionam as funções documentadas do perfil. Ajuste VELOCIDADE BORDA. Esses controles valem para os 20 PARs e permanecem ao trocar cores/cenas. APAGAR desliga também a borda.
+**Borda:** BORDA OFF desliga; BORDA 1–5 selecionam as funções documentadas do perfil. Ajuste VELOCIDADE BORDA. Esses controles valem para os 16 PARs e permanecem ao trocar cores/cenas. APAGAR desliga também a borda.
 
 Não há controles individuais de PAR nesta console. Uma cena de culto pode usar cores diferentes entre os PARs; ao escolher uma cor nesta tela, todos recebem a mesma cor.
 

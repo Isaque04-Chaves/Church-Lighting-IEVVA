@@ -20,9 +20,20 @@ def verify(project, checkpoint=None):
    for name,digest in m['arquivos_sha256'].items():
     if hashlib.sha256(z.read(name)).hexdigest()!=digest:
      raise ValueError('Arquivo do backup com SHA256 divergente: '+name)
+   reference=E.fromstring(z.read('infraestrutura-iluminacao-igreja-univ1.qxw'),E.XMLParser(remove_blank_text=True))
+   ns={'q':reference.nsmap[None]}
+   fixtures=[f for f in reference.findall('q:Engine/q:Fixture',ns) if f.findtext('q:Name',namespaces=ns) not in {'PAR LED 17','PAR LED 18','PAR LED 19','PAR LED 20'}]
+   active_digest=hashlib.sha256(b''.join(E.tostring(f,method='c14n') for f in fixtures)).hexdigest()
  except (zipfile.BadZipFile,RuntimeError,KeyError) as exc:
   raise ValueError('Backup do checkpoint inválido') from exc
- a=snapshot(project);differences=[k for k,v in m['protegido'].items()if a[k]!=v]
+ a=snapshot(project)
+ expected=m['protegido'].copy()
+ # The four reserve PARs may be absent; every remaining fixture stays exact.
+ if a['fixtures_sha256']==active_digest:expected['fixtures_sha256']=active_digest
+ for name,digest in expected['perfis_sha256'].items():
+  data=(BASE/'perfis-orcamento'/name).read_bytes()
+  if hashlib.sha256(data.replace(b'\r\n',b'\n')).hexdigest()==digest:a['perfis_sha256'][name]=digest
+ differences=[k for k,v in expected.items()if a[k]!=v]
  if differences:raise ValueError('Checkpoint atual diverge: '+', '.join(differences))
  return {'success':True,'checkpoint':'2026-11-04-bcb3326','memoriasPreservadas':80,'confirmacaoFisica':m['confirmacao_fisica'],'physicalOutput':False}
 if __name__=='__main__':

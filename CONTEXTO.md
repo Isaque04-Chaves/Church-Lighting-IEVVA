@@ -1,3 +1,9 @@
+## 16 PARs ativos e branco integral nos estrobos — 05/11/2026
+
+- Retirados os PAR LEDs 17–20 (IDs 30–33), seus vínculos e cenas exclusivas. Os endereços dos demais aparelhos não mudaram. Varredura e cauda descartam os quatro passos de reserva, com continuidade da cauda entre aparelhos ativos.
+- LUZ BRANCA em CULTO e BRANCO em OUTRAS LUZES acionam oito cenas de fonte atualizadas, com CH2–5 em 255 nos quatro estrobos. Dimmer e canais de programa preservados.
+- Auditoria estática e guarda das 80 memórias aprovadas. A guarda aceita exclusivamente a retirada dos quatro PARs e a equivalência CRLF dos perfis. O pacote de operação foi regenerado; o autosave anterior não foi alterado. Sem acionamento físico ou teste no motor nesta revisão.
+
 ## Escala web80% —05/11/2026
 
 - Pedido do operador: reduzir todos os componentes em aproximadamente20%. Aplicado zoomCSS0,8 em #app, com largura automática e altura mínima compensada; mantém ocupação horizontal sem espaços laterais artificiais. Uma variável central --operator-ui-scale evita reduções desencontradas de fontes/barras/botões. Cache20261105-escala80.

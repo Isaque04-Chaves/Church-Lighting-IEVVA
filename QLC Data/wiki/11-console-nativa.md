@@ -17,7 +17,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Mudar o fade | RAPIDO / PADRAO / LENTO em CULTO |
 | Trocar a cena | Botão do momento em CULTO |
 | Ajustar todas as luzes | NIVEL, no quadro GERAL |
-| Mudar a cor dos 20 PARs | Cor do grupo em PAR LED |
+| Mudar a cor dos 16 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
 | Configurar MOVEs | Brilho, pads e ajustes em MOVIMENTO AVANÇADO |

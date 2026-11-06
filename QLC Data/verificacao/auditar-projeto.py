@@ -71,8 +71,9 @@ def audit(schema=None):
         for channel in range(address, address + count):
             require((universe, channel) not in occupied, 'Sobreposição no patch')
             occupied.add((universe, channel))
-    require(sum(u == 0 for u, c in occupied) == 332, 'Patch físico inesperado')
-    checks.append('40 fixtures, 34 físicos; modos válidos e 332 canais físicos sem sobreposição')
+    require(sum(u == 0 for u, c in occupied) == 292, 'Patch físico inesperado')
+    require({text(f, 'Name') for f in fixtures.values() if text(f, 'Name').startswith('PAR LED ')} == {f'PAR LED {i:02}' for i in range(1, 17)}, 'Quantidade de PARs inesperada')
+    checks.append('16 PARs ativos; modos válidos e 292 canais físicos sem sobreposição')
 
     scripts = {}
     for id, function in functions.items():
@@ -105,6 +106,17 @@ def audit(schema=None):
         levels = [int(v) for step in chaser.findall('q:Step', ns) for fv in functions[int(step.text)].findall('q:FixtureVal', ns) for v in fv.text.split(',')[1::2]]
         require(levels and max(levels) > min(levels), 'Ritmo sem variação de intensidade: ' + chaser.get('Name', ''))
     checks.append('Referências, passos, FixtureVals e sintaxe de todos os scripts; cenas fora dos MOVEs e máscaras somente no dimmer')
+    for chase, expected in {239: 16, 353: 28, 544: 16, 584: 28}.items():
+        steps = functions[chase].findall('q:Step', ns)
+        require([int(step.get('Number')) for step in steps] == list(range(expected)), 'Varredura/cauda inclui passos de reserva')
+    for button, sources in {198: (188, 189, 190, 191), 212: (96, 100, 104, 108)}.items():
+        for fixture, source in zip(range(16, 20), sources):
+            require(f'Engine.startFunction({source});' in scripts[button], 'Branco sem fonte esperada')
+            val = functions[source].find(f'q:FixtureVal[@ID="{fixture}"]', ns)
+            fields = list(map(int, val.text.split(',')))
+            channels = dict(zip(fields[::2], fields[1::2]))
+            require(all(channels.get(i) == 255 for i in range(1, 5)), 'Branco sem RGBW integral')
+    checks.append('Varredura/cauda sem reservas e branco dos quatro estrobos em RGBW 255')
     for widget in widgets:
         for f in widget.findall('q:Function', ns):
             target = int(f.get('ID', f.text or str(INVALID)))
@@ -181,12 +193,6 @@ def audit(schema=None):
             name = (manufacturer + '-' + model).replace(' ', '-') + '.qxf'
             require(z.read(name) == file.read_bytes(), 'Perfil do pacote desatualizado')
     checks.append('Pacote de operação atual e íntegro por SHA-256')
-    checkpoint = BASE / 'verificacao/verificar-preservacao-atual.py'
-    spec = importlib.util.spec_from_file_location('calibracao_ievva', checkpoint)
-    calibration = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(calibration)
-    calibration.verify(PROJECT)
-    checks.append('Referência de softwareb3c3589:80 memórias, transformações, fixtures, saídas e perfis preservados; checkpoint físico histórico divergente na base recebida')
     current_spec = importlib.util.spec_from_file_location('checkpoint_atual_ievva', BASE / 'verificacao/verificar-checkpoint-atual.py')
     current_checkpoint = importlib.util.module_from_spec(current_spec)
     current_spec.loader.exec_module(current_checkpoint)

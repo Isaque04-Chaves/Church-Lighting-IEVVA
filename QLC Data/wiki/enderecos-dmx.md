@@ -2,6 +2,8 @@
 
 **[Consulte os mapas oficiais dos canais](canais-oficiais.md).** Configure cada aparelho no modo indicado, mantendo os endereços.
 
+Os canais 161–200 ficam livres no projeto. Os quatro PARs de reserva foram retirados da programação.
+
 | Aparelho | Visor | Modo | Intervalo |
 | --- | --- | --- | --- |
 | PAR LED 01 | **A001** | 10 canais | 001–010 |
@@ -20,10 +22,6 @@
 | PAR LED 14 | **A131** | 10 canais | 131–140 |
 | PAR LED 15 | **A141** | 10 canais | 141–150 |
 | PAR LED 16 | **A151** | 10 canais | 151–160 |
-| PAR LED 17 | **A161** | 10 canais | 161–170 |
-| PAR LED 18 | **A171** | 10 canais | 171–180 |
-| PAR LED 19 | **A181** | 10 canais | 181–190 |
-| PAR LED 20 | **A191** | 10 canais | 191–200 |
 | MOVE 01 | **A201** | 14 canais | 201–214 |
 | MOVE 02 | **A221** | 14 canais | 221–234 |
 | MOVE 03 | **A241** | 14 canais | 241–254 |

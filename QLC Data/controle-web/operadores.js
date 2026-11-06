@@ -148,7 +148,7 @@ function operatorReflow(vcData) {
       if (master) body.appendChild(operatorFrame(master, 'operator-master'));
       effects(pageEl, children);
     } else if (page.caption === 'PAR LED') {
-      header.querySelectorAll('.vc-label')[1].textContent = 'Um único grupo: escolha a cor e ajuste o nível dos 20 PARs juntos.';
+      header.querySelectorAll('.vc-label')[1].textContent = 'Um único grupo: escolha a cor e ajuste o nível dos 16 PARs juntos.';
       effects(pageEl, children);
       const cards = operatorContainer(pageEl, 'operator-pars operator-pars-unified', 'Grupo de todos os PARs');
       const group = children.find(w => w.type === 'Frame' && w.caption === 'TODOS OS PAR');
