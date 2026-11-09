@@ -178,3 +178,11 @@ node "QLC Data/verificacao/validar-pan-relativo.cjs" COPIA_LOOPBACK.qxw 18780 /C
 É a bateria vigente para a coordenada Pan versão 2. Requer cópia somente Loopback, sem saída física. Verifica abertura apagada, centro 50%/50% físico170/127, Pan0/50/100%, três sincronismos, oito focos e migração precisa, edição Pan50% e ACENDER/APAGAR. Para testar reabertura, ligue os MOVEs na cópia, salve com Ctrl+S (barras255), feche e reabra a mesma cópia; execute a bateria. O teste modifica só a memória da cópia e restaura as quatro memórias de Pan editadas.
 
 Validadores anteriores de Pan absoluto são históricos para a posição dos pads/indicadores e não devem ser usados para declarar regressão da escala relativa. Os testes de ritmos permanecem válidos. [Evidências](../wiki/evidencias/2026-10-17-pan-relativo-abertura/README.md).
+
+## Marcação A/B
+
+`validar-marcacao.cjs COPIA_SEM_SAIDA.qxw PORTA RELATORIO.json` testa a sequência no motor real, bloqueio antes da calibração, edição sem movimento, reinício, parada, interrupções e preservação dos demais canais. `validar-marcacao-web.py --workspace COPIA --porta PORTA --saida PASTA` verifica memórias, tempos e layouts mobile/desktop. Execute sequencialmente em cópia somente Loopback. Evidências em `../wiki/evidencias/2026-11-08-marcacao/`; calibração física do corredor pendente.
+
+## Perfis de interface
+
+`validar-perfis-web.py --workspace COPIA --porta PORTA --saida PASTA` confere quatro abas no Operador, liberação por PIN, retorno, reset ao recarregar/reconectar e dez layouts. É uma barreira de interface para evitar acidentes, sem autorização de comandos no servidor. Os testes existentes de áreas avançadas liberam o modo Técnico antes de navegar. Evidências em `../wiki/evidencias/2026-11-08-perfis/`.

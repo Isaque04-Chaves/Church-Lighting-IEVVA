@@ -1,7 +1,9 @@
 """Protege as dez posições atuais, sem alegar conferência física não confirmada."""
 from pathlib import Path
 from lxml import etree as E
-import hashlib,json,argparse,zipfile
+import hashlib,json,argparse,zipfile,tempfile
+from copy import deepcopy
+from urllib.parse import unquote,quote
 BASE=Path(__file__).resolve().parents[1]
 def snapshot(project):
  r=E.parse(str(project),E.XMLParser(remove_blank_text=True));n={'q':r.getroot().nsmap[None]};h=lambda b:hashlib.sha256(b).hexdigest();canon=lambda x:E.tostring(x,method='c14n')
@@ -26,7 +28,31 @@ def verify(project, checkpoint=None):
    active_digest=hashlib.sha256(b''.join(E.tostring(f,method='c14n') for f in fixtures)).hexdigest()
  except (zipfile.BadZipFile,RuntimeError,KeyError) as exc:
   raise ValueError('Backup do checkpoint inválido') from exc
- a=snapshot(project)
+ # Normalize only the explicitly authorized A/B extension; the original router stays exact.
+ marking=BASE/'calibracao/extensao-marcacao-ab.json'
+ current=E.parse(str(project));cn={'q':current.getroot().nsmap[None]}
+ added=[f for f in current.findall('q:Engine/q:Fixture',cn) if f.findtext('q:ID',namespaces=cn) in {'40','41'}]
+ if added:
+  extension=json.loads(marking.read_text())
+  if len(added)!=2:raise ValueError('Marcação: bancos internos incompletos')
+  template=next(f for f in current.findall('q:Engine/q:Fixture',cn) if f.findtext('q:ID',namespaces=cn)=='39')
+  for fixture in added:
+   i=int(fixture.findtext('q:ID',namespaces=cn));expected_fixture=deepcopy(template)
+   for tag,value in [('ID',i),('Name','INTERNO - MARCACAO A' if i==40 else 'INTERNO - MARCACAO B E TEMPOS'),('Address',176+(i-40)*12)]:expected_fixture.find('q:'+tag,cn).text=str(value)
+   canon=lambda x:E.tostring(E.fromstring(E.tostring(x),E.XMLParser(remove_blank_text=True)),method='c14n')
+   if canon(fixture)!=canon(expected_fixture):raise ValueError('Marcação: fixture interno alterado')
+   fixture.getparent().remove(fixture)
+  params=current.find('.//q:Universe[@ID="2"]/q:Output/q:PluginParameters',cn)
+  if params.get('UniverseChannels')!='200':raise ValueError('Marcação: tamanho do Loopback alterado')
+  params.set('UniverseChannels','176')
+  commands=current.findall('.//q:Function[@ID="643"]/q:Command',cn)
+  for edit in reversed(extension['router_edits']):
+   found=[c for c in commands if unquote(c.text or '')==edit['after']]
+   if len(found)!=1:raise ValueError('Marcação: extensão do roteador diverge')
+   found[0].text=quote(edit['before'],safe='')
+  with tempfile.TemporaryDirectory() as tmp:
+   normalized=Path(tmp)/'normalized.qxw';current.write(str(normalized));a=snapshot(normalized)
+ else:a=snapshot(project)
  expected=m['protegido'].copy()
  # The four reserve PARs may be absent; every remaining fixture stays exact.
  if a['fixtures_sha256']==active_digest:expected['fixtures_sha256']=active_digest

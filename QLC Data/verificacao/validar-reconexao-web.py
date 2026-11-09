@@ -53,6 +53,7 @@ with sync_playwright() as pw:
     report['checks'].append('Projeto antigo com as mesmas quatro páginas é rejeitado se falta controle interno')
     page.evaluate("async () => renderPages(await (await fetch('/vc.json')).json())")
     page.wait_for_function('operatorCompatible && !vcRoot.inert')
+    page.get_by_role('button',name='Acesso técnico',exact=True).click();page.get_by_label('PIN de quatro dígitos').fill('4826');page.get_by_role('button',name='Entrar',exact=True).click()
     page.locator('.page-tab').nth(4).click()
     page.wait_for_timeout(200)
     assert page.locator('.move-numbers').count() == 4

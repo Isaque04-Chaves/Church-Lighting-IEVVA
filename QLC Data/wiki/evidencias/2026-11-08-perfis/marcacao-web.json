@@ -1,0 +1,10 @@
+{
+  "physicalOutput": false,
+  "success": true,
+  "checks": [
+    "A/B:16 campos independentes, atualização real do projeto e três controles de tempo",
+    "Tempos inválidos rejeitados com mensagem, sem envio parcial",
+    "Botão real informa bloqueio até a validação física",
+    "Desktop, celular vertical e horizontal sem transbordamento; controles de iniciar/parar acessíveis; brilho continua ao final"
+  ]
+}

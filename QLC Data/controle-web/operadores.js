@@ -81,11 +81,12 @@ function operatorCompatibility(vcData) {
     Array.from({length:10},(_,i)=>900+i).every((id,i)=>widgets.get(id)?.functionId===(i<8?855+i:874+i-8));
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   const brightnessControls = widgets.get(2290)?.functionId===880 && (vcData.pages?.[3]?.children || []).some(w=>w.id===503 && w.type==='Slider');
+  const markingControls = Array.from({length:16},(_,i)=>2360+i).every(id=>widgets.get(id)?.rangeHigh===100) && widgets.get(2379)?.rangeHigh===1 && widgets.get(2380)?.functionId===888 && widgets.get(2381)?.functionId===889;
   const paletteControls = [2160,2161,2162,2163].every((id,i)=>widgets.get(id)?.functionId===876+i);
   const compatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
-    numericControls && manualControls && brightnessControls && paletteControls;
-  return {compatible, brightnessControls, paletteControls};
+    numericControls && manualControls && brightnessControls && paletteControls && markingControls;
+  return {compatible, brightnessControls, paletteControls, markingControls};
 }
 
 function operatorReflow(vcData) {
@@ -97,7 +98,7 @@ function operatorReflow(vcData) {
     if (safetyHost) { safetyHost.inert = true; safetyHost.replaceChildren(); }
     const notice = document.getElementById('connectionNotice');
     notice.hidden = false;
-    notice.textContent = 'Abra o projeto IEVVA atualizado no QLC+ 5.2.2. Confira o pacote completo de projeto e perfis e os arquivos web.' + (!compatibility.brightnessControls ? ' Os controles de intensidade máxima e brilho dos MOVEs não correspondem a esta interface.' : '') + (!compatibility.paletteControls ? ' A paleta de cores dos MOVEs não corresponde a esta interface.' : '');
+    notice.textContent = 'Abra o projeto IEVVA atualizado no QLC+ 5.2.2. Confira o pacote completo de projeto e perfis e os arquivos web.' + (!compatibility.brightnessControls ? ' Os controles de intensidade máxima e brilho dos MOVEs não correspondem a esta interface.' : '') + (!compatibility.markingControls ? ' Faltam os controles atualizados de marcação de cena.' : '') + (!compatibility.paletteControls ? ' A paleta de cores dos MOVEs não corresponde a esta interface.' : '');
     return;
   }
   let safetyHost = document.querySelector('.operator-safety-host');
@@ -210,12 +211,18 @@ function operatorReflow(vcData) {
         ['Cores dos quatro MOVEs',[2160,2161,2162,2163],'operator-move-strobes'],
         ['Pisca dos quatro MOVEs',[2130,2131,2132,2133],'operator-move-strobes'],
         ['Combinações ópticas',[2120,2121,2122,2123,2124,2125],'operator-move-combinations'],
+        ['Marcação de cena',[2380,2381,2382],'operator-move-actions'],
         ['Brilho dos quatro MOVEs',[503],'operator-move-brightness']
       ]) {
         const titleEl=document.createElement('h2');titleEl.textContent=title;pageEl.appendChild(titleEl);
         const grid=operatorContainer(pageEl,classes,title);
         children.filter(w=>ids.includes(w.id)).sort((a,b)=>a.id-b.id).forEach(w=>{
           const el=operatorEl(w);grid.appendChild(el);
+          if(w.id===2382){
+            el.hidden=true;const stage=document.createElement('p');stage.className='marking-stage';stage.setAttribute('role','status');grid.appendChild(stage);
+            const refresh=()=>{stage.textContent=['Parado','Indo para A','Em A · aguarde o sinal','Sinal de partida','Prepare-se para o percurso','Acompanhando A → B','Concluído · parado em B','Bloqueado · confira A/B, tempos e liberação em Avançado → Marcação'][Math.round(Number(state.widgets[2382]?.data.value)||0)]||'Parado';};refresh();
+            const timer=setInterval(()=>{if(!stage.isConnected)clearInterval(timer);else refresh();},250);
+          }
           if(w.type!=='Button')return;
           el.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();if(operatorConnected()&&!vcRoot.inert)state.socket.send(`QLC+API|setFunctionStatus|${w.functionId}|1`);},true);
         });

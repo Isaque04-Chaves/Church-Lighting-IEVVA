@@ -1,0 +1,15 @@
+{
+  "physicalOutput": false,
+  "success": true,
+  "checks": [
+    "Bloqueio antes da validação: nenhuma posição, luz ou óptica alterada",
+    "Editar16 posições individuais e tempos não movimenta os aparelhos",
+    "A exata, espera, um corte de dimmer, espera, percurso progressivo, B exata e retenção; óptica e demais aparelhos preservados",
+    "Novo clique durante o percurso reinicia pela posição atual e retorna a A",
+    "Parar acompanhamento conserva a posição atual",
+    "Apagar durante o sinal cancela a sequência sem reacendimento posterior",
+    "Chamar cena existente cancela acompanhamento sem disputa de posições",
+    "Pad manual cancela a marcação",
+    "CONTROLE MANUAL / INDEPENDENTES também cancela sem precisar arrastar pad"
+  ]
+}

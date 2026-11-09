@@ -14,6 +14,7 @@ with sync_playwright() as pw:
   for agent,ua in [('Samsung Internet','Mozilla/5.0 (Linux; Android 14; SAMSUNG SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Safari/537.36'),('Safari','Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1')]:
    page=browser.new_page(user_agent=ua,has_touch=True,viewport={'width':800,'height':1280});page.on('pageerror',lambda e:report['errors'].append(str(e)))
    page.goto(f'http://127.0.0.1:{a.porta}/operadores.html');page.wait_for_function('operatorCompatible&&!vcRoot.inert')
+   page.get_by_role('button',name='Acesso técnico',exact=True).click();page.get_by_label('PIN de quatro dígitos').fill('4826');page.get_by_role('button',name='Entrar',exact=True).click()
    for width,height in [(390,664),(800,1280),(1280,800),(1200,800),(1920,1080)]:
     page.set_viewport_size({'width':width,'height':height})
     # Reproduzir também a classe automática que acionava o dropdown nativo.

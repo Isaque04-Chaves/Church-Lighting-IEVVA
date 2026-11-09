@@ -1,0 +1,9 @@
+{
+  "physicalOutput": false,
+  "checks": [
+    "Dez nomes corretos e80 campos vinculados às memórias do projeto, incluindo seletor nativo de dez páginas",
+    "Edição real das duas cenas novas, atualização das memórias e chamada pelos botões corretos",
+    "Dez botões visíveis nos layouts vertical, horizontal e desktop, sem transbordamento horizontal"
+  ],
+  "success": true
+}

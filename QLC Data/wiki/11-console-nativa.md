@@ -35,6 +35,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 
 | Problema | Confira / faça |
 | --- | --- |
+| Aba desapareceu | Um clique direito pode destacá-la. Use Alt+Tab, localize a janela da página e feche somente essa janela para devolver a aba. Se não a encontrar, salve o projeto e reinicie o QLC+ abrindo o QXW vigente. |
 | Tudo apagado | Cena, GERAL, grupos e BLACKOUT |
 | Só uma luz apagada | Cor, barra do aparelho e barra do grupo |
 | Barra não arrasta | Modo de operação da Virtual Console |
@@ -46,3 +47,5 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 **Lembretes:** focos editáveis em POSICOES; chamar em MOVIMENTOS; Ctrl+S para salvar. Ritmos aguardam liberação. BLACKOUT não para motores. Centralizar não é reset. Não altere a configuração técnica durante o culto.
 
 Responsável: _____________________ · Contato: _____________________
+
+[Operador, acesso técnico com PIN e modo kiosk no Windows](perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.

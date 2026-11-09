@@ -21,8 +21,9 @@ with sync_playwright() as pw:
  try:
   page.goto(f'http://127.0.0.1:{a.porta}/operadores.html');page.wait_for_function('operatorCompatible&&!vcRoot.inert')
   page.evaluate('window.testCommands=[]; const send=state.socket.send.bind(state.socket);state.socket.send=(s)=>{testCommands.push(s);send(s)}')
+  page.get_by_role('button',name='Acesso técnico',exact=True).click();page.get_by_label('PIN de quatro dígitos').fill('4826');page.get_by_role('button',name='Entrar',exact=True).click()
   page.locator('.page-tab').nth(4).click();page.get_by_role('tab',name='EDITAR POSIÇÕES',exact=True).click()
-  form=page.locator('.move-scene-editor');select=form.locator('select')
+  form=page.locator('.move-scene-editor:visible');select=form.locator('select')
   assert select.locator('option').all_text_contents()==expected
   saved=page.evaluate('Array.from({length:16},(_,i)=>state.widgets[864+i].data.value)')
   for scene in range(10):

@@ -35,3 +35,7 @@ Referência recebida em24/10/2026: o checkpointe7c9add já divergia na main0cb63
 Checkpoint de software das dez cenas: `QLC Data/calibracao/2026-11-04-bcb3326/`. Execute `verificacao/verificar-checkpoint-atual.py` para proteger80 valores e roteador completo. Não chamar de checkpoint fisicamente validado sem confirmação do operador. Não sobrescrever referências anteriores.
 
 Confirmação do operador registrada em04/11/2026: as dez cenas do checkpoint2026-11-04-bcb3326 estão validadas fisicamente, incluindo cenas9 e10. Não alterar posições ao atualizar a interface; preservar a referência física anterior. O agente não fez ensaio físico.
+
+## Marcação A/B
+
+A sequência autorizada fica na extensão `QLC Data/marcacao/roteador.js`, embarcada na função643. Dois bancos internos40/41 e Loopback200canais não alteram o patch físico. `verificar-checkpoint-atual.py` normaliza exclusivamente essa extensão documentada em `calibracao/extensao-marcacao-ab.json`, preservando as80 memórias originais. A/B começam provisórios e bloqueados até validação física. Ao editar a fonte, use `marcacao/atualizar-roteador.py`, confira a guarda antes/depois, rode os testes de motor/web em cópia sem saída e regenere os pacotes.

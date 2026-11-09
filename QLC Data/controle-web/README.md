@@ -164,3 +164,7 @@ Guias mantêm palavras inteiras. Até1400px, navegação usa a primeira linha co
 ## Escala reduzida
 
 A interface utiliza escala visual80%, preservando a largura disponível, as palavras inteiras das guias e o alinhamento das linhas. Atualize operadores.css e operadores.html juntos (CSS20261105-escala80). A redução também abrange fontes, barras, ícones e espaçamentos. [Verificações e capturas](../wiki/evidencias/2026-11-05-escala80/README.md).
+
+[Marcação de cena — posições A/B, sinal de partida e acompanhamento do formando](../wiki/marcacao-cena.md). Configure em Avançado → Marcação, valide no local e salve no QLC+.
+
+[Operador, acesso técnico com PIN e modo kiosk no Windows](../wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.

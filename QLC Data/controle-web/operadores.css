@@ -618,3 +618,26 @@ body {font-optical-sizing:auto;font-weight:400;}
  width: auto;
  min-height: calc(100dvh / var(--operator-ui-scale));
 }
+
+.marking-stage { grid-column: 1 / -1; margin: .3rem 0; text-align: center; }
+
+/* Acesso técnico discreto. A aba avançada só aparece após liberar o perfil. */
+.profile-access { flex: 0 0 auto; min-height: 44px; min-width: 44px; padding: 8px 12px; border: 1px solid #4e6d8d; border-radius: 8px; background: transparent; color: #b0c4e0; font: inherit; cursor: pointer; }
+.profile-access:focus-visible { outline: 3px solid #78b8ff; }
+.profile-access:disabled { opacity: .45; cursor: default; }
+body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat(4, minmax(min-content, 1fr)); }
+#profileDialog { width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 24px; border: 1px solid #54759a; border-radius: 12px; background: #102342; color: #e8eef3; font: 16px/1.5 system-ui,sans-serif; }
+#profileDialog::backdrop { background: #000a; }
+#profileDialog h2 { margin: 0 0 12px; }
+#profileDialog label { display: block; }
+#profilePIN { width: 100%; min-height: 48px; margin-top: 8px; padding: 10px; border: 1px solid #54759a; border-radius: 6px; background: #0c1930; color: white; font: 24px system-ui; letter-spacing: .3em; }
+#profileMessage { min-height: 24px; color: #ffd1b8; }
+.profile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.profile-actions button { min-height: 48px; border: 1px solid #54759a; border-radius: 6px; background: #244d77; color: white; font: inherit; cursor: pointer; }
+
+.profile-access[aria-pressed="true"] { border-color: #70c4bb; background: #174b50; }
+@media(max-width:1400px) {
+ .topbar {grid-template-columns:78px minmax(0,1fr) 44px;}
+ .profile-access {grid-column:3;grid-row:2;min-width:44px;padding:4px;}
+ .operator-safety-host {grid-column:2;}
+}

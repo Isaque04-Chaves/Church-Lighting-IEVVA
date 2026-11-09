@@ -1,0 +1,77 @@
+{
+  "physicalOutput": false,
+  "checks": [
+    {
+      "agent": "Samsung Internet",
+      "width": 390,
+      "height": 664,
+      "tabs": 5,
+      "dropdown": false
+    },
+    {
+      "agent": "Samsung Internet",
+      "width": 800,
+      "height": 1280,
+      "tabs": 5,
+      "dropdown": false
+    },
+    {
+      "agent": "Samsung Internet",
+      "width": 1280,
+      "height": 800,
+      "tabs": 5,
+      "dropdown": false
+    },
+    {
+      "agent": "Samsung Internet",
+      "width": 1200,
+      "height": 800,
+      "tabs": 5,
+      "dropdown": false
+    },
+    {
+      "agent": "Samsung Internet",
+      "width": 1920,
+      "height": 1080,
+      "tabs": 5,
+      "dropdown": false
+    },
+    {
+      "agent": "Safari",
+      "width": 390,
+      "height": 664,
+      "tabs": 5,
+      "dropdown": false
+    },
+    {
+      "agent": "Safari",
+      "width": 800,
+      "height": 1280,
+      "tabs": 5,
+      "dropdown": false
+    },
+    {
+      "agent": "Safari",
+      "width": 1280,
+      "height": 800,
+      "tabs": 5,
+      "dropdown": false
+    },
+    {
+      "agent": "Safari",
+      "width": 1200,
+      "height": 800,
+      "tabs": 5,
+      "dropdown": false
+    },
+    {
+      "agent": "Safari",
+      "width": 1920,
+      "height": 1080,
+      "tabs": 5,
+      "dropdown": false
+    }
+  ],
+  "errors": [],
+  "success": true
+}

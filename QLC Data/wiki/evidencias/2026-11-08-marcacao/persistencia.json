@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "savedBy": "Ctrl+S real no QLC+ 5.2.2",
+  "values": [
+    31,
+    21,
+    41,
+    31,
+    51,
+    41,
+    61,
+    51,
+    61,
+    51,
+    51,
+    41,
+    41,
+    31,
+    31,
+    21,
+    3,
+    25,
+    4,
+    1
+  ],
+  "memoriasAnterioresPreservadas": 80,
+  "reloadVerified": true,
+  "startupDarkEvenWhenMarkingEnabled": true
+}

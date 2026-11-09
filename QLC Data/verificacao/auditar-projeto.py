@@ -155,7 +155,15 @@ def audit(schema=None):
     checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
 
     by_id = {int(w.get('ID')): w for w in widgets}
-    require(by_id[500].find('q:Multipage', ns).get('PagesNum') == '2', 'MOVIMENTO deve conter apenas EFEITOS e POSICOES')
+    require(by_id[275].find('q:PIN', ns) is not None and bool(by_id[275].findtext('q:PIN', namespaces=ns)), 'Aba avançada sem PIN contra alterações acidentais')
+    require(by_id[500].find('q:Multipage', ns).get('PagesNum') == '3', 'MOVIMENTO deve conter EFEITOS, POSICOES e MARCACAO')
+    require(by_id[2350].get('Page') == '2', 'Editor de marcação fora da terceira área')
+    for i in range(16):
+        level=by_id[2360+i].find('q:Level', ns);ch=level.find('q:Channel', ns)
+        require(level.get('HighLimit')=='100' and ch.get('Fixture')==str(40+i//12) and int(ch.text)==i%12, 'Marcação sem memória individual persistente')
+    for i in [2380,2381]:require(by_id[i].getparent().get('ID')=='2100', 'Marcação fora de MOVIMENTOS')
+    require((BASE/'marcacao/roteador.js').read_text() in scripts[643], 'Fonte da marcação diverge do roteador embarcado')
+    require('markingTick();markingFeedback();' in scripts[643], 'Marcação não integrada ao roteador')
     for i in range(80):
         widget = by_id[800+i]; level = widget.find('q:Level', ns)
         require(level.get('LowLimit') == '0' and level.get('HighLimit') == '100', 'Posição fora de porcentagem')
@@ -177,7 +185,7 @@ def audit(schema=None):
         require(int(by_id[2004+i].find('q:Level/q:Channel', ns).text) == 111+i, 'Banco de limites sem vínculo correto')
     for move, pad in enumerate([283,287,291,295]):
         require(by_id[pad].getparent().get('ID') == str(2000+move), 'Pad fora do recorte sem barras de limites')
-    checks.append('80 posições persistentes, dez focos em página própria e duas áreas de configuração, limites em graus e supervisores de ritmos contínuos')
+    checks.append('80 posições persistentes, dez focos em página própria e três áreas de configuração, limites em graus e supervisores de ritmos contínuos')
 
     metadata = json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())
     require(metadata['widgets'] == len(widgets) and metadata['functions'] == len(functions), 'Contagem da auditoria desatualizada')

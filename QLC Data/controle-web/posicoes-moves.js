@@ -27,7 +27,7 @@ function installMoveNumbers(widget, card, index) {
 function installMoveSceneEditor(frame, panel) {
   const content=panel.querySelector(':scope > .vc-frame-content');
   panel.querySelector(':scope > .vc-frame-header')?.remove();
-  const editor=frame.children.find(w=>w.id===720);if(editor)operatorEl(editor)?.remove();
+  for(const id of [720,2350]){const editor=frame.children.find(w=>w.id===id);if(editor)operatorEl(editor)?.remove();}
   const tabs=document.createElement('div');tabs.className='operator-move-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Ajustes dos MOVEs');
   const effects=document.createElement('div');effects.className='operator-move-effects';
   [...frame.children.filter(w=>w.type==='Slider')].sort((a,b)=>a.id-b.id).forEach(w=>effects.appendChild(operatorEl(w)));
@@ -47,8 +47,38 @@ function installMoveSceneEditor(frame, panel) {
   form.addEventListener('input',e=>{if(e.target!==select){dirty=true;status.textContent='Alterações pendentes: toque ATUALIZAR POSIÇÕES.';}});
   select.addEventListener('change',()=>{if(dirty&&!apply()){select.value=String(selected);return;}selected=Number(select.value);inputs.forEach((input,i)=>{input.dataset.widgetId=String(800+selected*8+i);const value=String(state.widgets[800+selected*8+i]?.data.value??[50,50][i%2]);if(input.value!==value)input.value=value;});});
   form.addEventListener('submit',e=>{e.preventDefault();apply();});
-  const panes=[effects,form];
-  const buttons=['EFEITOS','EDITAR POSIÇÕES'].map((title,index)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.setAttribute('role','tab');b.addEventListener('click',()=>show(index));tabs.appendChild(b);return b;});
+  const marking=installMarkingEditor(frame);
+  const panes=[effects,form,marking];
+  const buttons=['EFEITOS','EDITAR POSIÇÕES','MARCAÇÃO'].map((title,index)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.setAttribute('role','tab');b.addEventListener('click',()=>show(index));tabs.appendChild(b);return b;});
   function show(index){panes.forEach((pane,i)=>{pane.hidden=i!==index;});buttons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));});if(index===1)refresh();}
   content.append(tabs,...panes);show(0);refresh();const timer=setInterval(()=>{if(!form.isConnected)clearInterval(timer);else refresh();},250);
+}
+
+
+/* Memórias A/B independentes, gravadas no QXW; editar não movimenta. */
+function installMarkingEditor() {
+ const form=document.createElement('form');form.className='move-scene-editor';
+ const help=document.createElement('p');help.textContent='Calibre A (início) e B (final) para cada MOVE. Depois libere a marcação e salve no QLC+. A edição não move os aparelhos.';form.appendChild(help);
+ const label=document.createElement('label');label.textContent='Posição para editar';
+ const select=document.createElement('select');select.setAttribute('aria-label','Posição da marcação');select.add(new Option('A · Início do corredor','0'));select.add(new Option('B · Final do corredor','1'));label.appendChild(select);form.appendChild(label);
+ const grid=document.createElement('div');grid.className='move-scene-fields';const positions=[];
+ for(let m=0;m<4;m++){
+  const card=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=`MOVE ${m+1}`;card.appendChild(legend);
+  for(let axis=0;axis<2;axis++){
+   const wrap=document.createElement('label');wrap.textContent=['Pan (%)','Tilt (%)'][axis];const input=document.createElement('input');Object.assign(input,{type:'number',min:'0',max:'100',step:'1',required:true});input.setAttribute('aria-label',`Marcação MOVE ${m+1} ${['Pan','Tilt'][axis]} (%)`);positions.push(input);wrap.appendChild(input);card.appendChild(wrap);
+  }grid.appendChild(card);
+ }form.appendChild(grid);
+ const timings=document.createElement('div');timings.className='move-scene-fields';const settings=[];
+ for(const [title,min,max,id]of [['Chegada a A (s)',1,10,2376],['Percurso A–B (s)',3,120,2377],['Sinal (décimos de segundo)',1,10,2378]]){
+  const wrap=document.createElement('label');wrap.textContent=title;const input=document.createElement('input');Object.assign(input,{type:'number',min:String(min),max:String(max),step:'1',required:true});input.setAttribute('aria-label',title);input.dataset.widgetId=String(id);settings.push(input);wrap.appendChild(input);timings.appendChild(wrap);
+ }
+ const enabledLabel=document.createElement('label');enabledLabel.textContent='Posições validadas fisicamente';const enabled=document.createElement('select');enabled.setAttribute('aria-label','Liberar marcação');enabled.add(new Option('Não · execução bloqueada','0'));enabled.add(new Option('Sim · liberar execução','1'));enabled.dataset.widgetId='2379';settings.push(enabled);enabledLabel.appendChild(enabled);timings.appendChild(enabledLabel);form.appendChild(timings);
+ const save=document.createElement('button');save.type='submit';save.textContent='ATUALIZAR MARCAÇÃO';form.appendChild(save);
+ const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Depois de atualizar, use Salvar no QLC+ para gravar A, B e os tempos.';form.appendChild(status);
+ let selected=0,dirty=false;
+ function refresh(force=false){if(!force&&(dirty||!operatorConnected()||form.contains(document.activeElement)))return;positions.forEach((input,i)=>{const id=2360+selected*8+i;input.dataset.widgetId=String(id);input.value=String(state.widgets[id]?.data.value??[50,100][i%2]);});settings.forEach(input=>input.value=String(state.widgets[input.dataset.widgetId]?.data.value??0));}
+ function apply(){if(!operatorConnected()||vcRoot.inert){status.textContent='Sem conexão com a mesa.';return false;}if(!form.reportValidity())return false;if(Number(settings[1].value)<=Number(settings[0].value)){status.textContent='O percurso A–B deve durar mais que a chegada a A.';return false;}for(const input of [...positions,...settings])sendWidgetCommand(Number(input.dataset.widgetId),String(Number(input.value)));dirty=false;status.textContent='Marcação atualizada. Use Salvar no QLC+ para manter após fechar.';return true;}
+ form.addEventListener('input',event=>{if(event.target!==select)dirty=true;});form.addEventListener('submit',event=>{event.preventDefault();apply();});
+ select.addEventListener('change',()=>{if(dirty&&!apply()){select.value=String(selected);return;}selected=Number(select.value);refresh(true);});
+ refresh(true);const timer=setInterval(()=>{if(!form.isConnected)clearInterval(timer);else if(form.getClientRects().length)refresh();},350);return form;
 }

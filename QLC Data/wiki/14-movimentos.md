@@ -34,3 +34,5 @@ Os canais com barras em **MOVIMENTO AVANÇADO → EFEITOS** estão marcados **MA
 **Padrão:** volta ao estrobo desligado/luz contínua e zera gobos, prisma, uniforme e automático/som (CH7/9/10/12/13), preservando a roda de cores. Preserva as posições, o brilho, o foco e a velocidade de movimento; não aciona reset do aparelho.
 
 **Pisca no 3D:** atualize também o perfil BEAM 14CH fornecido e reabra o QLC+. O CH7 agora identifica luz contínua e estrobo para o simulador. No Monitor DMX, os quatro botões devem enviar 0, 25, 90 e 180 aos endereços 207, 227, 247 e 267. A frequência e a aparência reais precisam ser conferidas nos aparelhos; o 3D é uma aproximação.
+
+[Marcação de cena — posições A/B, sinal de partida e acompanhamento do formando](marcacao-cena.md). Configure em Avançado → Marcação, valide no local e salve no QLC+.
