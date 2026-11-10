@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Duas abas independentes; troca na mesa não muda navegadores e vice-versa",
+    "200 trocas reais de aba sem enviar VC_PAGE nem reconstruir a página desktop",
+    "Brilho transmitido e recebido nos dois clientes e no projeto desktop",
+    "Reload inicia em CULTO sem mudar a mesa; sem erros JavaScript"
+  ]
+}

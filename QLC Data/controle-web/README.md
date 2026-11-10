@@ -85,15 +85,15 @@ O computador da mesa mantém o **QLC+ 5.2.2** aberto com o projeto vigente. O ce
 
 [Passo a passo completo: QLC+, rede, celular e espelhamento](CONFIGURACAO.md).
 
-A interface usa densidade compacta no celular, com topo reduzido e pads de 210 px. Após atualizar os quatro arquivos, recarregue; se necessário abra `/operadores.html?v=cenas-moves` para buscar o HTML novo.
+A interface usa densidade compacta no celular, com topo reduzido e pads de 210 px. Após atualizar os cinco arquivos, recarregue; se necessário abra `/operadores.html?v=cenas-moves` para buscar o HTML novo.
 
 O tema da interface é azul escuro; as paletas conservam as cores que identificam a luz.
 
 ## Instalar no computador da mesa
 
-1. Extraia o [pacote de operação](../pacote-operacao-ievva.zip) inteiro e abra `infraestrutura-iluminacao-igreja-univ1.qxw`. Mantenha os sete QXFs junto dele.
+1. Extraia o [pacote de operação](../pacote-operacao-ievva.zip) inteiro e abra `infraestrutura-iluminacao-igreja-univ1.qxw`. Mantenha os oito QXFs junto dele.
 2. Habilite o servidor web do QLC+ e confira sua porta.
-3. Copie **quatro arquivos** desta pasta para a pasta **web** da instalação do QLC+: `operadores.html`, `operadores.css`, `operadores.js` e `posicoes-moves.js`. Preserve `webaccess-v5.js` e `webaccess-v5.css` originais. Copiar apenas ao lado do QXW não instala a página.
+3. Copie **cinco arquivos** desta pasta para a pasta **web** da instalação do QLC+: `operadores.html`, `operadores.css`, `operadores.js`, `posicoes-moves.js` e `perfis-acesso.js`. Preserve `webaccess-v5.js` e `webaccess-v5.css` originais. Copiar apenas ao lado do QXW não instala a página.
 4. Com Python disponível, o auxiliar faz essa cópia:
 
    ```text
@@ -170,3 +170,5 @@ A interface utiliza escala visual80%, preservando a largura disponível, as pala
 [Operador, acesso técnico com PIN e modo kiosk no Windows](../wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
 
 **Marcação:** o controle Liberar foi substituído por **Tempo de espera após pisca (s)**, de0a120, padrão2. Atualize os arquivos web com o instalador para usar esse campo com o QXW atual; posições A/B e tempos1s/20s/0,1s estão preservados.
+
+**Navegação com vários acessos (10/11/2026):** cada navegador escolhe sua própria aba, sem mudar a aba do desktop ou de outro celular. Luzes, valores e comandos continuam compartilhados. A atualização reduz reconstruções da interface nativa observadas com crescimento de memória no ensaio Linux; o fechamento relatado no Windows ainda não foi reproduzido. Reinstale os cinco arquivos, reinicie o QLC+ fora da operação e recarregue os navegadores. [Diagnóstico e coleta do erro no Windows](../wiki/estabilidade-qlc.md).
