@@ -1,0 +1,66 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "pid": 109669,
+  "phases": [
+    {
+      "name": "idle",
+      "before": {
+        "httpMs": 32,
+        "memory": "VmRSS:\t  154112 kB",
+        "pages": 5
+      },
+      "iterations": 80,
+      "after": {
+        "httpMs": 14,
+        "memory": "VmRSS:\t  155920 kB",
+        "pages": 5
+      }
+    },
+    {
+      "name": "navigation",
+      "before": {
+        "httpMs": 12,
+        "memory": "VmRSS:\t  155920 kB",
+        "pages": 5
+      },
+      "iterations": 96,
+      "after": {
+        "httpMs": 14,
+        "memory": "VmRSS:\t  779196 kB",
+        "pages": 5
+      }
+    },
+    {
+      "name": "sliders_and_scenes",
+      "before": {
+        "httpMs": 11,
+        "memory": "VmRSS:\t  779236 kB",
+        "pages": 5
+      },
+      "iterations": 334,
+      "after": {
+        "httpMs": 13,
+        "memory": "VmRSS:\t  779240 kB",
+        "pages": 5
+      }
+    },
+    {
+      "name": "reconnect",
+      "before": {
+        "httpMs": 23,
+        "memory": "VmRSS:\t  779240 kB",
+        "pages": 5
+      },
+      "iterations": 95,
+      "after": {
+        "httpMs": 16,
+        "memory": "VmRSS:\t  780940 kB",
+        "pages": 5
+      }
+    }
+  ],
+  "errors": [],
+  "note": "Linux Qt software, --no3d; dois contextos Chromium independentes e Virtual Console desktop aberto",
+  "elapsedSeconds": 107.1
+}

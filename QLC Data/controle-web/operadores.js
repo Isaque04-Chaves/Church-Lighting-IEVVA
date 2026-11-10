@@ -5,6 +5,18 @@ const nativeRenderPages = renderPages;
 const nativeSetStatus = setStatus;
 const nativeSelectPage = setSelectedPage;
 const nativeApplyFramePage = applyFramePage;
+const nativeSendMessage = sendMessage;
+const nativeHandleSocketMessage = handleSocketMessage;
+// VC_PAGE altera a página nativa e reconstrói seus itens QML. Cada navegador
+// navega localmente; valores/comandos dos equipamentos continuam compartilhados.
+sendMessage = function (message) {
+  if (String(message).split('|', 1)[0] === 'VC_PAGE') return;
+  return nativeSendMessage(message);
+};
+handleSocketMessage = function (event) {
+  if (String(event.data).split('|', 1)[0] === 'VC_PAGE') return;
+  return nativeHandleSocketMessage(event);
+};
 // A apresentação usa suas abas próprias para efeitos e posições.
 applyFramePage = function (id, pageIndex) {
   nativeApplyFramePage(id, Number(id) === 500 ? 0 : pageIndex);
@@ -264,7 +276,8 @@ function operatorReflow(vcData) {
 }
 
 renderPages = function (vcData) {
-  nativeRenderPages(vcData);
+  const localPage = Number.isInteger(state.selectedPage) && state.selectedPage >= 0 && state.selectedPage < (vcData.pages || []).length ? state.selectedPage : 0;
+  nativeRenderPages({ ...vcData, selectedPage: localPage });
   operatorReflow(vcData);
   configureMobileNavigation();
 };

@@ -1,0 +1,28 @@
+{
+  "physicalOutput": false,
+  "platform": "Linux Qt6.8.2 software --no3d",
+  "closureReproduced": false,
+  "navigationBeforeFix": {
+    "commands": 240,
+    "rssSamplesKB": [
+      1044140,
+      1313244,
+      1570900
+    ],
+    "source": "stdout de /tmp/qlc-repetir-navegacao.py antes da alteração; relatório temporário foi reaproveitado no controle seguinte"
+  },
+  "desktopOutsideConsole": {
+    "commands": 240,
+    "rssSamplesKB": [
+      1605908,
+      1606508,
+      1607120
+    ]
+  },
+  "afterFix": {
+    "realTabClicks": 200,
+    "rssAfterKB": 1606028,
+    "source": "ps -p109669 após validar-navegacao-multicliente.py"
+  },
+  "caveat": "Medições de sessão única; fechamento Windows não reproduzido. Navegação desktop ainda usa reconstrução nativa."
+}
