@@ -641,3 +641,6 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
  .profile-access {grid-column:3;grid-row:2;min-width:44px;padding:4px;}
  .operator-safety-host {grid-column:2;}
 }
+
+/* Quatro combinações na aba MOVIMENTOS: grade balanceada de duas colunas. */
+.operator-page[data-console="MOVIMENTOS"] .operator-move-combinations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }

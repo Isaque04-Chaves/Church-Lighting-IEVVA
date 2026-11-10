@@ -25,14 +25,14 @@ function markingCancel(reason,keepDark) {
 }
 function markingStart() {
  markingCancel();
- if(markingRead(19)!==1||markingRead(17)<=markingRead(16)){markingStatus=7;return;}
+ if(markingRead(17)<=markingRead(16)){markingStatus=7;return;}
  for(var sync=884;sync<=887;sync++)Engine.stopFunction(sync);
  Engine.startFunction(884);Engine.startFunction(885);
  powerTarget=255;pendingPowerSync=true;
  for(var m=0;m<4;m++){Engine.setFixture(fixtures[m],5,255);Engine.setFixture(fixtures[m],6,0);}
  for(var f=638;f<=642;f++)Engine.stopFunction(f);
  mode=-1;
- marking={started:Date.now(),from:requests.map(function(p){return p.slice();}),a:markingTargets(0),b:markingTargets(8),fast:Math.max(1,Math.min(10,markingRead(16)))*1000,slow:Math.max(3,Math.min(120,markingRead(17)))*1000,pulse:Math.max(1,Math.min(10,markingRead(18)))*100,phase:0};
+ marking={started:Date.now(),from:requests.map(function(p){return p.slice();}),a:markingTargets(0),b:markingTargets(8),fast:Math.max(1,Math.min(10,markingRead(16)))*1000,slow:Math.max(3,Math.min(120,markingRead(17)))*1000,pulse:Math.max(1,Math.min(10,markingRead(18)))*100,postFlashWait:Math.max(0,Math.min(120,markingRead(19)))*1000,phase:0};
  previous=inputPositions();
 }
 function markingInterpolate(from,to,fraction,smooth) {
@@ -47,14 +47,13 @@ function markingTick() {
  var serial=markingRead(21);
  if(serial!==markingSerial){markingSerial=serial;if(markingRead(20)===1)markingStart();else {markingCancel();markingStatus=0;}}
  if(!marking)return;
- if(markingRead(19)!==1){markingCancel();markingStatus=7;return;}
  var now=Date.now(),elapsed=now-marking.started;
  var phase=marking.phase||1;
- var duration=phase===1?marking.fast:phase===2||phase===4?2000:phase===3?marking.pulse:marking.slow;
+ var duration=phase===1?marking.fast:phase===2?2000:phase===4?marking.postFlashWait:phase===3?marking.pulse:marking.slow;
  if(elapsed>=duration){
   if(phase===1)markingInterpolate(marking.a,marking.a,1,false);
   if(phase===5)markingInterpolate(marking.b,marking.b,1,false);
-  phase++;marking.started=now;elapsed=0;
+  phase++;if(phase===4&&marking.postFlashWait===0)phase=5;marking.started=now;elapsed=0;
  }
  if(phase!==marking.phase){
   for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],5,phase===3?0:255);

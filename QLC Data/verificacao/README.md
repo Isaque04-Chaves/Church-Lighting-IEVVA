@@ -186,3 +186,7 @@ Validadores anteriores de Pan absoluto são históricos para a posição dos pad
 ## Perfis de interface
 
 `validar-perfis-web.py --workspace COPIA --porta PORTA --saida PASTA` confere quatro abas no Operador, liberação por PIN, retorno, reset ao recarregar/reconectar e dez layouts. É uma barreira de interface para evitar acidentes, sem autorização de comandos no servidor. Os testes existentes de áreas avançadas liberam o modo Técnico antes de navegar. Evidências em `../wiki/evidencias/2026-11-08-perfis/`.
+
+## Espera após pisca da marcação
+
+O widget2379 agora é um tempo0–120s (padrão2), não liberação. `validar-marcacao.cjs` confere pausas0/1/3s e comandos de interrupção; `validar-marcacao-web.py` confere os quatro tempos, ausência do seletor Liberar e atualização do campo. `validar-serializacao-checkpoint.py` aceita Command agregado/repartido e fixtures reordenados somente quando o código completo e as definições permanecem exatos; rejeita alteração de posição, endereço, saída ou comando não autorizado. Os checkpoints físicos anteriores não são sobrescritos.

@@ -23,8 +23,8 @@ ws.onopen=async()=>{
   const data=await(await fetch(`http://127.0.0.1:${port}/vc.json`)).json();const find=(x,id)=>{if(!x||typeof x!=='object')return;if(x.id===id)return x;for(const v of Object.values(x)){const a=find(v,id);if(a)return a}};
   saved=Array.from({length:20},(_,i)=>find(data,2360+i).value);
   ws.send('VC_PAGE|3');await wait(600);await call(889);const baseline=await values();
-  set(2379,0);await wait(150);await call(888);await wait(450);assert.equal(await stage(),7);assert.deepEqual(await values(),baseline);report.checks.push('Bloqueio antes da validação: nenhuma posição, luz ou óptica alterada');
-  const a=[30,20,40,30,60,40,70,50],b=[60,60,55,55,45,50,40,45];[...a,...b,1,3,6,1].forEach((v,i)=>set(2360+i,v));await wait(400);assert.deepEqual(await values(),baseline);report.checks.push('Editar16 posições individuais e tempos não movimenta os aparelhos');
+  set(2376,3);set(2377,3);await wait(150);await call(888);await wait(450);assert.equal(await stage(),7);assert.deepEqual(await values(),baseline);report.checks.push('Tempos inválidos bloqueados: nenhuma posição, luz ou óptica alterada');
+  const a=[30,20,40,30,60,40,70,50],b=[60,60,55,55,45,50,40,45];[...a,...b,1,3,6,2].forEach((v,i)=>set(2360+i,v));await wait(400);assert.deepEqual(await values(),baseline);report.checks.push('Editar16 posições individuais e tempos não movimenta os aparelhos');
   await call(888);await awaitStage(2);assert.deepEqual(coords(await values()),target(a));
   await awaitStage(3);let v=await values();for(const ad of addresses){assert.equal(v[ad+5],0);assert.equal(v[ad+6],0)}
   await awaitStage(4);v=await values();for(const ad of addresses)assert.equal(v[ad+5],255);

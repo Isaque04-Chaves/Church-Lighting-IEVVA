@@ -1,0 +1,35 @@
+{
+  "physicalOutput": false,
+  "success": true,
+  "checks": [
+    {
+      "waitSeconds": 0,
+      "observedWaitMs": 0,
+      "stages": [
+        3,
+        5
+      ],
+      "positionHeld": true
+    },
+    {
+      "waitSeconds": 1,
+      "observedWaitMs": 992,
+      "stages": [
+        3,
+        4,
+        5
+      ],
+      "positionHeld": true
+    },
+    {
+      "waitSeconds": 3,
+      "observedWaitMs": 2954,
+      "stages": [
+        3,
+        4,
+        5
+      ],
+      "positionHeld": true
+    }
+  ]
+}

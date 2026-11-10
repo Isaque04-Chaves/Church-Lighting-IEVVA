@@ -41,7 +41,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 [Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: duas barras conjuntas de ventoinhas e ejeção contínua, com PARAR FUMACA.
 
-[MOVIMENTOS: oito focos, pisca e seis combinações](wiki/14-movimentos.md).
+[MOVIMENTOS: dez focos, pisca e quatro combinações](wiki/14-movimentos.md).
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
@@ -68,3 +68,5 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 [Marcação de cena — posições A/B, sinal de partida e acompanhamento do formando](wiki/marcacao-cena.md). Configure em Avançado → Marcação, valide no local e salve no QLC+.
 
 [Operador, acesso técnico com PIN e modo kiosk no Windows](wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
+
+[Primeira validação física da marcação A/B — referência730cf65](calibracao/2026-11-09-marcacao-730cf65/README.md). Confirmada pelo operador em09/11/2026; chegada1s, percurso20s e sinal0,1s preservados. O controle atual Tempo de espera após pisca substitui a antiga liberação e começa em2s.

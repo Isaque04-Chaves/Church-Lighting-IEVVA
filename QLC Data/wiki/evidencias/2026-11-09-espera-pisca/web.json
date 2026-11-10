@@ -1,0 +1,11 @@
+{
+  "physicalOutput": false,
+  "success": true,
+  "checks": [
+    "A/B:16 campos independentes, atualização real do projeto e quatro controles de tempo",
+    "Tempos inválidos rejeitados com mensagem, sem envio parcial",
+    "Espera após pisca editável e enviada ao mesmo widget2379; controle de liberação ausente",
+    "Botão real informa bloqueio por tempos inválidos",
+    "Desktop, celular vertical e horizontal sem transbordamento; controles de iniciar/parar acessíveis; brilho continua ao final"
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "data_confirmacao": "2026-11-09",
+  "timezone": "America/Sao_Paulo",
+  "tipo": "primeira validacao fisica da marcacao A/B, relatada pelo operador",
+  "commit_origem": "730cf65539839fca8c18c7b7004a81062b92b2a7",
+  "commits_recebidos": [
+    "3e6bf86",
+    "730cf65"
+  ],
+  "confirmacao_operador": "Fiz um push para a main com uma primeira validação física da marcação, registre. (Ficou muito bom, obrigado)",
+  "ensaio_pelo_agente": false,
+  "posicoes": {
+    "A": [
+      {
+        "move": 1,
+        "pan_percent": 56,
+        "tilt_percent": 9
+      },
+      {
+        "move": 2,
+        "pan_percent": 55,
+        "tilt_percent": 8
+      },
+      {
+        "move": 3,
+        "pan_percent": 45,
+        "tilt_percent": 12
+      },
+      {
+        "move": 4,
+        "pan_percent": 41,
+        "tilt_percent": 12
+      }
+    ],
+    "B": [
+      {
+        "move": 1,
+        "pan_percent": 67,
+        "tilt_percent": 28
+      },
+      {
+        "move": 2,
+        "pan_percent": 65,
+        "tilt_percent": 28
+      },
+      {
+        "move": 3,
+        "pan_percent": 35,
+        "tilt_percent": 32
+      },
+      {
+        "move": 4,
+        "pan_percent": 29,
+        "tilt_percent": 31
+      }
+    ]
+  },
+  "memorias": {
+    "2360": {
+      "nome": "PAN (%)",
+      "valor": 56,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 0
+        }
+      ]
+    },
+    "2361": {
+      "nome": "TILT (%)",
+      "valor": 9,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 1
+        }
+      ]
+    },
+    "2362": {
+      "nome": "PAN (%)",
+      "valor": 55,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 2
+        }
+      ]
+    },
+    "2363": {
+      "nome": "TILT (%)",
+      "valor": 8,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 3
+        }
+      ]
+    },
+    "2364": {
+      "nome": "PAN (%)",
+      "valor": 45,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 4
+        }
+      ]
+    },
+    "2365": {
+      "nome": "TILT (%)",
+      "valor": 12,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 5
+        }
+      ]
+    },
+    "2366": {
+      "nome": "PAN (%)",
+      "valor": 41,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 6
+        }
+      ]
+    },
+    "2367": {
+      "nome": "TILT (%)",
+      "valor": 12,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 7
+        }
+      ]
+    },
+    "2368": {
+      "nome": "PAN (%)",
+      "valor": 67,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 8
+        }
+      ]
+    },
+    "2369": {
+      "nome": "TILT (%)",
+      "valor": 28,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 9
+        }
+      ]
+    },
+    "2370": {
+      "nome": "PAN (%)",
+      "valor": 65,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 10
+        }
+      ]
+    },
+    "2371": {
+      "nome": "TILT (%)",
+      "valor": 28,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 40,
+          "canal": 11
+        }
+      ]
+    },
+    "2372": {
+      "nome": "PAN (%)",
+      "valor": 35,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 41,
+          "canal": 0
+        }
+      ]
+    },
+    "2373": {
+      "nome": "TILT (%)",
+      "valor": 32,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 41,
+          "canal": 1
+        }
+      ]
+    },
+    "2374": {
+      "nome": "PAN (%)",
+      "valor": 29,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 41,
+          "canal": 2
+        }
+      ]
+    },
+    "2375": {
+      "nome": "TILT (%)",
+      "valor": 31,
+      "minimo": 0,
+      "maximo": 100,
+      "canais": [
+        {
+          "fixture": 41,
+          "canal": 3
+        }
+      ]
+    },
+    "2376": {
+      "nome": "CHEGADA A (s)",
+      "valor": 1,
+      "minimo": 1,
+      "maximo": 10,
+      "canais": [
+        {
+          "fixture": 41,
+          "canal": 4
+        }
+      ]
+    },
+    "2377": {
+      "nome": "PERCURSO A-B (s)",
+      "valor": 20,
+      "minimo": 3,
+      "maximo": 120,
+      "canais": [
+        {
+          "fixture": 41,
+          "canal": 5
+        }
+      ]
+    },
+    "2378": {
+      "nome": "SINAL (0,1s)",
+      "valor": 1,
+      "minimo": 1,
+      "maximo": 10,
+      "canais": [
+        {
+          "fixture": 41,
+          "canal": 6
+        }
+      ]
+    },
+    "2379": {
+      "nome": "LIBERAR / 0=NAO 1=SIM",
+      "valor": 1,
+      "minimo": 0,
+      "maximo": 1,
+      "canais": [
+        {
+          "fixture": 41,
+          "canal": 7
+        }
+      ]
+    }
+  },
+  "tempos": {
+    "chegada_a_segundos": 1,
+    "percurso_ab_segundos": 20,
+    "sinal_segundos": 0.1
+  },
+  "liberacao": 1,
+  "roteador_codigo_decodificado_sha256": "51260af34d145b9b16cd91191c9463ab7888096c80262b8926e5fff4edff928e",
+  "backup_sha256": "77a725eeea394e157db9bc85fb36509e3271b4afd9da1e8d07602d00657b117f",
+  "arquivos_sha256": {
+    "infraestrutura-iluminacao-igreja-univ1.qxw": "34f9dcc6f7478f235fcc3e701f2066a21bd48288d0f8b0f0cb50ff07eb474508",
+    "IEVV---perfil-local-CONTROLE-INTERNO-JOYSTICKS-E-CENAS.qxf": "d6351db0c496c6824ff403d512c7ee96d05c347723d1864ffe9dbe3e1181b307",
+    "IEVV---perfil-local-COB-400W---oficial-8CH.qxf": "4c5e04ac67ef95bcb9e79b070761305f2baf64acbc7b9b0c945ffa13bdf2afb5",
+    "IEVV---perfil-local-STROBO---oficial-10CH.qxf": "2c7cb57a397da1f7ae17b83eb7bcb329c21d1d50aef29882076d670cd62452f9",
+    "IEVV---perfil-local-FOG-HAZER---canais-corrigidos.qxf": "a179d1345ea04c97f7e3e451c99d396d11dbfcf207ba95f021f39a12aec549df",
+    "SOG-SOG-1864F-1---oficial-10CH.qxf": "1084c782c3d62a7c9fdd4556aa706e6e645ee8813b2f6373c98b0cf32229df86",
+    "IEVV---perfil-local-BEAM-230W---oficial-14CH.qxf": "e27fecf47a025eec6315477561baee1b80ed27f966ce2aba6e4299a868dec943",
+    "IEVV---perfil-local-PAD-VIRTUAL-PAN-TILT.qxf": "8722c60b45f75cb64aba6aeda123a9297866735ecf6c2685d1da95e2660d1d15",
+    "IEVV---perfil-local-SINCRONIA-INTENSIDADES-IEVVA.qxf": "b13451fa68e79a8208f03338b64854e0c1b1e477946e88e348204c8d6211776e"
+  },
+  "checkpoint_dez_cenas_preservado": "2026-11-04-bcb3326",
+  "observacoes": [
+    "Primeiro ensaio físico confirmado pelo operador; não implica validação de todos os cenários de interrupção, simultaneidade ou novos ritmos.",
+    "80 memórias, limites e vínculos dos dez focos anteriores comparados com649c532, sem alteração.",
+    "O QLC+ reordenou fixtures e dividiu blocos Command ao salvar; o código decodificado concatenado é idêntico ao de649c532. O verificador anterior rejeita essa serialização; compatibilidade deve ser ajustada sem sobrescrever checkpoints."
+  ]
+}

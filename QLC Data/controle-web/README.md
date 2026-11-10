@@ -168,3 +168,5 @@ A interface utiliza escala visual80%, preservando a largura disponível, as pala
 [Marcação de cena — posições A/B, sinal de partida e acompanhamento do formando](../wiki/marcacao-cena.md). Configure em Avançado → Marcação, valide no local e salve no QLC+.
 
 [Operador, acesso técnico com PIN e modo kiosk no Windows](../wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
+
+**Marcação:** o controle Liberar foi substituído por **Tempo de espera após pisca (s)**, de0a120, padrão2. Atualize os arquivos web com o instalador para usar esse campo com o QXW atual; posições A/B e tempos1s/20s/0,1s estão preservados.

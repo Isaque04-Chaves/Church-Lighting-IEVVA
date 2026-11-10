@@ -158,6 +158,9 @@ def audit(schema=None):
     require(by_id[275].find('q:PIN', ns) is not None and bool(by_id[275].findtext('q:PIN', namespaces=ns)), 'Aba avançada sem PIN contra alterações acidentais')
     require(by_id[500].find('q:Multipage', ns).get('PagesNum') == '3', 'MOVIMENTO deve conter EFEITOS, POSICOES e MARCACAO')
     require(by_id[2350].get('Page') == '2', 'Editor de marcação fora da terceira área')
+    delay=by_id[2379].find('q:Level',ns)
+    require(delay.get('LowLimit')=='0' and delay.get('HighLimit')=='120' and 0<=int(delay.get('Value'))<=120, 'Espera após pisca inválida')
+    require('postFlashWait' in scripts[643] and 'markingRead(19)!==1' not in scripts[643], 'Marcação ainda usa liberação ou ignora a espera ajustável')
     for i in range(16):
         level=by_id[2360+i].find('q:Level', ns);ch=level.find('q:Channel', ns)
         require(level.get('HighLimit')=='100' and ch.get('Fixture')==str(40+i//12) and int(ch.text)==i%12, 'Marcação sem memória individual persistente')

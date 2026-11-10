@@ -81,7 +81,7 @@ function operatorCompatibility(vcData) {
     Array.from({length:10},(_,i)=>900+i).every((id,i)=>widgets.get(id)?.functionId===(i<8?855+i:874+i-8));
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   const brightnessControls = widgets.get(2290)?.functionId===880 && (vcData.pages?.[3]?.children || []).some(w=>w.id===503 && w.type==='Slider');
-  const markingControls = Array.from({length:16},(_,i)=>2360+i).every(id=>widgets.get(id)?.rangeHigh===100) && widgets.get(2379)?.rangeHigh===1 && widgets.get(2380)?.functionId===888 && widgets.get(2381)?.functionId===889;
+  const markingControls = Array.from({length:16},(_,i)=>2360+i).every(id=>widgets.get(id)?.rangeHigh===100) && widgets.get(2379)?.rangeLow===0 && widgets.get(2379)?.rangeHigh===120 && widgets.get(2380)?.functionId===888 && widgets.get(2381)?.functionId===889;
   const paletteControls = [2160,2161,2162,2163].every((id,i)=>widgets.get(id)?.functionId===876+i);
   const compatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
@@ -210,7 +210,7 @@ function operatorReflow(vcData) {
         ['Cenas de posição',[900,901,902,903,904,905,906,907,908,909],'operator-scene-window operator-move-scene-buttons'],
         ['Cores dos quatro MOVEs',[2160,2161,2162,2163],'operator-move-strobes'],
         ['Pisca dos quatro MOVEs',[2130,2131,2132,2133],'operator-move-strobes'],
-        ['Combinações ópticas',[2120,2121,2122,2123,2124,2125],'operator-move-combinations'],
+        ['Combinações ópticas',[2121,2123,2124,2125],'operator-move-combinations'],
         ['Marcação de cena',[2380,2381,2382],'operator-move-actions'],
         ['Brilho dos quatro MOVEs',[503],'operator-move-brightness']
       ]) {
@@ -220,7 +220,7 @@ function operatorReflow(vcData) {
           const el=operatorEl(w);grid.appendChild(el);
           if(w.id===2382){
             el.hidden=true;const stage=document.createElement('p');stage.className='marking-stage';stage.setAttribute('role','status');grid.appendChild(stage);
-            const refresh=()=>{stage.textContent=['Parado','Indo para A','Em A · aguarde o sinal','Sinal de partida','Prepare-se para o percurso','Acompanhando A → B','Concluído · parado em B','Bloqueado · confira A/B, tempos e liberação em Avançado → Marcação'][Math.round(Number(state.widgets[2382]?.data.value)||0)]||'Parado';};refresh();
+            const refresh=()=>{stage.textContent=['Parado','Indo para A','Em A · aguarde o sinal','Sinal de partida','Prepare-se para o percurso','Acompanhando A → B','Concluído · parado em B','Bloqueado · confira os tempos em Avançado → Marcação'][Math.round(Number(state.widgets[2382]?.data.value)||0)]||'Parado';};refresh();
             const timer=setInterval(()=>{if(!stage.isConnected)clearInterval(timer);else refresh();},250);
           }
           if(w.type!=='Button')return;

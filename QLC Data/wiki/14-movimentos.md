@@ -8,7 +8,7 @@ Use **ACENDER MOVES / APAGAR MOVES** nesta aba, com fade fixo de **0,8s**, indep
 
 As dez opções são cenas de posição editáveis, validadas fisicamente pelo operador em confirmação registrada em04/11/2026, incluindo **Centralizar os Quatro** e **Fundo da Igreja**. Os valores atuais estão protegidos no [checkpoint das dez cenas](../calibracao/2026-11-04-bcb3326/README.md). Centralizar nesta aba aplica a cena configurada; o botão do avançado continua o centro fixo dos joysticks.
 
-Configure cada destino em **MOVIMENTO AVANÇADO → POSICOES** (na web, **EDITAR POSIÇÕES**), chame-o em MOVIMENTOS para testar e salve no QLC+ (Ctrl+S). Editar os valores não move os aparelhos. Chamar uma cena altera somente posição, preservando brilho e efeitos. As capturas antigas podem mostrar somente oito focos.
+Configure cada destino em **MOVIMENTO AVANÇADO → POSICOES** (na web, **EDITAR POSIÇÕES**), chame-o em MOVIMENTOS para testar e salve no QLC+ (Ctrl+S). Editar os valores não move os aparelhos. Chamar uma cena altera somente posição, preservando brilho e efeitos. As capturas antigas podem mostrar somente oito focos ou os botões GOBO FIXO/GOBO EM GIRO, retirados da interface em09/11/2026.
 
 **LUZ CONTINUA / PISCA LENTO / MEDIO / RAPIDO** controlam o estrobo dos quatro MOVEs juntos, sem mudar posição, brilho ou combinação. **PADRÃO** desta aba zera estrobo e funções ópticas dos MOVEs, mantendo posição e brilho; não altera os demais aparelhos.
 
@@ -18,9 +18,7 @@ Os quatro botões de cor aplicam CH8 aos quatro MOVEs, sem alterar posição, br
 
 | Combinação | Comandos |
 | --- | --- |
-| GOBO FIXO | CH9=16; prisma e uniforme desligados |
 | PRISMA FIXO | CH10=64; gobo e uniforme desligados |
-| GOBO EM GIRO | CH9=160; prisma e uniforme desligados |
 | GOBO + PRISMA | CH9=48, CH10=180 |
 | UNIFORME | CH12=64, gobo/prisma desligados |
 | UNIFORME + PRISMA | CH9=64, CH10=200, CH12=96 |

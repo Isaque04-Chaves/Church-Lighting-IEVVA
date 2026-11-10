@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Command agregado e fixtures reordenados aceitos somente com o mesmo código/definições",
+    "Alteração de memória protegida rejeitado",
+    "Alteração de endereço físico rejeitado",
+    "Alteração de saída USB rejeitado",
+    "Comando novo fora da extensão autorizada rejeitado"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "savedBy": "Ctrl+S nativo QLC+5.2.2",
+  "waitSeconds": 5,
+  "range": [
+    0,
+    120
+  ],
+  "reloadVerified": true,
+  "startupDark": true
+}

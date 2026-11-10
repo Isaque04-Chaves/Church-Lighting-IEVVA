@@ -3,7 +3,7 @@ from pathlib import Path
 from lxml import etree as E
 import hashlib,json,argparse,zipfile,tempfile
 from copy import deepcopy
-from urllib.parse import unquote,quote
+from urllib.parse import unquote
 BASE=Path(__file__).resolve().parents[1]
 def snapshot(project):
  r=E.parse(str(project),E.XMLParser(remove_blank_text=True));n={'q':r.getroot().nsmap[None]};h=lambda b:hashlib.sha256(b).hexdigest();canon=lambda x:E.tostring(x,method='c14n')
@@ -45,11 +45,31 @@ def verify(project, checkpoint=None):
   params=current.find('.//q:Universe[@ID="2"]/q:Output/q:PluginParameters',cn)
   if params.get('UniverseChannels')!='200':raise ValueError('Marcação: tamanho do Loopback alterado')
   params.set('UniverseChannels','176')
-  commands=current.findall('.//q:Function[@ID="643"]/q:Command',cn)
+  router=current.find('.//q:Function[@ID="643"]',cn)
+  commands=router.findall('q:Command',cn)
+  if not commands:raise ValueError('Roteador sem comandos')
+  code='\n'.join(unquote(c.text or '') for c in commands)
   for edit in reversed(extension['router_edits']):
-   found=[c for c in commands if unquote(c.text or '')==edit['after']]
-   if len(found)!=1:raise ValueError('Marcação: extensão do roteador diverge')
-   found[0].text=quote(edit['before'],safe='')
+   if code.count(edit['after'])!=1:raise ValueError('Marcação: extensão do roteador diverge')
+   code=code.replace(edit['after'],edit['before'],1)
+  reference_commands=reference.findall('.//q:Function[@ID="643"]/q:Command',ns)
+  reference_code='\n'.join(unquote(c.text or '') for c in reference_commands)
+  if code!=reference_code:raise ValueError('Marcação: código original do roteador diverge')
+  # QLC+ can split a multiline Command when saving. Restore its reference
+  # partition only after comparing every decoded byte of the original code.
+  index=list(router).index(commands[0])
+  for command in commands:router.remove(command)
+  for offset,command in enumerate(reference_commands):router.insert(index+offset,deepcopy(command))
+  # Fixture order is not significant; definitions, IDs and addresses still are.
+  engine=current.find('q:Engine',cn)
+  current_fixtures=engine.findall('q:Fixture',cn)
+  by_id={f.findtext('q:ID',namespaces=cn):f for f in current_fixtures}
+  if len(by_id)!=len(current_fixtures):raise ValueError('IDs de fixtures duplicados')
+  order=[f.findtext('q:ID',namespaces=ns) for f in reference.findall('q:Engine/q:Fixture',ns)]
+  order += [i for i in by_id if i not in order]
+  index=list(engine).index(current_fixtures[0])
+  for fixture in current_fixtures:engine.remove(fixture)
+  for offset,i in enumerate(i for i in order if i in by_id):engine.insert(index+offset,by_id[i])
   with tempfile.TemporaryDirectory() as tmp:
    normalized=Path(tmp)/'normalized.qxw';current.write(str(normalized));a=snapshot(normalized)
  else:a=snapshot(project)

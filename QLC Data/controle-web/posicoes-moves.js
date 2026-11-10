@@ -58,7 +58,7 @@ function installMoveSceneEditor(frame, panel) {
 /* Memórias A/B independentes, gravadas no QXW; editar não movimenta. */
 function installMarkingEditor() {
  const form=document.createElement('form');form.className='move-scene-editor';
- const help=document.createElement('p');help.textContent='Calibre A (início) e B (final) para cada MOVE. Depois libere a marcação e salve no QLC+. A edição não move os aparelhos.';form.appendChild(help);
+ const help=document.createElement('p');help.textContent='Configure A (início) e B (final) para cada MOVE, ajuste os tempos e salve no QLC+. A edição não move os aparelhos.';form.appendChild(help);
  const label=document.createElement('label');label.textContent='Posição para editar';
  const select=document.createElement('select');select.setAttribute('aria-label','Posição da marcação');select.add(new Option('A · Início do corredor','0'));select.add(new Option('B · Final do corredor','1'));label.appendChild(select);form.appendChild(label);
  const grid=document.createElement('div');grid.className='move-scene-fields';const positions=[];
@@ -69,10 +69,9 @@ function installMarkingEditor() {
   }grid.appendChild(card);
  }form.appendChild(grid);
  const timings=document.createElement('div');timings.className='move-scene-fields';const settings=[];
- for(const [title,min,max,id]of [['Chegada a A (s)',1,10,2376],['Percurso A–B (s)',3,120,2377],['Sinal (décimos de segundo)',1,10,2378]]){
+ for(const [title,min,max,id]of [['Chegada a A (s)',1,10,2376],['Percurso A–B (s)',3,120,2377],['Sinal (décimos de segundo)',1,10,2378],['Tempo de espera após pisca (s)',0,120,2379]]){
   const wrap=document.createElement('label');wrap.textContent=title;const input=document.createElement('input');Object.assign(input,{type:'number',min:String(min),max:String(max),step:'1',required:true});input.setAttribute('aria-label',title);input.dataset.widgetId=String(id);settings.push(input);wrap.appendChild(input);timings.appendChild(wrap);
- }
- const enabledLabel=document.createElement('label');enabledLabel.textContent='Posições validadas fisicamente';const enabled=document.createElement('select');enabled.setAttribute('aria-label','Liberar marcação');enabled.add(new Option('Não · execução bloqueada','0'));enabled.add(new Option('Sim · liberar execução','1'));enabled.dataset.widgetId='2379';settings.push(enabled);enabledLabel.appendChild(enabled);timings.appendChild(enabledLabel);form.appendChild(timings);
+ }form.appendChild(timings);
  const save=document.createElement('button');save.type='submit';save.textContent='ATUALIZAR MARCAÇÃO';form.appendChild(save);
  const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Depois de atualizar, use Salvar no QLC+ para gravar A, B e os tempos.';form.appendChild(status);
  let selected=0,dirty=false;
