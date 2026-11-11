@@ -42,9 +42,27 @@ def verify(project, checkpoint=None):
    canon=lambda x:E.tostring(E.fromstring(E.tostring(x),E.XMLParser(remove_blank_text=True)),method='c14n')
    if canon(fixture)!=canon(expected_fixture):raise ValueError('Marcação: fixture interno alterado')
    fixture.getparent().remove(fixture)
+  telemetry=current.find('.//q:Fixture[q:ID="42"]',cn)
+  if telemetry is not None:
+   expected_telemetry=deepcopy(template)
+   for tag,value in [('ID','42'),('Name','INTERNO - ESTADO DA OPERACAO'),('Address','200')]:expected_telemetry.find('q:'+tag,cn).text=value
+   if canon(telemetry)!=canon(expected_telemetry):raise ValueError('Banco interno de estado diverge')
+   telemetry.getparent().remove(telemetry)
   params=current.find('.//q:Universe[@ID="2"]/q:Output/q:PluginParameters',cn)
-  if params.get('UniverseChannels')!='200':raise ValueError('Marcação: tamanho do Loopback alterado')
+  if params.get('UniverseChannels')!=('212' if telemetry is not None else '200'):raise ValueError('Marcação: tamanho do Loopback alterado')
   params.set('UniverseChannels','176')
+  # Authorized position calls use the same router inbox instead of delayed pulses.
+  for edit in extension.get('command_edits',[]):
+   function=current.find('.//q:Function[@ID="%d"]'%edit['id'],cn)
+   actual='\n'.join(unquote(c.text or '')for c in function.findall('q:Command',cn))
+   if actual!=edit['after_code']:raise ValueError('Chamada posicional diverge: '+str(edit['id']))
+   reference_function=E.fromstring(edit['before_xml'].encode())
+   # All metadata outside Command must also remain exact.
+   a=deepcopy(function);b=deepcopy(reference_function)
+   for node in a.findall('q:Command',cn):a.remove(node)
+   for node in b.findall('q:Command',cn):b.remove(node)
+   if E.tostring(a,method='c14n')!=E.tostring(b,method='c14n'):raise ValueError('Metadados da chamada divergem')
+   function.getparent().replace(function,reference_function)
   router=current.find('.//q:Function[@ID="643"]',cn)
   commands=router.findall('q:Command',cn)
   if not commands:raise ValueError('Roteador sem comandos')

@@ -172,3 +172,13 @@ A interface utiliza escala visual80%, preservando a largura disponível, as pala
 **Marcação:** o controle Liberar foi substituído por **Tempo de espera após pisca (s)**, de0a120, padrão2. Atualize os arquivos web com o instalador para usar esse campo com o QXW atual; posições A/B e tempos1s/20s/0,1s estão preservados.
 
 **Navegação com vários acessos (10/11/2026):** cada navegador escolhe sua própria aba, sem mudar a aba do desktop ou de outro celular. Luzes, valores e comandos continuam compartilhados. A atualização reduz reconstruções da interface nativa observadas com crescimento de memória no ensaio Linux; o fechamento relatado no Windows ainda não foi reproduzido. Reinstale os cinco arquivos, reinicie o QLC+ fora da operação e recarregue os navegadores. [Diagnóstico e coleta do erro no Windows](../wiki/estabilidade-qlc.md).
+
+## Edição em mais de uma tela e resumo de operação
+
+Os editores de POSIÇÕES e MARCAÇÃO enviam somente campos efetivamente alterados. Se o mesmo campo recebeu outro valor da mesa enquanto você editava, o envio é bloqueado: use **DESCARTAR E RECARREGAR**, confira o valor atual e edite novamente. Trocar cena ou A/B com alterações pendentes é bloqueado; não há mais salvamento implícito ao trocar a seleção. Durante confirmação do envio, os campos enviados ficam temporariamente bloqueados. Depois da confirmação, use **Salvar no QLC+** para gravar no arquivo.
+
+O protocolo do QLC+ não oferece uma transação de gravação entre clientes. A proteção compara os valores já recebidos e evita sobrescritas por formulário desatualizado; duas gravações exatamente simultâneas ainda podem prevalecer pela ordem de chegada à mesa.
+
+O resumo no topo mostra foco dos MOVEs, cor/combinação, luz/pisca, etapa da marcação e BLACKOUT. O foco selecionado também ganha contorno e uma marca ✓. Valores chegam por eventos de monitores internos do motor e continuam atualizando mesmo com o desktop em outra aba, sem consulta periódica ao Monitor DMX. São valores-alvo solicitados pelo roteador, não uma medição do fade instantâneo nem retorno dos aparelhos físicos. A cena de culto aparece como **última chamada nesta conexão**, pois ajustes manuais podem modificar a composição depois; ao reconectar, ela fica não identificada até outra chamada.
+
+Reinstale os cinco arquivos web e recarregue todos os dispositivos. Esta revisão acompanha as chamadas de foco/manual/marcação atualizadas no QXW; instale também o pacote de operação vigente.

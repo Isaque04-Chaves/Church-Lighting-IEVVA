@@ -15,6 +15,7 @@ sendMessage = function (message) {
 };
 handleSocketMessage = function (event) {
   if (String(event.data).split('|', 1)[0] === 'VC_PAGE') return;
+  operatorStatusMessage(event.data);
   return nativeHandleSocketMessage(event);
 };
 // A apresentação usa suas abas próprias para efeitos e posições.
@@ -31,7 +32,7 @@ function operatorConnected() {
 
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
-  if (!connected) operatorCompatible = false;
+  if (!connected) { operatorCompatible = false; operatorLastCulto=null; operatorOutputAt=0; operatorObservedFocus=null; operatorObservedStage=null; operatorOutput.clear(); }
   nativeSetStatus(connected);
   wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
   wsStatus.setAttribute('aria-label', wsStatus.textContent);
@@ -232,7 +233,7 @@ function operatorReflow(vcData) {
           const el=operatorEl(w);grid.appendChild(el);
           if(w.id===2382){
             el.hidden=true;const stage=document.createElement('p');stage.className='marking-stage';stage.setAttribute('role','status');grid.appendChild(stage);
-            const refresh=()=>{stage.textContent=['Parado','Indo para A','Em A · aguarde o sinal','Sinal de partida','Prepare-se para o percurso','Acompanhando A → B','Concluído · parado em B','Bloqueado · confira os tempos em Avançado → Marcação'][Math.round(Number(state.widgets[2382]?.data.value)||0)]||'Parado';};refresh();
+            const refresh=()=>{stage.textContent=['Parado','Indo para A','Em A · aguarde o sinal','Sinal de partida','Prepare-se para o percurso','Acompanhando A → B','Concluído · parado em B','Bloqueado · confira os tempos em Avançado → Marcação'][operatorObservedStage]||'Conferindo etapa';};refresh();
             const timer=setInterval(()=>{if(!stage.isConnected)clearInterval(timer);else refresh();},250);
           }
           if(w.type!=='Button')return;
@@ -291,3 +292,60 @@ function configureMobileNavigation() {
     tab.textContent = names[i] || tab.textContent;
   });
 }
+
+/* Resumo observado na mesa; não infere retorno físico dos aparelhos. */
+let operatorLastCulto = null;
+let operatorOutput = new Map();
+let operatorOutputAt = 0;
+let operatorObservedFocus = null;
+let operatorObservedStage = null;
+
+function operatorStatusMessage(message) {
+  const parts = String(message).split('|');
+  if(parts[0]==='FUNCTION'&&parts[2]==='Running') {
+    const names={192:'Recepção',193:'Louvor',194:'Pregação',195:'Oração',196:'Avisos',197:'Encerramento',198:'Luz branca',199:'Apagar culto'};
+    if(names[parts[1]])operatorLastCulto=names[parts[1]];
+  }
+  const id=Number(parts[0]);
+  if(id>=2400&&id<=2429&&parts[1]==='SLIDER'){
+    const channel=(id-2400)%6,range=[11,7,5,16,4,101][channel];
+    const value=Math.round(Number(parts[2])*range/255);
+    operatorOutput.set(channel,value);operatorOutputAt=Date.now();
+    if(channel===0)operatorObservedFocus=value;
+    if(channel===1)operatorObservedStage=value;
+  }
+}
+function operatorRenderStatus() {
+  const host=document.getElementById('operatorStatus');if(!host)return;
+  if(!operatorConnected()||!operatorCompatible){host.textContent='Estado da iluminação indisponível · sem conexão confirmada';host.classList.remove('is-blackout');return;}
+  if(!host.querySelector('[data-status]')){
+    host.textContent='';
+    for(const [key,label]of [['culto','Última cena de culto'],['focus','Posição dos MOVEs'],['optics','Cor e combinação'],['strobe','Luz e pisca'],['marking','Marcação'],['blackout','Blackout']]){
+      const item=document.createElement('div'),title=document.createElement('span'),value=document.createElement('strong');title.textContent=label;value.dataset.status=key;item.append(title,value);host.appendChild(item);
+    }
+  }
+  const pressed=(el,value)=>{const text=String(value);if(el.getAttribute('aria-pressed')!==text)el.setAttribute('aria-pressed',text);};
+  const set=(key,value)=>{const el=host.querySelector(`[data-status="${key}"]`);if(el.textContent!==value)el.textContent=value;};
+  const fresh=Date.now()-operatorOutputAt<=3500;
+  const mode=fresh?operatorObservedFocus:null,stage=fresh?operatorObservedStage:null;
+  const stageNames=['Parado','Indo para A','Em A · aguarde o sinal','Sinal de partida','Aguarde para caminhar','Acompanhando A → B','Concluído · parado em B','Bloqueado · confira os tempos'];
+  set('culto',operatorLastCulto||'Não identificada nesta conexão');
+  set('focus',mode>=1&&mode<=10?moveSceneNames[mode-1]:mode===11?'Marcação A/B':mode!==null&&Number.isFinite(mode)?'Manual / posição livre':'Sem leitura do foco');
+  set('marking',stageNames[stage]||'Indisponível');
+  const blackout=Object.values(state.widgets).some(w=>w.type==='button'&&Number(w.data.actionType)===2&&[2,255].includes(Number(w.data.state)));
+  host.classList.toggle('is-blackout',blackout);set('blackout',blackout?'ATIVO · saída de luz suspensa':'Desativado');
+  for(let scene=0;scene<10;scene++){
+    const el=state.widgets[900+scene]?.el;if(!el)continue;
+    el.classList.toggle('operator-selected',mode===scene+1);pressed(el,mode===scene+1);
+  }
+  for(const w of Object.values(state.widgets))if(w.type==='button'&&!(w.data.id>=900&&w.data.id<=909))pressed(w.el,[2,255].includes(Number(w.data.state)));
+  if(Date.now()-operatorOutputAt>3500){set('optics','Conferindo saída da mesa…');set('strobe','Conferindo saída da mesa…');return;}
+  const color=operatorOutput.get(2),optics=operatorOutput.get(3),strobe=operatorOutput.get(4),brightness=operatorOutput.get(5);
+  const colors=['Branco','Azul','Âmbar','Vermelho','Outra posição da roda','Cores mistas'],effects=[];
+  if(optics&1)effects.push('Gobo');if(optics&2)effects.push('Prisma');if(optics&4)effects.push('Uniforme');if(optics&8)effects.push('Colorido');
+  set('optics',`${colors[color]||'Conferindo cor'} · ${optics===16?'Combinações mistas':effects.join(' + ')||'Sem combinação'}`);
+  const pulse=['Luz contínua','Pisca lento','Pisca médio','Pisca rápido','Piscas individuais'][strobe]||'Conferindo pisca';
+  set('strobe',`${brightness===101?'Brilhos individuais':brightness===0?'Apagado':`${brightness??'—'}%`} · ${pulse}`);
+}
+// Só atualiza texto/ARIA. O motor envia a telemetria por eventos dos monitores.
+setInterval(operatorRenderStatus,250);

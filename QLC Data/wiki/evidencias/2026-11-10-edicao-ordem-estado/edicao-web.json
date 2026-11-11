@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Campo não editado preserva ajuste recebido de outro cliente; envio parcial",
+    "Edição concorrente do mesmo campo bloqueia envio e descarte recarrega valor atual",
+    "Trocar seleção com alterações pendentes não salva implicitamente",
+    "Posições A/B e tempos têm a mesma proteção contra sobrescrita",
+    "Blackout, prisma e pisca confirmados no resumo pelos valores da mesa",
+    "Foco confirmado pela mesa destacado; resumo em quatro larguras sem excesso horizontal",
+    "Resumo atualizado por eventos, sem consulta periódica ao Monitor DMX"
+  ]
+}

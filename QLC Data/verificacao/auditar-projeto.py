@@ -147,7 +147,7 @@ def audit(schema=None):
     require('var pendingPowerSync=true;var powerTarget=0;' in scripts[643] and 'for(var boot=0;boot<4;boot++)Engine.setFixture([10,11,22,23][boot],5,0);' in scripts[643], 'MOVEs devem iniciar apagados mesmo após salvar acesos')
     require('function sceneTilt(' in scripts[643] and '4352+(v[2]*256+v[3])*28160/65280' in scripts[643] and '(position-4352)*100/28160' in scripts[643], 'Tilt deve ocupar todo o mapa e usar a referência relativa nas cenas e indicadores')
     require('function scenePan(' in scripts[643] and 'if(percent===50)return 43520' in scripts[643], 'Editor Pan50% deve chamar centro170')
-    require('Engine.setFixture(fixtures[m],5,powerTarget,800);' in scripts[643], 'ACENDER/APAGAR MOVEs devem usar fade fixo de800ms')
+    require('operationWrite(fixtures[m],5,powerTarget,800);' in scripts[643], 'ACENDER/APAGAR MOVEs devem usar fade fixo de800ms')
     require('var initialPosition = [170,0,127,0]' in scripts[643], 'Referência física inicial dos MOVEs incorreta')
     require('return (43520-v)*90/10240' in scripts[643] and 'return (v-32512)*100/28160' in scripts[643], 'Referências físicas DMX incorretas')
     for pad in root.findall('.//q:XYPad', ns):
@@ -167,6 +167,14 @@ def audit(schema=None):
     for i in [2380,2381]:require(by_id[i].getparent().get('ID')=='2100', 'Marcação fora de MOVIMENTOS')
     require((BASE/'marcacao/roteador.js').read_text() in scripts[643], 'Fonte da marcação diverge do roteador embarcado')
     require('markingTick();markingFeedback();' in scripts[643], 'Marcação não integrada ao roteador')
+    for page_index,page_id in enumerate([1,44,210,2100,275]):
+        for channel in range(6):
+            monitor=by_id[2400+page_index*6+channel]
+            require(monitor.getparent().get('ID')==str(page_id), 'Telemetria fora da página nativa')
+            source=monitor.find('q:Input',ns)
+            require(source.get('Universe')=='2' and source.get('Channel')==str(200+channel), 'Telemetria ligada a canal incorreto')
+            require(not list(monitor.find('q:Level',ns)), 'Monitor de estado não pode escrever canais')
+    require(text(fixtures[42],'Universe')=='2' and text(fixtures[42],'Address')=='200' and text(fixtures[42],'Channels')=='12', 'Banco de estado deve ser somente interno')
     for i in range(80):
         widget = by_id[800+i]; level = widget.find('q:Level', ns)
         require(level.get('LowLimit') == '0' and level.get('HighLimit') == '100', 'Posição fora de porcentagem')
@@ -177,7 +185,7 @@ def audit(schema=None):
     for i in range(10):
         require(by_id[900+i].getparent().get('ID') == '2100', 'Botão de cena fora da nova página')
         require(by_id[900+i].find('q:Function', ns).get('ID') == str(855+i if i<8 else 874+i-8), 'Botão de foco incorreto')
-        require('Engine.setFixture(38,' + str(21+i if i<8 else 162+i-8) + ',255)' in scripts[855+i if i<8 else 874+i-8], 'Pedido de foco incorreto')
+        require('Engine.setFixture(41,8,' + str(10+i) + ')' in scripts[855+i if i<8 else 874+i-8], 'Pedido de foco incorreto')
     require('(scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis' in scripts[643], 'Roteador não lê posições individuais')
     require('loadDegreeLimits' in scripts[643] and not any(i in by_id for i in range(600,616)), 'Limites em graus ausentes ou controles antigos presentes')
     for id, code in scripts.items():

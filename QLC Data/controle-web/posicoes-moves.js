@@ -1,5 +1,69 @@
 /* Posições percentuais dos pads e memórias gravadas no próprio QXW. */
 const moveSceneNames = ['MINISTRO','IGREJA','MUSICOS','PULPITO','LATERAIS CRUZADAS','LATERAIS','TETO','FRENTE DO ALTAR','CENTRALIZAR OS QUATRO','FUNDO DA IGREJA'];
+/* Evita reenviar campos alheios e detecta edição concorrente já recebida da mesa.
+ * O protocolo QLC+ não oferece compare-and-swap: não há transação atômica entre clientes.
+ */
+function installSharedEditor(form, inputs, status, validate = () => true) {
+  const edits = new Map();
+  const read = input => Number(state.widgets[input.dataset.widgetId]?.data.value ?? 0);
+  const discard = document.createElement('button');
+  discard.type = 'button'; discard.textContent = 'DESCARTAR E RECARREGAR';
+  discard.className = 'editor-discard'; form.appendChild(discard);
+  function load() {
+    discard.disabled=false; edits.clear();
+    inputs.forEach(input => { const value = read(input); input.value = String(value); edits.set(input, {base:value, dirty:false, pending:null}); input.removeAttribute('aria-invalid'); input.disabled=false; });
+  }
+  function sync() {
+    if (!operatorConnected()) return;
+    const wasPending=[...edits.values()].some(edit=>edit.pending!==null);
+    let conflicts = 0, pending = 0;
+    inputs.forEach(input => {
+      const edit = edits.get(input), value = read(input);
+      if (!edit) return;
+      if (edit.pending !== null) {
+        if (value === edit.pending) { edit.base=value; edit.dirty=false; edit.pending=null; input.disabled=false; }
+        else { pending++; if (Date.now()-edit.sentAt > 5000) { edit.pending=null; edit.conflict=true; input.disabled=false; } }
+      }
+      if (edit.pending === null) {
+        if (edit.dirty) edit.conflict = edit.conflict || (value !== edit.base && value !== Number(input.value));
+        else { edit.base=value; input.value=String(value); edit.conflict=false; }
+      }
+      input.setAttribute('aria-invalid', String(!!edit.conflict));
+      if (edit.conflict) conflicts++;
+    });
+    discard.disabled=[...edits.values()].some(edit=>edit.pending!==null);
+    if(wasPending&&!discard.disabled&&!conflicts&&!busy())status.textContent='Valores confirmados pela mesa. Use Salvar no QLC+ para manter após fechar.';
+    if (conflicts) status.textContent='Conflito: houve outra alteração ou a mesa não confirmou o envio. Descarte e recarregue antes de editar novamente.';
+    else if (pending) status.textContent='Aguardando confirmação da mesa…';
+    return conflicts;
+  }
+  function busy() { return [...edits.values()].some(edit => edit.dirty || edit.pending !== null); }
+  function apply() {
+    if (!operatorConnected() || vcRoot.inert) { status.textContent='Sem conexão com a mesa.'; return false; }
+    if (sync() || [...edits.values()].some(edit => edit.pending !== null)) return false;
+    if (!form.reportValidity() || !validate()) return false;
+    inputs.forEach(input=>{const edit=edits.get(input);if(edit.dirty&&read(input)===Number(input.value)){edit.dirty=false;edit.base=read(input);}});
+    const changed = inputs.filter(input => edits.get(input).dirty && read(input) !== Number(input.value));
+    for (const input of changed) {
+      const edit=edits.get(input); edit.pending=Number(input.value); edit.sentAt=Date.now(); input.disabled=true;
+      sendWidgetCommand(Number(input.dataset.widgetId), String(edit.pending));
+    }
+    discard.disabled=changed.length>0;
+    status.textContent=changed.length ? 'Campos alterados enviados. Use Salvar no QLC+ para manter após fechar.' : 'Nenhuma alteração para enviar.';
+    return true;
+  }
+  form.addEventListener('input', event => {
+    const edit=edits.get(event.target); if (!edit) return;
+    edit.dirty=Number(event.target.value)!==edit.base;
+    status.textContent='Alterações pendentes. Atualize ou descarte antes de trocar a seleção.'; sync();
+  });
+  discard.addEventListener('click', () => {
+    if (!operatorConnected()) { status.textContent='Reconecte à mesa antes de recarregar.'; return; }
+    load(); status.textContent='Valores atuais da mesa recarregados.';
+  });
+  load(); return {load, sync, busy, apply};
+}
+
 function installMoveNumbers(widget, card, index) {
   const box = document.createElement('form'); box.className = 'move-numbers';
   box.setAttribute('aria-label', `Posição MOVE ${index + 1}`);
@@ -41,12 +105,15 @@ function installMoveSceneEditor(frame, panel) {
   }form.appendChild(grid);
   const save=document.createElement('button');save.type='submit';save.textContent='ATUALIZAR POSIÇÕES';form.appendChild(save);
   const status=document.createElement('p');status.setAttribute('role','status');status.textContent='A referência das dez cenas foi validada pelo operador. Confira novos ajustes no local e use Salvar no QLC+. Editar não move os aparelhos.';form.appendChild(status);
-  let selected=0,dirty=false;
-  function refresh(){if(dirty||!operatorConnected()||!form.getClientRects().length||form.contains(document.activeElement))return;inputs.forEach((input,i)=>{input.dataset.widgetId=String(800+selected*8+i);const value=String(state.widgets[800+selected*8+i]?.data.value??[50,50][i%2]);if(input.value!==value)input.value=value;});}
-  function apply(){if(!operatorConnected()||vcRoot.inert){status.textContent='Sem conexão com a mesa.';return false;}if(!form.reportValidity())return false;inputs.forEach((input,i)=>sendWidgetCommand(800+selected*8+i,String(Number(input.value))));dirty=false;status.textContent='Valores atualizados no projeto aberto. Use Salvar no QLC+ para manter após fechar.';return true;}
-  form.addEventListener('input',e=>{if(e.target!==select){dirty=true;status.textContent='Alterações pendentes: toque ATUALIZAR POSIÇÕES.';}});
-  select.addEventListener('change',()=>{if(dirty&&!apply()){select.value=String(selected);return;}selected=Number(select.value);inputs.forEach((input,i)=>{input.dataset.widgetId=String(800+selected*8+i);const value=String(state.widgets[800+selected*8+i]?.data.value??[50,50][i%2]);if(input.value!==value)input.value=value;});});
-  form.addEventListener('submit',e=>{e.preventDefault();apply();});
+  let selected=0;
+  function bind(){inputs.forEach((input,i)=>input.dataset.widgetId=String(800+selected*8+i));}
+  bind(); const shared=installSharedEditor(form,inputs,status);
+  function refresh(){if(form.getClientRects().length)shared.sync();}
+  select.addEventListener('change',()=>{
+    if(shared.busy()){select.value=String(selected);status.textContent='Atualize ou descarte as alterações antes de trocar de cena.';return;}
+    selected=Number(select.value);bind();shared.load();
+  });
+  form.addEventListener('submit',e=>{e.preventDefault();shared.apply();});
   const marking=installMarkingEditor(frame);
   const panes=[effects,form,marking];
   const buttons=['EFEITOS','EDITAR POSIÇÕES','MARCAÇÃO'].map((title,index)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.setAttribute('role','tab');b.addEventListener('click',()=>show(index));tabs.appendChild(b);return b;});
@@ -74,10 +141,15 @@ function installMarkingEditor() {
  }form.appendChild(timings);
  const save=document.createElement('button');save.type='submit';save.textContent='ATUALIZAR MARCAÇÃO';form.appendChild(save);
  const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Depois de atualizar, use Salvar no QLC+ para gravar A, B e os tempos.';form.appendChild(status);
- let selected=0,dirty=false;
- function refresh(force=false){if(!force&&(dirty||!operatorConnected()||form.contains(document.activeElement)))return;positions.forEach((input,i)=>{const id=2360+selected*8+i;input.dataset.widgetId=String(id);input.value=String(state.widgets[id]?.data.value??[50,100][i%2]);});settings.forEach(input=>input.value=String(state.widgets[input.dataset.widgetId]?.data.value??0));}
- function apply(){if(!operatorConnected()||vcRoot.inert){status.textContent='Sem conexão com a mesa.';return false;}if(!form.reportValidity())return false;if(Number(settings[1].value)<=Number(settings[0].value)){status.textContent='O percurso A–B deve durar mais que a chegada a A.';return false;}for(const input of [...positions,...settings])sendWidgetCommand(Number(input.dataset.widgetId),String(Number(input.value)));dirty=false;status.textContent='Marcação atualizada. Use Salvar no QLC+ para manter após fechar.';return true;}
- form.addEventListener('input',event=>{if(event.target!==select)dirty=true;});form.addEventListener('submit',event=>{event.preventDefault();apply();});
- select.addEventListener('change',()=>{if(dirty&&!apply()){select.value=String(selected);return;}selected=Number(select.value);refresh(true);});
- refresh(true);const timer=setInterval(()=>{if(!form.isConnected)clearInterval(timer);else if(form.getClientRects().length)refresh();},350);return form;
+ let selected=0;
+ function bind(){positions.forEach((input,i)=>input.dataset.widgetId=String(2360+selected*8+i));}
+ bind();const shared=installSharedEditor(form,[...positions,...settings],status,()=>{
+  if(Number(settings[1].value)<=Number(settings[0].value)){status.textContent='O percurso A–B deve durar mais que a chegada a A.';return false;}return true;
+ });
+ form.addEventListener('submit',event=>{event.preventDefault();shared.apply();});
+ select.addEventListener('change',()=>{
+  if(shared.busy()){select.value=String(selected);status.textContent='Atualize ou descarte as alterações antes de trocar A/B.';return;}
+  selected=Number(select.value);bind();shared.load();
+ });
+ const timer=setInterval(()=>{if(!form.isConnected)clearInterval(timer);else if(form.getClientRects().length)shared.sync();},350);return form;
 }

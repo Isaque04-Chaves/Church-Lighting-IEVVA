@@ -644,3 +644,15 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
 
 /* Quatro combinações na aba MOVIMENTOS: grade balanceada de duas colunas. */
 .operator-page[data-console="MOVIMENTOS"] .operator-move-combinations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+
+/* Estado observado; informação também por texto, sem depender apenas da cor. */
+.operator-status {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 16px;padding:12px;border:1px solid #487097;border-radius:8px;background:#102342;}
+.operator-status>div {min-width:0;display:flex;flex-direction:column;gap:4px;}
+.operator-status span {font-size:12px;color:#b0c4e0;}
+.operator-status strong {font-size:15px;line-height:1.35;overflow-wrap:break-word;}
+.operator-status.is-blackout {border:3px solid #ff8f8f;background:#461c2e;}
+#vcRoot .operator-page .vc-button.operator-selected {position:relative;border-color:#8be3cd;box-shadow:inset 0 0 0 2px #52cdb0;}
+#vcRoot .operator-page .vc-button.operator-selected::after {display:block;content:'✓';position:absolute;inset:4px 8px auto auto;width:auto;height:auto;background:none;border:0;transform:none;font-size:14px;color:#8be3cd;}
+.move-scene-editor input[aria-invalid="true"] {border:2px solid #ff998c;background:#432536;}
+.editor-discard {background:#24394e!important;}
+@media(max-width:599px){.operator-status {grid-template-columns:repeat(2,minmax(0,1fr));margin:8px;gap:12px;padding:10px;}.operator-status strong {font-size:13px;}}

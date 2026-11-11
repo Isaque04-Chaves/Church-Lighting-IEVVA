@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "reference": "37529de",
+  "sourceSHA256": "046ac52d1d90bcf539727d5e9add64b5e23767193786b474b9cf6fc57e71171d",
+  "physicalOutput": false,
+  "existingSliderLevelsPreserved": 175,
+  "newReadOnlyInternalMonitors": 30,
+  "existingFixturesPreserved": 38,
+  "newInternalFixture": 42,
+  "physicalOutputsPreserved": true,
+  "onlyLoopbackSizeChange": "200\u2192212"
+}

@@ -7,6 +7,13 @@ from lxml import etree as E
 from urllib.parse import quote,unquote
 import json
 B=Path(__file__).resolve().parents[1];p=B/'infraestrutura-iluminacao-igreja-univ1.qxw';t=E.parse(str(p));n={'q':t.getroot().nsmap[None]};f=t.find('.//q:Function[@ID="643"]',n);manifest=B/'calibracao/extensao-marcacao-ab.json';m=json.loads(manifest.read_text())
+# Restore only known command extensions before generating their next version.
+for edit in m.get('command_edits',[]):
+ old=t.find('.//q:Function[@ID="%d"]'%edit['id'],n)
+ actual='\n'.join(unquote(c.text or '')for c in old.findall('q:Command',n))
+ assert actual==edit['after_code'],'Chamada posicional diverge'
+ replacement=E.fromstring(edit['before_xml'].encode())
+ old.getparent().replace(old,replacement)
 commands=f.findall('q:Command',n)
 code='\n'.join(unquote(c.text or '')for c in commands)
 for edit in reversed(m['router_edits']):
@@ -23,12 +30,47 @@ change('if (nextMode !== mode) {','if (nextMode !== mode) { markingCancel(3);')
 change('if (!center(i)) return;','markingCancel(4);if (!center(i)) return;')
 change('mode = -1; var targets = [];','markingCancel(5);mode = -1; var targets = [];')
 change('padTargets[source]=p.slice();','markingCancel(1);padTargets[source]=p.slice();')
-change('Engine.setFixture(fixtures[j],5,dimmer);','if(!markingOwnPower(dimmer)){markingCancel(6);Engine.setFixture(fixtures[j],5,dimmer);}')
-change('if (level !== shutterInputs[j]) Engine.setFixture(fixtures[j],6,level);','if (level !== shutterInputs[j]) {markingCancel(7);Engine.setFixture(fixtures[j],6,level);}')
+scene_before='markingCancel(5);mode = -1; var targets = [];'
+# O trecho original é substituído depois da inserção de markingCancel acima.
+scene_start=code.index(scene_before)
+scene_end=code.index('pendingPadSync=true; } sceneTriggers[scene]',scene_start)+len('pendingPadSync=true;')
+before=code[scene_start:scene_end]
+# Registre a alteração contra o texto anterior à extensão A/B, para reversão exata.
+original=before.replace('markingCancel(5);','',1)
+previous=next(edit for edit in edits if edit['before']=='mode = -1; var targets = [];')
+edits.remove(previous)
+code=code[:scene_start]+original+code[scene_end:]
+change(original,'markingSelectScene(scene);')
+change('Engine.setFixture(fixtures[j],5,dimmer);','if(!markingOwnPower(dimmer)){markingCancel(6);operationWrite(fixtures[j],5,dimmer);}')
+change('if (level !== shutterInputs[j]) Engine.setFixture(fixtures[j],6,level);','if (level !== shutterInputs[j]) {markingCancel(7);operationWrite(fixtures[j],6,level);}')
 change('if(pendingPadSync&&JSON.stringify(inputPositions())', 'markingWatchPending();\nif(pendingPadSync&&JSON.stringify(inputPositions())')
 change('var readoutAddresses = [200,220,240,260];','markingTick();markingFeedback();\nvar readoutAddresses = [200,220,240,260];')
+change('for(var sync=884;sync<=887;sync++)Engine.stopFunction(sync);Engine.startFunction(command===20?884:886);Engine.startFunction(command===20?885:887);','operationSyncPower(command===20);')
+# Track only the values this router requests, without extra channel reads.
+for before in [
+ 'Engine.setFixture(fixtures[m],opticPhysicalChannels[optical],level)',
+ 'Engine.setFixture(fixtures[m],opticPhysicalChannels[k],settings[k])',
+ 'if(command===7)for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,0)',
+ 'Engine.setFixture(fixtures[m],6,strobe)',
+ 'Engine.setFixture(fixtures[m],7,color)',
+ 'Engine.setFixture(fixtures[m],5,powerTarget,800)'
+]:change(before,before.replace('Engine.setFixture','operationWrite'))
 index=list(f).index(commands[0])
 for command in commands:f.remove(command)
 for offset,line in enumerate(code.split('\n')):
  command=E.Element('{'+n['q']+'}Command');command.text=quote(line,safe='');command.tail='\n';f.insert(index+offset,command)
+command_edits=[]
+for id,command in [(389,3),(888,1),(889,2)]+[(855+i,10+i)for i in range(8)]+[(874,18),(875,19)]:
+ function=t.find('.//q:Function[@ID="%d"]'%id,n)
+ before_xml=E.tostring(function,encoding='unicode')
+ # Publica antes de aguardar80ms para o motor consumir as escritas.
+ after_code='Engine.stopOnExit(false);\nEngine.setFixture(41,8,%d);\nEngine.setFixture(41,9,(Engine.getChannelValue(2,197)+1)%%255);\nif(!Engine.waitTime(80))return;'%command
+ if id==389:
+  # Mantém a recuperação manual após um STOP global, sem emissor atrasado.
+  after_code=after_code.replace('Engine.stopOnExit(false);','Engine.stopOnExit(false);\nif(!Engine.isFunctionRunning(643)){Engine.startFunction(643);if(!Engine.waitTime(80))return;return;}',1)
+ for node in function.findall('q:Command',n):function.remove(node)
+ for line in after_code.split('\n'):
+  node=E.SubElement(function,'{'+n['q']+'}Command');node.text=quote(line,safe='')
+ command_edits.append({'id':id,'before_xml':before_xml,'after_code':after_code})
+m['command_edits']=command_edits
 m['router_edits']=edits;p.write_bytes(E.tostring(t,encoding='UTF-8',xml_declaration=True));manifest.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')

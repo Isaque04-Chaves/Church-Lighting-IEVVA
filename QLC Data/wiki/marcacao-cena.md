@@ -37,4 +37,13 @@ O primeiro ensaio físico de A/B foi confirmado pelo operador. Após novos ajust
 
 A interpolação usa Pan/Tilt com precisão de16bits. Entre apenas dois pontos, o caminho projetado no chão pode fazer uma curva e a velocidade no piso pode variar. Se o ensaio mostrar necessidade, a próxima revisão poderá incluir C e D. As dez cenas calibradas anteriores permanecem independentes e preservadas.
 
-**Alterar a espera durante uma sequência afeta a próxima execução.** A pausa antes do sinal continua fixa em2s. As posições A/B e os tempos físicos1s/20s/0,1s foram preservados.
+**Alterar a espera durante uma sequência afeta a próxima execução.** A pausa antes do sinal continua fixa em2s. A referência física inicial1s/20s/0,1s permanece no backup histórico. O push710f355, integrado em37529de, trouxe novos valores de B, percurso7s e espera0s; esses valores foram preservados nesta revisão.
+
+## Sucessão de comandos e edição web
+
+As dez chamadas de foco, CONTROLE MANUAL/INDEPENDENTES e iniciar/parar marcação publicam pedidos na mesma caixa de entrada interna. O roteador aguarda uma leitura estável do par comando/serial e executa o pedido mais recente observado, evitando o antigo pulso de foco atrasado100ms. As chamadas não escrevem posições físicas diretamente. O controle manual conserva a posição; a marcação e os focos continuam usando as memórias existentes.
+
+A interface web detecta conflitos de edição recebidos de outras telas e não reenvia campos que você não alterou. Use ATUALIZAR para enviar, aguarde a confirmação e salve no QLC+. Descartar recarrega os valores atuais. O resumo informa a etapa por extenso e a posição/foco confirmados pelo motor, independentemente da aba desktop aberta.
+
+
+O resumo web usa eventos de monitores internos, sem consultar periodicamente o Monitor DMX. O banco de telemetria42 fica apenas no universo interno; não acrescenta aparelhos físicos nem ocupa canais no Universo1. Os monitores são duplicados nas cinco páginas porque o QLC+ entrega inputs somente à página desktop selecionada. A pequena alternância de bytes de estado é interna e não produz pisca de luz.

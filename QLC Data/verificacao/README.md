@@ -190,3 +190,12 @@ Validadores anteriores de Pan absoluto são históricos para a posição dos pad
 ## Espera após pisca da marcação
 
 O widget2379 agora é um tempo0–120s (padrão2), não liberação. `validar-marcacao.cjs` confere pausas0/1/3s e comandos de interrupção; `validar-marcacao-web.py` confere os quatro tempos, ausência do seletor Liberar e atualização do campo. `validar-serializacao-checkpoint.py` aceita Command agregado/repartido e fixtures reordenados somente quando o código completo e as definições permanecem exatos; rejeita alteração de posição, endereço, saída ou comando não autorizado. Os checkpoints físicos anteriores não são sobrescritos.
+
+## Edição concorrente e sucessão dos MOVEs —10/11/2026
+
+- `python validar-edicao-concorrente-web.py --workspace COPIA --porta 9999 --saida PASTA` usa dois contextos Chromium para envio parcial, conflito no mesmo campo, recarga, seleção sem salvamento implícito, indicação de foco, blackout, prisma/pisca e quatro larguras.
+- `node validar-ordem-moves.cjs COPIA 9999 RELATORIO.json` executa24 sucessões de foco/manual/marcação nos intervalos35/100/180ms. Ambos exigem cópia apenas Loopback. O teste amplo `validar-marcacao.cjs` aguarda a confirmação do reinício pelo motor e escolhe uma posição manual diferente da atual, permitindo repetir o ensaio na mesma instância.
+- A guarda original continua divergindo em quatro memórias recebidas no push710f355/merge37529de. Nenhuma foi revertida ou incorporada a um novo checkpoint físico. Conferência antes/depois desta revisão protege todos os Level existentes, fixtures e saídas contra37529de. As chamadas autorizadas são normalizadas por definição exata no manifesto da extensão, preservando a conferência do roteador original. Uma alteração extra continua sendo rejeitada.
+- Evidências em `../wiki/evidencias/2026-11-10-edicao-ordem-estado/`. Ensaios Linux/Qt6/software, sem saída física; não são validação Windows/SL1000 ou ensaio físico.
+
+Abra a Virtual Console em modo de operação antes dos testes de motor. `validar-ordem-moves.cjs` lê os monitores de estado via /vc.json, sem consultar canais DMX pela API. A telemetria final usa alvos registrados no roteador, sem leituras físicas adicionais nem consultas periódicas do navegador. Ensaios iniciais encontraram travamentos nativos; não foi estabelecida uma causa única nem comprovada a falha no Windows.
