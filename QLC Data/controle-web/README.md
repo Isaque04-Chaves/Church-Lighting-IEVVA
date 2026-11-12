@@ -179,6 +179,6 @@ Os editores de POSIÇÕES e MARCAÇÃO enviam somente campos efetivamente altera
 
 O protocolo do QLC+ não oferece uma transação de gravação entre clientes. A proteção compara os valores já recebidos e evita sobrescritas por formulário desatualizado; duas gravações exatamente simultâneas ainda podem prevalecer pela ordem de chegada à mesa.
 
-O resumo no topo mostra foco dos MOVEs, cor/combinação, luz/pisca, etapa da marcação e BLACKOUT. O foco selecionado também ganha contorno e uma marca ✓. Valores chegam por eventos de monitores internos do motor e continuam atualizando mesmo com o desktop em outra aba, sem consulta periódica ao Monitor DMX. São valores-alvo solicitados pelo roteador, não uma medição do fade instantâneo nem retorno dos aparelhos físicos. A cena de culto aparece como **última chamada nesta conexão**, pois ajustes manuais podem modificar a composição depois; ao reconectar, ela fica não identificada até outra chamada.
+O painel de resumo foi removido a pedido do operador para liberar espaço. O foco selecionado mantém o contorno e a marca ✓ no próprio botão; a etapa da marcação continua na sua área. O feedback usa eventos internos, sem consulta periódica ao Monitor DMX.
 
 Reinstale os cinco arquivos web e recarregue todos os dispositivos. Esta revisão acompanha as chamadas de foco/manual/marcação atualizadas no QXW; instale também o pacote de operação vigente.

@@ -644,3 +644,9 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - Ensaios finais:24 sucessões foco/manual/marcação aprovadas via estado por eventos; regressão completa com9 verificações de marcação aprovada, incluindo parada após confirmação, apagar no sinal, foco e pad manual. O teste prepara a página avançada antes de iniciar o percurso manual para não consumir o trecho de3s enquanto o QLC+ constrói a tela. A ação manual também limpa a indicação Concluído quando passa a posição livre. Edição web com7 verificações, PIN/reconexão e dez layouts aprovados; capturas conferidas. Atualizador idempotente. Evidências em wiki/evidencias/2026-11-10-edicao-ordem-estado/.
 - Commit/push dos pontos3,4e5 autorizados pelo operador após conferir a entrega. Antes de publicar, reconferidos sintaxe JavaScript, pacote/manifesto, relatórios aprovados e ausência de divergência com origin/main; mantida a pendência documentada das quatro memórias históricas.
+
+## Remoção do painel de estado da interface web
+
+- A pedido do operador, removidos o bloco operatorStatus, seus estilos e conteúdo. Preservados foco✓ nos próprios controles, etapa A/B, comandos, PIN, navegação independente e proteção contra edição concorrente. Nenhuma alteração no QXW, motor, perfis, endereços ou posições.
+- Edição com dois clientes, feedback nos controles, blackout e quatro larguras aprovados; PIN/reconexão e dez layouts aprovados. QXW byte a byte igual à base6f2894e; permanece apenas a divergência histórica das quatro memórias na guarda.
+- Commit/push autorizados exclusivamente para a remoção do painel e seus ajustes de documentação/verificação. Propostas visuais mantidas localmente e excluídas desta publicação. Cache dos arquivos web atualizado para20261110-sem-painel.

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Iluminação IEVVA</title>
   <link rel="stylesheet" href="webaccess-v5.css">
-  <link rel="stylesheet" href="operadores.css?v=20261110-estado">
+  <link rel="stylesheet" href="operadores.css?v=20261110-sem-painel">
 </head>
 <body>
   <div id="app">
@@ -18,7 +18,6 @@
       <div id="wsStatus" class="status disconnected" role="status" aria-live="polite">Conectando…</div>
     </header>
     <div id="connectionNotice" role="status">Conectando à mesa. Os controles serão liberados após a conexão.</div>
-    <aside id="operatorStatus" class="operator-status" aria-label="Estado da iluminação" role="status" aria-live="polite"></aside>
     <main id="vcRoot" class="vc-stage" inert></main>
   </div>
   <dialog id="profileDialog" aria-labelledby="profileTitle">
@@ -33,7 +32,7 @@
   </dialog>
   <script src="webaccess-v5.js"></script>
   <script src="posicoes-moves.js?v=20261110-edicao-concorrente"></script>
-  <script src="operadores.js?v=20261110-edicao-comandos-estado"></script>
+  <script src="operadores.js?v=20261110-sem-painel"></script>
   <script src="perfis-acesso.js?v=20261108-perfis"></script>
 </body>
 </html>

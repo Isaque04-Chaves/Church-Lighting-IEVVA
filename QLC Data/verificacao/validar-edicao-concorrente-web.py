@@ -30,18 +30,17 @@ with sync_playwright()as pw:
   p.get_by_role('tab',name='MARCAÇÃO',exact=True).click();form=p.locator('.move-scene-editor:visible');x=form.locator('input[data-widget-id="2360"]');draft=(saved[2360]+3)%100;x.fill(str(draft));setv(2377,9);submit(form);p.wait_for_function('(v)=>Number(state.widgets[2360].data.value)===v',arg=draft);assert value(2377)==9
   t=form.locator('input[data-widget-id="2379"]');t.fill('4');setv(2379,6);p.wait_for_timeout(400);submit(form);assert value(2379)==6;assert t.get_attribute('aria-invalid')=='true';p.screenshot(path=str(out/'conflito-mobile.png'));form.get_by_role('button',name='DESCARTAR E RECARREGAR').click()
   report['checks'].append('Posições A/B e tempos têm a mesma proteção contra sobrescrita')
-  p.locator('.page-tab').nth(3).click();q.evaluate("sendMessage('QLC+API|setFunctionStatus|855|1')");p.wait_for_function("document.querySelector('[data-status=focus]')?.textContent==='MINISTRO'");p.wait_for_timeout(1200);assert 'MINISTRO'in p.locator('[data-status=focus]').inner_text();assert p.locator('[data-id="900"]').get_attribute('aria-pressed')=='true';assert p.locator('[data-id="900"]').evaluate("e=>getComputedStyle(e,'::after').display")!='none'
-  p.locator('[data-id="2104"]').click();p.wait_for_function("document.getElementById('operatorStatus').classList.contains('is-blackout')");p.locator('[data-id="2104"]').click();p.wait_for_function("!document.getElementById('operatorStatus').classList.contains('is-blackout')")
-  q.evaluate("sendMessage('QLC+API|setFunctionStatus|864|1')");p.wait_for_function("document.querySelector('[data-status=optics]').textContent.includes('Prisma')")
-  q.evaluate("sendMessage(`QLC+API|setFunctionStatus|${state.widgets[2131].data.functionId}|1`)");p.wait_for_function("document.querySelector('[data-status=strobe]').textContent.includes('Pisca')")
-  q.evaluate("sendMessage(`QLC+API|setFunctionStatus|${state.widgets[2130].data.functionId}|1`)");p.wait_for_function("document.querySelector('[data-status=strobe]').textContent.includes('Luz contínua')")
-  report['checks'].append('Blackout, prisma e pisca confirmados no resumo pelos valores da mesa')
+  p.locator('.page-tab').nth(3).click();q.evaluate("sendMessage('QLC+API|setFunctionStatus|855|1')");p.wait_for_function("document.querySelector('[data-id=\"900\"]')?.getAttribute('aria-pressed')==='true'");p.wait_for_timeout(400)
+  assert p.locator('#operatorStatus').count()==0
+  assert p.locator('[data-id="900"]').evaluate("e=>getComputedStyle(e,'::after').display")!='none'
+  p.locator('[data-id="2104"]').click();p.wait_for_function("state.widgets[2104].el.getAttribute('aria-pressed')==='true'");p.locator('[data-id="2104"]').click();p.wait_for_function("state.widgets[2104].el.getAttribute('aria-pressed')==='false'")
+  report['checks'].append('Painel de estado removido; foco e blackout identificados nos próprios controles')
   p.screenshot(path=str(out/'movimentos-mobile.png'));p.set_viewport_size({'width':1680,'height':1050});p.screenshot(path=str(out/'movimentos-desktop-web.png'))
   for width,height in [(320,740),(390,844),(844,390),(1680,1050)]:
    p.set_viewport_size({'width':width,'height':height});assert p.evaluate('document.documentElement.scrollWidth')<=width
-  report['checks'].append('Foco confirmado pela mesa destacado; resumo em quatro larguras sem excesso horizontal')
+  report['checks'].append('Foco confirmado pela mesa destacado; controles em quatro larguras sem excesso horizontal')
   assert not any(str(frame).startswith('QLC+API|getChannelsValues')for frame in frames)
-  report['checks'].append('Resumo atualizado por eventos, sem consulta periódica ao Monitor DMX')
+  report['checks'].append('Feedback dos controles por eventos, sem consulta periódica ao Monitor DMX')
   assert not errors,errors;report['success']=True
  except Exception as e:report['error']=str(e);raise
  finally:
