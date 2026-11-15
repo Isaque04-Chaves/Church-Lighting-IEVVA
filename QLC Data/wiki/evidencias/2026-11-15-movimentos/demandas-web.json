@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Uniforme indicado; sem seletor de fade; centralizar acima dos focos",
+    "Cenas, cores, temperaturas, ritmos gerais/locais e bordas: seleção compartilhada entre dois clientes",
+    "Seleções recuperadas após recarregar, sem painel de estado",
+    "Aleatório avança, desliga ao clicar novamente e respeita Parar Efeitos",
+    "Corredor Central possui oito campos independentes e aceita edição no motor",
+    "Cinco páginas em cinco dimensões sem excesso horizontal"
+  ]
+}

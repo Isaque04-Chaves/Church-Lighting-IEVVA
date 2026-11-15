@@ -1,0 +1,30 @@
+/* Simulação determinística do roteador real embarcado. Sem rede e sem saída física. */
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),cp=require('child_process'),path=require('path');
+const base=path.resolve(__dirname,'..'),project=path.join(base,'infraestrutura-iluminacao-igreja-univ1.qxw');
+const data=JSON.parse(cp.execFileSync('python3',['-c',`from lxml import etree as E
+from urllib.parse import unquote
+import json,sys
+r=E.parse(sys.argv[1]);n={'q':r.getroot().nsmap[None]};f=r.find('.//q:Function[@ID="643"]',n);levels=[]
+for s in r.findall('.//q:VirtualConsole//q:Slider',n):
+ for c in s.findall('q:Level/q:Channel',n):levels.append([int(c.get('Fixture')),int(c.text),int(s.find('q:Level',n).get('Value'))])
+fixtures={int(x.findtext('q:ID',namespaces=n)):[int(x.findtext('q:Universe',namespaces=n)),int(x.findtext('q:Address',namespaces=n))]for x in r.findall('q:Engine/q:Fixture',n)}
+print(json.dumps({'code':'\\n'.join(unquote(c.text or '')for c in f.findall('q:Command',n)),'levels':levels,'fixtures':fixtures}))`,project],{encoding:'utf8'}));
+let now=0,random=0,starts=0;const channels=new Map(),running=new Set(),writes=[];
+const key=(u,c)=>`${u}:${c}`,set=(f,c,v)=>{const [u,a]=data.fixtures[f];channels.set(key(u,a+c),v);writes.push([f,c,v]);};
+for(const [f,c,v]of data.levels)set(f,c,v);
+const math=Object.create(Math);math.random=()=>random;
+const context=vm.createContext({Math:math,Date:{now:()=>now},Engine:{stopOnExit(){},waitTime:()=>true,startFunction:id=>{running.add(id);starts++;},stopFunction:id=>running.delete(id),isFunctionRunning:id=>running.has(id),getChannelValue:(u,c)=>channels.get(key(u,c))||0,setFixture:(f,c,v)=>set(f,c,v)}});
+assert.equal((data.code.match(/while \(true\) \{/g)||[]).length,1);vm.runInContext(data.code.replace('while (true) {','function unusedMainLoop() {').replace(/if \(!Engine.waitTime\((\d+)\)\) return;/g, 'if (!Engine.waitTime($1)) throw new Error("bootstrap");'),context);
+const run=s=>vm.runInContext(s,context),checks=[];const coords=()=>[10,11,22,23].map(f=>[0,1,2,3].map(c=>channels.get(key(...[data.fixtures[f][0],data.fixtures[f][1]+c]))||0));
+for(const f of [10,11,22,23]){assert.equal(channels.get(key(0,data.fixtures[f][1]+5)),0);assert.equal(channels.get(key(0,data.fixtures[f][1]+11)),64);}checks.push('Abertura apagada com Uniforme64 nos quatro MOVEs');
+const endpoint=[];
+for(let scene=0;scene<11;scene++){
+ run(`markingSelectScene(${scene});`);const from=coords();now+=350;run('movementTick()');const middle=coords();now+=350;run('movementTick()');endpoint.push(coords());assert.equal(run('positionFade'),null);assert.equal(run('positionMode'),scene===10?12:scene+1);if(JSON.stringify(from)!==JSON.stringify(endpoint.at(-1)))assert.notDeepEqual(middle,from);
+}for(let m=0;m<4;m++){const pan=channels.get(key(2,212+m*2)),tilt=channels.get(key(2,213+m*2));assert.equal(endpoint[10][m][0]*256+endpoint[10][m][1],Math.round(53760-pan*20480/100));assert.equal(endpoint[10][m][2]*256+endpoint[10][m][3],Math.round(4352+tilt*28160/100));}checks.push('Onze memórias lidas; fades de700ms; Corredor usa seus oito valores persistentes');
+const available=new Set();for(let bucket=0;bucket<11;bucket++){running.add(890);run('positionMode=0;randomStart();');random=(bucket+.2)/11;run('movementTick()');available.add(run('randomMotion.last'));}assert.deepEqual([...available].sort((a,b)=>a-b),Array.from({length:11},(_,i)=>i));checks.push('Sorteio inclui todos os onze destinos, inclusive Corredor Central');
+for(let last=0;last<11;last++)for(let bucket=0;bucket<10;bucket++){running.add(890);run(`positionFade=null;randomMotion={last:${last},nextAt:0};`);random=(bucket+.2)/10;run('movementTick()');assert.notEqual(run('randomMotion.last'),last);}checks.push('Sem repetição imediata em110 combinações determinísticas');
+running.add(890);run('positionMode=0;randomStart()');random=.02;run('movementTick()');const first=run('randomMotion.last');now+=700;run('movementTick()');const held=coords();now+=999;run('movementTick()');assert.deepEqual(coords(),held);assert.equal(run('randomMotion.last'),first);now++;random=.7;run('movementTick()');assert.notEqual(run('randomMotion.last'),first);checks.push('Pausa completa de1s após chegar ao destino');
+run('positionDispatch(3)');assert.equal(run('randomMotion'),null);assert(!running.has(890));assert.equal(run('positionFade'),null);checks.push('Controle manual cancela aleatório e transição em andamento');
+run('selectionTick()');set(44,0,65);run('selectionTick()');assert.equal(run('selectionValues[0]'),1);set(44,0,0);run('selectionTick()');assert.equal(run('selectionValues[0]'),0);checks.push('Seleção64→0 limpa estado anterior sem confundir com inicialização');
+run('operationSyncPower(true)');const count=starts;run('operationSyncPower(true)');assert.equal(starts,count);checks.push('Sincronizadores já ativos não são reiniciados');
+const report={success:true,physicalOutput:false,kind:'simulation',checks};const out=process.argv[2];if(out)fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

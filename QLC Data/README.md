@@ -6,7 +6,7 @@
 
 COBs e estrobos: as cenas usam fontes em intensidade máxima, preservando cor/temperatura; barras manuais, ritmos e BLACKOUT continuam disponíveis.
 
-Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
+Escolha a cena (fade padrão fixo de 0,7 s) e ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
 
 [Endereços DMX dos 16 PARs ativos e dos demais aparelhos](wiki/enderecos-dmx.md).
 
@@ -14,7 +14,7 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 **Ordem das abas:** CULTO → PAR LED → OUTRAS LUZES → MOVIMENTOS → MOVIMENTO AVANÇADO.
 
-**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,8s, independente do CULTO; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Dez focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. Cenas de culto/formatura e ritmos não alteram os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
+**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,7s; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Onze focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. Cenas de culto/formatura e ritmos não alteram os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
 
 [Baixar o pacote completo — projeto e oito perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
 
@@ -41,9 +41,11 @@ Escolha o fade (Rápido 0,8 s / Padrão 1,6 s / Lento 3,2 s), a cena, ajuste o b
 
 [Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: duas barras conjuntas de ventoinhas e ejeção contínua, com PARAR FUMACA.
 
-[MOVIMENTOS: dez focos, pisca e quatro combinações](wiki/14-movimentos.md).
+[MOVIMENTOS: onze focos, aleatório, pisca e quatro combinações](wiki/14-movimentos.md).
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
+
+**Novo Corredor Central:** começa como cópia de Centralizar os Quatro e aguarda calibração física. O Movimento Aleatório inclui todas as onze posições, inclusive essa; pausa 1s após cada chegada e não repete o mesmo destino em sequência. Uniforme inicia ativo, com os MOVEs apagados. As80 memórias anteriores e A/B foram preservadas da main2a168a4.
 
 **Ritmos:** não use até a liberação do responsável. **Focos:** dez destinos validados fisicamente pelo operador, incluindo Centralizar os Quatro e Fundo da Igreja. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
 

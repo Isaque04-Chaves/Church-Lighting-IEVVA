@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Ctrl+S nativo gravou ajuste de Corredor Central na cópia isolada",
+    "80 memórias anteriores e20 campos A/B mantidos exatos após salvar"
+  ]
+}

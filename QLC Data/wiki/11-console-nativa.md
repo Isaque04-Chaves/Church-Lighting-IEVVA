@@ -14,21 +14,21 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | --- | --- |
 | Elevar todos os brilhos | INTENSIDADE / TODOS 100% em CULTO |
 | Brilho conjunto dos MOVEs | BRILHO / 4 MOVEs em MOVIMENTOS |
-| Mudar o fade | RAPIDO / PADRAO / LENTO em CULTO |
+| Transição entre cenas | Fade padrão fixo de0,7s; sem seletor |
 | Trocar a cena | Botão do momento em CULTO |
 | Ajustar todas as luzes | NIVEL, no quadro GERAL |
 | Mudar a cor dos 16 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
 | Configurar MOVEs | Brilho, pads e ajustes em MOVIMENTO AVANÇADO |
-| Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, dez focos, pisca e combinações |
+| Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, onze focos, Movimento Aleatório, pisca e combinações |
 | Ver posição Pan/Tilt | Leituras abaixo dos pads; posição percentual após os limites em graus |
 | Centralizar os quatro | Cena editável CENTRALIZAR OS QUATRO em MOVIMENTOS; comando fixo dos joysticks no avançado |
 | Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO AVANÇADO; INDEPENDENTES libera |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |
 | Parar fumaça | PARAR FUMACA; ventoinhas na barra conjunta |
-| Apagar no encerramento | APAGAR CULTO; APAGAR MOVES na aba MOVIMENTOS (fade fixo0,8s) |
+| Apagar no encerramento | APAGAR CULTO; APAGAR MOVES na aba MOVIMENTOS (fade fixo0,7s) |
 | Suspender a luz | BLACKOUT; ela pode voltar ao liberar |
 
 ## Algo não respondeu…
@@ -49,3 +49,11 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 Responsável: _____________________ · Contato: _____________________
 
 [Operador, acesso técnico com PIN e modo kiosk no Windows](perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
+
+## Atualização —15/11/2026
+
+CENTRALIZAR OS QUATRO fica no topo das duas páginas. MOVIMENTOS aplica a memória editável; o avançado mantém o centro físico fixo dos joysticks. CORREDOR CENTRAL ocupa o lugar anterior do botão e tem oito campos na página11 de POSICOES; salve com Ctrl+S. Começa como cópia da memória Centralizar, sem nova calibração física.
+
+MOVIMENTO ALEATORIO percorre as onze memórias, incluindo Corredor Central, sem repetir imediatamente. Cada transição dura0,7s e a pausa de1s começa após a chegada. Clicar novamente interrompe; chamar foco, modo manual, sincronismo, marcação ou apagar também interrompe. Luz e cor são preservadas.
+
+Uniforme inicia acionado, com luz apagada. Padrão retorna a Uniforme/luz contínua. Tempos específicos da marcação A/B e passos dos ritmos continuam próprios. As capturas anteriores a esta revisão são históricas.

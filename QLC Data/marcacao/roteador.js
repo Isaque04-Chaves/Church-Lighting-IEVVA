@@ -10,30 +10,57 @@ var markingStatus = 0;
 var positionMode = 0;
 var positionCommand = markingRead(20);
 var positionCandidate = null;
+var positionFade = null;
+var randomMotion = null;
 function positionRelease() {
  for(var id=638;id<=642;id++)if(Engine.isFunctionRunning(id))Engine.stopFunction(id);
  for(var id=378;id<=388;id++)if(Engine.isFunctionRunning(id))Engine.stopFunction(id);
  mode=-1;
 }
-function markingSelectScene(scene) {
+function markingSelectScene(scene,fromRandom) {
+ if(!fromRandom)randomCancel();
  markingCancel(5);positionRelease();
  var targets=[];
  for(var move=0;move<4;move++)for(var axis=0;axis<2;axis++){
-  var percent=Math.max(0,Math.min(100,Engine.getChannelValue(2,(scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis)));
+  var percent=Math.max(0,Math.min(100,Engine.getChannelValue(2,(scene===10?212:scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis)));
   var value=axis===0?scenePan(scene,move,percent):sceneTilt(scene,move,percent);
   targets.push(Math.floor(value/256));targets.push(value%256);
  }
- for(var move=0;move<4;move++){
-  writePosition(move,positionValues(targets.slice(move*4,move*4+4)));
-  padTargets[move]=manualInput(requests[move]);
+ positionFade={from:requests.map(function(p){return p.slice();}),targets:[],started:Date.now()};
+ for(var move=0;move<4;move++)positionFade.targets.push(positionValues(targets.slice(move*4,move*4+4)));
+ positionMode=scene===10?12:scene+1;previous=inputPositions();
+}
+function randomCancel() {
+ randomMotion=null;
+ if(Engine.isFunctionRunning(890))Engine.stopFunction(890);
+}
+function randomStart() {
+ if(!Engine.isFunctionRunning(890))return;
+ var previousScene=positionMode===12?10:positionMode>=1&&positionMode<=10?positionMode-1:-1;
+ markingCancel();positionFade=null;positionRelease();
+ randomMotion={last:previousScene,nextAt:0};
+}
+function movementTick() {
+ if(randomMotion&&!Engine.isFunctionRunning(890)){randomMotion=null;if(positionFade)positionMode=0;positionFade=null;markingSyncPads();}
+ var now=Date.now();
+ if(positionFade){
+  var fraction=(now-positionFade.started)/700;
+  markingInterpolate(positionFade.from,positionFade.targets,fraction,true);
+  if(fraction>=1){positionFade=null;markingSyncPads();if(randomMotion)randomMotion.nextAt=now+1000;}
  }
- pendingPadSync=true;positionMode=scene+1;
+ if(randomMotion&&!positionFade&&now>=randomMotion.nextAt){
+  var next=Math.floor(Math.random()*(randomMotion.last<0?11:10));
+  if(randomMotion.last>=0&&next>=randomMotion.last)next++;
+  randomMotion.last=next;markingSelectScene(next,true);
+ }
+
 }
 function positionDispatch(command) {
  if(command===1)markingStart();
- else if(command===2){markingCancel();markingStatus=0;positionMode=0;}
- else if(command===3){markingCancel();markingStatus=0;positionMode=0;positionRelease();markingSyncPads();}
- else if(command>=10&&command<=19)markingSelectScene(command-10);
+ else if(command===4)randomStart();
+ else if(command===2){randomCancel();positionFade=null;markingCancel();markingStatus=0;positionMode=0;}
+ else if(command===3){randomCancel();positionFade=null;markingCancel();markingStatus=0;positionMode=0;positionRelease();markingSyncPads();}
+ else if(command>=10&&command<=20)markingSelectScene(command-10);
 }
 
 function markingOwnPower(value) {
@@ -52,13 +79,14 @@ function markingSyncPads() {
  pendingPadSync=true;
 }
 function markingCancel(reason,keepDark) {
- if(reason===1||reason===3||reason===4){positionMode=0;markingStatus=0;}
+ if(reason===1||reason===3||reason===4){randomCancel();positionFade=null;positionMode=0;markingStatus=0;}
+ if(keepDark){randomCancel();positionFade=null;}
  if(!marking)return;
  if(marking.phase===3&&!keepDark)for(var m=0;m<4;m++)operationWrite(fixtures[m],5,255);
  marking=null;markingStatus=0;positionMode=0;markingSyncPads();
 }
 function markingStart() {
- markingCancel();
+ randomCancel();positionFade=null;markingCancel();
  if(markingRead(17)<=markingRead(16)){markingStatus=7;return;}
  operationSyncPower(true);
  powerTarget=255;pendingPowerSync=true;
@@ -101,7 +129,7 @@ function markingTick() {
  if(phase===6){marking=null;markingSyncPads();}
 }
 function markingWatchPending() {
- if(!marking||!pendingPadSync)return;
+ if((!marking&&!positionFade&&!randomMotion)||!pendingPadSync)return;
  var inputs=inputPositions();
  for(var m=0;m<4;m++){
   var changed=JSON.stringify(inputs[m])!==JSON.stringify(previous[m]),echo=true;
@@ -128,7 +156,7 @@ function operationStatus() {
  }
  function same(values,mixed){for(var i=1;i<values.length;i++)if(values[i]!==values[0])return mixed;return values[0];}
  var color=same(colors,-1),colorCode=color===0?0:color===55?1:color===110?2:color===20?3:color===-1?5:4;
- var values=[positionMode,markingStatus,colorCode,same(optics,16),same(strobes,4),same(brightness,101)],ranges=[11,7,5,16,4,101];
+ var values=[positionMode,markingStatus,colorCode,same(optics,16),same(strobes,4),same(brightness,101)],ranges=[12,7,5,16,4,101];
  // Dois bytes no interior da faixa de arredondamento mantêm o mesmo estado.
  // O pequeno heartbeat atualiza os monitores ao trocar a página nativa.
  var blink=Math.floor(Date.now()/300)%2;
@@ -139,8 +167,12 @@ function operationStatus() {
  }
 }
 function markingFeedback() {
- operationStatus();
- Engine.setFixture(41,11,Math.ceil(positionMode*255/11));
+ movementTick();operationStatus();selectionTick();
+ Engine.setFixture(41,11,Math.ceil(positionMode*255/12));
  // O Input nativo trunca a escala: usar teto, sem oscilar para a etapa anterior.
  Engine.setFixture(41,10,markingStatus===7?255:Math.ceil(markingStatus*255/7)+(Math.floor(Date.now()/300)%2));
 }
+
+// Padrão óptico na abertura; não acende os feixes.
+for(var initial=0;initial<4;initial++)operationWrite(fixtures[initial],11,64);
+Engine.setFixture(38,34,64);

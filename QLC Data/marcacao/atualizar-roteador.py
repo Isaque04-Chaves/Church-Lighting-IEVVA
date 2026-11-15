@@ -24,7 +24,7 @@ def change(before,after):
  global code
  assert code.count(before)==1,before
  code=code.replace(before,after,1);edits.append({'before':before,'after':after})
-change('while (true) {',(B/'marcacao/roteador.js').read_text()+'\nwhile (true) {')
+change('while (true) {',(B/'marcacao/roteador.js').read_text()+'\n'+(B/'operacao/selecoes-roteador.js').read_text()+'\nwhile (true) {')
 change('var command=Engine.getChannelValue(2,144);','var command=Engine.getChannelValue(2,144);markingCancel(2,command===21);')
 change('if (nextMode !== mode) {','if (nextMode !== mode) { markingCancel(3);')
 change('if (!center(i)) return;','markingCancel(4);if (!center(i)) return;')
@@ -55,12 +55,14 @@ for before in [
  'Engine.setFixture(fixtures[m],7,color)',
  'Engine.setFixture(fixtures[m],5,powerTarget,800)'
 ]:change(before,before.replace('Engine.setFixture','operationWrite'))
+change('operationWrite(fixtures[m],5,powerTarget,800)','operationWrite(fixtures[m],5,powerTarget,700)')
+change('[null,0,0,0,0]];var settings','[null,0,0,64,0]];var settings')
 index=list(f).index(commands[0])
 for command in commands:f.remove(command)
 for offset,line in enumerate(code.split('\n')):
  command=E.Element('{'+n['q']+'}Command');command.text=quote(line,safe='');command.tail='\n';f.insert(index+offset,command)
 command_edits=[]
-for id,command in [(389,3),(888,1),(889,2)]+[(855+i,10+i)for i in range(8)]+[(874,18),(875,19)]:
+for id,command in [(389,3),(888,1),(889,2)]+[(855+i,10+i)for i in range(8)]+[(874,18),(875,19),(891,20)]:
  function=t.find('.//q:Function[@ID="%d"]'%id,n)
  before_xml=E.tostring(function,encoding='unicode')
  # Publica antes de aguardar80ms para o motor consumir as escritas.

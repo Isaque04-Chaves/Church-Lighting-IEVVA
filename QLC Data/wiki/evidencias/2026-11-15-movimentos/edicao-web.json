@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Campo não editado preserva ajuste recebido de outro cliente; envio parcial",
+    "Edição concorrente do mesmo campo bloqueia envio e descarte recarrega valor atual",
+    "Trocar seleção com alterações pendentes não salva implicitamente",
+    "Posições A/B e tempos têm a mesma proteção contra sobrescrita",
+    "Painel de estado removido; foco e blackout identificados nos próprios controles",
+    "Foco confirmado pela mesa destacado; controles em quatro larguras sem excesso horizontal",
+    "Feedback dos controles por eventos, sem consulta periódica ao Monitor DMX"
+  ]
+}

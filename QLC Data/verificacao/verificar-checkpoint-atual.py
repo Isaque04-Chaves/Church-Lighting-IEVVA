@@ -48,8 +48,18 @@ def verify(project, checkpoint=None):
    for tag,value in [('ID','42'),('Name','INTERNO - ESTADO DA OPERACAO'),('Address','200')]:expected_telemetry.find('q:'+tag,cn).text=value
    if canon(telemetry)!=canon(expected_telemetry):raise ValueError('Banco interno de estado diverge')
    telemetry.getparent().remove(telemetry)
+  new_banks=[(43,212,'INTERNO - CORREDOR CENTRAL'),(44,224,'INTERNO - PEDIDOS DE SELECAO'),(45,236,'INTERNO - FEEDBACK DE SELECAO')]
+  present=[]
+  for identifier,address,name in new_banks:
+   bank=current.find('.//q:Fixture[q:ID="%d"]'%identifier,cn)
+   if bank is None:continue
+   expected_bank=deepcopy(template)
+   for tag,value in [('ID',identifier),('Name',name),('Address',address)]:expected_bank.find('q:'+tag,cn).text=str(value)
+   if canon(bank)!=canon(expected_bank):raise ValueError('Banco interno adicional diverge: '+str(identifier))
+   bank.getparent().remove(bank);present.append(identifier)
+  if present and present!=[43,44,45]:raise ValueError('Bancos internos adicionais incompletos')
   params=current.find('.//q:Universe[@ID="2"]/q:Output/q:PluginParameters',cn)
-  if params.get('UniverseChannels')!=('212' if telemetry is not None else '200'):raise ValueError('Marcação: tamanho do Loopback alterado')
+  if params.get('UniverseChannels')!=('248' if present else '212' if telemetry is not None else '200'):raise ValueError('Marcação: tamanho do Loopback alterado')
   params.set('UniverseChannels','176')
   # Authorized position calls use the same router inbox instead of delayed pulses.
   for edit in extension.get('command_edits',[]):
@@ -97,8 +107,21 @@ def verify(project, checkpoint=None):
  for name,digest in expected['perfis_sha256'].items():
   data=(BASE/'perfis-orcamento'/name).read_bytes()
   if hashlib.sha256(data.replace(b'\r\n',b'\n')).hexdigest()==digest:a['perfis_sha256'][name]=digest
+ software_reference=None
+ software_dir=BASE/'calibracao/2026-11-15-software-2a168a4'
+ if a['memorias']!=expected['memorias'] and software_dir.exists():
+  software=json.loads((software_dir/'mapa.json').read_text());archive=software_dir/'projeto-e-perfis.zip'
+  if hashlib.sha256(archive.read_bytes()).hexdigest()!=software['backupSHA256']:raise ValueError('Backup de software diverge')
+  with zipfile.ZipFile(archive)as z:
+   if set(z.namelist())!=set(software['filesSHA256'])or len(z.namelist())!=len(set(z.namelist())):raise ValueError('Arquivos do backup de software divergem')
+   for name,digest in software['filesSHA256'].items():
+    if hashlib.sha256(z.read(name)).hexdigest()!=digest:raise ValueError('Hash de software diverge: '+name)
+   original=E.fromstring(z.read('infraestrutura-iluminacao-igreja-univ1.qxw'))
+   original_mem={str(i):dict(original.find('.//q:Slider[@ID="%d"]/q:Level'%i,cn).attrib)for i in range(800,880)}
+  if original_mem!=software['memorias']:raise ValueError('Mapa de software não corresponde ao backup')
+  if a['memorias']==original_mem:expected['memorias']=original_mem;software_reference=software['sourceCommit']
  differences=[k for k,v in expected.items()if a[k]!=v]
  if differences:raise ValueError('Checkpoint atual diverge: '+', '.join(differences))
- return {'success':True,'checkpoint':'2026-11-04-bcb3326','memoriasPreservadas':80,'confirmacaoFisica':m['confirmacao_fisica'],'physicalOutput':False}
+ return {'success':True,'checkpoint':'2026-11-04-bcb3326','memoriasPreservadas':80,'confirmacaoFisica':('referência física anterior preservada; ajustes de software2a168a4 sem nova confirmação física' if software_reference else m['confirmacao_fisica']),'softwareReference':software_reference,'physicalOutput':False}
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,default=BASE/'infraestrutura-iluminacao-igreja-univ1.qxw');a=p.parse_args();print(json.dumps(verify(a.workspace),ensure_ascii=False,indent=2))

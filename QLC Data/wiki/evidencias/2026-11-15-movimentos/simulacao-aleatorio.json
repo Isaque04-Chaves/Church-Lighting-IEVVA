@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "kind": "simulation",
+  "checks": [
+    "Abertura apagada com Uniforme64 nos quatro MOVEs",
+    "Onze memórias lidas; fades de700ms; Corredor usa seus oito valores persistentes",
+    "Sorteio inclui todos os onze destinos, inclusive Corredor Central",
+    "Sem repetição imediata em110 combinações determinísticas",
+    "Pausa completa de1s após chegar ao destino",
+    "Controle manual cancela aleatório e transição em andamento",
+    "Seleção64→0 limpa estado anterior sem confundir com inicialização",
+    "Sincronizadores já ativos não são reiniciados"
+  ]
+}

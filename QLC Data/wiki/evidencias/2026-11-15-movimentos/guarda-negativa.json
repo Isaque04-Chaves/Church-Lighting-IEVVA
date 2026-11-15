@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "rejectedMutations": [
+    "memoria",
+    "banco",
+    "saida",
+    "roteador"
+  ]
+}

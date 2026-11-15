@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "checks": [
+    "Operador inicia com4abas; PIN errado/cancelar não liberam; correto libera5; retorno oculta e bloqueia a página avançada",
+    "Navegação recebida de outra tela não exibe a área técnica no navegador bloqueado",
+    "Recarregar e reconectar encerram o acesso técnico, sem persistência de autorização",
+    "Dez layouts de Operador/Técnico sem transbordamento ou palavras cortadas; modal utilizável em celular"
+  ]
+}

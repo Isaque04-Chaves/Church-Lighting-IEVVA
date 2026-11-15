@@ -1,5 +1,5 @@
 /* Posições percentuais dos pads e memórias gravadas no próprio QXW. */
-const moveSceneNames = ['MINISTRO','IGREJA','MUSICOS','PULPITO','LATERAIS CRUZADAS','LATERAIS','TETO','FRENTE DO ALTAR','CENTRALIZAR OS QUATRO','FUNDO DA IGREJA'];
+const moveSceneNames = ['MINISTRO','IGREJA','MUSICOS','PULPITO','LATERAIS CRUZADAS','LATERAIS','TETO','FRENTE DO ALTAR','CENTRALIZAR OS QUATRO','FUNDO DA IGREJA','CORREDOR CENTRAL'];
 /* Evita reenviar campos alheios e detecta edição concorrente já recebida da mesa.
  * O protocolo QLC+ não oferece compare-and-swap: não há transação atômica entre clientes.
  */

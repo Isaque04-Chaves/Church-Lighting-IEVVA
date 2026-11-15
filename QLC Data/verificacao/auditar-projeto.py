@@ -91,6 +91,7 @@ def audit(schema=None):
         for step in function.findall('q:Step', ns):
             require(int(step.text) in functions, 'Passo aponta para função inexistente')
         if function.get('Type') == 'Script':
+            require(function.get('Version')=='2','Script JavaScript sem Version2: '+str(id))
             code = '\n'.join(unquote(c.text or '') for c in function.findall('q:Command', ns))
             scripts[id] = code
             for target in re.findall(r'Engine\.(?:startFunction|stopFunction|isFunctionRunning|getFunctionAttribute|setFunctionAttribute)\(\s*(\d+)\s*[,)]', code):
@@ -118,6 +119,8 @@ def audit(schema=None):
             require(all(channels.get(i) == 255 for i in range(1, 5)), 'Branco sem RGBW integral')
     checks.append('Varredura/cauda sem reservas e branco dos quatro estrobos em RGBW 255')
     for widget in widgets:
+        if E.QName(widget).localname=='Button' and widget.find('q:Action',ns) is not None and widget.find('q:Action',ns).text=='Toggle':
+            require(widget.find('q:Function',ns) is not None,'Botão Toggle sem função: '+widget.get('ID'))
         for f in widget.findall('q:Function', ns):
             target = int(f.get('ID', f.text or str(INVALID)))
             require(target == INVALID or target in functions, 'Widget aponta para função inexistente')
@@ -142,12 +145,12 @@ def audit(schema=None):
     require('var displayed = Math.round(axis===0?Math.max(0,Math.min(100,(53760-position)*100/20480))' in scripts[643], 'Indicadores devem usar a mesma referência percentual das cenas')
     require('function positionValues(p) { var x = Math.min(65280,' in scripts[643] and 'var y = Math.min(65280,' in scripts[643], 'Pan e Tilt devem usar coordenadas diretas, sem inversão adicional')
     require('var out = manualPosition(p);' in scripts[643], 'Pan manual deve ser invertido em torno de 170')
-    require('writePosition(move,positionValues(targets.slice' in scripts[643], 'Cenas não devem receber a inversão manual')
+    require('positionFade.targets.push(positionValues(targets.slice' in scripts[643], 'Cenas não devem receber a inversão manual')
     require('var initialInput = [127,128,255,0]' in scripts[643], 'Centro deve manter Pan50%/Tilt100%')
     require('var pendingPowerSync=true;var powerTarget=0;' in scripts[643] and 'for(var boot=0;boot<4;boot++)Engine.setFixture([10,11,22,23][boot],5,0);' in scripts[643], 'MOVEs devem iniciar apagados mesmo após salvar acesos')
     require('function sceneTilt(' in scripts[643] and '4352+(v[2]*256+v[3])*28160/65280' in scripts[643] and '(position-4352)*100/28160' in scripts[643], 'Tilt deve ocupar todo o mapa e usar a referência relativa nas cenas e indicadores')
     require('function scenePan(' in scripts[643] and 'if(percent===50)return 43520' in scripts[643], 'Editor Pan50% deve chamar centro170')
-    require('operationWrite(fixtures[m],5,powerTarget,800);' in scripts[643], 'ACENDER/APAGAR MOVEs devem usar fade fixo de800ms')
+    require('operationWrite(fixtures[m],5,powerTarget,700);' in scripts[643], 'ACENDER/APAGAR MOVEs devem usar fade fixo de700ms')
     require('var initialPosition = [170,0,127,0]' in scripts[643], 'Referência física inicial dos MOVEs incorreta')
     require('return (43520-v)*90/10240' in scripts[643] and 'return (v-32512)*100/28160' in scripts[643], 'Referências físicas DMX incorretas')
     for pad in root.findall('.//q:XYPad', ns):
@@ -182,11 +185,20 @@ def audit(schema=None):
         channel = level.find('q:Channel', ns)
         require(channel.get('Fixture') == '38' and int(channel.text) == (47+i if i<64 else 146+i-64), 'Memória sem vínculo correto')
     require(by_id[2100].get('Caption') == 'MOVIMENTOS', 'Falta página exclusiva das cenas')
-    for i in range(10):
+    for i in range(11):
         require(by_id[900+i].getparent().get('ID') == '2100', 'Botão de cena fora da nova página')
-        require(by_id[900+i].find('q:Function', ns).get('ID') == str(855+i if i<8 else 874+i-8), 'Botão de foco incorreto')
-        require('Engine.setFixture(41,8,' + str(10+i) + ')' in scripts[855+i if i<8 else 874+i-8], 'Pedido de foco incorreto')
-    require('(scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis' in scripts[643], 'Roteador não lê posições individuais')
+        require(by_id[900+i].find('q:Function', ns).get('ID') == str(([855,856,857,858,859,860,861,862,874,875,891])[i]), 'Botão de foco incorreto')
+        require('Engine.setFixture(41,8,' + str(10+i) + ')' in scripts[[855,856,857,858,859,860,861,862,874,875,891][i]], 'Pedido de foco incorreto')
+    require('(scene===10?212:scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis' in scripts[643], 'Roteador não lê posições individuais')
+    require(by_id[720].find('q:Multipage',ns).get('PagesNum')=='11', 'Editor deve ter onze posições')
+    for i in range(8):
+        level=by_id[880+i].find('q:Level',ns);ch=level.find('q:Channel',ns)
+        require(ch.get('Fixture')=='43' and ch.text==str(i) and level.get('HighLimit')=='100','Corredor sem memória persistente individual')
+    require(all(id not in by_id for id in [616,617,618,619]),'Controles antigos de fade ainda presentes')
+    require(all(int(speed.get(key,'0')) in [0,700] for speed in root.findall('.//q:Function/q:Speed',ns) for key in ['FadeIn','FadeOut']),'Fade padrão divergente')
+    require('Math.random()'in scripts[643] and 'nextAt=now+1000'in scripts[643] and 'randomMotion.last<0?11:10'in scripts[643],'Aleatório deve incluir onze destinos sem repetir imediatamente')
+    require(by_id[911].find('q:Function',ns).get('ID')=='890','Aleatório sem botão na operação')
+    require('operationWrite(fixtures[initial],11,64)'in scripts[643],'Uniforme não inicializado')
     require('loadDegreeLimits' in scripts[643] and not any(i in by_id for i in range(600,616)), 'Limites em graus ausentes ou controles antigos presentes')
     for id, code in scripts.items():
         if functions[id].get('Path','').startswith('Ritmos/'):
@@ -196,12 +208,30 @@ def audit(schema=None):
         require(int(by_id[2004+i].find('q:Level/q:Channel', ns).text) == 111+i, 'Banco de limites sem vínculo correto')
     for move, pad in enumerate([283,287,291,295]):
         require(by_id[pad].getparent().get('ID') == str(2000+move), 'Pad fora do recorte sem barras de limites')
-    checks.append('80 posições persistentes, dez focos em página própria e três áreas de configuração, limites em graus e supervisores de ritmos contínuos')
+    checks.append('88 posições persistentes, onze focos em página própria e três áreas de configuração, limites em graus e supervisores de ritmos contínuos')
 
     metadata = json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())
     require(metadata['widgets'] == len(widgets) and metadata['functions'] == len(functions), 'Contagem da auditoria desatualizada')
     for key in ['cues', 'formatura', 'effects', 'group_commands']:
         require(all(id in functions for id in metadata[key].values()), 'Metadados apontam para função inexistente')
+    selections=json.loads((BASE/'operacao/selecoes.json').read_text())
+    require(len(selections['groups'])==9,'Seleções devem ter nove famílias')
+    web=(BASE/'controle-web/operadores.js').read_text()
+    require(json.dumps(selections['groups'],ensure_ascii=False,separators=(',',':')) in web,'Web diverge do mapa de seleções')
+    require((BASE/'operacao/selecoes-roteador.js').read_text() in scripts[643],'Fonte de seleção diverge do roteador')
+    for edit in json.loads((BASE/'calibracao/extensao-selecoes.json').read_text())['edits']:
+        require(scripts[edit['id']]==edit['after'],'Emissor de seleção diverge do manifesto')
+    for group in selections['groups']:
+        for button in group['buttons']:
+            require(by_id[button['widget']].find('q:Function',ns).get('ID')==str(button['function']),'Seleção aponta para função incorreta')
+    for page,page_id in enumerate([1,44,210,2100,275]):
+        for group in range(9):
+            monitor=by_id[2500+page*9+group];source=monitor.find('q:Input',ns)
+            require(monitor.getparent().get('ID')==str(page_id) and source.get('Universe')=='2' and source.get('Channel')==str(236+group),'Monitor de seleção incorreto')
+            require(not list(monitor.find('q:Level',ns)),'Feedback de seleção não pode emitir DMX')
+    for id in range(627,633):
+        require('Engine.waitTime(80)' in scripts[id] and 'Engine.stopOnExit(false)' in scripts[id],'Borda sem persistência/tempo para consumir a fila')
+    checks.append('Nove famílias de seleção compartilhadas,45 monitores somente de entrada e emissores conferidos')
     checks.append('Metadados atuais compatíveis com funções e widgets')
     with zipfile.ZipFile(BASE / 'pacote-operacao-ievva.zip') as z:
         require(z.read(PROJECT.name) == PROJECT.read_bytes(), 'QXW do pacote desatualizado')
@@ -216,7 +246,7 @@ def audit(schema=None):
     current_checkpoint = importlib.util.module_from_spec(current_spec)
     current_spec.loader.exec_module(current_checkpoint)
     current_result = current_checkpoint.verify(PROJECT)
-    checks.append('Checkpoint bcb3326:80 memórias e roteador integral preservados; ' + current_result['confirmacaoFisica'])
+    checks.append('Referências físicas anteriores e80 memórias atuais preservadas; ' + current_result['confirmacaoFisica'])
     return {'success': True, 'sourceSHA256': sha256(PROJECT.read_bytes()).hexdigest(),
             'physicalOutput': False, 'kind': 'static', 'functions': len(functions),
             'widgets': len(widgets), 'profiles': len(profiles), 'scripts': len(scripts), 'checks': checks}

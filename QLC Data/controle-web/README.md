@@ -1,3 +1,14 @@
+## Revisão vigente —15/11/2026
+
+Instale os cinco arquivos web com o instalador e atualize o QXW do pacote. Cache20261115-movimentos. As seções datadas abaixo registram versões anteriores.
+
+- Fade padrão fixo0,7s; retirados Rápido/Padrão/Lento. Marcação A/B mantém seus tempos próprios e ritmos conservam os passos de pisca.
+- Centralizar no topo das duas páginas; onze memórias, incluindo Corredor Central, com oito campos adicionais em Editar Posições. A nova memória começa como cópia de Centralizar, aguardando calibração física; as80 anteriores e A/B permanecem exatas da main2a168a4.
+- Movimento Aleatório inclui **todas**, inclusive Corredor Central. Transição0,7s; pausa1s após a chegada; sem repetição imediata. Clicar novamente ou assumir outro controle de movimento cancela.
+- Uniforme ativo na abertura e em Padrão; MOVEs iniciam apagados.
+- Botões de estado mantêm marca✓: cenas, cores, ritmos, bordas, temperatura, foco, sincronismo, pisca e combinações. Ações momentâneas recebem confirmação breve durante execução; não ficam marcadas como se fossem modos permanentes. Seleções chegam do motor aos clientes conectados, inclusive após reload; indicam o último comando de sua família, não medição física nem garantia de composição após ajustes manuais.
+- Edição concorrente, PIN, navegação local e ausência do painel de estado preservados. Salve posições com Ctrl+S no QLC+.
+
 ## Tablet Samsung e fade dos MOVEs — 17/10/2026
 
 As cinco janelas ficam na linha superior também no Samsung Internet, sem dropdown, em todas as larguras. ACENDER/APAGAR MOVEs usam fade fixo de **0,8s**, independente da seleção em CULTO. O fade ocorre no motor QLC+, inclusive nos botões nativos; brilho manual continua direto.

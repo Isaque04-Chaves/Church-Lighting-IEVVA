@@ -197,8 +197,6 @@ body { margin: 0; background: #0c1930; font-family: "Inter", system-ui, sans-ser
 /* The same native controls reflow when the phone rotates; no rerender needed. */
 .topbar { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
 #vcRoot { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
-.operator-fades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.operator-page .operator-fades .vc-button { min-height: 48px; font-size: 14px !important; }
 .operator-heading > .vc-label:first-child { margin: 0; }
 .move-numbers input, .move-numbers button { min-height: 44px; }
 @media (max-width: 700px) and (orientation: portrait) {
@@ -210,7 +208,6 @@ body { margin: 0; background: #0c1930; font-family: "Inter", system-ui, sans-ser
   .pages-select { width: 100%; min-height: 44px; padding: 8px; }
   .operator-safety-host { grid-column: 1 / -1; grid-row: 3; }
   .operator-safety .vc-button { min-height: 44px; padding: 8px; font-size: 14px !important; }
-  .operator-page .operator-fades .vc-button { min-height: 52px; padding: 8px 6px; font-size: 12px !important; }
   .operator-page { gap: 10px; }
   .operator-heading > .vc-label:first-child { padding: 6px; font-size: 18px !important; }
   .operator-cult-body { gap: 10px; }
@@ -237,7 +234,6 @@ body { margin: 0; background: #0c1930; font-family: "Inter", system-ui, sans-ser
   .operator-page { gap: 8px; }
   .operator-heading > .vc-label:first-child { padding: 4px; font-size: 18px !important; }
   .operator-heading > .vc-label:nth-child(2) { display: none !important; }
-  .operator-page .operator-fades .vc-button { min-height: 44px; padding: 6px; font-size: 13px !important; }
   .operator-cult-body { grid-template-columns: minmax(0, 1fr) 110px; gap: 10px; }
   .operator-master { order: initial; padding: 8px; }
   .operator-page .operator-master .vc-slider { height: 220px !important; }
@@ -266,7 +262,6 @@ body { margin: 0; background: #0c1930; font-family: "Inter", system-ui, sans-ser
   .operator-page .operator-scene .vc-button { min-height: 52px; font-size: 14px !important; }
   .operator-scene .vc-label { font-size: 11px !important; }
   .operator-scenes, .operator-panels, .operator-moves, .operator-cult-body { gap: 6px; }
-  .operator-page .operator-fades .vc-button { min-height: 44px; padding: 6px 4px; font-size: 11px !important; }
   .operator-page .vc-slider { height: 160px !important; padding: 5px 2px; }
   .operator-page .vc-slider .slider-track { min-height: 90px; }
   .operator-page .vc-slider input.range-vertical { --slider-length: 95px !important; --slider-thumb-width: 26px !important; --slider-thumb-height: 22px !important; }
@@ -475,7 +470,6 @@ body, button, input, select, textarea, .vc-widget, .operator-safety .vc-button, 
   .operator-page[data-console="MOVIMENTO AVANÇADO"] .vc-button {font-size:10px !important;}
   .operator-page .operator-scene .vc-button {font-size:10px !important;}
   .operator-page[data-console="MOVIMENTOS"] .vc-button {font-size:9px !important;}
-  .operator-page .operator-fades .vc-button {font-size:9px !important;}
   .operator-page .operator-master .vc-label,.operator-horizontal .slider-caption {font-size:9px !important;}
   .operator-page .slider-value {font-size:11px !important;}
   .operator-rhythms summary {font-size:10px;}
@@ -535,7 +529,6 @@ body {font-optical-sizing:auto;font-weight:400;}
 @media(max-width:1100px) {
  .operator-page .vc-button,.operator-page .operator-scene .vc-button,
  .operator-page[data-console="MOVIMENTOS"] .vc-button,
- .operator-page .operator-fades .vc-button {font-size:12px !important;min-height:48px !important;height:auto !important;padding:10px 6px !important;white-space:normal;line-height:1.3;}
  .operator-page .slider-value {font-size:16px !important;font-weight:600 !important;}
  .operator-horizontal .slider-caption,.operator-page .operator-master .vc-label {font-size:12px !important;}
  .operator-page[data-console="MOVIMENTOS"] h2 {font-size:14px;margin:16px 0 8px;}
@@ -650,3 +643,7 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
 #vcRoot .operator-page .vc-button.operator-selected::after {display:block;content:'✓';position:absolute;inset:4px 8px auto auto;width:auto;height:auto;background:none;border:0;transform:none;font-size:14px;color:#8be3cd;}
 .move-scene-editor input[aria-invalid="true"] {border:2px solid #ff998c;background:#432536;}
 .editor-discard {background:#24394e!important;}
+
+.operator-general-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;}
+.operator-general-actions>.vc-button{min-height:48px;}
+@media(min-width:1200px){.operator-move-actions-primary{grid-template-columns:repeat(4,minmax(0,1fr));}}
