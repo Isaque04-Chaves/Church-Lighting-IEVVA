@@ -2474,8 +2474,8 @@
   "movement_random": {
     "function": 890,
     "button": 911,
-    "dwell_ms": 1000,
-    "fade_ms": 700,
+    "dwell_ms": 625,
+    "fade_ms": 438,
     "positions": 11
   },
   "corridor": {

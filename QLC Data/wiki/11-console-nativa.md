@@ -54,6 +54,8 @@ Responsável: _____________________ · Contato: _____________________
 
 CENTRALIZAR OS QUATRO fica no topo das duas páginas. MOVIMENTOS aplica a memória editável; o avançado mantém o centro físico fixo dos joysticks. CORREDOR CENTRAL ocupa o lugar anterior do botão e tem oito campos na página11 de POSICOES; salve com Ctrl+S. Começa como cópia da memória Centralizar, sem nova calibração física.
 
-MOVIMENTO ALEATORIO percorre as onze memórias, incluindo Corredor Central, sem repetir imediatamente. Cada transição dura0,7s e a pausa de1s começa após a chegada. Clicar novamente interrompe; chamar foco, modo manual, sincronismo, marcação ou apagar também interrompe. Luz e cor são preservadas.
+MOVIMENTO ALEATORIO percorre as onze memórias, incluindo Corredor Central, sem repetir imediatamente. Cada transição do aleatório dura0,438s e a pausa de0,625s começa após a chegada. Clicar novamente interrompe; chamar foco, modo manual, sincronismo, marcação ou apagar também interrompe. Luz e cor são preservadas.
 
 Uniforme inicia acionado, com luz apagada. Padrão retorna a Uniforme/luz contínua. Tempos específicos da marcação A/B e passos dos ritmos continuam próprios. As capturas anteriores a esta revisão são históricas.
+
+16/11/2026: acelerado somente MOVIMENTO ALEATORIO em cerca de60%: transição0,438s e pausa0,625s após a chegada. Chamadas manuais permanecem em0,7s.

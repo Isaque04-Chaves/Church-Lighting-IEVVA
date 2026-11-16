@@ -41,6 +41,6 @@ CENTRALIZAR OS QUATRO está no topo, junto de acender/apagar e MOVIMENTO ALEATOR
 
 CORREDOR CENTRAL é a11ª memória, com Pan/Tilt individual dos quatro MOVEs em POSICOES. Inicialmente copia Centralizar os Quatro; ainda precisa ser calibrada na igreja. Editar não movimenta; chamar testa; Ctrl+S salva no QXW. As posições recebidas na main2a168a4 foram preservadas, sem alegar nova validação física.
 
-MOVIMENTO ALEATORIO usa **todas as onze posições**, inclusive Corredor Central. A transição é suave em0,7s e a pausa é de1s após a chegada. Não repete o destino imediatamente. Clicar novamente para; chamar uma posição ou assumir movimento manual/sincronismo/marcação cancela o aleatório. PARAR EFEITOS também cancela. Não acende os feixes nem muda a cor: acenda antes se desejar vê-los.
+MOVIMENTO ALEATORIO usa **todas as onze posições**, inclusive Corredor Central. A transição do aleatório é suave em0,438s e a pausa é de0,625s após a chegada. Não repete o destino imediatamente. Clicar novamente para; chamar uma posição ou assumir movimento manual/sincronismo/marcação cancela o aleatório. PARAR EFEITOS também cancela. Não acende os feixes nem muda a cor: acenda antes se desejar vê-los.
 
 **Inicialização:** Uniforme CH12=64 e dimmer CH6=0. Padrão volta a Uniforme, mantendo cor, foco, posição e brilho.

@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "kind": "QLC+5.2.2 Loopback",
+  "transitionMs": 438,
+  "dwellMs": 625,
+  "intervalsMs": [
+    1239,
+    1286,
+    1394,
+    1406
+  ],
+  "checks": [
+    "Aleatório avança em sucessivos destinos no motor; intervalos de feedback incluem processamento e sincronização dos pads",
+    "Ensaio encerrado enviando parada da função890"
+  ]
+}

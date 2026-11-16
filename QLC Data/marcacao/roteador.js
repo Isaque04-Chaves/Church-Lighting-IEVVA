@@ -26,7 +26,7 @@ function markingSelectScene(scene,fromRandom) {
   var value=axis===0?scenePan(scene,move,percent):sceneTilt(scene,move,percent);
   targets.push(Math.floor(value/256));targets.push(value%256);
  }
- positionFade={from:requests.map(function(p){return p.slice();}),targets:[],started:Date.now()};
+ positionFade={from:requests.map(function(p){return p.slice();}),targets:[],started:Date.now(),duration:fromRandom?438:700};
  for(var move=0;move<4;move++)positionFade.targets.push(positionValues(targets.slice(move*4,move*4+4)));
  positionMode=scene===10?12:scene+1;previous=inputPositions();
 }
@@ -44,9 +44,9 @@ function movementTick() {
  if(randomMotion&&!Engine.isFunctionRunning(890)){randomMotion=null;if(positionFade)positionMode=0;positionFade=null;markingSyncPads();}
  var now=Date.now();
  if(positionFade){
-  var fraction=(now-positionFade.started)/700;
+  var fraction=(now-positionFade.started)/positionFade.duration;
   markingInterpolate(positionFade.from,positionFade.targets,fraction,true);
-  if(fraction>=1){positionFade=null;markingSyncPads();if(randomMotion)randomMotion.nextAt=now+1000;}
+  if(fraction>=1){positionFade=null;markingSyncPads();if(randomMotion)randomMotion.nextAt=now+625;}
  }
  if(randomMotion&&!positionFade&&now>=randomMotion.nextAt){
   var next=Math.floor(Math.random()*(randomMotion.last<0?11:10));

@@ -45,7 +45,7 @@ Escolha a cena (fade padrão fixo de 0,7 s) e ajuste o brilho, acompanhe o culto
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
-**Novo Corredor Central:** começa como cópia de Centralizar os Quatro e aguarda calibração física. O Movimento Aleatório inclui todas as onze posições, inclusive essa; pausa 1s após cada chegada e não repete o mesmo destino em sequência. Uniforme inicia ativo, com os MOVEs apagados. As80 memórias anteriores e A/B foram preservadas da main2a168a4.
+**Novo Corredor Central:** começa como cópia de Centralizar os Quatro e aguarda calibração física. O Movimento Aleatório inclui todas as onze posições, inclusive essa; pausa0,625s após cada chegada e não repete o mesmo destino em sequência. Uniforme inicia ativo, com os MOVEs apagados. As80 memórias anteriores e A/B foram preservadas da main2a168a4.
 
 **Ritmos:** não use até a liberação do responsável. **Focos:** dez destinos validados fisicamente pelo operador, incluindo Centralizar os Quatro e Fundo da Igreja. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
 
