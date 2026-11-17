@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "physicalOutput": false,
+  "sourceCommit": "76f0e72",
+  "projectSHA256": "48309847a5b7ae0494dddff9b4308aca29a29438701de71b753d914293caa127",
+  "changes": "Somente XRot/YRot/ZRot nos FxItem10,11,22,23",
+  "engineExcludingMonitorSHA256": "1dbc557f608d698c7e88093988131adcc30ab7b3bc93a5b084f37c7d7b5ae316",
+  "preservedPositionFields": 88,
+  "preservedMarkingFields": 20,
+  "profilesUnchanged": true,
+  "fixtureLayoutUnchanged": true,
+  "packageManifestValid": true,
+  "qt3DMatrixTest": true,
+  "visualTest": "QLC+5.2.2,Qt6.8.2,OpenGL via Mesa/software,Xvfb; quatro feixes para baixo em170/127. Cópia somente Loopback.",
+  "legacyGuard": "Falha preexistente em76f0e72: Metadados da chamada divergem; mesma mensagem antes/depois. Auditoria completa para nessa guarda. Não alterados checkpoints para aprovar verificações.",
+  "physicalCalibration": "Sem medidas do espaço e sem confirmação de amplitude angular total. Mantidos defaults visuais360/270 e distribuição anterior; alinhamento exato dos destinos na igreja pendente."
+}

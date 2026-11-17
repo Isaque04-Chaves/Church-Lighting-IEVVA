@@ -72,3 +72,5 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 [Operador, acesso técnico com PIN e modo kiosk no Windows](wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
 
 [Primeira validação física da marcação A/B — referência730cf65](calibracao/2026-11-09-marcacao-730cf65/README.md). Confirmada pelo operador em09/11/2026; chegada1s, percurso20s e sinal0,1s preservados. O controle atual Tempo de espera após pisca substitui a antiga liberação e começa em2s.
+
+[Orientação dos MOVEs na vista3D — referência física e limites da simulação](wiki/simulacao-3d-moves.md).

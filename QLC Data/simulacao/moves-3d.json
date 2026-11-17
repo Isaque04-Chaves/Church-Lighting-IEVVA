@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "76f0e72",
+  "fixtureIDs": [
+    10,
+    11,
+    22,
+    23
+  ],
+  "referenceDMX": {
+    "pan": 170,
+    "panFine": 0,
+    "tilt": 127,
+    "tiltFine": 0
+  },
+  "referenceDirection": [
+    0,
+    -1,
+    0
+  ],
+  "visualPanMax": 360,
+  "visualTiltMax": 270,
+  "angularRangeSource": "Defaults do QLC+5.2.2; perfil atual sem Physical/Focus. Não são medidas confirmadas dos aparelhos.",
+  "monitorRotationDegrees": {
+    "XRot": -2.04710972,
+    "YRot": 239.050031639,
+    "ZRot": -1.755834489
+  },
+  "positionsBefore": {
+    "10": {
+      "ID": "10",
+      "XPos": "250",
+      "YPos": "1000",
+      "ZPos": "983.33"
+    },
+    "11": {
+      "ID": "11",
+      "XPos": "1650",
+      "YPos": "1000",
+      "ZPos": "983.33"
+    },
+    "22": {
+      "ID": "22",
+      "XPos": "3050",
+      "YPos": "1000",
+      "ZPos": "983.33"
+    },
+    "23": {
+      "ID": "23",
+      "XPos": "4450",
+      "YPos": "1000",
+      "ZPos": "983.33"
+    }
+  },
+  "scope": "Somente orientação visual dos quatro FxItem. Coordenadas, dimensões do ambiente, patch e todas as memórias DMX recebidas são preservados.",
+  "pending": [
+    "Altura e distância entre os MOVEs",
+    "Dimensões reais do espaço",
+    "Amplitude angular física e direção no espaço para calibrar todos os focos"
+  ],
+  "sourceSHA256": "a6de16a7d63384eb8427e5e536d43bbecab795df08cad282107b0d8d391f111f"
+}

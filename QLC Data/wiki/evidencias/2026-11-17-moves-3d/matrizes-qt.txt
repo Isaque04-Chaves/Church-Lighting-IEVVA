@@ -1,0 +1,5 @@
+MOVE ID10: zero=(-0.00000007,-1.00000000,-0.00000008); Pan210/130 espelhado somente no eixo horizontal
+MOVE ID11: zero=(-0.00000007,-1.00000000,-0.00000008); Pan210/130 espelhado somente no eixo horizontal
+MOVE ID22: zero=(-0.00000007,-1.00000000,-0.00000008); Pan210/130 espelhado somente no eixo horizontal
+MOVE ID23: zero=(-0.00000007,-1.00000000,-0.00000008); Pan210/130 espelhado somente no eixo horizontal
+PASS: matrizes Qt3D; sem saída física. Alcance angular padrão do simulador, sem calibração espacial real.
