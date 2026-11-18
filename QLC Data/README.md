@@ -14,7 +14,7 @@ Escolha a cena (fade padrão fixo de 0,7 s) e ajuste o brilho, acompanhe o culto
 
 **Ordem das abas:** CULTO → PAR LED → OUTRAS LUZES → MOVIMENTOS → MOVIMENTO AVANÇADO.
 
-**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,7s; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Onze focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. Cenas de culto/formatura e ritmos não alteram os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
+**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,7s; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Onze focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. As cenas de CULTO e FORMATURA acendem os quatro MOVEs a 100%. APAGAR CULTO apaga também os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
 
 [Baixar o pacote completo — projeto e oito perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
 

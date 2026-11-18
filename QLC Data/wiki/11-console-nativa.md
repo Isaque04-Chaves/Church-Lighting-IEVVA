@@ -15,7 +15,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Elevar todos os brilhos | INTENSIDADE / TODOS 100% em CULTO |
 | Brilho conjunto dos MOVEs | BRILHO / 4 MOVEs em MOVIMENTOS |
 | Transição entre cenas | Fade padrão fixo de0,7s; sem seletor |
-| Trocar a cena | Botão do momento em CULTO |
+| Trocar a cena | Botão do momento em CULTO. A cena também acende os MOVEs |
 | Ajustar todas as luzes | NIVEL, no quadro GERAL |
 | Mudar a cor dos 16 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |
@@ -28,7 +28,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |
 | Parar fumaça | PARAR FUMACA; ventoinhas na barra conjunta |
-| Apagar no encerramento | APAGAR CULTO; APAGAR MOVES na aba MOVIMENTOS (fade fixo0,7s) |
+| Apagar no encerramento | APAGAR CULTO apaga PARs, COBs, estrobos e MOVEs |
 | Suspender a luz | BLACKOUT; ela pode voltar ao liberar |
 
 ## Algo não respondeu…

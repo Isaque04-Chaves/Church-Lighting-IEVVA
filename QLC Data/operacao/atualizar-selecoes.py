@@ -12,11 +12,19 @@ def write(f,s):
 for edit in old['edits']:
  f=t.find('.//q:Function[@ID="%d"]'%edit['id'],n);assert code(f)==edit['after'],'Código de seleção diverge: '+str(edit['id']);write(f,edit['before'])
 settings=json.loads((B/'operacao/selecoes.json').read_text());edits=[]
+culto = next(group for group in settings['groups'] if group['name'] == 'culto')
+move_power = {button['function']: 217 if button['function'] == 199 else 216
+              for button in culto['buttons']}
 for fn,updates in settings['updates'].items():
  f=t.find('.//q:Function[@ID="'+fn+'"]',n);before=code(f);lines=[]
  for g,value in updates.items():
   g=int(g);value=int(value)
   lines.append('Engine.setFixture(44,%d,%d+64*(Math.floor(Engine.getChannelValue(2,%d)/64)%%2===0?1:0));'%(g,value,224+g))
  if fn=='377':lines.insert(0,'Engine.stopFunction(890);')
- after='\n'.join(lines)+'\n'+before;write(f,after);edits.append({'id':int(fn),'before':before,'after':after})
-p.write_bytes(E.tostring(t,encoding='UTF-8',xml_declaration=True));manifest.write_text(json.dumps({'description':'Feedback de seleção sem saída física; emissores originais preservados após o prefixo','edits':edits},ensure_ascii=False,indent=2)+'\n')
+ body = before
+ if int(fn) in move_power:
+  marker = 'Engine.stopOnExit(false);'
+  assert marker in body, 'Cena precisa manter a função de brilho após sair: ' + fn
+  body = body.replace(marker, marker + f'\nEngine.startFunction({move_power[int(fn)]});', 1)
+ after='\n'.join(lines)+'\n'+body;write(f,after);edits.append({'id':int(fn),'before':before,'after':after})
+p.write_bytes(E.tostring(t,encoding='UTF-8',xml_declaration=True));manifest.write_text(json.dumps({'description':'Feedback de seleção e acionamento do brilho dos MOVEs pelas cenas de CULTO','edits':edits},ensure_ascii=False,indent=2)+'\n')

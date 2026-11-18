@@ -125,7 +125,7 @@ A porta e o IP pertencem ao computador da mesa. Quando necessário, permita a po
 - **Sincronismo:** 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam primeiro; qualquer pad participante comanda. Apenas Pan é espelhado; Tilt permanece igual. INDEPENDENTES libera.
 - **Posição:** digite Pan/Tilt de 0 a 100% e toque APLICAR POSIÇÃO. Os limites já gravados no projeto continuam ativos; Pan usa escala relativa invertida: 0%=DMX210, 50%=DMX170, 100%=DMX130; Tilt usa toda a faixa: 0%=17, 50%=72, 100%=127. O editor das cenas usa as mesmas escalas.
 - **Focos:** AJUSTES DOS MOVEs tem EFEITOS, EDITAR POSIÇÕES e CENAS. Em EDITAR POSIÇÕES, escolha um dos oito focos e digite os valores individuais dos quatro MOVEs; ATUALIZAR POSIÇÕES envia os valores ao projeto aberto sem movimentar. Em CENAS, chame o foco para testar. Use **Salvar no QLC+ (Ctrl+S)** para manter após fechar; a página não salva o arquivo por conta própria.
-- **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas e ritmos não comandam os MOVEs.
+- **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas de CULTO e FORMATURA acendem os MOVEs. APAGAR CULTO apaga também os quatro feixes.
 - **PADRÃO** em MOVIMENTOS, **PARAR EFEITOS** nas outras abas e **BLACKOUT** permanecem no topo ao rolar. GERAL e BLACKOUT continuam globais; BLACKOUT não para motores nem emissão de fumaça. Para encerrar, use APAGAR CULTO e APAGAR MOVES.
 
 Os oito focos mantêm as posições físicas calibradas; os valores do editor foram convertidos à escala relativa. Os percentuais são ajustes do software, não uma recomendação de intensidade para o culto.

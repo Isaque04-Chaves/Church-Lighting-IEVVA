@@ -27,7 +27,7 @@ def gerar():
 1. Feche o QLC+, extraia TODOS os arquivos deste ZIP para uma pasta e abra o QXW dessa pasta. Não abra dentro do ZIP e mantenha os oito QXFs junto do projeto.
 2. Use modo de operação. Os MOVEs são manuais e abrem apagados, com Pan 170 / Tilt 127 (50%/100% no mapa) com Uniforme CH12=64.
 3. Na aba MOVIMENTOS: ACENDER MOVES liga os quatro e APAGAR MOVES apaga os quatro, ambos com fade fixo de0,7s; BRILHO / 4 MOVEs em MOVIMENTOS ajusta o grupo; em MOVIMENTO AVANÇADO, BRILHO ajusta cada um. APAGAR MOVES apaga somente os quatro, sem alterar a posição.
-4. CONTROLE MANUAL libera os pads. Os grupos 1/4, 2/3 e A 1/2 x B 3/4 centralizam primeiro; espelham apenas Pan e mantêm Tilt igual. As cenas de culto e os ritmos não comandam MOVEs.
+4. CONTROLE MANUAL libera os pads. Os grupos 1/4, 2/3 e A 1/2 x B 3/4 centralizam primeiro; espelham apenas Pan e mantêm Tilt igual. As cenas de CULTO e FORMATURA acendem os quatro MOVEs a 100%. APAGAR CULTO apaga também os MOVEs. Os focos são escolhidos em MOVIMENTOS.
 5. Endereços preservados: MOVE 01 A201; MOVE 02 A221; MOVE 03 A241; MOVE 04 A261. Modo do projeto: 14CH. CH6 dimmer; CH7=0/251–255 contínua, 1–250 estrobo. Reset CH14 sem controle. Conferir modo/endereço no aparelho.
 6. O Universo 3 utiliza somente Loopback interno (entrada e saída, linha 0). A saída USB física fica no Universo 1, com a configuração anterior.
 
