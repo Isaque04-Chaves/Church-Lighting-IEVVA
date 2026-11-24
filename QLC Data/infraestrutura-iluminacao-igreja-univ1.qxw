@@ -20763,7 +20763,7 @@
    <Command>%20if%28%21marking%29return%3B</Command>
    <Command>%20var%20now%3DDate.now%28%29%2Celapsed%3Dnow-marking.started%3B</Command>
    <Command>%20var%20phase%3Dmarking.phase%7C%7C1%3B</Command>
-   <Command>%20var%20duration%3Dphase%3D%3D%3D1%3Fmarking.fast%3Aphase%3D%3D%3D2%3F2000%3Aphase%3D%3D%3D4%3Fmarking.postFlashWait%3Aphase%3D%3D%3D3%3Fmarking.pulse%3Amarking.slow%3B</Command>
+   <Command>%20var%20duration%3Dphase%3D%3D%3D1%3Fmarking.fast%3Aphase%3D%3D%3D2%3F1000%3Aphase%3D%3D%3D4%3Fmarking.postFlashWait%3Aphase%3D%3D%3D3%3Fmarking.pulse%3Amarking.slow%3B</Command>
    <Command>%20if%28elapsed%3E%3Dduration%29%7B</Command>
    <Command>%20%20if%28phase%3D%3D%3D1%29markingInterpolate%28marking.a%2Cmarking.a%2C1%2Cfalse%29%3B</Command>
    <Command>%20%20if%28phase%3D%3D%3D5%29markingInterpolate%28marking.b%2Cmarking.b%2C1%2Cfalse%29%3B</Command>

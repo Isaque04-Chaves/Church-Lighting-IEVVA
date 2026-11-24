@@ -19,7 +19,7 @@ Editar as memórias não movimenta os aparelhos. Na web, use **Avançado → MAR
 | Etapa | O que acontece |
 | --- | --- |
 | 1 | Os quatro MOVEs acendem a100%, com luz contínua, e vão para A com entrada/saída suaves. |
-| 2 | Ao terminar a transição até A, aguardam2s. |
+| 2 | Ao terminar a transição até A, aguardam 1 s antes do pisca. |
 | 3 | Apagam brevemente e reacendem juntos: sinal para o formando começar. |
 | 4 | Permanecem em A pelo Tempo de espera após pisca configurado (padrão2s). |
 | 5 | Percorrem A–B no tempo configurado, sem aceleração programada no trecho de acompanhamento. |
@@ -37,7 +37,7 @@ O primeiro ensaio físico de A/B foi confirmado pelo operador. Após novos ajust
 
 A interpolação usa Pan/Tilt com precisão de16bits. Entre apenas dois pontos, o caminho projetado no chão pode fazer uma curva e a velocidade no piso pode variar. Se o ensaio mostrar necessidade, a próxima revisão poderá incluir C e D. As dez cenas calibradas anteriores permanecem independentes e preservadas.
 
-**Alterar a espera durante uma sequência afeta a próxima execução.** A pausa antes do sinal continua fixa em2s. A referência física inicial1s/20s/0,1s permanece no backup histórico. O push710f355, integrado em37529de, trouxe novos valores de B, percurso7s e espera0s; esses valores foram preservados nesta revisão.
+**Alterar a espera durante uma sequência afeta a próxima execução.** A pausa antes do sinal é fixa em 1 s. A referência física inicial1s/20s/0,1s permanece no backup histórico. O push710f355, integrado em37529de, trouxe novos valores de B, percurso7s e espera0s; esses valores foram preservados nesta revisão.
 
 ## Sucessão de comandos e edição web
 

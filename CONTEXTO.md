@@ -683,3 +683,8 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 - As nove cenas da aba CULTO, incluindo Luz Branca e as duas de formatura, chamam ACENDER MOVES (216). APAGAR CULTO chama APAGAR MOVES (217). O comando existente controla os quatro dimmers com fade de 0,7 s e conserva Pan/Tilt. O QXW recebeu apenas essas dez chamadas. O atualizador de seleções e seu manifesto registram a mesma lógica.
 - Teste no QLC+ 5.2.2 em cópia somente Loopback, pelos botões da Virtual Console via WebSocket. Cada cena levou os quatro dimmers a 255 e APAGAR CULTO levou os quatro a zero após cada cena. Pan/Tilt permaneceram iguais à referência durante o teste.
 - Atualizados pacote, guia web e materiais de operação em Markdown, HTML e PDF. A guarda ainda apresenta o erro preexistente Metadados da chamada divergem. O teste amplo de Pan/Tilt parou no mesmo ponto antes e depois da mudança: dimmers físicos virtuais abriram em zero, mas o teste encontrou um slider em 255. A comparação do XML confirmou a preservação das calibrações e do roteador.
+
+## Espera antes do pisca na marcação — 24/11/2026
+
+- A espera fixa após a chegada a A e antes do pisca passou de 2 s para 1 s. O QXW mudou somente nessa constante do roteador. Posições e tempos configuráveis da marcação foram preservados. Guia e pacote de operação atualizados.
+- A simulação do roteador confirmou luz acesa aos 999 ms, início do pisca aos 1.000 ms e passagem correta à etapa seguinte. A guarda de calibração continua apresentando a divergência de metadados já existente na base. Nenhum ensaio físico.

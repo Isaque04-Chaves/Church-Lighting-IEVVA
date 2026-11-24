@@ -113,7 +113,7 @@ function markingTick() {
  if(!marking)return;
  var now=Date.now(),elapsed=now-marking.started;
  var phase=marking.phase||1;
- var duration=phase===1?marking.fast:phase===2?2000:phase===4?marking.postFlashWait:phase===3?marking.pulse:marking.slow;
+ var duration=phase===1?marking.fast:phase===2?1000:phase===4?marking.postFlashWait:phase===3?marking.pulse:marking.slow;
  if(elapsed>=duration){
   if(phase===1)markingInterpolate(marking.a,marking.a,1,false);
   if(phase===5)markingInterpolate(marking.b,marking.b,1,false);
