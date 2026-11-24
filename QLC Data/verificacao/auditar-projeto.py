@@ -158,6 +158,7 @@ def audit(schema=None):
     checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
 
     by_id = {int(w.get('ID')): w for w in widgets}
+    require(not {504, 2130, 2131, 2132, 2133, 2164}.intersection(by_id), 'Controles de estrobo dos MOVEs devem estar fora do painel')
     require(by_id[275].find('q:PIN', ns) is not None and bool(by_id[275].findtext('q:PIN', namespaces=ns)), 'Aba avançada sem PIN contra alterações acidentais')
     require(by_id[500].find('q:Multipage', ns).get('PagesNum') == '3', 'MOVIMENTO deve conter EFEITOS, POSICOES e MARCACAO')
     require(by_id[2350].get('Page') == '2', 'Editor de marcação fora da terceira área')

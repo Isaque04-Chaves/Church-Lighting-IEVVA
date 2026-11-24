@@ -1,6 +1,6 @@
 {
   "functions": 831,
-  "widgets": 583,
+  "widgets": 577,
   "sources": {
     "0": [
       0,
@@ -1683,17 +1683,6 @@
       "id": 503,
       "caption": "DIMMER",
       "channel": 5,
-      "fixtures": [
-        10,
-        11,
-        22,
-        23
-      ]
-    },
-    {
-      "id": 504,
-      "caption": "ESTROBO",
-      "channel": 6,
       "fixtures": [
         10,
         11,

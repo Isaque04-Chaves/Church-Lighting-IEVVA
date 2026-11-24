@@ -221,8 +221,7 @@ function operatorReflow(vcData) {
       for (const [title,ids,classes] of [
         ['Comandos dos quatro MOVEs',[258,259,908,911],'operator-move-actions operator-move-actions-primary'],
         ['Cenas de posição',[900,901,902,903,904,905,906,907,910,909],'operator-scene-window operator-move-scene-buttons'],
-        ['Cores dos quatro MOVEs',[2160,2161,2162,2163],'operator-move-strobes'],
-        ['Pisca dos quatro MOVEs',[2130,2131,2132,2133],'operator-move-strobes'],
+        ['Cores dos quatro MOVEs',[2160,2161,2162,2163],'operator-move-colors'],
         ['Combinações ópticas',[2121,2123,2124,2125],'operator-move-combinations'],
         ['Marcação de cena',[2380,2381,2382],'operator-move-actions'],
         ['Brilho dos quatro MOVEs',[503],'operator-move-brightness']
@@ -322,8 +321,7 @@ function operatorRenderFeedback(){
   else if(id>=2160&&id<=2163)selected=fresh&&operatorMoveState.get(2)===id-2160;
   else if([2121,2123,2124,2125].includes(id)){
    const expected={2121:[2],2123:[3],2124:[4],2125:[6,7]};selected=fresh&&expected[id].includes(operatorMoveState.get(3));
-  }else if(id>=2130&&id<=2133)selected=fresh&&operatorMoveState.get(4)===id-2130;
-  else if(id===258||id===259){const level=operatorMoveState.get(5);selected=fresh&&(id===259?level===0:level>0&&level<=100);}
+  }else if(id===258||id===259){const level=operatorMoveState.get(5);selected=fresh&&(id===259?level===0:level>0&&level<=100);}
   else if(id===522)selected=fresh&&!syncActive;
   else if(id===2380)selected=fresh&&operatorObservedStage>=1&&operatorObservedStage<=5;
   else if(id===911||[517,518,519].includes(id)||Number(w.data.actionType)===2)selected=native;

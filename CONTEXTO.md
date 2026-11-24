@@ -688,3 +688,8 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - A espera fixa após a chegada a A e antes do pisca passou de 2 s para 1 s. O QXW mudou somente nessa constante do roteador. Posições e tempos configuráveis da marcação foram preservados. Guia e pacote de operação atualizados.
 - A simulação do roteador confirmou luz acesa aos 999 ms, início do pisca aos 1.000 ms e passagem correta à etapa seguinte. A guarda de calibração continua apresentando a divergência de metadados já existente na base. Nenhum ensaio físico.
+
+## Pausa nos controles de estrobo dos MOVEs — 24/11/2026
+
+- Retirados o grupo de pisca em MOVIMENTOS e a barra ESTROBO / MANUAL em MOVIMENTO AVANÇADO a pedido do operador. Reorganizado o espaço e retirada a seção correspondente na web. PADRÃO continua voltando à luz contínua.
+- O escopo é o painel de operação. O motor e suas funções internas foram preservados, incluindo o sinal breve da marcação e os ritmos dos outros equipamentos. O QLC+ em Loopback e o navegador confirmaram que os controles removidos não são oferecidos. A guarda de calibração mantém a divergência preexistente de metadados.

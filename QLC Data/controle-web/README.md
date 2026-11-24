@@ -1,5 +1,7 @@
 ## Revisão vigente —16/11/2026
 
+Atualização de 24/11/2026. Os controles de pisca e estrobo manual dos MOVEs foram retirados do painel web e do desktop. A marcação de cena mantém seu sinal breve.
+
 Instale os cinco arquivos web com o instalador e atualize o QXW do pacote. Cache20261115-movimentos. As seções datadas abaixo registram versões anteriores.
 
 - Fade padrão fixo0,7s; retirados Rápido/Padrão/Lento. Marcação A/B mantém seus tempos próprios e ritmos conservam os passos de pisca.

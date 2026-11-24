@@ -26610,8 +26610,8 @@
    <ShowEnableButton>False</ShowEnableButton>
    <Collapsed>False</Collapsed>
    <Disabled>False</Disabled>
-   <Label Caption="04 / COMBINACOES / COR PRESERVADA" ID="2152">
-    <WindowState Visible="True" X="14" Y="560" Width="1357" Height="28"/>
+   <Label Caption="03 / COMBINACOES / COR PRESERVADA" ID="2152">
+    <WindowState Visible="True" X="14" Y="472" Width="1357" Height="28"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4279311398</BackgroundColor>
@@ -26632,14 +26632,6 @@
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4279311398</BackgroundColor>
      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-   </Label>
-   <Label Caption="03 / PISCA DOS QUATRO MOVEs" ID="2164">
-    <WindowState Visible="True" X="14" Y="472" Width="1357" Height="28"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4279311398</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
    <Label Caption="MOVIMENTOS / CENAS E EFEITOS DOS MOVEs" ID="2101">
@@ -26675,7 +26667,7 @@
     </Appearance>
    </Label>
    <Button Caption="PRISMA FIXO" ID="2121">
-    <WindowState Visible="True" X="14" Y="596" Width="671" Height="72"/>
+    <WindowState Visible="True" X="14" Y="508" Width="671" Height="72"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4281949320</BackgroundColor>
@@ -26685,7 +26677,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="MARCACAO DE CENA" ID="2380">
-    <WindowState Visible="True" X="14" Y="768" Width="539" Height="64"/>
+    <WindowState Visible="True" X="14" Y="680" Width="539" Height="64"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4283523954</BackgroundColor>
@@ -26694,44 +26686,14 @@
     <Function ID="888"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="PISCA RAPIDO" ID="2133">
-    <WindowState Visible="True" X="1040" Y="508" Width="331" Height="46"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280893777</BackgroundColor>
-     <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="872"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="PARAR ACOMPANHAMENTO" ID="2381">
-    <WindowState Visible="True" X="563" Y="768" Width="539" Height="64"/>
+    <WindowState Visible="True" X="563" Y="680" Width="539" Height="64"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4283523954</BackgroundColor>
      <Font>Segoe UI,13,-1,5,900,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
     <Function ID="889"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="PISCA MEDIO" ID="2132">
-    <WindowState Visible="True" X="698" Y="508" Width="331" Height="46"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280893777</BackgroundColor>
-     <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="871"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="LUZ CONTINUA" ID="2130">
-    <WindowState Visible="True" X="14" Y="508" Width="331" Height="46"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280712592</BackgroundColor>
-     <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="869"/>
     <Action>Toggle</Action>
    </Button>
    <Button Caption="MINISTRO" ID="900">
@@ -26755,7 +26717,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="UNIFORME" ID="2124">
-    <WindowState Visible="True" X="14" Y="680" Width="671" Height="72"/>
+    <WindowState Visible="True" X="14" Y="592" Width="671" Height="72"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4281621880</BackgroundColor>
@@ -26858,7 +26820,7 @@
     <Level LowLimit="0" HighLimit="255" Value="252"/>
    </Slider>
    <Slider Caption="ETAPA / 7=BLOQUEADO" ID="2382" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="1112" Y="768" Width="259" Height="64"/>
+    <WindowState Visible="True" X="1112" Y="680" Width="259" Height="64"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -26952,7 +26914,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="UNIFORME + PRISMA" ID="2125">
-    <WindowState Visible="True" X="700" Y="680" Width="671" Height="72"/>
+    <WindowState Visible="True" X="700" Y="592" Width="671" Height="72"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4282027128</BackgroundColor>
@@ -27051,16 +27013,6 @@
     <Function ID="876"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="PISCA LENTO" ID="2131">
-    <WindowState Visible="True" X="356" Y="508" Width="331" Height="46"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280893777</BackgroundColor>
-     <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="870"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="PULPITO" ID="903">
     <WindowState Visible="True" X="835" Y="190" Width="263" Height="92"/>
     <Appearance>
@@ -27072,7 +27024,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="GOBO + PRISMA" ID="2123">
-    <WindowState Visible="True" X="700" Y="596" Width="671" Height="72"/>
+    <WindowState Visible="True" X="700" Y="508" Width="671" Height="72"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4282339426</BackgroundColor>
@@ -29255,7 +29207,7 @@
      </Frame>
     </Frame>
     <Slider Caption="PRISMA / MANUAL" ID="507" WidgetStyle="Slider" InvertedAppearance="false">
-     <WindowState Visible="False" X="756" Y="32" Width="180" Height="154"/>
+     <WindowState Visible="False" X="650" Y="32" Width="205" Height="154"/>
      <Appearance>
       <ForegroundColor>4293455603</ForegroundColor>
       <BackgroundColor>4280893777</BackgroundColor>
@@ -29267,7 +29219,7 @@
      </Level>
     </Slider>
     <Slider Caption="COR / MANUAL" ID="505" WidgetStyle="Slider" InvertedAppearance="false">
-     <WindowState Visible="False" X="382" Y="32" Width="180" Height="154"/>
+     <WindowState Visible="False" X="222" Y="32" Width="205" Height="154"/>
      <Appearance>
       <ForegroundColor>4293455603</ForegroundColor>
       <BackgroundColor>4280893777</BackgroundColor>
@@ -29279,7 +29231,7 @@
      </Level>
     </Slider>
     <Slider Caption="UNIFORME / MANUAL" ID="509" WidgetStyle="Slider" InvertedAppearance="false">
-     <WindowState Visible="False" X="1130" Y="32" Width="180" Height="154"/>
+     <WindowState Visible="False" X="1078" Y="32" Width="205" Height="154"/>
      <Appearance>
       <ForegroundColor>4293455603</ForegroundColor>
       <BackgroundColor>4280893777</BackgroundColor>
@@ -29291,7 +29243,7 @@
      </Level>
     </Slider>
     <Slider Caption="VELOCIDADE" ID="502" WidgetStyle="Slider" InvertedAppearance="false">
-     <WindowState Visible="False" X="8" Y="32" Width="180" Height="154"/>
+     <WindowState Visible="False" X="8" Y="32" Width="205" Height="154"/>
      <Appearance>
       <ForegroundColor>4293455603</ForegroundColor>
       <BackgroundColor>4280893777</BackgroundColor>
@@ -29306,7 +29258,7 @@
      </Level>
     </Slider>
     <Slider Caption="FOCO" ID="508" WidgetStyle="Slider" InvertedAppearance="false">
-     <WindowState Visible="False" X="943" Y="32" Width="180" Height="154"/>
+     <WindowState Visible="False" X="864" Y="32" Width="205" Height="154"/>
      <Appearance>
       <ForegroundColor>4293455603</ForegroundColor>
       <BackgroundColor>4280893777</BackgroundColor>
@@ -29321,7 +29273,7 @@
      </Level>
     </Slider>
     <Slider Caption="AUTO SOM / MANUAL" ID="510" WidgetStyle="Slider" InvertedAppearance="false">
-     <WindowState Visible="False" X="1317" Y="32" Width="180" Height="154"/>
+     <WindowState Visible="False" X="1292" Y="32" Width="205" Height="154"/>
      <Appearance>
       <ForegroundColor>4293455603</ForegroundColor>
       <BackgroundColor>4280893777</BackgroundColor>
@@ -29333,7 +29285,7 @@
      </Level>
     </Slider>
     <Slider Caption="GOBO / MANUAL" ID="506" WidgetStyle="Slider" InvertedAppearance="false">
-     <WindowState Visible="False" X="569" Y="32" Width="180" Height="154"/>
+     <WindowState Visible="False" X="436" Y="32" Width="205" Height="154"/>
      <Appearance>
       <ForegroundColor>4293455603</ForegroundColor>
       <BackgroundColor>4280893777</BackgroundColor>
@@ -29342,21 +29294,6 @@
      <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
       <Channel Fixture="38">31</Channel>
-     </Level>
-    </Slider>
-    <Slider Caption="ESTROBO / MANUAL" ID="504" WidgetStyle="Slider" InvertedAppearance="false">
-     <WindowState Visible="False" X="195" Y="32" Width="180" Height="154"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4280893777</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="0">
-      <Channel Fixture="38">37</Channel>
-      <Channel Fixture="38">38</Channel>
-      <Channel Fixture="38">39</Channel>
-      <Channel Fixture="38">40</Channel>
      </Level>
     </Slider>
     <Frame Caption="MARCACAO / A e B individuais / SALVAR NO QLC+" ID="2350" Page="2">

@@ -389,10 +389,10 @@ body { margin: 0; background: #0c1930; font-family: "Inter", system-ui, sans-ser
 @media(max-width:1100px){.operator-scene-window{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:500px){.operator-scene-window .vc-button{min-height:90px;font-size:16px;}}
 
-.operator-move-strobes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.operator-move-colors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
 .operator-move-combinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
-.operator-move-strobes .vc-button,.operator-move-combinations .vc-button{min-height:70px;}
-@media(max-width:700px){.operator-move-strobes,.operator-move-combinations{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.operator-move-colors .vc-button,.operator-move-combinations .vc-button{min-height:70px;}
+@media(max-width:700px){.operator-move-colors,.operator-move-combinations{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
 
 /* Continuous compact pages: no intermediate panel navigation. */
@@ -412,7 +412,7 @@ body { margin: 0; background: #0c1930; font-family: "Inter", system-ui, sans-ser
   .operator-page[data-console="MOVIMENTOS"] h2 {font-size:12px;margin:3px 0;line-height:1.2;}
   .operator-page[data-console="MOVIMENTOS"] .operator-move-actions {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
   .operator-page[data-console="MOVIMENTOS"] .operator-scene-window,
-  .operator-move-strobes,.operator-move-combinations {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}
+  .operator-move-colors,.operator-move-combinations {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}
   .operator-page[data-console="MOVIMENTOS"] .vc-button {min-height:44px;height:44px !important;font-size:10px !important;}
   .operator-panel {padding:5px;}
   .operator-panel > .vc-frame-content {gap:4px;}
@@ -537,7 +537,7 @@ body {font-optical-sizing:auto;font-weight:400;}
  .operator-safety .vc-button {font-size:12px !important;min-height:48px;}
  .operator-scenes > .operator-scene {flex-basis:calc((100% - 8px)/2);}
  .operator-page[data-console="MOVIMENTOS"] .operator-scene-window,
- .operator-move-strobes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+ .operator-move-colors {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
  .operator-move-combinations > .vc-button {flex-basis:calc((100% - 8px)/2);}
  .operator-move-combinations {gap:8px;}
  .move-numbers label,.move-scene-editor label {font-size:12px;}
@@ -548,7 +548,7 @@ body {font-optical-sizing:auto;font-weight:400;}
 @media(min-width:600px) and (max-width:1100px) {
  .operator-scenes > .operator-scene {flex-basis:calc((100% - 16px)/3);}
  .operator-page[data-console="MOVIMENTOS"] .operator-scene-window,
- .operator-move-strobes {grid-template-columns:repeat(3,minmax(0,1fr));}
+ .operator-move-colors {grid-template-columns:repeat(3,minmax(0,1fr));}
  .operator-move-combinations > .vc-button {flex-basis:calc((100% - 16px)/3);}
 }
 @media(max-width:1100px) {
@@ -580,7 +580,7 @@ body {font-optical-sizing:auto;font-weight:400;}
  .operator-page {gap:12px;}
  .operator-page[data-console="MOVIMENTOS"] .operator-scene-window {display:flex;flex-wrap:wrap;gap:8px;}
  .operator-scene-window > .vc-button {flex:1 1 calc((100% - 16px)/3);}
- .operator-move-actions,.operator-move-strobes,.operator-move-combinations,.operator-move-brightness {width:100%;}
+ .operator-move-actions,.operator-move-colors,.operator-move-combinations,.operator-move-brightness {width:100%;}
 }
 @media(max-width:599px) {
  .operator-scene-window > .vc-button {flex-basis:calc((100% - 8px)/2);}
@@ -591,7 +591,7 @@ body {font-optical-sizing:auto;font-weight:400;}
 .operator-effects {display:flex;flex-wrap:wrap;gap:8px;}
 .operator-effects > .vc-button {flex:1 1 calc((100% - 24px)/4);}
 @media(max-width:1400px) {
- .operator-move-strobes {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .operator-move-colors {grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media(max-width:599px) {
  .operator-effects > .vc-button {flex-basis:calc((100% - 8px)/2);}

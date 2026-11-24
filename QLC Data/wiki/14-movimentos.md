@@ -1,8 +1,8 @@
-# MOVIMENTOS — focos, pisca e combinações
+# MOVIMENTOS — focos e combinações
 
 [Guia dos operadores](../README.md)
 
-![Tela MOVIMENTOS da Virtual Console](imagens/console/movimentos.png)
+![Captura anterior da aba MOVIMENTOS](imagens/console/movimentos.png)
 
 Use **ACENDER MOVES / APAGAR MOVES** nesta aba, com fade fixo de **0,7s**; ajuste o brilho conjunto em **BRILHO / 4 MOVEs**, nesta aba; brilhos individuais ficam em **MOVIMENTO AVANÇADO**. Em MOVIMENTOS, escolha **Ministro, Igreja, Músicos, Púlpito, Laterais Cruzadas, Laterais, Teto, Frente do Altar, Centralizar os Quatro Fundo da Igreja ou Corredor Central**.
 
@@ -10,7 +10,7 @@ As dez opções são cenas de posição editáveis, validadas fisicamente pelo o
 
 Configure cada destino em **MOVIMENTO AVANÇADO → POSICOES** (na web, **EDITAR POSIÇÕES**), chame-o em MOVIMENTOS para testar e salve no QLC+ (Ctrl+S). Editar os valores não move os aparelhos. Chamar uma cena altera somente posição, preservando brilho e efeitos. As capturas antigas podem mostrar somente oito focos ou os botões GOBO FIXO/GOBO EM GIRO, retirados da interface em09/11/2026.
 
-**LUZ CONTINUA / PISCA LENTO / MEDIO / RAPIDO** controlam o estrobo dos quatro MOVEs juntos, sem mudar posição, brilho ou combinação. **PADRÃO** desta aba desliga estrobo/gobo/prisma e retorna a Uniforme, mantendo posição e brilho; não altera os demais aparelhos.
+**Os controles de pisca e estrobo manual dos MOVEs estão temporariamente fora do painel.** Use **PADRÃO** para retornar à luz contínua e à combinação Uniforme. A marcação de cena ainda usa um breve apagamento como sinal.
 
 ## Cores independentes
 
@@ -30,8 +30,6 @@ Todas as combinações preservam **CH8/cor**, posição, brilho, velocidade e pi
 Os canais com barras em **MOVIMENTO AVANÇADO → EFEITOS** estão marcados **MANUAL**. O número mostra o último ajuste dessa barra; movê-la assume o canal correspondente. Para voltar à combinação, pressione novamente seu botão em MOVIMENTOS.
 
 **Padrão:** volta ao estrobo desligado/luz contínua e zera gobos, prisma e automático/som (CH7/9/10/13), com Uniforme em CH12=64, preservando a roda de cores. Preserva as posições, o brilho, o foco e a velocidade de movimento; não aciona reset do aparelho.
-
-**Pisca no 3D:** atualize também o perfil BEAM 14CH fornecido e reabra o QLC+. O CH7 agora identifica luz contínua e estrobo para o simulador. No Monitor DMX, os quatro botões devem enviar 0, 25, 90 e 180 aos endereços 207, 227, 247 e 267. A frequência e a aparência reais precisam ser conferidas nos aparelhos; o 3D é uma aproximação.
 
 [Marcação de cena — posições A/B, sinal de partida e acompanhamento do formando](marcacao-cena.md). Configure em Avançado → Marcação, valide no local e salve no QLC+.
 

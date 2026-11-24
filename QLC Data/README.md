@@ -41,7 +41,7 @@ Escolha a cena (fade padrão fixo de 0,7 s) e ajuste o brilho, acompanhe o culto
 
 [Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: duas barras conjuntas de ventoinhas e ejeção contínua, com PARAR FUMACA.
 
-[MOVIMENTOS: onze focos, aleatório, pisca e quatro combinações](wiki/14-movimentos.md).
+[MOVIMENTOS: onze focos, aleatório e quatro combinações](wiki/14-movimentos.md).
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 
