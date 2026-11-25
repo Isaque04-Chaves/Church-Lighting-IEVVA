@@ -116,8 +116,10 @@ def audit(schema=None):
             val = functions[source].find(f'q:FixtureVal[@ID="{fixture}"]', ns)
             fields = list(map(int, val.text.split(',')))
             channels = dict(zip(fields[::2], fields[1::2]))
-            require(all(channels.get(i) == 255 for i in range(1, 5)), 'Branco sem RGBW integral')
-    checks.append('Varredura/cauda sem reservas e branco dos quatro estrobos em RGBW 255')
+            require(all(channels.get(i) == 255 for i in range(1, 4)), 'Branco sem RGB integral')
+            white = functions[source].find('q:FixtureVal[@ID="46"]', ns)
+            require(white is not None and white.text == f'{fixture-15},255', 'Branco sem fonte interna por estrobo')
+    checks.append('Varredura/cauda sem reservas e RGB e fonte interna de branco a 255 nos quatro estrobos')
     for widget in widgets:
         if E.QName(widget).localname=='Button' and widget.find('q:Action',ns) is not None and widget.find('q:Action',ns).text=='Toggle':
             require(widget.find('q:Function',ns) is not None,'Botão Toggle sem função: '+widget.get('ID'))
@@ -158,6 +160,11 @@ def audit(schema=None):
     checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
 
     by_id = {int(w.get('ID')): w for w in widgets}
+    white_slider = by_id[2550]
+    white_channels = white_slider.findall('q:Level/q:Channel', ns)
+    require(white_slider.getparent().get('ID') == '242' and
+            [(ch.get('Fixture'), ch.text) for ch in white_channels] == [('45','11')],
+            'Potenciômetro Branco deve atuar apenas na entrada interna do ajuste')
     require(not {504, 2130, 2131, 2132, 2133, 2164}.intersection(by_id), 'Controles de estrobo dos MOVEs devem estar fora do painel')
     require(by_id[275].find('q:PIN', ns) is not None and bool(by_id[275].findtext('q:PIN', namespaces=ns)), 'Aba avançada sem PIN contra alterações acidentais')
     require(by_id[500].find('q:Multipage', ns).get('PagesNum') == '3', 'MOVIMENTO deve conter EFEITOS, POSICOES e MARCACAO')

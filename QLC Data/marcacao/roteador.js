@@ -167,12 +167,23 @@ function operationStatus() {
  }
 }
 function markingFeedback() {
- movementTick();operationStatus();selectionTick();
+ movementTick();operationStatus();selectionTick();updateStrobeWhite();
  Engine.setFixture(41,11,Math.ceil(positionMode*255/12));
  // O Input nativo trunca a escala: usar teto, sem oscilar para a etapa anterior.
  Engine.setFixture(41,10,markingStatus===7?255:Math.ceil(markingStatus*255/7)+(Math.floor(Date.now()/300)%2));
 }
 
+var strobeWhiteLevels = [-1, -1, -1, -1];
+function updateStrobeWhite() {
+ var gain = Engine.getChannelValue(2,247) / 255;
+ for (var i = 0; i < 4; i++) {
+  var value = Math.round(Engine.getChannelValue(3,17+i) * gain);
+  if (value !== strobeWhiteLevels[i]) {
+   Engine.setFixture(16+i,4,value);
+   strobeWhiteLevels[i] = value;
+  }
+ }
+}
 // Padrão óptico na abertura; não acende os feixes.
 for(var initial=0;initial<4;initial++)operationWrite(fixtures[initial],11,64);
 Engine.setFixture(38,34,64);

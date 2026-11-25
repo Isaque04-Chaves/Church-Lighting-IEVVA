@@ -697,3 +697,9 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 ## Giro em Gobo + Prisma — 25/11/2026
 
 - Atualizado o preset Gobo + Prisma para CH10=128 nos quatro MOVEs. O gobo permanece em CH9=48. Aplicado sobre o commit b14b130 recebido do operador e conferido em simulação do roteador embarcado. A guarda de calibração apresenta a mesma divergência de metadados verificada na base.
+
+## Potenciômetro Branco dos estrobos — 25/11/2026
+
+- Barra BRANCO em OUTRAS LUZES → ESTROBOS → APARELHOS, ao lado de GRUPO no desktop e na grade web. A faixa de 0–100% controla a contribuição do CH5 dos quatro estrobos. Em 100%, vale o branco de cada cena. Em 0%, o branco dedicado fica em zero. A mistura RGB e o dimmer geral são independentes.
+- O branco definido pelas cenas passa por quatro canais de intensidade de um fixture interno no universo sem saída física. O roteador aplica a porcentagem antes de escrever o CH5 físico. Assim, baixar a barra limita também um branco já ativo sem competir com a cena, e APAGAR continua zerando a luz. Patch físico e perfis preservados.
+- Testado no QLC+ 5.2.2 em cópia Loopback: CH5 nos quatro estrobos passou por 255, 128, 0 e 255, com preservação de RGB, dimmer e shutter. Azul, lavanda e Apagar conferidos. Navegador verificou operação e larguras de 320 a 1920 px. A auditoria chegou à divergência preexistente de metadados da guarda.

@@ -61,6 +61,14 @@ def verify(project, checkpoint=None):
   params=current.find('.//q:Universe[@ID="2"]/q:Output/q:PluginParameters',cn)
   if params.get('UniverseChannels')!=('248' if present else '212' if telemetry is not None else '200'):raise ValueError('Marcação: tamanho do Loopback alterado')
   params.set('UniverseChannels','176')
+  strobe_white = current.find('.//q:Fixture[q:ID="46"]',cn)
+  if strobe_white is not None:
+   expected_white = deepcopy(current.find('.//q:Fixture[q:ID="12"]',cn))
+   for tag,value in [('ID','46'),('Name','INTERNO - BRANCO ESTROBOS'),('Address','16'),('Universe','3')]:
+    expected_white.find('q:'+tag,cn).text = value
+   if canon(strobe_white) != canon(expected_white) or current.findall('.//q:Universe[@ID="3"]/q:Output',cn):
+    raise ValueError('Banco interno de branco dos estrobos diverge')
+   strobe_white.getparent().remove(strobe_white)
   # Authorized position calls use the same router inbox instead of delayed pulses.
   for edit in extension.get('command_edits',[]):
    function=current.find('.//q:Function[@ID="%d"]'%edit['id'],cn)

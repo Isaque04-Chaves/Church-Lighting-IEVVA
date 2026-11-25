@@ -647,3 +647,13 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
 .operator-general-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;}
 .operator-general-actions>.vc-button{min-height:48px;}
 @media(min-width:1200px){.operator-move-actions-primary{grid-template-columns:repeat(4,minmax(0,1fr));}}
+
+
+.operator-panel .vc-frame[data-id="242"] > .vc-frame-content {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+@media (max-width: 700px) {
+  .operator-panel .vc-frame[data-id="242"] > .vc-frame-content {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

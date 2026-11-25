@@ -9,11 +9,13 @@
 | Grupo | Controles |
 | --- | --- |
 | COB | QUENTE, NEUTRO, FRIO e APAGAR |
-| ESTROBOS | 11 cores RGBW e APAGAR; confira os nomes na tela |
+| ESTROBOS | 11 cores RGBW, APAGAR e barra BRANCO junto de GRUPO |
 | MOVEs | Todos os controles ficam na aba MOVIMENTO AVANÇADO |
 | FUMACA | VENTOINHAS e EJECAO conjuntas; PARAR FUMACA |
 
 Para as luzes, escolha a cor do grupo e ajuste as barras **01–04**. **GRUPO** ajusta o conjunto. Os ritmos aguardam liberação; **PARAR EFEITOS** encerra o ritmo.
+
+**BRANCO (estrobos):** ajusta de 0 a 100% a contribuição do canal branco (CH5) nos quatro aparelhos. Em 100% vale o branco definido pela cena. Em 0% só o CH5 fica zerado. A barra **GRUPO** continua controlando o brilho geral.
 
 **Fumaça:** VENTOINHAS e EJECAO controlam ambas as máquinas. Zero desliga. A emissão é contínua até zerar ou PARAR FUMACA; a parada zera também a barra de ejeção. APAGAR LUZES interrompe emissão; a ventilação permanece no ajuste escolhido. BLACKOUT não é parada de fumaça.
 
