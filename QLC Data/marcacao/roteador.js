@@ -173,15 +173,25 @@ function markingFeedback() {
  Engine.setFixture(41,10,markingStatus===7?255:Math.ceil(markingStatus*255/7)+(Math.floor(Date.now()/300)%2));
 }
 
-var strobeWhiteLevels = [-1, -1, -1, -1];
+// O potenciômetro nativo acompanha o atributo de intensidade da função 898.
+var strobeWhiteCultRequest = 0, strobeWhiteColorRequest = 0;
 function updateStrobeWhite() {
- var gain = Engine.getChannelValue(2,247) / 255;
- for (var i = 0; i < 4; i++) {
-  var value = Math.round(Engine.getChannelValue(3,17+i) * gain);
-  if (value !== strobeWhiteLevels[i]) {
-   Engine.setFixture(16+i,4,value);
-   strobeWhiteLevels[i] = value;
+ var cultRequest = selectionRequests[0] || 0;
+ var colorRequest = selectionRequests[3] || 0;
+ var colorChanged = colorRequest !== strobeWhiteColorRequest && colorRequest % 64 !== 0;
+ var cultChanged = cultRequest !== strobeWhiteCultRequest && cultRequest % 64 !== 0;
+ strobeWhiteCultRequest = cultRequest;
+ strobeWhiteColorRequest = colorRequest;
+ if (!cultChanged && !colorChanged) return;
+ if (colorChanged && colorRequest % 64 === 1) {
+  // O único slider desta função pode já ter registrado o primeiro override do QLC+ (128).
+  Engine.setFunctionAttribute(898,128,1);
+  if (Engine.getFunctionAttribute(898,0) !== 1 || !Engine.isFunctionRunning(898)) {
+   Engine.setFunctionAttribute(898,0,0);
+   Engine.setFunctionAttribute(898,0,1);
   }
+ } else if (Engine.isFunctionRunning(898)) {
+  Engine.stopFunction(898);
  }
 }
 // Padrão óptico na abertura; não acende os feixes.

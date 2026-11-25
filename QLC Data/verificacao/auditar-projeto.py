@@ -86,6 +86,9 @@ def audit(schema=None):
             require(all(0 <= c < int(text(fixtures[fx], 'Channels')) for c in values[::2]), 'Canal de cena fora do modo')
             require(all(0 <= v <= 255 for v in values[1::2]), 'Valor DMX inválido')
             require(fx not in MOVES, 'Cena atua em MOVE manual')
+            if fx in range(16, 20) and id != 898:
+                require(dict(zip(values[::2], values[1::2])).get(4, 0) == 0,
+                        'Cena escreve branco fora do controle dedicado: ' + str(id))
             if function.get('BlendMode') == 'Mask':
                 require(values[::2] == [0], 'Ritmo escreve em canais além do dimmer total')
         for step in function.findall('q:Step', ns):
@@ -117,9 +120,17 @@ def audit(schema=None):
             fields = list(map(int, val.text.split(',')))
             channels = dict(zip(fields[::2], fields[1::2]))
             require(all(channels.get(i) == 255 for i in range(1, 4)), 'Branco sem RGB integral')
-            white = functions[source].find('q:FixtureVal[@ID="46"]', ns)
-            require(white is not None and white.text == f'{fixture-15},255', 'Branco sem fonte interna por estrobo')
-    checks.append('Varredura/cauda sem reservas e RGB e fonte interna de branco a 255 nos quatro estrobos')
+    white_slider = next(w for w in widgets if w.get('ID') == '2550')
+    white_scene = functions[898]
+    require(white_slider.getparent().get('ID') == '242'
+            and not white_slider.findall('q:Level/q:Channel', ns)
+            and white_slider.findtext('q:SliderMode', namespaces=ns) == 'Adjust'
+            and dict(white_slider.find('q:Adjust', ns).attrib) == {'Attribute': '0', 'Function': '898'},
+            'Barra Branco fora da função dedicada')
+    require(white_scene.get('Type') == 'Scene'
+            and [(fv.get('ID'), fv.text) for fv in white_scene.findall('q:FixtureVal', ns)]
+            == [(str(fx), '4,255') for fx in range(16, 20)], 'Barra Branco fora do CH5 dos quatro estrobos')
+    checks.append('Varredura/cauda sem reservas, receitas RGB preservadas e CH5 dedicado à barra Branco')
     for widget in widgets:
         if E.QName(widget).localname=='Button' and widget.find('q:Action',ns) is not None and widget.find('q:Action',ns).text=='Toggle':
             require(widget.find('q:Function',ns) is not None,'Botão Toggle sem função: '+widget.get('ID'))
@@ -160,11 +171,6 @@ def audit(schema=None):
     checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
 
     by_id = {int(w.get('ID')): w for w in widgets}
-    white_slider = by_id[2550]
-    white_channels = white_slider.findall('q:Level/q:Channel', ns)
-    require(white_slider.getparent().get('ID') == '242' and
-            [(ch.get('Fixture'), ch.text) for ch in white_channels] == [('45','11')],
-            'Potenciômetro Branco deve atuar apenas na entrada interna do ajuste')
     require(not {504, 2130, 2131, 2132, 2133, 2164}.intersection(by_id), 'Controles de estrobo dos MOVEs devem estar fora do painel')
     require(by_id[275].find('q:PIN', ns) is not None and bool(by_id[275].findtext('q:PIN', namespaces=ns)), 'Aba avançada sem PIN contra alterações acidentais')
     require(by_id[500].find('q:Multipage', ns).get('PagesNum') == '3', 'MOVIMENTO deve conter EFEITOS, POSICOES e MARCACAO')

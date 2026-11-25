@@ -15,7 +15,7 @@
 
 Para as luzes, escolha a cor do grupo e ajuste as barras **01–04**. **GRUPO** ajusta o conjunto. Os ritmos aguardam liberação; **PARAR EFEITOS** encerra o ritmo.
 
-**BRANCO (estrobos):** ajusta de 0 a 100% a contribuição do canal branco (CH5) nos quatro aparelhos. Em 100% vale o branco definido pela cena. Em 0% só o CH5 fica zerado. A barra **GRUPO** continua controlando o brilho geral.
+**Barra BRANCO (estrobos):** mostra e ajusta diretamente o canal branco (CH5) dos quatro aparelhos. O botão **BRANCO** da paleta leva a barra a 100%. As outras cores e as cenas de **CULTO**, inclusive **LUZ BRANCA**, levam a barra a 0%. Depois de escolher a cor ou a cena, mova a barra para dosar o branco. A barra **GRUPO** continua controlando o brilho geral.
 
 **Fumaça:** VENTOINHAS e EJECAO controlam ambas as máquinas. Zero desliga. A emissão é contínua até zerar ou PARAR FUMACA; a parada zera também a barra de ejeção. APAGAR LUZES interrompe emissão; a ventilação permanece no ajuste escolhido. BLACKOUT não é parada de fumaça.
 

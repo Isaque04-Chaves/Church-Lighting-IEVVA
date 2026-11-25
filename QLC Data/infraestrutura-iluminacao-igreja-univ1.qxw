@@ -506,16 +506,6 @@
    <Head X="0" Y="0" Fixture="22">0</Head>
    <Head X="1" Y="0" Fixture="23">0</Head>
   </FixtureGroup>
-  <Fixture>
-   <Manufacturer>IEVV - perfil local</Manufacturer>
-   <Model>COB 400W - oficial 8CH</Model>
-   <Mode>8 canais</Mode>
-   <ID>46</ID>
-   <Name>INTERNO - BRANCO ESTROBOS</Name>
-   <Universe>3</Universe>
-   <Address>16</Address>
-   <Channels>8</Channels>
-  </Fixture>
   <Function ID="0" Type="Scene" Name="PAR LED 01 / BRANCO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="0">1,0,2,0,3,0,4,255,5,0,6,0,7,0</FixtureVal>
@@ -903,7 +893,6 @@
   <Function ID="96" Type="Scene" Name="ESTROBO 01 / BRANCO" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="16">1,255,2,255,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">1,255</FixtureVal>
   </Function>
   <Function ID="97" Type="Scene" Name="ESTROBO 01 / AZUL" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
@@ -920,7 +909,6 @@
   <Function ID="100" Type="Scene" Name="ESTROBO 02 / BRANCO" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="17">1,255,2,255,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">2,255</FixtureVal>
   </Function>
   <Function ID="101" Type="Scene" Name="ESTROBO 02 / AZUL" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
@@ -937,7 +925,6 @@
   <Function ID="104" Type="Scene" Name="ESTROBO 03 / BRANCO" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="18">1,255,2,255,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">3,255</FixtureVal>
   </Function>
   <Function ID="105" Type="Scene" Name="ESTROBO 03 / AZUL" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
@@ -954,7 +941,6 @@
   <Function ID="108" Type="Scene" Name="ESTROBO 04 / BRANCO" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="19">1,255,2,255,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">4,255</FixtureVal>
   </Function>
   <Function ID="109" Type="Scene" Name="ESTROBO 04 / AZUL" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
@@ -1267,22 +1253,18 @@
   <Function ID="188" Type="Scene" Name="ESTROBO 01 / LUZ BRANCA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="16">1,255,2,255,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">1,255</FixtureVal>
   </Function>
   <Function ID="189" Type="Scene" Name="ESTROBO 02 / LUZ BRANCA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="17">1,255,2,255,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">2,255</FixtureVal>
   </Function>
   <Function ID="190" Type="Scene" Name="ESTROBO 03 / LUZ BRANCA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="18">1,255,2,255,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">3,255</FixtureVal>
   </Function>
   <Function ID="191" Type="Scene" Name="ESTROBO 04 / LUZ BRANCA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="19">1,255,2,255,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">4,255</FixtureVal>
   </Function>
   <Function ID="192" Type="Script" Name="RECEPCAO" Path="Culto" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -20841,15 +20823,25 @@
    <Command>%20Engine.setFixture%2841%2C10%2CmarkingStatus%3D%3D%3D7%3F255%3AMath.ceil%28markingStatus%2A255%2F7%29%2B%28Math.floor%28Date.now%28%29%2F300%29%252%29%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>var%20strobeWhiteLevels%20%3D%20%5B-1%2C%20-1%2C%20-1%2C%20-1%5D%3B</Command>
+   <Command>%2F%2F%20O%20potenci%C3%B4metro%20nativo%20acompanha%20o%20atributo%20de%20intensidade%20da%20fun%C3%A7%C3%A3o%20898.</Command>
+   <Command>var%20strobeWhiteCultRequest%20%3D%200%2C%20strobeWhiteColorRequest%20%3D%200%3B</Command>
    <Command>function%20updateStrobeWhite%28%29%20%7B</Command>
-   <Command>%20var%20gain%20%3D%20Engine.getChannelValue%282%2C247%29%20%2F%20255%3B</Command>
-   <Command>%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20%7B</Command>
-   <Command>%20%20var%20value%20%3D%20Math.round%28Engine.getChannelValue%283%2C17%2Bi%29%20%2A%20gain%29%3B</Command>
-   <Command>%20%20if%20%28value%20%21%3D%3D%20strobeWhiteLevels%5Bi%5D%29%20%7B</Command>
-   <Command>%20%20%20Engine.setFixture%2816%2Bi%2C4%2Cvalue%29%3B</Command>
-   <Command>%20%20%20strobeWhiteLevels%5Bi%5D%20%3D%20value%3B</Command>
+   <Command>%20var%20cultRequest%20%3D%20selectionRequests%5B0%5D%20%7C%7C%200%3B</Command>
+   <Command>%20var%20colorRequest%20%3D%20selectionRequests%5B3%5D%20%7C%7C%200%3B</Command>
+   <Command>%20var%20colorChanged%20%3D%20colorRequest%20%21%3D%3D%20strobeWhiteColorRequest%20%26%26%20colorRequest%20%25%2064%20%21%3D%3D%200%3B</Command>
+   <Command>%20var%20cultChanged%20%3D%20cultRequest%20%21%3D%3D%20strobeWhiteCultRequest%20%26%26%20cultRequest%20%25%2064%20%21%3D%3D%200%3B</Command>
+   <Command>%20strobeWhiteCultRequest%20%3D%20cultRequest%3B</Command>
+   <Command>%20strobeWhiteColorRequest%20%3D%20colorRequest%3B</Command>
+   <Command>%20if%20%28%21cultChanged%20%26%26%20%21colorChanged%29%20return%3B</Command>
+   <Command>%20if%20%28colorChanged%20%26%26%20colorRequest%20%25%2064%20%3D%3D%3D%201%29%20%7B</Command>
+   <Command>%20%20%2F%2F%20O%20%C3%BAnico%20slider%20desta%20fun%C3%A7%C3%A3o%20pode%20j%C3%A1%20ter%20registrado%20o%20primeiro%20override%20do%20QLC%2B%20%28128%29.</Command>
+   <Command>%20%20Engine.setFunctionAttribute%28898%2C128%2C1%29%3B</Command>
+   <Command>%20%20if%20%28Engine.getFunctionAttribute%28898%2C0%29%20%21%3D%3D%201%20%7C%7C%20%21Engine.isFunctionRunning%28898%29%29%20%7B</Command>
+   <Command>%20%20%20Engine.setFunctionAttribute%28898%2C0%2C0%29%3B</Command>
+   <Command>%20%20%20Engine.setFunctionAttribute%28898%2C0%2C1%29%3B</Command>
    <Command>%20%20%7D</Command>
+   <Command>%20%7D%20else%20if%20%28Engine.isFunctionRunning%28898%29%29%20%7B</Command>
+   <Command>%20%20Engine.stopFunction%28898%29%3B</Command>
    <Command>%20%7D</Command>
    <Command>%7D</Command>
    <Command>%2F%2F%20Padr%C3%A3o%20%C3%B3ptico%20na%20abertura%3B%20n%C3%A3o%20acende%20os%20feixes.</Command>
@@ -23155,22 +23147,18 @@
   <Function ID="814" Type="Scene" Name="ESTROBO 01 / ROSA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="16">1,255,2,0,3,95,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">1,30</FixtureVal>
   </Function>
   <Function ID="815" Type="Scene" Name="ESTROBO 02 / ROSA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="17">1,255,2,0,3,95,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">2,30</FixtureVal>
   </Function>
   <Function ID="816" Type="Scene" Name="ESTROBO 03 / ROSA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="18">1,255,2,0,3,95,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">3,30</FixtureVal>
   </Function>
   <Function ID="817" Type="Scene" Name="ESTROBO 04 / ROSA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="19">1,255,2,0,3,95,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">4,30</FixtureVal>
   </Function>
   <Function ID="818" Type="Script" Name="ESTROBOS / ROSA" Path="Grupos/ESTROBOS" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -23399,22 +23387,18 @@
   <Function ID="824" Type="Scene" Name="ESTROBO 01 / TURQUESA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="16">1,0,2,255,3,158,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">1,24</FixtureVal>
   </Function>
   <Function ID="825" Type="Scene" Name="ESTROBO 02 / TURQUESA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="17">1,0,2,255,3,158,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">2,24</FixtureVal>
   </Function>
   <Function ID="826" Type="Scene" Name="ESTROBO 03 / TURQUESA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="18">1,0,2,255,3,158,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">3,24</FixtureVal>
   </Function>
   <Function ID="827" Type="Scene" Name="ESTROBO 04 / TURQUESA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="19">1,0,2,255,3,158,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">4,24</FixtureVal>
   </Function>
   <Function ID="828" Type="Script" Name="ESTROBOS / TURQUESA" Path="Grupos/ESTROBOS" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -23523,22 +23507,18 @@
   <Function ID="829" Type="Scene" Name="ESTROBO 01 / LAVANDA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="16">1,140,2,67,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">1,121</FixtureVal>
   </Function>
   <Function ID="830" Type="Scene" Name="ESTROBO 02 / LAVANDA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="17">1,140,2,67,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">2,121</FixtureVal>
   </Function>
   <Function ID="831" Type="Scene" Name="ESTROBO 03 / LAVANDA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="18">1,140,2,67,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">3,121</FixtureVal>
   </Function>
   <Function ID="832" Type="Scene" Name="ESTROBO 04 / LAVANDA" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="19">1,140,2,67,3,255,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">4,121</FixtureVal>
   </Function>
   <Function ID="833" Type="Script" Name="ESTROBOS / LAVANDA" Path="Grupos/ESTROBOS" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -23647,22 +23627,18 @@
   <Function ID="834" Type="Scene" Name="ESTROBO 01 / AMARELO" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="16">1,255,2,197,3,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">1,52</FixtureVal>
   </Function>
   <Function ID="835" Type="Scene" Name="ESTROBO 02 / AMARELO" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="17">1,255,2,197,3,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">2,52</FixtureVal>
   </Function>
   <Function ID="836" Type="Scene" Name="ESTROBO 03 / AMARELO" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="18">1,255,2,197,3,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">3,52</FixtureVal>
   </Function>
   <Function ID="837" Type="Scene" Name="ESTROBO 04 / AMARELO" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="19">1,255,2,197,3,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">4,52</FixtureVal>
   </Function>
   <Function ID="838" Type="Script" Name="ESTROBOS / AMARELO" Path="Grupos/ESTROBOS" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -23771,22 +23747,18 @@
   <Function ID="839" Type="Scene" Name="ESTROBO 01 / AMBAR" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="16">1,255,2,110,3,14,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">1,34</FixtureVal>
   </Function>
   <Function ID="840" Type="Scene" Name="ESTROBO 02 / AMBAR" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="17">1,255,2,110,3,14,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">2,34</FixtureVal>
   </Function>
   <Function ID="841" Type="Scene" Name="ESTROBO 03 / AMBAR" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="18">1,255,2,110,3,14,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">3,34</FixtureVal>
   </Function>
   <Function ID="842" Type="Scene" Name="ESTROBO 04 / AMBAR" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="19">1,255,2,110,3,14,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-   <FixtureVal ID="46">4,34</FixtureVal>
   </Function>
   <Function ID="843" Type="Script" Name="ESTROBOS / AMBAR" Path="Grupos/ESTROBOS" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -24578,6 +24550,13 @@
    <FxItem ID="37" XPos="1050" YPos="1000" ZPos="2800"/>
    <FxItem ID="38" XPos="1400" YPos="1000" ZPos="2800"/>
   </Monitor>
+  <Function ID="898" Type="Scene" Name="ESTROBOS / NIVEL DO BRANCO" Path="Grupos/ESTROBOS">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="16">4,255</FixtureVal>
+   <FixtureVal ID="17">4,255</FixtureVal>
+   <FixtureVal ID="18">4,255</FixtureVal>
+   <FixtureVal ID="19">4,255</FixtureVal>
+  </Function>
  </Engine>
  <VirtualConsole>
   <Frame Caption="CULTO" ID="1">
@@ -26208,10 +26187,9 @@
        <BackgroundColor>4280893777</BackgroundColor>
        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255">
-       <Channel Fixture="45">11</Channel>
-      </Level>
+      <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="0"/>
+      <Adjust Attribute="0" Function="898"/>
      </Slider>
     </Frame>
     <Button Caption="PULSO SUAVE" ID="252">
