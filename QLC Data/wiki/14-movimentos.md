@@ -19,7 +19,7 @@ Os quatro botões de cor aplicam CH8 aos quatro MOVEs, sem alterar posição, br
 | Combinação | Comandos |
 | --- | --- |
 | PRISMA FIXO | CH10=64; gobo e uniforme desligados |
-| GOBO + PRISMA | CH9=48, CH10=180 |
+| GOBO + PRISMA | CH9=48, CH10=128 |
 | UNIFORME | CH12=64, gobo/prisma desligados |
 | UNIFORME + PRISMA | CH9=64, CH10=200, CH12=96 |
 

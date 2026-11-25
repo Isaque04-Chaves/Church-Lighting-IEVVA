@@ -76,6 +76,10 @@
     {
       "before": "[null,0,0,0,0]];var settings",
       "after": "[null,0,0,64,0]];var settings"
+    },
+    {
+      "before": "[null,48,180,0,0]",
+      "after": "[null,48,128,0,0]"
     }
   ],
   "fixture_ids": [

@@ -57,6 +57,7 @@ for before in [
 ]:change(before,before.replace('Engine.setFixture','operationWrite'))
 change('operationWrite(fixtures[m],5,powerTarget,800)','operationWrite(fixtures[m],5,powerTarget,700)')
 change('[null,0,0,0,0]];var settings','[null,0,0,64,0]];var settings')
+change('[null,48,180,0,0]','[null,48,128,0,0]')
 index=list(f).index(commands[0])
 for command in commands:f.remove(command)
 for offset,line in enumerate(code.split('\n')):

@@ -693,3 +693,7 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - Retirados o grupo de pisca em MOVIMENTOS e a barra ESTROBO / MANUAL em MOVIMENTO AVANÇADO a pedido do operador. Reorganizado o espaço e retirada a seção correspondente na web. PADRÃO continua voltando à luz contínua.
 - O escopo é o painel de operação. O motor e suas funções internas foram preservados, incluindo o sinal breve da marcação e os ritmos dos outros equipamentos. O QLC+ em Loopback e o navegador confirmaram que os controles removidos não são oferecidos. A guarda de calibração mantém a divergência preexistente de metadados.
+
+## Giro em Gobo + Prisma — 25/11/2026
+
+- Atualizado o preset Gobo + Prisma para CH10=128 nos quatro MOVEs. O gobo permanece em CH9=48. Aplicado sobre o commit b14b130 recebido do operador e conferido em simulação do roteador embarcado. A guarda de calibração apresenta a mesma divergência de metadados verificada na base.

@@ -23,7 +23,7 @@ ws.onopen=async()=>{try{
  const beforeStart=await values();ws.send('VC_PAGE|3');await sleep(200);
  const mem=[25,35,40,45,55,25,75,30];for(let i=0;i<8;i++)ws.send(`${800+i}|${mem[i]}`);await sleep(250);ws.send('900|255');await sleep(900);let v=await values();for(let m=0;m<4;m++)for(let axis=0;axis<2;axis++){const raw=Math.round(65280*mem[m*2+axis]/100),expected=Math.max(axis?4352:33280,Math.min(axis?32512:53760,raw)),a=addr[m]+axis*2;assert.equal(v[a]*256+v[a+1],expected);}ok('Chamar cena na nova página antes de visitar Avançado aplica os quatro focos');
  ws.send('QLC+API|setFunctionStatus|216|1');await sleep(400);
- const presets=[[16,16,0,0],[40,0,64,0],[null,32,96,0],[null,48,180,0],[null,0,0,64],[null,64,200,96]],channels=[7,8,9,11,12];
+ const presets=[[16,16,0,0],[40,0,64,0],[null,32,96,0],[null,48,128,0],[null,0,0,64],[null,64,200,96]],channels=[7,8,9,11,12];
  for(let i=0;i<6;i++){
   ws.send('VC_PAGE|4');ws.send('500|PAGE|0');await sleep(150);for(const [id,value]of [[505,201],[506,199],[507,77],[509,110]])ws.send(`${id}|${value}`);await sleep(250);ws.send('500|PAGE|1');ws.send('VC_PAGE|3');await sleep(100);const before=await values();ws.send(`${2120+i}|255`);await sleep(850);v=await values();const expected=[...presets[i],0];for(const a of addr)for(let j=0;j<5;j++)assert.equal(v[a+channels[j]],expected[j]===null?before[a+channels[j]]:expected[j],`Preset ${i} CH${channels[j]+1}`);
   for(let ch=0;ch<376;ch++)if(!addr.some(a=>channels.some((c,k)=>expected[k]!==null&&ch===a+c)))assert.equal(v[ch],before[ch],`Preset alterou canal ${ch+1}`);
