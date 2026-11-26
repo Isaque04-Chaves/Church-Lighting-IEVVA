@@ -246,6 +246,10 @@ def audit(schema=None):
             require(not list(monitor.find('q:Level',ns)),'Feedback de seleção não pode emitir DMX')
     for id in range(627,633):
         require('Engine.waitTime(80)' in scripts[id] and 'Engine.stopOnExit(false)' in scripts[id],'Borda sem persistência/tempo para consumir a fila')
+        require(re.findall(r'Engine.startFunction\((\d+)\)', scripts[id]) == ['899'],
+                'Botão de borda deve usar somente o seletor compartilhado')
+    require((BASE/'operacao/borda-par.js').read_text().rstrip() == scripts[899],
+            'Fonte do seletor de borda diverge do QXW')
     checks.append('Nove famílias de seleção compartilhadas,45 monitores somente de entrada e emissores conferidos')
     checks.append('Metadados atuais compatíveis com funções e widgets')
     with zipfile.ZipFile(BASE / 'pacote-operacao-ievva.zip') as z:

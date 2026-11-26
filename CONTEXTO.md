@@ -702,3 +702,9 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - Barra BRANCO em OUTRAS LUZES → ESTROBOS → APARELHOS, ao lado de GRUPO no desktop e na grade web. O ajuste da função 898 mostra e controla diretamente o CH5 dos quatro aparelhos. BRANCO na paleta seleciona 255. As demais cores e as cenas de CULTO selecionam zero. A barra permanece disponível para dosar o branco após cada seleção.
 - O roteador acompanha os pedidos de seleção existentes para atualizar a barra nas duas interfaces. As receitas RGB, o dimmer geral, o patch físico e os perfis foram preservados.
+
+## Troca de bordas dos PAR LEDs — 26/11/2026
+
+- As cenas de borda continuavam ativas após a troca. Ao voltar para uma cena já ativa, o QLC+ mantinha o último valor no CH9. A sequência Borda 5 → Off → Borda 5 reproduziu a falha no motor.
+- Os seis botões publicam no mesmo canal interno usado pelo feedback. A função 899 mantém uma única cena de CH9 ativa e preserva os valores DMX das opções. O CH10 continua na barra VELOCIDADE BORDA. APAGAR em PAR LED e APAGAR CULTO continuam acionando Borda Off.
+- No QLC+ 5.2.2 sem saída física, foram conferidas todas as opções nos 16 PARs, incluindo retornos a efeitos já usados, trocas rápidas, cores, velocidade e os dois comandos de apagar. Dois navegadores acompanharam a mesma seleção. A guarda mantém a divergência preexistente de metadados.

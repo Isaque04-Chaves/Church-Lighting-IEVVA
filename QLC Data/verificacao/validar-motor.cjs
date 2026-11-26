@@ -123,7 +123,11 @@ ws.onopen=async()=>{try{
   for(const fx of m.groups[group])sceneValues(v,m.palette[`${fx}:${color}`]);ok('Cor '+name);
  }
  await rhythms();
- for(let i=0;i<6;i++){await start(m.borda.cenas[i],180);v=await frame();for(const fx of m.groups.PAR)assert.equal(v[m.addresses[fx]+8],[0,25,75,125,175,225][i]);}ok('BORDA OFF e cinco funções nos 20 PARs');
+ for(const mode of [0,1,2,3,4,5,1,0,5,0,5]){
+  await start(m.borda.cenas[mode],180);v=await frame();
+  for(const fx of m.groups.PAR)assert.equal(v[m.addresses[fx]+8],[0,25,75,125,175,225][mode],`Borda ${mode}, PAR ${fx}`);
+ }
+ ok('Cinco bordas e Off nos PARs ativos, incluindo retorno a funções já acionadas');
  await slider(m.borda.velocidade,157);await start(m.cues.PREGACAO);v=await frame();for(const fx of m.groups.PAR){assert.equal(v[m.addresses[fx]+8],225);assert.equal(v[m.addresses[fx]+9],157);}ok('Borda e velocidade preservadas entre cenas');
  await start(m.group_commands['PAR:APAGAR']);v=await frame();for(const fx of m.groups.PAR)assert.equal(v[m.addresses[fx]+8],0);ok('APAGAR PAR remove bordas');
  // Fumaça apenas no loopback; nunca acionar este teste sobre o projeto de operação.

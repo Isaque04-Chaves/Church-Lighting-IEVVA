@@ -313,33 +313,33 @@
     },
     {
       "id": 627,
-      "before": "Engine.stopOnExit(false);\nEngine.startFunction(892);\nif(!Engine.waitTime(80))return;",
-      "after": "Engine.setFixture(44,8,1+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nEngine.startFunction(892);\nif(!Engine.waitTime(80))return;"
+      "before": "Engine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;",
+      "after": "Engine.setFixture(44,8,1+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;"
     },
     {
       "id": 628,
-      "before": "Engine.stopOnExit(false);\nEngine.startFunction(893);\nif(!Engine.waitTime(80))return;",
-      "after": "Engine.setFixture(44,8,2+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nEngine.startFunction(893);\nif(!Engine.waitTime(80))return;"
+      "before": "Engine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;",
+      "after": "Engine.setFixture(44,8,2+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;"
     },
     {
       "id": 629,
-      "before": "Engine.stopOnExit(false);\nEngine.startFunction(894);\nif(!Engine.waitTime(80))return;",
-      "after": "Engine.setFixture(44,8,3+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nEngine.startFunction(894);\nif(!Engine.waitTime(80))return;"
+      "before": "Engine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;",
+      "after": "Engine.setFixture(44,8,3+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;"
     },
     {
       "id": 630,
-      "before": "Engine.stopOnExit(false);\nEngine.startFunction(895);\nif(!Engine.waitTime(80))return;",
-      "after": "Engine.setFixture(44,8,4+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nEngine.startFunction(895);\nif(!Engine.waitTime(80))return;"
+      "before": "Engine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;",
+      "after": "Engine.setFixture(44,8,4+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;"
     },
     {
       "id": 631,
-      "before": "Engine.stopOnExit(false);\nEngine.startFunction(896);\nif(!Engine.waitTime(80))return;",
-      "after": "Engine.setFixture(44,8,5+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nEngine.startFunction(896);\nif(!Engine.waitTime(80))return;"
+      "before": "Engine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;",
+      "after": "Engine.setFixture(44,8,5+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;"
     },
     {
       "id": 632,
-      "before": "Engine.stopOnExit(false);\nEngine.startFunction(897);\nif(!Engine.waitTime(80))return;",
-      "after": "Engine.setFixture(44,8,6+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nEngine.startFunction(897);\nif(!Engine.waitTime(80))return;"
+      "before": "Engine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;",
+      "after": "Engine.setFixture(44,8,6+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));\nEngine.stopOnExit(false);\nif(!Engine.isFunctionRunning(899))Engine.startFunction(899);\nif(!Engine.waitTime(80))return;"
     },
     {
       "id": 377,
