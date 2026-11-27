@@ -715,6 +715,7 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 - Usar `ae23cd57ab631a628ff5dad8acbe74e090a49bbe` como referência para os valores de Pan/Tilt alterados para a formatura. Identificar o commit temporário e restaurar apenas essas posições sobre a versão vigente, preservando as demais mudanças.
 - O push com as posições da formatura chegou à `main` em `ded0652`. Use esse commit para identificar as posições temporárias.
 - As memórias alteradas nesse push são do MOVE 4 em Púlpito (830/831), Frente do Altar (862/863) e Corredor Central (886/887).
+- Em 27/11/2026, a pedido do operador, as três posições do MOVE 4 foram restauradas de `ae23cd5`. Pan/Tilt ficaram em 21%/30% no Púlpito, 52%/35% na Frente do Altar e 37%/20% no Corredor Central. As demais memórias já coincidiam com a referência.
 
 ## MOVEs com brilho residual ao trocar de aba
 

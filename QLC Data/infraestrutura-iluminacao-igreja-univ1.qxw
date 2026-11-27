@@ -28580,7 +28580,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="58">
+       <Level LowLimit="0" HighLimit="100" Value="37">
         <Channel Fixture="43">6</Channel>
        </Level>
       </Slider>
@@ -28592,7 +28592,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="36">
+       <Level LowLimit="0" HighLimit="100" Value="20">
         <Channel Fixture="43">7</Channel>
        </Level>
       </Slider>
@@ -29300,7 +29300,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="36">
+       <Level LowLimit="0" HighLimit="100" Value="30">
         <Channel Fixture="38">78</Channel>
        </Level>
       </Slider>
@@ -29312,7 +29312,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="58">
+       <Level LowLimit="0" HighLimit="100" Value="21">
         <Channel Fixture="38">77</Channel>
        </Level>
       </Slider>
@@ -30335,7 +30335,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="36">
+       <Level LowLimit="0" HighLimit="100" Value="35">
         <Channel Fixture="38">110</Channel>
        </Level>
       </Slider>
@@ -30347,7 +30347,7 @@
         <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
        </Appearance>
        <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="58">
+       <Level LowLimit="0" HighLimit="100" Value="52">
         <Channel Fixture="38">109</Channel>
        </Level>
       </Slider>
