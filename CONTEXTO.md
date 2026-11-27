@@ -708,3 +708,15 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 - As cenas de borda continuavam ativas após a troca. Ao voltar para uma cena já ativa, o QLC+ mantinha o último valor no CH9. A sequência Borda 5 → Off → Borda 5 reproduziu a falha no motor.
 - Os seis botões publicam no mesmo canal interno usado pelo feedback. A função 899 mantém uma única cena de CH9 ativa e preserva os valores DMX das opções. O CH10 continua na barra VELOCIDADE BORDA. APAGAR em PAR LED e APAGAR CULTO continuam acionando Borda Off.
 - No QLC+ 5.2.2 sem saída física, foram conferidas todas as opções nos 16 PARs, incluindo retornos a efeitos já usados, trocas rápidas, cores, velocidade e os dois comandos de apagar. Dois navegadores acompanharam a mesma seleção. A guarda mantém a divergência preexistente de metadados.
+
+## Pendência após a formatura — posições dos MOVEs
+
+- A partir de sábado, 28/11/2026, confirmar com o operador que a formatura terminou antes de restaurar as posições temporárias dos MOVEs.
+- Usar `ae23cd57ab631a628ff5dad8acbe74e090a49bbe` como referência para os valores de Pan/Tilt alterados para a formatura. Identificar o commit temporário e restaurar apenas essas posições sobre a versão vigente, preservando as demais mudanças.
+- O push com as posições da formatura chegou à `main` em `ded0652`. Use esse commit para identificar as posições temporárias.
+- As memórias alteradas nesse push são do MOVE 4 em Púlpito (830/831), Frente do Altar (862/863) e Corredor Central (886/887).
+
+## MOVEs com brilho residual ao trocar de aba
+
+- Reproduzido no QLC+ com a versão `ded0652`: o pulso de sincronização de brilho podia ficar no slider ao trocar de aba e reaparecer como DMX 1 no CH6. A escala interna agora descarta esse pulso antes da saída, mantendo os controles em 0–100%. As cinco barras são gravadas com zero como valor inicial. Posições de Pan/Tilt, cenas, marcação A/B e patch físico preservados em relação a `ded0652`.
+- No QLC+ sem saída física, o CH6 permaneceu em zero ao alternar as abas, ao reabrir uma cópia com barras salvas a 100% e após apagar durante a Marcação. O ensaio também conferiu o brilho individual, a cena Formatura Azul, Apagar Culto e a bateria de Pan/Tilt. Indicações de barras de abas ainda não sincronizadas podem mostrar o último valor mesmo quando a saída está em zero. A guarda mantém a divergência preexistente de metadados.

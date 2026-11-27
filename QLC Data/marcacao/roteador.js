@@ -3,6 +3,11 @@ function operationSyncPower(on) {
  for(var i=0;i<other.length;i++)if(Engine.isFunctionRunning(other[i]))Engine.stopFunction(other[i]);
  for(var i=0;i<wanted.length;i++)if(!Engine.isFunctionRunning(wanted[i]))Engine.startFunction(wanted[i]);
 }
+// A faixa interna 0–254 faz o QLC+ converter o pulso de sincronismo 1 em 0.
+// Na saída física, a extremidade da barra volta a representar DMX 255.
+function moveDimmerValue(index) {
+ return Math.min(255,Math.round(Engine.getChannelValue(2,42+index)*255/254));
+}
 /* Marcação A/B: executada pelo único roteador dos MOVEs, nunca por um segundo escritor. */
 var marking = null;
 var markingSerial = Engine.getChannelValue(2,197);

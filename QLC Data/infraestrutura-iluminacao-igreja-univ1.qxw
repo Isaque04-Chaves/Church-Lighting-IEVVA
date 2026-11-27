@@ -20653,6 +20653,11 @@
    <Command>%20for%28var%20i%3D0%3Bi%3Cother.length%3Bi%2B%2B%29if%28Engine.isFunctionRunning%28other%5Bi%5D%29%29Engine.stopFunction%28other%5Bi%5D%29%3B</Command>
    <Command>%20for%28var%20i%3D0%3Bi%3Cwanted.length%3Bi%2B%2B%29if%28%21Engine.isFunctionRunning%28wanted%5Bi%5D%29%29Engine.startFunction%28wanted%5Bi%5D%29%3B</Command>
    <Command>%7D</Command>
+   <Command>%2F%2F%20A%20faixa%20interna%200%E2%80%93254%20faz%20o%20QLC%2B%20converter%20o%20pulso%20de%20sincronismo%201%20em%200.</Command>
+   <Command>%2F%2F%20Na%20sa%C3%ADda%20f%C3%ADsica%2C%20a%20extremidade%20da%20barra%20volta%20a%20representar%20DMX%20255.</Command>
+   <Command>function%20moveDimmerValue%28index%29%20%7B</Command>
+   <Command>%20return%20Math.min%28255%2CMath.round%28Engine.getChannelValue%282%2C42%2Bindex%29%2A255%2F254%29%29%3B</Command>
+   <Command>%7D</Command>
    <Command>%2F%2A%20Marca%C3%A7%C3%A3o%20A%2FB%3A%20executada%20pelo%20%C3%BAnico%20roteador%20dos%20MOVEs%2C%20nunca%20por%20um%20segundo%20escritor.%20%2A%2F</Command>
    <Command>var%20marking%20%3D%20null%3B</Command>
    <Command>var%20markingSerial%20%3D%20Engine.getChannelValue%282%2C197%29%3B</Command>
@@ -20879,11 +20884,11 @@
    <Command>var%20first%20%3D%20inputPositions%28%29%3B%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B%20var%20current%20%3D%20inputPositions%28%29%3B</Command>
    <Command>if%20%28%21pendingPadSync%20%26%26%20JSON.stringify%28first%29%20%3D%3D%3D%20JSON.stringify%28current%29%29%20%7B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20if%20%28JSON.stringify%28current%5Bi%5D%29%20%21%3D%3D%20JSON.stringify%28previous%5Bi%5D%29%29%20route%28i%2C%20current%5Bi%5D%29%3B%20previous%20%3D%20current%3B%20%7D</Command>
    <Command>if%28pendingPowerSync%29%7B</Command>
-   <Command>%20var%20matched%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29if%28Engine.getChannelValue%282%2C42%2Bm%29%21%3D%3DpowerTarget%29matched%3Dfalse%3B</Command>
-   <Command>%20if%28%21matched%29%7BEngine.setFixture%2838%2C46%2CpowerTarget%3D%3D%3D255%3F254%3A1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3BEngine.setFixture%2838%2C46%2CpowerTarget%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bmatched%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29if%28Engine.getChannelValue%282%2C42%2Bm%29%21%3D%3DpowerTarget%29matched%3Dfalse%3B%7D</Command>
+   <Command>%20var%20matched%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29if%28moveDimmerValue%28m%29%21%3D%3DpowerTarget%29matched%3Dfalse%3B</Command>
+   <Command>%20if%28%21matched%29%7BEngine.setFixture%2838%2C46%2CpowerTarget%3D%3D%3D255%3F254%3A1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3BEngine.setFixture%2838%2C46%2CpowerTarget%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bmatched%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29if%28moveDimmerValue%28m%29%21%3D%3DpowerTarget%29matched%3Dfalse%3B%7D</Command>
    <Command>%20if%28matched%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29dimmerInputs%5Bm%5D%3DpowerTarget%3BpendingPowerSync%3Dfalse%3B%7D</Command>
    <Command>%7D</Command>
-   <Command>for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20dimmer%20%3D%20Engine.getChannelValue%282%2C42%2Bj%29%3B%20if%20%28%21pendingPowerSync%20%26%26%20dimmer%20%21%3D%3D%20dimmerInputs%5Bj%5D%29%20%7B%20if%28%21markingOwnPower%28dimmer%29%29%7BmarkingCancel%286%29%3BoperationWrite%28fixtures%5Bj%5D%2C5%2Cdimmer%29%3B%7D%20%7D%20dimmerInputs%5Bj%5D%3Ddimmer%3B%20%7D%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20level%20%3D%20Engine.getChannelValue%282%2C37%2Bj%29%3B%20if%20%28level%20%21%3D%3D%20shutterInputs%5Bj%5D%29%20%7BmarkingCancel%287%29%3BoperationWrite%28fixtures%5Bj%5D%2C6%2Clevel%29%3B%7D%20shutterInputs%5Bj%5D%3Dlevel%3B%20%7D%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
+   <Command>for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20dimmer%20%3D%20moveDimmerValue%28j%29%3B%20if%20%28%21pendingPowerSync%20%26%26%20dimmer%20%21%3D%3D%20dimmerInputs%5Bj%5D%29%20%7B%20if%28%21markingOwnPower%28dimmer%29%29%7BmarkingCancel%286%29%3BoperationWrite%28fixtures%5Bj%5D%2C5%2Cdimmer%29%3B%7D%20%7D%20dimmerInputs%5Bj%5D%3Ddimmer%3B%20%7D%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20level%20%3D%20Engine.getChannelValue%282%2C37%2Bj%29%3B%20if%20%28level%20%21%3D%3D%20shutterInputs%5Bj%5D%29%20%7BmarkingCancel%287%29%3BoperationWrite%28fixtures%5Bj%5D%2C6%2Clevel%29%3B%7D%20shutterInputs%5Bj%5D%3Dlevel%3B%20%7D%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
    <Command>markingTick%28%29%3BmarkingFeedback%28%29%3B</Command>
    <Command>var%20readoutAddresses%20%3D%20%5B200%2C220%2C240%2C260%5D%3B%20for%20%28var%20r%20%3D%200%3B%20r%20%3C%204%3B%20r%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20base%20%3D%20readoutAddresses%5Br%5D%20%2B%20axis%20%2A%202%3B%20var%20position%20%3D%20Engine.getChannelValue%280%2Cbase%29%20%2A%20256%20%2B%20Engine.getChannelValue%280%2Cbase%20%2B%201%29%3B%20var%20readout%20%3D%20847%20%2B%20r%20%2A%202%20%2B%20axis%3B%20if%20%28%21Engine.isFunctionRunning%28readout%29%29%20%7B%20Engine.setFunctionAttribute%28readout%2C0%2C0.99%29%3B%20Engine.setFunctionAttribute%28readout%2C0%2C1%29%3B%20Engine.startFunction%28readout%29%3B%20%7D%20var%20displayed%20%3D%20Math.round%28axis%3D%3D%3D0%3FMath.max%280%2CMath.min%28100%2C%2853760-position%29%2A100%2F20480%29%29%3AMath.max%280%2CMath.min%28100%2C%28position-4352%29%2A100%2F28160%29%29%29%3B%20var%20percent%20%3D%20%28Math.max%281%2CMath.round%28displayed%20%2A%20255%20%2F%20100%29%29%20-%201%29%20%2F%20254%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20%7B%20Engine.setFunctionAttribute%28readout%2C128%2Cpercent%29%3B%20if%20%28Engine.isFunctionRunning%28readout%29%20%26%26%20Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20%7B%20var%20slot%3Dr%2A2%2Baxis%3B%20Engine.setFunctionAttribute%28readout%2CreadoutOverrideIds%5Bslot%5D%2Cpercent%29%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20readoutOverrideIds%5Bslot%5D%3DreadoutOverrideIds%5Bslot%5D%3E%3D4096%3F129%3AreadoutOverrideIds%5Bslot%5D%2B1%3B%20%7D%20%7D%20%7D%20%7D</Command>
    <Command>%7D</Command>
@@ -26791,7 +26796,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="174"/>
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="255">
+    <Level LowLimit="0" HighLimit="254" Value="0">
      <Channel Fixture="38">42</Channel>
      <Channel Fixture="38">43</Channel>
      <Channel Fixture="38">44</Channel>
@@ -27340,7 +27345,7 @@
      </Appearance>
      <Input ID="0" Universe="2" Channel="175"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="255">
+     <Level LowLimit="0" HighLimit="254" Value="0">
       <Channel Fixture="38">43</Channel>
      </Level>
     </Slider>
@@ -27447,7 +27452,7 @@
      </Appearance>
      <Input ID="0" Universe="2" Channel="175"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="255">
+     <Level LowLimit="0" HighLimit="254" Value="0">
       <Channel Fixture="38">44</Channel>
      </Level>
     </Slider>
@@ -28269,7 +28274,7 @@
      </Appearance>
      <Input ID="0" Universe="2" Channel="175"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="255">
+     <Level LowLimit="0" HighLimit="254" Value="0">
       <Channel Fixture="38">45</Channel>
      </Level>
     </Slider>
@@ -28449,7 +28454,7 @@
      </Appearance>
      <Input ID="0" Universe="2" Channel="175"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="255">
+     <Level LowLimit="0" HighLimit="254" Value="0">
       <Channel Fixture="38">42</Channel>
      </Level>
     </Slider>

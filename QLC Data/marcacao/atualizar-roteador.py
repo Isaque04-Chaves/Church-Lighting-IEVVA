@@ -58,6 +58,11 @@ for before in [
 change('operationWrite(fixtures[m],5,powerTarget,800)','operationWrite(fixtures[m],5,powerTarget,700)')
 change('[null,0,0,0,0]];var settings','[null,0,0,64,0]];var settings')
 change('[null,48,180,0,0]','[null,48,128,0,0]')
+change('Engine.getChannelValue(2,42+j)','moveDimmerValue(j)')
+sync_check='var matched=true;for(var m=0;m<4;m++)if(Engine.getChannelValue(2,42+m)!==powerTarget)matched=false;'
+sync_retry='matched=true;for(var m=0;m<4;m++)if(Engine.getChannelValue(2,42+m)!==powerTarget)matched=false;}'
+for before in [sync_check,sync_retry]:
+ change(before,before.replace('Engine.getChannelValue(2,42+m)','moveDimmerValue(m)'))
 index=list(f).index(commands[0])
 for command in commands:f.remove(command)
 for offset,line in enumerate(code.split('\n')):
