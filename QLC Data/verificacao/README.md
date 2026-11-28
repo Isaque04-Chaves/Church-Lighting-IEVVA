@@ -179,22 +179,16 @@ node "QLC Data/verificacao/validar-pan-relativo.cjs" COPIA_LOOPBACK.qxw 18780 /C
 
 Validadores anteriores de Pan absoluto são históricos para a posição dos pads/indicadores e não devem ser usados para declarar regressão da escala relativa. Os testes de ritmos permanecem válidos. [Evidências](../wiki/evidencias/2026-10-17-pan-relativo-abertura/README.md).
 
-## Marcação A/B
-
-`validar-marcacao.cjs COPIA_SEM_SAIDA.qxw PORTA RELATORIO.json` testa a sequência no motor real, bloqueio antes da calibração, edição sem movimento, reinício, parada, interrupções e preservação dos demais canais. `validar-marcacao-web.py --workspace COPIA --porta PORTA --saida PASTA` verifica memórias, tempos e layouts mobile/desktop. Execute sequencialmente em cópia somente Loopback. Evidências em `../wiki/evidencias/2026-11-08-marcacao/`; calibração física do corredor pendente.
 
 ## Perfis de interface
 
 `validar-perfis-web.py --workspace COPIA --porta PORTA --saida PASTA` confere quatro abas no Operador, liberação por PIN, retorno, reset ao recarregar/reconectar e dez layouts. É uma barreira de interface para evitar acidentes, sem autorização de comandos no servidor. Os testes existentes de áreas avançadas liberam o modo Técnico antes de navegar. Evidências em `../wiki/evidencias/2026-11-08-perfis/`.
 
-## Espera após pisca da marcação
-
-O widget2379 agora é um tempo0–120s (padrão2), não liberação. `validar-marcacao.cjs` confere pausas0/1/3s e comandos de interrupção; `validar-marcacao-web.py` confere os quatro tempos, ausência do seletor Liberar e atualização do campo. `validar-serializacao-checkpoint.py` aceita Command agregado/repartido e fixtures reordenados somente quando o código completo e as definições permanecem exatos; rejeita alteração de posição, endereço, saída ou comando não autorizado. Os checkpoints físicos anteriores não são sobrescritos.
 
 ## Edição concorrente e sucessão dos MOVEs —10/11/2026
 
 - `python validar-edicao-concorrente-web.py --workspace COPIA --porta 9999 --saida PASTA` usa dois contextos Chromium para envio parcial, conflito no mesmo campo, recarga, seleção sem salvamento implícito, indicação de foco, blackout, prisma/pisca e quatro larguras.
-- `node validar-ordem-moves.cjs COPIA 9999 RELATORIO.json` executa24 sucessões de foco/manual/marcação nos intervalos35/100/180ms. Ambos exigem cópia apenas Loopback. O teste amplo `validar-marcacao.cjs` aguarda a confirmação do reinício pelo motor e escolhe uma posição manual diferente da atual, permitindo repetir o ensaio na mesma instância.
+- `node validar-ordem-moves.cjs COPIA 9999 RELATORIO.json` testa a sucessão entre focos e controle manual nos intervalos de 35, 100 e 180 ms. Ambos os testes exigem uma cópia com Loopback como única saída.
 - A guarda original continua divergindo em quatro memórias recebidas no push710f355/merge37529de. Nenhuma foi revertida ou incorporada a um novo checkpoint físico. Conferência antes/depois desta revisão protege todos os Level existentes, fixtures e saídas contra37529de. As chamadas autorizadas são normalizadas por definição exata no manifesto da extensão, preservando a conferência do roteador original. Uma alteração extra continua sendo rejeitada.
 - Evidências em `../wiki/evidencias/2026-11-10-edicao-ordem-estado/`. Ensaios Linux/Qt6/software, sem saída física; não são validação Windows/SL1000 ou ensaio físico.
 

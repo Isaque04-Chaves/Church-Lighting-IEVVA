@@ -4,11 +4,11 @@
 
 ## No celular ou navegador
 
-O painel abre como **Operador**, com CULTO, PAR LED, OUTRAS LUZES e MOVIMENTOS. As cenas e os comandos temporários da formatura continuam disponíveis.
+O painel abre como **Operador**, com CULTO, PAR LED, OUTRAS LUZES e MOVIMENTOS.
 
 1. Toque na **engrenagem** do cabeçalho.
 2. Digite4826 e toque **Entrar**.
-3. A aba **AVANÇADO** aparece. Efeitos, posições e marcação continuam no mesmo lugar e usam as memórias do projeto.
+3. A aba **AVANÇADO** aparece. As áreas de efeitos e posições usam as memórias do projeto.
 4. Para encerrar o acesso, toque no **cadeado aberto** do cabeçalho, identificado como “Voltar ao modo Operador”. A aba avançada desaparece.
 
 Recarregar a página ou perder a conexão com a mesa encerra o acesso técnico. Cada navegador libera sua própria interface; não libera os outros celulares. Mudar de modo não apaga ou salva posições. Use Salvar no QLC+ para persistir configurações.

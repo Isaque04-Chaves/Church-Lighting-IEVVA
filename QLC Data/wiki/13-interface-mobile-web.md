@@ -47,7 +47,7 @@ São capturas reais do Chromium conectado ao motor QLC+ em uma cópia sem saída
 
 ## CULTO
 
-Escolha o tempo do fade, uma cena de culto ou formatura e ajuste o nível geral. Na vertical, o geral fica acima das cenas; na horizontal, à direita. As cenas ficam em duas colunas. Cenas e ritmos não comandam os MOVEs.
+Escolha uma cena de culto e ajuste o nível geral. O fade padrão é de 0,7 s. Na vertical, o geral fica acima das cenas; na horizontal, à direita. As cenas ficam em duas colunas. As cenas de culto comandam também o brilho dos MOVEs.
 
 | Vertical — área inicial | Horizontal — área inicial |
 | --- | --- |

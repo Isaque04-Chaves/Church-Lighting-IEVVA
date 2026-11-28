@@ -117,7 +117,6 @@ ws.onopen=async()=>{try{
  await slider(505,51);await slider(509,90);ws.send('283|XYPAD|60.5|195.25');await sleep(250);
  let baseline=await frame();
  for(const [name,id]of Object.entries(m.cues)) {await start(id);v=await frame();sameMoves(v,baseline);for(const source of Object.values(m.cue_values[name]))sceneValues(v,source);ok('CULTO '+name+': cores corretas e MOVEs preservados');}
- for(const [name,id]of Object.entries(m.formatura)){await start(id);v=await frame();sameMoves(v,baseline);ok('FORMATURA '+name+': MOVEs preservados');}
  for(const [name,id]of Object.entries(m.group_commands)){
   await start(id);v=await frame();sameMoves(v,baseline);const [group,color]=name.split(':');
   for(const fx of m.groups[group])sceneValues(v,m.palette[`${fx}:${color}`]);ok('Cor '+name);

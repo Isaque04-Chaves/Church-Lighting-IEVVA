@@ -32,7 +32,7 @@ function operatorConnected() {
 
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
-  if (!connected) { operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorObservedStage=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
+  if (!connected) { operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
   nativeSetStatus(connected);
   wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
   wsStatus.setAttribute('aria-label', wsStatus.textContent);
@@ -94,12 +94,11 @@ function operatorCompatibility(vcData) {
     [855,856,857,858,859,860,861,862,874,875,891].every((fn,i)=>widgets.get(900+i)?.functionId===fn);
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   const brightnessControls = widgets.get(2290)?.functionId===880 && (vcData.pages?.[3]?.children || []).some(w=>w.id===503 && w.type==='Slider');
-  const markingControls = Array.from({length:16},(_,i)=>2360+i).every(id=>widgets.get(id)?.rangeHigh===100) && widgets.get(2379)?.rangeLow===0 && widgets.get(2379)?.rangeHigh===120 && widgets.get(2380)?.functionId===888 && widgets.get(2381)?.functionId===889;
   const paletteControls = [2160,2161,2162,2163].every((id,i)=>widgets.get(id)?.functionId===876+i);
   const compatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
-    numericControls && manualControls && brightnessControls && paletteControls && markingControls;
-  return {compatible, brightnessControls, paletteControls, markingControls};
+    numericControls && manualControls && brightnessControls && paletteControls;
+  return {compatible, brightnessControls, paletteControls};
 }
 
 function operatorReflow(vcData) {
@@ -111,7 +110,7 @@ function operatorReflow(vcData) {
     if (safetyHost) { safetyHost.inert = true; safetyHost.replaceChildren(); }
     const notice = document.getElementById('connectionNotice');
     notice.hidden = false;
-    notice.textContent = 'Abra o projeto IEVVA atualizado no QLC+ 5.2.2. Confira o pacote completo de projeto e perfis e os arquivos web.' + (!compatibility.brightnessControls ? ' Os controles de intensidade máxima e brilho dos MOVEs não correspondem a esta interface.' : '') + (!compatibility.markingControls ? ' Faltam os controles atualizados de marcação de cena.' : '') + (!compatibility.paletteControls ? ' A paleta de cores dos MOVEs não corresponde a esta interface.' : '');
+    notice.textContent = 'Abra o projeto IEVVA atualizado no QLC+ 5.2.2. Confira o pacote completo de projeto e perfis e os arquivos web.' + (!compatibility.brightnessControls ? ' Os controles de intensidade máxima e brilho dos MOVEs não correspondem a esta interface.' : '') + (!compatibility.paletteControls ? ' A paleta de cores dos MOVEs não corresponde a esta interface.' : '');
     return;
   }
   let safetyHost = document.querySelector('.operator-safety-host');
@@ -223,18 +222,12 @@ function operatorReflow(vcData) {
         ['Cenas de posição',[900,901,902,903,904,905,906,907,910,909],'operator-scene-window operator-move-scene-buttons'],
         ['Cores dos quatro MOVEs',[2160,2161,2162,2163],'operator-move-colors'],
         ['Combinações ópticas',[2121,2123,2124,2125],'operator-move-combinations'],
-        ['Marcação de cena',[2380,2381,2382],'operator-move-actions'],
         ['Brilho dos quatro MOVEs',[503],'operator-move-brightness']
       ]) {
         const titleEl=document.createElement('h2');titleEl.textContent=title;pageEl.appendChild(titleEl);
         const grid=operatorContainer(pageEl,classes,title);
         children.filter(w=>ids.includes(w.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id)).forEach(w=>{
           const el=operatorEl(w);grid.appendChild(el);
-          if(w.id===2382){
-            el.hidden=true;const stage=document.createElement('p');stage.className='marking-stage';stage.setAttribute('role','status');grid.appendChild(stage);
-            const refresh=()=>{stage.textContent=['Parado','Indo para A','Em A · aguarde o sinal','Sinal de partida','Prepare-se para o percurso','Acompanhando A → B','Concluído · parado em B','Bloqueado · confira os tempos em Avançado → Marcação'][operatorObservedStage]||'Conferindo etapa';};refresh();
-            const timer=setInterval(()=>{if(!stage.isConnected)clearInterval(timer);else refresh();},250);
-          }
           if(w.type!=='Button'||w.id===911)return;
           el.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();if(operatorConnected()&&!vcRoot.inert)state.socket.send(`QLC+API|setFunctionStatus|${w.functionId}|1`);},true);
         });
@@ -293,9 +286,9 @@ function configureMobileNavigation() {
 }
 
 /* Seleções compartilhadas pelos monitores; ações momentâneas apenas confirmam o comando. */
-const operatorSelectionGroups = [{"name":"culto","buttons":[{"widget":9,"function":192,"label":"RECEPCAO","value":1},{"widget":12,"function":193,"label":"LOUVOR","value":2},{"widget":15,"function":194,"label":"PREGACAO","value":3},{"widget":18,"function":195,"label":"ORACAO","value":4},{"widget":21,"function":196,"label":"AVISOS","value":5},{"widget":24,"function":197,"label":"ENCERRAMENTO","value":6},{"widget":27,"function":198,"label":"LUZ BRANCA","value":7},{"widget":30,"function":199,"label":"APAGAR CULTO","value":8},{"widget":309,"function":402,"label":"FORMATURA - AZUL","value":9},{"widget":312,"function":403,"label":"FORMATURA - VERMELHO","value":10}]},{"name":"cor-par","buttons":[{"widget":58,"function":200,"label":"BRANCO","value":1},{"widget":59,"function":201,"label":"AMBAR","value":2},{"widget":60,"function":202,"label":"AZUL","value":3},{"widget":61,"function":203,"label":"ROXO","value":4},{"widget":62,"function":204,"label":"VERMELHO","value":5},{"widget":63,"function":205,"label":"VERDE","value":6},{"widget":64,"function":206,"label":"ROSA","value":7},{"widget":65,"function":207,"label":"APAGAR","value":8}]},{"name":"temperatura-cob","buttons":[{"widget":218,"function":208,"label":"QUENTE","value":1},{"widget":219,"function":209,"label":"NEUTRO","value":2},{"widget":220,"function":210,"label":"FRIO","value":3},{"widget":221,"function":211,"label":"APAGAR","value":4}]},{"name":"cor-estrobo","buttons":[{"widget":238,"function":212,"label":"BRANCO","value":1},{"widget":239,"function":213,"label":"AZUL","value":2},{"widget":240,"function":214,"label":"ROXO","value":3},{"widget":241,"function":215,"label":"APAGAR","value":4},{"widget":524,"function":808,"label":"VERMELHO","value":5},{"widget":525,"function":813,"label":"VERDE","value":6},{"widget":526,"function":818,"label":"ROSA","value":7},{"widget":527,"function":823,"label":"CIANO","value":8},{"widget":528,"function":828,"label":"TURQUESA","value":9},{"widget":529,"function":833,"label":"LAVANDA","value":10},{"widget":530,"function":838,"label":"AMARELO","value":11},{"widget":531,"function":843,"label":"AMBAR","value":12}]},{"name":"ritmo-geral","buttons":[{"widget":33,"function":335,"label":"PISCA LENTO","value":1},{"widget":34,"function":337,"label":"PISCA RAPIDO","value":2},{"widget":35,"function":346,"label":"PULSO SUAVE","value":3},{"widget":36,"function":350,"label":"ALTERNADO","value":4},{"widget":37,"function":352,"label":"DUPLO FLASH","value":5},{"widget":38,"function":376,"label":"VARREDURA","value":6},{"widget":464,"function":617,"label":"CAUDA","value":7},{"widget":512,"function":377,"label":"LUZ CONTINUA","value":8}]},{"name":"ritmo-par","buttons":[{"widget":50,"function":221,"label":"PISCA LENTO","value":1},{"widget":51,"function":223,"label":"PISCA RAPIDO","value":2},{"widget":52,"function":232,"label":"PULSO SUAVE","value":3},{"widget":53,"function":236,"label":"ALTERNADO","value":4},{"widget":54,"function":238,"label":"DUPLO FLASH","value":5},{"widget":55,"function":250,"label":"VARREDURA","value":6},{"widget":465,"function":565,"label":"CAUDA","value":7}]},{"name":"ritmo-cob","buttons":[{"widget":230,"function":254,"label":"PISCA LENTO","value":1},{"widget":231,"function":256,"label":"PISCA RAPIDO","value":2},{"widget":232,"function":265,"label":"PULSO SUAVE","value":3},{"widget":233,"function":269,"label":"ALTERNADO","value":4},{"widget":234,"function":271,"label":"DUPLO FLASH","value":5},{"widget":235,"function":277,"label":"VARREDURA","value":6},{"widget":466,"function":571,"label":"CAUDA","value":7},{"widget":513,"function":377,"label":"LUZ CONTINUA","value":8}]},{"name":"ritmo-estrobo","buttons":[{"widget":250,"function":281,"label":"PISCA LENTO","value":1},{"widget":251,"function":283,"label":"PISCA RAPIDO","value":2},{"widget":252,"function":292,"label":"PULSO SUAVE","value":3},{"widget":253,"function":296,"label":"ALTERNADO","value":4},{"widget":254,"function":298,"label":"DUPLO FLASH","value":5},{"widget":255,"function":304,"label":"VARREDURA","value":6},{"widget":467,"function":577,"label":"CAUDA","value":7},{"widget":514,"function":377,"label":"LUZ CONTINUA","value":8}]},{"name":"borda-par","buttons":[{"widget":477,"function":627,"label":"BORDA OFF","value":1},{"widget":478,"function":628,"label":"BORDA 1","value":2},{"widget":479,"function":629,"label":"BORDA 2","value":3},{"widget":480,"function":630,"label":"BORDA 3","value":4},{"widget":481,"function":631,"label":"BORDA 4","value":5},{"widget":482,"function":632,"label":"BORDA 5","value":6}]}];
+const operatorSelectionGroups = [{"name":"culto","buttons":[{"widget":9,"function":192,"label":"RECEPCAO","value":1},{"widget":12,"function":193,"label":"LOUVOR","value":2},{"widget":15,"function":194,"label":"PREGACAO","value":3},{"widget":18,"function":195,"label":"ORACAO","value":4},{"widget":21,"function":196,"label":"AVISOS","value":5},{"widget":24,"function":197,"label":"ENCERRAMENTO","value":6},{"widget":27,"function":198,"label":"LUZ BRANCA","value":7},{"widget":30,"function":199,"label":"APAGAR CULTO","value":8}]},{"name":"cor-par","buttons":[{"widget":58,"function":200,"label":"BRANCO","value":1},{"widget":59,"function":201,"label":"AMBAR","value":2},{"widget":60,"function":202,"label":"AZUL","value":3},{"widget":61,"function":203,"label":"ROXO","value":4},{"widget":62,"function":204,"label":"VERMELHO","value":5},{"widget":63,"function":205,"label":"VERDE","value":6},{"widget":64,"function":206,"label":"ROSA","value":7},{"widget":65,"function":207,"label":"APAGAR","value":8}]},{"name":"temperatura-cob","buttons":[{"widget":218,"function":208,"label":"QUENTE","value":1},{"widget":219,"function":209,"label":"NEUTRO","value":2},{"widget":220,"function":210,"label":"FRIO","value":3},{"widget":221,"function":211,"label":"APAGAR","value":4}]},{"name":"cor-estrobo","buttons":[{"widget":238,"function":212,"label":"BRANCO","value":1},{"widget":239,"function":213,"label":"AZUL","value":2},{"widget":240,"function":214,"label":"ROXO","value":3},{"widget":241,"function":215,"label":"APAGAR","value":4},{"widget":524,"function":808,"label":"VERMELHO","value":5},{"widget":525,"function":813,"label":"VERDE","value":6},{"widget":526,"function":818,"label":"ROSA","value":7},{"widget":527,"function":823,"label":"CIANO","value":8},{"widget":528,"function":828,"label":"TURQUESA","value":9},{"widget":529,"function":833,"label":"LAVANDA","value":10},{"widget":530,"function":838,"label":"AMARELO","value":11},{"widget":531,"function":843,"label":"AMBAR","value":12}]},{"name":"ritmo-geral","buttons":[{"widget":33,"function":335,"label":"PISCA LENTO","value":1},{"widget":34,"function":337,"label":"PISCA RAPIDO","value":2},{"widget":35,"function":346,"label":"PULSO SUAVE","value":3},{"widget":36,"function":350,"label":"ALTERNADO","value":4},{"widget":37,"function":352,"label":"DUPLO FLASH","value":5},{"widget":38,"function":376,"label":"VARREDURA","value":6},{"widget":464,"function":617,"label":"CAUDA","value":7},{"widget":512,"function":377,"label":"LUZ CONTINUA","value":8}]},{"name":"ritmo-par","buttons":[{"widget":50,"function":221,"label":"PISCA LENTO","value":1},{"widget":51,"function":223,"label":"PISCA RAPIDO","value":2},{"widget":52,"function":232,"label":"PULSO SUAVE","value":3},{"widget":53,"function":236,"label":"ALTERNADO","value":4},{"widget":54,"function":238,"label":"DUPLO FLASH","value":5},{"widget":55,"function":250,"label":"VARREDURA","value":6},{"widget":465,"function":565,"label":"CAUDA","value":7}]},{"name":"ritmo-cob","buttons":[{"widget":230,"function":254,"label":"PISCA LENTO","value":1},{"widget":231,"function":256,"label":"PISCA RAPIDO","value":2},{"widget":232,"function":265,"label":"PULSO SUAVE","value":3},{"widget":233,"function":269,"label":"ALTERNADO","value":4},{"widget":234,"function":271,"label":"DUPLO FLASH","value":5},{"widget":235,"function":277,"label":"VARREDURA","value":6},{"widget":466,"function":571,"label":"CAUDA","value":7},{"widget":513,"function":377,"label":"LUZ CONTINUA","value":8}]},{"name":"ritmo-estrobo","buttons":[{"widget":250,"function":281,"label":"PISCA LENTO","value":1},{"widget":251,"function":283,"label":"PISCA RAPIDO","value":2},{"widget":252,"function":292,"label":"PULSO SUAVE","value":3},{"widget":253,"function":296,"label":"ALTERNADO","value":4},{"widget":254,"function":298,"label":"DUPLO FLASH","value":5},{"widget":255,"function":304,"label":"VARREDURA","value":6},{"widget":467,"function":577,"label":"CAUDA","value":7},{"widget":514,"function":377,"label":"LUZ CONTINUA","value":8}]},{"name":"borda-par","buttons":[{"widget":477,"function":627,"label":"BORDA OFF","value":1},{"widget":478,"function":628,"label":"BORDA 1","value":2},{"widget":479,"function":629,"label":"BORDA 2","value":3},{"widget":480,"function":630,"label":"BORDA 3","value":4},{"widget":481,"function":631,"label":"BORDA 4","value":5},{"widget":482,"function":632,"label":"BORDA 5","value":6}]}];
 const operatorGroupByWidget=new Map(operatorSelectionGroups.flatMap((g,index)=>g.buttons.map(b=>[b.widget,{group:index,value:b.value}])));
-let operatorOutputAt=0,operatorObservedFocus=null,operatorObservedStage=null;
+let operatorOutputAt=0,operatorObservedFocus=null;
 const operatorMoveState=new Map(),operatorSelectedGroups=new Map(),operatorPulseUntil=new Map();
 function operatorStatusMessage(message){
  const parts=String(message).split('|'),id=Number(parts[0]);
@@ -304,7 +297,7 @@ function operatorStatusMessage(message){
  if(id>=2400&&id<=2429){
   const channel=(id-2400)%6,range=[12,7,5,16,4,101][channel],value=Math.round(Number(parts[2])*range/255);
   operatorOutputAt=Date.now();operatorMoveState.set(channel,value);
-  if(channel===0)operatorObservedFocus=value;if(channel===1)operatorObservedStage=value;
+  if(channel===0)operatorObservedFocus=value;
  }
  if(id>=2500&&id<=2544){operatorOutputAt=Date.now();operatorSelectedGroups.set((id-2500)%9,Math.round(Number(parts[2])*16/255));}
 }
@@ -323,7 +316,6 @@ function operatorRenderFeedback(){
    const expected={2121:[2],2123:[3],2124:[4],2125:[6,7]};selected=fresh&&expected[id].includes(operatorMoveState.get(3));
   }else if(id===258||id===259){const level=operatorMoveState.get(5);selected=fresh&&(id===259?level===0:level>0&&level<=100);}
   else if(id===522)selected=fresh&&!syncActive;
-  else if(id===2380)selected=fresh&&operatorObservedStage>=1&&operatorObservedStage<=5;
   else if(id===911||[517,518,519].includes(id)||Number(w.data.actionType)===2)selected=native;
   else selected=native||(operatorPulseUntil.get(fn)||0)>Date.now();
   w.el.classList.toggle('operator-selected',selected);

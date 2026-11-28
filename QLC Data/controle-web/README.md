@@ -1,10 +1,10 @@
 ## Revisão vigente —16/11/2026
 
-Atualização de 24/11/2026. Os controles de pisca e estrobo manual dos MOVEs foram retirados do painel web e do desktop. A marcação de cena mantém seu sinal breve.
+Atualização de 24/11/2026. Os controles de pisca e estrobo manual dos MOVEs foram retirados do painel web e do desktop.
 
 Instale os cinco arquivos web com o instalador e atualize o QXW do pacote. Cache20261115-movimentos. As seções datadas abaixo registram versões anteriores.
 
-- Fade padrão fixo0,7s; retirados Rápido/Padrão/Lento. Marcação A/B mantém seus tempos próprios e ritmos conservam os passos de pisca.
+- Fade padrão fixo0,7s; retirados Rápido/Padrão/Lento. Os ritmos conservam os tempos de cada passo.
 - Centralizar no topo das duas páginas; onze memórias, incluindo Corredor Central, com oito campos adicionais em Editar Posições. A nova memória começa como cópia de Centralizar, aguardando calibração física; as80 anteriores e A/B permanecem exatas da main2a168a4.
 - Movimento Aleatório inclui **todas**, inclusive Corredor Central. Transição0,438s; pausa0,625s após a chegada; sem repetição imediata. Clicar novamente ou assumir outro controle de movimento cancela.
 - Uniforme ativo na abertura e em Padrão; MOVEs iniciam apagados.
@@ -127,7 +127,7 @@ A porta e o IP pertencem ao computador da mesa. Quando necessário, permita a po
 - **Sincronismo:** 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam primeiro; qualquer pad participante comanda. Apenas Pan é espelhado; Tilt permanece igual. INDEPENDENTES libera.
 - **Posição:** digite Pan/Tilt de 0 a 100% e toque APLICAR POSIÇÃO. Os limites já gravados no projeto continuam ativos; Pan usa escala relativa invertida: 0%=DMX210, 50%=DMX170, 100%=DMX130; Tilt usa toda a faixa: 0%=17, 50%=72, 100%=127. O editor das cenas usa as mesmas escalas.
 - **Focos:** AJUSTES DOS MOVEs tem EFEITOS, EDITAR POSIÇÕES e CENAS. Em EDITAR POSIÇÕES, escolha um dos oito focos e digite os valores individuais dos quatro MOVEs; ATUALIZAR POSIÇÕES envia os valores ao projeto aberto sem movimentar. Em CENAS, chame o foco para testar. Use **Salvar no QLC+ (Ctrl+S)** para manter após fechar; a página não salva o arquivo por conta própria.
-- **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas de CULTO e FORMATURA acendem os MOVEs. APAGAR CULTO apaga também os quatro feixes.
+- **Ritmos:** no celular, toque em Ritmos para expandir. Use somente após liberação no local. As cenas de CULTO acendem os MOVEs. APAGAR CULTO apaga também os quatro feixes.
 - **PADRÃO** em MOVIMENTOS, **PARAR EFEITOS** nas outras abas e **BLACKOUT** permanecem no topo ao rolar. GERAL e BLACKOUT continuam globais; BLACKOUT não para motores nem emissão de fumaça. Para encerrar, use APAGAR CULTO e APAGAR MOVES.
 
 Os oito focos mantêm as posições físicas calibradas; os valores do editor foram convertidos à escala relativa. Os percentuais são ajustes do software, não uma recomendação de intensidade para o culto.
@@ -178,20 +178,18 @@ Guias mantêm palavras inteiras. Até1400px, navegação usa a primeira linha co
 
 A interface utiliza escala visual80%, preservando a largura disponível, as palavras inteiras das guias e o alinhamento das linhas. Atualize operadores.css e operadores.html juntos (CSS20261105-escala80). A redução também abrange fontes, barras, ícones e espaçamentos. [Verificações e capturas](../wiki/evidencias/2026-11-05-escala80/README.md).
 
-[Marcação de cena — posições A/B, sinal de partida e acompanhamento do formando](../wiki/marcacao-cena.md). Configure em Avançado → Marcação, valide no local e salve no QLC+.
 
 [Operador, acesso técnico com PIN e modo kiosk no Windows](../wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
 
-**Marcação:** o controle Liberar foi substituído por **Tempo de espera após pisca (s)**, de0a120, padrão2. Atualize os arquivos web com o instalador para usar esse campo com o QXW atual; posições A/B e tempos1s/20s/0,1s estão preservados.
 
 **Navegação com vários acessos (10/11/2026):** cada navegador escolhe sua própria aba, sem mudar a aba do desktop ou de outro celular. Luzes, valores e comandos continuam compartilhados. A atualização reduz reconstruções da interface nativa observadas com crescimento de memória no ensaio Linux; o fechamento relatado no Windows ainda não foi reproduzido. Reinstale os cinco arquivos, reinicie o QLC+ fora da operação e recarregue os navegadores. [Diagnóstico e coleta do erro no Windows](../wiki/estabilidade-qlc.md).
 
 ## Edição em mais de uma tela e resumo de operação
 
-Os editores de POSIÇÕES e MARCAÇÃO enviam somente campos efetivamente alterados. Se o mesmo campo recebeu outro valor da mesa enquanto você editava, o envio é bloqueado: use **DESCARTAR E RECARREGAR**, confira o valor atual e edite novamente. Trocar cena ou A/B com alterações pendentes é bloqueado; não há mais salvamento implícito ao trocar a seleção. Durante confirmação do envio, os campos enviados ficam temporariamente bloqueados. Depois da confirmação, use **Salvar no QLC+** para gravar no arquivo.
+O editor de POSIÇÕES envia somente campos efetivamente alterados. Se o mesmo campo recebeu outro valor da mesa enquanto você editava, o envio é bloqueado: use **DESCARTAR E RECARREGAR**, confira o valor atual e edite novamente. Trocar cena ou A/B com alterações pendentes é bloqueado; não há mais salvamento implícito ao trocar a seleção. Durante confirmação do envio, os campos enviados ficam temporariamente bloqueados. Depois da confirmação, use **Salvar no QLC+** para gravar no arquivo.
 
 O protocolo do QLC+ não oferece uma transação de gravação entre clientes. A proteção compara os valores já recebidos e evita sobrescritas por formulário desatualizado; duas gravações exatamente simultâneas ainda podem prevalecer pela ordem de chegada à mesa.
 
-O painel de resumo foi removido a pedido do operador para liberar espaço. O foco selecionado mantém o contorno e a marca ✓ no próprio botão; a etapa da marcação continua na sua área. O feedback usa eventos internos, sem consulta periódica ao Monitor DMX.
+O painel de resumo foi removido a pedido do operador para liberar espaço. O foco selecionado mantém o contorno e a marca ✓ no próprio botão. O feedback usa eventos internos, sem consulta periódica ao Monitor DMX.
 
-Reinstale os cinco arquivos web e recarregue todos os dispositivos. Esta revisão acompanha as chamadas de foco/manual/marcação atualizadas no QXW; instale também o pacote de operação vigente.
+Reinstale os cinco arquivos web e recarregue todos os dispositivos. Esta revisão acompanha as chamadas de foco e controle manual atualizadas no QXW; instale também o pacote de operação vigente.

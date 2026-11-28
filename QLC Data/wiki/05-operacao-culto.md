@@ -9,7 +9,6 @@
 | Controle na imagem | O que fazer |
 | --- | --- |
 | Botões RECEPCAO, LOUVOR, PREGACAO, ORACAO, AVISOS, ENCERRAMENTO e LUZ BRANCA | Escolha a cena combinada para o momento. Os quatro MOVEs acendem a 100% |
-| FORMATURA - AZUL e FORMATURA - VERMELHO | Aplique a cor aos PARs e estrobos e acenda os quatro MOVEs |
 | Barra NIVEL no quadro GERAL, à direita | Ajuste o brilho de todas as luzes aos poucos |
 | APAGAR CULTO | Apague PARs, COBs, estrobos e os quatro MOVEs |
 | BLACKOUT, no alto à direita | Suspenda a luz temporariamente; ela pode voltar ao liberar |

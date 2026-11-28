@@ -2,7 +2,7 @@
 
 [Guia dos operadores](../README.md)
 
-![Captura anterior da aba MOVIMENTOS](imagens/console/movimentos.png)
+![Aba MOVIMENTOS](imagens/console/movimentos.png)
 
 Use **ACENDER MOVES / APAGAR MOVES** nesta aba, com fade fixo de **0,7s**; ajuste o brilho conjunto em **BRILHO / 4 MOVEs**, nesta aba; brilhos individuais ficam em **MOVIMENTO AVANÇADO**. Em MOVIMENTOS, escolha **Ministro, Igreja, Músicos, Púlpito, Laterais Cruzadas, Laterais, Teto, Frente do Altar, Centralizar os Quatro Fundo da Igreja ou Corredor Central**.
 
@@ -10,7 +10,7 @@ As dez opções são cenas de posição editáveis, validadas fisicamente pelo o
 
 Configure cada destino em **MOVIMENTO AVANÇADO → POSICOES** (na web, **EDITAR POSIÇÕES**), chame-o em MOVIMENTOS para testar e salve no QLC+ (Ctrl+S). Editar os valores não move os aparelhos. Chamar uma cena altera somente posição, preservando brilho e efeitos. As capturas antigas podem mostrar somente oito focos ou os botões GOBO FIXO/GOBO EM GIRO, retirados da interface em09/11/2026.
 
-**Os controles de pisca e estrobo manual dos MOVEs estão temporariamente fora do painel.** Use **PADRÃO** para retornar à luz contínua e à combinação Uniforme. A marcação de cena ainda usa um breve apagamento como sinal.
+**Os controles de pisca e estrobo manual dos MOVEs estão temporariamente fora do painel.** Use **PADRÃO** para retornar à luz contínua e à combinação Uniforme.
 
 ## Cores independentes
 
@@ -31,7 +31,6 @@ Os canais com barras em **MOVIMENTO AVANÇADO → EFEITOS** estão marcados **MA
 
 **Padrão:** volta ao estrobo desligado/luz contínua e zera gobos, prisma e automático/som (CH7/9/10/13), com Uniforme em CH12=64, preservando a roda de cores. Preserva as posições, o brilho, o foco e a velocidade de movimento; não aciona reset do aparelho.
 
-[Marcação de cena — posições A/B, sinal de partida e acompanhamento do formando](marcacao-cena.md). Configure em Avançado → Marcação, valide no local e salve no QLC+.
 
 ## Corredor Central e Movimento Aleatório
 
@@ -39,6 +38,6 @@ CENTRALIZAR OS QUATRO está no topo, junto de acender/apagar e MOVIMENTO ALEATOR
 
 CORREDOR CENTRAL é a11ª memória, com Pan/Tilt individual dos quatro MOVEs em POSICOES. Inicialmente copia Centralizar os Quatro; ainda precisa ser calibrada na igreja. Editar não movimenta; chamar testa; Ctrl+S salva no QXW. As posições recebidas na main2a168a4 foram preservadas, sem alegar nova validação física.
 
-MOVIMENTO ALEATORIO usa **todas as onze posições**, inclusive Corredor Central. A transição do aleatório é suave em0,438s e a pausa é de0,625s após a chegada. Não repete o destino imediatamente. Clicar novamente para; chamar uma posição ou assumir movimento manual/sincronismo/marcação cancela o aleatório. PARAR EFEITOS também cancela. Não acende os feixes nem muda a cor: acenda antes se desejar vê-los.
+MOVIMENTO ALEATORIO usa **todas as onze posições**, inclusive Corredor Central. A transição do aleatório é suave em0,438s e a pausa é de0,625s após a chegada. Não repete o destino imediatamente. Clicar novamente para; chamar uma posição ou assumir movimento manual ou sincronismo cancela o aleatório. PARAR EFEITOS também cancela. Não acende os feixes nem muda a cor: acenda antes se desejar vê-los.
 
 **Inicialização:** Uniforme CH12=64 e dimmer CH6=0. Padrão volta a Uniforme, mantendo cor, foco, posição e brilho.

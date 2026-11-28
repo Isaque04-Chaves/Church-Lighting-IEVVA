@@ -14,7 +14,7 @@ Escolha a cena (fade padrão fixo de 0,7 s) e ajuste o brilho, acompanhe o culto
 
 **Ordem das abas:** CULTO → PAR LED → OUTRAS LUZES → MOVIMENTOS → MOVIMENTO AVANÇADO.
 
-**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,7s; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Onze focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. As cenas de CULTO e FORMATURA acendem os quatro MOVEs a 100%. APAGAR CULTO apaga também os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
+**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,7s; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Onze focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. As cenas de CULTO acendem os quatro MOVEs a 100%. APAGAR CULTO apaga também os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
 
 [Baixar o pacote completo — projeto e oito perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
 
@@ -24,7 +24,6 @@ Escolha a cena (fade padrão fixo de 0,7 s) e ajuste o brilho, acompanhe o culto
 - [Consulta rápida da mesa — uma folha A4](wiki/impressao/consulta-rapida-ievva.pdf).
 - [Guia ilustrado no navegador](wiki/impressao/manual-voluntarios-ievva.html).
 
-[Operar as duas cenas da formatura — azul e vermelho](wiki/formatura.md).
 
 ## Ler por tela
 
@@ -65,12 +64,10 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 
 [Calibração atual dos dez focos — checkpoint e tabela](calibracao/2026-11-04-bcb3326/README.md). Referências anteriores preservadas.
 
-**Intensidade máxima:** em CULTO, INTENSIDADE/TODOS100% eleva as barras de brilho, inclusive das outras abas. Libera BLACKOUT e para ritmos de intensidade; preserva cores e posições. Cores apagadas continuam apagadas. Não altera fumaça nem ajustes de efeito. BRILHO/4MOVEs fica em MOVIMENTOS. Cenas de culto/formatura usam COBs neutros; QUENTE/FRIO manuais continuam disponíveis.
+**Intensidade máxima:** em CULTO, INTENSIDADE/TODOS100% eleva as barras de brilho, inclusive das outras abas. Libera BLACKOUT e para ritmos de intensidade; preserva cores e posições. Cores apagadas continuam apagadas. Não altera fumaça nem ajustes de efeito. BRILHO/4MOVEs fica em MOVIMENTOS. Cenas de culto usam COBs neutros; QUENTE/FRIO manuais continuam disponíveis.
 
-[Marcação de cena — posições A/B, sinal de partida e acompanhamento do formando](wiki/marcacao-cena.md). Configure em Avançado → Marcação, valide no local e salve no QLC+.
 
 [Operador, acesso técnico com PIN e modo kiosk no Windows](wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
 
-[Primeira validação física da marcação A/B — referência730cf65](calibracao/2026-11-09-marcacao-730cf65/README.md). Confirmada pelo operador em09/11/2026; chegada1s, percurso20s e sinal0,1s preservados. O controle atual Tempo de espera após pisca substitui a antiga liberação e começa em2s.
 
 [Orientação dos MOVEs na vista3D — referência física e limites da simulação](wiki/simulacao-3d-moves.md).

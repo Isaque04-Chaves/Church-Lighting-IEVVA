@@ -388,18 +388,8 @@
    <Manufacturer>IEVV - perfil local</Manufacturer>
    <Model>SINCRONIA INTENSIDADES IEVVA</Model>
    <Mode>12 canais internos</Mode>
-   <ID>40</ID>
-   <Name>INTERNO - MARCACAO A</Name>
-   <Universe>2</Universe>
-   <Address>176</Address>
-   <Channels>12</Channels>
-  </Fixture>
-  <Fixture>
-   <Manufacturer>IEVV - perfil local</Manufacturer>
-   <Model>SINCRONIA INTENSIDADES IEVVA</Model>
-   <Mode>12 canais internos</Mode>
    <ID>41</ID>
-   <Name>INTERNO - MARCACAO B E TEMPOS</Name>
+   <Name>INTERNO - PEDIDOS DE POSICAO</Name>
    <Universe>2</Universe>
    <Address>188</Address>
    <Channels>12</Channels>
@@ -1340,18 +1330,6 @@
    <Command>Engine.startFunction%28117%29%3B</Command>
    <Command>Engine.startFunction%28119%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%280%29%3B</Command>
    <Command>Engine.stopFunction%28404%29%3B</Command>
    <Command>Engine.stopFunction%281%29%3B</Command>
@@ -1699,18 +1677,6 @@
    <Command>Engine.startFunction%28116%29%3B</Command>
    <Command>Engine.startFunction%28118%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%280%29%3B</Command>
    <Command>Engine.stopFunction%28404%29%3B</Command>
    <Command>Engine.stopFunction%281%29%3B</Command>
@@ -2058,18 +2024,6 @@
    <Command>Engine.startFunction%28117%29%3B</Command>
    <Command>Engine.startFunction%28119%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%280%29%3B</Command>
    <Command>Engine.stopFunction%28404%29%3B</Command>
    <Command>Engine.stopFunction%281%29%3B</Command>
@@ -2417,18 +2371,6 @@
    <Command>Engine.startFunction%28117%29%3B</Command>
    <Command>Engine.startFunction%28119%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%280%29%3B</Command>
    <Command>Engine.stopFunction%28404%29%3B</Command>
    <Command>Engine.stopFunction%281%29%3B</Command>
@@ -2776,18 +2718,6 @@
    <Command>Engine.startFunction%28117%29%3B</Command>
    <Command>Engine.startFunction%28119%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%280%29%3B</Command>
    <Command>Engine.stopFunction%28404%29%3B</Command>
    <Command>Engine.stopFunction%281%29%3B</Command>
@@ -3135,18 +3065,6 @@
    <Command>Engine.startFunction%28117%29%3B</Command>
    <Command>Engine.startFunction%28119%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%280%29%3B</Command>
    <Command>Engine.stopFunction%28404%29%3B</Command>
    <Command>Engine.stopFunction%281%29%3B</Command>
@@ -3494,18 +3412,6 @@
    <Command>Engine.startFunction%28116%29%3B</Command>
    <Command>Engine.startFunction%28118%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%281%29%3B</Command>
    <Command>Engine.stopFunction%28405%29%3B</Command>
    <Command>Engine.stopFunction%282%29%3B</Command>
@@ -3994,18 +3900,6 @@
    <Command>Engine.startFunction%28117%29%3B</Command>
    <Command>Engine.startFunction%28119%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%280%29%3B</Command>
    <Command>Engine.stopFunction%28404%29%3B</Command>
    <Command>Engine.stopFunction%281%29%3B</Command>
@@ -6208,14 +6102,6 @@
    <Command>Engine.startFunction%2888%29%3B</Command>
    <Command>Engine.startFunction%2892%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%2881%29%3B</Command>
    <Command>Engine.stopFunction%2882%29%3B</Command>
    <Command>Engine.stopFunction%2883%29%3B</Command>
@@ -6299,14 +6185,6 @@
    <Command>Engine.startFunction%2889%29%3B</Command>
    <Command>Engine.startFunction%2893%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%2880%29%3B</Command>
    <Command>Engine.stopFunction%2882%29%3B</Command>
    <Command>Engine.stopFunction%2883%29%3B</Command>
@@ -6390,14 +6268,6 @@
    <Command>Engine.startFunction%2890%29%3B</Command>
    <Command>Engine.startFunction%2894%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%2880%29%3B</Command>
    <Command>Engine.stopFunction%2881%29%3B</Command>
    <Command>Engine.stopFunction%2883%29%3B</Command>
@@ -6481,14 +6351,6 @@
    <Command>Engine.startFunction%2891%29%3B</Command>
    <Command>Engine.startFunction%2895%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
    <Command>Engine.stopFunction%2880%29%3B</Command>
    <Command>Engine.stopFunction%2881%29%3B</Command>
    <Command>Engine.stopFunction%2882%29%3B</Command>
@@ -6572,10 +6434,6 @@
    <Command>Engine.startFunction%28104%29%3B</Command>
    <Command>Engine.startFunction%28108%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
    <Command>Engine.stopFunction%2897%29%3B</Command>
    <Command>Engine.stopFunction%2898%29%3B</Command>
    <Command>Engine.stopFunction%2899%29%3B</Command>
@@ -6675,10 +6533,6 @@
    <Command>Engine.startFunction%28105%29%3B</Command>
    <Command>Engine.startFunction%28109%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
    <Command>Engine.stopFunction%2896%29%3B</Command>
    <Command>Engine.stopFunction%2898%29%3B</Command>
    <Command>Engine.stopFunction%2899%29%3B</Command>
@@ -6778,10 +6632,6 @@
    <Command>Engine.startFunction%28106%29%3B</Command>
    <Command>Engine.startFunction%28110%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
    <Command>Engine.stopFunction%2896%29%3B</Command>
    <Command>Engine.stopFunction%2897%29%3B</Command>
    <Command>Engine.stopFunction%2899%29%3B</Command>
@@ -6881,10 +6731,6 @@
    <Command>Engine.startFunction%28107%29%3B</Command>
    <Command>Engine.startFunction%28111%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
    <Command>Engine.stopFunction%2896%29%3B</Command>
    <Command>Engine.stopFunction%2897%29%3B</Command>
    <Command>Engine.stopFunction%2898%29%3B</Command>
@@ -16525,838 +16371,6 @@
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
   </Function>
-  <Function ID="390" Type="Scene" Name="FORMATURA / AZUL / APARELHO 12" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="12">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
-  </Function>
-  <Function ID="391" Type="Scene" Name="FORMATURA / AZUL / APARELHO 13" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="13">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
-  </Function>
-  <Function ID="392" Type="Scene" Name="FORMATURA / AZUL / APARELHO 14" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="14">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
-  </Function>
-  <Function ID="393" Type="Scene" Name="FORMATURA / AZUL / APARELHO 15" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="15">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
-  </Function>
-  <Function ID="394" Type="Scene" Name="FORMATURA / VERMELHO / APARELHO 12" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="12">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
-  </Function>
-  <Function ID="395" Type="Scene" Name="FORMATURA / VERMELHO / APARELHO 13" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="13">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
-  </Function>
-  <Function ID="396" Type="Scene" Name="FORMATURA / VERMELHO / APARELHO 14" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="14">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
-  </Function>
-  <Function ID="397" Type="Scene" Name="FORMATURA / VERMELHO / APARELHO 15" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="15">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
-  </Function>
-  <Function ID="398" Type="Scene" Name="FORMATURA / VERMELHO / APARELHO 16" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="16">1,255,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-  </Function>
-  <Function ID="399" Type="Scene" Name="FORMATURA / VERMELHO / APARELHO 17" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="17">1,255,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-  </Function>
-  <Function ID="400" Type="Scene" Name="FORMATURA / VERMELHO / APARELHO 18" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="18">1,255,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-  </Function>
-  <Function ID="401" Type="Scene" Name="FORMATURA / VERMELHO / APARELHO 19" Path="Cores/Formatura">
-   <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="19">1,255,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
-  </Function>
-  <Function ID="402" Type="Script" Name="FORMATURA - AZUL" Path="Formatura" Version="2">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <Direction>Forward</Direction>
-   <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C0%2C9%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.stopFunction%28843%29%3B</Command>
-   <Command>Engine.stopFunction%28838%29%3B</Command>
-   <Command>Engine.stopFunction%28833%29%3B</Command>
-   <Command>Engine.stopFunction%28828%29%3B</Command>
-   <Command>Engine.stopFunction%28823%29%3B</Command>
-   <Command>Engine.stopFunction%28818%29%3B</Command>
-   <Command>Engine.stopFunction%28813%29%3B</Command>
-   <Command>Engine.stopFunction%28808%29%3B</Command>
-   <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.startFunction%28216%29%3B</Command>
-   <Command>Engine.startFunction%28377%29%3B</Command>
-   <Command>Engine.startFunction%282%29%3B</Command>
-   <Command>Engine.startFunction%28406%29%3B</Command>
-   <Command>Engine.startFunction%2810%29%3B</Command>
-   <Command>Engine.startFunction%28418%29%3B</Command>
-   <Command>Engine.startFunction%2818%29%3B</Command>
-   <Command>Engine.startFunction%28430%29%3B</Command>
-   <Command>Engine.startFunction%2826%29%3B</Command>
-   <Command>Engine.startFunction%28442%29%3B</Command>
-   <Command>Engine.startFunction%2834%29%3B</Command>
-   <Command>Engine.startFunction%28454%29%3B</Command>
-   <Command>Engine.startFunction%2842%29%3B</Command>
-   <Command>Engine.startFunction%28466%29%3B</Command>
-   <Command>Engine.startFunction%2850%29%3B</Command>
-   <Command>Engine.startFunction%2858%29%3B</Command>
-   <Command>Engine.startFunction%2866%29%3B</Command>
-   <Command>Engine.startFunction%2874%29%3B</Command>
-   <Command>Engine.startFunction%28390%29%3B</Command>
-   <Command>Engine.startFunction%28391%29%3B</Command>
-   <Command>Engine.startFunction%28392%29%3B</Command>
-   <Command>Engine.startFunction%28393%29%3B</Command>
-   <Command>Engine.startFunction%2897%29%3B</Command>
-   <Command>Engine.startFunction%28101%29%3B</Command>
-   <Command>Engine.startFunction%28105%29%3B</Command>
-   <Command>Engine.startFunction%28109%29%3B</Command>
-   <Command>Engine.startFunction%28113%29%3B</Command>
-   <Command>Engine.startFunction%28115%29%3B</Command>
-   <Command>Engine.startFunction%28117%29%3B</Command>
-   <Command>Engine.startFunction%28119%29%3B</Command>
-   <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%280%29%3B</Command>
-   <Command>Engine.stopFunction%28404%29%3B</Command>
-   <Command>Engine.stopFunction%281%29%3B</Command>
-   <Command>Engine.stopFunction%28405%29%3B</Command>
-   <Command>Engine.stopFunction%283%29%3B</Command>
-   <Command>Engine.stopFunction%28407%29%3B</Command>
-   <Command>Engine.stopFunction%284%29%3B</Command>
-   <Command>Engine.stopFunction%28408%29%3B</Command>
-   <Command>Engine.stopFunction%285%29%3B</Command>
-   <Command>Engine.stopFunction%28409%29%3B</Command>
-   <Command>Engine.stopFunction%286%29%3B</Command>
-   <Command>Engine.stopFunction%28410%29%3B</Command>
-   <Command>Engine.stopFunction%287%29%3B</Command>
-   <Command>Engine.stopFunction%28411%29%3B</Command>
-   <Command>Engine.stopFunction%288%29%3B</Command>
-   <Command>Engine.stopFunction%28416%29%3B</Command>
-   <Command>Engine.stopFunction%289%29%3B</Command>
-   <Command>Engine.stopFunction%28417%29%3B</Command>
-   <Command>Engine.stopFunction%2811%29%3B</Command>
-   <Command>Engine.stopFunction%28419%29%3B</Command>
-   <Command>Engine.stopFunction%2812%29%3B</Command>
-   <Command>Engine.stopFunction%28420%29%3B</Command>
-   <Command>Engine.stopFunction%2813%29%3B</Command>
-   <Command>Engine.stopFunction%28421%29%3B</Command>
-   <Command>Engine.stopFunction%2814%29%3B</Command>
-   <Command>Engine.stopFunction%28422%29%3B</Command>
-   <Command>Engine.stopFunction%2815%29%3B</Command>
-   <Command>Engine.stopFunction%28423%29%3B</Command>
-   <Command>Engine.stopFunction%2816%29%3B</Command>
-   <Command>Engine.stopFunction%28428%29%3B</Command>
-   <Command>Engine.stopFunction%2817%29%3B</Command>
-   <Command>Engine.stopFunction%28429%29%3B</Command>
-   <Command>Engine.stopFunction%2819%29%3B</Command>
-   <Command>Engine.stopFunction%28431%29%3B</Command>
-   <Command>Engine.stopFunction%2820%29%3B</Command>
-   <Command>Engine.stopFunction%28432%29%3B</Command>
-   <Command>Engine.stopFunction%2821%29%3B</Command>
-   <Command>Engine.stopFunction%28433%29%3B</Command>
-   <Command>Engine.stopFunction%2822%29%3B</Command>
-   <Command>Engine.stopFunction%28434%29%3B</Command>
-   <Command>Engine.stopFunction%2823%29%3B</Command>
-   <Command>Engine.stopFunction%28435%29%3B</Command>
-   <Command>Engine.stopFunction%2824%29%3B</Command>
-   <Command>Engine.stopFunction%28440%29%3B</Command>
-   <Command>Engine.stopFunction%2825%29%3B</Command>
-   <Command>Engine.stopFunction%28441%29%3B</Command>
-   <Command>Engine.stopFunction%2827%29%3B</Command>
-   <Command>Engine.stopFunction%28443%29%3B</Command>
-   <Command>Engine.stopFunction%2828%29%3B</Command>
-   <Command>Engine.stopFunction%28444%29%3B</Command>
-   <Command>Engine.stopFunction%2829%29%3B</Command>
-   <Command>Engine.stopFunction%28445%29%3B</Command>
-   <Command>Engine.stopFunction%2830%29%3B</Command>
-   <Command>Engine.stopFunction%28446%29%3B</Command>
-   <Command>Engine.stopFunction%2831%29%3B</Command>
-   <Command>Engine.stopFunction%28447%29%3B</Command>
-   <Command>Engine.stopFunction%2832%29%3B</Command>
-   <Command>Engine.stopFunction%28452%29%3B</Command>
-   <Command>Engine.stopFunction%2833%29%3B</Command>
-   <Command>Engine.stopFunction%28453%29%3B</Command>
-   <Command>Engine.stopFunction%2835%29%3B</Command>
-   <Command>Engine.stopFunction%28455%29%3B</Command>
-   <Command>Engine.stopFunction%2836%29%3B</Command>
-   <Command>Engine.stopFunction%28456%29%3B</Command>
-   <Command>Engine.stopFunction%2837%29%3B</Command>
-   <Command>Engine.stopFunction%28457%29%3B</Command>
-   <Command>Engine.stopFunction%2838%29%3B</Command>
-   <Command>Engine.stopFunction%28458%29%3B</Command>
-   <Command>Engine.stopFunction%2839%29%3B</Command>
-   <Command>Engine.stopFunction%28459%29%3B</Command>
-   <Command>Engine.stopFunction%2840%29%3B</Command>
-   <Command>Engine.stopFunction%28464%29%3B</Command>
-   <Command>Engine.stopFunction%2841%29%3B</Command>
-   <Command>Engine.stopFunction%28465%29%3B</Command>
-   <Command>Engine.stopFunction%2843%29%3B</Command>
-   <Command>Engine.stopFunction%28467%29%3B</Command>
-   <Command>Engine.stopFunction%2844%29%3B</Command>
-   <Command>Engine.stopFunction%28468%29%3B</Command>
-   <Command>Engine.stopFunction%2845%29%3B</Command>
-   <Command>Engine.stopFunction%28469%29%3B</Command>
-   <Command>Engine.stopFunction%2846%29%3B</Command>
-   <Command>Engine.stopFunction%28470%29%3B</Command>
-   <Command>Engine.stopFunction%2847%29%3B</Command>
-   <Command>Engine.stopFunction%28471%29%3B</Command>
-   <Command>Engine.stopFunction%2848%29%3B</Command>
-   <Command>Engine.stopFunction%2849%29%3B</Command>
-   <Command>Engine.stopFunction%2851%29%3B</Command>
-   <Command>Engine.stopFunction%2852%29%3B</Command>
-   <Command>Engine.stopFunction%2853%29%3B</Command>
-   <Command>Engine.stopFunction%2854%29%3B</Command>
-   <Command>Engine.stopFunction%2855%29%3B</Command>
-   <Command>Engine.stopFunction%2856%29%3B</Command>
-   <Command>Engine.stopFunction%2857%29%3B</Command>
-   <Command>Engine.stopFunction%2859%29%3B</Command>
-   <Command>Engine.stopFunction%2860%29%3B</Command>
-   <Command>Engine.stopFunction%2861%29%3B</Command>
-   <Command>Engine.stopFunction%2862%29%3B</Command>
-   <Command>Engine.stopFunction%2863%29%3B</Command>
-   <Command>Engine.stopFunction%2864%29%3B</Command>
-   <Command>Engine.stopFunction%2865%29%3B</Command>
-   <Command>Engine.stopFunction%2867%29%3B</Command>
-   <Command>Engine.stopFunction%2868%29%3B</Command>
-   <Command>Engine.stopFunction%2869%29%3B</Command>
-   <Command>Engine.stopFunction%2870%29%3B</Command>
-   <Command>Engine.stopFunction%2871%29%3B</Command>
-   <Command>Engine.stopFunction%2872%29%3B</Command>
-   <Command>Engine.stopFunction%2873%29%3B</Command>
-   <Command>Engine.stopFunction%2875%29%3B</Command>
-   <Command>Engine.stopFunction%2876%29%3B</Command>
-   <Command>Engine.stopFunction%2877%29%3B</Command>
-   <Command>Engine.stopFunction%2878%29%3B</Command>
-   <Command>Engine.stopFunction%2879%29%3B</Command>
-   <Command>Engine.stopFunction%2880%29%3B</Command>
-   <Command>Engine.stopFunction%2881%29%3B</Command>
-   <Command>Engine.stopFunction%2882%29%3B</Command>
-   <Command>Engine.stopFunction%2883%29%3B</Command>
-   <Command>Engine.stopFunction%2884%29%3B</Command>
-   <Command>Engine.stopFunction%2885%29%3B</Command>
-   <Command>Engine.stopFunction%2886%29%3B</Command>
-   <Command>Engine.stopFunction%2887%29%3B</Command>
-   <Command>Engine.stopFunction%2888%29%3B</Command>
-   <Command>Engine.stopFunction%2889%29%3B</Command>
-   <Command>Engine.stopFunction%2890%29%3B</Command>
-   <Command>Engine.stopFunction%2891%29%3B</Command>
-   <Command>Engine.stopFunction%2892%29%3B</Command>
-   <Command>Engine.stopFunction%2893%29%3B</Command>
-   <Command>Engine.stopFunction%2894%29%3B</Command>
-   <Command>Engine.stopFunction%2895%29%3B</Command>
-   <Command>Engine.stopFunction%2896%29%3B</Command>
-   <Command>Engine.stopFunction%2898%29%3B</Command>
-   <Command>Engine.stopFunction%2899%29%3B</Command>
-   <Command>Engine.stopFunction%28100%29%3B</Command>
-   <Command>Engine.stopFunction%28102%29%3B</Command>
-   <Command>Engine.stopFunction%28103%29%3B</Command>
-   <Command>Engine.stopFunction%28104%29%3B</Command>
-   <Command>Engine.stopFunction%28106%29%3B</Command>
-   <Command>Engine.stopFunction%28107%29%3B</Command>
-   <Command>Engine.stopFunction%28108%29%3B</Command>
-   <Command>Engine.stopFunction%28110%29%3B</Command>
-   <Command>Engine.stopFunction%28111%29%3B</Command>
-   <Command>Engine.stopFunction%28112%29%3B</Command>
-   <Command>Engine.stopFunction%28114%29%3B</Command>
-   <Command>Engine.stopFunction%28116%29%3B</Command>
-   <Command>Engine.stopFunction%28118%29%3B</Command>
-   <Command>Engine.stopFunction%28120%29%3B</Command>
-   <Command>Engine.stopFunction%28412%29%3B</Command>
-   <Command>Engine.stopFunction%28121%29%3B</Command>
-   <Command>Engine.stopFunction%28424%29%3B</Command>
-   <Command>Engine.stopFunction%28122%29%3B</Command>
-   <Command>Engine.stopFunction%28436%29%3B</Command>
-   <Command>Engine.stopFunction%28123%29%3B</Command>
-   <Command>Engine.stopFunction%28448%29%3B</Command>
-   <Command>Engine.stopFunction%28124%29%3B</Command>
-   <Command>Engine.stopFunction%28460%29%3B</Command>
-   <Command>Engine.stopFunction%28125%29%3B</Command>
-   <Command>Engine.stopFunction%28472%29%3B</Command>
-   <Command>Engine.stopFunction%28126%29%3B</Command>
-   <Command>Engine.stopFunction%28127%29%3B</Command>
-   <Command>Engine.stopFunction%28128%29%3B</Command>
-   <Command>Engine.stopFunction%28129%29%3B</Command>
-   <Command>Engine.stopFunction%28130%29%3B</Command>
-   <Command>Engine.stopFunction%28131%29%3B</Command>
-   <Command>Engine.stopFunction%28132%29%3B</Command>
-   <Command>Engine.stopFunction%28133%29%3B</Command>
-   <Command>Engine.stopFunction%28134%29%3B</Command>
-   <Command>Engine.stopFunction%28135%29%3B</Command>
-   <Command>Engine.stopFunction%28136%29%3B</Command>
-   <Command>Engine.stopFunction%28137%29%3B</Command>
-   <Command>Engine.stopFunction%28138%29%3B</Command>
-   <Command>Engine.stopFunction%28139%29%3B</Command>
-   <Command>Engine.stopFunction%28140%29%3B</Command>
-   <Command>Engine.stopFunction%28141%29%3B</Command>
-   <Command>Engine.stopFunction%28142%29%3B</Command>
-   <Command>Engine.stopFunction%28413%29%3B</Command>
-   <Command>Engine.stopFunction%28143%29%3B</Command>
-   <Command>Engine.stopFunction%28425%29%3B</Command>
-   <Command>Engine.stopFunction%28144%29%3B</Command>
-   <Command>Engine.stopFunction%28437%29%3B</Command>
-   <Command>Engine.stopFunction%28145%29%3B</Command>
-   <Command>Engine.stopFunction%28449%29%3B</Command>
-   <Command>Engine.stopFunction%28146%29%3B</Command>
-   <Command>Engine.stopFunction%28461%29%3B</Command>
-   <Command>Engine.stopFunction%28147%29%3B</Command>
-   <Command>Engine.stopFunction%28473%29%3B</Command>
-   <Command>Engine.stopFunction%28148%29%3B</Command>
-   <Command>Engine.stopFunction%28149%29%3B</Command>
-   <Command>Engine.stopFunction%28150%29%3B</Command>
-   <Command>Engine.stopFunction%28151%29%3B</Command>
-   <Command>Engine.stopFunction%28152%29%3B</Command>
-   <Command>Engine.stopFunction%28414%29%3B</Command>
-   <Command>Engine.stopFunction%28153%29%3B</Command>
-   <Command>Engine.stopFunction%28426%29%3B</Command>
-   <Command>Engine.stopFunction%28154%29%3B</Command>
-   <Command>Engine.stopFunction%28438%29%3B</Command>
-   <Command>Engine.stopFunction%28155%29%3B</Command>
-   <Command>Engine.stopFunction%28450%29%3B</Command>
-   <Command>Engine.stopFunction%28156%29%3B</Command>
-   <Command>Engine.stopFunction%28462%29%3B</Command>
-   <Command>Engine.stopFunction%28157%29%3B</Command>
-   <Command>Engine.stopFunction%28474%29%3B</Command>
-   <Command>Engine.stopFunction%28158%29%3B</Command>
-   <Command>Engine.stopFunction%28159%29%3B</Command>
-   <Command>Engine.stopFunction%28160%29%3B</Command>
-   <Command>Engine.stopFunction%28161%29%3B</Command>
-   <Command>Engine.stopFunction%28162%29%3B</Command>
-   <Command>Engine.stopFunction%28163%29%3B</Command>
-   <Command>Engine.stopFunction%28164%29%3B</Command>
-   <Command>Engine.stopFunction%28165%29%3B</Command>
-   <Command>Engine.stopFunction%28166%29%3B</Command>
-   <Command>Engine.stopFunction%28167%29%3B</Command>
-   <Command>Engine.stopFunction%28168%29%3B</Command>
-   <Command>Engine.stopFunction%28169%29%3B</Command>
-   <Command>Engine.stopFunction%28170%29%3B</Command>
-   <Command>Engine.stopFunction%28415%29%3B</Command>
-   <Command>Engine.stopFunction%28171%29%3B</Command>
-   <Command>Engine.stopFunction%28427%29%3B</Command>
-   <Command>Engine.stopFunction%28172%29%3B</Command>
-   <Command>Engine.stopFunction%28439%29%3B</Command>
-   <Command>Engine.stopFunction%28173%29%3B</Command>
-   <Command>Engine.stopFunction%28451%29%3B</Command>
-   <Command>Engine.stopFunction%28174%29%3B</Command>
-   <Command>Engine.stopFunction%28463%29%3B</Command>
-   <Command>Engine.stopFunction%28175%29%3B</Command>
-   <Command>Engine.stopFunction%28475%29%3B</Command>
-   <Command>Engine.stopFunction%28176%29%3B</Command>
-   <Command>Engine.stopFunction%28177%29%3B</Command>
-   <Command>Engine.stopFunction%28178%29%3B</Command>
-   <Command>Engine.stopFunction%28179%29%3B</Command>
-   <Command>Engine.stopFunction%28180%29%3B</Command>
-   <Command>Engine.stopFunction%28181%29%3B</Command>
-   <Command>Engine.stopFunction%28182%29%3B</Command>
-   <Command>Engine.stopFunction%28183%29%3B</Command>
-   <Command>Engine.stopFunction%28184%29%3B</Command>
-   <Command>Engine.stopFunction%28185%29%3B</Command>
-   <Command>Engine.stopFunction%28186%29%3B</Command>
-   <Command>Engine.stopFunction%28187%29%3B</Command>
-   <Command>Engine.stopFunction%28188%29%3B</Command>
-   <Command>Engine.stopFunction%28189%29%3B</Command>
-   <Command>Engine.stopFunction%28190%29%3B</Command>
-   <Command>Engine.stopFunction%28191%29%3B</Command>
-   <Command>Engine.stopFunction%28394%29%3B</Command>
-   <Command>Engine.stopFunction%28395%29%3B</Command>
-   <Command>Engine.stopFunction%28396%29%3B</Command>
-   <Command>Engine.stopFunction%28397%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
-   <Command>if%20%28%21Engine.waitTime%2880%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28192%29%3B</Command>
-   <Command>Engine.stopFunction%28193%29%3B</Command>
-   <Command>Engine.stopFunction%28194%29%3B</Command>
-   <Command>Engine.stopFunction%28195%29%3B</Command>
-   <Command>Engine.stopFunction%28196%29%3B</Command>
-   <Command>Engine.stopFunction%28197%29%3B</Command>
-   <Command>Engine.stopFunction%28198%29%3B</Command>
-   <Command>Engine.stopFunction%28199%29%3B</Command>
-   <Command>Engine.stopFunction%28200%29%3B</Command>
-   <Command>Engine.stopFunction%28201%29%3B</Command>
-   <Command>Engine.stopFunction%28202%29%3B</Command>
-   <Command>Engine.stopFunction%28203%29%3B</Command>
-   <Command>Engine.stopFunction%28204%29%3B</Command>
-   <Command>Engine.stopFunction%28205%29%3B</Command>
-   <Command>Engine.stopFunction%28206%29%3B</Command>
-   <Command>Engine.stopFunction%28207%29%3B</Command>
-   <Command>Engine.stopFunction%28208%29%3B</Command>
-   <Command>Engine.stopFunction%28209%29%3B</Command>
-   <Command>Engine.stopFunction%28210%29%3B</Command>
-   <Command>Engine.stopFunction%28211%29%3B</Command>
-   <Command>Engine.stopFunction%28212%29%3B</Command>
-   <Command>Engine.stopFunction%28213%29%3B</Command>
-   <Command>Engine.stopFunction%28214%29%3B</Command>
-   <Command>Engine.stopFunction%28215%29%3B</Command>
-   <Command>Engine.stopFunction%28221%29%3B</Command>
-   <Command>Engine.stopFunction%28223%29%3B</Command>
-   <Command>Engine.stopFunction%28232%29%3B</Command>
-   <Command>Engine.stopFunction%28236%29%3B</Command>
-   <Command>Engine.stopFunction%28238%29%3B</Command>
-   <Command>Engine.stopFunction%28250%29%3B</Command>
-   <Command>Engine.stopFunction%28254%29%3B</Command>
-   <Command>Engine.stopFunction%28256%29%3B</Command>
-   <Command>Engine.stopFunction%28265%29%3B</Command>
-   <Command>Engine.stopFunction%28269%29%3B</Command>
-   <Command>Engine.stopFunction%28271%29%3B</Command>
-   <Command>Engine.stopFunction%28277%29%3B</Command>
-   <Command>Engine.stopFunction%28281%29%3B</Command>
-   <Command>Engine.stopFunction%28283%29%3B</Command>
-   <Command>Engine.stopFunction%28292%29%3B</Command>
-   <Command>Engine.stopFunction%28296%29%3B</Command>
-   <Command>Engine.stopFunction%28298%29%3B</Command>
-   <Command>Engine.stopFunction%28304%29%3B</Command>
-   <Command>Engine.stopFunction%28308%29%3B</Command>
-   <Command>Engine.stopFunction%28310%29%3B</Command>
-   <Command>Engine.stopFunction%28319%29%3B</Command>
-   <Command>Engine.stopFunction%28323%29%3B</Command>
-   <Command>Engine.stopFunction%28325%29%3B</Command>
-   <Command>Engine.stopFunction%28331%29%3B</Command>
-   <Command>Engine.stopFunction%28335%29%3B</Command>
-   <Command>Engine.stopFunction%28337%29%3B</Command>
-   <Command>Engine.stopFunction%28346%29%3B</Command>
-   <Command>Engine.stopFunction%28350%29%3B</Command>
-   <Command>Engine.stopFunction%28352%29%3B</Command>
-   <Command>Engine.stopFunction%28376%29%3B</Command>
-   <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28804%29%3B</Command>
-   <Command>Engine.stopFunction%28805%29%3B</Command>
-   <Command>Engine.stopFunction%28806%29%3B</Command>
-   <Command>Engine.stopFunction%28807%29%3B</Command>
-   <Command>Engine.stopFunction%28809%29%3B</Command>
-   <Command>Engine.stopFunction%28810%29%3B</Command>
-   <Command>Engine.stopFunction%28811%29%3B</Command>
-   <Command>Engine.stopFunction%28812%29%3B</Command>
-   <Command>Engine.stopFunction%28814%29%3B</Command>
-   <Command>Engine.stopFunction%28815%29%3B</Command>
-   <Command>Engine.stopFunction%28816%29%3B</Command>
-   <Command>Engine.stopFunction%28817%29%3B</Command>
-   <Command>Engine.stopFunction%28819%29%3B</Command>
-   <Command>Engine.stopFunction%28820%29%3B</Command>
-   <Command>Engine.stopFunction%28821%29%3B</Command>
-   <Command>Engine.stopFunction%28822%29%3B</Command>
-   <Command>Engine.stopFunction%28824%29%3B</Command>
-   <Command>Engine.stopFunction%28825%29%3B</Command>
-   <Command>Engine.stopFunction%28826%29%3B</Command>
-   <Command>Engine.stopFunction%28827%29%3B</Command>
-   <Command>Engine.stopFunction%28829%29%3B</Command>
-   <Command>Engine.stopFunction%28830%29%3B</Command>
-   <Command>Engine.stopFunction%28831%29%3B</Command>
-   <Command>Engine.stopFunction%28832%29%3B</Command>
-   <Command>Engine.stopFunction%28834%29%3B</Command>
-   <Command>Engine.stopFunction%28835%29%3B</Command>
-   <Command>Engine.stopFunction%28836%29%3B</Command>
-   <Command>Engine.stopFunction%28837%29%3B</Command>
-   <Command>Engine.stopFunction%28839%29%3B</Command>
-   <Command>Engine.stopFunction%28840%29%3B</Command>
-   <Command>Engine.stopFunction%28841%29%3B</Command>
-   <Command>Engine.stopFunction%28842%29%3B</Command>
-   <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28402%29%3B</Command>
-   <Command>Engine.startFunction%2881%29%3BEngine.startFunction%2885%29%3BEngine.startFunction%2889%29%3BEngine.startFunction%2893%29%3Bif%28%21Engine.waitTime%28160%29%29return%3B</Command>
-  </Function>
-  <Function ID="403" Type="Script" Name="FORMATURA - VERMELHO" Path="Formatura" Version="2">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <Direction>Forward</Direction>
-   <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C0%2C10%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
-   <Command>Engine.stopFunction%28843%29%3B</Command>
-   <Command>Engine.stopFunction%28838%29%3B</Command>
-   <Command>Engine.stopFunction%28833%29%3B</Command>
-   <Command>Engine.stopFunction%28828%29%3B</Command>
-   <Command>Engine.stopFunction%28823%29%3B</Command>
-   <Command>Engine.stopFunction%28818%29%3B</Command>
-   <Command>Engine.stopFunction%28813%29%3B</Command>
-   <Command>Engine.stopFunction%28808%29%3B</Command>
-   <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.startFunction%28216%29%3B</Command>
-   <Command>Engine.startFunction%28377%29%3B</Command>
-   <Command>Engine.startFunction%284%29%3B</Command>
-   <Command>Engine.startFunction%28408%29%3B</Command>
-   <Command>Engine.startFunction%2812%29%3B</Command>
-   <Command>Engine.startFunction%28420%29%3B</Command>
-   <Command>Engine.startFunction%2820%29%3B</Command>
-   <Command>Engine.startFunction%28432%29%3B</Command>
-   <Command>Engine.startFunction%2828%29%3B</Command>
-   <Command>Engine.startFunction%28444%29%3B</Command>
-   <Command>Engine.startFunction%2836%29%3B</Command>
-   <Command>Engine.startFunction%28456%29%3B</Command>
-   <Command>Engine.startFunction%2844%29%3B</Command>
-   <Command>Engine.startFunction%28468%29%3B</Command>
-   <Command>Engine.startFunction%2852%29%3B</Command>
-   <Command>Engine.startFunction%2860%29%3B</Command>
-   <Command>Engine.startFunction%2868%29%3B</Command>
-   <Command>Engine.startFunction%2876%29%3B</Command>
-   <Command>Engine.startFunction%28394%29%3B</Command>
-   <Command>Engine.startFunction%28395%29%3B</Command>
-   <Command>Engine.startFunction%28396%29%3B</Command>
-   <Command>Engine.startFunction%28397%29%3B</Command>
-   <Command>Engine.startFunction%28398%29%3B</Command>
-   <Command>Engine.startFunction%28399%29%3B</Command>
-   <Command>Engine.startFunction%28400%29%3B</Command>
-   <Command>Engine.startFunction%28401%29%3B</Command>
-   <Command>Engine.startFunction%28113%29%3B</Command>
-   <Command>Engine.startFunction%28115%29%3B</Command>
-   <Command>Engine.startFunction%28117%29%3B</Command>
-   <Command>Engine.startFunction%28119%29%3B</Command>
-   <Command>if%20%28%21Engine.waitTime%2860%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%280%29%3B</Command>
-   <Command>Engine.stopFunction%28404%29%3B</Command>
-   <Command>Engine.stopFunction%281%29%3B</Command>
-   <Command>Engine.stopFunction%28405%29%3B</Command>
-   <Command>Engine.stopFunction%282%29%3B</Command>
-   <Command>Engine.stopFunction%28406%29%3B</Command>
-   <Command>Engine.stopFunction%283%29%3B</Command>
-   <Command>Engine.stopFunction%28407%29%3B</Command>
-   <Command>Engine.stopFunction%285%29%3B</Command>
-   <Command>Engine.stopFunction%28409%29%3B</Command>
-   <Command>Engine.stopFunction%286%29%3B</Command>
-   <Command>Engine.stopFunction%28410%29%3B</Command>
-   <Command>Engine.stopFunction%287%29%3B</Command>
-   <Command>Engine.stopFunction%28411%29%3B</Command>
-   <Command>Engine.stopFunction%288%29%3B</Command>
-   <Command>Engine.stopFunction%28416%29%3B</Command>
-   <Command>Engine.stopFunction%289%29%3B</Command>
-   <Command>Engine.stopFunction%28417%29%3B</Command>
-   <Command>Engine.stopFunction%2810%29%3B</Command>
-   <Command>Engine.stopFunction%28418%29%3B</Command>
-   <Command>Engine.stopFunction%2811%29%3B</Command>
-   <Command>Engine.stopFunction%28419%29%3B</Command>
-   <Command>Engine.stopFunction%2813%29%3B</Command>
-   <Command>Engine.stopFunction%28421%29%3B</Command>
-   <Command>Engine.stopFunction%2814%29%3B</Command>
-   <Command>Engine.stopFunction%28422%29%3B</Command>
-   <Command>Engine.stopFunction%2815%29%3B</Command>
-   <Command>Engine.stopFunction%28423%29%3B</Command>
-   <Command>Engine.stopFunction%2816%29%3B</Command>
-   <Command>Engine.stopFunction%28428%29%3B</Command>
-   <Command>Engine.stopFunction%2817%29%3B</Command>
-   <Command>Engine.stopFunction%28429%29%3B</Command>
-   <Command>Engine.stopFunction%2818%29%3B</Command>
-   <Command>Engine.stopFunction%28430%29%3B</Command>
-   <Command>Engine.stopFunction%2819%29%3B</Command>
-   <Command>Engine.stopFunction%28431%29%3B</Command>
-   <Command>Engine.stopFunction%2821%29%3B</Command>
-   <Command>Engine.stopFunction%28433%29%3B</Command>
-   <Command>Engine.stopFunction%2822%29%3B</Command>
-   <Command>Engine.stopFunction%28434%29%3B</Command>
-   <Command>Engine.stopFunction%2823%29%3B</Command>
-   <Command>Engine.stopFunction%28435%29%3B</Command>
-   <Command>Engine.stopFunction%2824%29%3B</Command>
-   <Command>Engine.stopFunction%28440%29%3B</Command>
-   <Command>Engine.stopFunction%2825%29%3B</Command>
-   <Command>Engine.stopFunction%28441%29%3B</Command>
-   <Command>Engine.stopFunction%2826%29%3B</Command>
-   <Command>Engine.stopFunction%28442%29%3B</Command>
-   <Command>Engine.stopFunction%2827%29%3B</Command>
-   <Command>Engine.stopFunction%28443%29%3B</Command>
-   <Command>Engine.stopFunction%2829%29%3B</Command>
-   <Command>Engine.stopFunction%28445%29%3B</Command>
-   <Command>Engine.stopFunction%2830%29%3B</Command>
-   <Command>Engine.stopFunction%28446%29%3B</Command>
-   <Command>Engine.stopFunction%2831%29%3B</Command>
-   <Command>Engine.stopFunction%28447%29%3B</Command>
-   <Command>Engine.stopFunction%2832%29%3B</Command>
-   <Command>Engine.stopFunction%28452%29%3B</Command>
-   <Command>Engine.stopFunction%2833%29%3B</Command>
-   <Command>Engine.stopFunction%28453%29%3B</Command>
-   <Command>Engine.stopFunction%2834%29%3B</Command>
-   <Command>Engine.stopFunction%28454%29%3B</Command>
-   <Command>Engine.stopFunction%2835%29%3B</Command>
-   <Command>Engine.stopFunction%28455%29%3B</Command>
-   <Command>Engine.stopFunction%2837%29%3B</Command>
-   <Command>Engine.stopFunction%28457%29%3B</Command>
-   <Command>Engine.stopFunction%2838%29%3B</Command>
-   <Command>Engine.stopFunction%28458%29%3B</Command>
-   <Command>Engine.stopFunction%2839%29%3B</Command>
-   <Command>Engine.stopFunction%28459%29%3B</Command>
-   <Command>Engine.stopFunction%2840%29%3B</Command>
-   <Command>Engine.stopFunction%28464%29%3B</Command>
-   <Command>Engine.stopFunction%2841%29%3B</Command>
-   <Command>Engine.stopFunction%28465%29%3B</Command>
-   <Command>Engine.stopFunction%2842%29%3B</Command>
-   <Command>Engine.stopFunction%28466%29%3B</Command>
-   <Command>Engine.stopFunction%2843%29%3B</Command>
-   <Command>Engine.stopFunction%28467%29%3B</Command>
-   <Command>Engine.stopFunction%2845%29%3B</Command>
-   <Command>Engine.stopFunction%28469%29%3B</Command>
-   <Command>Engine.stopFunction%2846%29%3B</Command>
-   <Command>Engine.stopFunction%28470%29%3B</Command>
-   <Command>Engine.stopFunction%2847%29%3B</Command>
-   <Command>Engine.stopFunction%28471%29%3B</Command>
-   <Command>Engine.stopFunction%2848%29%3B</Command>
-   <Command>Engine.stopFunction%2849%29%3B</Command>
-   <Command>Engine.stopFunction%2850%29%3B</Command>
-   <Command>Engine.stopFunction%2851%29%3B</Command>
-   <Command>Engine.stopFunction%2853%29%3B</Command>
-   <Command>Engine.stopFunction%2854%29%3B</Command>
-   <Command>Engine.stopFunction%2855%29%3B</Command>
-   <Command>Engine.stopFunction%2856%29%3B</Command>
-   <Command>Engine.stopFunction%2857%29%3B</Command>
-   <Command>Engine.stopFunction%2858%29%3B</Command>
-   <Command>Engine.stopFunction%2859%29%3B</Command>
-   <Command>Engine.stopFunction%2861%29%3B</Command>
-   <Command>Engine.stopFunction%2862%29%3B</Command>
-   <Command>Engine.stopFunction%2863%29%3B</Command>
-   <Command>Engine.stopFunction%2864%29%3B</Command>
-   <Command>Engine.stopFunction%2865%29%3B</Command>
-   <Command>Engine.stopFunction%2866%29%3B</Command>
-   <Command>Engine.stopFunction%2867%29%3B</Command>
-   <Command>Engine.stopFunction%2869%29%3B</Command>
-   <Command>Engine.stopFunction%2870%29%3B</Command>
-   <Command>Engine.stopFunction%2871%29%3B</Command>
-   <Command>Engine.stopFunction%2872%29%3B</Command>
-   <Command>Engine.stopFunction%2873%29%3B</Command>
-   <Command>Engine.stopFunction%2874%29%3B</Command>
-   <Command>Engine.stopFunction%2875%29%3B</Command>
-   <Command>Engine.stopFunction%2877%29%3B</Command>
-   <Command>Engine.stopFunction%2878%29%3B</Command>
-   <Command>Engine.stopFunction%2879%29%3B</Command>
-   <Command>Engine.stopFunction%2880%29%3B</Command>
-   <Command>Engine.stopFunction%2881%29%3B</Command>
-   <Command>Engine.stopFunction%2882%29%3B</Command>
-   <Command>Engine.stopFunction%2883%29%3B</Command>
-   <Command>Engine.stopFunction%2884%29%3B</Command>
-   <Command>Engine.stopFunction%2885%29%3B</Command>
-   <Command>Engine.stopFunction%2886%29%3B</Command>
-   <Command>Engine.stopFunction%2887%29%3B</Command>
-   <Command>Engine.stopFunction%2888%29%3B</Command>
-   <Command>Engine.stopFunction%2889%29%3B</Command>
-   <Command>Engine.stopFunction%2890%29%3B</Command>
-   <Command>Engine.stopFunction%2891%29%3B</Command>
-   <Command>Engine.stopFunction%2892%29%3B</Command>
-   <Command>Engine.stopFunction%2893%29%3B</Command>
-   <Command>Engine.stopFunction%2894%29%3B</Command>
-   <Command>Engine.stopFunction%2895%29%3B</Command>
-   <Command>Engine.stopFunction%2896%29%3B</Command>
-   <Command>Engine.stopFunction%2897%29%3B</Command>
-   <Command>Engine.stopFunction%2898%29%3B</Command>
-   <Command>Engine.stopFunction%2899%29%3B</Command>
-   <Command>Engine.stopFunction%28100%29%3B</Command>
-   <Command>Engine.stopFunction%28101%29%3B</Command>
-   <Command>Engine.stopFunction%28102%29%3B</Command>
-   <Command>Engine.stopFunction%28103%29%3B</Command>
-   <Command>Engine.stopFunction%28104%29%3B</Command>
-   <Command>Engine.stopFunction%28105%29%3B</Command>
-   <Command>Engine.stopFunction%28106%29%3B</Command>
-   <Command>Engine.stopFunction%28107%29%3B</Command>
-   <Command>Engine.stopFunction%28108%29%3B</Command>
-   <Command>Engine.stopFunction%28109%29%3B</Command>
-   <Command>Engine.stopFunction%28110%29%3B</Command>
-   <Command>Engine.stopFunction%28111%29%3B</Command>
-   <Command>Engine.stopFunction%28112%29%3B</Command>
-   <Command>Engine.stopFunction%28114%29%3B</Command>
-   <Command>Engine.stopFunction%28116%29%3B</Command>
-   <Command>Engine.stopFunction%28118%29%3B</Command>
-   <Command>Engine.stopFunction%28120%29%3B</Command>
-   <Command>Engine.stopFunction%28412%29%3B</Command>
-   <Command>Engine.stopFunction%28121%29%3B</Command>
-   <Command>Engine.stopFunction%28424%29%3B</Command>
-   <Command>Engine.stopFunction%28122%29%3B</Command>
-   <Command>Engine.stopFunction%28436%29%3B</Command>
-   <Command>Engine.stopFunction%28123%29%3B</Command>
-   <Command>Engine.stopFunction%28448%29%3B</Command>
-   <Command>Engine.stopFunction%28124%29%3B</Command>
-   <Command>Engine.stopFunction%28460%29%3B</Command>
-   <Command>Engine.stopFunction%28125%29%3B</Command>
-   <Command>Engine.stopFunction%28472%29%3B</Command>
-   <Command>Engine.stopFunction%28126%29%3B</Command>
-   <Command>Engine.stopFunction%28127%29%3B</Command>
-   <Command>Engine.stopFunction%28128%29%3B</Command>
-   <Command>Engine.stopFunction%28129%29%3B</Command>
-   <Command>Engine.stopFunction%28130%29%3B</Command>
-   <Command>Engine.stopFunction%28131%29%3B</Command>
-   <Command>Engine.stopFunction%28132%29%3B</Command>
-   <Command>Engine.stopFunction%28133%29%3B</Command>
-   <Command>Engine.stopFunction%28134%29%3B</Command>
-   <Command>Engine.stopFunction%28135%29%3B</Command>
-   <Command>Engine.stopFunction%28136%29%3B</Command>
-   <Command>Engine.stopFunction%28137%29%3B</Command>
-   <Command>Engine.stopFunction%28138%29%3B</Command>
-   <Command>Engine.stopFunction%28139%29%3B</Command>
-   <Command>Engine.stopFunction%28140%29%3B</Command>
-   <Command>Engine.stopFunction%28141%29%3B</Command>
-   <Command>Engine.stopFunction%28142%29%3B</Command>
-   <Command>Engine.stopFunction%28413%29%3B</Command>
-   <Command>Engine.stopFunction%28143%29%3B</Command>
-   <Command>Engine.stopFunction%28425%29%3B</Command>
-   <Command>Engine.stopFunction%28144%29%3B</Command>
-   <Command>Engine.stopFunction%28437%29%3B</Command>
-   <Command>Engine.stopFunction%28145%29%3B</Command>
-   <Command>Engine.stopFunction%28449%29%3B</Command>
-   <Command>Engine.stopFunction%28146%29%3B</Command>
-   <Command>Engine.stopFunction%28461%29%3B</Command>
-   <Command>Engine.stopFunction%28147%29%3B</Command>
-   <Command>Engine.stopFunction%28473%29%3B</Command>
-   <Command>Engine.stopFunction%28148%29%3B</Command>
-   <Command>Engine.stopFunction%28149%29%3B</Command>
-   <Command>Engine.stopFunction%28150%29%3B</Command>
-   <Command>Engine.stopFunction%28151%29%3B</Command>
-   <Command>Engine.stopFunction%28152%29%3B</Command>
-   <Command>Engine.stopFunction%28414%29%3B</Command>
-   <Command>Engine.stopFunction%28153%29%3B</Command>
-   <Command>Engine.stopFunction%28426%29%3B</Command>
-   <Command>Engine.stopFunction%28154%29%3B</Command>
-   <Command>Engine.stopFunction%28438%29%3B</Command>
-   <Command>Engine.stopFunction%28155%29%3B</Command>
-   <Command>Engine.stopFunction%28450%29%3B</Command>
-   <Command>Engine.stopFunction%28156%29%3B</Command>
-   <Command>Engine.stopFunction%28462%29%3B</Command>
-   <Command>Engine.stopFunction%28157%29%3B</Command>
-   <Command>Engine.stopFunction%28474%29%3B</Command>
-   <Command>Engine.stopFunction%28158%29%3B</Command>
-   <Command>Engine.stopFunction%28159%29%3B</Command>
-   <Command>Engine.stopFunction%28160%29%3B</Command>
-   <Command>Engine.stopFunction%28161%29%3B</Command>
-   <Command>Engine.stopFunction%28162%29%3B</Command>
-   <Command>Engine.stopFunction%28163%29%3B</Command>
-   <Command>Engine.stopFunction%28164%29%3B</Command>
-   <Command>Engine.stopFunction%28165%29%3B</Command>
-   <Command>Engine.stopFunction%28166%29%3B</Command>
-   <Command>Engine.stopFunction%28167%29%3B</Command>
-   <Command>Engine.stopFunction%28168%29%3B</Command>
-   <Command>Engine.stopFunction%28169%29%3B</Command>
-   <Command>Engine.stopFunction%28170%29%3B</Command>
-   <Command>Engine.stopFunction%28415%29%3B</Command>
-   <Command>Engine.stopFunction%28171%29%3B</Command>
-   <Command>Engine.stopFunction%28427%29%3B</Command>
-   <Command>Engine.stopFunction%28172%29%3B</Command>
-   <Command>Engine.stopFunction%28439%29%3B</Command>
-   <Command>Engine.stopFunction%28173%29%3B</Command>
-   <Command>Engine.stopFunction%28451%29%3B</Command>
-   <Command>Engine.stopFunction%28174%29%3B</Command>
-   <Command>Engine.stopFunction%28463%29%3B</Command>
-   <Command>Engine.stopFunction%28175%29%3B</Command>
-   <Command>Engine.stopFunction%28475%29%3B</Command>
-   <Command>Engine.stopFunction%28176%29%3B</Command>
-   <Command>Engine.stopFunction%28177%29%3B</Command>
-   <Command>Engine.stopFunction%28178%29%3B</Command>
-   <Command>Engine.stopFunction%28179%29%3B</Command>
-   <Command>Engine.stopFunction%28180%29%3B</Command>
-   <Command>Engine.stopFunction%28181%29%3B</Command>
-   <Command>Engine.stopFunction%28182%29%3B</Command>
-   <Command>Engine.stopFunction%28183%29%3B</Command>
-   <Command>Engine.stopFunction%28184%29%3B</Command>
-   <Command>Engine.stopFunction%28185%29%3B</Command>
-   <Command>Engine.stopFunction%28186%29%3B</Command>
-   <Command>Engine.stopFunction%28187%29%3B</Command>
-   <Command>Engine.stopFunction%28188%29%3B</Command>
-   <Command>Engine.stopFunction%28189%29%3B</Command>
-   <Command>Engine.stopFunction%28190%29%3B</Command>
-   <Command>Engine.stopFunction%28191%29%3B</Command>
-   <Command>Engine.stopFunction%28390%29%3B</Command>
-   <Command>Engine.stopFunction%28391%29%3B</Command>
-   <Command>Engine.stopFunction%28392%29%3B</Command>
-   <Command>Engine.stopFunction%28393%29%3B</Command>
-   <Command>if%20%28%21Engine.waitTime%2880%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28192%29%3B</Command>
-   <Command>Engine.stopFunction%28193%29%3B</Command>
-   <Command>Engine.stopFunction%28194%29%3B</Command>
-   <Command>Engine.stopFunction%28195%29%3B</Command>
-   <Command>Engine.stopFunction%28196%29%3B</Command>
-   <Command>Engine.stopFunction%28197%29%3B</Command>
-   <Command>Engine.stopFunction%28198%29%3B</Command>
-   <Command>Engine.stopFunction%28199%29%3B</Command>
-   <Command>Engine.stopFunction%28200%29%3B</Command>
-   <Command>Engine.stopFunction%28201%29%3B</Command>
-   <Command>Engine.stopFunction%28202%29%3B</Command>
-   <Command>Engine.stopFunction%28203%29%3B</Command>
-   <Command>Engine.stopFunction%28204%29%3B</Command>
-   <Command>Engine.stopFunction%28205%29%3B</Command>
-   <Command>Engine.stopFunction%28206%29%3B</Command>
-   <Command>Engine.stopFunction%28207%29%3B</Command>
-   <Command>Engine.stopFunction%28208%29%3B</Command>
-   <Command>Engine.stopFunction%28209%29%3B</Command>
-   <Command>Engine.stopFunction%28210%29%3B</Command>
-   <Command>Engine.stopFunction%28211%29%3B</Command>
-   <Command>Engine.stopFunction%28212%29%3B</Command>
-   <Command>Engine.stopFunction%28213%29%3B</Command>
-   <Command>Engine.stopFunction%28214%29%3B</Command>
-   <Command>Engine.stopFunction%28215%29%3B</Command>
-   <Command>Engine.stopFunction%28221%29%3B</Command>
-   <Command>Engine.stopFunction%28223%29%3B</Command>
-   <Command>Engine.stopFunction%28232%29%3B</Command>
-   <Command>Engine.stopFunction%28236%29%3B</Command>
-   <Command>Engine.stopFunction%28238%29%3B</Command>
-   <Command>Engine.stopFunction%28250%29%3B</Command>
-   <Command>Engine.stopFunction%28254%29%3B</Command>
-   <Command>Engine.stopFunction%28256%29%3B</Command>
-   <Command>Engine.stopFunction%28265%29%3B</Command>
-   <Command>Engine.stopFunction%28269%29%3B</Command>
-   <Command>Engine.stopFunction%28271%29%3B</Command>
-   <Command>Engine.stopFunction%28277%29%3B</Command>
-   <Command>Engine.stopFunction%28281%29%3B</Command>
-   <Command>Engine.stopFunction%28283%29%3B</Command>
-   <Command>Engine.stopFunction%28292%29%3B</Command>
-   <Command>Engine.stopFunction%28296%29%3B</Command>
-   <Command>Engine.stopFunction%28298%29%3B</Command>
-   <Command>Engine.stopFunction%28304%29%3B</Command>
-   <Command>Engine.stopFunction%28308%29%3B</Command>
-   <Command>Engine.stopFunction%28310%29%3B</Command>
-   <Command>Engine.stopFunction%28319%29%3B</Command>
-   <Command>Engine.stopFunction%28323%29%3B</Command>
-   <Command>Engine.stopFunction%28325%29%3B</Command>
-   <Command>Engine.stopFunction%28331%29%3B</Command>
-   <Command>Engine.stopFunction%28335%29%3B</Command>
-   <Command>Engine.stopFunction%28337%29%3B</Command>
-   <Command>Engine.stopFunction%28346%29%3B</Command>
-   <Command>Engine.stopFunction%28350%29%3B</Command>
-   <Command>Engine.stopFunction%28352%29%3B</Command>
-   <Command>Engine.stopFunction%28376%29%3B</Command>
-   <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28804%29%3B</Command>
-   <Command>Engine.stopFunction%28805%29%3B</Command>
-   <Command>Engine.stopFunction%28806%29%3B</Command>
-   <Command>Engine.stopFunction%28807%29%3B</Command>
-   <Command>Engine.stopFunction%28809%29%3B</Command>
-   <Command>Engine.stopFunction%28810%29%3B</Command>
-   <Command>Engine.stopFunction%28811%29%3B</Command>
-   <Command>Engine.stopFunction%28812%29%3B</Command>
-   <Command>Engine.stopFunction%28814%29%3B</Command>
-   <Command>Engine.stopFunction%28815%29%3B</Command>
-   <Command>Engine.stopFunction%28816%29%3B</Command>
-   <Command>Engine.stopFunction%28817%29%3B</Command>
-   <Command>Engine.stopFunction%28819%29%3B</Command>
-   <Command>Engine.stopFunction%28820%29%3B</Command>
-   <Command>Engine.stopFunction%28821%29%3B</Command>
-   <Command>Engine.stopFunction%28822%29%3B</Command>
-   <Command>Engine.stopFunction%28824%29%3B</Command>
-   <Command>Engine.stopFunction%28825%29%3B</Command>
-   <Command>Engine.stopFunction%28826%29%3B</Command>
-   <Command>Engine.stopFunction%28827%29%3B</Command>
-   <Command>Engine.stopFunction%28829%29%3B</Command>
-   <Command>Engine.stopFunction%28830%29%3B</Command>
-   <Command>Engine.stopFunction%28831%29%3B</Command>
-   <Command>Engine.stopFunction%28832%29%3B</Command>
-   <Command>Engine.stopFunction%28834%29%3B</Command>
-   <Command>Engine.stopFunction%28835%29%3B</Command>
-   <Command>Engine.stopFunction%28836%29%3B</Command>
-   <Command>Engine.stopFunction%28837%29%3B</Command>
-   <Command>Engine.stopFunction%28839%29%3B</Command>
-   <Command>Engine.stopFunction%28840%29%3B</Command>
-   <Command>Engine.stopFunction%28841%29%3B</Command>
-   <Command>Engine.stopFunction%28842%29%3B</Command>
-   <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.stopFunction%28403%29%3B</Command>
-   <Command>Engine.startFunction%2881%29%3BEngine.startFunction%2885%29%3BEngine.startFunction%2889%29%3BEngine.startFunction%2893%29%3Bif%28%21Engine.waitTime%28160%29%29return%3B</Command>
-  </Function>
   <Function ID="404" Type="Scene" Name="PAR LED 11 / BRANCO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="24">1,0,2,0,3,0,4,255,5,0,6,0,7,0</FixtureVal>
@@ -20642,7 +19656,7 @@
    <Command>function%20loadDegreeLimits%28%29%20%7B%20var%20next%3D%5B%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7Bvar%20a%3D%5B%5D%3Bfor%28var%20k%3D0%3Bk%3C4%3Bk%2B%2B%29%7Bvar%20ch%3D111%2Bm%2A8%2Bk%2A2%3Ba.push%28Engine.getChannelValue%282%2Cch%29%2B256%2AEngine.getChannelValue%282%2Cch%2B1%29-180%29%3B%7Dif%28a%5B0%5D%3C-180%7C%7Ca%5B1%5D%3E180%7C%7Ca%5B0%5D%3E%3Da%5B1%5D%7C%7Ca%5B2%5D%3C-100%7C%7Ca%5B3%5D%3E0%7C%7Ca%5B2%5D%3E%3Da%5B3%5D%29return%20false%3Bnext.push%28a%29%3B%7DdegreeLimits%3Dnext%3Breturn%20true%3B%20%7D</Command>
    <Command>function%20mirror%28p%29%20%7B%20return%20pair%28panValue%28-panDegrees%28p%5B0%5D%2A256%2Bp%5B1%5D%29%29%2Cp%5B2%5D%2A256%2Bp%5B3%5D%29%3B%20%7D</Command>
    <Command>function%20writePosition%28index%2C%20p%29%20%7B%20var%20l%3DdegreeLimits%5Bindex%5D%3B%20var%20x%3DMath.max%28l%5B0%5D%2CMath.min%28l%5B1%5D%2CpanDegrees%28p%5B0%5D%2A256%2Bp%5B1%5D%29%29%29%3Bvar%20y%3DMath.max%28l%5B2%5D%2CMath.min%28l%5B3%5D%2CtiltDegrees%28p%5B2%5D%2A256%2Bp%5B3%5D%29%29%29%3Bp%3Dpair%28panValue%28x%29%2CtiltValue%28y%29%29%3Brequests%5Bindex%5D%3Dp.slice%28%29%3Bfor%28var%20ch%3D0%3Bch%3C4%3Bch%2B%2B%29Engine.setFixture%28fixtures%5Bindex%5D%2Cch%2Cp%5Bch%5D%29%3B%20%7D</Command>
-   <Command>function%20route%28source%2C%20p%29%20%7B%20markingCancel%281%29%3BpadTargets%5Bsource%5D%3Dp.slice%28%29%3B%20var%20out%20%3D%20manualPosition%28p%29%3B%20if%20%28mode%20%3E%3D%200%20%26%26%20groups%5Bmode%5D.indexOf%28source%29%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20%7B%20var%20dest%20%3D%20groups%5Bmode%5D%5Bg%5D%3B%20var%20reflected%20%3D%20mode%20%3C%202%20%3F%20dest%20%21%3D%3D%20source%20%3A%20Math.floor%28dest%20%2F%202%29%20%21%3D%3D%20Math.floor%28source%20%2F%202%29%3B%20writePosition%28dest%2C%20reflected%20%3F%20mirror%28out%29%20%3A%20out%29%3B%20%7D%20%7D%20else%20writePosition%28source%2C%20out%29%3B%20%7D</Command>
+   <Command>function%20route%28source%2C%20p%29%20%7B%20cancelPosition%28%29%3BpadTargets%5Bsource%5D%3Dp.slice%28%29%3B%20var%20out%20%3D%20manualPosition%28p%29%3B%20if%20%28mode%20%3E%3D%200%20%26%26%20groups%5Bmode%5D.indexOf%28source%29%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20%7B%20var%20dest%20%3D%20groups%5Bmode%5D%5Bg%5D%3B%20var%20reflected%20%3D%20mode%20%3C%202%20%3F%20dest%20%21%3D%3D%20source%20%3A%20Math.floor%28dest%20%2F%202%29%20%21%3D%3D%20Math.floor%28source%20%2F%202%29%3B%20writePosition%28dest%2C%20reflected%20%3F%20mirror%28out%29%20%3A%20out%29%3B%20%7D%20%7D%20else%20writePosition%28source%2C%20out%29%3B%20%7D</Command>
    <Command>var%20padTargets%3D%5BinitialInput.slice%28%29%2CinitialInput.slice%28%29%2CinitialInput.slice%28%29%2CinitialInput.slice%28%29%5D%3Bvar%20pendingPadSync%3Dtrue%3B</Command>
    <Command>var%20requests%20%3D%20%5BinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%5D%3B%20var%20previous%20%3D%20inputPositions%28%29%3B%20var%20mode%20%3D%20-1%3B%20var%20centers%20%3D%20%5B0%2C0%2C0%2C0%2C0%5D%3B%20var%20shutterInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20offSeen%20%3D%200%3B%20var%20dimmerInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20sceneTriggers%20%3D%20%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%3B</Command>
    <Command>var%20readoutOverrideIds%3D%5B129%2C129%2C129%2C129%2C129%2C129%2C129%2C129%5D%3B</Command>
@@ -20658,12 +19672,10 @@
    <Command>function%20moveDimmerValue%28index%29%20%7B</Command>
    <Command>%20return%20Math.min%28255%2CMath.round%28Engine.getChannelValue%282%2C42%2Bindex%29%2A255%2F254%29%29%3B</Command>
    <Command>%7D</Command>
-   <Command>%2F%2A%20Marca%C3%A7%C3%A3o%20A%2FB%3A%20executada%20pelo%20%C3%BAnico%20roteador%20dos%20MOVEs%2C%20nunca%20por%20um%20segundo%20escritor.%20%2A%2F</Command>
-   <Command>var%20marking%20%3D%20null%3B</Command>
-   <Command>var%20markingSerial%20%3D%20Engine.getChannelValue%282%2C197%29%3B</Command>
-   <Command>var%20markingStatus%20%3D%200%3B</Command>
+   <Command>%2F%2F%20O%20banco%20de%20posi%C3%A7%C3%B5es%20recebe%20somente%20pedidos%20de%20focos%2C%20controle%20manual%20e%20aleat%C3%B3rio.</Command>
+   <Command>var%20positionSerial%20%3D%20Engine.getChannelValue%282%2C197%29%3B</Command>
    <Command>var%20positionMode%20%3D%200%3B</Command>
-   <Command>var%20positionCommand%20%3D%20markingRead%2820%29%3B</Command>
+   <Command>var%20positionCommand%20%3D%20Engine.getChannelValue%282%2C196%29%3B</Command>
    <Command>var%20positionCandidate%20%3D%20null%3B</Command>
    <Command>var%20positionFade%20%3D%20null%3B</Command>
    <Command>var%20randomMotion%20%3D%20null%3B</Command>
@@ -20672,9 +19684,9 @@
    <Command>%20for%28var%20id%3D378%3Bid%3C%3D388%3Bid%2B%2B%29if%28Engine.isFunctionRunning%28id%29%29Engine.stopFunction%28id%29%3B</Command>
    <Command>%20mode%3D-1%3B</Command>
    <Command>%7D</Command>
-   <Command>function%20markingSelectScene%28scene%2CfromRandom%29%20%7B</Command>
+   <Command>function%20selectPosition%28scene%2CfromRandom%29%20%7B</Command>
    <Command>%20if%28%21fromRandom%29randomCancel%28%29%3B</Command>
-   <Command>%20markingCancel%285%29%3BpositionRelease%28%29%3B</Command>
+   <Command>%20positionRelease%28%29%3B</Command>
    <Command>%20var%20targets%3D%5B%5D%3B</Command>
    <Command>%20for%28var%20move%3D0%3Bmove%3C4%3Bmove%2B%2B%29for%28var%20axis%3D0%3Baxis%3C2%3Baxis%2B%2B%29%7B</Command>
    <Command>%20%20var%20percent%3DMath.max%280%2CMath.min%28100%2CEngine.getChannelValue%282%2C%28scene%3D%3D%3D10%3F212%3Ascene%3C8%3F47%2Bscene%2A8%3A146%2B%28scene-8%29%2A8%29%2Bmove%2A2%2Baxis%29%29%29%3B</Command>
@@ -20692,65 +19704,38 @@
    <Command>function%20randomStart%28%29%20%7B</Command>
    <Command>%20if%28%21Engine.isFunctionRunning%28890%29%29return%3B</Command>
    <Command>%20var%20previousScene%3DpositionMode%3D%3D%3D12%3F10%3ApositionMode%3E%3D1%26%26positionMode%3C%3D10%3FpositionMode-1%3A-1%3B</Command>
-   <Command>%20markingCancel%28%29%3BpositionFade%3Dnull%3BpositionRelease%28%29%3B</Command>
+   <Command>%20positionFade%3Dnull%3BpositionRelease%28%29%3B</Command>
    <Command>%20randomMotion%3D%7Blast%3ApreviousScene%2CnextAt%3A0%7D%3B</Command>
    <Command>%7D</Command>
    <Command>function%20movementTick%28%29%20%7B</Command>
-   <Command>%20if%28randomMotion%26%26%21Engine.isFunctionRunning%28890%29%29%7BrandomMotion%3Dnull%3Bif%28positionFade%29positionMode%3D0%3BpositionFade%3Dnull%3BmarkingSyncPads%28%29%3B%7D</Command>
+   <Command>%20if%28randomMotion%26%26%21Engine.isFunctionRunning%28890%29%29%7BrandomMotion%3Dnull%3Bif%28positionFade%29positionMode%3D0%3BpositionFade%3Dnull%3BsyncPositionPads%28%29%3B%7D</Command>
    <Command>%20var%20now%3DDate.now%28%29%3B</Command>
    <Command>%20if%28positionFade%29%7B</Command>
    <Command>%20%20var%20fraction%3D%28now-positionFade.started%29%2FpositionFade.duration%3B</Command>
-   <Command>%20%20markingInterpolate%28positionFade.from%2CpositionFade.targets%2Cfraction%2Ctrue%29%3B</Command>
-   <Command>%20%20if%28fraction%3E%3D1%29%7BpositionFade%3Dnull%3BmarkingSyncPads%28%29%3Bif%28randomMotion%29randomMotion.nextAt%3Dnow%2B625%3B%7D</Command>
+   <Command>%20%20interpolatePosition%28positionFade.from%2CpositionFade.targets%2Cfraction%2Ctrue%29%3B</Command>
+   <Command>%20%20if%28fraction%3E%3D1%29%7BpositionFade%3Dnull%3BsyncPositionPads%28%29%3Bif%28randomMotion%29randomMotion.nextAt%3Dnow%2B625%3B%7D</Command>
    <Command>%20%7D</Command>
    <Command>%20if%28randomMotion%26%26%21positionFade%26%26now%3E%3DrandomMotion.nextAt%29%7B</Command>
    <Command>%20%20var%20next%3DMath.floor%28Math.random%28%29%2A%28randomMotion.last%3C0%3F11%3A10%29%29%3B</Command>
    <Command>%20%20if%28randomMotion.last%3E%3D0%26%26next%3E%3DrandomMotion.last%29next%2B%2B%3B</Command>
-   <Command>%20%20randomMotion.last%3Dnext%3BmarkingSelectScene%28next%2Ctrue%29%3B</Command>
+   <Command>%20%20randomMotion.last%3Dnext%3BselectPosition%28next%2Ctrue%29%3B</Command>
    <Command>%20%7D</Command>
    <Command></Command>
    <Command>%7D</Command>
+   <Command>function%20cancelPosition%28%29%20%7B</Command>
+   <Command>%20randomCancel%28%29%3BpositionFade%3Dnull%3BpositionMode%3D0%3B</Command>
+   <Command>%7D</Command>
    <Command>function%20positionDispatch%28command%29%20%7B</Command>
-   <Command>%20if%28command%3D%3D%3D1%29markingStart%28%29%3B</Command>
-   <Command>%20else%20if%28command%3D%3D%3D4%29randomStart%28%29%3B</Command>
-   <Command>%20else%20if%28command%3D%3D%3D2%29%7BrandomCancel%28%29%3BpositionFade%3Dnull%3BmarkingCancel%28%29%3BmarkingStatus%3D0%3BpositionMode%3D0%3B%7D</Command>
-   <Command>%20else%20if%28command%3D%3D%3D3%29%7BrandomCancel%28%29%3BpositionFade%3Dnull%3BmarkingCancel%28%29%3BmarkingStatus%3D0%3BpositionMode%3D0%3BpositionRelease%28%29%3BmarkingSyncPads%28%29%3B%7D</Command>
-   <Command>%20else%20if%28command%3E%3D10%26%26command%3C%3D20%29markingSelectScene%28command-10%29%3B</Command>
+   <Command>%20if%28command%3D%3D%3D4%29randomStart%28%29%3B</Command>
+   <Command>%20else%20if%28command%3D%3D%3D3%29%7BcancelPosition%28%29%3BpositionRelease%28%29%3BsyncPositionPads%28%29%3B%7D</Command>
+   <Command>%20else%20if%28command%3E%3D10%26%26command%3C%3D20%29selectPosition%28command-10%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>function%20markingOwnPower%28value%29%20%7B</Command>
-   <Command>%20if%28%21marking%29return%20false%3B</Command>
-   <Command>%20if%28Engine.isFunctionRunning%28884%29%7C%7CEngine.isFunctionRunning%28885%29%29marking.powerSyncUntil%3DDate.now%28%29%2B400%3B</Command>
-   <Command>%20return%20value%3D%3D%3D255%20%7C%7C%20%28value%3D%3D%3D254%20%26%26%20Date.now%28%29%3C%28marking.powerSyncUntil%7C%7C0%29%29%3B</Command>
-   <Command>%7D</Command>
-   <Command>function%20markingRead%28index%29%20%7B%20return%20Engine.getChannelValue%282%2C176%2Bindex%29%3B%20%7D</Command>
-   <Command>function%20markingTargets%28offset%29%20%7B</Command>
-   <Command>%20var%20result%3D%5B%5D%3B</Command>
-   <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29result.push%28pair%2853760-Math.max%280%2CMath.min%28100%2CmarkingRead%28offset%2Bm%2A2%29%29%29%2A20480%2F100%2C4352%2BMath.max%280%2CMath.min%28100%2CmarkingRead%28offset%2Bm%2A2%2B1%29%29%29%2A28160%2F100%29%29%3B</Command>
-   <Command>%20return%20result%3B</Command>
-   <Command>%7D</Command>
-   <Command>function%20markingSyncPads%28%29%20%7B</Command>
+   <Command>function%20syncPositionPads%28%29%20%7B</Command>
    <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29padTargets%5Bm%5D%3DmanualInput%28requests%5Bm%5D%29%3B</Command>
    <Command>%20pendingPadSync%3Dtrue%3B</Command>
    <Command>%7D</Command>
-   <Command>function%20markingCancel%28reason%2CkeepDark%29%20%7B</Command>
-   <Command>%20if%28reason%3D%3D%3D1%7C%7Creason%3D%3D%3D3%7C%7Creason%3D%3D%3D4%29%7BrandomCancel%28%29%3BpositionFade%3Dnull%3BpositionMode%3D0%3BmarkingStatus%3D0%3B%7D</Command>
-   <Command>%20if%28keepDark%29%7BrandomCancel%28%29%3BpositionFade%3Dnull%3B%7D</Command>
-   <Command>%20if%28%21marking%29return%3B</Command>
-   <Command>%20if%28marking.phase%3D%3D%3D3%26%26%21keepDark%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2C255%29%3B</Command>
-   <Command>%20marking%3Dnull%3BmarkingStatus%3D0%3BpositionMode%3D0%3BmarkingSyncPads%28%29%3B</Command>
-   <Command>%7D</Command>
-   <Command>function%20markingStart%28%29%20%7B</Command>
-   <Command>%20randomCancel%28%29%3BpositionFade%3Dnull%3BmarkingCancel%28%29%3B</Command>
-   <Command>%20if%28markingRead%2817%29%3C%3DmarkingRead%2816%29%29%7BmarkingStatus%3D7%3Breturn%3B%7D</Command>
-   <Command>%20operationSyncPower%28true%29%3B</Command>
-   <Command>%20powerTarget%3D255%3BpendingPowerSync%3Dtrue%3B</Command>
-   <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7BoperationWrite%28fixtures%5Bm%5D%2C5%2C255%29%3BoperationWrite%28fixtures%5Bm%5D%2C6%2C0%29%3B%7D</Command>
-   <Command>%20positionRelease%28%29%3BpositionMode%3D11%3B</Command>
-   <Command>%20marking%3D%7Bstarted%3ADate.now%28%29%2Cfrom%3Arequests.map%28function%28p%29%7Breturn%20p.slice%28%29%3B%7D%29%2Ca%3AmarkingTargets%280%29%2Cb%3AmarkingTargets%288%29%2Cfast%3AMath.max%281%2CMath.min%2810%2CmarkingRead%2816%29%29%29%2A1000%2Cslow%3AMath.max%283%2CMath.min%28120%2CmarkingRead%2817%29%29%29%2A1000%2Cpulse%3AMath.max%281%2CMath.min%2810%2CmarkingRead%2818%29%29%29%2A100%2CpostFlashWait%3AMath.max%280%2CMath.min%28120%2CmarkingRead%2819%29%29%29%2A1000%2Cphase%3A0%7D%3B</Command>
-   <Command>%20previous%3DinputPositions%28%29%3B</Command>
-   <Command>%7D</Command>
-   <Command>function%20markingInterpolate%28from%2Cto%2Cfraction%2Csmooth%29%20%7B</Command>
+   <Command>function%20interpolatePosition%28from%2Cto%2Cfraction%2Csmooth%29%20%7B</Command>
    <Command>%20var%20t%3DMath.max%280%2CMath.min%281%2Cfraction%29%29%3Bif%28smooth%29t%3Dt%2At%2A%283-2%2At%29%3B</Command>
    <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7B</Command>
    <Command>%20%20var%20x%3D%28from%5Bm%5D%5B0%5D%2A256%2Bfrom%5Bm%5D%5B1%5D%29%2A%281-t%29%2B%28to%5Bm%5D%5B0%5D%2A256%2Bto%5Bm%5D%5B1%5D%29%2At%3B</Command>
@@ -20758,38 +19743,20 @@
    <Command>%20%20writePosition%28m%2Cpair%28x%2Cy%29%29%3B</Command>
    <Command>%20%7D</Command>
    <Command>%7D</Command>
-   <Command>function%20markingTick%28%29%20%7B</Command>
-   <Command>%20var%20serial%3DmarkingRead%2821%29%2Ccommand%3DmarkingRead%2820%29%3B</Command>
-   <Command>%20%2F%2F%20Coalesce%20o%20par%20comando%2Fserial%20ap%C3%B3s%20uma%20leitura%20est%C3%A1vel.%20N%C3%A3o%20h%C3%A1%20emissores</Command>
-   <Command>%20%2F%2F%20atrasados%20dos%20focos%3A%20o%20%C3%BAltimo%20pedido%20observado%20substitui%20o%20anterior.</Command>
-   <Command>%20if%28serial%21%3D%3DmarkingSerial%7C%7Ccommand%21%3D%3DpositionCommand%29%7B</Command>
-   <Command>%20%20markingSerial%3Dserial%3BpositionCommand%3Dcommand%3BpositionCandidate%3D%7Bcommand%3Acommand%2Cserial%3Aserial%7D%3B</Command>
-   <Command>%20%7Delse%20if%28positionCandidate%29%7BpositionDispatch%28positionCandidate.command%29%3BpositionCandidate%3Dnull%3B%7D</Command>
-   <Command>%20if%28%21marking%29return%3B</Command>
-   <Command>%20var%20now%3DDate.now%28%29%2Celapsed%3Dnow-marking.started%3B</Command>
-   <Command>%20var%20phase%3Dmarking.phase%7C%7C1%3B</Command>
-   <Command>%20var%20duration%3Dphase%3D%3D%3D1%3Fmarking.fast%3Aphase%3D%3D%3D2%3F1000%3Aphase%3D%3D%3D4%3Fmarking.postFlashWait%3Aphase%3D%3D%3D3%3Fmarking.pulse%3Amarking.slow%3B</Command>
-   <Command>%20if%28elapsed%3E%3Dduration%29%7B</Command>
-   <Command>%20%20if%28phase%3D%3D%3D1%29markingInterpolate%28marking.a%2Cmarking.a%2C1%2Cfalse%29%3B</Command>
-   <Command>%20%20if%28phase%3D%3D%3D5%29markingInterpolate%28marking.b%2Cmarking.b%2C1%2Cfalse%29%3B</Command>
-   <Command>%20%20phase%2B%2B%3Bif%28phase%3D%3D%3D4%26%26marking.postFlashWait%3D%3D%3D0%29phase%3D5%3Bmarking.started%3Dnow%3Belapsed%3D0%3B</Command>
-   <Command>%20%7D</Command>
-   <Command>%20if%28phase%21%3D%3Dmarking.phase%29%7B</Command>
-   <Command>%20%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2Cphase%3D%3D%3D3%3F0%3A255%29%3B</Command>
-   <Command>%20%20marking.phase%3Dphase%3BmarkingStatus%3Dphase%3B</Command>
-   <Command>%20%7D</Command>
-   <Command>%20if%28phase%3D%3D%3D1%29markingInterpolate%28marking.from%2Cmarking.a%2Celapsed%2Fmarking.fast%2Ctrue%29%3B</Command>
-   <Command>%20else%20if%28phase%3C5%29markingInterpolate%28marking.a%2Cmarking.a%2C1%2Cfalse%29%3B</Command>
-   <Command>%20else%20if%28phase%3D%3D%3D5%29markingInterpolate%28marking.a%2Cmarking.b%2Celapsed%2Fmarking.slow%2Cfalse%29%3B</Command>
-   <Command>%20if%28phase%3D%3D%3D6%29%7Bmarking%3Dnull%3BmarkingSyncPads%28%29%3B%7D</Command>
+   <Command>function%20positionTick%28%29%20%7B</Command>
+   <Command>%20var%20serial%3DEngine.getChannelValue%282%2C197%29%2Ccommand%3DEngine.getChannelValue%282%2C196%29%3B</Command>
+   <Command>%20%2F%2F%20Aguarda%20o%20par%20comando%2Fserial%20estabilizar%20antes%20de%20aplicar%20o%20%C3%BAltimo%20pedido.</Command>
+   <Command>%20if%28serial%21%3D%3DpositionSerial%7C%7Ccommand%21%3D%3DpositionCommand%29%7B</Command>
+   <Command>%20%20positionSerial%3Dserial%3BpositionCommand%3Dcommand%3BpositionCandidate%3Dcommand%3B</Command>
+   <Command>%20%7Delse%20if%28positionCandidate%21%3D%3Dnull%29%7BpositionDispatch%28positionCandidate%29%3BpositionCandidate%3Dnull%3B%7D</Command>
    <Command>%7D</Command>
-   <Command>function%20markingWatchPending%28%29%20%7B</Command>
-   <Command>%20if%28%28%21marking%26%26%21positionFade%26%26%21randomMotion%29%7C%7C%21pendingPadSync%29return%3B</Command>
+   <Command>function%20watchPendingPosition%28%29%20%7B</Command>
+   <Command>%20if%28%28%21positionFade%26%26%21randomMotion%29%7C%7C%21pendingPadSync%29return%3B</Command>
    <Command>%20var%20inputs%3DinputPositions%28%29%3B</Command>
    <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7B</Command>
    <Command>%20%20var%20changed%3DJSON.stringify%28inputs%5Bm%5D%29%21%3D%3DJSON.stringify%28previous%5Bm%5D%29%2Cecho%3Dtrue%3B</Command>
    <Command>%20%20for%28var%20axis%3D0%3Baxis%3C2%3Baxis%2B%2B%29%7Bvar%20c%3Daxis%2A2%3Bif%28Math.abs%28inputs%5Bm%5D%5Bc%5D%2A256%2Binputs%5Bm%5D%5Bc%2B1%5D-padTargets%5Bm%5D%5Bc%5D%2A256-padTargets%5Bm%5D%5Bc%2B1%5D%29%3E257%29echo%3Dfalse%3B%7D</Command>
-   <Command>%20%20if%28changed%26%26%21echo%29%7BmarkingCancel%281%29%3Broute%28m%2Cinputs%5Bm%5D%29%3Bprevious%3Dinputs%3Breturn%3B%7D</Command>
+   <Command>%20%20if%28changed%26%26%21echo%29%7Broute%28m%2Cinputs%5Bm%5D%29%3Bprevious%3Dinputs%3Breturn%3B%7D</Command>
    <Command>%20%7D</Command>
    <Command>%7D</Command>
    <Command>var%20operationLevels%3D%5B%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%5D%3B</Command>
@@ -20811,21 +19778,19 @@
    <Command>%20%7D</Command>
    <Command>%20function%20same%28values%2Cmixed%29%7Bfor%28var%20i%3D1%3Bi%3Cvalues.length%3Bi%2B%2B%29if%28values%5Bi%5D%21%3D%3Dvalues%5B0%5D%29return%20mixed%3Breturn%20values%5B0%5D%3B%7D</Command>
    <Command>%20var%20color%3Dsame%28colors%2C-1%29%2CcolorCode%3Dcolor%3D%3D%3D0%3F0%3Acolor%3D%3D%3D55%3F1%3Acolor%3D%3D%3D110%3F2%3Acolor%3D%3D%3D20%3F3%3Acolor%3D%3D%3D-1%3F5%3A4%3B</Command>
-   <Command>%20var%20values%3D%5BpositionMode%2CmarkingStatus%2CcolorCode%2Csame%28optics%2C16%29%2Csame%28strobes%2C4%29%2Csame%28brightness%2C101%29%5D%2Cranges%3D%5B12%2C7%2C5%2C16%2C4%2C101%5D%3B</Command>
+   <Command>%20var%20values%3D%5BpositionMode%2C0%2CcolorCode%2Csame%28optics%2C16%29%2Csame%28strobes%2C4%29%2Csame%28brightness%2C101%29%5D%2Cranges%3D%5B12%2C7%2C5%2C16%2C4%2C101%5D%3B</Command>
    <Command>%20%2F%2F%20Dois%20bytes%20no%20interior%20da%20faixa%20de%20arredondamento%20mant%C3%AAm%20o%20mesmo%20estado.</Command>
    <Command>%20%2F%2F%20O%20pequeno%20heartbeat%20atualiza%20os%20monitores%20ao%20trocar%20a%20p%C3%A1gina%20nativa.</Command>
    <Command>%20var%20blink%3DMath.floor%28Date.now%28%29%2F300%29%252%3B</Command>
    <Command>%20for%28var%20i%3D0%3Bi%3Cvalues.length%3Bi%2B%2B%29%7B</Command>
+   <Command>%20%20if%28i%3D%3D%3D1%29continue%3B</Command>
    <Command>%20%20var%20encoded%3DMath.max%280%2CMath.min%28254%2CMath.ceil%28%28values%5Bi%5D-0.49%29%2A255%2Franges%5Bi%5D%29%29%29%3B</Command>
    <Command>%20%20var%20byte%3Dencoded%2Bblink%3B</Command>
    <Command>%20%20if%28operationLastBytes%5Bi%5D%21%3D%3Dbyte%29%7BEngine.setFixture%2842%2Ci%2Cbyte%29%3BoperationLastBytes%5Bi%5D%3Dbyte%3B%7D</Command>
    <Command>%20%7D</Command>
    <Command>%7D</Command>
-   <Command>function%20markingFeedback%28%29%20%7B</Command>
+   <Command>function%20positionFeedback%28%29%20%7B</Command>
    <Command>%20movementTick%28%29%3BoperationStatus%28%29%3BselectionTick%28%29%3BupdateStrobeWhite%28%29%3B</Command>
-   <Command>%20Engine.setFixture%2841%2C11%2CMath.ceil%28positionMode%2A255%2F12%29%29%3B</Command>
-   <Command>%20%2F%2F%20O%20Input%20nativo%20trunca%20a%20escala%3A%20usar%20teto%2C%20sem%20oscilar%20para%20a%20etapa%20anterior.</Command>
-   <Command>%20Engine.setFixture%2841%2C10%2CmarkingStatus%3D%3D%3D7%3F255%3AMath.ceil%28markingStatus%2A255%2F7%29%2B%28Math.floor%28Date.now%28%29%2F300%29%252%29%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>%2F%2F%20O%20potenci%C3%B4metro%20nativo%20acompanha%20o%20atributo%20de%20intensidade%20da%20fun%C3%A7%C3%A3o%20898.</Command>
@@ -20870,15 +19835,15 @@
    <Command></Command>
    <Command>while%20%28true%29%20%7B</Command>
    <Command>for%28var%20optical%3D0%3Boptical%3C5%3Boptical%2B%2B%29%7Bvar%20level%3DEngine.getChannelValue%282%2CopticControlChannels%5Boptical%5D%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Boptical%5D%2Clevel%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%26%26%28%28opticPhysicalChannels%5Boptical%5D%3D%3D%3D8%26%26level%3E0%29%7C%7C%28opticPhysicalChannels%5Boptical%5D%3D%3D%3D9%26%26level%3E7%29%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3BopticManualInputs%5Boptical%5D%3Dlevel%3B%7D</Command>
-   <Command>var%20opticRequest%3DEngine.getChannelValue%282%2C145%29%3Bif%28opticRequest%21%3D%3DlastOpticRequest%29%7Bvar%20command%3DEngine.getChannelValue%282%2C144%29%3BmarkingCancel%282%2Ccommand%3D%3D%3D21%29%3Bif%28command%3E%3D1%26%26command%3C%3D7%29%7Bvar%20options%3D%5B%5Bnull%2C16%2C0%2C0%2C0%5D%2C%5Bnull%2C0%2C64%2C0%2C0%5D%2C%5Bnull%2C160%2C0%2C0%2C0%5D%2C%5Bnull%2C48%2C128%2C0%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%2C%5Bnull%2C64%2C200%2C96%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%5D%3Bvar%20settings%3Doptions%5Bcommand-1%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20k%3D0%3Bk%3C5%3Bk%2B%2B%29if%28settings%5Bk%5D%21%3D%3Dnull%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Bk%5D%2Csettings%5Bk%5D%29%3Bif%28command%21%3D%3D7%26%26%28settings%5B1%5D%3E0%7C%7Csettings%5B2%5D%3E7%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3Bif%28command%3D%3D%3D7%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2C0%29%3B%7Delse%20if%28command%3E%3D10%26%26command%3C%3D13%29%7Bvar%20strobe%3D%5B0%2C25%2C90%2C180%5D%5Bcommand-10%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2Cstrobe%29%3B%7Dif%28command%3E%3D30%26%26command%3C%3D33%29%7Bvar%20color%3D%5B0%2C55%2C110%2C20%5D%5Bcommand-30%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C7%2Ccolor%29%3B%7Dif%28command%3D%3D%3D20%7C%7Ccommand%3D%3D%3D21%29%7BoperationSyncPower%28command%3D%3D%3D20%29%3BpowerTarget%3Dcommand%3D%3D%3D20%3F255%3A0%3BpendingPowerSync%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2CpowerTarget%2C700%29%3B%7DlastOpticRequest%3DopticRequest%3B%7D</Command>
+   <Command>var%20opticRequest%3DEngine.getChannelValue%282%2C145%29%3Bif%28opticRequest%21%3D%3DlastOpticRequest%29%7Bvar%20command%3DEngine.getChannelValue%282%2C144%29%3Bif%28command%3D%3D%3D21%29cancelPosition%28%29%3Bif%28command%3E%3D1%26%26command%3C%3D7%29%7Bvar%20options%3D%5B%5Bnull%2C16%2C0%2C0%2C0%5D%2C%5Bnull%2C0%2C64%2C0%2C0%5D%2C%5Bnull%2C160%2C0%2C0%2C0%5D%2C%5Bnull%2C48%2C128%2C0%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%2C%5Bnull%2C64%2C200%2C96%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%5D%3Bvar%20settings%3Doptions%5Bcommand-1%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20k%3D0%3Bk%3C5%3Bk%2B%2B%29if%28settings%5Bk%5D%21%3D%3Dnull%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Bk%5D%2Csettings%5Bk%5D%29%3Bif%28command%21%3D%3D7%26%26%28settings%5B1%5D%3E0%7C%7Csettings%5B2%5D%3E7%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3Bif%28command%3D%3D%3D7%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2C0%29%3B%7Delse%20if%28command%3E%3D10%26%26command%3C%3D13%29%7Bvar%20strobe%3D%5B0%2C25%2C90%2C180%5D%5Bcommand-10%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2Cstrobe%29%3B%7Dif%28command%3E%3D30%26%26command%3C%3D33%29%7Bvar%20color%3D%5B0%2C55%2C110%2C20%5D%5Bcommand-30%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C7%2Ccolor%29%3B%7Dif%28command%3D%3D%3D20%7C%7Ccommand%3D%3D%3D21%29%7BoperationSyncPower%28command%3D%3D%3D20%29%3BpowerTarget%3Dcommand%3D%3D%3D20%3F255%3A0%3BpendingPowerSync%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2CpowerTarget%2C700%29%3B%7DlastOpticRequest%3DopticRequest%3B%7D</Command>
    <Command></Command>
    <Command>var%20applyLimits%3DEngine.getChannelValue%282%2C143%29%3Bif%28applyLimits%3D%3D%3D255%26%26limitsTrigger%21%3D%3D255%26%26loadDegreeLimits%28%29%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29writePosition%28m%2Crequests%5Bm%5D%29%3B%7DlimitsTrigger%3DapplyLimits%3B</Command>
    <Command>var%20nextMode%20%3D%20-1%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%203%3B%20j%2B%2B%29%20if%20%28Engine.isFunctionRunning%28638%20%2B%20j%29%29%20nextMode%20%3D%20j%3B</Command>
-   <Command>if%20%28nextMode%20%21%3D%3D%20mode%29%20%7B%20markingCancel%283%29%3B%20if%20%28nextMode%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5BnextMode%5D.length%3B%20g%2B%2B%29%20if%20%28%21center%28groups%5BnextMode%5D%5Bg%5D%29%29%20return%3B%20mode%20%3D%20nextMode%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20route%28groups%5Bmode%5D%5Bg%5D%2C%20initialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20else%20mode%20%3D%20-1%3B%20%7D</Command>
-   <Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%205%3B%20i%2B%2B%29%20%7B%20var%20v%20%3D%20Engine.getChannelValue%282%2C%2016%2Bi%29%3B%20if%20%28v%20%3D%3D%3D%20255%20%26%26%20centers%5Bi%5D%20%21%3D%3D%20255%29%20%7B%20markingCancel%284%29%3Bif%20%28%21center%28i%29%29%20return%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20if%20%28i%20%3D%3D%3D%204%29%20%7B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20route%28j%2CinitialInput%29%3B%20%7D%20else%20route%28i%2CinitialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20centers%5Bi%5D%20%3D%20v%3B%20%7D</Command>
-   <Command>for%20%28var%20scene%20%3D%200%3B%20scene%20%3C%2010%3B%20scene%2B%2B%29%20%7B%20var%20trigger%20%3D%20Engine.getChannelValue%282%2Cscene%3C8%3F21%2Bscene%3A162%2Bscene-8%29%3B%20if%20%28trigger%20%3D%3D%3D%20255%20%26%26%20sceneTriggers%5Bscene%5D%20%21%3D%3D%20255%29%20%7B%20markingSelectScene%28scene%29%3B%20%7D%20sceneTriggers%5Bscene%5D%20%3D%20trigger%3B%20%7D</Command>
+   <Command>if%20%28nextMode%20%21%3D%3D%20mode%29%20%7B%20cancelPosition%28%29%3B%20if%20%28nextMode%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5BnextMode%5D.length%3B%20g%2B%2B%29%20if%20%28%21center%28groups%5BnextMode%5D%5Bg%5D%29%29%20return%3B%20mode%20%3D%20nextMode%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20route%28groups%5Bmode%5D%5Bg%5D%2C%20initialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20else%20mode%20%3D%20-1%3B%20%7D</Command>
+   <Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%205%3B%20i%2B%2B%29%20%7B%20var%20v%20%3D%20Engine.getChannelValue%282%2C%2016%2Bi%29%3B%20if%20%28v%20%3D%3D%3D%20255%20%26%26%20centers%5Bi%5D%20%21%3D%3D%20255%29%20%7B%20cancelPosition%28%29%3Bif%20%28%21center%28i%29%29%20return%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20if%20%28i%20%3D%3D%3D%204%29%20%7B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20route%28j%2CinitialInput%29%3B%20%7D%20else%20route%28i%2CinitialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20centers%5Bi%5D%20%3D%20v%3B%20%7D</Command>
+   <Command>for%20%28var%20scene%20%3D%200%3B%20scene%20%3C%2010%3B%20scene%2B%2B%29%20%7B%20var%20trigger%20%3D%20Engine.getChannelValue%282%2Cscene%3C8%3F21%2Bscene%3A162%2Bscene-8%29%3B%20if%20%28trigger%20%3D%3D%3D%20255%20%26%26%20sceneTriggers%5Bscene%5D%20%21%3D%3D%20255%29%20%7B%20selectPosition%28scene%29%3B%20%7D%20sceneTriggers%5Bscene%5D%20%3D%20trigger%3B%20%7D</Command>
    <Command></Command>
-   <Command>markingWatchPending%28%29%3B</Command>
+   <Command>watchPendingPosition%28%29%3B</Command>
    <Command>if%28pendingPadSync%26%26JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D</Command>
    <Command>if%28pendingPadSync%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%3D%3D%3D255%3F254%3ApadTargets%5Bm%5D%5Bc%5D%2B1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bif%28JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D%7D</Command>
    <Command>var%20first%20%3D%20inputPositions%28%29%3B%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B%20var%20current%20%3D%20inputPositions%28%29%3B</Command>
@@ -20888,8 +19853,8 @@
    <Command>%20if%28%21matched%29%7BEngine.setFixture%2838%2C46%2CpowerTarget%3D%3D%3D255%3F254%3A1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3BEngine.setFixture%2838%2C46%2CpowerTarget%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bmatched%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29if%28moveDimmerValue%28m%29%21%3D%3DpowerTarget%29matched%3Dfalse%3B%7D</Command>
    <Command>%20if%28matched%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29dimmerInputs%5Bm%5D%3DpowerTarget%3BpendingPowerSync%3Dfalse%3B%7D</Command>
    <Command>%7D</Command>
-   <Command>for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20dimmer%20%3D%20moveDimmerValue%28j%29%3B%20if%20%28%21pendingPowerSync%20%26%26%20dimmer%20%21%3D%3D%20dimmerInputs%5Bj%5D%29%20%7B%20if%28%21markingOwnPower%28dimmer%29%29%7BmarkingCancel%286%29%3BoperationWrite%28fixtures%5Bj%5D%2C5%2Cdimmer%29%3B%7D%20%7D%20dimmerInputs%5Bj%5D%3Ddimmer%3B%20%7D%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20level%20%3D%20Engine.getChannelValue%282%2C37%2Bj%29%3B%20if%20%28level%20%21%3D%3D%20shutterInputs%5Bj%5D%29%20%7BmarkingCancel%287%29%3BoperationWrite%28fixtures%5Bj%5D%2C6%2Clevel%29%3B%7D%20shutterInputs%5Bj%5D%3Dlevel%3B%20%7D%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>markingTick%28%29%3BmarkingFeedback%28%29%3B</Command>
+   <Command>for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20dimmer%20%3D%20moveDimmerValue%28j%29%3B%20if%20%28%21pendingPowerSync%20%26%26%20dimmer%20%21%3D%3D%20dimmerInputs%5Bj%5D%29%20%7B%20operationWrite%28fixtures%5Bj%5D%2C5%2Cdimmer%29%3B%20%7D%20dimmerInputs%5Bj%5D%3Ddimmer%3B%20%7D%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20level%20%3D%20Engine.getChannelValue%282%2C37%2Bj%29%3B%20if%20%28level%20%21%3D%3D%20shutterInputs%5Bj%5D%29%20operationWrite%28fixtures%5Bj%5D%2C6%2Clevel%29%3B%20shutterInputs%5Bj%5D%3Dlevel%3B%20%7D%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
+   <Command>positionTick%28%29%3BpositionFeedback%28%29%3B</Command>
    <Command>var%20readoutAddresses%20%3D%20%5B200%2C220%2C240%2C260%5D%3B%20for%20%28var%20r%20%3D%200%3B%20r%20%3C%204%3B%20r%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20base%20%3D%20readoutAddresses%5Br%5D%20%2B%20axis%20%2A%202%3B%20var%20position%20%3D%20Engine.getChannelValue%280%2Cbase%29%20%2A%20256%20%2B%20Engine.getChannelValue%280%2Cbase%20%2B%201%29%3B%20var%20readout%20%3D%20847%20%2B%20r%20%2A%202%20%2B%20axis%3B%20if%20%28%21Engine.isFunctionRunning%28readout%29%29%20%7B%20Engine.setFunctionAttribute%28readout%2C0%2C0.99%29%3B%20Engine.setFunctionAttribute%28readout%2C0%2C1%29%3B%20Engine.startFunction%28readout%29%3B%20%7D%20var%20displayed%20%3D%20Math.round%28axis%3D%3D%3D0%3FMath.max%280%2CMath.min%28100%2C%2853760-position%29%2A100%2F20480%29%29%3AMath.max%280%2CMath.min%28100%2C%28position-4352%29%2A100%2F28160%29%29%29%3B%20var%20percent%20%3D%20%28Math.max%281%2CMath.round%28displayed%20%2A%20255%20%2F%20100%29%29%20-%201%29%20%2F%20254%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20%7B%20Engine.setFunctionAttribute%28readout%2C128%2Cpercent%29%3B%20if%20%28Engine.isFunctionRunning%28readout%29%20%26%26%20Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20%7B%20var%20slot%3Dr%2A2%2Baxis%3B%20Engine.setFunctionAttribute%28readout%2CreadoutOverrideIds%5Bslot%5D%2Cpercent%29%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20readoutOverrideIds%5Bslot%5D%3DreadoutOverrideIds%5Bslot%5D%3E%3D4096%3F129%3AreadoutOverrideIds%5Bslot%5D%2B1%3B%20%7D%20%7D%20%7D%20%7D</Command>
    <Command>%7D</Command>
   </Function>
@@ -22963,8 +21928,6 @@
    <Command>Engine.stopFunction%28833%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
-   <Command>Engine.stopFunction%28402%29%3B</Command>
-   <Command>Engine.stopFunction%28403%29%3B</Command>
    <Command>Engine.startFunction%28804%29%3B</Command>
    <Command>Engine.startFunction%28805%29%3B</Command>
    <Command>Engine.startFunction%28806%29%3B</Command>
@@ -22994,10 +21957,6 @@
    <Command>Engine.stopFunction%28189%29%3B</Command>
    <Command>Engine.stopFunction%28190%29%3B</Command>
    <Command>Engine.stopFunction%28191%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
    <Command>Engine.stopFunction%28809%29%3B</Command>
    <Command>Engine.stopFunction%28810%29%3B</Command>
    <Command>Engine.stopFunction%28811%29%3B</Command>
@@ -23083,8 +22042,6 @@
    <Command>Engine.stopFunction%28833%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
-   <Command>Engine.stopFunction%28402%29%3B</Command>
-   <Command>Engine.stopFunction%28403%29%3B</Command>
    <Command>Engine.startFunction%28809%29%3B</Command>
    <Command>Engine.startFunction%28810%29%3B</Command>
    <Command>Engine.startFunction%28811%29%3B</Command>
@@ -23114,10 +22071,6 @@
    <Command>Engine.stopFunction%28189%29%3B</Command>
    <Command>Engine.stopFunction%28190%29%3B</Command>
    <Command>Engine.stopFunction%28191%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
    <Command>Engine.stopFunction%28804%29%3B</Command>
    <Command>Engine.stopFunction%28805%29%3B</Command>
    <Command>Engine.stopFunction%28806%29%3B</Command>
@@ -23203,8 +22156,6 @@
    <Command>Engine.stopFunction%28833%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
-   <Command>Engine.stopFunction%28402%29%3B</Command>
-   <Command>Engine.stopFunction%28403%29%3B</Command>
    <Command>Engine.startFunction%28814%29%3B</Command>
    <Command>Engine.startFunction%28815%29%3B</Command>
    <Command>Engine.startFunction%28816%29%3B</Command>
@@ -23234,10 +22185,6 @@
    <Command>Engine.stopFunction%28189%29%3B</Command>
    <Command>Engine.stopFunction%28190%29%3B</Command>
    <Command>Engine.stopFunction%28191%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
    <Command>Engine.stopFunction%28804%29%3B</Command>
    <Command>Engine.stopFunction%28805%29%3B</Command>
    <Command>Engine.stopFunction%28806%29%3B</Command>
@@ -23323,8 +22270,6 @@
    <Command>Engine.stopFunction%28833%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
-   <Command>Engine.stopFunction%28402%29%3B</Command>
-   <Command>Engine.stopFunction%28403%29%3B</Command>
    <Command>Engine.startFunction%28819%29%3B</Command>
    <Command>Engine.startFunction%28820%29%3B</Command>
    <Command>Engine.startFunction%28821%29%3B</Command>
@@ -23354,10 +22299,6 @@
    <Command>Engine.stopFunction%28189%29%3B</Command>
    <Command>Engine.stopFunction%28190%29%3B</Command>
    <Command>Engine.stopFunction%28191%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
    <Command>Engine.stopFunction%28804%29%3B</Command>
    <Command>Engine.stopFunction%28805%29%3B</Command>
    <Command>Engine.stopFunction%28806%29%3B</Command>
@@ -23443,8 +22384,6 @@
    <Command>Engine.stopFunction%28833%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
-   <Command>Engine.stopFunction%28402%29%3B</Command>
-   <Command>Engine.stopFunction%28403%29%3B</Command>
    <Command>Engine.startFunction%28824%29%3B</Command>
    <Command>Engine.startFunction%28825%29%3B</Command>
    <Command>Engine.startFunction%28826%29%3B</Command>
@@ -23474,10 +22413,6 @@
    <Command>Engine.stopFunction%28189%29%3B</Command>
    <Command>Engine.stopFunction%28190%29%3B</Command>
    <Command>Engine.stopFunction%28191%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
    <Command>Engine.stopFunction%28804%29%3B</Command>
    <Command>Engine.stopFunction%28805%29%3B</Command>
    <Command>Engine.stopFunction%28806%29%3B</Command>
@@ -23563,8 +22498,6 @@
    <Command>Engine.stopFunction%28828%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
-   <Command>Engine.stopFunction%28402%29%3B</Command>
-   <Command>Engine.stopFunction%28403%29%3B</Command>
    <Command>Engine.startFunction%28829%29%3B</Command>
    <Command>Engine.startFunction%28830%29%3B</Command>
    <Command>Engine.startFunction%28831%29%3B</Command>
@@ -23594,10 +22527,6 @@
    <Command>Engine.stopFunction%28189%29%3B</Command>
    <Command>Engine.stopFunction%28190%29%3B</Command>
    <Command>Engine.stopFunction%28191%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
    <Command>Engine.stopFunction%28804%29%3B</Command>
    <Command>Engine.stopFunction%28805%29%3B</Command>
    <Command>Engine.stopFunction%28806%29%3B</Command>
@@ -23683,8 +22612,6 @@
    <Command>Engine.stopFunction%28828%29%3B</Command>
    <Command>Engine.stopFunction%28833%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
-   <Command>Engine.stopFunction%28402%29%3B</Command>
-   <Command>Engine.stopFunction%28403%29%3B</Command>
    <Command>Engine.startFunction%28834%29%3B</Command>
    <Command>Engine.startFunction%28835%29%3B</Command>
    <Command>Engine.startFunction%28836%29%3B</Command>
@@ -23714,10 +22641,6 @@
    <Command>Engine.stopFunction%28189%29%3B</Command>
    <Command>Engine.stopFunction%28190%29%3B</Command>
    <Command>Engine.stopFunction%28191%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
    <Command>Engine.stopFunction%28804%29%3B</Command>
    <Command>Engine.stopFunction%28805%29%3B</Command>
    <Command>Engine.stopFunction%28806%29%3B</Command>
@@ -23803,8 +22726,6 @@
    <Command>Engine.stopFunction%28828%29%3B</Command>
    <Command>Engine.stopFunction%28833%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
-   <Command>Engine.stopFunction%28402%29%3B</Command>
-   <Command>Engine.stopFunction%28403%29%3B</Command>
    <Command>Engine.startFunction%28839%29%3B</Command>
    <Command>Engine.startFunction%28840%29%3B</Command>
    <Command>Engine.startFunction%28841%29%3B</Command>
@@ -23834,10 +22755,6 @@
    <Command>Engine.stopFunction%28189%29%3B</Command>
    <Command>Engine.stopFunction%28190%29%3B</Command>
    <Command>Engine.stopFunction%28191%29%3B</Command>
-   <Command>Engine.stopFunction%28398%29%3B</Command>
-   <Command>Engine.stopFunction%28399%29%3B</Command>
-   <Command>Engine.stopFunction%28400%29%3B</Command>
-   <Command>Engine.stopFunction%28401%29%3B</Command>
    <Command>Engine.stopFunction%28804%29%3B</Command>
    <Command>Engine.stopFunction%28805%29%3B</Command>
    <Command>Engine.stopFunction%28806%29%3B</Command>
@@ -24358,24 +23275,6 @@
    <Command>Engine.setFixture%2839%2C11%2C1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3BEngine.setFixture%2839%2C11%2C0%29%3B</Command>
    <Command>while%28Engine.getChannelValue%282%2C173%29%21%3D%3D255%29%7BEngine.setFixture%2839%2C4%2C254%29%3Bif%28%21Engine.waitTime%2840%29%29return%3BEngine.setFixture%2839%2C4%2C255%29%3Bif%28%21Engine.waitTime%2880%29%29return%3B%7Dif%28%21Engine.waitTime%28160%29%29return%3B</Command>
   </Function>
-  <Function ID="888" Type="Script" Name="MARCAR CENA / INICIAR OU REINICIAR" Path="MOVEs/Marcacao" Version="2">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <Direction>Forward</Direction>
-   <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2841%2C8%2C1%29%3B</Command>
-   <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
-   <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="889" Type="Script" Name="MARCAR CENA / PARAR ACOMPANHAMENTO" Path="MOVEs/Marcacao" Version="2">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <Direction>Forward</Direction>
-   <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2841%2C8%2C2%29%3B</Command>
-   <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
-   <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
   <Function ID="890" Type="Script" Name="MOVIMENTO ALEATORIO" Path="MOVEs/Movimentos" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
@@ -24750,17 +23649,6 @@
      <Channel Fixture="39">5</Channel>
     </Level>
    </Slider>
-   <Slider Caption="INTERNO / ESTADO 1" ID="2401" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280893777</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="201"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="0"/>
-   </Slider>
    <Slider Caption="INTERNO / ESTADO 2" ID="2402" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
     <Appearance>
@@ -25019,37 +23907,6 @@
      <Action>Toggle</Action>
     </Button>
    </Frame>
-   <Frame Caption="FORMATURA - AZUL" ID="308">
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4279970616</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="16" Y="640" Width="610" Height="122"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="PARs e estrobos na cor; COBs de apoio. MOVEs manuais." ID="310">
-     <WindowState Visible="True" X="8" Y="89" Width="594" Height="21"/>
-     <Appearance>
-      <ForegroundColor>4289050307</ForegroundColor>
-      <BackgroundColor>4279311398</BackgroundColor>
-      <Font>Segoe UI,9,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="FORMATURA - AZUL" ID="309">
-     <WindowState Visible="True" X="8" Y="6" Width="594" Height="77"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4280834437</BackgroundColor>
-      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="402"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
    <Frame Caption="RECEPCAO" ID="8">
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
@@ -25078,37 +23935,6 @@
       <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
      <Function ID="192"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
-   <Frame Caption="FORMATURA - VERMELHO" ID="311">
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4279970616</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="640" Y="640" Width="610" Height="122"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="PARs e estrobos na cor; COBs de apoio. MOVEs manuais." ID="313">
-     <WindowState Visible="True" X="8" Y="89" Width="594" Height="21"/>
-     <Appearance>
-      <ForegroundColor>4289050307</ForegroundColor>
-      <BackgroundColor>4279311398</BackgroundColor>
-      <Font>Segoe UI,9,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="FORMATURA - VERMELHO" ID="312">
-     <WindowState Visible="True" X="8" Y="6" Width="594" Height="77"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4287709772</BackgroundColor>
-      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="403"/>
      <Action>Toggle</Action>
     </Button>
    </Frame>
@@ -25799,18 +24625,7 @@
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="121"/>
    </Slider>
-   <Slider Caption="INTERNO / ESTADO 1" ID="2407" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280893777</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="201"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
-   </Slider>
-  </Frame>
+   </Frame>
   <Frame Caption="OUTRAS LUZES" ID="210">
    <Appearance>
     <ForegroundColor>4293455603</ForegroundColor>
@@ -26585,17 +25400,6 @@
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="0"/>
    </Slider>
-   <Slider Caption="INTERNO / ESTADO 1" ID="2413" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280893777</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="201"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="0"/>
-   </Slider>
    <Slider Caption="INTERNO / SELECAO 0" ID="2518" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
     <Appearance>
@@ -26788,7 +25592,7 @@
     <Level LowLimit="0" HighLimit="255" Value="253"/>
    </Slider>
    <Slider Caption="BRILHO / 4 MOVEs" ID="503" WidgetStyle="Slider" InvertedAppearance="false">
-    <WindowState Visible="True" X="1390" Y="94" Width="134" Height="700"/>
+    <WindowState Visible="True" X="1390" Y="94" Width="134" Height="570"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -26811,17 +25615,6 @@
      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
     <Input ID="0" Universe="2" Channel="237"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
-   </Slider>
-   <Slider Caption="INTERNO / ESTADO 1" ID="2419" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280893777</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="201"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="1"/>
    </Slider>
@@ -27011,26 +25804,6 @@
     <Function ID="873"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="MARCACAO DE CENA" ID="2380">
-    <WindowState Visible="True" X="14" Y="680" Width="539" Height="64"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4283523954</BackgroundColor>
-     <Font>Segoe UI,13,-1,5,900,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="888"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="PARAR ACOMPANHAMENTO" ID="2381">
-    <WindowState Visible="True" X="563" Y="680" Width="539" Height="64"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4283523954</BackgroundColor>
-     <Font>Segoe UI,13,-1,5,900,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="889"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="CENTRALIZAR OS QUATRO" ID="908">
     <WindowState Visible="True" X="700" Y="94" Width="328" Height="48"/>
     <Appearance>
@@ -27151,17 +25924,6 @@
     <Function ID="859"/>
     <Action>Toggle</Action>
    </Button>
-   <Slider Caption="ETAPA / 7=BLOQUEADO" ID="2382" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="1112" Y="680" Width="259" Height="64"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280893777</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="198"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="7" Value="0"/>
-   </Slider>
    <Slider Caption="INTERNO / SELECAO 5" ID="2532" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
     <Appearance>
@@ -28065,17 +26827,6 @@
      <Channel Fixture="38">114</Channel>
     </Level>
    </Slider>
-   <Slider Caption="INTERNO / ESTADO 1" ID="2425" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280893777</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="201"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="0"/>
-   </Slider>
    <Slider Caption="INTERNO / ESTADO 3" ID="2427" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
     <Appearance>
@@ -28471,10 +27222,9 @@
     <ShowEnableButton>False</ShowEnableButton>
     <Collapsed>False</Collapsed>
     <Disabled>False</Disabled>
-    <Multipage PagesNum="3" CurrentPage="1"/>
+    <Multipage PagesNum="2" CurrentPage="1"/>
     <Shortcut Page="0" Name="EFEITOS"/>
     <Shortcut Page="1" Name="POSICOES"/>
-    <Shortcut Page="2" Name="MARCACAO"/>
     <Label Caption="BEAM 14CH / ajustes CH5-13; reset sem controle" ID="501">
      <WindowState Visible="False" X="-9000" Y="4" Width="1484" Height="24"/>
      <Appearance>
@@ -30487,431 +29237,6 @@
        </Level>
       </Slider>
      </Frame>
-    </Frame>
-    <Frame Caption="MARCACAO / A e B individuais / SALVAR NO QLC+" ID="2350" Page="2">
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4279970616</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <WindowState Visible="False" X="8" Y="32" Width="1492" Height="160"/>
-     <AllowResize>True</AllowResize>
-     <ShowHeader>True</ShowHeader>
-     <ShowEnableButton>False</ShowEnableButton>
-     <Collapsed>False</Collapsed>
-     <Disabled>False</Disabled>
-     <Multipage PagesNum="3" CurrentPage="2"/>
-     <Shortcut Page="0" Name="A / INICIO"/>
-     <Shortcut Page="1" Name="B / FINAL"/>
-     <Shortcut Page="2" Name="TEMPOS"/>
-     <Frame Caption="MOVE 4 / A" ID="2313">
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4279970616</BackgroundColor>
-       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <WindowState Visible="False" X="1120" Y="32" Width="368" Height="122"/>
-      <AllowResize>True</AllowResize>
-      <ShowHeader>False</ShowHeader>
-      <ShowEnableButton>False</ShowEnableButton>
-      <Collapsed>False</Collapsed>
-      <Disabled>False</Disabled>
-      <Label Caption="MOVE 04 / A" ID="2343">
-       <WindowState Visible="True" X="4" Y="0" Width="360" Height="24"/>
-       <Appearance>
-        <ForegroundColor>4289050307</ForegroundColor>
-        <BackgroundColor>4279311398</BackgroundColor>
-        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-      </Label>
-      <Slider Caption="TILT (%)" ID="2367" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="184" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="12">
-        <Channel Fixture="40">7</Channel>
-       </Level>
-      </Slider>
-      <Slider Caption="PAN (%)" ID="2366" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="4" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="41">
-        <Channel Fixture="40">6</Channel>
-       </Level>
-      </Slider>
-     </Frame>
-     <Frame Caption="MOVE 3 / A" ID="2312">
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4279970616</BackgroundColor>
-       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <WindowState Visible="False" X="748" Y="32" Width="368" Height="122"/>
-      <AllowResize>True</AllowResize>
-      <ShowHeader>False</ShowHeader>
-      <ShowEnableButton>False</ShowEnableButton>
-      <Collapsed>False</Collapsed>
-      <Disabled>False</Disabled>
-      <Label Caption="MOVE 03 / A" ID="2342">
-       <WindowState Visible="True" X="4" Y="0" Width="360" Height="24"/>
-       <Appearance>
-        <ForegroundColor>4289050307</ForegroundColor>
-        <BackgroundColor>4279311398</BackgroundColor>
-        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-      </Label>
-      <Slider Caption="TILT (%)" ID="2365" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="184" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="12">
-        <Channel Fixture="40">5</Channel>
-       </Level>
-      </Slider>
-      <Slider Caption="PAN (%)" ID="2364" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="4" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="45">
-        <Channel Fixture="40">4</Channel>
-       </Level>
-      </Slider>
-     </Frame>
-     <Frame Caption="MOVE 1 / A" ID="2310">
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4279970616</BackgroundColor>
-       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <WindowState Visible="False" X="4" Y="32" Width="368" Height="122"/>
-      <AllowResize>True</AllowResize>
-      <ShowHeader>False</ShowHeader>
-      <ShowEnableButton>False</ShowEnableButton>
-      <Collapsed>False</Collapsed>
-      <Disabled>False</Disabled>
-      <Label Caption="MOVE 01 / A" ID="2340">
-       <WindowState Visible="True" X="4" Y="0" Width="360" Height="24"/>
-       <Appearance>
-        <ForegroundColor>4289050307</ForegroundColor>
-        <BackgroundColor>4279311398</BackgroundColor>
-        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-      </Label>
-      <Slider Caption="TILT (%)" ID="2361" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="184" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="9">
-        <Channel Fixture="40">1</Channel>
-       </Level>
-      </Slider>
-      <Slider Caption="PAN (%)" ID="2360" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="4" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="56">
-        <Channel Fixture="40">0</Channel>
-       </Level>
-      </Slider>
-     </Frame>
-     <Frame Caption="MOVE 1 / B" ID="2314" Page="1">
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4279970616</BackgroundColor>
-       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <WindowState Visible="False" X="4" Y="32" Width="368" Height="122"/>
-      <AllowResize>True</AllowResize>
-      <ShowHeader>False</ShowHeader>
-      <ShowEnableButton>False</ShowEnableButton>
-      <Collapsed>False</Collapsed>
-      <Disabled>False</Disabled>
-      <Label Caption="MOVE 01 / B" ID="2344">
-       <WindowState Visible="True" X="4" Y="0" Width="360" Height="24"/>
-       <Appearance>
-        <ForegroundColor>4289050307</ForegroundColor>
-        <BackgroundColor>4279311398</BackgroundColor>
-        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-      </Label>
-      <Slider Caption="TILT (%)" ID="2369" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="184" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="18">
-        <Channel Fixture="40">9</Channel>
-       </Level>
-      </Slider>
-      <Slider Caption="PAN (%)" ID="2368" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="4" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="61">
-        <Channel Fixture="40">8</Channel>
-       </Level>
-      </Slider>
-     </Frame>
-     <Frame Caption="MOVE 2 / B" ID="2315" Page="1">
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4279970616</BackgroundColor>
-       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <WindowState Visible="False" X="376" Y="32" Width="368" Height="122"/>
-      <AllowResize>True</AllowResize>
-      <ShowHeader>False</ShowHeader>
-      <ShowEnableButton>False</ShowEnableButton>
-      <Collapsed>False</Collapsed>
-      <Disabled>False</Disabled>
-      <Label Caption="MOVE 02 / B" ID="2345">
-       <WindowState Visible="True" X="4" Y="0" Width="360" Height="24"/>
-       <Appearance>
-        <ForegroundColor>4289050307</ForegroundColor>
-        <BackgroundColor>4279311398</BackgroundColor>
-        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-      </Label>
-      <Slider Caption="TILT (%)" ID="2371" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="184" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="18">
-        <Channel Fixture="40">11</Channel>
-       </Level>
-      </Slider>
-      <Slider Caption="PAN (%)" ID="2370" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="4" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="60">
-        <Channel Fixture="40">10</Channel>
-       </Level>
-      </Slider>
-     </Frame>
-     <Frame Caption="MOVE 4 / B" ID="2317" Page="1">
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4279970616</BackgroundColor>
-       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <WindowState Visible="False" X="1120" Y="32" Width="368" Height="122"/>
-      <AllowResize>True</AllowResize>
-      <ShowHeader>False</ShowHeader>
-      <ShowEnableButton>False</ShowEnableButton>
-      <Collapsed>False</Collapsed>
-      <Disabled>False</Disabled>
-      <Label Caption="MOVE 04 / B" ID="2347">
-       <WindowState Visible="True" X="4" Y="0" Width="360" Height="24"/>
-       <Appearance>
-        <ForegroundColor>4289050307</ForegroundColor>
-        <BackgroundColor>4279311398</BackgroundColor>
-        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-      </Label>
-      <Slider Caption="PAN (%)" ID="2374" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="4" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="35">
-        <Channel Fixture="41">2</Channel>
-       </Level>
-      </Slider>
-      <Slider Caption="TILT (%)" ID="2375" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="184" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="21">
-        <Channel Fixture="41">3</Channel>
-       </Level>
-      </Slider>
-     </Frame>
-     <Frame Caption="MOVE 2 / A" ID="2311">
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4279970616</BackgroundColor>
-       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <WindowState Visible="False" X="376" Y="32" Width="368" Height="122"/>
-      <AllowResize>True</AllowResize>
-      <ShowHeader>False</ShowHeader>
-      <ShowEnableButton>False</ShowEnableButton>
-      <Collapsed>False</Collapsed>
-      <Disabled>False</Disabled>
-      <Label Caption="MOVE 02 / A" ID="2341">
-       <WindowState Visible="True" X="4" Y="0" Width="360" Height="24"/>
-       <Appearance>
-        <ForegroundColor>4289050307</ForegroundColor>
-        <BackgroundColor>4279311398</BackgroundColor>
-        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-      </Label>
-      <Slider Caption="PAN (%)" ID="2362" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="4" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="55">
-        <Channel Fixture="40">2</Channel>
-       </Level>
-      </Slider>
-      <Slider Caption="TILT (%)" ID="2363" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="184" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="8">
-        <Channel Fixture="40">3</Channel>
-       </Level>
-      </Slider>
-     </Frame>
-     <Frame Caption="MOVE 3 / B" ID="2316" Page="1">
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4279970616</BackgroundColor>
-       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <WindowState Visible="False" X="748" Y="32" Width="368" Height="122"/>
-      <AllowResize>True</AllowResize>
-      <ShowHeader>False</ShowHeader>
-      <ShowEnableButton>False</ShowEnableButton>
-      <Collapsed>False</Collapsed>
-      <Disabled>False</Disabled>
-      <Label Caption="MOVE 03 / B" ID="2346">
-       <WindowState Visible="True" X="4" Y="0" Width="360" Height="24"/>
-       <Appearance>
-        <ForegroundColor>4289050307</ForegroundColor>
-        <BackgroundColor>4279311398</BackgroundColor>
-        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-      </Label>
-      <Slider Caption="PAN (%)" ID="2372" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="4" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="40">
-        <Channel Fixture="41">0</Channel>
-       </Level>
-      </Slider>
-      <Slider Caption="TILT (%)" ID="2373" WidgetStyle="Knob" InvertedAppearance="false">
-       <WindowState Visible="True" X="184" Y="26" Width="176" Height="90"/>
-       <Appearance>
-        <ForegroundColor>4293455603</ForegroundColor>
-        <BackgroundColor>4280893777</BackgroundColor>
-        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-       </Appearance>
-       <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-       <Level LowLimit="0" HighLimit="100" Value="22">
-        <Channel Fixture="41">1</Channel>
-       </Level>
-      </Slider>
-     </Frame>
-     <Slider Caption="CHEGADA A (s)" ID="2376" Page="2" WidgetStyle="Knob" InvertedAppearance="false">
-      <WindowState Visible="True" X="8" Y="38" Width="358" Height="112"/>
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4280893777</BackgroundColor>
-       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-      <Level LowLimit="1" HighLimit="10" Value="1">
-       <Channel Fixture="41">4</Channel>
-      </Level>
-     </Slider>
-     <Slider Caption="SINAL (0,1s)" ID="2378" Page="2" WidgetStyle="Knob" InvertedAppearance="false">
-      <WindowState Visible="True" X="748" Y="38" Width="358" Height="112"/>
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4280893777</BackgroundColor>
-       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-      <Level LowLimit="1" HighLimit="10" Value="1">
-       <Channel Fixture="41">6</Channel>
-      </Level>
-     </Slider>
-     <Slider Caption="ESPERA APOS PISCA (s)" ID="2379" Page="2" WidgetStyle="Knob" InvertedAppearance="false">
-      <WindowState Visible="True" X="1118" Y="38" Width="358" Height="112"/>
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4280893777</BackgroundColor>
-       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-      <Level LowLimit="0" HighLimit="120" Value="0">
-       <Channel Fixture="41">7</Channel>
-      </Level>
-     </Slider>
-     <Slider Caption="PERCURSO A-B (s)" ID="2377" Page="2" WidgetStyle="Knob" InvertedAppearance="false">
-      <WindowState Visible="True" X="378" Y="38" Width="358" Height="112"/>
-      <Appearance>
-       <ForegroundColor>4293455603</ForegroundColor>
-       <BackgroundColor>4280893777</BackgroundColor>
-       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-      </Appearance>
-      <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-      <Level LowLimit="3" HighLimit="120" Value="7">
-       <Channel Fixture="41">5</Channel>
-      </Level>
-     </Slider>
     </Frame>
     <Slider Caption="UNIFORME / MANUAL" ID="509" WidgetStyle="Slider" InvertedAppearance="false">
      <WindowState Visible="False" X="1078" Y="32" Width="205" Height="154"/>

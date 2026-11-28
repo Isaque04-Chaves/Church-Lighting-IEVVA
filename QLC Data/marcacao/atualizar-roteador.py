@@ -1,4 +1,4 @@
-"""Atualiza somente a extensão A/B autorizada; aborta se o roteador divergir.
+"""Atualiza a extensão do roteador de posições e interrompe se o código divergir.
 
 Execute as guardas antes/depois e regenere os pacotes após usar este utilitário.
 """
@@ -25,26 +25,17 @@ def change(before,after):
  assert code.count(before)==1,before
  code=code.replace(before,after,1);edits.append({'before':before,'after':after})
 change('while (true) {',(B/'marcacao/roteador.js').read_text()+'\n'+(B/'operacao/selecoes-roteador.js').read_text()+'\nwhile (true) {')
-change('var command=Engine.getChannelValue(2,144);','var command=Engine.getChannelValue(2,144);markingCancel(2,command===21);')
-change('if (nextMode !== mode) {','if (nextMode !== mode) { markingCancel(3);')
-change('if (!center(i)) return;','markingCancel(4);if (!center(i)) return;')
-change('mode = -1; var targets = [];','markingCancel(5);mode = -1; var targets = [];')
-change('padTargets[source]=p.slice();','markingCancel(1);padTargets[source]=p.slice();')
-scene_before='markingCancel(5);mode = -1; var targets = [];'
-# O trecho original é substituído depois da inserção de markingCancel acima.
-scene_start=code.index(scene_before)
+change('var command=Engine.getChannelValue(2,144);','var command=Engine.getChannelValue(2,144);if(command===21)cancelPosition();')
+change('if (nextMode !== mode) {','if (nextMode !== mode) { cancelPosition();')
+change('if (!center(i)) return;','cancelPosition();if (!center(i)) return;')
+change('padTargets[source]=p.slice();','cancelPosition();padTargets[source]=p.slice();')
+scene_start=code.index('mode = -1; var targets = [];')
 scene_end=code.index('pendingPadSync=true; } sceneTriggers[scene]',scene_start)+len('pendingPadSync=true;')
-before=code[scene_start:scene_end]
-# Registre a alteração contra o texto anterior à extensão A/B, para reversão exata.
-original=before.replace('markingCancel(5);','',1)
-previous=next(edit for edit in edits if edit['before']=='mode = -1; var targets = [];')
-edits.remove(previous)
-code=code[:scene_start]+original+code[scene_end:]
-change(original,'markingSelectScene(scene);')
-change('Engine.setFixture(fixtures[j],5,dimmer);','if(!markingOwnPower(dimmer)){markingCancel(6);operationWrite(fixtures[j],5,dimmer);}')
-change('if (level !== shutterInputs[j]) Engine.setFixture(fixtures[j],6,level);','if (level !== shutterInputs[j]) {markingCancel(7);operationWrite(fixtures[j],6,level);}')
-change('if(pendingPadSync&&JSON.stringify(inputPositions())', 'markingWatchPending();\nif(pendingPadSync&&JSON.stringify(inputPositions())')
-change('var readoutAddresses = [200,220,240,260];','markingTick();markingFeedback();\nvar readoutAddresses = [200,220,240,260];')
+change(code[scene_start:scene_end],'selectPosition(scene);')
+change('Engine.setFixture(fixtures[j],5,dimmer);','operationWrite(fixtures[j],5,dimmer);')
+change('if (level !== shutterInputs[j]) Engine.setFixture(fixtures[j],6,level);','if (level !== shutterInputs[j]) operationWrite(fixtures[j],6,level);')
+change('if(pendingPadSync&&JSON.stringify(inputPositions())', 'watchPendingPosition();\nif(pendingPadSync&&JSON.stringify(inputPositions())')
+change('var readoutAddresses = [200,220,240,260];','positionTick();positionFeedback();\nvar readoutAddresses = [200,220,240,260];')
 change('for(var sync=884;sync<=887;sync++)Engine.stopFunction(sync);Engine.startFunction(command===20?884:886);Engine.startFunction(command===20?885:887);','operationSyncPower(command===20);')
 # Track only the values this router requests, without extra channel reads.
 for before in [
@@ -68,7 +59,7 @@ for command in commands:f.remove(command)
 for offset,line in enumerate(code.split('\n')):
  command=E.Element('{'+n['q']+'}Command');command.text=quote(line,safe='');command.tail='\n';f.insert(index+offset,command)
 command_edits=[]
-for id,command in [(389,3),(888,1),(889,2)]+[(855+i,10+i)for i in range(8)]+[(874,18),(875,19),(891,20)]:
+for id,command in [(389,3)]+[(855+i,10+i)for i in range(8)]+[(874,18),(875,19),(891,20)]:
  function=t.find('.//q:Function[@ID="%d"]'%id,n)
  before_xml=E.tostring(function,encoding='unicode')
  # Publica antes de aguardar80ms para o motor consumir as escritas.

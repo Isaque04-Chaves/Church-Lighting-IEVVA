@@ -721,3 +721,9 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - Reproduzido no QLC+ com a versão `ded0652`: o pulso de sincronização de brilho podia ficar no slider ao trocar de aba e reaparecer como DMX 1 no CH6. A escala interna agora descarta esse pulso antes da saída, mantendo os controles em 0–100%. As cinco barras são gravadas com zero como valor inicial. Posições de Pan/Tilt, cenas, marcação A/B e patch físico preservados em relação a `ded0652`.
 - No QLC+ sem saída física, o CH6 permaneceu em zero ao alternar as abas, ao reabrir uma cópia com barras salvas a 100% e após apagar durante a Marcação. O ensaio também conferiu o brilho individual, a cena Formatura Azul, Apagar Culto e a bateria de Pan/Tilt. Indicações de barras de abas ainda não sincronizadas podem mostrar o último valor mesmo quando a saída está em zero. A guarda mantém a divergência preexistente de metadados.
+
+## Retirada dos controles temporários da formatura — 28/11/2026
+
+- Removidas a sequência de Marcação, a configuração A/B e os comandos de Formatura Azul e Vermelho do projeto e da web. Preservados os 88 valores de posição das onze cenas após `fd0d68f`, os limites, o controle manual, o aleatório e o patch físico. Pacote de operação e guias atualizados.
+- O [backup da Marcação A/B](QLC%20Data/calibracao/2026-11-28-backup-marcacao/README.md) recupera a sequência, os controles e os valores que estavam em uso. Apliquei o patch em uma cópia e confirmei que as 16 posições A/B e os quatro tempos voltaram, que uma posição editada depois foi preservada e que as duas cenas de formatura continuaram ausentes.
+- A bateria de Pan/Tilt e os testes web passaram no QLC+ sem saída física. A verificação de checkpoint ainda encontra a divergência preexistente de metadados das chamadas de foco.

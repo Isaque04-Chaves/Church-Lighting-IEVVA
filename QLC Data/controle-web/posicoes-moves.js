@@ -3,7 +3,7 @@ const moveSceneNames = ['MINISTRO','IGREJA','MUSICOS','PULPITO','LATERAIS CRUZAD
 /* Evita reenviar campos alheios e detecta edição concorrente já recebida da mesa.
  * O protocolo QLC+ não oferece compare-and-swap: não há transação atômica entre clientes.
  */
-function installSharedEditor(form, inputs, status, validate = () => true) {
+function installSharedEditor(form, inputs, status) {
   const edits = new Map();
   const read = input => Number(state.widgets[input.dataset.widgetId]?.data.value ?? 0);
   const discard = document.createElement('button');
@@ -41,7 +41,7 @@ function installSharedEditor(form, inputs, status, validate = () => true) {
   function apply() {
     if (!operatorConnected() || vcRoot.inert) { status.textContent='Sem conexão com a mesa.'; return false; }
     if (sync() || [...edits.values()].some(edit => edit.pending !== null)) return false;
-    if (!form.reportValidity() || !validate()) return false;
+    if (!form.reportValidity()) return false;
     inputs.forEach(input=>{const edit=edits.get(input);if(edit.dirty&&read(input)===Number(input.value)){edit.dirty=false;edit.base=read(input);}});
     const changed = inputs.filter(input => edits.get(input).dirty && read(input) !== Number(input.value));
     for (const input of changed) {
@@ -91,7 +91,8 @@ function installMoveNumbers(widget, card, index) {
 function installMoveSceneEditor(frame, panel) {
   const content=panel.querySelector(':scope > .vc-frame-content');
   panel.querySelector(':scope > .vc-frame-header')?.remove();
-  for(const id of [720,2350]){const editor=frame.children.find(w=>w.id===id);if(editor)operatorEl(editor)?.remove();}
+  const nativeEditor=frame.children.find(w=>w.id===720);
+  if(nativeEditor)operatorEl(nativeEditor)?.remove();
   const tabs=document.createElement('div');tabs.className='operator-move-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Ajustes dos MOVEs');
   const effects=document.createElement('div');effects.className='operator-move-effects';
   [...frame.children.filter(w=>w.type==='Slider')].sort((a,b)=>a.id-b.id).forEach(w=>effects.appendChild(operatorEl(w)));
@@ -114,42 +115,8 @@ function installMoveSceneEditor(frame, panel) {
     selected=Number(select.value);bind();shared.load();
   });
   form.addEventListener('submit',e=>{e.preventDefault();shared.apply();});
-  const marking=installMarkingEditor(frame);
-  const panes=[effects,form,marking];
-  const buttons=['EFEITOS','EDITAR POSIÇÕES','MARCAÇÃO'].map((title,index)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.setAttribute('role','tab');b.addEventListener('click',()=>show(index));tabs.appendChild(b);return b;});
+  const panes=[effects,form];
+  const buttons=['EFEITOS','EDITAR POSIÇÕES'].map((title,index)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.setAttribute('role','tab');b.addEventListener('click',()=>show(index));tabs.appendChild(b);return b;});
   function show(index){panes.forEach((pane,i)=>{pane.hidden=i!==index;});buttons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));});if(index===1)refresh();}
   content.append(tabs,...panes);show(0);refresh();const timer=setInterval(()=>{if(!form.isConnected)clearInterval(timer);else refresh();},250);
-}
-
-
-/* Memórias A/B independentes, gravadas no QXW; editar não movimenta. */
-function installMarkingEditor() {
- const form=document.createElement('form');form.className='move-scene-editor';
- const help=document.createElement('p');help.textContent='Configure A (início) e B (final) para cada MOVE, ajuste os tempos e salve no QLC+. A edição não move os aparelhos.';form.appendChild(help);
- const label=document.createElement('label');label.textContent='Posição para editar';
- const select=document.createElement('select');select.setAttribute('aria-label','Posição da marcação');select.add(new Option('A · Início do corredor','0'));select.add(new Option('B · Final do corredor','1'));label.appendChild(select);form.appendChild(label);
- const grid=document.createElement('div');grid.className='move-scene-fields';const positions=[];
- for(let m=0;m<4;m++){
-  const card=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=`MOVE ${m+1}`;card.appendChild(legend);
-  for(let axis=0;axis<2;axis++){
-   const wrap=document.createElement('label');wrap.textContent=['Pan (%)','Tilt (%)'][axis];const input=document.createElement('input');Object.assign(input,{type:'number',min:'0',max:'100',step:'1',required:true});input.setAttribute('aria-label',`Marcação MOVE ${m+1} ${['Pan','Tilt'][axis]} (%)`);positions.push(input);wrap.appendChild(input);card.appendChild(wrap);
-  }grid.appendChild(card);
- }form.appendChild(grid);
- const timings=document.createElement('div');timings.className='move-scene-fields';const settings=[];
- for(const [title,min,max,id]of [['Chegada a A (s)',1,10,2376],['Percurso A–B (s)',3,120,2377],['Sinal (décimos de segundo)',1,10,2378],['Tempo de espera após pisca (s)',0,120,2379]]){
-  const wrap=document.createElement('label');wrap.textContent=title;const input=document.createElement('input');Object.assign(input,{type:'number',min:String(min),max:String(max),step:'1',required:true});input.setAttribute('aria-label',title);input.dataset.widgetId=String(id);settings.push(input);wrap.appendChild(input);timings.appendChild(wrap);
- }form.appendChild(timings);
- const save=document.createElement('button');save.type='submit';save.textContent='ATUALIZAR MARCAÇÃO';form.appendChild(save);
- const status=document.createElement('p');status.setAttribute('role','status');status.textContent='Depois de atualizar, use Salvar no QLC+ para gravar A, B e os tempos.';form.appendChild(status);
- let selected=0;
- function bind(){positions.forEach((input,i)=>input.dataset.widgetId=String(2360+selected*8+i));}
- bind();const shared=installSharedEditor(form,[...positions,...settings],status,()=>{
-  if(Number(settings[1].value)<=Number(settings[0].value)){status.textContent='O percurso A–B deve durar mais que a chegada a A.';return false;}return true;
- });
- form.addEventListener('submit',event=>{event.preventDefault();shared.apply();});
- select.addEventListener('change',()=>{
-  if(shared.busy()){select.value=String(selected);status.textContent='Atualize ou descarte as alterações antes de trocar A/B.';return;}
-  selected=Number(select.value);bind();shared.load();
- });
- const timer=setInterval(()=>{if(!form.isConnected)clearInterval(timer);else if(form.getClientRects().length)shared.sync();},350);return form;
 }

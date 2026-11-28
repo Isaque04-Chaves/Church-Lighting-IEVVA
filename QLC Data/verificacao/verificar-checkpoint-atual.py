@@ -34,13 +34,15 @@ def verify(project, checkpoint=None):
  added=[f for f in current.findall('q:Engine/q:Fixture',cn) if f.findtext('q:ID',namespaces=cn) in {'40','41'}]
  if added:
   extension=json.loads(marking.read_text())
-  if len(added)!=2:raise ValueError('Marcação: bancos internos incompletos')
+  bank_ids={f.findtext('q:ID',namespaces=cn) for f in added}
+  if bank_ids not in ({'40','41'},{'41'}):raise ValueError('Bancos de posição incompletos')
+  bank_names={40:'INTERNO - MARCACAO A',41:'INTERNO - MARCACAO B E TEMPOS' if '40' in bank_ids else 'INTERNO - PEDIDOS DE POSICAO'}
   template=next(f for f in current.findall('q:Engine/q:Fixture',cn) if f.findtext('q:ID',namespaces=cn)=='39')
   for fixture in added:
    i=int(fixture.findtext('q:ID',namespaces=cn));expected_fixture=deepcopy(template)
-   for tag,value in [('ID',i),('Name','INTERNO - MARCACAO A' if i==40 else 'INTERNO - MARCACAO B E TEMPOS'),('Address',176+(i-40)*12)]:expected_fixture.find('q:'+tag,cn).text=str(value)
+   for tag,value in [('ID',i),('Name',bank_names[i]),('Address',176+(i-40)*12)]:expected_fixture.find('q:'+tag,cn).text=str(value)
    canon=lambda x:E.tostring(E.fromstring(E.tostring(x),E.XMLParser(remove_blank_text=True)),method='c14n')
-   if canon(fixture)!=canon(expected_fixture):raise ValueError('Marcação: fixture interno alterado')
+   if canon(fixture)!=canon(expected_fixture):raise ValueError('Banco interno de posição alterado')
    fixture.getparent().remove(fixture)
   telemetry=current.find('.//q:Fixture[q:ID="42"]',cn)
   if telemetry is not None:
