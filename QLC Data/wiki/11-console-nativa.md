@@ -6,7 +6,7 @@
 
 ## Antes do culto
 
-Abra o arquivo vigente → Virtual Console em modo de operação → confira as cinco abas → confira níveis e BLACKOUT → escolha a cena combinada.
+Abra o arquivo vigente → Virtual Console em modo de operação → confira as seis abas → confira níveis e BLACKOUT → escolha a cena combinada.
 
 ## Quero fazer…
 
@@ -20,6 +20,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Mudar a cor dos 16 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
+| Acionar Alvor, Maré, Trama ou Pulso | Aba RESSONÂNCIA |
 | Configurar MOVEs | Brilho, pads e ajustes em MOVIMENTO AVANÇADO |
 | Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, onze focos, Movimento Aleatório e combinações |
 | Ver posição Pan/Tilt | Leituras abaixo dos pads; posição percentual após os limites em graus |
@@ -48,7 +49,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 
 Responsável: _____________________ · Contato: _____________________
 
-[Operador, acesso técnico com PIN e modo kiosk no Windows](perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
+[Operador, acesso técnico com PIN e modo kiosk no Windows](perfis-e-kiosk.md). PIN inicial4826. A web abre com cinco abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
 
 ## Atualização —15/11/2026
 

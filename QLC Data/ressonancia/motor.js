@@ -1,0 +1,247 @@
+// O espelho interno conserva a mistura normal do QLC+. Só este motor escreve as luzes físicas.
+function resonanceBlankFrame() {
+    return resonanceFixtures.map(function(fixture) {
+        return Array.apply(null, Array(fixture[2])).map(function() { return 0; });
+    });
+}
+function resonanceReadBase() {
+    return resonanceFixtures.map(function(fixture) {
+        var values = [];
+        for (var channel = 0; channel < fixture[2]; channel++) {
+            values.push(Engine.getChannelValue(4, fixture[1] + channel));
+        }
+        return values;
+    });
+}
+function resonanceCopy(frame) {
+    return frame.map(function(row) { return row.slice(); });
+}
+function resonancePosition(scene, index) {
+    var key = scene * 4 + index;
+    if (Object.prototype.hasOwnProperty.call(resonancePositions, key)) return resonancePositions[key];
+    var address = scene < 8 ? 47 + 8 * scene : 146 + 8 * (scene - 8);
+    var pan = Engine.getChannelValue(2, address + 2 * index);
+    var tilt = Engine.getChannelValue(2, address + 2 * index + 1);
+    var savedPan = (resonancePanSnapshots[scene] || [])[index];
+    var savedTilt = (resonanceTiltSnapshots[scene] || [])[index];
+    var x = pan === 50 ? 43520 : savedPan && pan === savedPan[0] ? savedPan[1] : Math.round(53760 - pan * 20480 / 100);
+    var y = savedTilt && tilt === savedTilt[0] ? savedTilt[1] : Math.round(4352 + tilt * 28160 / 100);
+    var lowerPan = resonanceLimit(index, 0), upperPan = resonanceLimit(index, 1);
+    var lowerTilt = resonanceLimit(index, 2), upperTilt = resonanceLimit(index, 3);
+    if (lowerPan >= -180 && upperPan <= 180 && lowerPan < upperPan &&
+            lowerTilt >= -100 && upperTilt <= 0 && lowerTilt < upperTilt) {
+        x = Math.max(43520 - upperPan * 10240 / 90, Math.min(43520 - lowerPan * 10240 / 90, x));
+        y = Math.max(32512 + lowerTilt * 28160 / 100, Math.min(32512 + upperTilt * 28160 / 100, y));
+    } else {
+        // Valores fora da faixa na abertura não autorizam uma posição nova.
+        return null;
+    }
+    resonancePositions[key] = resonancePack(x, y);
+    return resonancePositions[key];
+}
+function resonanceLimit(move, axis) {
+    var address = 111 + move * 8 + axis * 2;
+    return Engine.getChannelValue(2, address) + 256 * Engine.getChannelValue(2, address + 1) - 180;
+}
+function resonancePack(pan, tilt) {
+    var x = Math.round(pan), y = Math.round(tilt);
+    return [x >> 8, x & 255, y >> 8, y & 255];
+}
+function resonanceRest(base, from) {
+    return base.map(function(row, index) {
+        var next = row.map(function() { return 0; });
+        if (index < 16) resonanceOptics(next, 0, [105, 0, 0, 0, 165]);
+        else if (index < 20) resonanceOptics(next, 0, [108, 110, 110, 110, 110]);
+        else if (index >= 24) {
+            resonanceOptics(next, 0, from[index].slice(0, 5));
+            next[11] = 64;
+        }
+        return next;
+    });
+}
+
+function resonanceMorph(from, to, fraction) {
+    var amount = resonanceSmooth(fraction);
+    return from.map(function(source, index) {
+        var target = to[index];
+        var mixed = source.map(function(value, channel) {
+            var continuous = index < 24 ? channel < 5 : channel === 5;
+            return continuous ? resonanceMix(value, target[channel], amount) : fraction < 0.5 ? value : target[channel];
+        });
+        if (index >= 24) {
+            var discreteChanged = source.slice(6).some(function(value, i) { return value !== target[i + 6]; });
+            var movement = source.slice(0, 4).some(function(value, i) { return value !== target[i]; });
+            if (discreteChanged || movement) {
+                // Fecha o feixe antes do trajeto, espera a posição e só então reabre.
+                var travel = resonanceSmooth((fraction - 0.22) / 0.51);
+                var pan = resonanceMix(source[0] * 256 + source[1], target[0] * 256 + target[1], travel);
+                var tilt = resonanceMix(source[2] * 256 + source[3], target[2] * 256 + target[3], travel);
+                resonanceOptics(mixed, 0, resonancePack(pan, tilt));
+                mixed[5] = fraction < 0.22 ? resonanceMix(source[5], 0, resonanceSmooth(fraction / 0.22)) :
+                    fraction < 0.82 ? 0 : resonanceMix(0, target[5], resonanceSmooth((fraction - 0.82) / 0.18));
+            }
+        } else if (source.slice(5).some(function(value, i) { return value !== target[i + 5]; })) {
+            // Canais de modo, borda e estrobo mudam somente com o dimmer baixo.
+            mixed[0] = fraction < 0.25 ? resonanceMix(source[0], 0, resonanceSmooth(fraction / 0.25)) :
+                fraction < 0.52 ? 0 : resonanceMix(0, target[0], resonanceSmooth((fraction - 0.52) / 0.48));
+        }
+        return mixed;
+    });
+}
+function resonanceWrite(frame) {
+    for (var i = 0; i < frame.length; i++) {
+        var row = frame[i], previous = resonanceOutput[i];
+        for (var channel = 0; channel < row.length; channel++) {
+            if (row[channel] !== previous[channel]) {
+                Engine.setFixture(resonanceFixtures[i][0], channel, row[channel]);
+            }
+        }
+    }
+    resonanceOutput = frame;
+}
+function resonanceApplyMaster(frame, intensity) {
+    if (intensity === 1) return frame;
+    var scaled = resonanceCopy(frame);
+    for (var i = 0; i < scaled.length; i++) {
+        var first = i < 24 ? 0 : 5;
+        var end = i < 24 ? 5 : 6;
+        for (var channel = first; channel < end; channel++) {
+            scaled[i][channel] = Math.round(scaled[i][channel] * intensity);
+        }
+    }
+    return scaled;
+}
+function resonanceMasterValue() {
+    var cult = Engine.getFunctionAttribute(968, 4);
+    var page = Engine.getFunctionAttribute(969, 4);
+    if (cult === page) return cult;
+    // Cada barra tem um atributo próprio. O último valor diferente do publicado vence.
+    if (page !== resonanceMaster && cult === resonanceMaster) {
+        Engine.setFunctionAttribute(968, 128, page);
+        Engine.setFunctionAttribute(968, 4, page);
+        return page;
+    }
+    Engine.setFunctionAttribute(969, 128, cult);
+    Engine.setFunctionAttribute(969, 4, cult);
+    return cult;
+}
+function resonanceStateCode(mode) {
+    return mode < 0 ? 0 : mode + 1;
+}
+function resonanceFeedback(code, progress, paused, now) {
+    // O heartbeat alterna dois bytes que representam a mesma condição na interface.
+    var encoded = Math.ceil(code * 255 / 10) + (Math.floor(now / 400) % 2);
+    var values = [encoded, Math.round(progress * 255), paused ? 255 : 0];
+    for (var i = 0; i < values.length; i++) {
+        if (values[i] !== resonanceFeedbackLast[i]) {
+            Engine.setFixture(46, 3 + i, values[i]);
+            resonanceFeedbackLast[i] = values[i];
+        }
+    }
+}
+
+Engine.stopOnExit(false);
+var resonanceOutput = resonanceBlankFrame();
+var resonancePositions = {};
+var resonanceComposed = resonanceBlankFrame();
+var resonanceMaster = 255;
+var resonanceFeedbackLast = [];
+var resonanceMode = -1, resonanceTime = 0, resonanceSpeed = 0;
+var resonanceFade = null, resonanceService = null, resonanceBaseline = null;
+var resonanceLast = Date.now();
+var resonanceRequest = 0, resonanceOverride = Engine.getChannelValue(2, 182);
+var resonanceBlackout = false, resonanceGuard = 0, resonanceArmAt = 0;
+while (true) {
+    var now = Date.now();
+    var dt = Math.max(0, Math.min(100, now - resonanceLast)) / 1000;
+    resonanceLast = now;
+    var base = resonanceReadBase();
+    // O roteador dos MOVEs também atualiza o espelho ao sincronizar os pads.
+    // Essas escritas internas não são intervenção do operador.
+    var baseLight = JSON.stringify(base.slice(0, 24));
+    var request = Engine.getChannelValue(2, 176);
+    var override = Engine.getChannelValue(2, 182);
+    var black = Engine.isFunctionRunning(967);
+    var speedTarget = Engine.getChannelValue(2, 178) / 255;
+    var bypass = override !== resonanceOverride;
+    var stopped = request !== resonanceRequest && request % 16 === 5;
+    var progress = 0;
+    resonanceOverride = override;
+
+    if (black !== resonanceBlackout) {
+        Engine.setBlackout(black);
+        resonanceBlackout = black;
+        if (black && (resonanceMode >= 0 || resonanceFade || resonanceService)) {
+            resonanceService = resonanceRest(base, resonanceComposed);
+            resonanceBaseline = baseLight;
+        }
+        resonanceMode = -1;
+        resonanceFade = null;
+    }
+    if (request !== resonanceRequest && !black) {
+        var command = request % 16;
+        if (command >= 1 && command <= 4 && command - 1 !== resonanceMode) {
+            var previousState = resonanceMode;
+            if (previousState < 0) {
+                for (var effect = 0; effect < resonanceEffectFunctions.length; effect++) {
+                    var functionId = resonanceEffectFunctions[effect];
+                    if (Engine.isFunctionRunning(functionId)) Engine.stopFunction(functionId);
+                }
+            }
+            resonanceMode = command - 1;
+            resonanceTime = 0;
+            resonancePositions = {};
+            resonanceArmAt = now + 2300;
+            resonanceService = null;
+            resonanceFade = {from:resonanceCopy(resonanceComposed), start:now,
+                length:1000 * (previousState < 0 ? 4 : resonanceTransitions[previousState][resonanceMode])};
+        } else if (stopped && resonanceMode >= 0) {
+            resonanceService = resonanceRest(base, resonanceComposed);
+            resonanceBaseline = baseLight;
+            resonanceFade = {from:resonanceCopy(resonanceComposed),start:now,length:1900};
+            resonanceMode = -1;
+        }
+    }
+    resonanceRequest = request;
+
+    if (!black && resonanceMode >= 0 && now >= resonanceArmAt) {
+        if (resonanceBaseline !== baseLight) resonanceGuard++;
+        else resonanceGuard = 0;
+        if (resonanceGuard > 5) bypass = true;
+    } else if (resonanceMode >= 0) {
+        resonanceBaseline = baseLight;
+        resonanceGuard = 0;
+    }
+    if (!black && (bypass || (resonanceService && !resonanceFade && resonanceBaseline !== baseLight))) {
+        if (resonanceMode >= 0 || resonanceService || resonanceFade) {
+            resonanceFade = {from:resonanceCopy(resonanceComposed), start:now, length:2600};
+            resonanceMode = -1;
+            resonanceService = null;
+        }
+    }
+    var speedGap = speedTarget - resonanceSpeed;
+    resonanceSpeed += Math.max(-dt * 2, Math.min(dt * 2, speedGap));
+    if (resonanceMode >= 0) resonanceTime += dt * resonanceSpeed;
+    var frame = resonanceService || base;
+    if (resonanceMode >= 0) {
+        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition);
+        for (var move = 24; move < 28; move++) {
+            frame[move][4] = base[move][4];
+            if (!frame[move].slice(0, 4).some(function(value) { return value !== 0; })) {
+                resonanceOptics(frame[move], 0, resonanceOutput[move].slice(0, 4));
+            }
+        }
+    }
+    if (resonanceFade) {
+        progress = Math.min(1, Math.max(0, (now - resonanceFade.start) / resonanceFade.length));
+        frame = resonanceMorph(resonanceFade.from, frame, progress);
+        if (progress >= 1) resonanceFade = null;
+    }
+    if (black && resonanceService) frame = resonanceService;
+    resonanceComposed = frame;
+    resonanceMaster = resonanceMasterValue();
+    resonanceWrite(resonanceApplyMaster(frame, Math.max(0, Math.min(1, resonanceMaster / 255))));
+    resonanceFeedback(resonanceStateCode(resonanceMode) + (resonanceFade ? 5 : 0),
+        resonanceFade ? progress : 0, resonanceMode >= 0 && resonanceSpeed === 0, now);
+    if (!Engine.waitTime(40)) break;
+}

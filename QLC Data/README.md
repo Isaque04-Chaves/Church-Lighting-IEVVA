@@ -12,11 +12,11 @@ Escolha a cena (fade padrão fixo de 0,7 s) e ajuste o brilho, acompanhe o culto
 
 **Referências físicas dos MOVEs:** Pan zero DMX 170, extremos 210 e 130; Tilt zero 127, extremo 17. Pan relativo: 0%=210, 50%=170, 100%=130; Tilt relativo: 0%=17, 50%=72, 100%=127. Os MOVEs iniciam apagados. [Referências e limites](wiki/limites-graus.md).
 
-**Ordem das abas:** CULTO → PAR LED → OUTRAS LUZES → MOVIMENTOS → MOVIMENTO AVANÇADO.
+**Ordem das abas:** CULTO → PAR LED → OUTRAS LUZES → RESSONÂNCIA → MOVIMENTOS → MOVIMENTO AVANÇADO.
 
 **MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,7s; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Onze focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. As cenas de CULTO acendem os quatro MOVEs a 100%. APAGAR CULTO apaga também os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
 
-[Baixar o pacote completo — projeto e oito perfis](pacote-operacao-ievva.zip). Extraia todos os arquivos juntos e abra o QXW da pasta extraída.
+Abra o [projeto de operação](infraestrutura-iluminacao-igreja-univ1.qxw) mantendo os oito perfis QXF na mesma pasta.
 
 ## Para imprimir
 
@@ -31,8 +31,9 @@ Escolha a cena (fade padrão fixo de 0,7 s) e ajuste o brilho, acompanhe o culto
 2. [CULTO: cenas e brilho geral](wiki/05-operacao-culto.md).
 3. [PAR LED: todos juntos](wiki/02-operacao.md).
 4. [OUTRAS LUZES: ajustar por grupo](wiki/12-outras-luzes.md).
-5. [MOVIMENTO AVANÇADO: direção e ajustes dos moves](wiki/09-ritmos-focos.md).
-6. [Consulta rápida](wiki/11-console-nativa.md).
+5. [RESSONÂNCIA: coreografias de luz](ressonancia/README.md).
+6. [MOVIMENTO AVANÇADO: direção e ajustes dos moves](wiki/09-ritmos-focos.md).
+7. [Consulta rápida](wiki/11-console-nativa.md).
 
 [Controle pelo celular — preparação e operação](controle-web/README.md).
 
@@ -67,7 +68,7 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 **Intensidade máxima:** em CULTO, INTENSIDADE/TODOS100% eleva as barras de brilho, inclusive das outras abas. Libera BLACKOUT e para ritmos de intensidade; preserva cores e posições. Cores apagadas continuam apagadas. Não altera fumaça nem ajustes de efeito. BRILHO/4MOVEs fica em MOVIMENTOS. Cenas de culto usam COBs neutros; QUENTE/FRIO manuais continuam disponíveis.
 
 
-[Operador, acesso técnico com PIN e modo kiosk no Windows](wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com quatro abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
+[Operador, acesso técnico com PIN e modo kiosk no Windows](wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com cinco abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
 
 
 [Orientação dos MOVEs na vista3D — referência física e limites da simulação](wiki/simulacao-3d-moves.md).

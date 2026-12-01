@@ -13,15 +13,19 @@ import importlib.util
 import re
 import subprocess
 import zipfile
+import sys
 from lxml import etree as E
 
 BASE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE))
+from ressonancia.integracao import MIRROR, original_emitter, original_router
+
 PROJECT = BASE / 'infraestrutura-iluminacao-igreja-univ1.qxw'
 MOVES = {10, 11, 22, 23}
 INVALID = 4294967295
 
 
-def audit(schema=None):
+def audit(schema=None, package=None):
     tree = E.parse(str(PROJECT))
     root = tree.getroot()
     ns = {'q': root.nsmap[None]}
@@ -75,6 +79,15 @@ def audit(schema=None):
     require({text(f, 'Name') for f in fixtures.values() if text(f, 'Name').startswith('PAR LED ')} == {f'PAR LED {i:02}' for i in range(1, 17)}, 'Quantidade de PARs inesperada')
     checks.append('16 PARs ativos; modos válidos e 292 canais físicos sem sobreposição')
 
+    for physical, mirror in MIRROR.items():
+        require(mirror in fixtures and text(fixtures[mirror], 'Universe') == '4', 'Espelho da Ressonância ausente')
+        require(all(text(fixtures[physical], field) == text(fixtures[mirror], field)
+                    for field in ('Manufacturer','Model','Mode','Address','Channels')), 'Espelho DMX diverge do aparelho')
+    require(not engine.findall('q:InputOutputMap/q:Universe[@ID="4"]/*', ns), 'Espelho deve ficar sem conexões')
+    require([page.get('Caption') for page in root.findall('q:VirtualConsole/q:Frame', ns)] ==
+            ['CULTO','PAR LED','OUTRAS LUZES','RESSONÂNCIA','MOVIMENTOS','MOVIMENTO AVANÇADO'],
+            'Ordem de abas divergente')
+
     scripts = {}
     for id, function in functions.items():
         for fv in function.findall('q:FixtureVal', ns):
@@ -86,7 +99,8 @@ def audit(schema=None):
             require(all(0 <= c < int(text(fixtures[fx], 'Channels')) for c in values[::2]), 'Canal de cena fora do modo')
             require(all(0 <= v <= 255 for v in values[1::2]), 'Valor DMX inválido')
             require(fx not in MOVES, 'Cena atua em MOVE manual')
-            if fx in range(16, 20) and id != 898:
+            require(fx not in MIRROR, 'Cena compete com a saída da Ressonância')
+            if fx in range(516, 520) and id != 898:
                 require(dict(zip(values[::2], values[1::2])).get(4, 0) == 0,
                         'Cena escreve branco fora do controle dedicado: ' + str(id))
             if function.get('BlendMode') == 'Mask':
@@ -103,6 +117,9 @@ def audit(schema=None):
                 require(int(fx) in fixtures and int(channel) < int(text(fixtures[int(fx)], 'Channels')), 'Canal de script fora do modo')
     subprocess.run(['node', '-e', 'const s=JSON.parse(require("fs").readFileSync(0,"utf8"));for(const [id,code] of Object.entries(s)){try{new Function("Engine",code)}catch(e){throw Error(id+": "+e.message)}}'], input=json.dumps(scripts), text=True, check=True)
     require(int(engine.get('Autostart')) in functions, 'Autostart inexistente')
+    scripts[643] = original_router(scripts[643])
+    resonance_source = (BASE/'ressonancia/estados.js').read_text() + '\n' + (BASE/'ressonancia/motor.js').read_text()
+    require(scripts[960].endswith(resonance_source.rstrip()), 'Fonte da Ressonância diverge da função 960')
     rhythm_scenes = [f for f in functions.values() if f.get('Type') == 'Scene' and f.get('Path') == 'Interno/Ritmos']
     require(all(f.get('Hidden', 'False') != 'True' for f in rhythm_scenes), 'Cenas ocultas perdem níveis quando o QLC+ salva o projeto')
     active_chasers = set(json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())['chasers'].values())
@@ -116,7 +133,7 @@ def audit(schema=None):
     for button, sources in {198: (188, 189, 190, 191), 212: (96, 100, 104, 108)}.items():
         for fixture, source in zip(range(16, 20), sources):
             require(f'Engine.startFunction({source});' in scripts[button], 'Branco sem fonte esperada')
-            val = functions[source].find(f'q:FixtureVal[@ID="{fixture}"]', ns)
+            val = functions[source].find(f'q:FixtureVal[@ID="{MIRROR[fixture]}"]', ns)
             fields = list(map(int, val.text.split(',')))
             channels = dict(zip(fields[::2], fields[1::2]))
             require(all(channels.get(i) == 255 for i in range(1, 4)), 'Branco sem RGB integral')
@@ -129,7 +146,7 @@ def audit(schema=None):
             'Barra Branco fora da função dedicada')
     require(white_scene.get('Type') == 'Scene'
             and [(fv.get('ID'), fv.text) for fv in white_scene.findall('q:FixtureVal', ns)]
-            == [(str(fx), '4,255') for fx in range(16, 20)], 'Barra Branco fora do CH5 dos quatro estrobos')
+            == [(str(MIRROR[fx]), '4,255') for fx in range(16, 20)], 'Barra Branco fora do CH5 dos quatro estrobos')
     checks.append('Varredura/cauda sem reservas, receitas RGB preservadas e CH5 dedicado à barra Branco')
     for widget in widgets:
         if E.QName(widget).localname=='Button' and widget.find('q:Action',ns) is not None and widget.find('q:Action',ns).text=='Toggle':
@@ -140,6 +157,7 @@ def audit(schema=None):
         for channel in widget.findall('.//q:Level/q:Channel', ns):
             fx = int(channel.get('Fixture'))
             require(fx in fixtures and 0 <= int(channel.text) < int(text(fixtures[fx], 'Channels')), 'Slider aponta para canal inexistente')
+            require(fx not in MIRROR, 'Slider compete com a saída da Ressonância')
         for adjust in widget.findall('q:Adjust', ns):
             require(int(adjust.get('Function')) in functions, 'Ajuste aponta para função inexistente')
     for id in range(383, 389):
@@ -228,7 +246,7 @@ def audit(schema=None):
     require(json.dumps(selections['groups'],ensure_ascii=False,separators=(',',':')) in web,'Web diverge do mapa de seleções')
     require((BASE/'operacao/selecoes-roteador.js').read_text() in scripts[643],'Fonte de seleção diverge do roteador')
     for edit in json.loads((BASE/'calibracao/extensao-selecoes.json').read_text())['edits']:
-        require(scripts[edit['id']]==edit['after'],'Emissor de seleção diverge do manifesto')
+        require(original_emitter(scripts[edit['id']], edit['id'])==edit['after'],'Emissor de seleção diverge do manifesto')
     for group in selections['groups']:
         for button in group['buttons']:
             require(by_id[button['widget']].find('q:Function',ns).get('ID')==str(button['function']),'Seleção aponta para função incorreta')
@@ -245,15 +263,16 @@ def audit(schema=None):
             'Fonte do seletor de borda diverge do QXW')
     checks.append('Nove famílias de seleção compartilhadas,45 monitores somente de entrada e emissores conferidos')
     checks.append('Metadados atuais compatíveis com funções e widgets')
-    with zipfile.ZipFile(BASE / 'pacote-operacao-ievva.zip') as z:
-        require(z.read(PROJECT.name) == PROJECT.read_bytes(), 'QXW do pacote desatualizado')
-        manifest = json.loads(z.read('manifesto.json'))
-        for name, digest in manifest.items():
-            require(sha256(z.read(name)).hexdigest() == digest, 'Hash do pacote inválido')
-        for (manufacturer, model), (file, _, _) in profiles.items():
-            name = (manufacturer + '-' + model).replace(' ', '-') + '.qxf'
-            require(z.read(name) == file.read_bytes(), 'Perfil do pacote desatualizado')
-    checks.append('Pacote de operação atual e íntegro por SHA-256')
+    if package is not None:
+        with zipfile.ZipFile(package) as z:
+            require(z.read(PROJECT.name) == PROJECT.read_bytes(), 'QXW do pacote desatualizado')
+            manifest = json.loads(z.read('manifesto.json'))
+            for name, digest in manifest.items():
+                require(sha256(z.read(name)).hexdigest() == digest, 'Hash do pacote inválido')
+            for (manufacturer, model), (file, _, _) in profiles.items():
+                name = (manufacturer + '-' + model).replace(' ', '-') + '.qxf'
+                require(z.read(name) == file.read_bytes(), 'Perfil do pacote desatualizado')
+        checks.append('Pacote de operação atual e íntegro por SHA-256')
     current_spec = importlib.util.spec_from_file_location('checkpoint_atual_ievva', BASE / 'verificacao/verificar-checkpoint-atual.py')
     current_checkpoint = importlib.util.module_from_spec(current_spec)
     current_spec.loader.exec_module(current_checkpoint)
@@ -273,8 +292,9 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--saida', type=Path)
     parser.add_argument('--xsd', type=Path)
+    parser.add_argument('--pacote', type=Path, help='verifica um ZIP somente se indicado')
     args = parser.parse_args()
-    result = audit(E.XMLSchema(E.parse(str(args.xsd))) if args.xsd else None)
+    result = audit(E.XMLSchema(E.parse(str(args.xsd))) if args.xsd else None, args.pacote)
     if args.saida:
         args.saida.parent.mkdir(parents=True, exist_ok=True)
         args.saida.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')

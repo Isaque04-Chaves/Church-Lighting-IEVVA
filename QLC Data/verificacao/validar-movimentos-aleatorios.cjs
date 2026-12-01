@@ -15,8 +15,11 @@ for(const [f,c,v]of data.levels)set(f,c,v);
 const math=Object.create(Math);math.random=()=>random;
 const context=vm.createContext({Math:math,Date:{now:()=>now},Engine:{stopOnExit(){},waitTime:()=>true,startFunction:id=>{running.add(id);starts++;},stopFunction:id=>running.delete(id),isFunctionRunning:id=>running.has(id),getChannelValue:(u,c)=>channels.get(key(u,c))||0,setFixture:(f,c,v)=>set(f,c,v)}});
 assert.equal((data.code.match(/while \(true\) \{/g)||[]).length,1);vm.runInContext(data.code.replace('while (true) {','function unusedMainLoop() {').replace(/if \(!Engine.waitTime\((\d+)\)\) return;/g, 'if (!Engine.waitTime($1)) throw new Error("bootstrap");'),context);
-const run=s=>vm.runInContext(s,context),checks=[];const coords=()=>[10,11,22,23].map(f=>[0,1,2,3].map(c=>channels.get(key(...[data.fixtures[f][0],data.fixtures[f][1]+c]))||0));
-for(const f of [10,11,22,23]){assert.equal(channels.get(key(0,data.fixtures[f][1]+5)),0);assert.equal(channels.get(key(0,data.fixtures[f][1]+11)),64);}checks.push('Abertura apagada com Uniforme64 nos quatro MOVEs');
+const run=s=>vm.runInContext(s,context),checks=[];
+const moveFixtures=run('fixtures.slice()');
+const value=(fixture,channel)=>{const [universe,address]=data.fixtures[fixture];return channels.get(key(universe,address+channel));};
+const coords=()=>moveFixtures.map(f=>[0,1,2,3].map(c=>value(f,c)||0));
+for(const f of moveFixtures){assert.equal(value(f,5),0);assert.equal(value(f,11),64);}checks.push('Abertura apagada com Uniforme64 nos quatro MOVEs');
 const endpoint=[];
 for(let scene=0;scene<11;scene++){
  run(`selectPosition(${scene});`);assert.equal(run('positionFade.duration'),700);const from=coords();now+=350;run('movementTick()');const middle=coords();now+=350;run('movementTick()');endpoint.push(coords());assert.equal(run('positionFade'),null);assert.equal(run('positionMode'),scene===10?12:scene+1);if(JSON.stringify(from)!==JSON.stringify(endpoint.at(-1)))assert.notDeepEqual(middle,from);

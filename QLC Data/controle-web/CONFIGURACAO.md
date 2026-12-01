@@ -39,6 +39,7 @@ Os controles são construídos a partir de `/vc.json` do QLC+, usando os IDs da 
 | PAR LED | Cores e nível dos 20 PARs, bordas/velocidade e ritmos |
 | OUTRAS LUZES | Cores, níveis individuais e de grupo, ritmos e controles existentes de fumaça |
 | MOVIMENTO AVANÇADO | Quatro pads, brilhos, centralização, sincronismos, acender/apagar e ajustes existentes |
+| RESSONÂNCIA | Quatro estados contínuos, Velocidade, Intensidade Geral e Parar |
 | MOVIMENTOS | PADRÃO e BLACKOUT no topo |
 | Demais abas | PARAR EFEITOS e BLACKOUT no topo |
 

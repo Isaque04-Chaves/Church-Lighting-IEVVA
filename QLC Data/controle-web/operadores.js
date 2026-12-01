@@ -15,6 +15,7 @@ sendMessage = function (message) {
 };
 handleSocketMessage = function (event) {
   if (String(event.data).split('|', 1)[0] === 'VC_PAGE') return;
+  resonanceMessage(event.data);
   operatorStatusMessage(event.data);
   return nativeHandleSocketMessage(event);
 };
@@ -32,7 +33,7 @@ function operatorConnected() {
 
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
-  if (!connected) { operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
+  if (!connected) { resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
   nativeSetStatus(connected);
   wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
   wsStatus.setAttribute('aria-label', wsStatus.textContent);
@@ -93,10 +94,10 @@ function operatorCompatibility(vcData) {
     Array.from({length:88},(_,i)=>800+i).every(id=>widgets.get(id)?.rangeHigh===100) &&
     [855,856,857,858,859,860,861,862,874,875,891].every((fn,i)=>widgets.get(900+i)?.functionId===fn);
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
-  const brightnessControls = widgets.get(2290)?.functionId===880 && (vcData.pages?.[3]?.children || []).some(w=>w.id===503 && w.type==='Slider');
+  const brightnessControls = widgets.get(2290)?.functionId===880 && (vcData.pages?.find(page => page.caption === 'MOVIMENTOS')?.children || []).some(w=>w.id===503 && w.type==='Slider');
   const paletteControls = [2160,2161,2162,2163].every((id,i)=>widgets.get(id)?.functionId===876+i);
   const compatible = vcData.app?.version === '5.2.2' &&
-    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
+    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
     numericControls && manualControls && brightnessControls && paletteControls;
   return {compatible, brightnessControls, paletteControls};
 }
@@ -216,6 +217,8 @@ function operatorReflow(vcData) {
         el.inert = true;
         pageEl.appendChild(el);
       }
+    } else if (page.caption === 'RESSONÂNCIA') {
+      resonancePanel(pageEl, children);
     } else if (page.caption === 'MOVIMENTOS') {
       for (const [title,ids,classes] of [
         ['Comandos dos quatro MOVEs',[258,259,908,911],'operator-move-actions operator-move-actions-primary'],
@@ -243,6 +246,7 @@ function operatorReflow(vcData) {
       if (el.classList.contains('vc-label')) el.hidden = true;
     });
   });
+  resonanceLoad(vcData);
   const colorNames = new Set(['AMARELO', 'AMBAR', 'AZUL', 'BRANCO', 'CIANO', 'FRIO', 'LAVANDA', 'NEUTRO', 'QUENTE', 'ROSA', 'ROXO', 'TURQUESA', 'VERDE', 'VERMELHO']);
   document.querySelectorAll('.vc-button').forEach(el => {
     const caption = state.widgets[el.dataset.id]?.data?.caption || '';
@@ -277,7 +281,7 @@ renderPages = function (vcData) {
 
 // Keep the five top-level destinations; controls remain together in each page.
 function configureMobileNavigation() {
-  const names = ['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'AVANÇADO'];
+  const names = ['CULTO', 'PAR LED', 'OUTRAS LUZES', 'RESSONÂNCIA', 'MOVIMENTOS', 'AVANÇADO'];
   document.querySelectorAll('.page-tab').forEach((tab, i) => {
     tab.title = tab.textContent;
     tab.setAttribute('aria-label', tab.textContent);
@@ -294,12 +298,12 @@ function operatorStatusMessage(message){
  const parts=String(message).split('|'),id=Number(parts[0]);
  if(parts[0]==='FUNCTION'&&parts[2]==='Running')operatorPulseUntil.set(Number(parts[1]),Date.now()+900);
  if(parts[1]!=='SLIDER')return;
- if(id>=2400&&id<=2429){
-  const channel=(id-2400)%6,range=[12,7,5,16,4,101][channel],value=Math.round(Number(parts[2])*range/255);
+ if((id>=2400&&id<=2429)||(id>=2650&&id<=2655)){
+  const channel=id>=2650?id-2650:(id-2400)%6,range=[12,7,5,16,4,101][channel],value=Math.round(Number(parts[2])*range/255);
   operatorOutputAt=Date.now();operatorMoveState.set(channel,value);
   if(channel===0)operatorObservedFocus=value;
  }
- if(id>=2500&&id<=2544){operatorOutputAt=Date.now();operatorSelectedGroups.set((id-2500)%9,Math.round(Number(parts[2])*16/255));}
+ if((id>=2500&&id<=2544)||(id>=2640&&id<=2648)){operatorOutputAt=Date.now();operatorSelectedGroups.set(id>=2640?id-2640:(id-2500)%9,Math.round(Number(parts[2])*16/255));}
 }
 function operatorRenderFeedback(){
  const fresh=operatorConnected()&&operatorCompatible&&Date.now()-operatorOutputAt<=3500;
@@ -316,6 +320,7 @@ function operatorRenderFeedback(){
    const expected={2121:[2],2123:[3],2124:[4],2125:[6,7]};selected=fresh&&expected[id].includes(operatorMoveState.get(3));
   }else if(id===258||id===259){const level=operatorMoveState.get(5);selected=fresh&&(id===259?level===0:level>0&&level<=100);}
   else if(id===522)selected=fresh&&!syncActive;
+  else if(id>=2603&&id<=2606)selected=resonanceSelected(id);
   else if(id===911||[517,518,519].includes(id)||Number(w.data.actionType)===2)selected=native;
   else selected=native||(operatorPulseUntil.get(fn)||0)>Date.now();
   w.el.classList.toggle('operator-selected',selected);
@@ -323,3 +328,78 @@ function operatorRenderFeedback(){
  }
 }
 setInterval(operatorRenderFeedback,250);
+
+const resonanceStatus = {code: 0, progress: 0, paused: false};
+const resonanceLabels = ['Inativo', 'Alvor', 'Maré', 'Trama', 'Pulso'];
+
+function resonancePanel(page, children) {
+  const buttons = operatorContainer(page, 'resonance-buttons', 'Estados de ressonância');
+  for (const id of [2603, 2604, 2605, 2606, 2607]) {
+    const widget = children.find(entry => entry.id === id);
+    const element = operatorEl(widget);
+    buttons.appendChild(element);
+    element.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (operatorConnected() && !vcRoot.inert) sendMessage(`QLC+API|setFunctionStatus|${widget.functionId}|1`);
+    }, true);
+  }
+  const status = document.createElement('p');
+  status.className = 'resonance-status';
+  status.setAttribute('role', 'status');
+  page.appendChild(status);
+  const sliders = operatorContainer(page, 'resonance-sliders', 'Ajustes');
+  for (const id of [2608, 2609]) {
+    const widget = children.find(entry => entry.id === id);
+    const element = operatorEl(widget);
+    element.querySelector('input[type=range]').setAttribute('aria-label', widget.caption);
+    sliders.appendChild(element);
+  }
+
+  for (const id of [2610, 2611, 2614]) {
+    const entry = children.find(widget => widget.id === id);
+    if (!entry) continue;
+    operatorEl(entry).hidden = true;
+  }
+}
+
+function resonanceReset() {
+  Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false});
+}
+function resonanceLoad(consoleData) {
+  for (const widget of consoleData.pages[consoleData.selectedPage]?.children || []) {
+    const property = resonanceProperty(widget.id);
+    if (property !== undefined) resonanceStatus[property] = resonanceValue(property, widget.value);
+  }
+  resonanceRefresh();
+}
+function resonanceRefresh() {
+  const node = document.querySelector('.resonance-status');
+  if (!node) return;
+  const {code, progress, paused} = resonanceStatus;
+  const name = resonanceLabels[code > 5 ? code - 5 : code];
+  const text = code === 5 ? `Parando · ${progress}%` : code > 5 ?
+    `Entrando em ${name} · ${progress}%` : code > 0 ? name + (paused ? ' · Em pausa' : ' · Ativo') : 'Inativo';
+  if (node.textContent !== text) node.textContent = text;
+}
+function resonanceProperty(id) {
+  if (id >= 2620 && id <= 2634) return ['code', 'progress', 'paused'][(id - 2620) % 3];
+  return {2610:'code',2611:'progress',2614:'paused'}[id];
+}
+function resonanceValue(property, value) {
+  if (property === 'progress') return Math.round(Number(value) * 100 / 255);
+  if (property === 'paused') return Number(value) !== 0;
+  return Number(value);
+}
+function resonanceMessage(data) {
+  const [id, command, value] = String(data).split('|');
+  if (command !== 'SLIDER') return;
+  const property = resonanceProperty(Number(id));
+  if (property === undefined) return;
+  resonanceStatus[property] = resonanceValue(property, value);
+  resonanceRefresh();
+}
+function resonanceSelected(id) {
+  const code = resonanceStatus.code;
+  return id - 2602 === (code > 5 ? code - 5 : code === 5 ? 0 : code);
+}

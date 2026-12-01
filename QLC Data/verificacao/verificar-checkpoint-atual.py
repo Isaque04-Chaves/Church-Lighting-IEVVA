@@ -1,10 +1,12 @@
 """Protege as dez posições atuais, sem alegar conferência física não confirmada."""
 from pathlib import Path
 from lxml import etree as E
-import hashlib,json,argparse,zipfile,tempfile
+import hashlib,json,argparse,zipfile,tempfile,sys
 from copy import deepcopy
 from urllib.parse import unquote
 BASE=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(BASE))
+from ressonancia.integracao import MIRROR, original_emitter, original_router
 def snapshot(project):
  r=E.parse(str(project),E.XMLParser(remove_blank_text=True));n={'q':r.getroot().nsmap[None]};h=lambda b:hashlib.sha256(b).hexdigest();canon=lambda x:E.tostring(x,method='c14n')
  return {'limites':{str(i):dict(r.xpath('//q:Slider[@ID=$id]/q:Level',namespaces=n,id=str(i))[0].attrib)for i in range(2004,2037)},'vinculos_memorias':{str(i):[dict(c.attrib,canal=c.text)for c in r.xpath('//q:Slider[@ID=$id]/q:Level/q:Channel',namespaces=n,id=str(i))]for i in range(800,880)},'chamadas_focos':{str(i):h(canon(r.find('q:Engine/q:Function[@ID="%d"]'%i,n)))for i in list(range(855,863))+[874,875]},'memorias':{str(i):dict(r.xpath('//q:VirtualConsole//*[@ID=$id and @Caption]/q:Level',namespaces=n,id=str(i))[0].attrib)for i in range(800,880)},'roteador_sha256':h(canon(r.find('q:Engine/q:Function[@ID="643"]',n))),'fixtures_sha256':h(b''.join(canon(x)for x in r.findall('q:Engine/q:Fixture',n))),'saidas_sha256':h(canon(r.find('q:Engine/q:InputOutputMap',n))),'perfis_sha256':{p.name:h(p.read_bytes())for p in sorted((BASE/'perfis-orcamento').glob('*.qxf'))}}
@@ -63,6 +65,26 @@ def verify(project, checkpoint=None):
   params=current.find('.//q:Universe[@ID="2"]/q:Output/q:PluginParameters',cn)
   if params.get('UniverseChannels')!=('248' if present else '212' if telemetry is not None else '200'):raise ValueError('Marcação: tamanho do Loopback alterado')
   params.set('UniverseChannels','176')
+  resonance=current.find('.//q:Engine/q:Function[@ID="960"]',cn) is not None
+  if resonance:
+   room=current.find('.//q:InputOutputMap/q:Universe[@ID="4"]',cn)
+   if room is None or len(room):raise ValueError('O espelho da Ressonância deve ficar sem conexões')
+   room.getparent().remove(room)
+   control=current.find('.//q:Fixture[q:ID="46"]',cn)
+   expected_control=deepcopy(template)
+   for tag,value in [('ID','46'),('Name','INTERNO - Ressonancia'),('Address','176')]:
+    expected_control.find('q:'+tag,cn).text=value
+   if canon(control)!=canon(expected_control):raise ValueError('Banco de comandos da Ressonância diverge')
+   control.getparent().remove(control)
+   for physical,mirror in MIRROR.items():
+    physical_node=current.find('.//q:Fixture[q:ID="%d"]'%physical,cn)
+    mirror_node=current.find('.//q:Fixture[q:ID="%d"]'%mirror,cn)
+    expected=deepcopy(physical_node)
+    expected.find('q:ID',cn).text=str(mirror)
+    expected.find('q:Name',cn).text='BASE - '+physical_node.findtext('q:Name',namespaces=cn)
+    expected.find('q:Universe',cn).text='4'
+    if canon(mirror_node)!=canon(expected):raise ValueError('Espelho da Ressonância diverge')
+    mirror_node.getparent().remove(mirror_node)
   strobe_white = current.find('.//q:Fixture[q:ID="46"]',cn)
   if strobe_white is not None:
    expected_white = deepcopy(current.find('.//q:Fixture[q:ID="12"]',cn))
@@ -75,6 +97,7 @@ def verify(project, checkpoint=None):
   for edit in extension.get('command_edits',[]):
    function=current.find('.//q:Function[@ID="%d"]'%edit['id'],cn)
    actual='\n'.join(unquote(c.text or '')for c in function.findall('q:Command',cn))
+   if resonance:actual=original_emitter(actual,edit['id'])
    if actual!=edit['after_code']:raise ValueError('Chamada posicional diverge: '+str(edit['id']))
    reference_function=E.fromstring(edit['before_xml'].encode())
    # All metadata outside Command must also remain exact.
@@ -87,6 +110,7 @@ def verify(project, checkpoint=None):
   commands=router.findall('q:Command',cn)
   if not commands:raise ValueError('Roteador sem comandos')
   code='\n'.join(unquote(c.text or '') for c in commands)
+  if resonance:code=original_router(code)
   for edit in reversed(extension['router_edits']):
    if code.count(edit['after'])!=1:raise ValueError('Marcação: extensão do roteador diverge')
    code=code.replace(edit['after'],edit['before'],1)

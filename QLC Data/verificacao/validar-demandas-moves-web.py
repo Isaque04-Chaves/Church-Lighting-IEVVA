@@ -15,10 +15,10 @@ with sync_playwright()as pw:
  def run(fn):x.evaluate('(fn)=>sendMessage(`QLC+API|setFunctionStatus|${fn}|1`)',fn)
  def selected(page,id,yes=True):page.wait_for_function('(x)=>state.widgets[x[0]]?.el.classList.contains("operator-selected")===x[1]',arg=[id,yes],timeout=10000)
  def unlock():
-  x.get_by_role('button',name='Acesso técnico',exact=True).click();x.get_by_label('PIN de quatro dígitos').fill('4826');x.get_by_role('button',name='Entrar',exact=True).click();x.locator('.page-tab').nth(4).click()
+  x.get_by_role('button',name='Acesso técnico',exact=True).click();x.get_by_label('PIN de quatro dígitos').fill('4826');x.get_by_role('button',name='Entrar',exact=True).click();x.locator('.page-tab').nth(5).click()
  saved=None
  try:
-  x.locator('.page-tab').nth(3).click();selected(x,2124)
+  x.locator('.page-tab').nth(4).click();selected(x,2124)
   assert not x.locator('[data-id="616"],[data-id="617"],[data-id="618"],[data-id="619"]').count()
   assert x.locator('[data-id="908"]').bounding_box()['y']<x.locator('[data-id="900"]').bounding_box()['y']
   report['checks'].append('Uniforme indicado; sem seletor de fade; centralizar acima dos focos')
@@ -45,10 +45,10 @@ with sync_playwright()as pw:
   x.screenshot(path=str(a.saida/'corredor-editor-mobile.png'),full_page=True)
   for width,height in [(320,740),(393,852),(844,390),(1280,800),(1920,1080)]:
    x.set_viewport_size({'width':width,'height':height})
-   for index in range(5):
+   for index in range(6):
     x.locator('.page-tab').nth(index).click();assert x.evaluate('document.documentElement.scrollWidth')<=width,(width,index)
-  x.locator('.page-tab').nth(3).click();x.screenshot(path=str(a.saida/'movimentos-web-desktop.png'),full_page=True);x.set_viewport_size({'width':393,'height':852});x.screenshot(path=str(a.saida/'movimentos-web-mobile.png'),full_page=True)
-  report['checks'].append('Cinco páginas em cinco dimensões sem excesso horizontal')
+  x.locator('.page-tab').nth(4).click();x.screenshot(path=str(a.saida/'movimentos-web-desktop.png'),full_page=True);x.set_viewport_size({'width':393,'height':852});x.screenshot(path=str(a.saida/'movimentos-web-mobile.png'),full_page=True)
+  report['checks'].append('Seis páginas em cinco dimensões sem excesso horizontal')
   assert not errors,errors;report['success']=True
  finally:
   x.evaluate("sendMessage('QLC+API|setFunctionStatus|890|0')")

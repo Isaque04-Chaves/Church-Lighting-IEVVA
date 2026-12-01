@@ -10,7 +10,9 @@ const report={success:false,physicalOutput:false,cases:[]},wait=ms=>new Promise(
 const ws=new WebSocket(`ws://127.0.0.1:${port}/qlcplusWS`);const finish=require('./guardar-sessao-ws.cjs')(ws,out,90000);const read=async()=>{
  const data=await(await fetch(`http://127.0.0.1:${port}/vc.json`,{signal:AbortSignal.timeout(5000)})).json();
  const find=(x,id)=>{if(!x||typeof x!=='object')return;if(x.id===id)return x;for(const value of Object.values(x)){const found=find(value,id);if(found)return found}};
- const base=2400+data.selectedPage*6;return Math.round(find(data,base).value*12/255);
+ const positionPages = ['CULTO','PAR LED','OUTRAS LUZES','MOVIMENTOS','MOVIMENTO AVANÇADO'];
+ const caption = data.pages[data.selectedPage].caption;
+ const base = caption === 'RESSONÂNCIA' ? 2650 : 2400 + positionPages.indexOf(caption)*6;return Math.round(find(data,base).value*12/255);
 };
 const call=id=>ws.send(`QLC+API|setFunctionStatus|${id}|1`);
 ws.onopen=async()=>{try{

@@ -5,17 +5,22 @@ Execute as guardas antes/depois e regenere os pacotes após usar este utilitári
 from pathlib import Path
 from lxml import etree as E
 from urllib.parse import quote,unquote
-import json
+import json,sys
 B=Path(__file__).resolve().parents[1];p=B/'infraestrutura-iluminacao-igreja-univ1.qxw';t=E.parse(str(p));n={'q':t.getroot().nsmap[None]};f=t.find('.//q:Function[@ID="643"]',n);manifest=B/'calibracao/extensao-marcacao-ab.json';m=json.loads(manifest.read_text())
+sys.path.insert(0,str(B))
+from ressonancia.integracao import linked_emitter, linked_router, original_emitter, original_router
+resonance=t.find('.//q:Engine/q:Function[@ID="960"]',n) is not None
 # Restore only known command extensions before generating their next version.
 for edit in m.get('command_edits',[]):
  old=t.find('.//q:Function[@ID="%d"]'%edit['id'],n)
  actual='\n'.join(unquote(c.text or '')for c in old.findall('q:Command',n))
+ if resonance:actual=original_emitter(actual,edit['id'])
  assert actual==edit['after_code'],'Chamada posicional diverge'
  replacement=E.fromstring(edit['before_xml'].encode())
  old.getparent().replace(old,replacement)
 commands=f.findall('q:Command',n)
 code='\n'.join(unquote(c.text or '')for c in commands)
+if resonance:code=original_router(code)
 for edit in reversed(m['router_edits']):
  assert code.count(edit['after'])==1,'Extensão existente do roteador diverge'
  code=code.replace(edit['after'],edit['before'],1)
@@ -54,6 +59,7 @@ sync_check='var matched=true;for(var m=0;m<4;m++)if(Engine.getChannelValue(2,42+
 sync_retry='matched=true;for(var m=0;m<4;m++)if(Engine.getChannelValue(2,42+m)!==powerTarget)matched=false;}'
 for before in [sync_check,sync_retry]:
  change(before,before.replace('Engine.getChannelValue(2,42+m)','moveDimmerValue(m)'))
+if resonance:code=linked_router(code)
 index=list(f).index(commands[0])
 for command in commands:f.remove(command)
 for offset,line in enumerate(code.split('\n')):
@@ -68,7 +74,8 @@ for id,command in [(389,3)]+[(855+i,10+i)for i in range(8)]+[(874,18),(875,19),(
   # Mantém a recuperação manual após um STOP global, sem emissor atrasado.
   after_code=after_code.replace('Engine.stopOnExit(false);','Engine.stopOnExit(false);\nif(!Engine.isFunctionRunning(643)){Engine.startFunction(643);if(!Engine.waitTime(80))return;return;}',1)
  for node in function.findall('q:Command',n):function.remove(node)
- for line in after_code.split('\n'):
+ deployed=linked_emitter(after_code,id) if resonance else after_code
+ for line in deployed.split('\n'):
   node=E.SubElement(function,'{'+n['q']+'}Command');node.text=quote(line,safe='')
  command_edits.append({'id':id,'before_xml':before_xml,'after_code':after_code})
 m['command_edits']=command_edits
