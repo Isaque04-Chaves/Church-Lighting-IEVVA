@@ -745,3 +745,8 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - Na saída dos quatro estrobos, CH5 acima de zero implica CH2, CH3 e CH4 em DMX 255. Também vale ao dosar o branco pela barra de Outras Luzes. Em CH5 zero, a cor selecionada volta a aparecer.
 - Na Ressonância, os acentos e fades levam RGB a branco antes de subir CH5. O GERAL atua no CH1 dos estrobos, mantendo a mistura RGBW e o valor da barra de branco.
+
+### MOVEs brancos e ritmo da Ressonância
+
+- Os quatro estados usam exclusivamente a posição branca da roda dos MOVEs (CH8 em DMX 0). A paleta dos demais aparelhos continua colorida e os botões de cor permanecem disponíveis no controle manual.
+- Os ciclos ficaram mais 60% rápidos na mesma posição do slider, chegando a 2,88 vezes a primeira versão. As trocas mantêm o mínimo de 2,8 s para fechar os feixes e reposicionar os MOVEs. Parada e devolução ao controle manual mantêm seus tempos.

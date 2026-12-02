@@ -1,7 +1,7 @@
 // As curvas produzem 28 linhas de valores por aparelho, na ordem do mapa gerado.
 var resonanceNames = ['Alvor', 'Maré', 'Trama', 'Pulso'];
 var resonancePeriods = [32, 22, 24, 16];
-var resonanceTempo = 1.8;
+var resonanceTempo = 2.88;
 var resonanceTransitions = [[0,5,6,4],[5,0,5,4],[6,5,0,4],[4,4,4,0]];
 var resonanceWavePeriods = [13, 11, 10, 8];
 var resonanceAltar = 7;
@@ -121,10 +121,8 @@ function resonanceRender(state, time, rows, position) {
                 var other = resonanceAim(position, otherScene, index, wave);
                 resonanceMove(row, forward ? anchor : other, forward ? other : anchor, phase % 1, level);
             }
-            var color = state === 0 ? (outer ? 110 : 0) : state === 1 ? (outer ? 0 : 55) :
-                state === 2 ? (outer ? 20 : 110) : (outer ? 55 : 20);
             var prism = state === 1 && !outer || state >= 2 && outer;
-            resonanceOptics(row, 6, [0, color, 0, prism ? 128 : 0, prism ? 127 : 0, 64, 0]);
+            resonanceOptics(row, 6, [0, 0, 0, prism ? 128 : 0, prism ? 127 : 0, 64, 0]);
         }
         if (i < 24) {
             // Mantém os programas internos desligados e luz contínua.

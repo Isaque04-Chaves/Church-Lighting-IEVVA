@@ -23885,7 +23885,7 @@
    <Command>%2F%2F%20As%20curvas%20produzem%2028%20linhas%20de%20valores%20por%20aparelho%2C%20na%20ordem%20do%20mapa%20gerado.</Command>
    <Command>var%20resonanceNames%20%3D%20%5B%27Alvor%27%2C%20%27Mar%C3%A9%27%2C%20%27Trama%27%2C%20%27Pulso%27%5D%3B</Command>
    <Command>var%20resonancePeriods%20%3D%20%5B32%2C%2022%2C%2024%2C%2016%5D%3B</Command>
-   <Command>var%20resonanceTempo%20%3D%201.8%3B</Command>
+   <Command>var%20resonanceTempo%20%3D%202.88%3B</Command>
    <Command>var%20resonanceTransitions%20%3D%20%5B%5B0%2C5%2C6%2C4%5D%2C%5B5%2C0%2C5%2C4%5D%2C%5B6%2C5%2C0%2C4%5D%2C%5B4%2C4%2C4%2C0%5D%5D%3B</Command>
    <Command>var%20resonanceWavePeriods%20%3D%20%5B13%2C%2011%2C%2010%2C%208%5D%3B</Command>
    <Command>var%20resonanceAltar%20%3D%207%3B</Command>
@@ -24005,10 +24005,8 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20other%20%3D%20resonanceAim%28position%2C%20otherScene%2C%20index%2C%20wave%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMove%28row%2C%20forward%20%3F%20anchor%20%3A%20other%2C%20forward%20%3F%20other%20%3A%20anchor%2C%20phase%20%25%201%2C%20level%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20color%20%3D%20state%20%3D%3D%3D%200%20%3F%20%28outer%20%3F%20110%20%3A%200%29%20%3A%20state%20%3D%3D%3D%201%20%3F%20%28outer%20%3F%200%20%3A%2055%29%20%3A</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20state%20%3D%3D%3D%202%20%3F%20%28outer%20%3F%2020%20%3A%20110%29%20%3A%20%28outer%20%3F%2055%20%3A%2020%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20prism%20%3D%20state%20%3D%3D%3D%201%20%26%26%20%21outer%20%7C%7C%20state%20%3E%3D%202%20%26%26%20outer%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%206%2C%20%5B0%2C%20color%2C%200%2C%20prism%20%3F%20128%20%3A%200%2C%20prism%20%3F%20127%20%3A%200%2C%2064%2C%200%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%206%2C%20%5B0%2C%200%2C%200%2C%20prism%20%3F%20128%20%3A%200%2C%20prism%20%3F%20127%20%3A%200%2C%2064%2C%200%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3C%2024%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Mant%C3%A9m%20os%20programas%20internos%20desligados%20e%20luz%20cont%C3%ADnua.</Command>

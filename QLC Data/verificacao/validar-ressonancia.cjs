@@ -56,6 +56,11 @@ const stock = [281, 282, 343, 344, 214, 234, 254, 274];
 const strobeAddresses = [283, 298, 313, 328];
 const fullWhitePanel = (frame, address) => frame.slice(address + 1, address + 4).every(value => value === 255);
 const moveAddresses = [201, 221, 241, 261];
+const assertWhiteMoves = frame => {
+  for (const address of moveAddresses) {
+    assert.equal(frame[address + 7], 0, 'Roda de cor dos MOVEs em branco');
+  }
+};
 const position = (frame, address) => frame[address] * 256 + frame[address + 1];
 const lightDimmers = [...Array.from({length: 16}, (_, i) => i*10+1), 206,226,246,266,283,298,313,328,345,353,361,369];
 const white = [...Array.from({length: 16}, (_, i) => i*10+5),287,302,317,332,346,348,354,356];
@@ -72,6 +77,7 @@ socket.onopen = async () => {
     await until(stateIs(6), 'Entrada de Alvor');
     await until(stateIs(1), 'Alvor ativo');
     const alvor = await channels();
+    assertWhiteMoves(alvor);
     assert(alvor[1] >= 158 && alvor[2] > 0 && alvor[4] > 0 && alvor[5] > 0);
     await until(async () => {
       const frame = await channels();
@@ -105,9 +111,9 @@ socket.onopen = async () => {
     await until(stateIs(9), 'Retarget de uma transição em curso');
     await until(stateIs(4), 'Pulso ativo');
     const pulseStart = await channels();
+    assertWhiteMoves(pulseStart);
     for (const [index, address] of moveAddresses.entries()) {
       assert.equal(pulseStart[address + 6], 0, 'Shutter contínuo');
-      assert.equal(pulseStart[address + 7], index === 0 || index === 3 ? 55 : 20);
       const prism = index === 0 || index === 3;
       assert.equal(pulseStart[address + 9], prism ? 128 : 0, 'Rotação lenta do prisma');
       if (prism) assert.equal(pulseStart[address + 10], 127, 'Foco com prisma');
@@ -128,6 +134,10 @@ socket.onopen = async () => {
     assert.notDeepEqual(stableSubset(await channels()), stableSubset(pulse), 'Ciclo volta a avançar');
     call(963);
     await until(stateIs(3), 'Trama ativa');
+    assertWhiteMoves(await channels());
+    call(962);
+    await until(stateIs(2), 'Maré ativa');
+    assertWhiteMoves(await channels());
     call(965);
     await until(stateIs(0), 'Parada termina mesmo com transições');
     const stopped = await channels();
