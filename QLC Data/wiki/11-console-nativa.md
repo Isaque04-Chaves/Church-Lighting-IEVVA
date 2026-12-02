@@ -20,7 +20,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Mudar a cor dos 16 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
-| Acionar Alvor, Maré, Trama ou Pulso | Aba RESSONÂNCIA |
+| Acionar Supernova, Voltage, Prisma, Vortex, Tidal, Aurora, Nebula ou Glory | Aba RESSONÂNCIA |
 | Configurar MOVEs | Brilho, pads e ajustes em MOVIMENTO AVANÇADO |
 | Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, onze focos, Movimento Aleatório e combinações |
 | Ver posição Pan/Tilt | Leituras abaixo dos pads; posição percentual após os limites em graus |

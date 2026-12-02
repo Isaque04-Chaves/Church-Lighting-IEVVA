@@ -53,9 +53,9 @@ A fonte é **Fira Code**, servida localmente pelo próprio QLC+, inclusive em bo
 
 ## Atualizar na mesa
 
-Copie `operadores.html`, `operadores.css`, `operadores.js`, `posicoes-moves.js`  para `C:\QLC+5\Web` (ou a pasta Web da instalação ativa). Preserve os arquivos `webaccess-v5.*` do QLC+.
+Use o instalador abaixo para atualizar o painel em `C:\QLC+5\Web` (ou a pasta Web da instalação ativa). Ele incorpora as oito texturas de Ressonância e preserva os arquivos `webaccess-v5.*` do QLC+.
 
-A fonte está incorporada em `operadores.css`; o instalador copia os quatro arquivos:
+A fonte está incorporada em `operadores.css`. Execute:
 
 ```sh
 python instalar-controle.py --web-dir "C:\QLC+5\Web"
@@ -106,7 +106,7 @@ O tema da interface é azul escuro; as paletas conservam as cores que identifica
 
 1. Extraia o [pacote de operação](../pacote-operacao-ievva.zip) inteiro e abra `infraestrutura-iluminacao-igreja-univ1.qxw`. Mantenha os oito QXFs junto dele.
 2. Habilite o servidor web do QLC+ e confira sua porta.
-3. Copie **cinco arquivos** desta pasta para a pasta **web** da instalação do QLC+: `operadores.html`, `operadores.css`, `operadores.js`, `posicoes-moves.js` e `perfis-acesso.js`. Preserve `webaccess-v5.js` e `webaccess-v5.css` originais. Copiar apenas ao lado do QXW não instala a página.
+3. Instale os arquivos e texturas na pasta **web** da instalação do QLC+ com o comando acima. Copiar apenas ao lado do QXW não instala a página.
 4. Com Python disponível, o auxiliar faz essa cópia:
 
    ```text

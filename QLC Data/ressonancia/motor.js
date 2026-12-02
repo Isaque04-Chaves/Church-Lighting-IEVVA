@@ -45,8 +45,9 @@ function resonancePosition(scene, index) {
         return null;
     }
     var panMargin = Math.min(x - Math.max(minPan, 33280), Math.min(maxPan, 53760) - x);
+    var tiltMargin = Math.min(y - (32512 + lowerTilt * 28160 / 100), (32512 + upperTilt * 28160 / 100) - y);
     resonancePositions[key] = {pan:x, tilt:y,
-        waveAmplitude:Math.max(0, Math.min(resonanceWaveAmplitude, panMargin))};
+        panMargin:Math.max(0, panMargin), tiltMargin:Math.max(0, tiltMargin)};
     return resonancePositions[key];
 }
 function resonanceLimit(move, axis) {
@@ -82,7 +83,7 @@ function resonanceMorphStrobeWhite(mixed, source, target, amount) {
     mixed[4] = Math.max(0, white);
 }
 
-function resonanceMorph(from, to, fraction, protectMoves) {
+function resonanceMorph(from, to, fraction, continuousMoves, protectMoves) {
     var amount = resonanceSmooth(fraction);
     return from.map(function(source, index) {
         var target = to[index];
@@ -96,7 +97,7 @@ function resonanceMorph(from, to, fraction, protectMoves) {
         if (index >= 24) {
             var discreteChanged = source.slice(6).some(function(value, i) { return value !== target[i + 6]; });
             var movement = source.slice(0, 4).some(function(value, i) { return value !== target[i]; });
-            if (protectMoves || discreteChanged || movement) {
+            if (discreteChanged || (!continuousMoves && (movement || protectMoves))) {
                 // Fecha o feixe antes do trajeto, espera a posição e só então reabre.
                 var travel = resonanceSmooth((fraction - 0.22) / 0.51);
                 var pan = resonanceMix(source[0] * 256 + source[1], target[0] * 256 + target[1], travel);
@@ -104,6 +105,10 @@ function resonanceMorph(from, to, fraction, protectMoves) {
                 resonanceOptics(mixed, 0, resonancePack(pan, tilt));
                 mixed[5] = fraction < 0.22 ? resonanceMix(source[5], 0, resonanceSmooth(fraction / 0.22)) :
                     fraction < 0.82 ? 0 : resonanceMix(0, target[5], resonanceSmooth((fraction - 0.82) / 0.18));
+            } else if (continuousMoves) {
+                resonanceOptics(mixed, 0, resonancePack(
+                    resonanceMix(source[0] * 256 + source[1], target[0] * 256 + target[1], amount),
+                    resonanceMix(source[2] * 256 + source[3], target[2] * 256 + target[3], amount)));
             }
         } else if (source.slice(5).some(function(value, i) { return value !== target[i + 5]; })) {
             // Canais de modo, borda e estrobo mudam somente com o dimmer baixo.
@@ -156,8 +161,18 @@ function resonanceStateCode(mode) {
 }
 function resonanceFeedback(code, progress, paused, now) {
     // O heartbeat alterna dois bytes que representam a mesma condição na interface.
-    var encoded = Math.ceil(code * 255 / 10) + (Math.floor(now / 400) % 2);
+    var encoded = Math.min(255, code * 15 + (Math.floor(now / 400) % 2));
     var values = [encoded, Math.round(progress * 255), paused ? 255 : 0];
+    // A console nativa recebe um indicador por botão (0 inativo, 1 transição, 2 ativo).
+    var selected = code > resonanceStop ? code - resonanceStop : code;
+    var indicator = selected === resonanceStop ? 0 : selected;
+    var indicatorValue = code > resonanceStop ? 128 : 255;
+    if (indicator !== resonanceIndicator || indicatorValue !== resonanceIndicatorValue) {
+        if (resonanceIndicator && resonanceIndicator !== indicator) Engine.setFixture(47, resonanceIndicator - 1, 0);
+        if (indicator) Engine.setFixture(47, indicator - 1, indicatorValue);
+        resonanceIndicator = indicator;
+        resonanceIndicatorValue = indicatorValue;
+    }
     for (var i = 0; i < values.length; i++) {
         if (values[i] !== resonanceFeedbackLast[i]) {
             Engine.setFixture(46, 3 + i, values[i]);
@@ -172,6 +187,7 @@ var resonancePositions = {};
 var resonanceComposed = resonanceBlankFrame();
 var resonanceMaster = 255;
 var resonanceFeedbackLast = [];
+var resonanceIndicator = 0, resonanceIndicatorValue = 0;
 var resonanceMode = -1, resonanceTime = 0, resonanceSpeed = 0;
 var resonanceFade = null, resonanceService = null, resonanceBaseline = null;
 var resonanceLast = Date.now();
@@ -190,7 +206,6 @@ while (true) {
     var black = Engine.isFunctionRunning(967);
     var speedTarget = Engine.getChannelValue(2, 178) / 255;
     var bypass = override !== resonanceOverride;
-    var stopped = request !== resonanceRequest && request % 16 === 5;
     var progress = 0;
     resonanceOverride = override;
 
@@ -206,7 +221,7 @@ while (true) {
     }
     if (request !== resonanceRequest && !black) {
         var command = request % 16;
-        if (command >= 1 && command <= 4 && command - 1 !== resonanceMode) {
+        if (command >= 1 && command < resonanceStop && command - 1 !== resonanceMode) {
             var previousState = resonanceMode;
             if (previousState < 0) {
                 for (var effect = 0; effect < resonanceEffectFunctions.length; effect++) {
@@ -214,16 +229,19 @@ while (true) {
                     if (Engine.isFunctionRunning(functionId)) Engine.stopFunction(functionId);
                 }
             }
+            var incoming = resonanceStates[command - 1];
+            var outgoing = resonanceStates[previousState];
+            var continuousMoves = !resonanceFade && outgoing && outgoing.anchor === incoming.anchor &&
+                outgoing.alternate === undefined && incoming.alternate === undefined && outgoing.prism === incoming.prism;
             resonanceMode = command - 1;
-            resonanceTime = 0;
+            if (previousState < 0) resonanceTime = 0;
             resonancePositions = {};
             resonanceArmAt = now + 2300;
             resonanceService = null;
             resonanceFade = {from:resonanceCopy(resonanceComposed), start:now,
-                length:Math.max(2800, 1000 * (previousState < 0 ? 4 :
-                    resonanceTransitions[previousState][resonanceMode]) / resonanceTempo),
-                protectMoves:true};
-        } else if (stopped && resonanceMode >= 0) {
+                length:2800 + (previousState < 0 ? 0 : 90 * Math.abs(previousState - resonanceMode)),
+                continuousMoves:continuousMoves, protectMoves:!continuousMoves};
+        } else if (command === resonanceStop && resonanceMode >= 0) {
             resonanceService = resonanceRest(base, resonanceComposed);
             resonanceBaseline = baseLight;
             resonanceFade = {from:resonanceCopy(resonanceComposed),start:now,length:1900};
@@ -262,14 +280,14 @@ while (true) {
     }
     if (resonanceFade) {
         progress = Math.min(1, Math.max(0, (now - resonanceFade.start) / resonanceFade.length));
-        frame = resonanceMorph(resonanceFade.from, frame, progress, resonanceFade.protectMoves);
+        frame = resonanceMorph(resonanceFade.from, frame, progress, resonanceFade.continuousMoves, resonanceFade.protectMoves);
         if (progress >= 1) resonanceFade = null;
     }
     if (black && resonanceService) frame = resonanceService;
     resonanceComposed = frame;
     resonanceMaster = resonanceMasterValue();
     resonanceWrite(resonanceApplyMaster(frame, Math.max(0, Math.min(1, resonanceMaster / 255))));
-    resonanceFeedback(resonanceStateCode(resonanceMode) + (resonanceFade ? 5 : 0),
+    resonanceFeedback(resonanceStateCode(resonanceMode) + (resonanceFade ? resonanceStop : 0),
         resonanceFade ? progress : 0, resonanceMode >= 0 && resonanceSpeed === 0, now);
     if (!Engine.waitTime(40)) break;
 }

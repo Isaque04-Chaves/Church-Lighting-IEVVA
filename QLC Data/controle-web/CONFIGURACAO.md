@@ -9,7 +9,7 @@ Referência: **QLC+ 5.2.2** e projeto `infraestrutura-iluminacao-igreja-univ1.qx
 1. Baixe a mesma revisão do projeto e de `QLC Data/controle-web/`. Extraia o [pacote de operação](../pacote-operacao-ievva.zip) completo em uma pasta local. Mantenha os sete QXFs ao lado do QXW.
 2. Abra o QXW no QLC+ 5.2.2. Confira as cinco páginas da Virtual Console: **CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO AVANÇADO**. Entre em modo de operação para usar os controles. Preserve o patch e a configuração USB existentes.
 3. Localize a pasta **web** da instalação do QLC+. Ela deve conter `webaccess-v5.js` e `webaccess-v5.css`. Não é a pasta onde foi extraído o QXW. O caminho depende de como o QLC+ foi instalado.
-4. Copie para essa pasta `operadores.html`, `operadores.css`, `operadores.js` e `posicoes-moves.js`. Preserve os dois arquivos originais `webaccess-v5.*`. Se a pasta da instalação exigir permissão de administrador, use essa permissão somente para a cópia. Com Python, também é possível executar, dentro de `QLC Data/controle-web/`:
+4. Execute o instalador abaixo a partir de `QLC Data/controle-web/`. Ele atualiza o painel e incorpora as oito texturas locais ao CSS. Os arquivos originais `webaccess-v5.*` ficam na pasta. Se a instalação exigir permissão de administrador, use essa permissão somente para a instalação dos arquivos.
 
    ```text
    python instalar-controle.py --web-dir "CAMINHO DA PASTA WEB DO QLC+"

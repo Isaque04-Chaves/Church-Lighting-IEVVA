@@ -96,10 +96,12 @@ function operatorCompatibility(vcData) {
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   const brightnessControls = widgets.get(2290)?.functionId===880 && (vcData.pages?.find(page => page.caption === 'MOVIMENTOS')?.children || []).some(w=>w.id===503 && w.type==='Slider');
   const paletteControls = [2160,2161,2162,2163].every((id,i)=>widgets.get(id)?.functionId===876+i);
+  const resonanceControls = resonancePresets.every(({id, fn}) => widgets.get(id)?.functionId === fn) &&
+    widgets.get(2607)?.functionId === 965 && widgets.get(2610)?.rangeHigh === 17;
   const compatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
     numericControls && manualControls && brightnessControls && paletteControls;
-  return {compatible, brightnessControls, paletteControls};
+  return {compatible, brightnessControls, paletteControls, resonanceControls};
 }
 
 function operatorReflow(vcData) {
@@ -218,7 +220,14 @@ function operatorReflow(vcData) {
         pageEl.appendChild(el);
       }
     } else if (page.caption === 'RESSONÂNCIA') {
-      resonancePanel(pageEl, children);
+      if (compatibility.resonanceControls) {
+        resonancePanel(pageEl, children);
+      } else {
+        const notice = document.createElement('p');
+        notice.className = 'resonance-status';
+        notice.textContent = 'Atualize o arquivo do QLC+ para abrir os oito estados de Ressonância.';
+        pageEl.replaceChildren(notice);
+      }
     } else if (page.caption === 'MOVIMENTOS') {
       for (const [title,ids,classes] of [
         ['Comandos dos quatro MOVEs',[258,259,908,911],'operator-move-actions operator-move-actions-primary'],
@@ -320,7 +329,7 @@ function operatorRenderFeedback(){
    const expected={2121:[2],2123:[3],2124:[4],2125:[6,7]};selected=fresh&&expected[id].includes(operatorMoveState.get(3));
   }else if(id===258||id===259){const level=operatorMoveState.get(5);selected=fresh&&(id===259?level===0:level>0&&level<=100);}
   else if(id===522)selected=fresh&&!syncActive;
-  else if(id>=2603&&id<=2606)selected=resonanceSelected(id);
+  else if(resonancePresets.some(preset=>preset.id===id))selected=resonanceSelected(id);
   else if(id===911||[517,518,519].includes(id)||Number(w.data.actionType)===2)selected=native;
   else selected=native||(operatorPulseUntil.get(fn)||0)>Date.now();
   w.el.classList.toggle('operator-selected',selected);
@@ -329,42 +338,87 @@ function operatorRenderFeedback(){
 }
 setInterval(operatorRenderFeedback,250);
 
-const resonanceStatus = {code: 0, progress: 0, paused: false};
-const resonanceLabels = ['Inativo', 'Alvor', 'Maré', 'Trama', 'Pulso'];
+const resonancePresets = [
+  {id:2660, fn:961, name:'Supernova', family:'Explosiva', activity:100},
+  {id:2661, fn:962, name:'Voltage', family:'Explosiva', activity:90},
+  {id:2662, fn:963, name:'Prisma', family:'Cinética', activity:76},
+  {id:2663, fn:964, name:'Vortex', family:'Cinética', activity:65},
+  {id:2664, fn:970, name:'Tidal', family:'Fluida', activity:50},
+  {id:2665, fn:971, name:'Aurora', family:'Fluida', activity:40},
+  {id:2666, fn:972, name:'Nebula', family:'Fluida', activity:25},
+  {id:2667, fn:973, name:'Glory', family:'Atmosférica', activity:10}
+];
+const resonanceStopCode = resonancePresets.length + 1;
+const resonanceStatus = {code: 0, progress: 0, paused: false, pending: null};
 
 function resonancePanel(page, children) {
-  const buttons = operatorContainer(page, 'resonance-buttons', 'Estados de ressonância');
-  for (const id of [2603, 2604, 2605, 2606, 2607]) {
-    const widget = children.find(entry => entry.id === id);
-    const element = operatorEl(widget);
-    buttons.appendChild(element);
-    element.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if (operatorConnected() && !vcRoot.inert) sendMessage(`QLC+API|setFunctionStatus|${widget.functionId}|1`);
-    }, true);
-  }
+  const toolbar = operatorContainer(page, 'resonance-toolbar', 'Operação da Ressonância');
   const status = document.createElement('p');
   status.className = 'resonance-status';
   status.setAttribute('role', 'status');
-  page.appendChild(status);
+  const statusName = document.createElement('span');
+  const progressText = document.createElement('span');
+  progressText.className = 'resonance-progress';
+  progressText.setAttribute('aria-hidden', 'true');
+  status.append(statusName, progressText);
+  toolbar.appendChild(status);
+
+  const stop = children.find(widget => widget.id === 2607);
+  if (!stop) return;
+  const stopElement = operatorEl(stop);
+  toolbar.appendChild(stopElement);
+  resonanceBind(stopElement, stop.functionId, resonanceStopCode);
+
+  const buttons = operatorContainer(page, 'resonance-buttons', 'Estados de ressonância por ordem de agitação');
+  for (const [index, preset] of resonancePresets.entries()) {
+    const widget = children.find(entry => entry.id === preset.id);
+    if (!widget) continue;
+    const element = operatorEl(widget);
+    element.classList.add('resonance-card');
+    element.dataset.resonance = preset.name.toLowerCase();
+    const title = document.createElement('strong');
+    title.textContent = preset.name;
+    const info = document.createElement('span');
+    info.textContent = `${preset.family} · ${preset.activity}%`;
+    element.replaceChildren(title, info);
+    buttons.appendChild(element);
+    resonanceBind(element, widget.functionId, index + 1);
+  }
+
   const sliders = operatorContainer(page, 'resonance-sliders', 'Ajustes');
   for (const id of [2608, 2609]) {
     const widget = children.find(entry => entry.id === id);
+    if (!widget) continue;
     const element = operatorEl(widget);
     element.querySelector('input[type=range]').setAttribute('aria-label', widget.caption);
     sliders.appendChild(element);
   }
 
-  for (const id of [2610, 2611, 2614]) {
+  for (const id of [2610, 2611, 2614, ...resonancePresets.map(preset => preset.id + 10)]) {
     const entry = children.find(widget => widget.id === id);
-    if (!entry) continue;
-    operatorEl(entry).hidden = true;
+    if (entry) operatorEl(entry).hidden = true;
   }
 }
 
+function resonanceBind(element, fn, code) {
+  element.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (!operatorConnected() || vcRoot.inert) return;
+    sendMessage(`QLC+API|setFunctionStatus|${fn}|1`);
+    const pending = {code};
+    resonanceStatus.pending = pending;
+    resonanceRefresh();
+    setTimeout(() => {
+      if (resonanceStatus.pending !== pending) return;
+      resonanceStatus.pending = null;
+      resonanceRefresh();
+    }, 1000);
+  }, true);
+}
+
 function resonanceReset() {
-  Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false});
+  Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false, pending: null});
 }
 function resonanceLoad(consoleData) {
   for (const widget of consoleData.pages[consoleData.selectedPage]?.children || []) {
@@ -373,14 +427,35 @@ function resonanceLoad(consoleData) {
   }
   resonanceRefresh();
 }
+function resonanceTarget(code) {
+  return code > resonanceStopCode ? code - resonanceStopCode : code;
+}
 function resonanceRefresh() {
-  const node = document.querySelector('.resonance-status');
+  const {code, progress, paused, pending} = resonanceStatus;
+  const target = resonanceTarget(code);
+  if (pending && target === pending.code) resonanceStatus.pending = null;
+  const node = document.querySelector('.resonance-toolbar .resonance-status');
   if (!node) return;
-  const {code, progress, paused} = resonanceStatus;
-  const name = resonanceLabels[code > 5 ? code - 5 : code];
-  const text = code === 5 ? `Parando · ${progress}%` : code > 5 ?
-    `Entrando em ${name} · ${progress}%` : code > 0 ? name + (paused ? ' · Em pausa' : ' · Ativo') : 'Inativo';
-  if (node.textContent !== text) node.textContent = text;
+  const requested = resonanceStatus.pending?.code;
+  const name = resonancePresets[target - 1]?.name;
+  const text = requested ?
+    (requested === resonanceStopCode ? 'Parar · Enviado' : `${resonancePresets[requested - 1].name} · Enviado`) :
+    code === resonanceStopCode ? 'Parando' : code > resonanceStopCode ? `Entrando em ${name}` :
+    name ? name + (paused ? ' · Em pausa' : ' · Ativo') : 'Inativo';
+  if (node.firstElementChild.textContent !== text) node.firstElementChild.textContent = text;
+  const percentage = code >= resonanceStopCode && !requested ? `${progress}%` : '';
+  if (node.lastElementChild.textContent !== percentage) node.lastElementChild.textContent = percentage;
+  for (const [index, preset] of resonancePresets.entries()) {
+    const element = operatorEl(preset);
+    const selected = target === index + 1;
+    if (!element) continue;
+    element.classList.toggle('resonance-pending', requested === index + 1);
+    element.classList.toggle('resonance-transition', selected && code > resonanceStopCode);
+    element.classList.toggle('operator-selected', selected);
+    if (element.getAttribute('aria-pressed') !== String(selected)) {
+      element.setAttribute('aria-pressed', String(selected));
+    }
+  }
 }
 function resonanceProperty(id) {
   if (id >= 2620 && id <= 2634) return ['code', 'progress', 'paused'][(id - 2620) % 3];
@@ -400,6 +475,6 @@ function resonanceMessage(data) {
   resonanceRefresh();
 }
 function resonanceSelected(id) {
-  const code = resonanceStatus.code;
-  return id - 2602 === (code > 5 ? code - 5 : code === 5 ? 0 : code);
+  const index = resonancePresets.findIndex(preset => preset.id === id);
+  return index >= 0 && resonanceTarget(resonanceStatus.code) === index + 1;
 }
