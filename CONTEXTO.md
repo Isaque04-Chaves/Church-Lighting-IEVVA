@@ -750,3 +750,8 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - Os quatro estados usam exclusivamente a posição branca da roda dos MOVEs (CH8 em DMX 0). A paleta dos demais aparelhos continua colorida e os botões de cor permanecem disponíveis no controle manual.
 - Os ciclos ficaram mais 60% rápidos na mesma posição do slider, chegando a 2,88 vezes a primeira versão. As trocas mantêm o mínimo de 2,8 s para fechar os feixes e reposicionar os MOVEs. Parada e devolução ao controle manual mantêm seus tempos.
+
+### Ressonância mais rápida e MOVEs a 100%
+
+- Os ciclos avançam mais 80% rápido na mesma posição do slider. O fator acumulado é 5,184 vezes o da primeira versão. As trocas mantêm o mínimo de 2,8 s e o prisma continua em rotação lenta.
+- Os MOVEs trabalham com CH6 em 255 quando acesos e GERAL a 100%. O GERAL continua regulando a saída. Os fades de entrada e saída e o apagamento nos trajetos entre focos continuam ativos.

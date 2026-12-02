@@ -1,7 +1,7 @@
 // As curvas produzem 28 linhas de valores por aparelho, na ordem do mapa gerado.
 var resonanceNames = ['Alvor', 'Maré', 'Trama', 'Pulso'];
 var resonancePeriods = [32, 22, 24, 16];
-var resonanceTempo = 2.88;
+var resonanceTempo = 5.184;
 var resonanceTransitions = [[0,5,6,4],[5,0,5,4],[6,5,0,4],[4,4,4,0]];
 var resonanceWavePeriods = [13, 11, 10, 8];
 var resonanceAltar = 7;
@@ -33,14 +33,14 @@ function resonanceAim(position, scene, index, wave) {
         tilt: aim.tilt
     };
 }
-function resonanceMove(row, origin, destination, phase, level) {
+function resonanceMove(row, origin, destination, phase) {
     if (!origin || !destination) return;
     var travel = resonanceSmooth((phase - 0.46) / 0.24);
     var pan = resonanceMix(origin.pan, destination.pan, travel);
     var tilt = resonanceMix(origin.tilt, destination.tilt, travel);
     resonanceOptics(row, 0, resonancePack(pan, tilt));
     var light = phase < 0.46 ? 1 - resonanceSmooth((phase - 0.34) / 0.12) : resonanceSmooth((phase - 0.8) / 0.2);
-    row[5] = Math.round(level * light);
+    row[5] = Math.round(255 * light);
 }
 
 // Ensaiar a ordem na igreja antes de interpretar estes índices como posição física.
@@ -100,10 +100,6 @@ function resonanceRender(state, time, rows, position) {
         } else {
             var index = i - 24;
             var outer = index === 0 || index === 3;
-            var level = state === 0 ? 48 + 48 * breath : state === 1 ?
-                45 + 68 * Math.pow(resonanceBreath(cycle - index * 0.19), 2) : state === 2 ?
-                37 + 77 * resonanceBreath(cycle - (outer ? 0 : 0.5)) :
-                50 + 65 * resonanceBreath(cycle - index * 0.17);
             var wavePhase = time / resonanceWavePeriods[state] + (state === 0 ? -index / 8 :
                 state === 2 ? (outer ? 0 : 0.5) : (state === 1 ? -index : index) / 4);
             var wave = Math.sin(2 * Math.PI * wavePhase);
@@ -113,13 +109,13 @@ function resonanceRender(state, time, rows, position) {
             if (otherScene === resonanceAltar) {
                 if (anchor) {
                     resonanceOptics(row, 0, resonancePack(anchor.pan, anchor.tilt));
-                    row[5] = Math.round(level);
+                    row[5] = 255;
                 }
             } else {
                 var phase = cycle + (state === 2 && !outer ? 0.44 : 0.04 * index);
                 var forward = Math.floor(phase) % 2 === 0;
                 var other = resonanceAim(position, otherScene, index, wave);
-                resonanceMove(row, forward ? anchor : other, forward ? other : anchor, phase % 1, level);
+                resonanceMove(row, forward ? anchor : other, forward ? other : anchor, phase % 1);
             }
             var prism = state === 1 && !outer || state >= 2 && outer;
             resonanceOptics(row, 6, [0, 0, 0, prism ? 128 : 0, prism ? 127 : 0, 64, 0]);

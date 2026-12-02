@@ -113,11 +113,22 @@ socket.onopen = async () => {
     const pulseStart = await channels();
     assertWhiteMoves(pulseStart);
     for (const [index, address] of moveAddresses.entries()) {
+      assert.equal(pulseStart[address + 5], 255, 'MOVE aceso a 100% com o GERAL no máximo');
       assert.equal(pulseStart[address + 6], 0, 'Shutter contínuo');
       const prism = index === 0 || index === 3;
       assert.equal(pulseStart[address + 9], prism ? 128 : 0, 'Rotação lenta do prisma');
       if (prism) assert.equal(pulseStart[address + 10], 127, 'Foco com prisma');
     }
+    socket.send('2609|128');
+    await until(async () => {
+      const frame = await channels();
+      return moveAddresses.every(address => frame[address + 5] === 128);
+    }, 'GERAL regula o brilho dos MOVEs');
+    socket.send('2609|255');
+    await until(async () => {
+      const frame = await channels();
+      return moveAddresses.every(address => frame[address + 5] === 255);
+    }, 'MOVEs voltam a 100%');
     socket.send('2608|255');
     const pulse = await until(async () => {
       const frame = await channels();
