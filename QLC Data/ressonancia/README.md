@@ -2,15 +2,15 @@
 
 Abra o QXW de operação e vá para **Virtual Console → Ressonância**. No navegador, abra o painel padrão `/operadores.html`, após atualizar os arquivos do Web Access.
 
-- **Alvor** cria respirações de branco nos PARs, COBs e estrobos.
-- **Maré** conduz ondas de branco sobre uma base azul.
-- **Trama** alterna o protagonismo dos pares de MOVEs e dos PARs.
-- **Pulso** distribui acentos brancos com rampas de intensidade.
-- **Velocidade** em 0% pausa o ciclo. Trocar de estado e pressionar **Parar** continuam disponíveis.
+- **Alvor** expande o branco sobre âmbar. Os MOVEs combinam fachos brancos e âmbar.
+- **Maré** percorre os PARs em azul e roxo, com cristas brancas e prisma nos MOVEs centrais.
+- **Trama** cruza vermelho e roxo. Os pares de MOVEs se alternam entre a frente e as laterais, com prisma nos externos.
+- **Pulso** percorre os PARs em vermelho e âmbar, com acentos brancos suaves. Os quatro MOVEs ondulam em azul e vermelho, com prisma nos externos.
+- **Velocidade** em 100% roda os ciclos a 1,8 vezes o ritmo da primeira versão. Em 0%, pausa o ciclo. Trocar de estado e pressionar **Parar** continuam disponíveis.
 - **Intensidade Geral** compartilha o ajuste da aba **Culto**. Em 0%, a saída das luzes fica apagada e o estado continua.
 - **Parar** retorna à luz de serviço com PARs brancos, COBs neutros e MOVEs e estrobos apagados. **Blackout** corta a saída e encerra a Ressonância.
 
-Os estados ficam ativos até o operador trocar ou parar. Os MOVEs usam as memórias do projeto e escurecem durante os deslocamentos. Os estrobos trabalham com luz contínua. A fumaça continua no controle manual de Outras Luzes.
+Os estados ficam ativos até o operador trocar ou parar. Os MOVEs usam as memórias do projeto e, na Frente do Altar, variam o Pan em até ±5 pontos percentuais conforme os limites configurados. O Tilt permanece no valor da memória durante a onda. Os feixes apagam nos trajetos entre focos. Onde acionado, o prisma gira em DMX 128 no CH10, com foco DMX 127 no CH11. Os estrobos trabalham com luz contínua. A fumaça continua no controle manual de Outras Luzes.
 
 ## Manutenção
 

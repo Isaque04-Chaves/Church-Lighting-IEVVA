@@ -53,6 +53,8 @@ async function until(check, label, timeout = 6500) {
 }
 const call = id => socket.send(`QLC+API|setFunctionStatus|${id}|1`);
 const stock = [281, 282, 343, 344, 214, 234, 254, 274];
+const moveAddresses = [201, 221, 241, 261];
+const position = (frame, address) => frame[address] * 256 + frame[address + 1];
 const lightDimmers = [...Array.from({length: 16}, (_, i) => i*10+1), 206,226,246,266,283,298,313,328,345,353,361,369];
 const white = [...Array.from({length: 16}, (_, i) => i*10+5),287,302,317,332,346,348,354,356];
 const stableSubset = values => [...lightDimmers, ...white].map(index => values[index]);
@@ -67,7 +69,7 @@ socket.onopen = async () => {
     await until(stateIs(6), 'Entrada de Alvor');
     await until(stateIs(1), 'Alvor ativo');
     const alvor = await channels();
-    assert(alvor[5] > 0 && alvor[2] === 0 && alvor[4] === 0);
+    assert(alvor[1] >= 158 && alvor[2] > 0 && alvor[4] > 0 && alvor[5] > 0);
     assert(alvor[287] > 0 && alvor[288] === 0);
     socket.send('43|0');
     await until(async () => {
@@ -88,9 +90,26 @@ socket.onopen = async () => {
     call(964);
     await until(stateIs(9), 'Retarget de uma transição em curso');
     await until(stateIs(4), 'Pulso ativo');
+    const pulseStart = await channels();
+    for (const [index, address] of moveAddresses.entries()) {
+      assert.equal(pulseStart[address + 6], 0, 'Shutter contínuo');
+      assert.equal(pulseStart[address + 7], index === 0 || index === 3 ? 55 : 20);
+      const prism = index === 0 || index === 3;
+      assert.equal(pulseStart[address + 9], prism ? 128 : 0, 'Rotação lenta do prisma');
+      if (prism) assert.equal(pulseStart[address + 10], 127, 'Foco com prisma');
+    }
     socket.send('2608|255');
-    await wait(1600);
-    const pulse = await channels();
+    const pulse = await until(async () => {
+      const frame = await channels();
+      const first = position(frame, moveAddresses[0]) - position(pulseStart, moveAddresses[0]);
+      const third = position(frame, moveAddresses[2]) - position(pulseStart, moveAddresses[2]);
+      assert(Math.abs(first) <= 1024 && Math.abs(third) <= 1024, 'Limite da onda de Pan de ±5 pontos');
+      for (const address of moveAddresses) {
+        assert.equal(position(frame, address + 2), position(pulseStart, address + 2), 'Tilt da memória preservado');
+        assert(frame[address + 5] > 0, 'Onda visível com os feixes acesos');
+      }
+      return first * third < 0 && Math.abs(first) >= 512 && Math.abs(third) >= 512 && frame;
+    }, 'Onda de Pan contínua em fases opostas');
     await wait(1000);
     assert.notDeepEqual(stableSubset(await channels()), stableSubset(pulse), 'Ciclo volta a avançar');
     call(963);
@@ -108,7 +127,7 @@ socket.onopen = async () => {
     call(202); // PAR Azul, de fora da aba.
     await until(stateIs(0), 'Comando de Culto ou manual assume o controle');
     await until(async () => (await channels())[4] === 255, 'Azul original voltou', 5000);
-    console.log('PASS: quatro estados, branco, pausa/retomada, troca interrompida, parada, manual e canais protegidos.');
+    console.log('PASS: quatro estados, RGB e branco, onda de Pan, prisma lento, pausa/retomada, troca interrompida, parada, manual e canais protegidos.');
   } catch (error) {
     console.error(error);
     process.exitCode = 1;

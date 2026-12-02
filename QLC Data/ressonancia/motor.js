@@ -30,13 +30,17 @@ function resonancePosition(scene, index) {
     var lowerTilt = resonanceLimit(index, 2), upperTilt = resonanceLimit(index, 3);
     if (lowerPan >= -180 && upperPan <= 180 && lowerPan < upperPan &&
             lowerTilt >= -100 && upperTilt <= 0 && lowerTilt < upperTilt) {
-        x = Math.max(43520 - upperPan * 10240 / 90, Math.min(43520 - lowerPan * 10240 / 90, x));
+        var minPan = 43520 - upperPan * 10240 / 90;
+        var maxPan = 43520 - lowerPan * 10240 / 90;
+        x = Math.max(minPan, Math.min(maxPan, x));
         y = Math.max(32512 + lowerTilt * 28160 / 100, Math.min(32512 + upperTilt * 28160 / 100, y));
     } else {
         // Valores fora da faixa na abertura não autorizam uma posição nova.
         return null;
     }
-    resonancePositions[key] = resonancePack(x, y);
+    var panMargin = Math.min(x - Math.max(minPan, 33280), Math.min(maxPan, 53760) - x);
+    resonancePositions[key] = {pan:x, tilt:y,
+        waveAmplitude:Math.max(0, Math.min(resonanceWaveAmplitude, panMargin))};
     return resonancePositions[key];
 }
 function resonanceLimit(move, axis) {
@@ -60,7 +64,7 @@ function resonanceRest(base, from) {
     });
 }
 
-function resonanceMorph(from, to, fraction) {
+function resonanceMorph(from, to, fraction, protectMoves) {
     var amount = resonanceSmooth(fraction);
     return from.map(function(source, index) {
         var target = to[index];
@@ -71,7 +75,7 @@ function resonanceMorph(from, to, fraction) {
         if (index >= 24) {
             var discreteChanged = source.slice(6).some(function(value, i) { return value !== target[i + 6]; });
             var movement = source.slice(0, 4).some(function(value, i) { return value !== target[i]; });
-            if (discreteChanged || movement) {
+            if (protectMoves || discreteChanged || movement) {
                 // Fecha o feixe antes do trajeto, espera a posição e só então reabre.
                 var travel = resonanceSmooth((fraction - 0.22) / 0.51);
                 var pan = resonanceMix(source[0] * 256 + source[1], target[0] * 256 + target[1], travel);
@@ -194,7 +198,9 @@ while (true) {
             resonanceArmAt = now + 2300;
             resonanceService = null;
             resonanceFade = {from:resonanceCopy(resonanceComposed), start:now,
-                length:1000 * (previousState < 0 ? 4 : resonanceTransitions[previousState][resonanceMode])};
+                length:Math.max(2800, 1000 * (previousState < 0 ? 4 :
+                    resonanceTransitions[previousState][resonanceMode]) / resonanceTempo),
+                protectMoves:true};
         } else if (stopped && resonanceMode >= 0) {
             resonanceService = resonanceRest(base, resonanceComposed);
             resonanceBaseline = baseLight;
@@ -221,7 +227,7 @@ while (true) {
     }
     var speedGap = speedTarget - resonanceSpeed;
     resonanceSpeed += Math.max(-dt * 2, Math.min(dt * 2, speedGap));
-    if (resonanceMode >= 0) resonanceTime += dt * resonanceSpeed;
+    if (resonanceMode >= 0) resonanceTime += dt * resonanceSpeed * resonanceTempo;
     var frame = resonanceService || base;
     if (resonanceMode >= 0) {
         frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition);
@@ -234,7 +240,7 @@ while (true) {
     }
     if (resonanceFade) {
         progress = Math.min(1, Math.max(0, (now - resonanceFade.start) / resonanceFade.length));
-        frame = resonanceMorph(resonanceFade.from, frame, progress);
+        frame = resonanceMorph(resonanceFade.from, frame, progress, resonanceFade.protectMoves);
         if (progress >= 1) resonanceFade = null;
     }
     if (black && resonanceService) frame = resonanceService;

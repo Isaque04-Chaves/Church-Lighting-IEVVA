@@ -23885,7 +23885,11 @@
    <Command>%2F%2F%20As%20curvas%20produzem%2028%20linhas%20de%20valores%20por%20aparelho%2C%20na%20ordem%20do%20mapa%20gerado.</Command>
    <Command>var%20resonanceNames%20%3D%20%5B%27Alvor%27%2C%20%27Mar%C3%A9%27%2C%20%27Trama%27%2C%20%27Pulso%27%5D%3B</Command>
    <Command>var%20resonancePeriods%20%3D%20%5B32%2C%2022%2C%2024%2C%2016%5D%3B</Command>
+   <Command>var%20resonanceTempo%20%3D%201.8%3B</Command>
    <Command>var%20resonanceTransitions%20%3D%20%5B%5B0%2C5%2C6%2C4%5D%2C%5B5%2C0%2C5%2C4%5D%2C%5B6%2C5%2C0%2C4%5D%2C%5B4%2C4%2C4%2C0%5D%5D%3B</Command>
+   <Command>var%20resonanceWavePeriods%20%3D%20%5B13%2C%2011%2C%2010%2C%208%5D%3B</Command>
+   <Command>var%20resonanceAltar%20%3D%207%3B</Command>
+   <Command>var%20resonanceWaveAmplitude%20%3D%2020480%20%2A%200.05%3B%20%2F%2F%205%20pontos%20percentuais%20na%20escala%20de%20Pan.</Command>
    <Command></Command>
    <Command>function%20resonanceSmooth%28value%29%20%7B</Command>
    <Command>%20%20%20%20var%20t%20%3D%20Math.max%280%2C%20Math.min%281%2C%20value%29%29%3B</Command>
@@ -23905,14 +23909,19 @@
    <Command>function%20resonanceOptics%28row%2C%20start%2C%20values%29%20%7B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20values.length%3B%20i%2B%2B%29%20row%5Bstart%20%2B%20i%5D%20%3D%20Math.round%28values%5Bi%5D%29%3B</Command>
    <Command>%7D</Command>
+   <Command>function%20resonanceAim%28position%2C%20scene%2C%20index%2C%20wave%29%20%7B</Command>
+   <Command>%20%20%20%20var%20aim%20%3D%20position%28scene%2C%20index%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21aim%20%7C%7C%20scene%20%21%3D%3D%20resonanceAltar%29%20return%20aim%3B</Command>
+   <Command>%20%20%20%20return%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20pan%3A%20aim.pan%20-%20wave%20%2A%20aim.waveAmplitude%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20tilt%3A%20aim.tilt</Command>
+   <Command>%20%20%20%20%7D%3B</Command>
+   <Command>%7D</Command>
    <Command>function%20resonanceMove%28row%2C%20origin%2C%20destination%2C%20phase%2C%20level%29%20%7B</Command>
-   <Command>%20%20%20%20if%20%28%21origin%20%7C%7C%20%21destination%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20row%5B5%5D%20%3D%200%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20return%3B</Command>
-   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20if%20%28%21origin%20%7C%7C%20%21destination%29%20return%3B</Command>
    <Command>%20%20%20%20var%20travel%20%3D%20resonanceSmooth%28%28phase%20-%200.46%29%20%2F%200.24%29%3B</Command>
-   <Command>%20%20%20%20var%20pan%20%3D%20resonanceMix%28origin%5B0%5D%20%2A%20256%20%2B%20origin%5B1%5D%2C%20destination%5B0%5D%20%2A%20256%20%2B%20destination%5B1%5D%2C%20travel%29%3B</Command>
-   <Command>%20%20%20%20var%20tilt%20%3D%20resonanceMix%28origin%5B2%5D%20%2A%20256%20%2B%20origin%5B3%5D%2C%20destination%5B2%5D%20%2A%20256%20%2B%20destination%5B3%5D%2C%20travel%29%3B</Command>
+   <Command>%20%20%20%20var%20pan%20%3D%20resonanceMix%28origin.pan%2C%20destination.pan%2C%20travel%29%3B</Command>
+   <Command>%20%20%20%20var%20tilt%20%3D%20resonanceMix%28origin.tilt%2C%20destination.tilt%2C%20travel%29%3B</Command>
    <Command>%20%20%20%20resonanceOptics%28row%2C%200%2C%20resonancePack%28pan%2C%20tilt%29%29%3B</Command>
    <Command>%20%20%20%20var%20light%20%3D%20phase%20%3C%200.46%20%3F%201%20-%20resonanceSmooth%28%28phase%20-%200.34%29%20%2F%200.12%29%20%3A%20resonanceSmooth%28%28phase%20-%200.8%29%20%2F%200.2%29%3B</Command>
    <Command>%20%20%20%20row%5B5%5D%20%3D%20Math.round%28level%20%2A%20light%29%3B</Command>
@@ -23922,7 +23931,6 @@
    <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%29%20%7B</Command>
    <Command>%20%20%20%20var%20cycle%20%3D%20time%20%2F%20resonancePeriods%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20slow%20%3D%20resonanceBreath%28time%20%2F%20117%29%3B</Command>
-   <Command>%20%20%20%20var%20movePhase%20%3D%20resonanceBreath%28cycle%20%2F%202%29%3B</Command>
    <Command>%20%20%20%20var%20breath%20%3D%20resonanceBreath%28cycle%29%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20rows.length%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20pair%20%3D%20i%20%25%204%3B</Command>
@@ -23932,56 +23940,70 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20distance%20%3D%20Math.abs%28group%20-%201.5%29%20%2F%201.5%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28state%20%3D%3D%3D%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20expansion%20%3D%20resonanceBreath%28cycle%20-%20distance%20%2A%20%280.11%20%2B%20slow%20%2A%200.07%29%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B124%2C%200%2C%200%2C%200%2C%2072%20%2B%20expansion%20%2A%20142%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B158%20%2B%20expansion%20%2A%2039%2C%20126%20-%2055%20%2A%20expansion%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2052%20-%2019%20%2A%20expansion%2C%2042%20%2B%2064%20%2A%20expansion%2C%2063%20%2B%20expansion%20%2A%20170%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20if%20%28state%20%3D%3D%3D%201%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20sea%20%3D%20Math.pow%28resonanceBreath%28cycle%20-%20group%20%2A%200.16%20-%20%28i%20%25%204%29%20%2A%200.025%29%2C%203%20%2B%20slow%20%2A%202%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B130%2C%206%2C%2024%20-%20sea%20%2A%2012%2C%20146%20-%20sea%20%2A%20107%2C%2017%20%2B%20sea%20%2A%20176%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20violet%20%3D%20resonanceBreath%28cycle%20%2A%200.5%20%2B%20group%20%2A%200.15%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B166%20%2B%20sea%20%2A%2056%2C%2012%20%2B%20125%20%2A%20violet%2C%2026%20-%2018%20%2A%20violet%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20213%20-%20sea%20%2A%2045%20%2B%20violet%20%2A%2026%2C%2019%20%2B%20sea%20%2A%20172%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20if%20%28state%20%3D%3D%3D%202%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20answer%20%3D%20Math.pow%28resonanceBreath%28cycle%20-%20%28group%20%3C%202%20%3F%200.04%20%3A%200.54%29%29%2C%202%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B115%2C%20126%20-%20answer%20%2A%2070%2C%2049%20-%20answer%20%2A%2021%2C%209%2C%2021%20%2B%20answer%20%2A%20126%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B166%20%2B%20answer%20%2A%2047%2C%20207%20-%20answer%20%2A%2085%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2045%20%2B%20answer%20%2A%2012%2C%2013%20%2B%20answer%20%2A%20154%2C%2018%20%2B%20answer%20%2A%20141%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20beat%20%3D%20cycle%20%25%201%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20accents%20%3D%20resonanceAccent%28beat%2C%200.16%20%2B%20group%20%2A%200.16%2C%200.038%2C%200.075%29</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2B%20%280.35%20%2B%200.3%20%2A%20slow%29%20%2A%20resonanceAccent%28beat%2C%200.29%20%2B%20group%20%2A%200.16%2C%200.027%2C%200.063%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B122%2C%2082%20-%20accents%20%2A%2040%2C%2030%2C%2010%2C%2033%20%2B%20accents%20%2A%20164%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20flare%20%3D%20resonanceBreath%28cycle%20-%20group%20%2A%200.16%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B169%20%2B%20accents%20%2A%2069%2C%20172%20%2B%20flare%20%2A%2049%2C%2012%20%2B%20flare%20%2A%2073%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20100%20-%20flare%20%2A%2087%2C%2022%20%2B%20accents%20%2A%20194%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28i%20%3C%2020%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20temperature%20%3D%20state%20%3D%3D%3D%200%20%3F%200.2%20%2B%20breath%20%2A%200.36%20%3A%20state%20%3D%3D%3D%201%20%3F%200.49%20%2B%200.13%20%2A%20breath%20%3A</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20state%20%3D%3D%3D%202%20%3F%200.19%20%2B%200.19%20%2A%20resonanceBreath%28cycle%20%2B%20pair%20%2F%204%29%20%3A%200.49%20-%200.2%20%2A%20breath%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20warm%20%3D%20160%20%2A%20%281%20-%20temperature%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20cold%20%3D%20160%20%2A%20temperature%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B91%20%2B%2020%20%2A%20breath%2C%20warm%2C%20warm%2C%20cold%2C%20cold%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20warm%20%3D%20185%20%2A%20%281%20-%20temperature%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20cold%20%3D%20185%20%2A%20temperature%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B116%20%2B%2034%20%2A%20breath%2C%20warm%2C%20warm%2C%20cold%2C%20cold%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28i%20%3C%2024%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20delayed%20%3D%20cycle%20-%20pair%20%2A%200.14%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20accent%20%3D%20state%20%3D%3D%3D%200%20%3F%20breath%20%2A%20breath%20%2A%20%28pair%20%25%202%20%3F%200.82%20%3A%201%29%20%3A</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20state%20%3D%3D%3D%201%20%3F%20Math.pow%28resonanceBreath%28delayed%20-%200.38%29%2C%205%29%20%3A</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20state%20%3D%3D%3D%202%20%3F%20Math.pow%28resonanceBreath%28cycle%20-%20%28pair%20%25%202%20%3F%200.16%20%3A%200.66%29%29%2C%203%29%20%3A</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceAccent%28cycle%20%25%201%2C%200.34%20%2B%20pair%20%2A%200.14%2C%200.037%2C%200.085%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B105%2C%200%2C%200%2C%200%2C%2010%20%2B%20accent%20%2A%20146%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20red%20%3D%20state%20%3D%3D%3D%200%20%3F%2057%20%3A%20state%20%3D%3D%3D%201%20%3F%2018%20%2B%2091%20%2A%20resonanceBreath%28delayed%20%2A%200.5%29%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20state%20%3D%3D%3D%202%20%3F%20181%20-%2072%20%2A%20accent%20%3A%20159%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20green%20%3D%20state%20%3D%3D%3D%200%20%3F%2027%20%3A%20state%20%3D%3D%3D%201%20%3F%2015%20%3A%20state%20%3D%3D%3D%202%20%3F%2047%20%3A%2025%20%2B%2036%20%2A%20breath%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20blue%20%3D%20state%20%3D%3D%3D%200%20%3F%2010%20%3A%20state%20%3D%3D%3D%201%20%3F%20152%20%3A%20state%20%3D%3D%3D%202%20%3F%2018%20%2B%20accent%20%2A%20118%20%3A%20104%20-%2080%20%2A%20breath%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B142%20%2B%20accent%20%2A%2057%2C%20red%2C%20green%2C%20blue%2C%2014%20%2B%20accent%20%2A%20174%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20index%20%3D%20i%20-%2024%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20outer%20%3D%20index%20%3D%3D%3D%200%20%7C%7C%20index%20%3D%3D%3D%203%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20level%20%3D%20state%20%3D%3D%3D%200%20%3F%2031%20%2B%2031%20%2A%20breath%20%3A%20state%20%3D%3D%3D%201%20%3F</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2027%20%2B%2046%20%2A%20Math.pow%28resonanceBreath%28cycle%20-%20index%20%2A%200.19%29%2C%202%29%20%3A</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20state%20%3D%3D%3D%202%20%3F%2020%20%2B%2066%20%2A%20resonanceBreath%28cycle%20-%20%28outer%20%3F%200%20%3A%200.5%29%29%20%3A</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2028%20%2B%2030%20%2A%20movePhase%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20anchor%20%3D%20state%20%3D%3D%3D%201%20%26%26%20outer%20%7C%7C%20state%20%3D%3D%3D%202%20%26%26%20outer%20%3F%205%20%3A%20state%20%3D%3D%3D%202%20%3F%204%20%3A%207%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20another%20%3D%20state%20%3D%3D%3D%200%20%26%26%20outer%20%3F%205%20%3A%20state%20%3D%3D%3D%201%20%26%26%20%21outer%20%3F%205%20%3A%20state%20%3D%3D%3D%202%20%3F%207%20%3A%20anchor%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28anchor%20%3D%3D%3D%20another%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20aim%20%3D%20position%28anchor%2C%20index%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20%28aim%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20aim%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20level%20%3D%20state%20%3D%3D%3D%200%20%3F%2048%20%2B%2048%20%2A%20breath%20%3A%20state%20%3D%3D%3D%201%20%3F</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2045%20%2B%2068%20%2A%20Math.pow%28resonanceBreath%28cycle%20-%20index%20%2A%200.19%29%2C%202%29%20%3A%20state%20%3D%3D%3D%202%20%3F</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2037%20%2B%2077%20%2A%20resonanceBreath%28cycle%20-%20%28outer%20%3F%200%20%3A%200.5%29%29%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2050%20%2B%2065%20%2A%20resonanceBreath%28cycle%20-%20index%20%2A%200.17%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20wavePhase%20%3D%20time%20%2F%20resonanceWavePeriods%5Bstate%5D%20%2B%20%28state%20%3D%3D%3D%200%20%3F%20-index%20%2F%208%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20state%20%3D%3D%3D%202%20%3F%20%28outer%20%3F%200%20%3A%200.5%29%20%3A%20%28state%20%3D%3D%3D%201%20%3F%20-index%20%3A%20index%29%20%2F%204%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20wave%20%3D%20Math.sin%282%20%2A%20Math.PI%20%2A%20wavePhase%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20anchor%20%3D%20resonanceAim%28position%2C%20resonanceAltar%2C%20index%2C%20wave%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20otherScene%20%3D%20state%20%3D%3D%3D%200%20%26%26%20outer%20%7C%7C%20state%20%3D%3D%3D%201%20%26%26%20outer%20%3F%205%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20state%20%3D%3D%3D%202%20%3F%20%28outer%20%3F%205%20%3A%204%29%20%3A%20resonanceAltar%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28otherScene%20%3D%3D%3D%20resonanceAltar%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20%28anchor%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20resonancePack%28anchor.pan%2C%20anchor.tilt%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20row%5B5%5D%20%3D%20Math.round%28level%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20phase%20%3D%20cycle%20%2B%20%28state%20%3D%3D%3D%202%20%26%26%20%21outer%20%3F%200.44%20%3A%200.04%20%2A%20index%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20forward%20%3D%20Math.floor%28phase%29%20%25%202%20%3D%3D%3D%200%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMove%28row%2C%20position%28forward%20%3F%20anchor%20%3A%20another%2Cindex%29%2C</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20position%28forward%20%3F%20another%20%3A%20anchor%2Cindex%29%2C%20phase%20%25%201%2C%20level%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20other%20%3D%20resonanceAim%28position%2C%20otherScene%2C%20index%2C%20wave%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMove%28row%2C%20forward%20%3F%20anchor%20%3A%20other%2C%20forward%20%3F%20other%20%3A%20anchor%2C%20phase%20%25%201%2C%20level%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%206%2C%20%5B0%2C%20state%20%3D%3D%3D%202%20%26%26%20%21outer%20%3F%20110%20%3A%200%2C%200%2C%200%5D%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20row%5B11%5D%20%3D%2064%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20row%5B12%5D%20%3D%200%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20color%20%3D%20state%20%3D%3D%3D%200%20%3F%20%28outer%20%3F%20110%20%3A%200%29%20%3A%20state%20%3D%3D%3D%201%20%3F%20%28outer%20%3F%200%20%3A%2055%29%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20state%20%3D%3D%3D%202%20%3F%20%28outer%20%3F%2020%20%3A%20110%29%20%3A%20%28outer%20%3F%2055%20%3A%2020%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20prism%20%3D%20state%20%3D%3D%3D%201%20%26%26%20%21outer%20%7C%7C%20state%20%3E%3D%202%20%26%26%20outer%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%206%2C%20%5B0%2C%20color%2C%200%2C%20prism%20%3F%20128%20%3A%200%2C%20prism%20%3F%20127%20%3A%200%2C%2064%2C%200%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3C%2024%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Mant%C3%A9m%20os%20programas%20internos%20desligados%20e%20luz%20cont%C3%ADnua.</Command>
@@ -24023,13 +24045,17 @@
    <Command>%20%20%20%20var%20lowerTilt%20%3D%20resonanceLimit%28index%2C%202%29%2C%20upperTilt%20%3D%20resonanceLimit%28index%2C%203%29%3B</Command>
    <Command>%20%20%20%20if%20%28lowerPan%20%3E%3D%20-180%20%26%26%20upperPan%20%3C%3D%20180%20%26%26%20lowerPan%20%3C%20upperPan%20%26%26</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20lowerTilt%20%3E%3D%20-100%20%26%26%20upperTilt%20%3C%3D%200%20%26%26%20lowerTilt%20%3C%20upperTilt%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20x%20%3D%20Math.max%2843520%20-%20upperPan%20%2A%2010240%20%2F%2090%2C%20Math.min%2843520%20-%20lowerPan%20%2A%2010240%20%2F%2090%2C%20x%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20minPan%20%3D%2043520%20-%20upperPan%20%2A%2010240%20%2F%2090%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20maxPan%20%3D%2043520%20-%20lowerPan%20%2A%2010240%20%2F%2090%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20x%20%3D%20Math.max%28minPan%2C%20Math.min%28maxPan%2C%20x%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20y%20%3D%20Math.max%2832512%20%2B%20lowerTilt%20%2A%2028160%20%2F%20100%2C%20Math.min%2832512%20%2B%20upperTilt%20%2A%2028160%20%2F%20100%2C%20y%29%29%3B</Command>
    <Command>%20%20%20%20%7D%20else%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Valores%20fora%20da%20faixa%20na%20abertura%20n%C3%A3o%20autorizam%20uma%20posi%C3%A7%C3%A3o%20nova.</Command>
    <Command>%20%20%20%20%20%20%20%20return%20null%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20resonancePositions%5Bkey%5D%20%3D%20resonancePack%28x%2C%20y%29%3B</Command>
+   <Command>%20%20%20%20var%20panMargin%20%3D%20Math.min%28x%20-%20Math.max%28minPan%2C%2033280%29%2C%20Math.min%28maxPan%2C%2053760%29%20-%20x%29%3B</Command>
+   <Command>%20%20%20%20resonancePositions%5Bkey%5D%20%3D%20%7Bpan%3Ax%2C%20tilt%3Ay%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20waveAmplitude%3AMath.max%280%2C%20Math.min%28resonanceWaveAmplitude%2C%20panMargin%29%29%7D%3B</Command>
    <Command>%20%20%20%20return%20resonancePositions%5Bkey%5D%3B</Command>
    <Command>%7D</Command>
    <Command>function%20resonanceLimit%28move%2C%20axis%29%20%7B</Command>
@@ -24053,7 +24079,7 @@
    <Command>%20%20%20%20%7D%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>function%20resonanceMorph%28from%2C%20to%2C%20fraction%29%20%7B</Command>
+   <Command>function%20resonanceMorph%28from%2C%20to%2C%20fraction%2C%20protectMoves%29%20%7B</Command>
    <Command>%20%20%20%20var%20amount%20%3D%20resonanceSmooth%28fraction%29%3B</Command>
    <Command>%20%20%20%20return%20from.map%28function%28source%2C%20index%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20target%20%3D%20to%5Bindex%5D%3B</Command>
@@ -24064,7 +24090,7 @@
    <Command>%20%20%20%20%20%20%20%20if%20%28index%20%3E%3D%2024%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20discreteChanged%20%3D%20source.slice%286%29.some%28function%28value%2C%20i%29%20%7B%20return%20value%20%21%3D%3D%20target%5Bi%20%2B%206%5D%3B%20%7D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20movement%20%3D%20source.slice%280%2C%204%29.some%28function%28value%2C%20i%29%20%7B%20return%20value%20%21%3D%3D%20target%5Bi%5D%3B%20%7D%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28discreteChanged%20%7C%7C%20movement%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28protectMoves%20%7C%7C%20discreteChanged%20%7C%7C%20movement%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Fecha%20o%20feixe%20antes%20do%20trajeto%2C%20espera%20a%20posi%C3%A7%C3%A3o%20e%20s%C3%B3%20ent%C3%A3o%20reabre.</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20travel%20%3D%20resonanceSmooth%28%28fraction%20-%200.22%29%20%2F%200.51%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20pan%20%3D%20resonanceMix%28source%5B0%5D%20%2A%20256%20%2B%20source%5B1%5D%2C%20target%5B0%5D%20%2A%20256%20%2B%20target%5B1%5D%2C%20travel%29%3B</Command>
@@ -24187,7 +24213,9 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceArmAt%20%3D%20now%20%2B%202300%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceService%20%3D%20null%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceFade%20%3D%20%7Bfrom%3AresonanceCopy%28resonanceComposed%29%2C%20start%3Anow%2C</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20length%3A1000%20%2A%20%28previousState%20%3C%200%20%3F%204%20%3A%20resonanceTransitions%5BpreviousState%5D%5BresonanceMode%5D%29%7D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20length%3AMath.max%282800%2C%201000%20%2A%20%28previousState%20%3C%200%20%3F%204%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceTransitions%5BpreviousState%5D%5BresonanceMode%5D%29%20%2F%20resonanceTempo%29%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20protectMoves%3Atrue%7D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28stopped%20%26%26%20resonanceMode%20%3E%3D%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceService%20%3D%20resonanceRest%28base%2C%20resonanceComposed%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceBaseline%20%3D%20baseLight%3B</Command>
@@ -24214,7 +24242,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20speedGap%20%3D%20speedTarget%20-%20resonanceSpeed%3B</Command>
    <Command>%20%20%20%20resonanceSpeed%20%2B%3D%20Math.max%28-dt%20%2A%202%2C%20Math.min%28dt%20%2A%202%2C%20speedGap%29%29%3B</Command>
-   <Command>%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20resonanceTime%20%2B%3D%20dt%20%2A%20resonanceSpeed%3B</Command>
+   <Command>%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20resonanceTime%20%2B%3D%20dt%20%2A%20resonanceSpeed%20%2A%20resonanceTempo%3B</Command>
    <Command>%20%20%20%20var%20frame%20%3D%20resonanceService%20%7C%7C%20base%3B</Command>
    <Command>%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20frame%20%3D%20resonanceRender%28resonanceMode%2C%20resonanceTime%2C%20resonanceBlankFrame%28%29%2C%20resonancePosition%29%3B</Command>
@@ -24227,7 +24255,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20if%20%28resonanceFade%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20progress%20%3D%20Math.min%281%2C%20Math.max%280%2C%20%28now%20-%20resonanceFade.start%29%20%2F%20resonanceFade.length%29%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20frame%20%3D%20resonanceMorph%28resonanceFade.from%2C%20frame%2C%20progress%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20frame%20%3D%20resonanceMorph%28resonanceFade.from%2C%20frame%2C%20progress%2C%20resonanceFade.protectMoves%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28progress%20%3E%3D%201%29%20resonanceFade%20%3D%20null%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20if%20%28black%20%26%26%20resonanceService%29%20frame%20%3D%20resonanceService%3B</Command>
