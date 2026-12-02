@@ -53,6 +53,8 @@ async function until(check, label, timeout = 6500) {
 }
 const call = id => socket.send(`QLC+API|setFunctionStatus|${id}|1`);
 const stock = [281, 282, 343, 344, 214, 234, 254, 274];
+const strobeAddresses = [283, 298, 313, 328];
+const fullWhitePanel = (frame, address) => frame.slice(address + 1, address + 4).every(value => value === 255);
 const moveAddresses = [201, 221, 241, 261];
 const position = (frame, address) => frame[address] * 256 + frame[address + 1];
 const lightDimmers = [...Array.from({length: 16}, (_, i) => i*10+1), 206,226,246,266,283,298,313,328,345,353,361,369];
@@ -65,12 +67,24 @@ socket.onopen = async () => {
     socket.send('VC_PAGE|3');
     await wait(1200);
     const initial = await channels();
+    socket.send('2608|255');
     call(961);
     await until(stateIs(6), 'Entrada de Alvor');
     await until(stateIs(1), 'Alvor ativo');
     const alvor = await channels();
     assert(alvor[1] >= 158 && alvor[2] > 0 && alvor[4] > 0 && alvor[5] > 0);
-    assert(alvor[287] > 0 && alvor[288] === 0);
+    await until(async () => {
+      const frame = await channels();
+      return strobeAddresses.some(address => frame[address + 4] === 0 && !fullWhitePanel(frame, address));
+    }, 'Alvor preserva a cor entre os acentos brancos', 12000);
+    await until(async () => {
+      const frame = await channels();
+      for (const address of strobeAddresses) {
+        assert.equal(frame[address + 5], 0, 'Luz contínua no estrobo');
+        if (frame[address + 4] > 0) assert(fullWhitePanel(frame, address), 'RGB máximo com branco dedicado');
+      }
+      return strobeAddresses.some(address => frame[address + 4] > 0);
+    }, 'Acento de branco integral em Alvor', 12000);
     socket.send('43|0');
     await until(async () => {
       const frame = await channels();
@@ -127,7 +141,33 @@ socket.onopen = async () => {
     call(202); // PAR Azul, de fora da aba.
     await until(stateIs(0), 'Comando de Culto ou manual assume o controle');
     await until(async () => (await channels())[4] === 255, 'Azul original voltou', 5000);
-    console.log('PASS: quatro estados, RGB e branco, onda de Pan, prisma lento, pausa/retomada, troca interrompida, parada, manual e canais protegidos.');
+    socket.send('VC_PAGE|2');
+    call(213); // Estrobos azuis em Outras Luzes.
+    await until(async () => {
+      const frame = await channels();
+      return strobeAddresses.every(address => frame.slice(address + 1, address + 5).join(',') === '0,0,255,0');
+    }, 'Cor azul dos estrobos');
+    socket.send('2550|128');
+    await until(async () => {
+      const frame = await channels();
+      return strobeAddresses.every(address => frame[address + 4] === 128 && fullWhitePanel(frame, address));
+    }, 'Barra branca acende todos os segmentos nas quatro unidades');
+    socket.send('43|128');
+    await wait(500);
+    const half = await channels();
+    assert(strobeAddresses.every(address => half[address + 4] === 128 && fullWhitePanel(half, address)),
+      'GERAL preserva a mistura RGBW dos estrobos');
+    socket.send('2550|0');
+    await until(async () => {
+      const frame = await channels();
+      return strobeAddresses.every(address => frame.slice(address + 1, address + 5).join(',') === '0,0,255,0');
+    }, 'Cor original volta ao zerar a barra branca');
+    call(212);
+    await until(async () => {
+      const frame = await channels();
+      return strobeAddresses.every(address => frame[address + 4] === 255 && fullWhitePanel(frame, address));
+    }, 'Botão branco deixa os quatro canais em 255');
+    console.log('PASS: quatro estados, branco integral programado e manual, onda de Pan, prisma lento, pausa/retomada, troca interrompida, parada, manual e canais protegidos.');
   } catch (error) {
     console.error(error);
     process.exitCode = 1;

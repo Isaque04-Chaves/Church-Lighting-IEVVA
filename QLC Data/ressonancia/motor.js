@@ -5,13 +5,19 @@ function resonanceBlankFrame() {
     });
 }
 function resonanceReadBase() {
-    return resonanceFixtures.map(function(fixture) {
+    return resonanceFixtures.map(function(fixture, index) {
         var values = [];
         for (var channel = 0; channel < fixture[2]; channel++) {
             values.push(Engine.getChannelValue(4, fixture[1] + channel));
         }
+        if (resonanceIsStrobe(index) && values[4] > 0) {
+            resonanceOptics(values, 1, [255, 255, 255]);
+        }
         return values;
     });
+}
+function resonanceIsStrobe(index) {
+    return index >= 20 && index < 24;
 }
 function resonanceCopy(frame) {
     return frame.map(function(row) { return row.slice(); });
@@ -64,6 +70,18 @@ function resonanceRest(base, from) {
     });
 }
 
+function resonanceMorphStrobeWhite(mixed, source, target, amount) {
+    // O zero desta escala é RGB 255: valores positivos são branco dedicado.
+    var white = 255;
+    for (var channel = 1; channel <= 3; channel++) {
+        var level = resonanceMix(source[channel] + source[4] - 255,
+            target[channel] + target[4] - 255, amount);
+        mixed[channel] = 255 + Math.min(0, level);
+        white = Math.min(white, level);
+    }
+    mixed[4] = Math.max(0, white);
+}
+
 function resonanceMorph(from, to, fraction, protectMoves) {
     var amount = resonanceSmooth(fraction);
     return from.map(function(source, index) {
@@ -72,6 +90,9 @@ function resonanceMorph(from, to, fraction, protectMoves) {
             var continuous = index < 24 ? channel < 5 : channel === 5;
             return continuous ? resonanceMix(value, target[channel], amount) : fraction < 0.5 ? value : target[channel];
         });
+        if (resonanceIsStrobe(index) && (source[4] > 0 || target[4] > 0)) {
+            resonanceMorphStrobeWhite(mixed, source, target, amount);
+        }
         if (index >= 24) {
             var discreteChanged = source.slice(6).some(function(value, i) { return value !== target[i + 6]; });
             var movement = source.slice(0, 4).some(function(value, i) { return value !== target[i]; });
@@ -108,7 +129,8 @@ function resonanceApplyMaster(frame, intensity) {
     var scaled = resonanceCopy(frame);
     for (var i = 0; i < scaled.length; i++) {
         var first = i < 24 ? 0 : 5;
-        var end = i < 24 ? 5 : 6;
+        // Nos estrobos, GERAL regula o dimmer e mantém a mistura RGBW.
+        var end = resonanceIsStrobe(i) ? 1 : i < 24 ? 5 : 6;
         for (var channel = first; channel < end; channel++) {
             scaled[i][channel] = Math.round(scaled[i][channel] * intensity);
         }

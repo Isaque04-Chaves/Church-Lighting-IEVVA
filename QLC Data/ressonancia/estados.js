@@ -91,7 +91,12 @@ function resonanceRender(state, time, rows, position) {
                 state === 2 ? 181 - 72 * accent : 159;
             var green = state === 0 ? 27 : state === 1 ? 15 : state === 2 ? 47 : 25 + 36 * breath;
             var blue = state === 0 ? 10 : state === 1 ? 152 : state === 2 ? 18 + accent * 118 : 104 - 80 * breath;
-            resonanceOptics(row, 0, [142 + accent * 57, red, green, blue, 14 + accent * 174]);
+            // A cor chega a RGB branco antes de o branco dedicado começar a subir.
+            var fullWhiteAt = 0.55;
+            var blend = resonanceSmooth((accent - 0.18) / (fullWhiteAt - 0.18));
+            var white = resonanceSmooth((accent - fullWhiteAt) / (1 - fullWhiteAt));
+            resonanceOptics(row, 0, [142 + accent * 57, resonanceMix(red, 255, blend),
+                resonanceMix(green, 255, blend), resonanceMix(blue, 255, blend), 188 * white]);
         } else {
             var index = i - 24;
             var outer = index === 0 || index === 3;

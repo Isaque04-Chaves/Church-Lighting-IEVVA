@@ -23975,7 +23975,12 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20state%20%3D%3D%3D%202%20%3F%20181%20-%2072%20%2A%20accent%20%3A%20159%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20green%20%3D%20state%20%3D%3D%3D%200%20%3F%2027%20%3A%20state%20%3D%3D%3D%201%20%3F%2015%20%3A%20state%20%3D%3D%3D%202%20%3F%2047%20%3A%2025%20%2B%2036%20%2A%20breath%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20blue%20%3D%20state%20%3D%3D%3D%200%20%3F%2010%20%3A%20state%20%3D%3D%3D%201%20%3F%20152%20%3A%20state%20%3D%3D%3D%202%20%3F%2018%20%2B%20accent%20%2A%20118%20%3A%20104%20-%2080%20%2A%20breath%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B142%20%2B%20accent%20%2A%2057%2C%20red%2C%20green%2C%20blue%2C%2014%20%2B%20accent%20%2A%20174%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20A%20cor%20chega%20a%20RGB%20branco%20antes%20de%20o%20branco%20dedicado%20come%C3%A7ar%20a%20subir.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20fullWhiteAt%20%3D%200.55%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20blend%20%3D%20resonanceSmooth%28%28accent%20-%200.18%29%20%2F%20%28fullWhiteAt%20-%200.18%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20white%20%3D%20resonanceSmooth%28%28accent%20-%20fullWhiteAt%29%20%2F%20%281%20-%20fullWhiteAt%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5B142%20%2B%20accent%20%2A%2057%2C%20resonanceMix%28red%2C%20255%2C%20blend%29%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMix%28green%2C%20255%2C%20blend%29%2C%20resonanceMix%28blue%2C%20255%2C%20blend%29%2C%20188%20%2A%20white%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20index%20%3D%20i%20-%2024%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20outer%20%3D%20index%20%3D%3D%3D%200%20%7C%7C%20index%20%3D%3D%3D%203%3B</Command>
@@ -24020,13 +24025,19 @@
    <Command>%20%20%20%20%7D%29%3B</Command>
    <Command>%7D</Command>
    <Command>function%20resonanceReadBase%28%29%20%7B</Command>
-   <Command>%20%20%20%20return%20resonanceFixtures.map%28function%28fixture%29%20%7B</Command>
+   <Command>%20%20%20%20return%20resonanceFixtures.map%28function%28fixture%2C%20index%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20values%20%3D%20%5B%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20channel%20%3D%200%3B%20channel%20%3C%20fixture%5B2%5D%3B%20channel%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20values.push%28Engine.getChannelValue%284%2C%20fixture%5B1%5D%20%2B%20channel%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28resonanceIsStrobe%28index%29%20%26%26%20values%5B4%5D%20%3E%200%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28values%2C%201%2C%20%5B255%2C%20255%2C%20255%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20return%20values%3B</Command>
    <Command>%20%20%20%20%7D%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20resonanceIsStrobe%28index%29%20%7B</Command>
+   <Command>%20%20%20%20return%20index%20%3E%3D%2020%20%26%26%20index%20%3C%2024%3B</Command>
    <Command>%7D</Command>
    <Command>function%20resonanceCopy%28frame%29%20%7B</Command>
    <Command>%20%20%20%20return%20frame.map%28function%28row%29%20%7B%20return%20row.slice%28%29%3B%20%7D%29%3B</Command>
@@ -24079,6 +24090,18 @@
    <Command>%20%20%20%20%7D%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
+   <Command>function%20resonanceMorphStrobeWhite%28mixed%2C%20source%2C%20target%2C%20amount%29%20%7B</Command>
+   <Command>%20%20%20%20%2F%2F%20O%20zero%20desta%20escala%20%C3%A9%20RGB%20255%3A%20valores%20positivos%20s%C3%A3o%20branco%20dedicado.</Command>
+   <Command>%20%20%20%20var%20white%20%3D%20255%3B</Command>
+   <Command>%20%20%20%20for%20%28var%20channel%20%3D%201%3B%20channel%20%3C%3D%203%3B%20channel%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20level%20%3D%20resonanceMix%28source%5Bchannel%5D%20%2B%20source%5B4%5D%20-%20255%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20target%5Bchannel%5D%20%2B%20target%5B4%5D%20-%20255%2C%20amount%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20mixed%5Bchannel%5D%20%3D%20255%20%2B%20Math.min%280%2C%20level%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%20Math.min%28white%2C%20level%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20mixed%5B4%5D%20%3D%20Math.max%280%2C%20white%29%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
    <Command>function%20resonanceMorph%28from%2C%20to%2C%20fraction%2C%20protectMoves%29%20%7B</Command>
    <Command>%20%20%20%20var%20amount%20%3D%20resonanceSmooth%28fraction%29%3B</Command>
    <Command>%20%20%20%20return%20from.map%28function%28source%2C%20index%29%20%7B</Command>
@@ -24087,6 +24110,9 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20continuous%20%3D%20index%20%3C%2024%20%3F%20channel%20%3C%205%20%3A%20channel%20%3D%3D%3D%205%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20return%20continuous%20%3F%20resonanceMix%28value%2C%20target%5Bchannel%5D%2C%20amount%29%20%3A%20fraction%20%3C%200.5%20%3F%20value%20%3A%20target%5Bchannel%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28resonanceIsStrobe%28index%29%20%26%26%20%28source%5B4%5D%20%3E%200%20%7C%7C%20target%5B4%5D%20%3E%200%29%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceMorphStrobeWhite%28mixed%2C%20source%2C%20target%2C%20amount%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28index%20%3E%3D%2024%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20discreteChanged%20%3D%20source.slice%286%29.some%28function%28value%2C%20i%29%20%7B%20return%20value%20%21%3D%3D%20target%5Bi%20%2B%206%5D%3B%20%7D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20movement%20%3D%20source.slice%280%2C%204%29.some%28function%28value%2C%20i%29%20%7B%20return%20value%20%21%3D%3D%20target%5Bi%5D%3B%20%7D%29%3B</Command>
@@ -24123,7 +24149,8 @@
    <Command>%20%20%20%20var%20scaled%20%3D%20resonanceCopy%28frame%29%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20scaled.length%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20first%20%3D%20i%20%3C%2024%20%3F%200%20%3A%205%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20end%20%3D%20i%20%3C%2024%20%3F%205%20%3A%206%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Nos%20estrobos%2C%20GERAL%20regula%20o%20dimmer%20e%20mant%C3%A9m%20a%20mistura%20RGBW.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20end%20%3D%20resonanceIsStrobe%28i%29%20%3F%201%20%3A%20i%20%3C%2024%20%3F%205%20%3A%206%3B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20channel%20%3D%20first%3B%20channel%20%3C%20end%3B%20channel%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20scaled%5Bi%5D%5Bchannel%5D%20%3D%20Math.round%28scaled%5Bi%5D%5Bchannel%5D%20%2A%20intensity%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>

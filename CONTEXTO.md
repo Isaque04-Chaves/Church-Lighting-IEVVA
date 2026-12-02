@@ -740,3 +740,8 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 - Os ciclos dos quatro estados da Ressonância avançam 80% mais rápido na mesma posição do slider. As entradas e trocas encurtaram para 2,8–3,33 s, reservando tempo para escurecer os MOVEs e mudar os focos e a óptica. A parada e a devolução ao controle manual mantêm seus tempos.
 - PARs e estrobos mesclam azul, roxo, âmbar e vermelho com seus canais dedicados de branco. Os COBs mantêm a base de branco quente e frio, agora com mais brilho. Os quatro estados têm mais intensidade e continuam sujeitos ao GERAL.
 - A onda de Pan acrescenta até ±5 pontos percentuais à memória Frente do Altar, respeitando os limites de cada MOVE. O Tilt da memória é preservado na onda e os trajetos maiores continuam no escuro. Maré, Trama e Pulso usam rotação lenta de prisma (CH10=128) com foco CH11=127. A resposta física da onda e a cobertura dos feixes dependem de ensaio na igreja.
+
+### Branco integral nos estrobos
+
+- Na saída dos quatro estrobos, CH5 acima de zero implica CH2, CH3 e CH4 em DMX 255. Também vale ao dosar o branco pela barra de Outras Luzes. Em CH5 zero, a cor selecionada volta a aparecer.
+- Na Ressonância, os acentos e fades levam RGB a branco antes de subir CH5. O GERAL atua no CH1 dos estrobos, mantendo a mistura RGBW e o valor da barra de branco.

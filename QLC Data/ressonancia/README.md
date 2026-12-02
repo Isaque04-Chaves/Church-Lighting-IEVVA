@@ -10,7 +10,7 @@ Abra o QXW de operação e vá para **Virtual Console → Ressonância**. No nav
 - **Intensidade Geral** compartilha o ajuste da aba **Culto**. Em 0%, a saída das luzes fica apagada e o estado continua.
 - **Parar** retorna à luz de serviço com PARs brancos, COBs neutros e MOVEs e estrobos apagados. **Blackout** corta a saída e encerra a Ressonância.
 
-Os estados ficam ativos até o operador trocar ou parar. Os MOVEs usam as memórias do projeto e, na Frente do Altar, variam o Pan em até ±5 pontos percentuais conforme os limites configurados. O Tilt permanece no valor da memória durante a onda. Os feixes apagam nos trajetos entre focos. Onde acionado, o prisma gira em DMX 128 no CH10, com foco DMX 127 no CH11. Os estrobos trabalham com luz contínua. A fumaça continua no controle manual de Outras Luzes.
+Os estados ficam ativos até o operador trocar ou parar. Os MOVEs usam as memórias do projeto e, na Frente do Altar, variam o Pan em até ±5 pontos percentuais conforme os limites configurados. O Tilt permanece no valor da memória durante a onda. Os feixes apagam nos trajetos entre focos. Onde acionado, o prisma gira em DMX 128 no CH10, com foco DMX 127 no CH11. Os estrobos trabalham com luz contínua. Nos momentos de branco, os canais vermelho, verde e azul vão a 255 antes de subir o branco dedicado. A fumaça continua no controle manual de Outras Luzes.
 
 ## Manutenção
 
