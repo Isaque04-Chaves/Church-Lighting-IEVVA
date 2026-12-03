@@ -74,7 +74,12 @@ function validateLight(frame, mode) {
   for (const address of strobeAddresses) {
     assert.equal(frame[address + 5], 0, 'Estrobo em luz contínua');
     if (frame[address + 4] > 0) assert(fullWhitePanel(frame, address), 'Branco de painel inteiro');
-    if (mode >= 6) assert.equal(frame[address], 0, 'Nebula e Glory mantêm os estrobos apagados');
+    if (mode >= 0) assert(frame[address] > 0, 'Todos os estados usam os quatro estrobos');
+    if (mode === 6 || mode === 7) {
+      const [low, high, white] = mode === 6 ? [14, 24, 128] : [7, 13, 100];
+      assert(frame[address] >= low && frame[address] <= high, 'Base suave em Nebula e Glory');
+      assert.equal(frame[address + 4], white, 'Branco dedicado na base suave');
+    }
   }
   assert(dimmers.slice(0,16).every(address => frame[address] > 0), 'PARs sustentam a cena');
 }

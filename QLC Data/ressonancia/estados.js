@@ -14,8 +14,8 @@ var resonanceStates = [
     {light:vortex,    period:15, wave:10,pan:0.06, tilt:0.06, anchor:resonanceAltar, prism:'outer'},
     {light:tidal,     period:15, wave:11,pan:0.045,tilt:0.035,anchor:resonanceAltar},
     {light:aurora,    period:16, wave:10,pan:0.034,tilt:0.030,anchor:resonanceAltar},
-    {light:nebula,    period:15, wave:9, pan:0.021,tilt:0.018,anchor:resonanceAltar},
-    {light:glory,     period:17, wave:9, pan:0.013,tilt:0,    anchor:resonanceRoof}
+    {light:nebula,    period:15, wave:9, pan:0.021,tilt:0.018,anchor:resonanceAltar, strobeBed:[14,10,128]},
+    {light:glory,     period:17, wave:9, pan:0.013,tilt:0,    anchor:resonanceRoof, strobeBed:[7,6,100]}
 ];
 var resonanceStop = resonanceStates.length + 1;
 
@@ -91,13 +91,13 @@ function nebula(cycle, x, drift) {
     var cloud = resonanceBreath(cycle + x * 0.38);
     var grain = resonanceBreath(cycle * 1.37 - x * 0.73);
     return [150 + 21 * cloud + 11 * grain, resonanceColor([103, 79, 131], [102, 112, 137], drift * 0.5 + grain * 0.5),
-        109 + 47 * cloud + 27 * grain, 137 + 17 * grain, 0.45 + 0.14 * cloud, 0];
+        109 + 47 * cloud + 27 * grain, 137 + 17 * grain, 0.45 + 0.14 * cloud, 0.72 * cloud + 0.28 * grain];
 }
 function glory(cycle, x, drift) {
     var rays = resonanceBreath(cycle + x * 0.43);
     var shimmer = resonanceBreath(cycle * 1.31 - x * 0.63 + drift * 0.11);
     return [145 + 14 * rays + 7 * shimmer, resonanceColor([31, 20, 11], [25, 25, 31], shimmer),
-        165 + 42 * rays + 22 * shimmer, 136 + 14 * shimmer, 0.32 + 0.12 * rays, 0];
+        165 + 42 * rays + 22 * shimmer, 136 + 14 * shimmer, 0.32 + 0.12 * rays, 0.65 * rays + 0.35 * shimmer];
 }
 
 function resonanceAim(aim, pan, tilt) {
@@ -152,7 +152,6 @@ function resonanceRender(state, time, rows, position) {
             resonanceRenderMove(row, state, time, i - 24, position);
             continue;
         }
-        if (i >= 20 && state >= 6) continue;
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.
         var x = i < 16 ? i / 15 : (i % 4) / 3;
         var values = preset.light(cycle, x, drift);
@@ -161,6 +160,10 @@ function resonanceRender(state, time, rows, position) {
         } else if (i < 20) {
             var cold = 200 * values[4];
             resonanceOptics(row, 0, [values[3], 200 - cold, 200 - cold, cold, cold]);
+        } else if (preset.strobeBed) {
+            // Branco integral com variação contínua só no dimmer.
+            var bed = preset.strobeBed;
+            resonanceOptics(row, 0, [bed[0] + bed[1] * values[5], 255, 255, 255, bed[2]]);
         } else {
             var accent = values[5];
             var whiteAt = 0.56;

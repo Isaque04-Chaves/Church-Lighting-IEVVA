@@ -23908,8 +23908,8 @@
    <Command>%20%20%20%20%7Blight%3Avortex%2C%20%20%20%20period%3A15%2C%20wave%3A10%2Cpan%3A0.06%2C%20tilt%3A0.06%2C%20anchor%3AresonanceAltar%2C%20prism%3A%27outer%27%7D%2C</Command>
    <Command>%20%20%20%20%7Blight%3Atidal%2C%20%20%20%20%20period%3A15%2C%20wave%3A11%2Cpan%3A0.045%2Ctilt%3A0.035%2Canchor%3AresonanceAltar%7D%2C</Command>
    <Command>%20%20%20%20%7Blight%3Aaurora%2C%20%20%20%20period%3A16%2C%20wave%3A10%2Cpan%3A0.034%2Ctilt%3A0.030%2Canchor%3AresonanceAltar%7D%2C</Command>
-   <Command>%20%20%20%20%7Blight%3Anebula%2C%20%20%20%20period%3A15%2C%20wave%3A9%2C%20pan%3A0.021%2Ctilt%3A0.018%2Canchor%3AresonanceAltar%7D%2C</Command>
-   <Command>%20%20%20%20%7Blight%3Aglory%2C%20%20%20%20%20period%3A17%2C%20wave%3A9%2C%20pan%3A0.013%2Ctilt%3A0%2C%20%20%20%20anchor%3AresonanceRoof%7D</Command>
+   <Command>%20%20%20%20%7Blight%3Anebula%2C%20%20%20%20period%3A15%2C%20wave%3A9%2C%20pan%3A0.021%2Ctilt%3A0.018%2Canchor%3AresonanceAltar%2C%20strobeBed%3A%5B14%2C10%2C128%5D%7D%2C</Command>
+   <Command>%20%20%20%20%7Blight%3Aglory%2C%20%20%20%20%20period%3A17%2C%20wave%3A9%2C%20pan%3A0.013%2Ctilt%3A0%2C%20%20%20%20anchor%3AresonanceRoof%2C%20strobeBed%3A%5B7%2C6%2C100%5D%7D</Command>
    <Command>%5D%3B</Command>
    <Command>var%20resonanceStop%20%3D%20resonanceStates.length%20%2B%201%3B</Command>
    <Command></Command>
@@ -23985,13 +23985,13 @@
    <Command>%20%20%20%20var%20cloud%20%3D%20resonanceBreath%28cycle%20%2B%20x%20%2A%200.38%29%3B</Command>
    <Command>%20%20%20%20var%20grain%20%3D%20resonanceBreath%28cycle%20%2A%201.37%20-%20x%20%2A%200.73%29%3B</Command>
    <Command>%20%20%20%20return%20%5B150%20%2B%2021%20%2A%20cloud%20%2B%2011%20%2A%20grain%2C%20resonanceColor%28%5B103%2C%2079%2C%20131%5D%2C%20%5B102%2C%20112%2C%20137%5D%2C%20drift%20%2A%200.5%20%2B%20grain%20%2A%200.5%29%2C</Command>
-   <Command>%20%20%20%20%20%20%20%20109%20%2B%2047%20%2A%20cloud%20%2B%2027%20%2A%20grain%2C%20137%20%2B%2017%20%2A%20grain%2C%200.45%20%2B%200.14%20%2A%20cloud%2C%200%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20109%20%2B%2047%20%2A%20cloud%20%2B%2027%20%2A%20grain%2C%20137%20%2B%2017%20%2A%20grain%2C%200.45%20%2B%200.14%20%2A%20cloud%2C%200.72%20%2A%20cloud%20%2B%200.28%20%2A%20grain%5D%3B</Command>
    <Command>%7D</Command>
    <Command>function%20glory%28cycle%2C%20x%2C%20drift%29%20%7B</Command>
    <Command>%20%20%20%20var%20rays%20%3D%20resonanceBreath%28cycle%20%2B%20x%20%2A%200.43%29%3B</Command>
    <Command>%20%20%20%20var%20shimmer%20%3D%20resonanceBreath%28cycle%20%2A%201.31%20-%20x%20%2A%200.63%20%2B%20drift%20%2A%200.11%29%3B</Command>
    <Command>%20%20%20%20return%20%5B145%20%2B%2014%20%2A%20rays%20%2B%207%20%2A%20shimmer%2C%20resonanceColor%28%5B31%2C%2020%2C%2011%5D%2C%20%5B25%2C%2025%2C%2031%5D%2C%20shimmer%29%2C</Command>
-   <Command>%20%20%20%20%20%20%20%20165%20%2B%2042%20%2A%20rays%20%2B%2022%20%2A%20shimmer%2C%20136%20%2B%2014%20%2A%20shimmer%2C%200.32%20%2B%200.12%20%2A%20rays%2C%200%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20165%20%2B%2042%20%2A%20rays%20%2B%2022%20%2A%20shimmer%2C%20136%20%2B%2014%20%2A%20shimmer%2C%200.32%20%2B%200.12%20%2A%20rays%2C%200.65%20%2A%20rays%20%2B%200.35%20%2A%20shimmer%5D%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>function%20resonanceAim%28aim%2C%20pan%2C%20tilt%29%20%7B</Command>
@@ -24046,7 +24046,6 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceRenderMove%28row%2C%20state%2C%20time%2C%20i%20-%2024%2C%20position%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20continue%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3E%3D%2020%20%26%26%20state%20%3E%3D%206%29%20continue%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Ordem%20l%C3%B3gica%20dos%20aparelhos%3B%20a%20dispers%C3%A3o%20espacial%20depende%20da%20ordem%20f%C3%ADsica.</Command>
    <Command>%20%20%20%20%20%20%20%20var%20x%20%3D%20i%20%3C%2016%20%3F%20i%20%2F%2015%20%3A%20%28i%20%25%204%29%20%2F%203%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20values%20%3D%20preset.light%28cycle%2C%20x%2C%20drift%29%3B</Command>
@@ -24055,6 +24054,10 @@
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28i%20%3C%2020%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20cold%20%3D%20200%20%2A%20values%5B4%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5Bvalues%5B3%5D%2C%20200%20-%20cold%2C%20200%20-%20cold%2C%20cold%2C%20cold%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28preset.strobeBed%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Branco%20integral%20com%20varia%C3%A7%C3%A3o%20cont%C3%ADnua%20s%C3%B3%20no%20dimmer.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20bed%20%3D%20preset.strobeBed%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5Bbed%5B0%5D%20%2B%20bed%5B1%5D%20%2A%20values%5B5%5D%2C%20255%2C%20255%2C%20255%2C%20bed%5B2%5D%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20accent%20%3D%20values%5B5%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20whiteAt%20%3D%200.56%3B</Command>
