@@ -107,6 +107,16 @@ function resonanceAim(aim, pan, tilt) {
     };
 }
 
+function supernovaInnerTravelTime(time, route) {
+    var roundTrip = 2 * route;
+    // Depois da primeira ida e volta, segure os internos na frente durante uma volta dos externos.
+    // A pausa começa com os dois pares na Frente do Altar e com os feixes acesos.
+    var elapsed = Math.max(0, time - (roundTrip + 0.2 * route));
+    var interval = 2 * roundTrip;
+    var completedPauses = Math.floor(elapsed / interval);
+    return time - completedPauses * roundTrip - Math.min(elapsed % interval, roundTrip);
+}
+
 function resonanceRenderMove(row, state, time, index, position) {
     var preset = resonanceStates[state];
     var outer = index === 0 || index === 3;
@@ -124,7 +134,8 @@ function resonanceRenderMove(row, state, time, index, position) {
     if (preset.alternate !== undefined) {
         var alternate = position(preset.alternate, index);
         if (alternate) {
-            var travelPhase = time / preset.route - (state === 1 ? [0, 0.28, 0.53, 0.81][index] : (outer ? 0 : 0.15));
+            var travelTime = state === 0 && !outer ? supernovaInnerTravelTime(time, preset.route) : time;
+            var travelPhase = travelTime / preset.route - (state === 1 ? [0, 0.28, 0.53, 0.81][index] : (outer ? 0 : 0.15));
             var fraction = travelPhase - Math.floor(travelPhase);
             var returning = Math.floor(travelPhase) % 2 !== 0;
             var start = returning ? alternate : aim;

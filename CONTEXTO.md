@@ -767,3 +767,7 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 ### Estrobos em todos os estados
 
 - Nebula e Glory passam a usar os quatro estrobos em branco contínuo. A respiração de Nebula varia o dimmer entre DMX 14 e 24. Glory usa DMX 7 a 13. Esses valores consideram GERAL em 100%. Os seis estados anteriores mantêm seus efeitos e o CH6 de estrobo permanece em zero nos oito estados.
+
+### Supernova com dois focos simultâneos
+
+- A sequência original tem uma ida e volta dos dois pares, com a defasagem de sempre. Na seção adicionada, MOVEs 2 e 3 mantêm a onda de Frente do Altar enquanto 1 e 4 fazem uma ida e volta às Laterais. Os quatro ficam acesos juntos nos dois focos durante a permanência nas Laterais. Depois os internos retomam o deslocamento da sequência original. As rampas de brilho, a óptica e as outras ressonâncias seguem com os mesmos valores.

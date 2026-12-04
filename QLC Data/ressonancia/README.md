@@ -10,7 +10,7 @@ Os tempos abaixo são de um motivo principal com Velocidade a 100%. O relógio d
 
 | Estado | Família · agitação | Motivo | Luz e movimento |
 | --- | --- | --- | --- |
-| **Supernova** | Explosiva · 100% | 2,51 s | Vermelho e violeta abrem do centro para fora. Os PARs sobem o branco em sequência, os COBs reforçam o pico e os estrobos respondem com acentos de painel inteiro. MOVEs brancos convergem e divergem em torno de Frente do Altar e alternam com Laterais. Prisma nos externos. |
+| **Supernova** | Explosiva · 100% | 2,51 s | Vermelho e violeta abrem do centro para fora. Os PARs sobem o branco em sequência, os COBs reforçam o pico e os estrobos respondem com acentos de painel inteiro. MOVEs brancos alternam entre Frente do Altar e Laterais com a defasagem original entre os pares. Em uma seção extra, os internos sustentam a Frente do Altar enquanto os externos vão às Laterais e voltam. Depois a sequência conjunta recomeça. Prisma nos externos. |
 | **Voltage** | Explosiva · 90% | 2,31 s | Âmbar e azul alternam em cortes espaciais com rampas. Um lado inicia a descarga e o outro responde com um eco mais baixo. Os estrobos acentuam os lados em fases diferentes. MOVEs percorrem Frente do Altar e Laterais Cruzadas em tempos defasados. Prisma nos internos. |
 | **Prisma** | Cinética · 76% | 2,70 s | Leques simétricos abrem em dourado e recompõem em azul. O branco se acumula no ponto em que as duas fases se encontram. MOVEs espelham o Pan e alternam Frente do Altar e Laterais. Prisma nos quatro. |
 | **Vortex** | Cinética · 65% | 2,89 s | Verde e violeta formam uma sequência circular. A luz percorre os grupos com uma cauda branca; o Tilt em quadratura com o Pan aproxima uma órbita na Frente do Altar. Prisma nos externos. |
