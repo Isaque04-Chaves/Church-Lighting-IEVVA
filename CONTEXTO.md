@@ -771,3 +771,7 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 ### Supernova com dois focos simultâneos
 
 - A sequência original tem uma ida e volta dos dois pares, com a defasagem de sempre. Na seção adicionada, MOVEs 2 e 3 mantêm a onda de Frente do Altar enquanto 1 e 4 fazem uma ida e volta às Laterais. Os quatro ficam acesos juntos nos dois focos durante a permanência nas Laterais. Depois os internos retomam o deslocamento da sequência original. As rampas de brilho, a óptica e as outras ressonâncias seguem com os mesmos valores.
+
+### Branco pontual nas ressonâncias mais agitadas
+
+- Após a avaliação no 3D, Supernova, Voltage, Prisma e Vortex receberam bases de branco mais baixas em PARs e COBs. Os picos de branco ficaram concentrados nos pulsos dos PARs, COBs e estrobos, com rampas suaves e estrobo em luz contínua. Paletas RGB, cadência, coreografia dos MOVEs e os quatro estados mais suaves preservados.

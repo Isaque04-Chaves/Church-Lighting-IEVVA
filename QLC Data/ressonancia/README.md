@@ -21,6 +21,8 @@ Os tempos abaixo são de um motivo principal com Velocidade a 100%. O relógio d
 
 Os MOVEs ficam em branco (CH8 em DMX 0) e acendem a 100% com o GERAL no máximo. Pan e Tilt usam as memórias atuais em 16 bits e se afastam delas em até ±10 pontos percentuais, reduzidos conforme o estado e os limites de cada aparelho. Nos trajetos maiores, o dimmer fecha antes do deslocamento e abre após a chegada. Onde há prisma, o CH10 usa 128 e o foco CH11 usa 127. Os quatro estrobos participam de todos os estados em luz contínua. O dimmer faz os acentos ou sustenta o branco suave conforme a coreografia. Quando o branco dedicado deles sobe, RGB já está em 255 para iluminar o painel inteiro. A ordem dos efeitos acompanha a numeração dos aparelhos. Confirme a direção percebida no local.
 
+Em **Supernova**, **Voltage**, **Prisma** e **Vortex**, o branco dos PARs e estrobos fica concentrado nos acentos com rampas suaves. Entre pulsos, os COBs mantêm um branco de fundo mais baixo para dar espaço às cores.
+
 ## Operação e transições
 
 - A ressonância escolhida segue ativa continuamente. Chamar outra inicia uma transição a partir do último quadro composto, mesmo quando interrompe uma transição em andamento. O relógio segue entre estados; cada estado o interpreta com seus próprios períodos.

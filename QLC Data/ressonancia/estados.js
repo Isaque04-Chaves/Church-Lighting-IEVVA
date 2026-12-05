@@ -48,8 +48,8 @@ function supernova(cycle, x, drift) {
     var burst = resonanceAccent(cycle, 0.24 + radius * 0.25, 0.105, 0.17);
     var recoil = resonanceAccent(cycle, 0.79 - radius * 0.16, 0.09, 0.14);
     return [133 + 105 * burst + 17 * recoil, resonanceColor([238, 24, 14], [68, 23, 221],
-        resonanceBreath(cycle - radius * 0.17 + drift * 0.10)), 28 + 220 * burst + 30 * recoil * (1 - burst),
-        124 + 66 * burst, 0.28 + 0.33 * recoil, burst];
+        resonanceBreath(cycle - radius * 0.17 + drift * 0.10)), 5 + 215 * burst * burst + 22 * recoil * recoil,
+        62 + 99 * burst * burst, 0.28 + 0.33 * recoil, burst * burst];
 }
 function voltage(cycle, x, drift) {
     var lane = x < 0.5 ? 0 : 1;
@@ -58,21 +58,23 @@ function voltage(cycle, x, drift) {
     var echo = resonanceAccent(cycle, 0.64 + skew, 0.095, 0.16) * (0.44 + 0.2 * drift);
     var current = Math.max(hit, echo);
     return [131 + 101 * current, resonanceColor([234, 105, 12], [27, 56, 219],
-        resonanceBreath(cycle - lane * 0.5 + x * 0.12)), 24 + 182 * current,
-        126 + 52 * echo, 0.27 + 0.42 * resonanceBreath(cycle - lane * 0.5), hit];
+        resonanceBreath(cycle - lane * 0.5 + x * 0.12)), 4 + 192 * hit * hit + 48 * echo * echo,
+        64 + 80 * hit * hit + 28 * echo, 0.27 + 0.42 * resonanceBreath(cycle - lane * 0.5), hit * hit];
 }
 function prisma(cycle, x, drift) {
     var radius = Math.abs(2 * x - 1);
     var fan = resonanceBreath(cycle - radius * 0.25);
     var join = resonanceBreath(cycle + radius * 0.36 + drift * 0.11);
+    var accent = Math.pow(fan * join, 3);
     return [145 + 61 * fan, resonanceColor([206, 112, 16], [41, 81, 196], join),
-        32 + 148 * fan * join, 126 + 52 * join, 0.38 + 0.24 * fan, fan * join];
+        8 + 162 * accent, 78 + 72 * accent, 0.38 + 0.24 * fan, accent];
 }
 function vortex(cycle, x, drift) {
     var turn = resonanceBreath(cycle - x * 0.81);
     var trail = resonanceBreath(cycle - x * 0.81 - 0.22 - drift * 0.05);
+    var accent = resonanceSmooth((turn * trail - 0.25) / 0.52);
     return [146 + 54 * turn, resonanceColor([34, 156, 104], [72, 37, 158], trail),
-        39 + 135 * turn * trail, 132 + 40 * trail, 0.42 + 0.19 * turn, turn * trail];
+        10 + 150 * accent, 82 + 66 * accent, 0.42 + 0.19 * turn, accent];
 }
 function tidal(cycle, x, drift) {
     var crest = resonanceBreath(cycle - x * 0.75);
