@@ -58,29 +58,33 @@ Após alterar o projeto ou perfis:
 
 ```text
 python "QLC Data/gerar-pacote-operacao.py"
-python integracoes/holyrics/preparar-teste.py
 ```
 
-O primeiro gera o pacote de operação, com sete perfis, valida modos/tamanhos e inclui manifesto SHA-256. Sua geração é reproduzível: sem mudança no conteúdo, o ZIP mantém o mesmo hash. O segundo atualiza a cópia/ZIP do Holyrics sem USB, mantendo o Loopback interno necessário.
+O comando gera o pacote de operação com oito perfis e as texturas referenciadas no QXW, valida modos e tamanhos e inclui manifesto SHA-256. Sua geração é reproduzível: sem mudança no conteúdo, o ZIP mantém o mesmo hash.
 
 ## Preparar uma instância de teste
 
 Use um computador/ambiente sem aparelhos conectados. **Não execute os testes no servidor da mesa em operação.** Eles enviam comandos de movimento, efeitos e fumaça à instância indicada. A checagem do arquivo informado não comprova qual arquivo está carregado no servidor: confira o processo e a cópia aberta.
 
-A cópia `integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw` tem somente Loopback interno no Universo 3. Abra essa cópia no QLC+ com os QXFs adjacentes, habilite o servidor web e confira a porta. Na nuvem, reinicie os processos necessários conforme as instruções do ambiente; um processo não é preservado por salvar os arquivos.
+Gere uma cópia com os perfis e texturas em uma pasta separada:
+
+```text
+python "QLC Data/wiki/preparar-teste-loopback.py" --somente-interno --entrada "QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw" --saida /PASTA-DE-TESTE/sem-saida-fisica.qxw
+```
+
+Abra a cópia no QLC+ e habilite o servidor web. A cópia conserva apenas a entrada e a saída Loopback do Universo 3.
 
 Instale a [apresentação web](../controle-web/README.md) no diretório web do QLC+. Para os testes de navegador, instale também Playwright e Chromium. Os auxiliares Python usam `/usr/bin/chromium`; ajuste esse caminho ao usar outra instalação de testes.
 
-## Motor, MOVEs, fades e integração
+## Motor, MOVEs e fades
 
 Com a cópia sem saída física aberta, por exemplo na porta de teste 18776:
 
 ```text
-node "QLC Data/verificacao/validar-moves-fades.cjs" integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw 18776 /CAMINHO/moves-fades.json
-node integracoes/holyrics/validar.cjs --workspace integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw --port 18776 --saida /CAMINHO/holyrics
+node "QLC Data/verificacao/validar-moves-fades.cjs" /PASTA-DE-TESTE/sem-saida-fisica.qxw 18776 /CAMINHO/moves-fades.json
 ```
 
-A primeira bateria testa quatro pads/centros, todos os membros dos três sincronismos, curso completo, CH5–13, ACENDER/APAGAR e quatro medições de fade. A segunda executa o módulo real com adaptação da API `h` e verifica cenários de falha, controle manual/automático, cenas e ensaio. Não é execução no Holyrics Windows.
+A bateria testa quatro pads/centros, todos os membros dos três sincronismos, curso completo, CH5–13, ACENDER/APAGAR e quatro medições de fade.
 
 ## Cores e os 28 ritmos por quadros completos
 
@@ -104,8 +108,8 @@ A primeira bateria requer uma instância recém-aberta: confere abertura com pos
 Com a cópia sem saída física e a apresentação instalada:
 
 ```text
-python "QLC Data/controle-web/validar-controle.py" --workspace integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw --porta 18776 --saida /CAMINHO/web
-python "QLC Data/verificacao/validar-reconexao-web.py" --workspace integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw --porta 18776 --saida /CAMINHO/reconexao-web.json
+python "QLC Data/controle-web/validar-controle.py" --workspace /PASTA-DE-TESTE/sem-saida-fisica.qxw --porta 18776 --saida /CAMINHO/web
+python "QLC Data/verificacao/validar-reconexao-web.py" --workspace /PASTA-DE-TESTE/sem-saida-fisica.qxw --porta 18776 --saida /CAMINHO/reconexao-web.json
 ```
 
 São 16 layouts, toque/conexão e uma regressão de reconexão com carregamento atrasado, projeto antigo incompatível, campos numéricos e centro do joystick. Rode sequencialmente: a seleção de página é compartilhada com a console do QLC+.
@@ -115,7 +119,7 @@ São 16 layouts, toque/conexão e uma regressão de reconexão com carregamento 
 ## Percentuais na console nativa
 
 ```text
-node "QLC Data/verificacao/validar-percentuais-nativos.cjs" integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw 18776 /CAMINHO/percentuais.json
+node "QLC Data/verificacao/validar-percentuais-nativos.cjs" /PASTA-DE-TESTE/sem-saida-fisica.qxw 18776 /CAMINHO/percentuais.json
 ```
 
 Confere leitura 0/50/100%, os três sincronismos por todos os pads participantes, recuperação e ausência de alterações físicas ao mexer nos indicadores. Usa exclusivamente uma cópia sem saída física.

@@ -10,4 +10,4 @@ Referência recebida b3c3589:80 memórias/transformações e perfis físicos pre
 
 Diagnósticos: corrigida retenção do dimmer temporário que impedia reduzir; separados sinais das duas abas dos MOVEs; cenas que antes deixavam COBs apagados agora chamam as quatro fontes neutras ao final. Baterias de navegador e motor foram executadas separadamente após uma tentativa concorrente trocar abas durante o teste. A leitura de saída aguarda estabilização do motor.
 
-Os scripts de teste devem ser executados somente em cópia sem saída física. Não houve teste em aparelhos, Safari/iPhone real ou Holyrics; pacote Holyrics apenas regenerado.
+Os scripts de teste devem ser executados somente em cópia sem saída física. Não houve teste em aparelhos, Safari/iPhone real.

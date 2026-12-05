@@ -10,4 +10,4 @@ QLC+5.2.2 / Linux, sem aparelhos:19 verificações na abertura e as mesmas19 dep
 
 Chromium em1680×1050,390×664 e844×390: quatro formulários50/50 no centro, sem overflow horizontal; editor dos quatro Pan50 e chamada do foco retornaram ao centro. Sem erros JS. O ensaio alterou apenas a memória da cópia e restaurou os campos originais. Capturas desktop/mobile e prints nativos são reais, sem redesenho. Na imagem do editor há valores dos focos migrados: escolher/editar o foco não move os equipamentos até chamar a cena.
 
-Sem teste físico, Safari ou novo teste Holyrics; ZIP apenas regenerado. Nenhum commit/push solicitado nesta tarefa. Validadores antigos de Pan absoluto são históricos; a bateria vigente é verificacao/validar-pan-relativo.cjs.
+Sem teste físico ou Safari. Nenhum commit/push solicitado nesta tarefa. Validadores antigos de Pan absoluto são históricos; a bateria vigente é verificacao/validar-pan-relativo.cjs.

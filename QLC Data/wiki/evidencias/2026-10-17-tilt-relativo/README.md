@@ -12,4 +12,4 @@ Tilt0/50/100% = DMX17/72/127, em todo o mapa, sem trecho preso no limite. CENTRA
 
 Durante a preparação, um teste no motor reutilizou a instância modificada por uma tentativa web e encontrou campos50 em vez dos valores do arquivo. Reinício da cópia e teste isolado passaram. O teste web inicial trocava só a aba HTML sem enviar VC_PAGE à mesa, impedindo sincronizar os pads nativos; corrigido o harness para executar os dois passos, como a navegação real. A bateria web final passou em instância nova. Sem alteração adicional no produto por esses erros de preparação.
 
-Não houve teste com aparelhos físicos, Safari/iPhone ou Holyrics. Pacote Holyrics apenas regenerado.
+Não houve teste com aparelhos físicos ou Safari/iPhone.

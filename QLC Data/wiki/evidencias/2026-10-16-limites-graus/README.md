@@ -17,4 +17,4 @@ Os ensaios `cenas`, `percentuais` e `moves-fades` usam a mesma versão de roteam
 
 O QLC+ nativo não possui campo de texto para limites. A digitação em graus foi entregue no painel de navegador do próprio PC e do celular, com aplicação comum no motor. A remoção das barras nativas usa recorte do pad em quadros pais, sem binário personalizado. Conferir o enquadramento no Windows, sobretudo se usar escala/DPI diferente.
 
-Tilt é interpolado aproximadamente entre os dois pontos relatados. Não há medição real dos ângulos, percurso físico, segurança de apontamentos, USB ou resposta dos aparelhos nestes ensaios. Não foi repetida a bateria de 28 ritmos nem uma execução no Holyrics real.
+Tilt é interpolado aproximadamente entre os dois pontos relatados. Não há medição real dos ângulos, percurso físico, segurança de apontamentos, USB ou resposta dos aparelhos nestes ensaios. Não foi repetida a bateria de 28 ritmos.

@@ -10,11 +10,10 @@ O projeto tem 638 funções e 202 widgets, mantendo aparelhos, perfis, endereço
 - `ajustes-moves.json`: onze verificações dos nove ajustes manuais.
 - `formatura-continua.json`: nove verificações das duas cores nos 24 aparelhos RGB, apagar, direção preservada e quatro atalhos de luz contínua. COBs são apoio quente/frio, sem RGB.
 - `fumaca.json`: nove verificações de barras conjuntas, faixas, zero, parada, retomada, continuidade e reconexão; todos os quadros de partida observados respeitaram o nível solicitado, sem pico acima dele.
-- `holyrics.json` / `ensaio-holyrics.json`: 28 verificações do módulo com adaptação da API h e motor QLC+ real, sem Holyrics Windows.
 - `web/validacao-web.json`: 16 layouts, toque nos ajustes e nas duas barras de fumaça, parada com sincronização da ejeção, reconexão e focos bloqueados.
 - `resumo.json`: totais, escopo e hashes.
 
-Total: 114 verificações automatizadas, mais 16 layouts web. Relatórios da iluminação foram executados antes do ajuste final de arredondamento e espera inicial dos controladores de fumaça; esses controladores foram revalidados especificamente. As 632 funções anteriores de iluminação foram preservadas; somente PARAR FUMACA foi ampliado e cinco funções de fumaça adicionadas.
+Total: 86 verificações automatizadas, mais 16 layouts web. Relatórios da iluminação foram executados antes do ajuste final de arredondamento e espera inicial dos controladores de fumaça; esses controladores foram revalidados especificamente. As 632 funções anteriores de iluminação foram preservadas; somente PARAR FUMACA foi ampliado e cinco funções de fumaça adicionadas.
 
 ## Limites e repetição
 

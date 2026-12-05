@@ -23,6 +23,6 @@ Atualizados testes que ainda usavam e7c9add e centralizaçãoTilt50%, bem como i
 - conexao-negativa.json: original com saída0/relatório obsoleto comparado ao corrigido com saída1/relatório de falha.
 - auditoria.json: oito perfis/XSD, integridade do pacote e calibração protegida aprovados.
 
-QXW permanece idêntico ao da main: SHA256029d86d3f7fcc433c6b1bea0c540aea5fa31290a1c274a43b468f963003c0b47. Sem alteração de80 coordenadas, roteamentoDMX, perfis, USB, saída física ou backups originais. Toda automação usou cópias somente Loopback. Não houve novo ensaio em aparelhos, Safari/iPhone físico, Windows/USB ou Holyrics; isso não está coberto por estes resultados.
+QXW permanece idêntico ao da main: SHA256029d86d3f7fcc433c6b1bea0c540aea5fa31290a1c274a43b468f963003c0b47. Sem alteração de80 coordenadas, roteamentoDMX, perfis, USB, saída física ou backups originais. Toda automação usou cópias somente Loopback. Não houve novo ensaio em aparelhos, Safari/iPhone físico, Windows/USB ou; isso não está coberto por estes resultados.
 
 Os scripts em verificacao são os validadores reutilizáveis; este diretório registra os resultados e o harness web da revisão. Não usar o ZIP operacional como cópia de teste.

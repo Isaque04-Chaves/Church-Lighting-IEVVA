@@ -14,6 +14,6 @@ Scripts desta pasta usam caminhos/portas do ambiente cloud e exigem cópia com s
 
 Prints nativos finais: `../../imagens/console/`, 1680 × 1050, canvas 1540 × 850, captura direta. Os PDFs foram regenerados: seis páginas no guia e uma na consulta rápida.
 
-Não é validação física nem nova bateria completa de todos os ritmos/Holyrics. Pendências: calibração dos seis focos, faixas individuais de cores/gobos, conferência física da fumaça e dos demais aparelhos. O ZIP de Holyrics foi atualizado com o projeto e perfis atuais, mantendo somente Loopback interno; relatórios históricos do Holyrics não validam os mapas novos.
+Não é validação física nem nova bateria completa de todos os ritmos. Pendências: calibração dos seis focos, faixas individuais de cores/gobos, conferência física da fumaça e dos demais aparelhos.
 
 Após os testes de canais, houve ajustes somente visuais na tela CULTO: quadro GERAL, título dos ritmos e ordem de desenho dos controles PARAR EFEITOS/BLACKOUT/rodapé, para não ficarem encobertos. Capturas, validação de layouts e PDFs finais usam essa geometria.

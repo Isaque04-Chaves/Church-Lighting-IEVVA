@@ -12,13 +12,12 @@
       "path": "/workspace/.cloud-setup/test/pacote-moves/sem-saida-fisica.qxw",
       "sha256": "238e69a60cd7826e9c4807b30467d059f5c81e3ffe6987537b0150e4eaf4e940"
     },
-    "movesFadesHolyricsNumericWeb": {
-      "path": "integracoes/holyrics/teste-sem-dmx/ievva-teste-sem-dmx.qxw",
-      "sha256": "9c81cb6a7c5a99b312f6a17cd2d1f90164481e49fc1ebd4d651611ba7fbab773"
-    },
     "artnetMotorAndLevels": {
       "path": "/workspace/.cloud-setup/test/revisao-geral/loopback.qxw",
       "sha256": "e7d4ae443031e12a62cc9797e70996adad58fd2eb788d4f609cf3f41dac5124e"
+    },
+    "movesFadesNumericWeb": {
+      "sha256": "9c81cb6a7c5a99b312f6a17cd2d1f90164481e49fc1ebd4d651611ba7fbab773"
     }
   }
 }

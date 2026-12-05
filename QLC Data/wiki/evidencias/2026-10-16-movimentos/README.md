@@ -6,6 +6,6 @@ Gesto Tilt antes/depois: ações reais nos quatro sliders verticais via XTest, o
 
 Capturas nativas reais, sem redesenho, em [Movimentos](../../imagens/console/movimentos.png), [configuração](../../imagens/console/movimento-avancado-posicoes.png) e [efeitos manuais](../../imagens/console/movimento-avancado-efeitos.png). Cinco abas verificadas em janela normal, inclusive clique nativo entre as duas. Na inicialização --kiosk a lista de abas pode ficar com quatro itens; abrir normalmente a Virtual Console carrega as cinco. Nenhuma alteração no binário QLC+.
 
-As cores e gobos das combinações usam faixas documentadas; sua aparência não foi calibrada. Sem novo teste de Holyrics, hardware ou persistência por Ctrl+S nesta revisão (os mesmos 64 widgets persistentes foram preservados). Guias e pacotes foram regenerados.
+As cores e gobos das combinações usam faixas documentadas; sua aparência não foi calibrada. Sem novo teste de hardware ou persistência por Ctrl+S nesta revisão (os mesmos 64 widgets persistentes foram preservados). Guias e pacotes foram regenerados.
 
 `preservacao.json`: comparado ao commit 71e31db, fixtures físicos, mapa de entrada/saída e seis perfis inalterados. Apenas a função existente 643 mudou; novas funções 863–873.

@@ -1,6 +1,6 @@
 # Iluminação — Igreja IEVVA
 
-Repositório oficial do projeto de iluminação da Igreja IEVVA, com operação em QLC+ 5.2.2, controle web mobile e integração com Holyrics. A branch `main` reúne a versão vigente; protótipos e evidências históricas têm identificação própria.
+Repositório oficial do projeto de iluminação da Igreja IEVVA, com operação em QLC+ 5.2.2 e controle web mobile. A branch `main` reúne a versão vigente; protótipos e evidências históricas têm identificação própria.
 
 - [Wiki e índice do manual](QLC%20Data/README.md).
 - [Guia ilustrado dos operadores — PDF A4](QLC%20Data/wiki/impressao/manual-voluntarios-ievva.pdf).
@@ -8,8 +8,6 @@ Repositório oficial do projeto de iluminação da Igreja IEVVA, com operação 
 - [Projeto de operação](QLC%20Data/infraestrutura-iluminacao-igreja-univ1.qxw).
 - [Controle pelo celular](QLC%20Data/controle-web/README.md).
 - [Estado e pendências](CONTEXTO.md).
-- [Integração com Holyrics — módulo e configuração](integracoes/holyrics/README.md).
-- [Ensaio completo sem equipamentos](integracoes/holyrics/ENSAIO.md).
 
 A console vigente tem quatro páginas: CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO. O guia dos operadores mostra as quatro telas reais com instruções curtas. **Ritmos passaram nos testes do motor e aguardam ensaio/liberação nos aparelhos; focos aguardam calibração física.** A referência técnica fica fora do material de operação.
 
@@ -27,7 +25,6 @@ GitHub armazena os arquivos e seu histórico; os chats locais não fazem parte d
 | `QLC Data/controle-web/` | Interface web vigente e instalador |
 | `QLC Data/verificacao/` | Auditoria e verificações repetíveis da versão atual |
 | `QLC Data/wiki/` | Manual, referências técnicas, imagens, evidências e histórico |
-| `integracoes/holyrics/` | Módulo Holyrics e ensaio sem equipamentos |
 | `Info/` | Manuais e referências recebidas dos equipamentos |
 | `prototipos/` | Experimentos históricos; não usar para operação |
 | `CONTEXTO.md` | Decisões, estado e pendências |

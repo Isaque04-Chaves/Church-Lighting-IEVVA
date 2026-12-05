@@ -31,4 +31,4 @@ Limites antigos removidos conforme solicitação explícita. As posições inici
 - [preservacao.json](preservacao.json): origem e comparação dos físicos/USB/2D/perfis/comandos.
 - [POSICOES](posicoes-nativo.png) e [CENAS](cenas-nativo.png): capturas diretas da janela nativa, 1680×1050; referências restauradas. A primeira também está no manual.
 
-O módulo Holyrics e os aparelhos físicos não foram ensaiados novamente. Pendentes a configuração dos oito focos e a resposta dos ritmos na mesa Windows/SL1000, além dos testes de celular físico/Safari e da calibração real.
+Os aparelhos físicos não foram ensaiados novamente. Pendentes a configuração dos oito focos e a resposta dos ritmos na mesa Windows/SL1000, além dos testes de celular físico/Safari e da calibração real.

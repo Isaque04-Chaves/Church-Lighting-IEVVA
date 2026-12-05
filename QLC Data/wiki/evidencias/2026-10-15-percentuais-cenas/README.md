@@ -12,4 +12,4 @@ QLC+ 5.2.2 Linux, cópia isolada com somente Loopback interno:
 
 Os campos inferiores continuam sendo a memória da cena selecionada. Editar ou selecionar não movimenta; chamar a cena aplica os valores. Movimento manual posterior altera a leitura superior, preservando a memória inferior. Porcentagens são posições lógicas, não graus nem leitura de sensor.
 
-Sem USB/aparelhos e sem novo teste Holyrics ou web; a web já usa a mesma referência lógica e seu código não foi alterado. Não resolve nem confirma a causa do relato independente sobre temperatura física dos COBs.
+Sem USB/aparelhos e sem novo teste web; a web já usa a mesma referência lógica e seu código não foi alterado. Não resolve nem confirma a causa do relato independente sobre temperatura física dos COBs.

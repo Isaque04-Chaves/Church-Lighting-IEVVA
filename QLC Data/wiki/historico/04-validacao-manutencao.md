@@ -92,7 +92,6 @@ O QLC+ pode gerar um arquivo `.autosave.qxw` automaticamente. Ele é recuperaç�
 1. Gravar posições úteis dos moves e os limites de movimento.
 2. Preparar cenas por momento do culto com níveis avaliados no local.
 3. Adicionar strobe e fumaça conforme o manual.
-4. Planejar integração com Holyrics depois de validar a operação básica.
 
 ### Implementação da sincronização e do piscar
 

@@ -6,6 +6,6 @@ Solicitação de controles genéricos em 12/10/2026 (America/Sao_Paulo). Nove ba
 
 `movimento.json`: seis verificações de regressão dos pads, bytes finos, centralização, intensidade CH6 e GERAL. `web/validacao-web.json`: Chromium nos 16 layouts (quatro páginas × 360/390/768/1920 pixels), 29 faders visíveis, quatro pads, nove ajustes, toque na nova barra, controle de conexão e focos bloqueados. Navegador contra outra cópia sem Input/Output, porta 18766. A bateria de 42 verificações de ritmos está na revisão anterior de 16 canais; não foi repetida, pois funções e canal de dimmer não foram alterados nesta revisão.
 
-Captura nativa de MOVIMENTO em 1920×1080, QLC+ 5.2.2/Qt 6.8.2 com Xvfb :100, cópia sem Input/Output na porta 18768. Sem redesenho; conferência visual mostrou os nove controles e focos bloqueados dentro da tela. Origem em `../../imagens/console/capturas.json`. Guia impresso continua com seis páginas; ZIP Holyrics regenerado.
+Captura nativa de MOVIMENTO em 1920×1080, QLC+ 5.2.2/Qt 6.8.2 com Xvfb :100, cópia sem Input/Output na porta 18768. Sem redesenho; conferência visual mostrou os nove controles e focos bloqueados dentro da tela. Origem em `../../imagens/console/capturas.json`. Guia impresso continua com seis páginas.
 
 Sem equipamentos físicos. Os controles permitem teste manual dos valores, mas não comprovam a função ou as faixas reais do fabricante. Reinstalar operadores.js/css e o perfil atualizado junto do projeto no Windows.

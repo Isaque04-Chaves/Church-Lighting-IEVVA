@@ -7,10 +7,9 @@
     "movimento.json": 6,
     "ajustes-moves.json": 11,
     "formatura-continua.json": 9,
-    "fumaca.json": 9,
-    "holyrics.json": 28
+    "fumaca.json": 9
   },
-  "automatedChecks": 114,
+  "automatedChecks": 86,
   "webLayouts": 16,
   "webChecks": [
     "Toque real em cena, cor do grupo PAR e fader; comandos enviados aos widgets existentes",
@@ -30,7 +29,6 @@
   },
   "limitations": [
     "Sem aparelhos físicos",
-    "Holyrics via adaptação da API h, não novo ensaio Windows",
     "Iluminação preservada; refinamento final de fumaça revalidado especificamente"
   ]
 }

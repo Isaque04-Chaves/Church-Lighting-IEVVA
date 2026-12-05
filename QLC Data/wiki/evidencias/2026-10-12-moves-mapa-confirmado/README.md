@@ -8,4 +8,4 @@ Testes no QLC+ 5.2.2 Linux em cópia restrita ao loopback, sem interface USB ou 
 
 Uma primeira execução do teste de movimento encontrou o teste antigo do geral lendo a cena ainda em fade. O tempo de espera de 500 ms foi aumentado para 1250 ms, acima do fade documentado de 1000 ms; a comparação integral dos valores foi preservada na repetição. Não equivale a ensaio físico ou confirmação da resposta do aparelho.
 
-Manual regenerado com seis páginas. Perfil e projeto atualizados precisam ser instalados juntos no Windows. USB, aparelhos, endereços e monitor foram preservados por comparação estrutural. Não houve nova validação da interface web nem execução real do Holyrics nesta revisão; seus controles usam os mesmos widgets/funções corrigidos, e o script de ensaio foi adaptado ao novo mapa.
+Manual regenerado com seis páginas. Perfil e projeto atualizados precisam ser instalados juntos no Windows. USB, aparelhos, endereços e monitor foram preservados por comparação estrutural. Não houve nova validação da interface web nesta revisão; seus controles usam os mesmos widgets/funções corrigidos, e o script de ensaio foi adaptado ao novo mapa.

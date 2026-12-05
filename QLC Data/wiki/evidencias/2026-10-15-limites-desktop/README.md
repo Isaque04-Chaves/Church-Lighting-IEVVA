@@ -23,6 +23,6 @@ O roteador aplica a faixa de cada destino, inclusive seguidores. Os três modos 
 - [preservacao.json](preservacao.json): somente a função 643 mudou; 39 fixtures, todos os outros comandos/cenas/ritmos/fades, perfis, patch e configuração Input/Output preservados em relação ao commit indicado.
 - [MOVIMENTO / LIMITES](movimento-nativo-limites.png) e [MOVIMENTO / EFEITOS](movimento-nativo-efeitos.png): capturas diretas da janela nativa em 1680×1050, com os padrões restaurados. A captura LIMITES também está no manual. Sem montagem ou anotações.
 
-Manual regenerado: seis páginas A4; consulta rápida: uma página. Pacotes de operação e teste Holyrics regenerados. Não foram repetidos os 28 ritmos nem o módulo Holyrics: seus comandos foram preservados. Nenhum aparelho, USB, fumaça ou reset físico foi acionado. Windows/SL1000 e calibração real permanecem pendentes.
+Manual regenerado: seis páginas A4; consulta rápida: uma página. Pacote de operação regenerado. Não foram repetidos os 28 ritmos. Nenhum aparelho, USB, fumaça ou reset físico foi acionado. Windows/SL1000 e calibração real permanecem pendentes.
 
 [Como repetir](../../../verificacao/README.md).

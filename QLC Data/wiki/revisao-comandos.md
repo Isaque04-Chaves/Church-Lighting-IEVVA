@@ -31,7 +31,7 @@ Referência: **QLC+ 5.2.2**, projeto `infraestrutura-iluminacao-igreja-univ1.qxw
 - **Ritmos dos COBs:** as máscaras ainda escreviam em CH3/CH4 do mapa anterior e mudavam os brancos durante o ritmo. Foram corrigidas 632 atribuições, em 158 cenas de máscara, para controlar somente CH1. O defeito foi reproduzido em quadros DMX completos; a bateria dos 28 ritmos passou após a correção.
 - **Reconexão web:** controles permanecem bloqueados até receber e conferir novamente o projeto. Um arquivo antigo com as mesmas quatro abas é rejeitado quando faltam os controles internos atuais. O aviso acompanha carregamento, perda de conexão e recuperação.
 - **Instalação/documentação:** guia web agora inclui `posicoes-moves.js`, além dos outros três arquivos. Foram retiradas instruções antigas de PARs individuais, cinco sincronismos e MOVEs sem dimmer. CH6 é dimmer, confirmado pelo operador.
-- **Testes/manutenção:** auxiliar ArtNet preserva o Loopback interno dos MOVEs e fades. Validação Holyrics acompanha inversões, fades e isolamento manual atuais, com saída de relatório selecionável. Nova auditoria impede ritmos em canais de cor, referências quebradas e pacote desatualizado.
+- **Testes/manutenção:** auxiliar ArtNet preserva o Loopback interno dos MOVEs e fades. Nova auditoria impede ritmos em canais de cor, referências quebradas e pacote desatualizado.
 - **Distribuição:** pacote completo atualizado; geração valida os modos e tamanhos dos perfis. ZIP reproduzível e manifesto SHA-256 evitam diferenças sem mudança real.
 
 Endereços, 34 aparelhos físicos, sete perfis, saída USB, vista 2D, geometrias e calibrações pendentes foram preservados.
@@ -44,7 +44,6 @@ Endereços, 34 aparelhos físicos, sete perfis, saída USB, vista 2D, geometrias
 | Cenas/cores/ritmos | 70 verificações: abertura, oito cenas de culto, duas formaturas, 24 comandos de cor, 28 ritmos, bordas e fumaça |
 | Níveis | Sete verificações: aparelhos/grupos, GERAL, BLACKOUT e recuperação |
 | MOVEs/fades | 24 verificações: quatro pads/centros, todos os membros dos três grupos, somente Pan espelhado, limites, nove ajustes CH5–13, ACENDER/APAGAR e fades reais |
-| Holyrics | 28 verificações do módulo com adaptação da API `h`, incluindo sete cenas, falhas e ensaio completo; sem novo ensaio no aplicativo Windows |
 | Web | 16 layouts e seis verificações de toque/conexão; seis regressões de reconexão, compatibilidade, campos numéricos e centro |
 | Pacote | Conteúdo atual, sete perfis e hashes conferidos; duas gerações produziram ZIP idêntico |
 
@@ -71,6 +70,6 @@ Sincronismos: 1/4, 2/3 ou A=[1,2] × B=[3,4]. Centralizam antes; qualquer pad pa
 3. **Roda de cores/gobos:** faltam valores para nomear posições individuais de CH8/CH9. Não foram inventados presets de cores.
 4. **Fumaça:** CH1 emissão, CH2 ventoinhas. Confirmar as faixas herdadas, emissão 40–100 e ventilação 180–255, aquecimento e resposta das duas máquinas. Percentual é ajuste do software, não volume medido. A desconexão do navegador não cancela a emissão contínua; BLACKOUT não a interrompe.
 5. **Cores e ritmos:** conferir no local o âmbar, temperatura dos COBs, bordas dos PARs, efeitos dos estrobos e suavidade das transições. Os testes de DMX não comprovam a aparência da luz. Ritmos aguardam liberação do responsável.
-6. **Computador da igreja:** atualizar QXW e sete QXFs juntos, reinstalar os quatro arquivos web e ensaiar SL1000/Windows, escala da tela, Holyrics, Wi-Fi e celular físico. Safari/iPhone não foi testado.
+6. **Computador da igreja:** atualizar QXW e sete QXFs juntos, reinstalar os quatro arquivos web e ensaiar SL1000/Windows, escala da tela, Wi-Fi e celular físico. Safari/iPhone não foi testado.
 
 Nenhum aparelho físico, fumaça real ou reset foi acionado nesta revisão.

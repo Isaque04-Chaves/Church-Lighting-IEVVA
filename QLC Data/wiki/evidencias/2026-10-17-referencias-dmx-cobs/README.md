@@ -14,4 +14,4 @@ Validação QLC+ 5.2.2 em cópias somente Loopback, sem aparelhos:
 - Nove alternâncias QUENTE/NEUTRO/FRIO nos quatro COBs, antes e depois de LOUVOR/FORMATURA AZUL, com demais canais preservados.
 - Auditoria estática com sete perfis no XSD oficial; comparação dos 64 valores de cenas, fixtures, patch e comandos fora do escopo.
 
-Os testes de referências/indicadores/gestos foram anteriores à correção dos COBs; essa correção mudou somente os mapas COB e seu perfil, mantendo o roteador testado. Sem novo teste físico, Safari ou Holyrics; pacote de teste apenas regenerado. Prints nativos e manual atualizados. Nenhum commit/push solicitado nesta tarefa.
+Os testes de referências/indicadores/gestos foram anteriores à correção dos COBs; essa correção mudou somente os mapas COB e seu perfil, mantendo o roteador testado. Sem novo teste físico ou Safari; pacote de teste apenas regenerado. Prints nativos e manual atualizados. Nenhum commit/push solicitado nesta tarefa.
