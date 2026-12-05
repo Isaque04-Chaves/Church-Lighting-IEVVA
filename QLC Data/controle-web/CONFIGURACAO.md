@@ -1,13 +1,11 @@
-> **Atualização de 17/10/2026:** ao instalar esta revisão, copie os quatro arquivos da interface. A tipografia Fira Code está incorporada no CSS, sem necessidade de instalar uma fonte no celular. A interface voltou a mostrar os controles juntos; rolagem vertical é permitida, principalmente em MOVIMENTO AVANÇADO. Abra `/operadores.html?v=fira17` após atualizar.
-
 # Configurar QLC+ e celular
 
 Referência: **QLC+ 5.2.2** e projeto `infraestrutura-iluminacao-igreja-univ1.qxw`. O computador executa o projeto; o celular abre a interface servida pelo próprio QLC+. Não é necessário instalar QLC+ no telefone.
 
 ## No computador da mesa
 
-1. Baixe a mesma revisão do projeto e de `QLC Data/controle-web/`. Extraia o [pacote de operação](../pacote-operacao-ievva.zip) completo em uma pasta local. Mantenha os sete QXFs ao lado do QXW.
-2. Abra o QXW no QLC+ 5.2.2. Confira as cinco páginas da Virtual Console: **CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO AVANÇADO**. Entre em modo de operação para usar os controles. Preserve o patch e a configuração USB existentes.
+1. Baixe a mesma revisão do projeto e de `QLC Data/controle-web/`. Extraia o [pacote de operação](../pacote-operacao-ievva.zip) completo em uma pasta local. Mantenha os oito QXFs e a pasta de texturas da Ressonância junto do QXW.
+2. Abra o QXW no QLC+ 5.2.2. Confira as seis páginas da Virtual Console **CULTO, PAR LED, OUTRAS LUZES, RESSONÂNCIA, MOVIMENTOS e MOVIMENTO AVANÇADO**. Entre em modo de operação para usar os controles. Preserve o patch e a configuração USB existentes.
 3. Localize a pasta **web** da instalação do QLC+. Ela deve conter `webaccess-v5.js` e `webaccess-v5.css`. Não é a pasta onde foi extraído o QXW. O caminho depende de como o QLC+ foi instalado.
 4. Execute o instalador abaixo a partir de `QLC Data/controle-web/`. Ele atualiza o painel e incorpora as oito texturas locais ao CSS. Os arquivos originais `webaccess-v5.*` ficam na pasta. Se a instalação exigir permissão de administrador, use essa permissão somente para a instalação dos arquivos.
 
@@ -17,7 +15,7 @@ Referência: **QLC+ 5.2.2** e projeto `infraestrutura-iluminacao-igreja-univ1.qx
 
 5. No menu de rede do QLC+ 5.2.2, abra **Server setup / Configuração do servidor**. Selecione **Web server**, use **Start server / Iniciar servidor** e confira o estado **Running / Em execução**. A opção **Native server** atende outro tipo de cliente. Opcionalmente marque início automático. Os rótulos dependem do idioma instalado.
 6. Confira a porta de escuta. A porta web padrão é **9999** quando não foi sobrescrita. Para iniciar por linha de comando, o QLC+ 5.2.2 aceita `--web --web-port 9999`; use esses parâmetros no executável da sua instalação junto do caminho do QXW. Se já houver uma instância na porta, não abra outra disputando a mesma porta.
-7. No navegador **do computador**, abra `http://127.0.0.1:9999/operadores.html`, substituindo a porta se necessário. Espere **Conectado** e a liberação dos controles. Se der 404, revise a pasta de instalação dos quatro arquivos. A página inicial em `/` é a interface original do QLC+.
+7. No navegador **do computador**, abra `http://127.0.0.1:9999/operadores.html`, substituindo a porta se necessário. Espere **Conectado** e a liberação dos controles. Se der 404, confira o diretório usado pelo instalador. A página inicial em `/` é a interface original do QLC+.
 8. Conecte o computador à rede local da igreja, por cabo ou Wi-Fi. No Windows, abra o Prompt e use `ipconfig`: anote o **IPv4 do adaptador conectado**, por exemplo `192.168.1.50`. Esse endereço é um exemplo; use o endereço real do computador.
 9. Se o firewall solicitar, permita o QLC+/porta TCP escolhida na rede privada local. Não é necessário abrir portas do roteador para a Internet. Mantenha o computador ligado, com QLC+ aberto e sem suspensão durante a operação.
 
@@ -26,7 +24,7 @@ Referência: **QLC+ 5.2.2** e projeto `infraestrutura-iluminacao-igreja-univ1.qx
 1. Conecte-se ao Wi-Fi da **mesma rede local** do computador. Evite a rede de convidados se ela bloquear comunicação entre clientes. O computador pode estar no cabo e o celular no Wi-Fi do mesmo roteador.
 2. Abra Chrome ou Safari e digite `http://IP-DO-COMPUTADOR:PORTA/operadores.html`. Exemplo: `http://192.168.1.50:9999/operadores.html`. Não use `localhost` nem `127.0.0.1` no telefone: eles apontam para o próprio celular.
 3. Se a autenticação do QLC+ estiver habilitada, use o usuário e a senha configurados pelo responsável. Espere **Conectado**, a conferência do projeto e a liberação dos controles.
-4. Navegue pelas cinco páginas no seletor superior. Expanda **Ritmos** para ver os respectivos botões. Focos continuam bloqueados até calibração.
+4. Navegue pelas cinco páginas no seletor superior. Expanda **Ritmos** para ver os respectivos botões. A sexta página, Movimento Avançado, fica no acesso técnico.
 5. Após atualizar a interface, recarregue a página; se o tema antigo persistir, limpe os dados/cache desse endereço. Opcionalmente adicione o endereço à tela inicial. Isso é um atalho: o computador continua necessário e a interface não opera offline.
 
 ## Conferir o espelhamento

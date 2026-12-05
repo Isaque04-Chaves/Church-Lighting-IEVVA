@@ -267,6 +267,15 @@ def audit(schema=None, package=None):
         with zipfile.ZipFile(package) as z:
             require(z.read(PROJECT.name) == PROJECT.read_bytes(), 'QXW do pacote desatualizado')
             manifest = json.loads(z.read('manifesto.json'))
+            require(len(z.namelist()) == len(set(z.namelist())) and
+                    set(z.namelist()) == {*manifest, 'manifesto.json'}, 'Lista de arquivos do pacote diverge do manifesto')
+            for image in root.findall('.//q:Appearance/q:BackgroundImage', ns):
+                relative = Path(image.text or '')
+                if relative.parts[:2] != ('ressonancia', 'texturas'):
+                    continue
+                name = relative.as_posix()
+                require(name in manifest and z.read(name) == (BASE / relative).read_bytes(),
+                        'Textura ausente ou desatualizada no pacote: ' + name)
             for name, digest in manifest.items():
                 require(sha256(z.read(name)).hexdigest() == digest, 'Hash do pacote inválido')
             for (manufacturer, model), (file, _, _) in profiles.items():

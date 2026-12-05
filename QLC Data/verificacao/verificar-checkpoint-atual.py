@@ -76,6 +76,13 @@ def verify(project, checkpoint=None):
     expected_control.find('q:'+tag,cn).text=value
    if canon(control)!=canon(expected_control):raise ValueError('Banco de comandos da Ressonância diverge')
    control.getparent().remove(control)
+   indicators=current.find('.//q:Fixture[q:ID="47"]',cn)
+   if indicators is not None:
+    expected_indicators=deepcopy(template)
+    for tag,value in [('ID','47'),('Name','INTERNO - LEDs de estado da Ressonancia'),('Address','256')]:
+     expected_indicators.find('q:'+tag,cn).text=value
+    if canon(indicators)!=canon(expected_indicators):raise ValueError('Banco de indicadores da Ressonância diverge')
+    indicators.getparent().remove(indicators)
    for physical,mirror in MIRROR.items():
     physical_node=current.find('.//q:Fixture[q:ID="%d"]'%physical,cn)
     mirror_node=current.find('.//q:Fixture[q:ID="%d"]'%mirror,cn)
@@ -104,7 +111,13 @@ def verify(project, checkpoint=None):
    a=deepcopy(function);b=deepcopy(reference_function)
    for node in a.findall('q:Command',cn):a.remove(node)
    for node in b.findall('q:Command',cn):b.remove(node)
-   if E.tostring(a,method='c14n')!=E.tostring(b,method='c14n'):raise ValueError('Metadados da chamada divergem')
+   # O QLC+ explicitou os padrões do script de Corredor Central ao salvar.
+   if edit['id']==891:
+    for tag,default in [('Direction','Forward'),('RunOrder','Loop')]:
+     node=a.find('q:'+tag,cn)
+     if b.find('q:'+tag,cn) is None and node is not None and node.text==default and not node.attrib and not len(node):
+      a.remove(node)
+   if canon(a)!=canon(b):raise ValueError('Metadados da chamada divergem: '+str(edit['id']))
    function.getparent().replace(function,reference_function)
   router=current.find('.//q:Function[@ID="643"]',cn)
   commands=router.findall('q:Command',cn)
@@ -154,8 +167,13 @@ def verify(project, checkpoint=None):
    original_mem={str(i):dict(original.find('.//q:Slider[@ID="%d"]/q:Level'%i,cn).attrib)for i in range(800,880)}
   if original_mem!=software['memorias']:raise ValueError('Mapa de software não corresponde ao backup')
   if a['memorias']==original_mem:expected['memorias']=original_mem;software_reference=software['sourceCommit']
+  # Tilt do Ministro ajustado no projeto recebido em b14b130. Os arquivos históricos continuam íntegros.
+  minister={**original_mem}
+  for id,value in {'801':'25','803':'31','805':'30','807':'32'}.items():
+   minister[id]={**original_mem[id],'Value':value}
+  if a['memorias']==minister:expected['memorias']=minister;software_reference='b14b130'
  differences=[k for k,v in expected.items()if a[k]!=v]
  if differences:raise ValueError('Checkpoint atual diverge: '+', '.join(differences))
- return {'success':True,'checkpoint':'2026-11-04-bcb3326','memoriasPreservadas':80,'confirmacaoFisica':('referência física anterior preservada; ajustes de software2a168a4 sem nova confirmação física' if software_reference else m['confirmacao_fisica']),'softwareReference':software_reference,'physicalOutput':False}
+ return {'success':True,'checkpoint':'2026-11-04-bcb3326','memoriasPreservadas':80,'confirmacaoFisica':('referência física anterior preservada; ajustes de software '+software_reference+' sem nova confirmação física' if software_reference else m['confirmacao_fisica']),'softwareReference':software_reference,'physicalOutput':False}
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,default=BASE/'infraestrutura-iluminacao-igreja-univ1.qxw');a=p.parse_args();print(json.dumps(verify(a.workspace),ensure_ascii=False,indent=2))

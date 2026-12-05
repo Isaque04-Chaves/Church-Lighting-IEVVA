@@ -54,7 +54,7 @@ function installSharedEditor(form, inputs, status) {
   }
   form.addEventListener('input', event => {
     const edit=edits.get(event.target); if (!edit) return;
-    edit.dirty=Number(event.target.value)!==edit.base;
+    edit.dirty=!event.target.validity.valid || Number(event.target.value)!==edit.base;
     status.textContent='Alterações pendentes. Atualize ou descarte antes de trocar a seleção.'; sync();
   });
   discard.addEventListener('click', () => {
@@ -80,7 +80,30 @@ function installMoveNumbers(widget, card, index) {
   // Barras de limites permanecem ocultas; a posição pode ser digitada em porcentagem.
   native?.el.querySelectorAll('.xypad-range-top,.xypad-range-left').forEach(el=>{el.hidden=true;});
   let dirty=false;box.addEventListener('input',()=>{dirty=true;});
-  function refresh(){if(dirty||!operatorConnected()||!box.getClientRects().length||box.contains(document.activeElement))return;const pos=state.widgets[widget.id]?.data.position||{x:127,y:127};fields.pan.value=(pos.x*100/255).toFixed(1);fields.tilt.value=(pos.y*100/255).toFixed(1);}
+  let lastOutput;
+  let homeWasRunning = false;
+  const feedbackIds = [701 + index * 3, 702 + index * 3];
+  function refresh() {
+    if (!operatorConnected() || vcRoot.inert || !box.getClientRects().length) return;
+    const homeRunning = [284 + index * 4, 297].some(id => Number(state.widgets[id]?.data.state) === 255);
+    const homeCompleted = homeWasRunning && !homeRunning;
+    homeWasRunning = homeRunning;
+    const output = feedbackIds.map(id => state.widgets[id]?.data.value);
+    let pos = native?.data.position || {x:127.5,y:127.5};
+    // O QLC+ pode atualizar os indicadores físicos sem emitir XYPAD com a aba desktop oculta.
+    if (!lastOutput && output.every(Number.isFinite)) lastOutput = output;
+    if (lastOutput && output.every(Number.isFinite) && (homeCompleted || output.some((value, axis) => value !== lastOutput[axis]))) {
+      lastOutput = output;
+      const applied = output.map(value => value === 128 ? 127.5 : value);
+      if (Math.abs(applied[0] - pos.x) > 1 || Math.abs(applied[1] - pos.y) > 1) {
+        native?.setHandle(...applied);
+        pos = {x:applied[0],y:applied[1]};
+      }
+    }
+    if (dirty || box.contains(document.activeElement)) return;
+    fields.pan.value = (pos.x * 100 / 255).toFixed(1);
+    fields.tilt.value = (pos.y * 100 / 255).toFixed(1);
+  }
   box.addEventListener('submit',event=>{event.preventDefault();if(!operatorConnected()||vcRoot.inert){status.textContent='Sem conexão com a mesa.';return;}
     const p=Number(fields.pan.value),t=Number(fields.tilt.value);if(!box.reportValidity()||![p,t].every(v=>Number.isFinite(v)&&v>=0&&v<=100)){status.textContent='Use posições de 0 a 100%.';return;}
     sendWidgetCommand(widget.id,'XYPAD',(p*2.55).toFixed(3),(t*2.55).toFixed(3));status.textContent='Posição enviada.';dirty=false;

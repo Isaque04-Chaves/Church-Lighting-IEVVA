@@ -133,12 +133,9 @@ function resonanceApplyMaster(frame, intensity) {
     if (intensity === 1) return frame;
     var scaled = resonanceCopy(frame);
     for (var i = 0; i < scaled.length; i++) {
-        var first = i < 24 ? 0 : 5;
-        // Nos estrobos, GERAL regula o dimmer e mantém a mistura RGBW.
-        var end = resonanceIsStrobe(i) ? 1 : i < 24 ? 5 : 6;
-        for (var channel = first; channel < end; channel++) {
-            scaled[i][channel] = Math.round(scaled[i][channel] * intensity);
-        }
+        // Todos os aparelhos têm dimmer dedicado. Preserva RGBW e a temperatura escolhida.
+        var dimmer = i < 24 ? 0 : 5;
+        scaled[i][dimmer] = Math.round(scaled[i][dimmer] * intensity);
     }
     return scaled;
 }
@@ -244,21 +241,23 @@ while (true) {
         } else if (command === resonanceStop && resonanceMode >= 0) {
             resonanceService = resonanceRest(base, resonanceComposed);
             resonanceBaseline = baseLight;
+            resonanceGuard = 0;
             resonanceFade = {from:resonanceCopy(resonanceComposed),start:now,length:1900};
             resonanceMode = -1;
         }
     }
     resonanceRequest = request;
 
-    if (!black && resonanceMode >= 0 && now >= resonanceArmAt) {
+    var watchBase = resonanceMode >= 0 ? now >= resonanceArmAt : resonanceService && !resonanceFade;
+    if (!black && watchBase) {
         if (resonanceBaseline !== baseLight) resonanceGuard++;
         else resonanceGuard = 0;
         if (resonanceGuard > 5) bypass = true;
-    } else if (resonanceMode >= 0) {
-        resonanceBaseline = baseLight;
+    } else {
+        if (resonanceMode >= 0) resonanceBaseline = baseLight;
         resonanceGuard = 0;
     }
-    if (!black && (bypass || (resonanceService && !resonanceFade && resonanceBaseline !== baseLight))) {
+    if (!black && bypass) {
         if (resonanceMode >= 0 || resonanceService || resonanceFade) {
             resonanceFade = {from:resonanceCopy(resonanceComposed), start:now, length:2600};
             resonanceMode = -1;

@@ -24220,12 +24220,9 @@
    <Command>%20%20%20%20if%20%28intensity%20%3D%3D%3D%201%29%20return%20frame%3B</Command>
    <Command>%20%20%20%20var%20scaled%20%3D%20resonanceCopy%28frame%29%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20scaled.length%3B%20i%2B%2B%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20first%20%3D%20i%20%3C%2024%20%3F%200%20%3A%205%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Nos%20estrobos%2C%20GERAL%20regula%20o%20dimmer%20e%20mant%C3%A9m%20a%20mistura%20RGBW.</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20end%20%3D%20resonanceIsStrobe%28i%29%20%3F%201%20%3A%20i%20%3C%2024%20%3F%205%20%3A%206%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20for%20%28var%20channel%20%3D%20first%3B%20channel%20%3C%20end%3B%20channel%2B%2B%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20scaled%5Bi%5D%5Bchannel%5D%20%3D%20Math.round%28scaled%5Bi%5D%5Bchannel%5D%20%2A%20intensity%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Todos%20os%20aparelhos%20t%C3%AAm%20dimmer%20dedicado.%20Preserva%20RGBW%20e%20a%20temperatura%20escolhida.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20dimmer%20%3D%20i%20%3C%2024%20%3F%200%20%3A%205%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20scaled%5Bi%5D%5Bdimmer%5D%20%3D%20Math.round%28scaled%5Bi%5D%5Bdimmer%5D%20%2A%20intensity%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20return%20scaled%3B</Command>
    <Command>%7D</Command>
@@ -24331,21 +24328,23 @@
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28command%20%3D%3D%3D%20resonanceStop%20%26%26%20resonanceMode%20%3E%3D%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceService%20%3D%20resonanceRest%28base%2C%20resonanceComposed%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceBaseline%20%3D%20baseLight%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceGuard%20%3D%200%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceFade%20%3D%20%7Bfrom%3AresonanceCopy%28resonanceComposed%29%2Cstart%3Anow%2Clength%3A1900%7D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceMode%20%3D%20-1%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20resonanceRequest%20%3D%20request%3B</Command>
    <Command></Command>
-   <Command>%20%20%20%20if%20%28%21black%20%26%26%20resonanceMode%20%3E%3D%200%20%26%26%20now%20%3E%3D%20resonanceArmAt%29%20%7B</Command>
+   <Command>%20%20%20%20var%20watchBase%20%3D%20resonanceMode%20%3E%3D%200%20%3F%20now%20%3E%3D%20resonanceArmAt%20%3A%20resonanceService%20%26%26%20%21resonanceFade%3B</Command>
+   <Command>%20%20%20%20if%20%28%21black%20%26%26%20watchBase%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceBaseline%20%21%3D%3D%20baseLight%29%20resonanceGuard%2B%2B%3B</Command>
    <Command>%20%20%20%20%20%20%20%20else%20resonanceGuard%20%3D%200%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceGuard%20%3E%205%29%20bypass%20%3D%20true%3B</Command>
-   <Command>%20%20%20%20%7D%20else%20if%20%28resonanceMode%20%3E%3D%200%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20resonanceBaseline%20%3D%20baseLight%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20resonanceBaseline%20%3D%20baseLight%3B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceGuard%20%3D%200%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20if%20%28%21black%20%26%26%20%28bypass%20%7C%7C%20%28resonanceService%20%26%26%20%21resonanceFade%20%26%26%20resonanceBaseline%20%21%3D%3D%20baseLight%29%29%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28%21black%20%26%26%20bypass%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%20%7C%7C%20resonanceService%20%7C%7C%20resonanceFade%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceFade%20%3D%20%7Bfrom%3AresonanceCopy%28resonanceComposed%29%2C%20start%3Anow%2C%20length%3A2600%7D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceMode%20%3D%20-1%3B</Command>

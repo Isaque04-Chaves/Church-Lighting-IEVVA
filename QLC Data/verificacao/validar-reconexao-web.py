@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     page.wait_for_function('operatorCompatible && !vcRoot.inert')
     assert page.locator('#connectionNotice').is_hidden()
     report['checks'].append('Projeto compatível recarregado libera controles e remove aviso')
-    # Usa uma cópia do JSON recebido: quatro páginas por si só não garantem compatibilidade.
+    # Usa uma cópia do JSON recebido: seis páginas por si só não garantem compatibilidade.
     page.evaluate('''async () => {
       const data = await (await fetch('/vc.json')).json();
       function removeControls(o) {
@@ -50,11 +50,11 @@ with sync_playwright() as pw:
     }''')
     assert page.evaluate('vcRoot.inert && !operatorCompatible')
     assert 'atualizado' in page.locator('#connectionNotice').inner_text()
-    report['checks'].append('Projeto antigo com as mesmas quatro páginas é rejeitado se falta controle interno')
+    report['checks'].append('Projeto antigo com as mesmas seis páginas é rejeitado se falta controle interno')
     page.evaluate("async () => renderPages(await (await fetch('/vc.json')).json())")
     page.wait_for_function('operatorCompatible && !vcRoot.inert')
     page.get_by_role('button',name='Acesso técnico',exact=True).click();page.get_by_label('PIN de quatro dígitos').fill('4826');page.get_by_role('button',name='Entrar',exact=True).click()
-    page.locator('.page-tab').nth(4).click()
+    page.locator('.page-tab', has_text='AVANÇADO').click()
     page.wait_for_timeout(200)
     assert page.locator('.move-numbers').count() == 4
     box = page.locator('.move-numbers').first
@@ -63,6 +63,8 @@ with sync_playwright() as pw:
     report['checks'].append('Posições numéricas 25%/75% enviadas sem limites antigos')
     page.get_by_role('button',name='CENTRALIZAR 01',exact=True).click()
     page.wait_for_function('Math.abs(state.widgets[283].data.position.x-127.5)<.01 && Math.abs(state.widgets[283].data.position.y-255)<.01')
+    assert box.locator('[name="pan"]').input_value() == '50.0'
+    assert box.locator('[name="tilt"]').input_value() == '100.0'
     report['checks'].append('CENTRALIZAR atualiza joystick e campos para 50%/100%')
     assert not errors, errors
     browser.close()

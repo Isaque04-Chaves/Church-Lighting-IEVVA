@@ -74,7 +74,7 @@ function validateLight(frame, mode) {
   for (const address of strobeAddresses) {
     assert.equal(frame[address + 5], 0, 'Estrobo em luz contínua');
     if (frame[address + 4] > 0) assert(fullWhitePanel(frame, address), 'Branco de painel inteiro');
-    if (mode >= 0) assert(frame[address] > 0, 'Todos os estados usam os quatro estrobos');
+    if (mode >= 0) assert(frame[address] > 0, `Estrobo em ${address}, estado ${mode + 1}, dimmer ${frame[address]}`);
     if (mode === 6 || mode === 7) {
       const [low, high, white] = mode === 6 ? [14, 24, 128] : [7, 13, 100];
       assert(frame[address] >= low && frame[address] <= high, 'Base suave em Nebula e Glory');
@@ -109,6 +109,8 @@ async function verifyActive(mode) {
   for (let index = 0; index < functions.length; index++) {
     assert.equal(widgets.get(2670 + index)?.value, index === mode ? 2 : 0, 'Indicador da console nativa');
   }
+  // O indicador chega por Loopback e pode anteceder a leitura do universo físico.
+  await wait(180);
   const frame = await channels();
   validateLight(frame, mode);
   return frame;
@@ -120,6 +122,11 @@ socket.onopen = async () => {
     await wait(1100);
     const initial = await channels();
     socket.send('2608|255');
+    socket.send('2609|255');
+    await until(async () => {
+      const widgets = await snapshot();
+      return widgets.get(43)?.value === 255 && widgets.get(2609)?.value === 255;
+    }, 'GERAL a 100% nas duas abas antes de medir a saída');
     const order = transitionOrder();
     await choose(order[0]);
     await verifyActive(order[0]);
@@ -153,10 +160,33 @@ socket.onopen = async () => {
     await wait(650);
     assert(await stateIs(7)(), 'O botão ativo não interrompe nem reinicia');
     socket.send('2608|0');
-    await wait(1000);
-    const paused = await channels();
+    await until(async () => (await snapshot()).get(2614)?.value === 255, 'Motor confirma ciclo em pausa');
+    let previous = await channels();
+    const paused = await until(async () => {
+      const frame = await channels();
+      const stable = dimmers.every(address => frame[address] === previous[address]) &&
+        moveAddresses.every(address => frame.slice(address, address + 4)
+          .every((value, index) => value === previous[address + index]));
+      previous = frame;
+      return stable && frame;
+    }, 'Dimmers e posições param de variar após confirmar a pausa');
     await wait(600);
-    assert.deepEqual(await channels(), paused, 'Velocidade zero pausa os ciclos');
+    const settled = await channels();
+    for (const address of dimmers) assert.equal(settled[address], paused[address], 'Pausa congela dimmers');
+    for (const address of moveAddresses) {
+      assert.deepEqual(settled.slice(address, address + 4), paused.slice(address, address + 4), 'Pausa congela Pan e Tilt');
+    }
+    socket.send('2609|128');
+    await until(async () => {
+      const frame = await channels();
+      return dimmers.every(address => frame[address] === Math.round(paused[address] * 128 / 255));
+    }, 'GERAL 50% reduz os dimmers uma vez');
+    const halfMaster = await channels();
+    for (const address of dimmers) {
+      if (moveAddresses.includes(address - 5)) continue;
+      assert.deepEqual(halfMaster.slice(address + 1, address + 5), settled.slice(address + 1, address + 5),
+        `GERAL preserva RGBW e temperatura no endereço ${address}`);
+    }
     socket.send('2609|0');
     await until(async () => {
       const frame = await channels();
@@ -190,7 +220,9 @@ socket.onopen = async () => {
     socket.send('QLC+API|setFunctionStatus|967|0');
     await wait(300);
     await choose(0);
+    await wait(250); // Dá tempo ao QLC+ de consumir o primeiro pulso interno.
     call(202); // PAR Azul, de fora da aba.
+    await until(stateIs(stopCode), 'Comando manual interrompe a entrada');
     await until(stateIs(0), 'Comando manual assume o controle');
     await until(async () => (await channels())[4] === 255, 'Azul original voltou', 5000);
     socket.send('VC_PAGE|2');
