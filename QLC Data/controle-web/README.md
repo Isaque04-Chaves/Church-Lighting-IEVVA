@@ -53,7 +53,7 @@ A fonte é **Fira Code**, servida localmente pelo próprio QLC+, inclusive em bo
 
 ## Atualizar na mesa
 
-Use o instalador abaixo para atualizar o painel em `C:\QLC+5\Web` (ou a pasta Web da instalação ativa). Ele incorpora as oito texturas de Ressonância e preserva os arquivos `webaccess-v5.*` do QLC+.
+Use o instalador abaixo para atualizar o painel em `C:\QLC+5\Web` (ou a pasta Web da instalação ativa). As oito texturas já vêm embutidas em `operadores.css`. O instalador preserva os arquivos `webaccess-v5.*` do QLC+.
 
 A fonte está incorporada em `operadores.css`. Execute:
 

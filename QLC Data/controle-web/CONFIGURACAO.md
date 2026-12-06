@@ -7,11 +7,13 @@ Referência: **QLC+ 5.2.2** e projeto `infraestrutura-iluminacao-igreja-univ1.qx
 1. Baixe a mesma revisão do projeto e de `QLC Data/controle-web/`. Extraia o [pacote de operação](../pacote-operacao-ievva.zip) completo em uma pasta local. Mantenha os oito QXFs e a pasta de texturas da Ressonância junto do QXW.
 2. Abra o QXW no QLC+ 5.2.2. Confira as seis páginas da Virtual Console **CULTO, PAR LED, OUTRAS LUZES, RESSONÂNCIA, MOVIMENTOS e MOVIMENTO AVANÇADO**. Entre em modo de operação para usar os controles. Preserve o patch e a configuração USB existentes.
 3. Localize a pasta **web** da instalação do QLC+. Ela deve conter `webaccess-v5.js` e `webaccess-v5.css`. Não é a pasta onde foi extraído o QXW. O caminho depende de como o QLC+ foi instalado.
-4. Execute o instalador abaixo a partir de `QLC Data/controle-web/`. Ele atualiza o painel e incorpora as oito texturas locais ao CSS. Os arquivos originais `webaccess-v5.*` ficam na pasta. Se a instalação exigir permissão de administrador, use essa permissão somente para a instalação dos arquivos.
+4. Execute o instalador abaixo a partir de `QLC Data/controle-web/`. Ele copia o painel para o QLC+. As oito texturas já vêm embutidas em `operadores.css`. Os arquivos originais `webaccess-v5.*` ficam na pasta. Se a instalação exigir permissão de administrador, use essa permissão somente para a instalação dos arquivos.
 
    ```text
    python instalar-controle.py --web-dir "CAMINHO DA PASTA WEB DO QLC+"
    ```
+
+   Em uma instalação existente, copie o novo `operadores.css` e o novo `operadores.html` para essa mesma pasta e recarregue a página no celular.
 
 5. No menu de rede do QLC+ 5.2.2, abra **Server setup / Configuração do servidor**. Selecione **Web server**, use **Start server / Iniciar servidor** e confira o estado **Running / Em execução**. A opção **Native server** atende outro tipo de cliente. Opcionalmente marque início automático. Os rótulos dependem do idioma instalado.
 6. Confira a porta de escuta. A porta web padrão é **9999** quando não foi sobrescrita. Para iniciar por linha de comando, o QLC+ 5.2.2 aceita `--web --web-port 9999`; use esses parâmetros no executável da sua instalação junto do caminho do QXW. Se já houver uma instância na porta, não abra outra disputando a mesma porta.

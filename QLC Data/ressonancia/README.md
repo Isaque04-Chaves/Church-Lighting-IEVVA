@@ -2,7 +2,7 @@
 
 Abra **Virtual Console → Ressonância** no QLC+ ou a aba **Ressonância** em `/operadores.html`. Os botões seguem a ordem de maior para menor agitação. A porcentagem no botão descreve o caráter da composição. A barra **Velocidade** controla a cadência em todos os estados e em 0% pausa os ciclos.
 
-Na web, o botão escolhido recebe destaque e a barra superior informa a transição e mostra **Parar**. No QLC+, o indicador ao lado de cada botão mostra 0 (inativo), 1 (em transição) ou 2 (ativo). Mantenha `ressonancia/texturas/` junto ao QXW para exibir as texturas no desktop. Para a web, execute [o instalador do painel](../controle-web/CONFIGURACAO.md), que usa as mesmas artes.
+Na web, o botão escolhido recebe destaque e a barra superior informa a transição e mostra **Parar**. No QLC+, o indicador ao lado de cada botão mostra 0 (inativo), 1 (em transição) ou 2 (ativo). Mantenha `ressonancia/texturas/` junto ao QXW para exibir as texturas no desktop. Para a web, execute [o instalador do painel](../controle-web/CONFIGURACAO.md), que usa as mesmas artes embutidas no CSS. Ao editar os SVGs, rode `python "QLC Data/controle-web/incorporar-texturas.py"` para atualizar a versão web.
 
 ## Oito coreografias
 

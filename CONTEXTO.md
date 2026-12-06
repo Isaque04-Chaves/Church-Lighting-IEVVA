@@ -745,3 +745,8 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 ### Cópia de teste do QLC+
 
 - Os testes de mesa agora usam a cópia gerada por `wiki/preparar-teste-loopback.py --somente-interno`. Esse modo separa o QXW, os oito perfis e as texturas de operação, mantendo apenas o Loopback interno.
+
+### Texturas da Ressonância na interface web
+
+- Copiar os arquivos web diretamente deixava os cartões com fundo padrão, porque o instalador anterior embutia as texturas apenas na pasta de destino. O CSS versionado agora inclui os oito SVGs, e atualizar o painel por cópia ou instalador entrega o mesmo resultado. O HTML aponta para a nova versão do CSS.
+- Para atualizar as artes após editar os SVGs, execute `controle-web/incorporar-texturas.py`. A opção `--verificar` compara o CSS com as fontes.
