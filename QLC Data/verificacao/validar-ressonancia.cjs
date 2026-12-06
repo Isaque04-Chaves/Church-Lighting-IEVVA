@@ -64,10 +64,17 @@ const dimmers = [...Array.from({length: 16}, (_, i) => i * 10 + 1), 206,226,246,
 const stock = [281, 282, 343, 344, 214, 234, 254, 274];
 const stateIs = code => async () => (await snapshot()).get(2610)?.value === code;
 
+const moveColors = [
+  [20, 0, 0, 20], [0, 55, 55, 0], [110, 0, 0, 110], [0, 0, 0, 0],
+  [55, 0, 0, 55], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]
+];
+
 function validateLight(frame, mode) {
-  for (const address of moveAddresses) {
+  for (const [index, address] of moveAddresses.entries()) {
     assert.equal(frame[address + 6], 0, 'Shutter contínuo');
-    assert.equal(frame[address + 7], 0, 'Roda de cor dos MOVEs em branco');
+    const color = frame[address + 7];
+    if (mode >= 0) assert.equal(color, moveColors[mode][index], 'Paleta do MOVE no estado ativo');
+    else assert([0, 20, 55, 110].includes(color), 'A roda usa somente posições conhecidas');
     assert([0, 128].includes(frame[address + 9]), 'Prisma é um canal discreto');
     if (frame[address + 9]) assert.equal(frame[address + 10], 127, 'Foco do prisma');
   }

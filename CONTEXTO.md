@@ -750,3 +750,7 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - Copiar os arquivos web diretamente deixava os cartões com fundo padrão, porque o instalador anterior embutia as texturas apenas na pasta de destino. O CSS versionado agora inclui os oito SVGs, e atualizar o painel por cópia ou instalador entrega o mesmo resultado. O HTML aponta para a nova versão do CSS.
 - Para atualizar as artes após editar os SVGs, execute `controle-web/incorporar-texturas.py`. A opção `--verificar` compara o CSS com as fontes.
+
+### Cor nos MOVEs em quatro ressonâncias
+
+- Supernova usa vermelho (CH8=20) em 1 e 4, Voltage usa azul (55) em 2 e 3, Prisma usa âmbar (110) em 1 e 4 e Tidal usa azul (55) em 1 e 4. O outro par fica branco (0). Os outros quatro estados permanecem brancos. A cor fica fixa durante cada coreografia e o motor fecha os feixes antes de mudar a roda entre estados.

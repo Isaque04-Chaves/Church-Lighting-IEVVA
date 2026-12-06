@@ -23899,14 +23899,16 @@
    <Command>var%20resonanceSides%20%3D%205%3B</Command>
    <Command>var%20resonanceCross%20%3D%204%3B</Command>
    <Command>var%20resonanceWhite%20%3D%20%5B255%2C%20255%2C%20255%5D%3B</Command>
+   <Command>%2F%2F%20Posi%C3%A7%C3%B5es%20da%20roda%20%28CH8%29%20confirmadas%20no%20equipamento.</Command>
+   <Command>var%20resonanceMoveColors%20%3D%20%7Bwhite%3A0%2C%20red%3A20%2C%20blue%3A55%2C%20amber%3A110%7D%3B</Command>
    <Command></Command>
    <Command>%2F%2F%20Per%C3%ADodos%20no%20rel%C3%B3gio%20do%20motor.%20As%20amplitudes%20s%C3%A3o%20fra%C3%A7%C3%B5es%20da%20escala%20nominal%20de%20cada%20eixo.</Command>
    <Command>var%20resonanceStates%20%3D%20%5B</Command>
-   <Command>%20%20%20%20%7Blight%3Asupernova%2C%20period%3A13%2C%20wave%3A8%2C%20pan%3A0.10%2C%20tilt%3A0.10%2C%20anchor%3AresonanceAltar%2C%20alternate%3AresonanceSides%2C%20route%3A36%2C%20prism%3A%27outer%27%7D%2C</Command>
-   <Command>%20%20%20%20%7Blight%3Avoltage%2C%20%20%20period%3A12%2C%20wave%3A8%2C%20pan%3A0.09%2C%20tilt%3A0.08%2C%20anchor%3AresonanceAltar%2C%20alternate%3AresonanceCross%2C%20route%3A34%2C%20prism%3A%27inner%27%7D%2C</Command>
-   <Command>%20%20%20%20%7Blight%3Aprisma%2C%20%20%20%20period%3A14%2C%20wave%3A9%2C%20pan%3A0.075%2Ctilt%3A0.065%2Canchor%3AresonanceAltar%2C%20alternate%3AresonanceSides%2C%20route%3A34%2C%20prism%3A%27all%27%7D%2C</Command>
+   <Command>%20%20%20%20%7Blight%3Asupernova%2C%20period%3A13%2C%20wave%3A8%2C%20pan%3A0.10%2C%20tilt%3A0.10%2C%20anchor%3AresonanceAltar%2C%20alternate%3AresonanceSides%2C%20route%3A36%2C%20prism%3A%27outer%27%2C%20outerColor%3AresonanceMoveColors.red%7D%2C</Command>
+   <Command>%20%20%20%20%7Blight%3Avoltage%2C%20%20%20period%3A12%2C%20wave%3A8%2C%20pan%3A0.09%2C%20tilt%3A0.08%2C%20anchor%3AresonanceAltar%2C%20alternate%3AresonanceCross%2C%20route%3A34%2C%20prism%3A%27inner%27%2C%20innerColor%3AresonanceMoveColors.blue%7D%2C</Command>
+   <Command>%20%20%20%20%7Blight%3Aprisma%2C%20%20%20%20period%3A14%2C%20wave%3A9%2C%20pan%3A0.075%2Ctilt%3A0.065%2Canchor%3AresonanceAltar%2C%20alternate%3AresonanceSides%2C%20route%3A34%2C%20prism%3A%27all%27%2C%20outerColor%3AresonanceMoveColors.amber%7D%2C</Command>
    <Command>%20%20%20%20%7Blight%3Avortex%2C%20%20%20%20period%3A15%2C%20wave%3A10%2Cpan%3A0.06%2C%20tilt%3A0.06%2C%20anchor%3AresonanceAltar%2C%20prism%3A%27outer%27%7D%2C</Command>
-   <Command>%20%20%20%20%7Blight%3Atidal%2C%20%20%20%20%20period%3A15%2C%20wave%3A11%2Cpan%3A0.045%2Ctilt%3A0.035%2Canchor%3AresonanceAltar%7D%2C</Command>
+   <Command>%20%20%20%20%7Blight%3Atidal%2C%20%20%20%20%20period%3A15%2C%20wave%3A11%2Cpan%3A0.045%2Ctilt%3A0.035%2Canchor%3AresonanceAltar%2C%20outerColor%3AresonanceMoveColors.blue%7D%2C</Command>
    <Command>%20%20%20%20%7Blight%3Aaurora%2C%20%20%20%20period%3A16%2C%20wave%3A10%2Cpan%3A0.034%2Ctilt%3A0.030%2Canchor%3AresonanceAltar%7D%2C</Command>
    <Command>%20%20%20%20%7Blight%3Anebula%2C%20%20%20%20period%3A15%2C%20wave%3A9%2C%20pan%3A0.021%2Ctilt%3A0.018%2Canchor%3AresonanceAltar%2C%20strobeBed%3A%5B14%2C10%2C128%5D%7D%2C</Command>
    <Command>%20%20%20%20%7Blight%3Aglory%2C%20%20%20%20%20period%3A17%2C%20wave%3A9%2C%20pan%3A0.013%2Ctilt%3A0%2C%20%20%20%20anchor%3AresonanceRoof%2C%20strobeBed%3A%5B7%2C6%2C100%5D%7D</Command>
@@ -24046,7 +24048,8 @@
    <Command>%20%20%20%20var%20prism%20%3D%20preset.prism%20%3D%3D%3D%20%27all%27%20%7C%7C%20%28outer%20%3F%20preset.prism%20%3D%3D%3D%20%27outer%27%20%3A%20preset.prism%20%3D%3D%3D%20%27inner%27%29%3B</Command>
    <Command>%20%20%20%20resonanceOptics%28row%2C%200%2C%20resonancePack%28aim.pan%2C%20aim.tilt%29%29%3B</Command>
    <Command>%20%20%20%20row%5B5%5D%20%3D%20dimmer%3B</Command>
-   <Command>%20%20%20%20resonanceOptics%28row%2C%206%2C%20%5B0%2C%200%2C%200%2C%20prism%20%3F%20128%20%3A%200%2C%20prism%20%3F%20127%20%3A%200%2C%2064%2C%200%5D%29%3B</Command>
+   <Command>%20%20%20%20var%20color%20%3D%20%28outer%20%3F%20preset.outerColor%20%3A%20preset.innerColor%29%20%7C%7C%20resonanceMoveColors.white%3B</Command>
+   <Command>%20%20%20%20resonanceOptics%28row%2C%206%2C%20%5B0%2C%20color%2C%200%2C%20prism%20%3F%20128%20%3A%200%2C%20prism%20%3F%20127%20%3A%200%2C%2064%2C%200%5D%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%29%20%7B</Command>

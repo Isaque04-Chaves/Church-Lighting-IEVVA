@@ -5,14 +5,16 @@ var resonanceRoof = 6;
 var resonanceSides = 5;
 var resonanceCross = 4;
 var resonanceWhite = [255, 255, 255];
+// Posições da roda (CH8) confirmadas no equipamento.
+var resonanceMoveColors = {white:0, red:20, blue:55, amber:110};
 
 // Períodos no relógio do motor. As amplitudes são frações da escala nominal de cada eixo.
 var resonanceStates = [
-    {light:supernova, period:13, wave:8, pan:0.10, tilt:0.10, anchor:resonanceAltar, alternate:resonanceSides, route:36, prism:'outer'},
-    {light:voltage,   period:12, wave:8, pan:0.09, tilt:0.08, anchor:resonanceAltar, alternate:resonanceCross, route:34, prism:'inner'},
-    {light:prisma,    period:14, wave:9, pan:0.075,tilt:0.065,anchor:resonanceAltar, alternate:resonanceSides, route:34, prism:'all'},
+    {light:supernova, period:13, wave:8, pan:0.10, tilt:0.10, anchor:resonanceAltar, alternate:resonanceSides, route:36, prism:'outer', outerColor:resonanceMoveColors.red},
+    {light:voltage,   period:12, wave:8, pan:0.09, tilt:0.08, anchor:resonanceAltar, alternate:resonanceCross, route:34, prism:'inner', innerColor:resonanceMoveColors.blue},
+    {light:prisma,    period:14, wave:9, pan:0.075,tilt:0.065,anchor:resonanceAltar, alternate:resonanceSides, route:34, prism:'all', outerColor:resonanceMoveColors.amber},
     {light:vortex,    period:15, wave:10,pan:0.06, tilt:0.06, anchor:resonanceAltar, prism:'outer'},
-    {light:tidal,     period:15, wave:11,pan:0.045,tilt:0.035,anchor:resonanceAltar},
+    {light:tidal,     period:15, wave:11,pan:0.045,tilt:0.035,anchor:resonanceAltar, outerColor:resonanceMoveColors.blue},
     {light:aurora,    period:16, wave:10,pan:0.034,tilt:0.030,anchor:resonanceAltar},
     {light:nebula,    period:15, wave:9, pan:0.021,tilt:0.018,anchor:resonanceAltar, strobeBed:[14,10,128]},
     {light:glory,     period:17, wave:9, pan:0.013,tilt:0,    anchor:resonanceRoof, strobeBed:[7,6,100]}
@@ -152,7 +154,8 @@ function resonanceRenderMove(row, state, time, index, position) {
     var prism = preset.prism === 'all' || (outer ? preset.prism === 'outer' : preset.prism === 'inner');
     resonanceOptics(row, 0, resonancePack(aim.pan, aim.tilt));
     row[5] = dimmer;
-    resonanceOptics(row, 6, [0, 0, 0, prism ? 128 : 0, prism ? 127 : 0, 64, 0]);
+    var color = (outer ? preset.outerColor : preset.innerColor) || resonanceMoveColors.white;
+    resonanceOptics(row, 6, [0, color, 0, prism ? 128 : 0, prism ? 127 : 0, 64, 0]);
 }
 
 function resonanceRender(state, time, rows, position) {
