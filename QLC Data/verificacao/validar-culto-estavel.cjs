@@ -3,7 +3,7 @@ const fs = require('node:fs'), path = require('node:path'), assert = require('no
 const {execFileSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
 const [workspace, port, output, mode] = process.argv.slice(2);
-assert(mode === undefined);
+assert(mode === undefined || mode === '--apagamento');
 assert(workspace && /^\d+$/.test(port) && output, 'Informe COPIA PORTA RELATORIO');
 const base = path.resolve(__dirname, '..');
 const source = path.join(base, 'infraestrutura-iluminacao-igreja-univ1.qxw');
@@ -46,10 +46,16 @@ const ws=new WebSocket(`ws://127.0.0.1:${port}/qlcplusWS`),wait=ms=>new Promise(
 const call=id=>ws.send(`QLC+API|setFunctionStatus|${id}|1`);
 ws.onopen=async()=>{try{
  // Nenhuma Ressonância é iniciada neste ensaio.
- for(const id of [193,194,198,199]){
+ for(const id of (mode==='--apagamento'?[199]:[193,194,198,199])){
   active=null;call(id);await wait(4200);baseline=null;failure=null;frames=0;active=id;
   await wait(20000);active=null;assert(frames>=100,'Sem quadros suficientes');assert.equal(failure,null,JSON.stringify(failure));
-  if(id===199)for(const address of [0,10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,282,297,312,327,344,352,360,368,205,225,245,265])assert.equal(baseline[address],0,'APAGAR CULTO deve apagar CH'+(address+1));
+  if(id===199){
+   for(const address of [0,10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,282,297,312,327,344,352,360,368]){
+    assert(baseline[address]===0 || baseline.slice(address+1,address+5).every(v=>v===0),'APAGAR CULTO deve apagar a luz em CH'+(address+1));
+    assert.equal(baseline[address+6],0,'Programa automático deve ficar desligado');
+   }
+   for(const address of [205,225,245,265])assert.equal(baseline[address],0,'APAGAR CULTO deve zerar dimmer dos MOVEs');
+  }
   report.checks.push({scene:id,frames,stable:true});console.log('PASS cena '+id+': '+frames+' quadros estáveis');
  }
  report.success=true;

@@ -1,0 +1,23 @@
+{
+  "physicalOutput": false,
+  "measurement": "quadros ArtDMX completos em 127.0.0.2:6454",
+  "checks": [
+    {
+      "scene": 193,
+      "frames": 1000,
+      "stable": true
+    },
+    {
+      "scene": 194,
+      "frames": 1000,
+      "stable": true
+    },
+    {
+      "scene": 198,
+      "frames": 1000,
+      "stable": true
+    }
+  ],
+  "success": false,
+  "error": "AssertionError [ERR_ASSERTION]: APAGAR CULTO deve apagar CH1\n\n173 !== 0\n\n    at ws.onopen (/workspace/Ilumina-o-Igreja---IEVVA/QLC Data/verificacao/validar-culto-estavel.cjs:52:146)"
+}

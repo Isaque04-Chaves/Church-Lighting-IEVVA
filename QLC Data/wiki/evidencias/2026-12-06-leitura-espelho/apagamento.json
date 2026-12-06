@@ -1,0 +1,12 @@
+{
+  "physicalOutput": false,
+  "measurement": "quadros ArtDMX completos em 127.0.0.2:6454",
+  "checks": [
+    {
+      "scene": 199,
+      "frames": 1000,
+      "stable": true
+    }
+  ],
+  "success": true
+}
