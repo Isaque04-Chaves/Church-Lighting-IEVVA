@@ -197,3 +197,9 @@ Validadores anteriores de Pan absoluto são históricos para a posição dos pad
 - Evidências em `../wiki/evidencias/2026-11-10-edicao-ordem-estado/`. Ensaios Linux/Qt6/software, sem saída física; não são validação Windows/SL1000 ou ensaio físico.
 
 Abra a Virtual Console em modo de operação antes dos testes de motor. `validar-ordem-moves.cjs` lê os monitores de estado via /vc.json, sem consultar canais DMX pela API. A telemetria final usa alvos registrados no roteador, sem leituras físicas adicionais nem consultas periódicas do navegador. Ensaios iniciais encontraram travamentos nativos; não foi estabelecida uma causa única nem comprovada a falha no Windows.
+
+### Leitura estável do espelho de iluminação
+
+`node validar-leitura-espelho.cjs` simula o zero transitório durante a recomposição HTP, a leitura inconsistente, a mudança real, o cancelamento de zeros transitórios e o apagamento confirmado no tick seguinte. A confirmação de zero acrescenta até40ms à borda de apagamento de dimmer/RGBW; estrobo/modos discretos e BLACKOUT não são filtrados.
+
+Com uma cópia Art-Net local preparada pelo script acima, execute `node validar-culto-estavel.cjs COPIA PORTA RELATORIO.json`. O teste observa os quadros ArtDMX completos de quatro cenas (incluindo APAGAR CULTO) por20s cada, sem iniciar Ressonância, e rejeita qualquer oscilação nos canais de PARs, COBs e estrobos após a entrada da cena. Ele não usa somente a API de monitoramento, que também pode observar valores transitórios. Não equivale a teste nos aparelhos ou na SL1000.

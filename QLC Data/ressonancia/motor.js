@@ -4,17 +4,58 @@ function resonanceBlankFrame() {
         return Array.apply(null, Array(fixture[2])).map(function() { return 0; });
     });
 }
-function resonanceReadBase() {
-    return resonanceFixtures.map(function(fixture, index) {
+// O QLC+ 5.2.2 zera os canais HTP antes de misturar os faders no thread do
+// universo. getChannelValue pode observar esse intervalo, mesmo com uma cena
+// estável. Confere quadros completos consecutivos, sem média nem fade adicional.
+function resonanceReadMirror() {
+    return resonanceFixtures.map(function(fixture) {
         var values = [];
         for (var channel = 0; channel < fixture[2]; channel++) {
             values.push(Engine.getChannelValue(4, fixture[1] + channel));
         }
-        if (resonanceIsStrobe(index) && values[4] > 0) {
-            resonanceOptics(values, 1, [255, 255, 255]);
-        }
         return values;
     });
+}
+var resonanceStableBase = null;
+var resonanceZeroPending = {};
+function resonanceReadBase() {
+    var encoded = JSON.stringify(resonanceReadMirror());
+    var accepted = null;
+    for (var attempt = 0; attempt < 3; attempt++) {
+        var next = resonanceReadMirror();
+        var nextEncoded = JSON.stringify(next);
+        if (encoded === nextEncoded) {
+            accepted = next;
+            break;
+        }
+        encoded = nextEncoded;
+    }
+    if (accepted) {
+        // Dois snapshots podem coincidir no intervalo HTP zerado. Confirma as
+        // quedas para zero também no tick seguinte (40 ms); demais valores passam
+        // imediatamente. Estrobo/modos discretos e PAN/TILT não são filtrados.
+        for (var fixtureIndex = 0; fixtureIndex < accepted.length; fixtureIndex++) {
+            var channels = fixtureIndex < 24 ? [0, 1, 2, 3, 4] : [5];
+            for (var c = 0; c < channels.length; c++) {
+                var channelIndex = channels[c], key = fixtureIndex + ':' + channelIndex;
+                var previous = resonanceStableBase && resonanceStableBase[fixtureIndex][channelIndex];
+                if (accepted[fixtureIndex][channelIndex] === 0 && previous > 0) {
+                    if (!resonanceZeroPending[key]) {
+                        accepted[fixtureIndex][channelIndex] = previous;
+                        resonanceZeroPending[key] = true;
+                    } else resonanceZeroPending[key] = false;
+                } else resonanceZeroPending[key] = false;
+            }
+        }
+        resonanceStableBase = accepted;
+    } else resonanceZeroPending = {};
+    var frame = resonanceCopy(resonanceStableBase || resonanceBlankFrame());
+    for (var index = 0; index < frame.length; index++) {
+        if (resonanceIsStrobe(index) && frame[index][4] > 0) {
+            resonanceOptics(frame[index], 1, [255, 255, 255]);
+        }
+    }
+    return frame;
 }
 function resonanceIsStrobe(index) {
     return index >= 20 && index < 24;
