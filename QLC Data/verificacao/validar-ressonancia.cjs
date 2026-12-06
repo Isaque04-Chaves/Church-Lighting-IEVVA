@@ -258,6 +258,23 @@ socket.onopen = async () => {
       const frame = await channels();
       return strobeAddresses.every(address => frame[address + 4] === 255 && fullWhitePanel(frame, address));
     }, 'Botão branco deixa os quatro canais em 255');
+    socket.send('VC_PAGE|3');
+    call(632); // Borda 5 permanece configurada na base manual.
+    await until(async () => (await channels())[9] === 225, 'Borda ativada na saída manual');
+    socket.send('2608|255');
+    await choose(0);
+    await verifyActive(0);
+    call(193); // Louvor devolve o controle e preserva a borda selecionada.
+    const handoffEnd = Date.now() + 3300;
+    while (Date.now() < handoffEnd) {
+      const frame = await channels();
+      assert(dimmers.slice(0, 16).every(address => frame[address] > 0),
+        'A restauração da borda não deve apagar os PARs na entrada de Louvor');
+      await wait(50);
+    }
+    await until(stateIs(0), 'Louvor encerra a Ressonância');
+    assert.equal((await channels())[9], 225, 'Louvor restaura a borda selecionada');
+
     console.log('PASS: interrupções, persistência, pausa, GERAL, Parar, Blackout, manual e branco dos estrobos.');
   } catch (error) {
     console.error(error);

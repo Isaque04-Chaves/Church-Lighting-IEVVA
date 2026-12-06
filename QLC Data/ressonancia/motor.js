@@ -110,8 +110,10 @@ function resonanceMorph(from, to, fraction, continuousMoves, protectMoves) {
                     resonanceMix(source[0] * 256 + source[1], target[0] * 256 + target[1], amount),
                     resonanceMix(source[2] * 256 + source[3], target[2] * 256 + target[3], amount)));
             }
-        } else if (source.slice(5).some(function(value, i) { return value !== target[i + 5]; })) {
-            // Canais de modo, borda e estrobo mudam somente com o dimmer baixo.
+        } else if (source.slice(5, index < 16 ? 8 : source.length).some(function(value, i) {
+            return value !== target[i + 5];
+        })) {
+            // Mudanças de estrobo/programa fecham o dimmer. A borda dos PARs tem controle separado.
             mixed[0] = fraction < 0.25 ? resonanceMix(source[0], 0, resonanceSmooth(fraction / 0.25)) :
                 fraction < 0.52 ? 0 : resonanceMix(0, target[0], resonanceSmooth((fraction - 0.52) / 0.48));
         }

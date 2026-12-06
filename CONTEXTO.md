@@ -754,3 +754,7 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 ### Cor nos MOVEs em quatro ressonâncias
 
 - Supernova usa vermelho (CH8=20) em 1 e 4, Voltage usa azul (55) em 2 e 3, Prisma usa âmbar (110) em 1 e 4 e Tidal usa azul (55) em 1 e 4. O outro par fica branco (0). Os outros quatro estados permanecem brancos. A cor fica fixa durante cada coreografia e o motor fecha os feixes antes de mudar a roda entre estados.
+
+### Transição da Ressonância para Culto com borda ativa
+
+- No ensaio sem saída física, reproduzido apagamento momentâneo dos PARs ao chamar Louvor com Borda 5 ativa na base manual. COBs e estrobos continuaram acesos. O corte vinha da rampa protetora aplicada à troca dos canais de borda, que têm controles separados. CH9/10 continuam discretos e voltam à configuração de Culto sem zerar o dimmer principal. Mudanças de estrobo/programa e as trocas de posição/óptica dos MOVEs mantêm o tratamento específico.
