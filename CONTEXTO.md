@@ -758,3 +758,8 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 ### Transição da Ressonância para Culto com borda ativa
 
 - No ensaio sem saída física, reproduzido apagamento momentâneo dos PARs ao chamar Louvor com Borda 5 ativa na base manual. COBs e estrobos continuaram acesos. O corte vinha da rampa protetora aplicada à troca dos canais de borda, que têm controles separados. CH9/10 continuam discretos e voltam à configuração de Culto sem zerar o dimmer principal. Mudanças de estrobo/programa e as trocas de posição/óptica dos MOVEs mantêm o tratamento específico.
+
+### Pisca persistente ao retornar ao Culto
+
+- Reproduzido com PISCA LENTO geral ativo antes da Supernova/Voltage. O motor encerrava o sequenciador do ritmo, mas seu supervisor continuava ativo e reiniciava a função. A Ressonância encobria a oscilação do espelho, que reaparecia ao chamar Culto. O gerador do motor agora inclui os supervisores dos ritmos e os encerra antes dos sequenciadores ao assumir as luzes.
+- Verificação adicional no QLC+ 5.2.2, cópia sem saída física: os 28 ritmos de PAR, COB, ESTROBOS e TODOS encerraram supervisor e sequenciador ao entrar em Ressonância. Movimento Aleatório dos MOVEs também cedeu o controle. Após retornar a Louvor, as 28 intensidades ficaram estáveis na janela de observação. Regressão reproduzível em `verificacao/validar-retorno-culto.cjs`; auditoria e guarda das 80 memórias aprovadas. Validação nos aparelhos físicos ainda pendente.

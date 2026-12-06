@@ -27,7 +27,11 @@ def context(workspace):
         ],
         **{f'resonance{axis}Snapshots': json.loads(re.search(
             rf'var calibrated{axis}Targets=(\[.*?\]);', code)[1]) for axis in ('Pan', 'Tilt')},
-        'resonanceEffectFunctions': sorted({890, *metadata['chasers'].values()}),
+        # Encerra supervisores antes dos sequenciadores para impedir que os reiniciem.
+        'resonanceEffectFunctions': [
+            *sorted({890, *metadata['effects'].values()}),
+            *sorted(set(metadata['chasers'].values())),
+        ],
     }
 
 
