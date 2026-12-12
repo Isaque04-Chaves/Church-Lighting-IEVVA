@@ -228,7 +228,11 @@ var resonanceComposed = resonanceBlankFrame();
 var resonanceMaster = 255;
 var resonanceFeedbackLast = [];
 var resonanceIndicator = 0, resonanceIndicatorValue = 0;
-var resonanceMode = -1, resonanceTime = 0, resonanceSpeed = 0;
+var resonanceMode = -1, resonanceTime = 0, resonanceMoveTime = 0;
+// Canal interno 178. Sem pedido na abertura, assume Normal.
+var speedLevels = [100, 0, 40, 70, 100, 130];
+var speedTarget = 1, resonanceSpeed = 1, speedFrom = 1, speedElapsed = 0.7;
+var speedFeedback = -1;
 var resonanceFade = null, resonanceService = null, resonanceBaseline = null;
 var resonanceLast = Date.now();
 var resonanceRequest = 0, resonanceOverride = Engine.getChannelValue(2, 182);
@@ -244,7 +248,20 @@ while (true) {
     var request = Engine.getChannelValue(2, 176);
     var override = Engine.getChannelValue(2, 182);
     var black = Engine.isFunctionRunning(967);
-    var speedTarget = Engine.getChannelValue(2, 178) / 255;
+    var requestedPercent = speedLevels[Engine.getChannelValue(2, 178)];
+    if (requestedPercent === undefined) requestedPercent = 100;
+    if (speedTarget !== requestedPercent / 100) {
+        speedFrom = resonanceSpeed;
+        speedTarget = requestedPercent / 100;
+        speedElapsed = 0;
+    }
+    // Confirma a seleção em todas as abas, inclusive após reconexão.
+    // Dois bytes por nível mantêm o monitor atualizado quando o QLC+ troca de aba.
+    var speedByte = Math.ceil(requestedPercent * 255 / 132) + Math.floor(now / 400) % 2;
+    if (speedFeedback !== speedByte) {
+        Engine.setFixture(46, 1, speedByte);
+        speedFeedback = speedByte;
+    }
     var bypass = override !== resonanceOverride;
     var progress = 0;
     resonanceOverride = override;
@@ -275,7 +292,7 @@ while (true) {
                 outgoing.outerAnchor === incoming.outerAnchor &&
                 outgoing.alternate === undefined && incoming.alternate === undefined && outgoing.prism === incoming.prism;
             resonanceMode = command - 1;
-            if (previousState < 0) resonanceTime = 0;
+            if (previousState < 0) resonanceTime = resonanceMoveTime = 0;
             resonancePositions = {};
             resonanceArmAt = now + 2300;
             resonanceService = null;
@@ -308,12 +325,17 @@ while (true) {
             resonanceService = null;
         }
     }
-    var speedGap = speedTarget - resonanceSpeed;
-    resonanceSpeed += Math.max(-dt * 2, Math.min(dt * 2, speedGap));
-    if (resonanceMode >= 0) resonanceTime += dt * resonanceSpeed * resonanceTempo;
+    speedElapsed = Math.min(0.7, speedElapsed + dt);
+    resonanceSpeed = speedElapsed >= 0.7 ? speedTarget :
+        speedFrom + (speedTarget - speedFrom) * resonanceSmooth(speedElapsed / 0.7);
+    if (resonanceMode >= 0) {
+        resonanceTime += dt * resonanceSpeed * resonanceTempo;
+        // Preserva a janela de viagem e troca de óptica dos MOVEs em Intensa.
+        resonanceMoveTime += dt * Math.min(1, resonanceSpeed) * resonanceTempo;
+    }
     var frame = resonanceService || base;
     if (resonanceMode >= 0) {
-        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition);
+        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime);
         for (var move = 24; move < 28; move++) {
             frame[move][4] = base[move][4];
             if (!frame[move].slice(0, 4).some(function(value) { return value !== 0; })) {

@@ -118,3 +118,40 @@ for(let code=0;code<=21;code++){
   }
 }
 console.error('PASS 22 códigos nas duas fases do indicador');
+
+// Reproduz o relógio do script embarcado a 25 Hz com os canais internos simulados.
+const levels = [100, 0, 40, 70, 100, 130];
+const commands = [0, 1, 2, 3, 4, 5, 1, 4];
+let tick = 0;
+const step = 40;
+const clock = vm.createContext({
+  Date: {now: () => tick * step},
+  Engine: {
+    getChannelValue(u,ch) {
+      if (u !== 2) return 0;
+      if (ch === 176) return 5;
+      if (ch === 178) return commands[Math.floor(tick / 50)];
+      return inputs[ch] || 0;
+    },
+    isFunctionRunning: () => false,
+    getFunctionAttribute: () => 255,
+    setFixture() {}, stopOnExit() {},
+    waitTime(ms) {
+      assert.equal(ms, step);
+      const percent = levels[commands[Math.floor(tick / 50)]];
+      const target = percent / 100;
+      if (tick % 50 >= 18) {
+        assert.equal(clock.resonanceSpeed, target);
+        assert.equal(Math.floor(clock.speedFeedback * 132 / 255), percent);
+        const delta = step / 1000 * clock.resonanceTempo;
+        assert(Math.abs(clock.resonanceTime - this.lastTime - delta * target) < 1e-9);
+        assert(Math.abs(clock.resonanceMoveTime - this.lastMove - delta * Math.min(1,target)) < 1e-9);
+      }
+      this.lastTime = clock.resonanceTime;
+      this.lastMove = clock.resonanceMoveTime;
+      return ++tick < commands.length * 50;
+    }
+  }
+});
+vm.runInContext(script,clock,{timeout:5000});
+console.error('PASS abertura Normal, cinco velocidades, pausa, retomada e limite mecânico');

@@ -211,14 +211,15 @@ function resonanceRenderMove(row, state, time, index, position) {
     resonanceOptics(row, 6, [0, color, gobo, prism ? 128 : 0, prism ? 127 : 0, gobo ? 0 : 64, 0]);
 }
 
-function resonanceRender(state, time, rows, position) {
+function resonanceRender(state, time, rows, position, moveTime) {
+    if (moveTime === undefined) moveTime = time;
     var preset = resonanceStates[state];
     var cycle = time / preset.period;
     var drift = resonanceBreath(time / 137);
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         if (i >= 24) {
-            resonanceRenderMove(row, state, time, i - 24, position);
+            resonanceRenderMove(row, state, moveTime, i - 24, position);
             continue;
         }
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.

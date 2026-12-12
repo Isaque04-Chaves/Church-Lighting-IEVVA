@@ -135,7 +135,7 @@ socket.onopen = async () => {
     socket.send('VC_PAGE|3');
     await wait(1100);
     const initial = await channels();
-    socket.send('2608|255');
+    call(979);
     socket.send('2609|255');
     await until(async () => {
       const widgets = await snapshot();
@@ -173,7 +173,13 @@ socket.onopen = async () => {
     call(functions[8]);
     await wait(650);
     assert(await stateIs(9)(), 'O botão ativo não interrompe nem reinicia');
-    socket.send('2608|0');
+    for (const [index, percent] of [0, 40, 70, 100, 130].entries()) {
+      call(976 + index);
+      await until(async () => (await snapshot()).get(2693)?.value === percent, 'Velocidade ' + percent);
+      await wait(800);
+      assert(await stateIs(9)(), 'Velocidade preserva Nebula');
+    }
+    call(976);
     await until(async () => (await snapshot()).get(2614)?.value === 255, 'Motor confirma ciclo em pausa');
     let previous = await channels();
     const paused = await until(async () => {
@@ -269,7 +275,7 @@ socket.onopen = async () => {
     call(632); // Borda 5 permanece configurada na base manual.
     await wait(250); // Se a borda já estava ativa, CH9 sozinho não confirma o consumo do comando manual.
     await until(async () => (await channels())[9] === 225, 'Borda ativada na saída manual');
-    socket.send('2608|255');
+    call(979);
     await choose(0);
     await verifyActive(0);
     call(193); // Louvor devolve o controle e preserva a borda selecionada.

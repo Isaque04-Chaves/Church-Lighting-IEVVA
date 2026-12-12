@@ -789,3 +789,9 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 - Os tempos mecânicos e as trajetórias dos feixes precisam de conferência física. O vídeo de prévia representa valores programados em escala relativa.
 - No QLC+ 5.2.2 isolado em Loopback, passaram as 90 trocas direcionais após corrigir o arredondamento do indicador. Os controles passaram em duas rodadas separadas. A primeira sequência completa havia detectado uma leitura de zero em PAR no retorno a Louvor com borda. Sem reprodução isolada, causa ainda indeterminada. O ensaio aguarda 250 ms após solicitar a borda para evitar sobreposição com a entrada de Supernova quando CH9 já estava ativo. O teste adicional confirmou 28 intensidades estáveis após a retomada de Culto.
 - Chromium em seis tamanhos validou as dez texturas e os nomes. Dois clientes simultâneos confirmaram troca interrompida, Pulse, Eden e Parar. Sem validação física.
+
+### Velocidades de Ressonância · 12/12/2026
+
+- Os botões 2680–2684 chamam as funções 976–980 no lugar do slider 2608. No banco interno 46, o canal de índice 2 recebe os pedidos 1–5. O valor inicial 0 seleciona Normal. O índice 1 confirma o percentual nos monitores 2690–2695 com dois bytes equivalentes por nível, para atualizar inclusive a aba recém-aberta.
+- Curva de 700 ms interrompível. Estático pausa os relógios da coreografia, preservando fades de entrada, saída e Parar. Em Intensa o relógio dos MOVEs é limitado a 100% para manter as janelas de viagem e óptica. Intensidade geral preservada.
+- Verificados em QLC+ 5.2.2 sem saída física os cinco cliques nativos, a troca de aba, a pausa, o retorno ao Culto e os controles. Chromium em seis tamanhos e dois clientes simultâneos. Simulação de relógios e 270 transições interrompidas aprovada. Resta ensaio físico. Instalar o QXW e a web atualizada juntos.

@@ -24105,14 +24105,15 @@
    <Command>%20%20%20%20resonanceOptics%28row%2C%206%2C%20%5B0%2C%20color%2C%20gobo%2C%20prism%20%3F%20128%20%3A%200%2C%20prism%20%3F%20127%20%3A%200%2C%20gobo%20%3F%200%20%3A%2064%2C%200%5D%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%29%20%7B</Command>
+   <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%2C%20moveTime%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28moveTime%20%3D%3D%3D%20undefined%29%20moveTime%20%3D%20time%3B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20cycle%20%3D%20time%20%2F%20preset.period%3B</Command>
    <Command>%20%20%20%20var%20drift%20%3D%20resonanceBreath%28time%20%2F%20137%29%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20rows.length%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20rows%5Bi%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3E%3D%2024%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceRenderMove%28row%2C%20state%2C%20time%2C%20i%20-%2024%2C%20position%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceRenderMove%28row%2C%20state%2C%20moveTime%2C%20i%20-%2024%2C%20position%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20continue%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Ordem%20l%C3%B3gica%20dos%20aparelhos%3B%20a%20dispers%C3%A3o%20espacial%20depende%20da%20ordem%20f%C3%ADsica.</Command>
@@ -24373,7 +24374,11 @@
    <Command>var%20resonanceMaster%20%3D%20255%3B</Command>
    <Command>var%20resonanceFeedbackLast%20%3D%20%5B%5D%3B</Command>
    <Command>var%20resonanceIndicator%20%3D%200%2C%20resonanceIndicatorValue%20%3D%200%3B</Command>
-   <Command>var%20resonanceMode%20%3D%20-1%2C%20resonanceTime%20%3D%200%2C%20resonanceSpeed%20%3D%200%3B</Command>
+   <Command>var%20resonanceMode%20%3D%20-1%2C%20resonanceTime%20%3D%200%2C%20resonanceMoveTime%20%3D%200%3B</Command>
+   <Command>%2F%2F%20Canal%20interno%20178.%20Sem%20pedido%20na%20abertura%2C%20assume%20Normal.</Command>
+   <Command>var%20speedLevels%20%3D%20%5B100%2C%200%2C%2040%2C%2070%2C%20100%2C%20130%5D%3B</Command>
+   <Command>var%20speedTarget%20%3D%201%2C%20resonanceSpeed%20%3D%201%2C%20speedFrom%20%3D%201%2C%20speedElapsed%20%3D%200.7%3B</Command>
+   <Command>var%20speedFeedback%20%3D%20-1%3B</Command>
    <Command>var%20resonanceFade%20%3D%20null%2C%20resonanceService%20%3D%20null%2C%20resonanceBaseline%20%3D%20null%3B</Command>
    <Command>var%20resonanceLast%20%3D%20Date.now%28%29%3B</Command>
    <Command>var%20resonanceRequest%20%3D%200%2C%20resonanceOverride%20%3D%20Engine.getChannelValue%282%2C%20182%29%3B</Command>
@@ -24389,7 +24394,20 @@
    <Command>%20%20%20%20var%20request%20%3D%20Engine.getChannelValue%282%2C%20176%29%3B</Command>
    <Command>%20%20%20%20var%20override%20%3D%20Engine.getChannelValue%282%2C%20182%29%3B</Command>
    <Command>%20%20%20%20var%20black%20%3D%20Engine.isFunctionRunning%28967%29%3B</Command>
-   <Command>%20%20%20%20var%20speedTarget%20%3D%20Engine.getChannelValue%282%2C%20178%29%20%2F%20255%3B</Command>
+   <Command>%20%20%20%20var%20requestedPercent%20%3D%20speedLevels%5BEngine.getChannelValue%282%2C%20178%29%5D%3B</Command>
+   <Command>%20%20%20%20if%20%28requestedPercent%20%3D%3D%3D%20undefined%29%20requestedPercent%20%3D%20100%3B</Command>
+   <Command>%20%20%20%20if%20%28speedTarget%20%21%3D%3D%20requestedPercent%20%2F%20100%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20speedFrom%20%3D%20resonanceSpeed%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20speedTarget%20%3D%20requestedPercent%20%2F%20100%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20speedElapsed%20%3D%200%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%2F%2F%20Confirma%20a%20sele%C3%A7%C3%A3o%20em%20todas%20as%20abas%2C%20inclusive%20ap%C3%B3s%20reconex%C3%A3o.</Command>
+   <Command>%20%20%20%20%2F%2F%20Dois%20bytes%20por%20n%C3%ADvel%20mant%C3%AAm%20o%20monitor%20atualizado%20quando%20o%20QLC%2B%20troca%20de%20aba.</Command>
+   <Command>%20%20%20%20var%20speedByte%20%3D%20Math.ceil%28requestedPercent%20%2A%20255%20%2F%20132%29%20%2B%20Math.floor%28now%20%2F%20400%29%20%25%202%3B</Command>
+   <Command>%20%20%20%20if%20%28speedFeedback%20%21%3D%3D%20speedByte%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20Engine.setFixture%2846%2C%201%2C%20speedByte%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20speedFeedback%20%3D%20speedByte%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20bypass%20%3D%20override%20%21%3D%3D%20resonanceOverride%3B</Command>
    <Command>%20%20%20%20var%20progress%20%3D%200%3B</Command>
    <Command>%20%20%20%20resonanceOverride%20%3D%20override%3B</Command>
@@ -24420,7 +24438,7 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20outgoing.outerAnchor%20%3D%3D%3D%20incoming.outerAnchor%20%26%26</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20outgoing.alternate%20%3D%3D%3D%20undefined%20%26%26%20incoming.alternate%20%3D%3D%3D%20undefined%20%26%26%20outgoing.prism%20%3D%3D%3D%20incoming.prism%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceMode%20%3D%20command%20-%201%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28previousState%20%3C%200%29%20resonanceTime%20%3D%200%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28previousState%20%3C%200%29%20resonanceTime%20%3D%20resonanceMoveTime%20%3D%200%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonancePositions%20%3D%20%7B%7D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceArmAt%20%3D%20now%20%2B%202300%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceService%20%3D%20null%3B</Command>
@@ -24453,12 +24471,17 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceService%20%3D%20null%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20var%20speedGap%20%3D%20speedTarget%20-%20resonanceSpeed%3B</Command>
-   <Command>%20%20%20%20resonanceSpeed%20%2B%3D%20Math.max%28-dt%20%2A%202%2C%20Math.min%28dt%20%2A%202%2C%20speedGap%29%29%3B</Command>
-   <Command>%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20resonanceTime%20%2B%3D%20dt%20%2A%20resonanceSpeed%20%2A%20resonanceTempo%3B</Command>
+   <Command>%20%20%20%20speedElapsed%20%3D%20Math.min%280.7%2C%20speedElapsed%20%2B%20dt%29%3B</Command>
+   <Command>%20%20%20%20resonanceSpeed%20%3D%20speedElapsed%20%3E%3D%200.7%20%3F%20speedTarget%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20speedFrom%20%2B%20%28speedTarget%20-%20speedFrom%29%20%2A%20resonanceSmooth%28speedElapsed%20%2F%200.7%29%3B</Command>
+   <Command>%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20resonanceTime%20%2B%3D%20dt%20%2A%20resonanceSpeed%20%2A%20resonanceTempo%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Preserva%20a%20janela%20de%20viagem%20e%20troca%20de%20%C3%B3ptica%20dos%20MOVEs%20em%20Intensa.</Command>
+   <Command>%20%20%20%20%20%20%20%20resonanceMoveTime%20%2B%3D%20dt%20%2A%20Math.min%281%2C%20resonanceSpeed%29%20%2A%20resonanceTempo%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20frame%20%3D%20resonanceService%20%7C%7C%20base%3B</Command>
    <Command>%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20frame%20%3D%20resonanceRender%28resonanceMode%2C%20resonanceTime%2C%20resonanceBlankFrame%28%29%2C%20resonancePosition%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20frame%20%3D%20resonanceRender%28resonanceMode%2C%20resonanceTime%2C%20resonanceBlankFrame%28%29%2C%20resonancePosition%2C%20resonanceMoveTime%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20move%20%3D%2024%3B%20move%20%3C%2028%3B%20move%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20frame%5Bmove%5D%5B4%5D%20%3D%20base%5Bmove%5D%5B4%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28%21frame%5Bmove%5D.slice%280%2C%204%29.some%28function%28value%29%20%7B%20return%20value%20%21%3D%3D%200%3B%20%7D%29%29%20%7B</Command>
@@ -24572,6 +24595,41 @@
    <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
    <Command>Engine.setFixture%2846%2C0%2C8%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
+  </Function>
+  <Function ID="976" Name="Velocidade Estático 0%" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
+   <Command>Engine.setFixture%2846%2C2%2C1%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="977" Name="Velocidade Suave 40%" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
+   <Command>Engine.setFixture%2846%2C2%2C2%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="978" Name="Velocidade Moderada 70%" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
+   <Command>Engine.setFixture%2846%2C2%2C3%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="979" Name="Velocidade Normal 100%" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
+   <Command>Engine.setFixture%2846%2C2%2C4%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="980" Name="Velocidade Intensa 130%" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
+   <Command>Engine.setFixture%2846%2C2%2C5%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
   </Function>
  </Engine>
  <VirtualConsole>
@@ -25218,6 +25276,17 @@
     <Level LowLimit="0" HighLimit="255" Value="0"/>
     <Input ID="0" Universe="2" Channel="181"/>
    </Slider>
+   <Slider Caption="INTERNO / VELOCIDADE" ID="2690" WidgetStyle="Slider" InvertedAppearance="false">
+    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="132" Value="100"/>
+    <Input ID="0" Universe="2" Channel="177"/>
+   </Slider>
   </Frame>
   <Frame Caption="PAR LED" ID="44">
    <Appearance>
@@ -25781,6 +25850,17 @@
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="0"/>
     <Input ID="0" Universe="2" Channel="181"/>
+   </Slider>
+   <Slider Caption="INTERNO / VELOCIDADE" ID="2691" WidgetStyle="Slider" InvertedAppearance="false">
+    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="132" Value="100"/>
+    <Input ID="0" Universe="2" Channel="177"/>
    </Slider>
   </Frame>
   <Frame Caption="OUTRAS LUZES" ID="210">
@@ -26657,6 +26737,17 @@
     <Level LowLimit="0" HighLimit="255" Value="0"/>
     <Input ID="0" Universe="2" Channel="181"/>
    </Slider>
+   <Slider Caption="INTERNO / VELOCIDADE" ID="2692" WidgetStyle="Slider" InvertedAppearance="false">
+    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="132" Value="100"/>
+    <Input ID="0" Universe="2" Channel="177"/>
+   </Slider>
   </Frame>
   <Frame Caption="RESSONÂNCIA" ID="2600">
    <Appearance>
@@ -26686,20 +26777,20 @@
      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Label Caption="ESTADO DA RESSONÂNCIA" ID="2612">
-    <WindowState Visible="True" X="16" Y="634" Width="960" Height="40"/>
+   <Label Caption="VELOCIDADE" ID="2612">
+    <WindowState Visible="True" X="16" Y="628" Width="1232" Height="38"/>
     <Appearance>
      <ForegroundColor>4289520090</ForegroundColor>
      <BackgroundColor>4279641144</BackgroundColor>
      <Font>Segoe UI,18,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Label Caption="Nos indicadores: 1 = transição · 2 = ativo" ID="2613">
-    <WindowState Visible="True" X="16" Y="796" Width="960" Height="38"/>
+   <Label Caption="1 = transição · 2 = ativo" ID="2613">
+    <WindowState Visible="True" X="16" Y="752" Width="340" Height="79"/>
     <Appearance>
      <ForegroundColor>4289520090</ForegroundColor>
      <BackgroundColor>4279641144</BackgroundColor>
-     <Font>Segoe UI,18,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
    <Button Caption="SUPERNOVA" ID="2660">
@@ -26944,20 +27035,58 @@
     <Level LowLimit="0" HighLimit="255" Value="255"/>
     <Adjust Attribute="4" Function="969"/>
    </Slider>
-   <Slider Caption="VELOCIDADE" ID="2608" WidgetStyle="Slider" InvertedAppearance="false">
-    <WindowState Visible="True" X="990" Y="637" Width="262" Height="194"/>
+   <Button Caption="ESTÁTICO  0%" ID="2680">
+    <WindowState Visible="True" X="16" Y="674" Width="240" Height="70"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279905347</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     <BackgroundColor>4281746262</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
-    <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="255">
-     <Channel Fixture="46">2</Channel>
-    </Level>
-   </Slider>
-   <Slider Caption="ESTADO" ID="2610" WidgetStyle="Slider" InvertedAppearance="false">
-    <WindowState Visible="True" X="16" Y="681" Width="440" Height="109"/>
+    <Function ID="976"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="SUAVE  40%" ID="2681">
+    <WindowState Visible="True" X="264" Y="674" Width="240" Height="70"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4280569952</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="977"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="MODERADA  70%" ID="2682">
+    <WindowState Visible="True" X="512" Y="674" Width="240" Height="70"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4280309357</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="978"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="NORMAL  100%" ID="2683">
+    <WindowState Visible="True" X="760" Y="674" Width="240" Height="70"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279853148</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="979"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="INTENSA  130%" ID="2684">
+    <WindowState Visible="True" X="1008" Y="674" Width="240" Height="70"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4285744942</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="980"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Slider Caption="ESTADO" ID="2610" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="364" Y="752" Width="288" Height="79"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279905347</BackgroundColor>
@@ -26967,8 +27096,8 @@
     <Level LowLimit="0" HighLimit="21" Value="0"/>
     <Input ID="0" Universe="2" Channel="179"/>
    </Slider>
-   <Slider Caption="TRANSIÇÃO" ID="2611" WidgetStyle="Slider" InvertedAppearance="false">
-    <WindowState Visible="True" X="476" Y="681" Width="500" Height="109"/>
+   <Slider Caption="TRANSIÇÃO" ID="2611" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="660" Y="752" Width="288" Height="79"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279905347</BackgroundColor>
@@ -26988,6 +27117,17 @@
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="0"/>
     <Input ID="0" Universe="2" Channel="181"/>
+   </Slider>
+   <Slider Caption="VELOCIDADE (%)" ID="2693" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="956" Y="752" Width="292" Height="79"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="132" Value="100"/>
+    <Input ID="0" Universe="2" Channel="177"/>
    </Slider>
    <Slider Caption="INTERNO / SELECAO 0" ID="2640" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -27687,6 +27827,17 @@
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="0"/>
     <Input ID="0" Universe="2" Channel="181"/>
+   </Slider>
+   <Slider Caption="INTERNO / VELOCIDADE" ID="2694" WidgetStyle="Slider" InvertedAppearance="false">
+    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="132" Value="100"/>
+    <Input ID="0" Universe="2" Channel="177"/>
    </Slider>
   </Frame>
   <Frame Caption="MOVIMENTO AVANÇADO" ID="275">
@@ -31090,6 +31241,17 @@
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="0"/>
     <Input ID="0" Universe="2" Channel="181"/>
+   </Slider>
+   <Slider Caption="INTERNO / VELOCIDADE" ID="2695" WidgetStyle="Slider" InvertedAppearance="false">
+    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="132" Value="100"/>
+    <Input ID="0" Universe="2" Channel="177"/>
    </Slider>
   </Frame>
  </VirtualConsole>

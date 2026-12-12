@@ -33,6 +33,10 @@ with sync_playwright() as playwright:
         page.locator('.page-tab', has_text='RESSONÂNCIA').click()
         cards = page.locator('.resonance-card')
         assert cards.locator('strong').all_text_contents() == names
+        speeds = page.locator('.resonance-speeds .vc-button')
+        assert speeds.locator('strong').all_text_contents() == ['0%', '40%', '70%', '100%', '130%']
+        assert speeds.evaluate_all('buttons => buttons.every(b => b.scrollWidth <= b.clientWidth + 1)'), width
+        assert page.locator('.resonance-sliders input[type="range"]').count() == 1
         backgrounds = cards.evaluate_all("(cards) => cards.map(card => getComputedStyle(card).backgroundImage)")
         assert len(set(backgrounds)) == 10
         for name, background in zip(names, backgrounds):
@@ -53,7 +57,16 @@ with sync_playwright() as playwright:
         phone, desktop = pages
         desktop.get_by_role('button', name='PARAR', exact=True).click()
         desktop.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Inativo'")
-        desktop.locator('[data-id="2608"] input[type="range"]').fill('255')
+        def check_speed(index):
+            for client in pages:
+                client.wait_for_function('''i => {
+                    const buttons = [...document.querySelectorAll('.resonance-speeds .vc-button')];
+                    return buttons.every((b,j) => b.getAttribute('aria-pressed') === String(i === j));
+                }''', arg=index, timeout=4000)
+
+        for index in (0, 1, 2, 3, 4):
+            pages[index % 2].locator('.resonance-speeds .vc-button').nth(index).click()
+            check_speed(index)
         desktop.get_by_role('button', name='Supernova', exact=False).click()
         for page in pages:
             page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Entrando em Supernova'")
@@ -62,6 +75,13 @@ with sync_playwright() as playwright:
         for page in pages:
             page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Glory · Ativo'")
             assert page.get_by_role('button', name='Glory', exact=False).get_attribute('aria-pressed') == 'true'
+        check_speed(4)
+        phone.locator('.resonance-speeds .vc-button').nth(0).click()
+        check_speed(0)
+        desktop.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Glory · Em pausa'")
+        desktop.locator('.resonance-speeds .vc-button').nth(3).click()
+        check_speed(3)
+        print('PASS: cinco velocidades nos dois clientes, persistência e pausa.')
         for name, client in [('Pulse', desktop), ('Eden', phone)]:
             client.get_by_role('button', name=name, exact=False).click()
             for page in pages:

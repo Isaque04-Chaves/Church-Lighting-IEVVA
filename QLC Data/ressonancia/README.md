@@ -1,6 +1,13 @@
 # Ressonância
 
-Abra **Virtual Console → Ressonância** no QLC+ ou a aba **Ressonância** em `/operadores.html`. Os botões seguem a ordem de maior para menor agitação. A porcentagem no botão descreve o caráter da composição. A barra **Velocidade** controla a cadência em todos os estados e em 0% pausa os ciclos.
+Abra **Virtual Console → Ressonância** no QLC+ ou a aba **Ressonância** em `/operadores.html`. Os botões seguem a ordem de maior para menor agitação. A porcentagem no botão descreve o caráter da composição. Escolha a velocidade com um toque. O projeto abre em **Normal 100%**.
+
+- **Estático 0%** desacelera até congelar os ciclos. Uma transição de cena em andamento termina normalmente. Toque em outra velocidade para retomar do ponto em que parou.
+- **Suave 40%** e **Moderada 70%** reduzem a cadência da luz e do movimento.
+- **Normal 100%** mantém a cadência original.
+- **Intensa 130%** acelera os PARs, COBs e estrobos. Os MOVEs continuam no máximo a 100% da cadência original para preservar o tempo de deslocamento e troca de óptica.
+
+As mudanças de velocidade levam cerca de 0,7 s. A seleção é compartilhada e permanece ao trocar de ressonância. Confira **Velocidade (%)** no console ou o botão destacado na web. **Intensidade Geral** continua independente. Atualize o QXW e o painel web juntos.
 
 Na web, o botão escolhido recebe destaque e a barra superior informa a transição e mostra **Parar**. No QLC+, o indicador ao lado de cada botão mostra 0 (inativo), 1 (em transição) ou 2 (ativo). Mantenha `ressonancia/texturas/` junto ao QXW para exibir as texturas no desktop. Para a web, execute [o instalador do painel](../controle-web/CONFIGURACAO.md), que usa as mesmas artes embutidas no CSS. Ao editar os SVGs, rode `python "QLC Data/controle-web/incorporar-texturas.py"` para atualizar a versão web.
 
