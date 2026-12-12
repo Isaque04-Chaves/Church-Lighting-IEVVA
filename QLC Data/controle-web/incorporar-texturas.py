@@ -7,7 +7,7 @@ WEB = Path(__file__).resolve().parent
 TEXTURES = WEB.parent / 'ressonancia' / 'texturas'
 CSS = WEB / 'operadores.css'
 MARKER = '/* Texturas da Ressonância. Geradas por incorporar-texturas.py. */'
-NAMES = ('supernova', 'voltage', 'prisma', 'vortex', 'tidal', 'aurora', 'nebula', 'glory')
+NAMES = ('supernova', 'voltage', 'pulse', 'prisma', 'vortex', 'tidal', 'aurora', 'eden', 'nebula', 'glory')
 
 
 def render():

@@ -97,7 +97,7 @@ function operatorCompatibility(vcData) {
   const brightnessControls = widgets.get(2290)?.functionId===880 && (vcData.pages?.find(page => page.caption === 'MOVIMENTOS')?.children || []).some(w=>w.id===503 && w.type==='Slider');
   const paletteControls = [2160,2161,2162,2163].every((id,i)=>widgets.get(id)?.functionId===876+i);
   const resonanceControls = resonancePresets.every(({id, fn}) => widgets.get(id)?.functionId === fn) &&
-    widgets.get(2607)?.functionId === 965 && widgets.get(2610)?.rangeHigh === 17;
+    widgets.get(2607)?.functionId === 965 && widgets.get(2610)?.rangeHigh === 21;
   const compatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
     numericControls && manualControls && brightnessControls && paletteControls;
@@ -145,7 +145,7 @@ function operatorReflow(vcData) {
       const details = document.createElement('details');
       details.className = 'operator-rhythms';
       const key = source.filter(w => w.type === 'Button' && operatorPatterns.includes(w.caption)).map(w => w.id).join(',');
-      details.open = operatorRhythmsOpen.has(key) ? operatorRhythmsOpen.get(key) : true;
+      details.open = operatorRhythmsOpen.has(key) ? operatorRhythmsOpen.get(key) : false;
       details.addEventListener('toggle', () => operatorRhythmsOpen.set(key, details.open));
       const summary = document.createElement('summary');
       summary.textContent = 'Ritmos · usar após liberação no local';
@@ -165,7 +165,6 @@ function operatorReflow(vcData) {
       effects(pageEl, children);
     } else if (page.caption === 'PAR LED') {
       header.querySelectorAll('.vc-label')[1].textContent = 'Um único grupo: escolha a cor e ajuste o nível dos 16 PARs juntos.';
-      effects(pageEl, children);
       const cards = operatorContainer(pageEl, 'operator-pars operator-pars-unified', 'Grupo de todos os PARs');
       const group = children.find(w => w.type === 'Frame' && w.caption === 'TODOS OS PAR');
       if (group) {
@@ -175,6 +174,7 @@ function operatorReflow(vcData) {
       }
       const border = children.find(w => w.caption === 'BORDA DOS PAR');
       if (border) { const el = operatorFrame(border, 'operator-panel'); el.classList.add('operator-border'); pageEl.appendChild(el); }
+      effects(pageEl, children);
     } else if (page.caption === 'OUTRAS LUZES') {
       const panels = operatorContainer(pageEl, 'operator-panels');
       children.filter(w => w.type === 'Frame').forEach(w => {
@@ -225,7 +225,7 @@ function operatorReflow(vcData) {
       } else {
         const notice = document.createElement('p');
         notice.className = 'resonance-status';
-        notice.textContent = 'Atualize o arquivo do QLC+ para abrir os oito estados de Ressonância.';
+        notice.textContent = 'Atualize o arquivo do QLC+ para abrir os dez estados de Ressonância.';
         pageEl.replaceChildren(notice);
       }
     } else if (page.caption === 'MOVIMENTOS') {
@@ -341,10 +341,12 @@ setInterval(operatorRenderFeedback,250);
 const resonancePresets = [
   {id:2660, fn:961, name:'Supernova', family:'Explosiva', activity:100},
   {id:2661, fn:962, name:'Voltage', family:'Explosiva', activity:90},
+  {id:2668, fn:974, name:'Pulse', family:'Cinética', activity:83},
   {id:2662, fn:963, name:'Prisma', family:'Cinética', activity:76},
   {id:2663, fn:964, name:'Vortex', family:'Cinética', activity:65},
   {id:2664, fn:970, name:'Tidal', family:'Fluida', activity:50},
   {id:2665, fn:971, name:'Aurora', family:'Fluida', activity:40},
+  {id:2669, fn:975, name:'Eden', family:'Fluida', activity:32},
   {id:2666, fn:972, name:'Nebula', family:'Fluida', activity:25},
   {id:2667, fn:973, name:'Glory', family:'Atmosférica', activity:10}
 ];

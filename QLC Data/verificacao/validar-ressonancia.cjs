@@ -53,8 +53,9 @@ async function until(check, label, timeout = 6500) {
   throw new Error(label);
 }
 const call = id => socket.send(`QLC+API|setFunctionStatus|${id}|1`);
-const functions = [961, 962, 963, 964, 970, 971, 972, 973];
+const functions = [961, 962, 974, 963, 964, 970, 971, 975, 972, 973];
 const stopCode = functions.length + 1;
+const indicators = [2670,2671,2678,2672,2673,2674,2675,2679,2676,2677];
 const strobeAddresses = [283, 298, 313, 328];
 const fullWhitePanel = (frame, address) =>
   frame.slice(address + 1, address + 4).every(value => value === 255);
@@ -65,15 +66,21 @@ const stock = [281, 282, 343, 344, 214, 234, 254, 274];
 const stateIs = code => async () => (await snapshot()).get(2610)?.value === code;
 
 const moveColors = [
-  [20, 0, 0, 20], [0, 55, 55, 0], [110, 0, 0, 110], [0, 0, 0, 0],
-  [55, 0, 0, 55], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]
+  [20, 0, 0, 20], [0, 55, 55, 0], [20, 0, 0, 20], [110, 0, 0, 110], [0, 0, 0, 0],
+  [55, 0, 0, 55], [0, 0, 0, 0], [110, 0, 0, 110], [0, 0, 0, 0], [0, 0, 0, 0]
 ];
 
 function validateLight(frame, mode) {
   for (const [index, address] of moveAddresses.entries()) {
     assert.equal(frame[address + 6], 0, 'Shutter contínuo');
     const color = frame[address + 7];
-    if (mode >= 0) assert.equal(color, moveColors[mode][index], 'Paleta do MOVE no estado ativo');
+    if (mode >= 0) {
+      const colors = [moveColors[mode][index]];
+      if (mode === 0) colors.push([0,55,55,0][index]);
+      if (mode === 1) colors.push([110,0,0,110][index]);
+      assert(colors.includes(color), 'Paleta do MOVE no estado ativo');
+      assert([0,48].includes(frame[address + 8]), 'Gobo conhecido');
+    }
     else assert([0, 20, 55, 110].includes(color), 'A roda usa somente posições conhecidas');
     assert([0, 128].includes(frame[address + 9]), 'Prisma é um canal discreto');
     if (frame[address + 9]) assert.equal(frame[address + 10], 127, 'Foco do prisma');
@@ -82,8 +89,8 @@ function validateLight(frame, mode) {
     assert.equal(frame[address + 5], 0, 'Estrobo em luz contínua');
     if (frame[address + 4] > 0) assert(fullWhitePanel(frame, address), 'Branco de painel inteiro');
     if (mode >= 0) assert(frame[address] > 0, `Estrobo em ${address}, estado ${mode + 1}, dimmer ${frame[address]}`);
-    if (mode === 6 || mode === 7) {
-      const [low, high, white] = mode === 6 ? [14, 24, 128] : [7, 13, 100];
+    if (mode >= 7) {
+      const [low, high, white] = mode === 7 ? [16, 28, 112] : mode === 8 ? [14, 24, 128] : [7, 13, 100];
       assert(frame[address] >= low && frame[address] <= high, 'Base suave em Nebula e Glory');
       assert.equal(frame[address + 4], white, 'Branco dedicado na base suave');
     }
@@ -114,7 +121,7 @@ async function verifyActive(mode) {
     return state.get(2610)?.value === mode + 1 && state;
   }, `Estado ${mode + 1} ativo`);
   for (let index = 0; index < functions.length; index++) {
-    assert.equal(widgets.get(2670 + index)?.value, index === mode ? 2 : 0, 'Indicador da console nativa');
+    assert.equal(widgets.get(indicators[index])?.value, index === mode ? 2 : 0, 'Indicador da console nativa');
   }
   // O indicador chega por Loopback e pode anteceder a leitura do universo físico.
   await wait(180);
@@ -143,29 +150,29 @@ socket.onopen = async () => {
         const source = order[i - 1], target = order[i];
         await choose(target);
         const entering = await snapshot();
-        assert.equal(entering.get(2670 + target)?.value, 1, 'Indicador de transição');
+        assert.equal(entering.get(indicators[target])?.value, 1, 'Indicador de transição');
         await wait(1000);
         validateLight(await channels(), -1);
         await verifyActive(target);
         tested.add(`${source + 1}→${target + 1}`);
         if (i % 8 === 0) console.log(`PASS: ${i} trocas direcionais`);
       }
-      assert.equal(tested.size, 56);
-      console.log('PASS: 56 trocas direcionais no motor real');
+      assert.equal(tested.size, 90);
+      console.log('PASS: 90 trocas direcionais no motor real');
     }
     if (scope === '--trocas') return;
 
-    await choose(7);
+    await choose(9);
     await wait(750);
     await choose(1);
     await wait(450);
-    await choose(6);
-    await verifyActive(6);
+    await choose(8);
+    await verifyActive(8);
     await wait(1000);
-    assert(await stateIs(7)(), 'Nebula permanece ativa');
-    call(functions[6]);
+    assert(await stateIs(9)(), 'Nebula permanece ativa');
+    call(functions[8]);
     await wait(650);
-    assert(await stateIs(7)(), 'O botão ativo não interrompe nem reinicia');
+    assert(await stateIs(9)(), 'O botão ativo não interrompe nem reinicia');
     socket.send('2608|0');
     await until(async () => (await snapshot()).get(2614)?.value === 255, 'Motor confirma ciclo em pausa');
     let previous = await channels();
@@ -199,7 +206,7 @@ socket.onopen = async () => {
       const frame = await channels();
       return dimmers.every(id => frame[id] === 0);
     }, 'GERAL 0 apaga as luzes');
-    assert(await stateIs(7)(), 'GERAL 0 preserva o estado');
+    assert(await stateIs(9)(), 'GERAL 0 preserva o estado');
     socket.send('2609|255');
     await until(async () => {
       const frame = await channels();
@@ -260,6 +267,7 @@ socket.onopen = async () => {
     }, 'Botão branco deixa os quatro canais em 255');
     socket.send('VC_PAGE|3');
     call(632); // Borda 5 permanece configurada na base manual.
+    await wait(250); // Se a borda já estava ativa, CH9 sozinho não confirma o consumo do comando manual.
     await until(async () => (await channels())[9] === 225, 'Borda ativada na saída manual');
     socket.send('2608|255');
     await choose(0);
@@ -269,7 +277,7 @@ socket.onopen = async () => {
     while (Date.now() < handoffEnd) {
       const frame = await channels();
       assert(dimmers.slice(0, 16).every(address => frame[address] > 0),
-        'A restauração da borda não deve apagar os PARs na entrada de Louvor');
+        'A restauração da borda não deve apagar os PARs na entrada de Louvor. DMX ' + dimmers.slice(0,16).map(i => frame[i]).join(','));
       await wait(50);
     }
     await until(stateIs(0), 'Louvor encerra a Ressonância');

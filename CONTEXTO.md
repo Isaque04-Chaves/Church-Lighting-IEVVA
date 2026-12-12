@@ -773,3 +773,19 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 - Com a confirmação temporal, os28 ritmos passaram novamente no motor real, verificando níveis, cores, escopo, recuperação e o piso de Cauda nos quadros ArtDMX. A guarda das80 memórias e a auditoria do pacote também passaram.
 - O ensaio final manteve as três cenas estáticas por1.000 quadros cada. A asserção de APAGAR CULTO foi corrigida: uma barra manual em173 pode manter CH1 positivo com todas as fontes RGBW zeradas, o que também representa luz apagada. A asserção agora aceita dimmer zero ou todas as fontes zeradas e exige modo automático desligado; nos MOVEs exige CH6 zero. Não houve alteração adicional do comportamento de Culto para satisfazer esse teste.
 - Repetição aprovada de APAGAR CULTO:1.000 quadros completos estáveis, fontes apagadas e dimmers dos MOVEs em zero. Evidências preservam também a falha da asserção inicial, distinguindo-a do resultado da correção de iluminação.
+
+### Interface de operação · 12/12/2026
+
+- Seis páginas da console e da web com cores por cena, ações de parada destacadas e blocos de posição alinhados. Na web os ritmos começam recolhidos, o brilho dos MOVEs fica na barra horizontal ao final e o perfil técnico mantém o PIN.
+- A área nativa permanece em 1540 × 850 para preservar a escala compacta. Atualizar também os arquivos de controle-web pelo instalador para ver a nova interface no navegador.
+- Ensaio em cópia com Loopback, sem aparelhos. Conferidos os perfis web, seis dimensões no Chromium, sobreposições entre controles visíveis e auditoria do pacote.
+
+### Dez ressonâncias · 12/12/2026
+
+- Pulse (83%) e Eden (32%) entram nas posições 3 e 8. Os oito estados anteriores ganharam novas camadas de cor, amplitude, ritmo ou formação. A duração máxima da transição entre extremos passa a 3,61 s pela distância de nove posições. O motor conserva o intervalo nominal de 40 ms e a proteção contra zeros transitórios.
+- Somente Laterais Cruzadas, Laterais, Teto e Frente do Altar são destinos das ressonâncias. Igreja, Músicos, Fundo da Igreja e Corredor Central ficam fora dessas coreografias. O uso manual e a função separada Movimento Aleatório foram preservados.
+- Os novos comandos 974 e 975 usam o mesmo motor. O código de Parar passa a 11 e os seis monitores de estado passam à escala 0–21. Os dez indicadores usam o banco 47 existente. Atualizar o painel web e o QXW juntos.
+- A simulação de 30 mil quadros com memórias do arquivo confirmou posições permitidas, limites, óptica e branco dedicado. Foram testadas 270 interrupções por interpolação. Na Prisma, o pico de branco de painel foi 179 e não houve quadros com os quatro fachos apagados. Supernova manteve 294 quadros de apagamento conjunto dos MOVEs em 3.000, com outras luzes ativas.
+- Os tempos mecânicos e as trajetórias dos feixes precisam de conferência física. O vídeo de prévia representa valores programados em escala relativa.
+- No QLC+ 5.2.2 isolado em Loopback, passaram as 90 trocas direcionais após corrigir o arredondamento do indicador. Os controles passaram em duas rodadas separadas. A primeira sequência completa havia detectado uma leitura de zero em PAR no retorno a Louvor com borda. Sem reprodução isolada, causa ainda indeterminada. O ensaio aguarda 250 ms após solicitar a borda para evitar sobreposição com a entrada de Supernova quando CH9 já estava ativo. O teste adicional confirmou 28 intensidades estáveis após a retomada de Culto.
+- Chromium em seis tamanhos validou as dez texturas e os nomes. Dois clientes simultâneos confirmaram troca interrompida, Pulse, Eden e Parar. Sem validação física.

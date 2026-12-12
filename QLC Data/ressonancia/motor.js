@@ -201,7 +201,7 @@ function resonanceStateCode(mode) {
 }
 function resonanceFeedback(code, progress, paused, now) {
     // O heartbeat alterna dois bytes que representam a mesma condição na interface.
-    var encoded = Math.min(255, code * 15 + (Math.floor(now / 400) % 2));
+    var encoded = Math.min(255, Math.ceil(code * 255 / (2 * resonanceStop - 1)) + (Math.floor(now / 400) % 2));
     var values = [encoded, Math.round(progress * 255), paused ? 255 : 0];
     // A console nativa recebe um indicador por botão (0 inativo, 1 transição, 2 ativo).
     var selected = code > resonanceStop ? code - resonanceStop : code;
@@ -272,6 +272,7 @@ while (true) {
             var incoming = resonanceStates[command - 1];
             var outgoing = resonanceStates[previousState];
             var continuousMoves = !resonanceFade && outgoing && outgoing.anchor === incoming.anchor &&
+                outgoing.outerAnchor === incoming.outerAnchor &&
                 outgoing.alternate === undefined && incoming.alternate === undefined && outgoing.prism === incoming.prism;
             resonanceMode = command - 1;
             if (previousState < 0) resonanceTime = 0;

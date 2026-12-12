@@ -1,4 +1,4 @@
-"""Valida o painel de oito estados no QLC+ aberto em uma cópia sem saída física."""
+"""Valida o painel de dez estados no QLC+ aberto em uma cópia sem saída física."""
 from argparse import ArgumentParser
 from base64 import b64decode
 import re
@@ -17,7 +17,7 @@ tree = etree.parse(str(args.workspace))
 ns = {'q': tree.getroot().nsmap[None]}
 assert all(e.get('Plugin') == 'Loopback' for e in tree.xpath('//q:InputOutputMap//q:Output', namespaces=ns))
 
-names = ['Supernova', 'Voltage', 'Prisma', 'Vortex', 'Tidal', 'Aurora', 'Nebula', 'Glory']
+names = ['Supernova', 'Voltage', 'Pulse', 'Prisma', 'Vortex', 'Tidal', 'Aurora', 'Eden', 'Nebula', 'Glory']
 sizes = [(320, 640), (390, 844), (844, 390), (1024, 768), (1280, 800), (1920, 1080)]
 url = f'http://127.0.0.1:{args.port}/operadores.html'
 errors = []
@@ -34,7 +34,7 @@ with sync_playwright() as playwright:
         cards = page.locator('.resonance-card')
         assert cards.locator('strong').all_text_contents() == names
         backgrounds = cards.evaluate_all("(cards) => cards.map(card => getComputedStyle(card).backgroundImage)")
-        assert len(set(backgrounds)) == 8
+        assert len(set(backgrounds)) == 10
         for name, background in zip(names, backgrounds):
             match = re.search(r'data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)', background)
             assert match and b'<svg' in b64decode(match[1]), name
@@ -48,7 +48,7 @@ with sync_playwright() as playwright:
             pages.append(page)
         else:
             page.close()
-    print('PASS: seis tamanhos, oito texturas locais, ordem, nomes e botão Parar.')
+    print('PASS: seis tamanhos, dez texturas locais, ordem, nomes e botão Parar.')
     if not args.somente_layout:
         phone, desktop = pages
         desktop.get_by_role('button', name='PARAR', exact=True).click()
@@ -62,6 +62,13 @@ with sync_playwright() as playwright:
         for page in pages:
             page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Glory · Ativo'")
             assert page.get_by_role('button', name='Glory', exact=False).get_attribute('aria-pressed') == 'true'
+        for name, client in [('Pulse', desktop), ('Eden', phone)]:
+            client.get_by_role('button', name=name, exact=False).click()
+            for page in pages:
+                page.wait_for_function("name => document.querySelector('.resonance-status span').textContent === name + ' · Ativo'", arg=name)
+                assert page.get_by_role('button', name=name, exact=False).get_attribute('aria-pressed') == 'true'
+            if args.capturas:
+                client.screenshot(path=args.capturas / f'{name}.png', full_page=True)
         phone.get_by_role('button', name='PARAR', exact=True).click()
         for page in pages:
             page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Inativo'")

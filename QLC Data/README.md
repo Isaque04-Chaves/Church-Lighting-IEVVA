@@ -31,7 +31,7 @@ Abra o [projeto de operação](infraestrutura-iluminacao-igreja-univ1.qxw) mante
 2. [CULTO: cenas e brilho geral](wiki/05-operacao-culto.md).
 3. [PAR LED: todos juntos](wiki/02-operacao.md).
 4. [OUTRAS LUZES: ajustar por grupo](wiki/12-outras-luzes.md).
-5. [RESSONÂNCIA: coreografias de luz](ressonancia/README.md).
+5. [RESSONÂNCIA: dez coreografias de luz](ressonancia/README.md).
 6. [MOVIMENTO AVANÇADO: direção e ajustes dos moves](wiki/09-ritmos-focos.md).
 7. [Consulta rápida](wiki/11-console-nativa.md).
 
