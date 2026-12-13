@@ -24815,11 +24815,11 @@
    <Command>%2F%2F%20Nos%20COBs%2C%20a%20base%20sustenta%20parte%20do%20pico%20nos%20vales%20sem%20aumentar%20o%20m%C3%A1ximo.</Command>
    <Command>var%20resonanceLayers%20%3D%20%5B</Command>
    <Command>%20%20%20%20%2F%2F%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20COBs%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20pain%C3%A9is%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20base%2C%20contraste</Command>
-   <Command>%20%20%20%20%7Bcob%3A%5B.06%2C.02%2C.02%2C.06%5D%2C%20panel%3A%5B.09%2C.04%2C.04%2C.09%5D%2C%20base%3A161%2C%20depth%3A.72%7D%2C%20%2F%2F%20Supernova</Command>
-   <Command>%20%20%20%20%7Bcob%3A%5B.02%2C.06%2C.06%2C.02%5D%2C%20panel%3A%5B.08%2C.02%2C.08%2C.02%5D%2C%20base%3A144%2C%20depth%3A.68%7D%2C%20%2F%2F%20Voltage</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B.06%2C.02%2C.02%2C.06%5D%2C%20panel%3A%5B.09%2C.04%2C.04%2C.09%5D%2C%20base%3A126%2C%20depth%3A.72%7D%2C%20%2F%2F%20Supernova</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B.02%2C.06%2C.06%2C.02%5D%2C%20panel%3A%5B.08%2C.02%2C.08%2C.02%5D%2C%20base%3A114%2C%20depth%3A.68%7D%2C%20%2F%2F%20Voltage</Command>
    <Command>%20%20%20%20%7Bcob%3A%5B0%2C.03%2C0%2C.03%5D%2C%20%20%20%20%20panel%3A%5B.06%2C0%2C.06%2C0%5D%2C%20%20%20%20%20base%3A121%2C%20depth%3A.75%7D%2C%20%2F%2F%20Pulse</Command>
-   <Command>%20%20%20%20%7Bcob%3A%5B.03%2C.07%2C.07%2C.03%5D%2C%20panel%3A%5B.10%2C.02%2C.02%2C.10%5D%2C%20base%3A150%2C%20depth%3A.70%7D%2C%20%2F%2F%20Prisma</Command>
-   <Command>%20%20%20%20%7Bcob%3A%5B0%2C.03%2C.06%2C.09%5D%2C%20%20%20panel%3A%5B.09%2C.06%2C.03%2C0%5D%2C%20%20%20base%3A148%2C%20depth%3A.74%7D%2C%20%2F%2F%20Vortex</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B.03%2C.07%2C.07%2C.03%5D%2C%20panel%3A%5B.10%2C.02%2C.02%2C.10%5D%2C%20base%3A125%2C%20depth%3A.70%7D%2C%20%2F%2F%20Prisma</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B0%2C.03%2C.06%2C.09%5D%2C%20%20%20panel%3A%5B.09%2C.06%2C.03%2C0%5D%2C%20%20%20base%3A124%2C%20depth%3A.74%7D%2C%20%2F%2F%20Vortex</Command>
    <Command>%20%20%20%20%7Bcob%3A%5B.05%2C.08%2C.11%2C.14%5D%2C%20panel%3A%5B.11%2C.13%2C.15%2C.17%5D%2C%20base%3A165%2C%20depth%3A.80%7D%2C%20%2F%2F%20Tidal</Command>
    <Command>%20%20%20%20%7Bcob%3A%5B.12%2C.08%2C.04%2C0%5D%2C%20%20%20panel%3A%5B0%2C.06%2C.12%2C.18%5D%2C%20%20%20base%3A162%2C%20depth%3A.72%7D%2C%20%2F%2F%20Aurora</Command>
    <Command>%20%20%20%20%7Bcob%3A%5B0%2C.07%2C.07%2C0%5D%2C%20%20%20%20%20panel%3A%5B.13%2C.04%2C.04%2C.13%5D%2C%20base%3A157%2C%20depth%3A.76%7D%2C%20%2F%2F%20Eden</Command>
@@ -25302,7 +25302,10 @@
    <Command>%20%20%20%20%20%20%20%20resonanceMorphStrobeWhite%28mixed%2C%20%5Brow%5B0%5D%5D.concat%28tone%29%2C%20white%2C%20amount%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20return%20mixed.slice%281%2C5%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20var%20lift%20%3D%20Math.min%281%2C%20row%5B4%5D%2F220%29%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Preserva%20a%20resposta%20at%C3%A9%20185%20e%20comprime%20suavemente%20a%20faixa%20alta.</Command>
+   <Command>%20%20%20%20%2F%2F%20A%20derivada%20vai%20de%201%20a%200%20entre%20185%20e%20255%2C%20sem%20patamar%20em%20220.</Command>
+   <Command>%20%20%20%20var%20excess%20%3D%20Math.max%280%2C%20row%5B4%5D-185%29%3B</Command>
+   <Command>%20%20%20%20var%20lift%20%3D%20%28row%5B4%5D%20-%20excess%2Aexcess%2F140%29%2F220%3B</Command>
    <Command>%20%20%20%20var%20color%20%3D%20paletteMix%28tone%2C%20recipe%5B4%5D%2C%20lift%2A0.55%29%3B</Command>
    <Command>%20%20%20%20color%5B3%5D%20%3D%20resonanceMix%28tone%5B3%5D%2C%20recipe%5B4%5D%5B3%5D%2C%20lift%29%3B</Command>
    <Command>%20%20%20%20return%20color%3B</Command>

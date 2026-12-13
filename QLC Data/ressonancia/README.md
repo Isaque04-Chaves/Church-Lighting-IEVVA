@@ -1,5 +1,15 @@
 # Ressonância
 
+## Etapa 07 · balanço e ensaio
+
+[Apresentação dos resultados e roteiro presencial (PDF)](resultados.pdf)
+
+Ajustamos a média do dimmer frontal em Supernova, Voltage, Prisma e Vortex, conservando o contraste da etapa 06. As oito paletas agora comprimem gradualmente a parte alta do branco dos PARs acima de 185 DMX. Antes, valores de entrada de 220 a 255 produziam a mesma proporção de branco. Original continua usando o RGBW da composição sem conversão.
+
+Para reproduzir a comparação, execute `node verificacao/comparar-artistica.cjs` em `QLC Data` com o histórico Git disponível. A saída traz os motores de 26a3f7a e da versão de trabalho com as mesmas memórias atuais, em Normal, sem Tap, usando as cores nativas. São 3.000 quadros por estado em passos de 40 ms, em regime contínuo. Os gráficos mostram comandos DMX. A avaliação de brilho, sincronismo físico e conforto depende do ensaio no local.
+
+Para conferir posições manuais isoladamente, abra a cópia de ensaio do zero. Após **Parar**, a luz de serviço fica ativa. Ao chamar uma posição manual, o motor devolve também a iluminação ao controle anterior ao longo de 2,6 s. Essa transição afeta outros canais além de Pan e Tilt.
+
 ## Como trocar as cores
 
 Na mesa, use a faixa de botões entre os estados e as velocidades. O número no indicador **Paleta** identifica a opção escolhida. Na web, use a lista **Paleta** perto de **Parar**. A escolha vale para todos os operadores conectados. Atualize o projeto e [instale o painel web da mesma versão](../controle-web/CONFIGURACAO.md).

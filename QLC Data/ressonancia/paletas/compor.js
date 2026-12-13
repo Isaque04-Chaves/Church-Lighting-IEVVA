@@ -40,7 +40,10 @@ function paletteTone(p, index, row) {
         resonanceMorphStrobeWhite(mixed, [row[0]].concat(tone), white, amount);
         return mixed.slice(1,5);
     }
-    var lift = Math.min(1, row[4]/220);
+    // Preserva a resposta até 185 e comprime suavemente a faixa alta.
+    // A derivada vai de 1 a 0 entre 185 e 255, sem patamar em 220.
+    var excess = Math.max(0, row[4]-185);
+    var lift = (row[4] - excess*excess/140)/220;
     var color = paletteMix(tone, recipe[4], lift*0.55);
     color[3] = resonanceMix(tone[3], recipe[4][3], lift);
     return color;

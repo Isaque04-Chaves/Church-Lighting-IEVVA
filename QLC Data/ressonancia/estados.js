@@ -245,11 +245,11 @@ var tapPhrases = [
 // Nos COBs, a base sustenta parte do pico nos vales sem aumentar o máximo.
 var resonanceLayers = [
     //                    COBs                    painéis                 base, contraste
-    {cob:[.06,.02,.02,.06], panel:[.09,.04,.04,.09], base:161, depth:.72}, // Supernova
-    {cob:[.02,.06,.06,.02], panel:[.08,.02,.08,.02], base:144, depth:.68}, // Voltage
+    {cob:[.06,.02,.02,.06], panel:[.09,.04,.04,.09], base:126, depth:.72}, // Supernova
+    {cob:[.02,.06,.06,.02], panel:[.08,.02,.08,.02], base:114, depth:.68}, // Voltage
     {cob:[0,.03,0,.03],     panel:[.06,0,.06,0],     base:121, depth:.75}, // Pulse
-    {cob:[.03,.07,.07,.03], panel:[.10,.02,.02,.10], base:150, depth:.70}, // Prisma
-    {cob:[0,.03,.06,.09],   panel:[.09,.06,.03,0],   base:148, depth:.74}, // Vortex
+    {cob:[.03,.07,.07,.03], panel:[.10,.02,.02,.10], base:125, depth:.70}, // Prisma
+    {cob:[0,.03,.06,.09],   panel:[.09,.06,.03,0],   base:124, depth:.74}, // Vortex
     {cob:[.05,.08,.11,.14], panel:[.11,.13,.15,.17], base:165, depth:.80}, // Tidal
     {cob:[.12,.08,.04,0],   panel:[0,.06,.12,.18],   base:162, depth:.72}, // Aurora
     {cob:[0,.07,.07,0],     panel:[.13,.04,.04,.13], base:157, depth:.76}, // Eden

@@ -114,3 +114,11 @@ for (const rate of [0,0.4,0.7,1,1.3]) {
 }
 console.log('PASS',speeds,'combinações de estado, paleta e velocidade com master a 50%');
 console.log('PASS',combinations,'combinações,',pairs,'trocas, 120 interrupções');
+// O branco alto da Glory deve continuar respirando também nas oito paletas.
+for (const p of c.resonancePalettes) {
+  const levels = Array.from({length:256},(_,w)=>c.paletteTone(p,0,[153,30,20,15,w])[3]);
+  assert.equal(levels[255],p.par[4][3]);
+  assert(levels.every((v,i)=>!i || v>=levels[i-1]));
+  assert(levels[230]>levels[220],p.nome);
+}
+console.log('PASS faixa alta do branco nas oito paletas');
