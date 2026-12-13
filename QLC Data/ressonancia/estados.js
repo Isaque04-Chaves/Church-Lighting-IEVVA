@@ -126,8 +126,8 @@ function resonanceAim(aim, pan, tilt) {
 function supernovaInnerTravelTime(time, route) {
     var roundTrip = 2 * route;
     // Depois da primeira ida e volta, segure os internos na frente durante uma volta dos externos.
-    // A pausa começa com os dois pares na Frente do Altar e com os feixes acesos.
-    var elapsed = Math.max(0, time - (roundTrip + 0.2 * route));
+    // A pausa começa depois da reabertura dos internos na Frente do Altar.
+    var elapsed = Math.max(0, time - (roundTrip + 0.55 * route));
     var interval = 2 * roundTrip;
     var completedPauses = Math.floor(elapsed / interval);
     return time - completedPauses * roundTrip - Math.min(elapsed % interval, roundTrip);
@@ -139,8 +139,10 @@ function resonanceRenderMove(row, state, time, index, position) {
     var side = index < 2 ? -1 : 1;
     var phase = time / preset.wave;
     var kind = preset.light;
-    var phrase = resonanceBreath(time / 127 + index * 0.04);
+    // Os pares espelhados respiram com a mesma amplitude nos dois lados.
     var mirrored = kind === supernova || kind === prisma || kind === pulse || kind === glory;
+    var pair = outer ? 0 : 1;
+    var phrase = resonanceBreath(time / 127 + (mirrored ? pair * 0.25 : index * 0.04));
     if (!mirrored) phase -= index * 0.25;
     if (kind === vortex && !outer) phase = -phase;
     if (kind === tidal) phase += 0.19 * resonanceBreath(time / 41 + index / 4);
@@ -149,20 +151,47 @@ function resonanceRenderMove(row, state, time, index, position) {
     var anchor = position(outer && preset.outerAnchor !== undefined ? preset.outerAnchor : preset.anchor, index);
     if (!anchor) return;
     var exact = kind === supernova || kind === voltage || kind === prisma ? resonanceBreath(phase) : 1;
-    var pan = (mirrored || kind === voltage ? side : 1) * Math.sin(angle) * preset.pan;
-    var tilt = (kind === vortex || kind === aurora || kind === eden ? Math.cos(angle) : Math.sin(angle * 2)) * preset.tilt;
-    if (kind === pulse && !outer) pan = -pan;
-    if (kind === glory && !outer) pan *= 0.45;
-    if (kind === prisma && !outer) pan *= -0.6;
+    var pan = Math.sin(angle) * (mirrored || kind === voltage ? side : 1);
+    var tilt = Math.sin(2 * angle);
+    if (kind === supernova) {
+        // Abre o leque externo enquanto o centro se recolhe.
+        if (!outer) pan *= -0.82;
+        tilt *= outer ? 1 : 0.65;
+    } else if (kind === voltage) {
+        // Diagonais alternadas em vez de quatro oitos iguais.
+        tilt = 0.7 * Math.sin(angle) * (outer ? 1 : -1) + 0.3 * tilt;
+    } else if (kind === pulse) {
+        if (!outer) pan = -pan;
+        tilt *= outer ? 0.55 : 1;
+    } else if (kind === prisma) {
+        if (!outer) pan *= -0.6;
+        tilt = Math.sin(angle) * (outer ? 0.85 : -0.55);
+    } else if (kind === vortex) {
+        // Elipses em contrarrotação com abertura vertical variável.
+        tilt = Math.cos(angle) * (0.6 + 0.4 * (1 - phrase));
+    } else if (kind === tidal) {
+        tilt = 0.75 * Math.cos(angle) + 0.25 * tilt;
+    } else if (kind === aurora) {
+        pan *= 0.55 + 0.45 * phrase;
+        tilt = Math.cos(angle);
+    } else if (kind === eden) {
+        pan = outer ? side * Math.sin(time / preset.wave * Math.PI * 2) : pan * 0.55;
+        tilt = Math.cos(angle);
+    } else if (kind === nebula) {
+        tilt = 0.5 * (tilt + Math.cos(angle));
+    } else if (kind === glory) {
+        // O Teto pode estar no limite do Tilt. O Pan sustenta a resposta.
+        if (!outer) pan = side * 0.45 * Math.sin(angle - Math.PI / 2);
+    }
     var amplitude = exact * (0.68 + 0.32 * phrase);
-    var aim = resonanceAim(anchor, pan * amplitude, tilt * amplitude);
+    var aim = resonanceAim(anchor, pan * preset.pan * amplitude, tilt * preset.tilt * amplitude);
     var dimmer = 255, secondLook = false;
     if (preset.alternate !== undefined) {
         var alternate = position(preset.alternate, index);
         if (alternate) {
             var travelTime = kind === supernova && !outer ? supernovaInnerTravelTime(time, preset.route) : time;
             var travelPhase = travelTime / preset.route - (kind === voltage ? [0, 0.28, 0.53, 0.81][index] :
-                (outer ? 0 : kind === supernova ? 0.24 : 0.50));
+                (outer ? 0 : 0.50));
             var fraction = travelPhase - Math.floor(travelPhase);
             var returning = Math.floor(travelPhase) % 2 !== 0;
             // A roda e o prisma só trocam dentro da janela de feixe fechado.

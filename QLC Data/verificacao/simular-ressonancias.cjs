@@ -59,12 +59,49 @@ for(const [index,preset] of ctx.resonanceStates.entries()){
     prev=frame;
   }
   assert(peak>0);
-  if(index!==0)assert.equal(dark,0);
+  assert.equal(dark,0,preset.light.name);
   results.push({name:preset.light.name,positions:[...used],darkFrames:dark,whitePeak:peak,changesPerFrame:Math.round(changes/2999)});
   preview.push(samples);
 }
 console.log(JSON.stringify(results,null,2));
 if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(preview));
+
+// Supernova tem uma volta em conjunto e outra com os internos sustentando
+// a frente. Amostrar inclusive o início e o fim da pausa de dois percursos.
+const nova=ctx.resonanceStates[0];
+const beams=(t)=>Array.from({length:4},(_,i)=>{
+  const row=ctx.resonanceBlankFrame()[24+i];
+  ctx.resonanceRenderMove(row,0,t*nova.route,i,ctx.resonancePosition);
+  return row;
+});
+const axis=(row,i)=>row[i]*256+row[i+1];
+for(let k=0;k<=8000;k++){
+  const t=k/1000, rows=beams(t);
+  assert(rows.some(row=>row[5]>0),'Pares apagados em '+t);
+  for(const [a,b] of [[0,3],[1,2]]){
+    assert.equal(rows[a][5],rows[b][5]);
+    const main=ctx.resonancePosition(nova.anchor,a);
+    const offset=axis(rows[a],0)-main.pan;
+    if(rows[a][5] && Math.abs(offset)<=nova.pan*20480+1){
+      const other=ctx.resonancePosition(nova.anchor,b);
+      assert(Math.abs(offset+axis(rows[b],0)-other.pan)<=1);
+    }
+  }
+  if(t>=2.55 && t<=4.55)for(const i of [1,2]){
+    const focus=ctx.resonancePosition(nova.anchor,i);
+    assert.equal(rows[i][5],255);
+    assert(Math.abs(axis(rows[i],0)-focus.pan)<=nova.pan*20480+1);
+    assert(Math.abs(axis(rows[i],2)-focus.tilt)<=nova.tilt*28160+1);
+  }
+}
+for(const i of [0,3]){
+  const dest=ctx.resonancePosition(nova.alternate,i);
+  const row=beams(3.1)[i];
+  assert.equal(row[5],255);
+  assert.equal(axis(row,0),dest.pan);
+  assert.equal(axis(row,2),dest.tilt);
+}
+console.log('PASS Supernova em 8.001 amostras, revezamento e sustentação da Frente do Altar');
 
 // Interrompe cada troca em três pontos, inclusive no meio da troca de óptica.
 function render(index,seconds){

@@ -24696,8 +24696,8 @@
    <Command>function%20supernovaInnerTravelTime%28time%2C%20route%29%20%7B</Command>
    <Command>%20%20%20%20var%20roundTrip%20%3D%202%20%2A%20route%3B</Command>
    <Command>%20%20%20%20%2F%2F%20Depois%20da%20primeira%20ida%20e%20volta%2C%20segure%20os%20internos%20na%20frente%20durante%20uma%20volta%20dos%20externos.</Command>
-   <Command>%20%20%20%20%2F%2F%20A%20pausa%20come%C3%A7a%20com%20os%20dois%20pares%20na%20Frente%20do%20Altar%20e%20com%20os%20feixes%20acesos.</Command>
-   <Command>%20%20%20%20var%20elapsed%20%3D%20Math.max%280%2C%20time%20-%20%28roundTrip%20%2B%200.2%20%2A%20route%29%29%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20A%20pausa%20come%C3%A7a%20depois%20da%20reabertura%20dos%20internos%20na%20Frente%20do%20Altar.</Command>
+   <Command>%20%20%20%20var%20elapsed%20%3D%20Math.max%280%2C%20time%20-%20%28roundTrip%20%2B%200.55%20%2A%20route%29%29%3B</Command>
    <Command>%20%20%20%20var%20interval%20%3D%202%20%2A%20roundTrip%3B</Command>
    <Command>%20%20%20%20var%20completedPauses%20%3D%20Math.floor%28elapsed%20%2F%20interval%29%3B</Command>
    <Command>%20%20%20%20return%20time%20-%20completedPauses%20%2A%20roundTrip%20-%20Math.min%28elapsed%20%25%20interval%2C%20roundTrip%29%3B</Command>
@@ -24709,8 +24709,10 @@
    <Command>%20%20%20%20var%20side%20%3D%20index%20%3C%202%20%3F%20-1%20%3A%201%3B</Command>
    <Command>%20%20%20%20var%20phase%20%3D%20time%20%2F%20preset.wave%3B</Command>
    <Command>%20%20%20%20var%20kind%20%3D%20preset.light%3B</Command>
-   <Command>%20%20%20%20var%20phrase%20%3D%20resonanceBreath%28time%20%2F%20127%20%2B%20index%20%2A%200.04%29%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Os%20pares%20espelhados%20respiram%20com%20a%20mesma%20amplitude%20nos%20dois%20lados.</Command>
    <Command>%20%20%20%20var%20mirrored%20%3D%20kind%20%3D%3D%3D%20supernova%20%7C%7C%20kind%20%3D%3D%3D%20prisma%20%7C%7C%20kind%20%3D%3D%3D%20pulse%20%7C%7C%20kind%20%3D%3D%3D%20glory%3B</Command>
+   <Command>%20%20%20%20var%20pair%20%3D%20outer%20%3F%200%20%3A%201%3B</Command>
+   <Command>%20%20%20%20var%20phrase%20%3D%20resonanceBreath%28time%20%2F%20127%20%2B%20%28mirrored%20%3F%20pair%20%2A%200.25%20%3A%20index%20%2A%200.04%29%29%3B</Command>
    <Command>%20%20%20%20if%20%28%21mirrored%29%20phase%20-%3D%20index%20%2A%200.25%3B</Command>
    <Command>%20%20%20%20if%20%28kind%20%3D%3D%3D%20vortex%20%26%26%20%21outer%29%20phase%20%3D%20-phase%3B</Command>
    <Command>%20%20%20%20if%20%28kind%20%3D%3D%3D%20tidal%29%20phase%20%2B%3D%200.19%20%2A%20resonanceBreath%28time%20%2F%2041%20%2B%20index%20%2F%204%29%3B</Command>
@@ -24719,20 +24721,47 @@
    <Command>%20%20%20%20var%20anchor%20%3D%20position%28outer%20%26%26%20preset.outerAnchor%20%21%3D%3D%20undefined%20%3F%20preset.outerAnchor%20%3A%20preset.anchor%2C%20index%29%3B</Command>
    <Command>%20%20%20%20if%20%28%21anchor%29%20return%3B</Command>
    <Command>%20%20%20%20var%20exact%20%3D%20kind%20%3D%3D%3D%20supernova%20%7C%7C%20kind%20%3D%3D%3D%20voltage%20%7C%7C%20kind%20%3D%3D%3D%20prisma%20%3F%20resonanceBreath%28phase%29%20%3A%201%3B</Command>
-   <Command>%20%20%20%20var%20pan%20%3D%20%28mirrored%20%7C%7C%20kind%20%3D%3D%3D%20voltage%20%3F%20side%20%3A%201%29%20%2A%20Math.sin%28angle%29%20%2A%20preset.pan%3B</Command>
-   <Command>%20%20%20%20var%20tilt%20%3D%20%28kind%20%3D%3D%3D%20vortex%20%7C%7C%20kind%20%3D%3D%3D%20aurora%20%7C%7C%20kind%20%3D%3D%3D%20eden%20%3F%20Math.cos%28angle%29%20%3A%20Math.sin%28angle%20%2A%202%29%29%20%2A%20preset.tilt%3B</Command>
-   <Command>%20%20%20%20if%20%28kind%20%3D%3D%3D%20pulse%20%26%26%20%21outer%29%20pan%20%3D%20-pan%3B</Command>
-   <Command>%20%20%20%20if%20%28kind%20%3D%3D%3D%20glory%20%26%26%20%21outer%29%20pan%20%2A%3D%200.45%3B</Command>
-   <Command>%20%20%20%20if%20%28kind%20%3D%3D%3D%20prisma%20%26%26%20%21outer%29%20pan%20%2A%3D%20-0.6%3B</Command>
+   <Command>%20%20%20%20var%20pan%20%3D%20Math.sin%28angle%29%20%2A%20%28mirrored%20%7C%7C%20kind%20%3D%3D%3D%20voltage%20%3F%20side%20%3A%201%29%3B</Command>
+   <Command>%20%20%20%20var%20tilt%20%3D%20Math.sin%282%20%2A%20angle%29%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%20%3D%3D%3D%20supernova%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Abre%20o%20leque%20externo%20enquanto%20o%20centro%20se%20recolhe.</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28%21outer%29%20pan%20%2A%3D%20-0.82%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20tilt%20%2A%3D%20outer%20%3F%201%20%3A%200.65%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20voltage%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Diagonais%20alternadas%20em%20vez%20de%20quatro%20oitos%20iguais.</Command>
+   <Command>%20%20%20%20%20%20%20%20tilt%20%3D%200.7%20%2A%20Math.sin%28angle%29%20%2A%20%28outer%20%3F%201%20%3A%20-1%29%20%2B%200.3%20%2A%20tilt%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20pulse%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28%21outer%29%20pan%20%3D%20-pan%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20tilt%20%2A%3D%20outer%20%3F%200.55%20%3A%201%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20prisma%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28%21outer%29%20pan%20%2A%3D%20-0.6%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20tilt%20%3D%20Math.sin%28angle%29%20%2A%20%28outer%20%3F%200.85%20%3A%20-0.55%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20vortex%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Elipses%20em%20contrarrota%C3%A7%C3%A3o%20com%20abertura%20vertical%20vari%C3%A1vel.</Command>
+   <Command>%20%20%20%20%20%20%20%20tilt%20%3D%20Math.cos%28angle%29%20%2A%20%280.6%20%2B%200.4%20%2A%20%281%20-%20phrase%29%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20tidal%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20tilt%20%3D%200.75%20%2A%20Math.cos%28angle%29%20%2B%200.25%20%2A%20tilt%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20aurora%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20pan%20%2A%3D%200.55%20%2B%200.45%20%2A%20phrase%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20tilt%20%3D%20Math.cos%28angle%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20eden%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20pan%20%3D%20outer%20%3F%20side%20%2A%20Math.sin%28time%20%2F%20preset.wave%20%2A%20Math.PI%20%2A%202%29%20%3A%20pan%20%2A%200.55%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20tilt%20%3D%20Math.cos%28angle%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20nebula%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20tilt%20%3D%200.5%20%2A%20%28tilt%20%2B%20Math.cos%28angle%29%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20glory%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20O%20Teto%20pode%20estar%20no%20limite%20do%20Tilt.%20O%20Pan%20sustenta%20a%20resposta.</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28%21outer%29%20pan%20%3D%20side%20%2A%200.45%20%2A%20Math.sin%28angle%20-%20Math.PI%20%2F%202%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20amplitude%20%3D%20exact%20%2A%20%280.68%20%2B%200.32%20%2A%20phrase%29%3B</Command>
-   <Command>%20%20%20%20var%20aim%20%3D%20resonanceAim%28anchor%2C%20pan%20%2A%20amplitude%2C%20tilt%20%2A%20amplitude%29%3B</Command>
+   <Command>%20%20%20%20var%20aim%20%3D%20resonanceAim%28anchor%2C%20pan%20%2A%20preset.pan%20%2A%20amplitude%2C%20tilt%20%2A%20preset.tilt%20%2A%20amplitude%29%3B</Command>
    <Command>%20%20%20%20var%20dimmer%20%3D%20255%2C%20secondLook%20%3D%20false%3B</Command>
    <Command>%20%20%20%20if%20%28preset.alternate%20%21%3D%3D%20undefined%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20alternate%20%3D%20position%28preset.alternate%2C%20index%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28alternate%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20travelTime%20%3D%20kind%20%3D%3D%3D%20supernova%20%26%26%20%21outer%20%3F%20supernovaInnerTravelTime%28time%2C%20preset.route%29%20%3A%20time%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20travelPhase%20%3D%20travelTime%20%2F%20preset.route%20-%20%28kind%20%3D%3D%3D%20voltage%20%3F%20%5B0%2C%200.28%2C%200.53%2C%200.81%5D%5Bindex%5D%20%3A</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%28outer%20%3F%200%20%3A%20kind%20%3D%3D%3D%20supernova%20%3F%200.24%20%3A%200.50%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%28outer%20%3F%200%20%3A%200.50%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20fraction%20%3D%20travelPhase%20-%20Math.floor%28travelPhase%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20returning%20%3D%20Math.floor%28travelPhase%29%20%25%202%20%21%3D%3D%200%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20A%20roda%20e%20o%20prisma%20s%C3%B3%20trocam%20dentro%20da%20janela%20de%20feixe%20fechado.</Command>

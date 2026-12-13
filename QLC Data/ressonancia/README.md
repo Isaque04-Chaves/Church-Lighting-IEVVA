@@ -49,6 +49,27 @@ Para ensaiar, use **Original** e **Normal** com o geral baixo. Compare Supernova
 
 Os valores de `resonanceLayers` em `estados.js` são frações do ciclo. O fator `depth` comprime a variação do dimmer dos COBs em torno de `base`. A sustentação pode aumentar a luminosidade média. Execute `node verificacao/validar-camadas.cjs` em `QLC Data` para comparar os quadros com e sem essa composição.
 
+## Coreografias dos MOVEs · etapa 05
+
+A numeração segue a vista da plateia. Os externos são 01 e 04, os internos são 02 e 03. Os desenhos partem das memórias de cada aparelho. O espelhamento é relativo a cada foco. A margem de cada eixo continua limitando a excursão.
+
+| Estado | Desenho a observar |
+|---|---|
+| Supernova | Os pares abrem em sentidos opostos e viajam com meio percurso de intervalo. Na seção extra, os internos sustentam a frente e os externos vão às Laterais e voltam. |
+| Voltage | Diagonais alternadas com uma pequena curva antes da troca para Laterais Cruzadas. |
+| Pulse | Os pares abrem em oposição. O par interno tem mais movimento vertical. |
+| Prisma | Leque de diagonais retas em dois tamanhos, com Pan espelhado. |
+| Vortex | Elipses em sentidos opostos que se achatam e voltam a abrir. |
+| Tidal | Onda de 01 a 04 com crista arredondada e uma segunda ondulação vertical. |
+| Aurora | Cortina que estreita e alarga antes da viagem ao Teto. |
+| Eden | Os externos desenham um arco horizontal no Teto. Os internos fazem órbitas estreitas na frente. |
+| Nebula | Pequenas curvas defasadas, com dois ritmos sobrepostos no Tilt. |
+| Glory | Os externos iniciam a abertura. Os internos respondem um quarto de ciclo depois, com 45% da amplitude nominal. |
+
+Em **Original**, **Normal** e com intensidade geral baixa, observe pelo menos 35 segundos de Supernova após a entrada. Confira o revezamento e a volta extra dos externos. Compare Prisma e Vortex e termine com Glory. Na calibração atual, o Teto está no limite vertical e o desenho ocorre pelo Pan. Verifique no local a direção dos feixes, a acomodação mecânica antes da reabertura e a incidência sobre o público. O teste em software verifica os comandos enviados.
+
+**Teste de regressão.** Execute `node verificacao/simular-ressonancias.cjs` a partir de `QLC Data`. Para medir a saída, abra uma cópia descartável criada por `wiki/preparar-teste-loopback.py` com Art-Net exclusivamente local e servidor web ativo. Rode `node verificacao/validar-rotas-artnet.cjs COPIA.qxw PORTA`. O ensaio chama as dez posições manuais em sequência, verifica os demais canais e depois observa 35 segundos da Supernova. As cenas manuais são exercitadas fora das ressonâncias. Nunca use o projeto de operação para este ensaio.
+
 ## Estados e velocidade
 
 Abra **Virtual Console → Ressonância** no QLC+ ou a aba **Ressonância** em `/operadores.html`. Os botões seguem a ordem de maior para menor agitação. A porcentagem no botão descreve o caráter da composição. Escolha a velocidade com um toque. O projeto abre em **Normal 100%**.
@@ -92,7 +113,7 @@ Os tempos abaixo são de um motivo principal com Velocidade a 100%. O relógio d
 
 | Estado | Família · agitação | Motivo | Luz e movimento |
 | --- | --- | --- | --- |
-| **Supernova** | Explosiva · 100% | 2,51 s | Vermelho e violeta abrem do centro para fora. Os PARs sobem o branco em sequência, os COBs reforçam o pico e os estrobos respondem com acentos de painel inteiro. Os pares de MOVEs alternam entre Frente do Altar e Laterais com um intervalo entre os pares de 24% do percurso. Em uma seção extra, os internos sustentam a Frente do Altar enquanto os externos vão às Laterais e voltam. Depois a sequência conjunta recomeça. A pré-contração antecede a expansão. Na ida às Laterais o prisma passa aos internos. |
+| **Supernova** | Explosiva · 100% | 2,51 s | Vermelho e violeta abrem do centro para fora. Os PARs sobem o branco em sequência, os COBs reforçam o pico e os estrobos respondem com acentos de painel inteiro. Os pares de MOVEs alternam entre Frente do Altar e Laterais com um intervalo entre os pares de 50% do percurso. Em uma seção extra, os internos sustentam a Frente do Altar enquanto os externos vão às Laterais e voltam. Depois a sequência conjunta recomeça. A pré-contração antecede a expansão. Na ida às Laterais o prisma passa aos internos. |
 | **Voltage** | Explosiva · 90% | 2,31 s | Âmbar e azul alternam em cortes espaciais com rampas. O intervalo entre os lados varia ao longo da frase. Um lado inicia a descarga e o outro responde com um eco mais baixo. Os estrobos acentuam os lados em fases diferentes. MOVEs percorrem Frente do Altar e Laterais Cruzadas em tempos defasados. Prisma nos internos. |
 | **Pulse** | Cinética · 83% | 4,00 s | Batimento em magenta e azul. PARs ímpares e pares se respondem com intervalo de 0,4 s. Os estrobos reforçam a resposta e os COBs sustentam a frente. Os pares de MOVEs abrem e fecham em oposição na Frente do Altar. |
 | **Prisma** | Cinética · 76% | 2,70 s | Leques simétricos abrem em dourado e recompõem em azul. O branco se acumula no ponto em que as duas fases se encontram. MOVEs espelham o Pan e alternam Frente do Altar e Laterais. Prisma nos quatro, com gobo nas Laterais. A abertura dos pares ocorre em revezamento e o painel branco reforça a convergência. |
