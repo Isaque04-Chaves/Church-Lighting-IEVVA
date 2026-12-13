@@ -20,8 +20,8 @@ settings=json.loads((B/'operacao/selecoes.json').read_text());edits=[]
 culto = next(group for group in settings['groups'] if group['name'] == 'culto')
 move_power = {button['function']: 217 if button['function'] in (192, 199) else 216
               for button in culto['buttons']}
-# Memórias do painel Movimentos (Ministro, Púlpito, Frente do Altar, Laterais Cruzadas).
-focus = {193:855, 194:858, 195:862, 196:858, 197:859}
+# Memórias do painel Movimentos (Ministro, Púlpito, Frente do Altar).
+focus = {193:855, 194:858, 195:862, 196:858, 197:862}
 for fn,updates in settings['updates'].items():
  f=t.find('.//q:Function[@ID="'+fn+'"]',n);before=code(f);lines=[]
  for g,value in updates.items():
@@ -34,8 +34,8 @@ for fn,updates in settings['updates'].items():
   assert marker in body, 'Cena precisa manter a função de brilho após sair: ' + fn
   cue = int(fn)
   # Um único pedido no Loopback evita que a óptica sobrescreva o brilho.
-  # 40 = Uniforme aceso, 41 = Uniforme apagado, 42 = Gobo Fixo aceso.
-  command = 42 if cue == 197 else 41 if move_power[cue] == 217 else 40
+  # 40 = Uniforme aceso, 41 = Uniforme apagado.
+  command = 41 if move_power[cue] == 217 else 40
   commands = [marker,
               'if (!Engine.isFunctionRunning(643)) { Engine.startFunction(643); if (!Engine.waitTime(600)) return; }',
               f'Engine.setFixture(38,144,{command});',

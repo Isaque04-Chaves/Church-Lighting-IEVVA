@@ -833,3 +833,8 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 - Atualizados gerador, projeto, pacote, guia e teste de regressão. Auditoria com XSD e pacote, verificação do motor e guarda de 80 memórias aprovadas.
 - Na primeira tentativa com comandos separados, Louvor → Apagar Culto deixou os MOVEs acesos em um ensaio. Substituída a sequência por uma única solicitação interna que combina o brilho e a óptica (40, 41 ou 42 no Loopback). O roteador usa as mesmas configurações de Uniforme e Gobo Fixo dos controles manuais. A simulação do Tap e das dez ressonâncias passou.
 - No ensaio Apagar Culto → Avisos o Pan parou antes do destino. Ao selecionar posição, o roteador passou a preservar a última leitura estável dos pads em vez de substituí-la por uma amostra isolada. Ensaio final em QLC+ 5.2.2 com Art-Net local aprovado nas 56 trocas (5.489 quadros), interrupções, retorno manual e nas oito cenas após Gobo + Prisma. Sem validação física.
+
+## Encerramento com o mesmo foco de Oração — 13/12/2026
+
+- Encerramento passa a usar Frente do Altar (862) e Uniforme com brilho em 100%, como Oração. Retirados Laterais Cruzadas e Gobo Fixo apenas dessa cena. Preservada a paleta turquesa e jade.
+- QLC+ 5.2.2 em Art-Net local, seis trocas (581 quadros), interrupções e limpeza de Gobo + Prisma manual em Oração e Encerramento aprovadas. Auditoria, pacote e 80 memórias conferidos. Sem teste físico.

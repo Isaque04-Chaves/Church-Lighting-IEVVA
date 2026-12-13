@@ -22,7 +22,7 @@ const panels = [282,297,312,327];
 const moves = [205,225,245,265];
 const rgbw = (row, start) => row.slice(start + 1, start + 5);
 const call = id => ws.send('QLC+API|setFunctionStatus|' + id + '|1');
-const focus = {193:0,194:3,195:7,196:3,197:4};
+const focus = {193:0,194:3,195:7,196:3,197:7};
 const positions = JSON.parse(execFileSync('python3',['-c',`
 import sys,json,xml.etree.ElementTree as E
 r=E.parse(sys.argv[1])
@@ -51,10 +51,9 @@ function check(name, row) {
   for (const [i,address] of moves.entries()) {
     const label = name+' MOVE '+(i+1);
     assert.equal(row[address],brightness(name),label+' brilho');
-    assert.equal(row[address+3],id===197?16:0,label+' gobo');
+    assert.equal(row[address+3],0,label+' gobo');
     assert.equal(row[address+4],0,label+' prisma');
-    assert.equal(row[address+6],id===197?0:64,label+' uniforme');
-    if (id===197) assert.equal(row[address+5],127,label+' foco');
+    assert.equal(row[address+6],64,label+' uniforme');
     if (scene===undefined) continue;
     for (const [axis,table] of [pan,tilt].entries()) {
       const value = positions[8*scene+2*i+axis];

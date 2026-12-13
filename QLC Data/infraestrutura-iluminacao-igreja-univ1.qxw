@@ -3494,10 +3494,10 @@
    <Command>Engine.stopFunction%28808%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C42%29%3B</Command>
+   <Command>Engine.setFixture%2838%2C144%2C40%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
    <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
-   <Command>Engine.startFunction%28859%29%3B</Command>
+   <Command>Engine.startFunction%28862%29%3B</Command>
    <Command>Engine.stopFunction%28192%29%3B</Command>
    <Command>Engine.stopFunction%28193%29%3B</Command>
    <Command>Engine.stopFunction%28194%29%3B</Command>
@@ -26114,7 +26114,7 @@
     <ShowEnableButton>False</ShowEnableButton>
     <Collapsed>False</Collapsed>
     <Disabled>False</Disabled>
-    <Label Caption="Laterais cruzadas · Gobo fixo" ID="25">
+    <Label Caption="Jade · Frente do Altar" ID="25">
      <WindowState Visible="True" X="8" Y="148" Width="282" Height="34"/>
      <Appearance>
       <ForegroundColor>4292009194</ForegroundColor>

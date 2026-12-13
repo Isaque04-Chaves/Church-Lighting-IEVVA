@@ -15,7 +15,7 @@
 | Pregação | Fundo discreto, com azul acinzentado nas pontas e uma faixa quente no centro. | Púlpito |
 | Oração | Índigo e lavanda com pouco branco e menos brilho no fundo. | Frente do Altar |
 | Avisos | Azul-petróleo e ciano com branco suave. | Púlpito |
-| Encerramento | Turquesa nas pontas e verde-jade mais claro no centro. | Laterais Cruzadas com gobo fixo |
+| Encerramento | Turquesa nas pontas e verde-jade mais claro no centro. | Frente do Altar |
 
 Nas seis cenas, os 16 PARs formam uma única fileira. O degradê é simétrico, das pontas (01 e 16) até o centro (08 e 09). Os quatro COBs mantêm a frente em branco neutro. O fade programado entre cenas do Culto é de **0,7 s**. Ao sair de Ressonância, aguarde a passagem de **2,6 s**.
 
@@ -29,6 +29,6 @@ Nas seis cenas, os 16 PARs formam uma única fileira. O degradê é simétrico, 
 | BLACKOUT, no alto à direita | Suspenda a luz temporariamente; ela pode voltar ao liberar |
 | PARAR EFEITOS, no alto | Encerre um ritmo e confira a volta da luz contínua |
 
-Os MOVEs acendem e apagam com fade de **0,7 s**. Luz Branca mantém a posição atual. Encerramento ativa **Gobo Fixo**. Todas as outras cenas de Culto aplicam **Uniforme** e retiram gobo e prisma, mesmo após um ajuste manual. Recepção e Apagar Culto fazem isso com os MOVEs apagados. A cor dos feixes continua sob controle do operador. Para mudar o foco manualmente, use MOVIMENTOS. Para alterar os destinos das cenas, ajuste as posições em MOVIMENTO AVANÇADO e salve o projeto.
+Os MOVEs acendem e apagam com fade de **0,7 s**. Luz Branca mantém a posição atual. Todas as cenas de Culto aplicam **Uniforme** e retiram gobo e prisma, mesmo após um ajuste manual. Recepção e Apagar Culto fazem isso com os MOVEs apagados. A cor dos feixes continua sob controle do operador. Para mudar o foco manualmente, use MOVIMENTOS. Para alterar os destinos das cenas, ajuste as posições em MOVIMENTO AVANÇADO e salve o projeto.
 
 **Ritmos:** os sete botões na metade inferior aguardam liberação do responsável. BLACKOUT não é desligamento elétrico nem parada dos motores.
