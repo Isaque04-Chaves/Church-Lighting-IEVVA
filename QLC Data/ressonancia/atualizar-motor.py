@@ -39,7 +39,7 @@ def update(file, check):
     text = file.read_text()
     root = E.fromstring(text.encode())
     head = '\n'.join(f'var {name} = {json.dumps(value)};' for name, value in context(root).items())
-    source = head + '\n' + (BASE / 'estados.js').read_text() + '\n' + (BASE / 'motor.js').read_text()
+    source = head + '\n' + '\n'.join((BASE / name).read_text() for name in ('estados.js', 'tap.js', 'motor.js'))
     pattern = r'(<Function\b[^<>]*\bID="960"[^<>]*>)(.*?)(</Function>)'
 
     def replace(match):

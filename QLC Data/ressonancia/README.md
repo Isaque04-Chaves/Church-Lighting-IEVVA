@@ -7,9 +7,33 @@ Abra **Virtual Console → Ressonância** no QLC+ ou a aba **Ressonância** em `
 - **Normal 100%** mantém a cadência original.
 - **Intensa 130%** acelera os PARs, COBs e estrobos. Os MOVEs continuam no máximo a 100% da cadência original para preservar o tempo de deslocamento e troca de óptica.
 
-As mudanças de velocidade levam cerca de 0,7 s. A seleção é compartilhada e permanece ao trocar de ressonância. Confira **Velocidade (%)** no console ou o botão destacado na web. **Intensidade Geral** continua independente. Atualize o QXW e o painel web juntos.
+As mudanças de velocidade levam cerca de 0,7 s. A seleção é compartilhada e permanece ao trocar de ressonância. Confira **Manual (%)** no console ou o botão destacado na web. **Intensidade Geral** continua independente. Atualize o QXW e o painel web juntos.
 
 Na web, o botão escolhido recebe destaque e a barra superior informa a transição e mostra **Parar**. No QLC+, o indicador ao lado de cada botão mostra 0 (inativo), 1 (em transição) ou 2 (ativo). Mantenha `ressonancia/texturas/` junto ao QXW para exibir as texturas no desktop. Para a web, execute [o instalador do painel](../controle-web/CONFIGURACAO.md), que usa as mesmas artes embutidas no CSS. Ao editar os SVGs, rode `python "QLC Data/controle-web/incorporar-texturas.py"` para atualizar a versão web.
+
+## Tap BPM
+
+1. Em **Ressonância**, toque quatro vezes em **TAP BPM** no ritmo da música. Comece no primeiro tempo do compasso. Pode marcar antes de escolher uma coreografia ou enquanto ela toca.
+2. Confira a leitura **BPM** ao lado do botão. O primeiro toque prepara a medição, o segundo já sincroniza e os seguintes refinam a estimativa. **Toques** conta até quatro. Na web, o botão acende no segundo toque válido. A indicação muda para **Sincronizado** ao confirmar os quatro toques.
+3. Troque de ressonância à vontade. O andamento continua o mesmo. Se a banda mudar de ritmo ou as luzes saírem do tempo, volte a marcar de quatro a oito batidas regulares. Para marcar uma música nova, espere dois segundos antes de tocar novamente.
+4. Para sair do Tap, escolha qualquer velocidade fixa. **Estático** pausa os ciclos, **Normal** recupera a velocidade original. **Parar** encerra a coreografia e mantém o andamento disponível para a próxima entrada.
+
+O Tap mede de **45 a 200 BPM** e vale apenas para as dez ressonâncias. O BPM no topo do QLC+ é independente. Com o Tap ativo, a leitura **Manual (%)** fica em zero. A intensidade geral continua disponível. O sistema abre em Normal 100%.
+
+Um operador de cada vez deve marcar o ritmo. O desktop e os navegadores usam o mesmo relógio na mesa, inclusive após uma reconexão. Um toque isolado não muda a velocidade e a indicação de espera desaparece em cerca de 1,8 s. O painel não escuta o áudio. O Wi-Fi, o instante em que o QLC+ recebe cada comando e a regularidade da banda influenciam o resultado.
+
+| Ressonância | Como acompanhar a música |
+| --- | --- |
+| Supernova | O branco parte do centro a cada quatro tempos. |
+| Voltage | Os lados alternam a cada batida e completam o ciclo em duas. |
+| Pulse | Chamada e resposta em contratempo dentro de quatro tempos. |
+| Prisma | O foco central se recompõe em quatro tempos. |
+| Vortex | A rotação principal ocupa oito tempos. |
+| Tidal | A crista luminosa percorre o palco em quatro tempos. |
+| Aurora, Eden e Nebula | A cortina, a luz de fundo ou a nuvem acompanha uma frase de oito tempos. |
+| Glory | A respiração branca se distribui por dezesseis tempos. |
+
+As luzes entram no ritmo e saem dele gradualmente em cerca de 0,7 s. As ondas dos MOVEs acompanham frases de quatro ou oito tempos, dobradas quando necessário para preservar a cadência mecânica de Normal. Os percursos longos e as trocas de óptica conservam sua sequência. A duração das transições entre estados independe do BPM.
 
 ## Dez coreografias
 
@@ -34,7 +58,7 @@ Em **Supernova**, **Voltage**, **Pulse**, **Prisma** e **Vortex**, o branco dos 
 
 ### Evolução e focos
 
-A 100% de velocidade, a amplitude evolui em cerca de 24,5 s e a terceira cor atravessa a cena em 26,4 s. Esses ciclos coexistem com o pulso rápido e os percursos intermediários. A cadência é interna, sem sincronismo automático com a música.
+A 100% de velocidade, a amplitude evolui em cerca de 24,5 s e a terceira cor atravessa a cena em 26,4 s. Esses ciclos coexistem com o pulso rápido e os percursos intermediários. No Tap, os acentos seguem o andamento marcado e as camadas de cor continuam evoluindo em paralelo.
 
 As únicas memórias de destino das coreografias são **Frente do Altar, Laterais, Laterais Cruzadas e Teto**. Igreja, Músicos, Fundo da Igreja e Corredor Central permanecem disponíveis manualmente e ficam fora das dez coreografias. As posições que já estavam ativas no controle manual podem ser o ponto de partida da transição.
 
@@ -50,18 +74,28 @@ O Universo 5 guarda o espelho dos controles manuais sem conexão física. A fun�
 
 Para conferir 120 segundos de cada estado com as posições gravadas, execute `node "QLC Data/verificacao/simular-ressonancias.cjs"`. O teste valida destinos, limites, óptica, branco dedicado, canais de estrobo e continuidade dos fachos. Não mede a geometria ou a velocidade mecânica dos aparelhos.
 
-Após editar `estados.js` ou `motor.js`, execute:
+O botão 2700 chama a função 981. A função 982 é um EFX sem aparelhos que guarda os pedidos de estado e andamento nos atributos 3 e 5. O atributo 6 guarda o instante do toque no relógio da mesa, e o atributo 4 informa o BPM ao monitor 2701. O contador 2702–2707 usa o índice 9 do banco interno 46. Não há novo universo nem pulsos de rede por batida. A função 960 ajusta uma reta aos últimos oito toques válidos, usa o BPM inteiro exibido e corrige a fase progressivamente.
+
+O atributo 3 conserva somente a última solicitação. O número da ressonância ocupa os quatro bits inferiores, com 11 para Parar e zero para um comando manual. O bit de valor 16 alterna para permitir que o operador chame o mesmo botão após uma interrupção. O arquivo `integracao.json` descreve a mesma sinalização nos emissores e no roteador dos MOVEs. Os antigos pedidos via Loopback 176, 178 e 182 deixam de participar da decisão. O espelho de intensidades e os avisos da console continuam independentes do Tap.
+
+O atributo 1 da mesma função guarda a borda dos PARs. O seletor 899 e o indicador leem a última ordem dos botões 627–632. Assim, uma leitura intermediária do Loopback durante a mistura dos canais não pode recolocar uma borda que o operador já desligou. A abertura do projeto inicializa a borda desligada.
+
+Após editar `estados.js`, `tap.js` ou `motor.js`, execute
 
 ```text
 python "QLC Data/ressonancia/atualizar-motor.py"
 python "QLC Data/ressonancia/atualizar-motor.py" --verificar
+node "QLC Data/verificacao/validar-tap.cjs"
 ```
 
-Em uma cópia isolada, carregada no QLC+ sem saída física, execute o ensaio das 90 trocas e o teste do painel:
+Em uma cópia isolada, carregada no QLC+ sem saída física, execute o ensaio das 90 trocas e o teste do painel
 
 ```text
-node "QLC Data/verificacao/validar-ressonancia.cjs" COPIA_LOOPBACK PORTA
+node "QLC Data/verificacao/validar-ressonancia.cjs" COPIA_LOOPBACK PORTA --tap
+node "QLC Data/verificacao/validar-ressonancia.cjs" COPIA_LOOPBACK PORTA --batidas
 python "QLC Data/verificacao/validar-ressonancia-web.py" COPIA_LOOPBACK PORTA
 ```
+
+Para testar quadro a quadro a volta para Louvor, use a [cópia com Art-Net local](../verificacao/README.md#tap-bpm-em-ressonância). O monitor WebSocket pode ler valores intermediários enquanto o QLC+ compõe os canais. Um valor isolado de zero nessa API precisa ser comparado com os quadros efetivamente transmitidos.
 
 O ensaio no local deve verificar cobertura de fachos, trajetória real durante a entrada e os ciclos, resposta mecânica a ±10 pontos e a leitura das diferenças de intensidade no palco. A tag `ponto-de-regresso` aponta para a versão de operação anterior à primeira Ressonância.

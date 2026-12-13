@@ -1,3 +1,31 @@
+## Tap BPM em Ressonância
+
+Com Node 22+, Python e lxml, na raiz do repositório
+
+```text
+python "QLC Data/ressonancia/atualizar-motor.py" --verificar
+node "QLC Data/verificacao/validar-tap.cjs"
+node "QLC Data/verificacao/simular-ressonancias.cjs"
+```
+
+A primeira simulação executa os scripts do próprio QXW, mede andamento e fase e verifica a ordem dos comandos simultâneos. A segunda confere as coreografias, a óptica dos MOVEs e as transições em velocidade manual. O [guia de Ressonância](../ressonancia/README.md#manutenção-e-ensaio) descreve a bateria para a cópia apenas com Loopback e os testes no Chromium.
+
+**Para medir a saída completa**, use uma instância exclusiva do QLC+ sem placa física conectada. Prepare a cópia de teste na pasta dos perfis e texturas, com o comando abaixo. Depois abra `loopback.qxw` no QLC+ 5.2.2 e habilite o servidor web. Confira a cópia efetivamente aberta e substitua PORTA pela porta desse servidor. Não execute ensaios na mesa da igreja.
+
+```text
+python "QLC Data/wiki/preparar-teste-loopback.py" --entrada "QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw" --saida /PASTA-DE-TESTE/loopback.qxw
+node "QLC Data/verificacao/validar-ressonancia.cjs" /PASTA-DE-TESTE/loopback.qxw PORTA --tap --artnet
+node "QLC Data/verificacao/validar-ressonancia.cjs" /PASTA-DE-TESTE/loopback.qxw PORTA --batidas --artnet
+node "QLC Data/verificacao/validar-ressonancia.cjs" /PASTA-DE-TESTE/loopback.qxw PORTA --prioridade --artnet
+node "QLC Data/verificacao/validar-culto-estavel.cjs" /PASTA-DE-TESTE/loopback.qxw PORTA /PASTA-DE-TESTE/culto-tap.json --tap
+node "QLC Data/verificacao/validar-retorno-culto.cjs" /PASTA-DE-TESTE/loopback.qxw PORTA --artnet
+node "QLC Data/verificacao/validar-ressonancia.cjs" /PASTA-DE-TESTE/loopback.qxw PORTA --borda --artnet
+```
+
+O receptor aceita apenas quadros ArtDMX completos do universo 0 em 127.0.0.1 → 127.0.0.2. O primeiro ensaio percorre 90 trocas com Tap ativo e retoma os controles. O segundo mede os picos dos PARs em Supernova e Voltage. O terceiro repete 32 vezes a sequência de estrobos, borda, velocidade, Supernova e Louvor para conferir se a última ação prevalece. O quarto examina a passagem de Supernova, Voltage e Glory para Louvor com a borda dos PARs ligada. Verifica a estabilidade de RGBW, temperaturas e 28 dimmers durante dez segundos após cada passagem. Esses testes excluem o trajeto USB, o cabeamento DMX, a rede Wi-Fi local de operação e a resposta física das luminárias.
+
+O ensaio de retorno confere a interrupção dos ritmos e compara os 28 dimmers com a leitura do monitor. Rode com GERAL a 100%. O ensaio de borda percorre as cinco opções e Desligada, passa por Supernova e Louvor e observa a saída por 80 segundos após apagar. Execute um ensaio por vez. A opção `--prioridade` mantém a página nativa aberta, como faz o painel web. O ensaio completo registra separadamente intervalos acima de 100 ms ao redesenhar a aba nativa.
+
 ## Revisão de código —04/11/2026
 
 - `verificar-checkpoint-atual.py`: valida também existência, SHA256 do ZIP e integridade/lista dos arquivos internos. `validar-backup-checkpoint.py` exercita perdas/corrupção em cópias temporárias.
@@ -94,7 +122,7 @@ A leitura preGM da API pode observar estados intermediários durante ritmos. Par
 python "QLC Data/wiki/preparar-teste-loopback.py" --entrada "QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw" --saida /PASTA-DE-TESTE/loopback.qxw
 ```
 
-Copie os sete QXFs adjacentes para essa pasta. O auxiliar remove as conexões físicas, acrescenta ArtNet restrito a loopback e preserva entrada/saída Loopback do Universo 3. Abra essa cópia numa instância separada. Na porta de exemplo 18775:
+Copie os oito QXFs adjacentes para essa pasta. O auxiliar remove as conexões físicas, acrescenta ArtNet restrito a loopback e preserva entrada/saída Loopback do Universo 3. Abra essa cópia numa instância separada. Na porta de exemplo 18775:
 
 ```text
 node "QLC Data/verificacao/validar-motor.cjs" /PASTA-DE-TESTE/loopback.qxw 18775 /CAMINHO/motor.json

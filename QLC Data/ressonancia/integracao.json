@@ -1,5 +1,5 @@
 {
-  "prefixo_roteador": "Engine.stopOnExit(false);\nif(!Engine.isFunctionRunning(960))Engine.startFunction(960);\n",
+  "prefixo_roteador": "Engine.stopOnExit(false);\nEngine.setFunctionAttribute(982,1,1);\nif(!Engine.isFunctionRunning(960))Engine.startFunction(960);\n",
   "trocas_roteador": [
     [
       "[10,11,22,23]",
@@ -14,19 +14,23 @@
       "Engine.getChannelValue(4,base"
     ],
     [
+      "var request=Engine.getChannelValue(2,224+g);",
+      "var request=g===8?Engine.getFunctionAttribute(982,1):Engine.getChannelValue(2,224+g);"
+    ],
+    [
       "route(i, current[i]);",
-      "{Engine.setFixture(46,6,(Engine.getChannelValue(2,182)+1)%255);route(i, current[i]);}"
+      "{Engine.setFunctionAttribute(982,3,Engine.getFunctionAttribute(982,3)===0?16:0);route(i, current[i]);}"
     ],
     [
       "route(m,inputs[m]);",
-      "{Engine.setFixture(46,6,(Engine.getChannelValue(2,182)+1)%255);route(m,inputs[m]);}"
+      "{Engine.setFunctionAttribute(982,3,Engine.getFunctionAttribute(982,3)===0?16:0);route(m,inputs[m]);}"
     ],
     [
       "!pendingPowerSync && dimmer !== dimmerInputs[j]) {",
-      "!pendingPowerSync && dimmer !== dimmerInputs[j]) {Engine.setFixture(46,6,(Engine.getChannelValue(2,182)+1)%255);"
+      "!pendingPowerSync && dimmer !== dimmerInputs[j]) {Engine.setFunctionAttribute(982,3,Engine.getFunctionAttribute(982,3)===0?16:0);"
     ]
   ],
-  "sinal": "Engine.setFixture(46,6,(Engine.getChannelValue(2,182)+1)%255);\n",
+  "sinal": "Engine.setFunctionAttribute(982,3,Engine.getFunctionAttribute(982,3)===0?16:0);\n",
   "emissores": [
     192,
     193,

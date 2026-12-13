@@ -25,9 +25,16 @@ errors = []
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=args.chromium, args=['--no-sandbox'])
     pages = []
+    tap_messages = []
+
+    def track_tap(message):
+        if message == 'QLC+API|setFunctionStatus|981|1':
+            tap_messages.append(message)
+
     for width, height in sizes:
-        page = browser.new_page(viewport={'width': width, 'height': height})
+        page = browser.new_page(viewport={'width': width, 'height': height}, has_touch=True)
         page.on('pageerror', lambda error: errors.append(str(error)))
+        page.on('websocket', lambda socket: socket.on('framesent', track_tap))
         page.goto(url)
         page.wait_for_function('operatorCompatible && !vcRoot.inert')
         page.locator('.page-tab', has_text='RESSONÂNCIA').click()
@@ -37,6 +44,11 @@ with sync_playwright() as playwright:
         assert speeds.locator('strong').all_text_contents() == ['0%', '40%', '70%', '100%', '130%']
         assert speeds.evaluate_all('buttons => buttons.every(b => b.scrollWidth <= b.clientWidth + 1)'), width
         assert page.locator('.resonance-sliders input[type="range"]').count() == 1
+        tap = page.get_by_role('button', name='TAP BPM', exact=True)
+        assert tap.is_visible() and tap.bounding_box()['height'] >= 44, (width, height)
+        assert page.locator('#tapReading').is_visible()
+        assert page.locator('.resonance-tempo').evaluate(
+            'e => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1'), width
         backgrounds = cards.evaluate_all("(cards) => cards.map(card => getComputedStyle(card).backgroundImage)")
         assert len(set(backgrounds)) == 10
         for name, background in zip(names, backgrounds):
@@ -93,5 +105,86 @@ with sync_playwright() as playwright:
         for page in pages:
             page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Inativo'")
         print('PASS: dois clientes, feedback de transição, troca interrompida e Parar.')
+
+        def check_tap(expected, count=4, tolerance=2):
+            for client in pages:
+                client.wait_for_function("""([bpm, n, tolerance]) => {
+                    const active = document.querySelector('.resonance-tempo .vc-button');
+                    const output = document.querySelector('#tapReading strong').textContent;
+                    const hint = n === 1 ? 'Toque de novo' : !bpm ? 'Toque no ritmo' :
+                        n < 4 ? n + ' de 4 toques' : 'Sincronizado';
+                    return resonanceStatus.taps === n && Math.abs(resonanceStatus.bpm - bpm) <= tolerance &&
+                        output === (bpm ? resonanceStatus.bpm + ' BPM' : '— BPM') &&
+                        document.querySelector('#tapReading span').textContent === hint &&
+                        active.getAttribute('aria-pressed') === String(bpm > 0);
+                }""", arg=[expected, count, tolerance], timeout=4000)
+            if expected:
+                check_speed(-1)
+                assert phone.inner_text('#tapReading') == desktop.inner_text('#tapReading')
+
+        def tap_button(client):
+            return client.get_by_role('button', name='TAP BPM', exact=True)
+
+        def beat(client, period, count=8):
+            # Tempo monotônico no navegador. Variar o tempo de pressão deve
+            # afetar somente o clique, nunca o instante enviado pela interface.
+            client.bring_to_front()
+            before = len(tap_messages)
+            tap_button(client).evaluate("""async (button, [ms, n]) => {
+                const start = performance.now();
+                for (let i=0; i<n; i++) {
+                    const wait = start + i * ms - performance.now();
+                    if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
+                    button.dispatchEvent(new PointerEvent('pointerdown', {isPrimary:true, button:0}));
+                    await new Promise(resolve => setTimeout(resolve, (i % 2 ? 45 : 110)));
+                    button.dispatchEvent(new PointerEvent('pointerup', {isPrimary:true, button:0}));
+                    button.dispatchEvent(new MouseEvent('click', {detail:1}));
+                }
+            }""", [period, count])
+            assert len(tap_messages) - before == count, 'Cada toque deve enviar um único comando'
+
+        tap_button(phone).tap()
+        check_tap(0, 1)
+        assert len(tap_messages) == 1, 'Toque na tela repetido ou não enviado'
+        check_speed(3)
+        check_tap(0, 0)
+        tap_button(desktop).focus()
+        desktop.keyboard.down('Space')
+        desktop.wait_for_timeout(370)
+        desktop.keyboard.down('Space')  # repetição do sistema
+        desktop.keyboard.up('Space')
+        check_tap(0, 1)
+        assert len(tap_messages) == 2, 'Tecla mantida não pode repetir o toque'
+        desktop.locator('.resonance-speeds .vc-button').nth(3).click()
+        check_tap(0, 0)
+        beat(phone, 500)
+        check_tap(120)
+        assert desktop.inner_text('.resonance-status span') == 'Inativo'
+        desktop.get_by_role('button', name='Supernova', exact=False).click()
+        phone.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Supernova · Ativo'")
+        check_tap(120)
+        if args.capturas:
+            for client in pages:
+                client.screenshot(path=args.capturas / f"tap-{client.viewport_size['width']}.png", full_page=True)
+        desktop.get_by_role('button', name='Voltage', exact=False).click()
+        phone.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Entrando em Voltage'")
+        beat(desktop, 400)
+        check_tap(150)
+        phone.evaluate('state.socket.close()')
+        phone.wait_for_function('vcRoot.inert')
+        phone.wait_for_function('operatorConnected() && operatorCompatible && !vcRoot.inert')
+        phone.locator('.page-tab', has_text='RESSONÂNCIA').click()
+        check_tap(150)
+        phone.get_by_role('button', name='PARAR', exact=True).click()
+        desktop.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Inativo'")
+        check_tap(150)
+        for index in (0, 1, 2, 4, 3):
+            if index:
+                beat(phone, 500, 4)
+                check_tap(120, tolerance=5)
+            desktop.locator('.resonance-speeds .vc-button').nth(index).click()
+            check_speed(index)
+            check_tap(0, 0)
+        print('PASS: toque, teclado, 120 e 150 BPM, troca de estado, reconexão, Parar e cinco saídas manuais.')
     assert not errors, errors
     browser.close()

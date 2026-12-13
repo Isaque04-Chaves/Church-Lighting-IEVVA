@@ -1,21 +1,8 @@
 // Exercita o script embarcado com as memórias do próprio QXW, sem conexão ao QLC+.
 const fs = require('node:fs');
 const vm = require('node:vm');
-const path = require('node:path');
 const assert = require('node:assert/strict');
-const {execFileSync} = require('node:child_process');
-const project = path.join(__dirname,'../infraestrutura-iluminacao-igreja-univ1.qxw');
-const {script,inputs} = JSON.parse(execFileSync('python3',['-c',`
-import sys,json,xml.etree.ElementTree as E
-from urllib.parse import unquote
-r=E.parse(sys.argv[1])
-motor=r.find('.//{*}Engine/{*}Function[@ID="960"]')
-levels={}
-for i in [*range(800,864),*range(2004,2036)]:
- level=r.find('.//{*}Slider[@ID="%s"]/{*}Level'%i)
- levels[level.findtext('{*}Channel')]=int(level.get('Value'))
-print(json.dumps(dict(inputs=levels,script='\\n'.join(unquote(x.text or '') for x in motor.findall('{*}Command')))))
-`,project]));
+const {script,inputs}=require('./ler-ressonancia.cjs');
 const ctx=vm.createContext({Engine:{getChannelValue(u,ch){assert.equal(u,2);assert(ch in inputs);return inputs[ch];}}});
 vm.runInContext(script.split('Engine.stopOnExit(false);')[0],ctx);
 ctx.resonancePositions={};
@@ -129,12 +116,19 @@ const clock = vm.createContext({
   Engine: {
     getChannelValue(u,ch) {
       if (u !== 2) return 0;
-      if (ch === 176) return 5;
-      if (ch === 178) return commands[Math.floor(tick / 50)];
       return inputs[ch] || 0;
     },
     isFunctionRunning: () => false,
-    getFunctionAttribute: () => 255,
+    getFunctionAttribute(id, attribute) {
+      if (id !== 982) return 255;
+      if (attribute === 3) return tick ? 5 : 0;
+      return attribute === 5 ? commands[Math.floor(tick / 50)] : 0;
+    },
+    setFunctionAttribute(id, attribute, value) {
+      assert.equal(id, 982);
+      assert([3,5].includes(attribute));
+      assert.equal(value, 0);
+    },
     setFixture() {}, stopOnExit() {},
     waitTime(ms) {
       assert.equal(ms, step);

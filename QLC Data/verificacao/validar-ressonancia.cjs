@@ -1,10 +1,34 @@
 /* Requer Node 22+ e o QXW de ensaio já carregado no QLC+. */
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
-const [workspace, port = '9999', scope] = process.argv.slice(2);
-assert(!scope || ['--trocas', '--controles'].includes(scope));
+const [workspace, port = '9999', ...options] = process.argv.slice(2);
+const artnet = options.includes('--artnet');
+const [scope, extra] = options.filter(option => option !== '--artnet');
+assert(!extra && /^\d+$/.test(port));
+assert(!scope || ['--trocas', '--controles', '--tap', '--batidas', '--prioridade', '--borda'].includes(scope));
+assert(scope !== '--borda' || artnet, 'O teste de borda exige --artnet');
 assert(workspace, 'Informe o caminho do QXW de teste');
-execFileSync('python3', ['-c', `
+let latest, lastPacket, handoff, pageChange, edgeCheck;
+const udp = artnet && require('./artnet-local.cjs')(workspace, levels => {
+  // O restante do ensaio usa endereços DMX a partir de 1.
+  latest = [0, ...levels];
+  const now = performance.now();
+  if (pageChange && lastPacket) pageChange.gap = Math.max(pageChange.gap, now - lastPacket);
+  lastPacket = now;
+  if (handoff) {
+    handoff.frames++;
+    if (!handoff.zero && dimmers.slice(0, 16).some(address => latest[address] === 0)) {
+      handoff.zero = latest;
+    }
+  }
+  if (edgeCheck) {
+    edgeCheck.frames++;
+    if (dimmers.slice(0, 16).some(address => latest[address + 8] !== edgeCheck.value)) {
+      edgeCheck.mismatch ||= {frame:edgeCheck.frames, values:dimmers.slice(0,16).map(a => latest[a+8])};
+    }
+  }
+});
+if (!artnet) execFileSync('python3', ['-c', `
 from lxml import etree as E
 import sys
 r=E.parse(sys.argv[1]); n={'q':r.getroot().nsmap[None]}
@@ -20,6 +44,10 @@ socket.onmessage = ({data}) => {
   if (pending && String(data).startsWith('QLC+API|getChannelsValues|')) pending(String(data));
 };
 function channels() {
+  if (artnet) {
+    assert(latest && performance.now() - lastPacket < 200, 'Sem quadros ArtDMX recentes no loopback');
+    return Promise.resolve(latest);
+  }
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error('Sem resposta DMX')), 4000);
     pending = data => {
@@ -51,6 +79,23 @@ async function until(check, label, timeout = 6500) {
     await wait(100);
   } while (Date.now() < deadline);
   throw new Error(label);
+}
+// No QLC+ com renderização por software, a mudança da página nativa pode
+// bloquear a fila de mensagens. Espere a página pedida e o primeiro quadro
+// posterior à confirmação, sem relaxar a validade das amostras de operação.
+async function openPage(index) {
+  pageChange = {gap: 0};
+  socket.send('VC_PAGE|' + index);
+  await until(async () => {
+    const response = await fetch(origin + '/vc.json', {signal: AbortSignal.timeout(4000)});
+    return (await response.json()).selectedPage === index;
+  }, 'Aba nativa ' + index);
+  if (artnet) {
+    const ready = performance.now();
+    await until(() => lastPacket > ready, 'Sem saída após abrir a aba ' + index, 1500);
+    if (pageChange.gap > 100) console.log('Intervalo ao abrir a aba', index, Math.round(pageChange.gap), 'ms');
+  }
+  pageChange = null;
 }
 const call = id => socket.send(`QLC+API|setFunctionStatus|${id}|1`);
 const functions = [961, 962, 974, 963, 964, 970, 971, 975, 972, 973];
@@ -115,11 +160,16 @@ async function choose(mode) {
   call(functions[mode]);
   await until(stateIs(mode + 1 + stopCode), `Entrada no estado ${mode + 1}`);
 }
+let tapBpm;
 async function verifyActive(mode) {
   const widgets = await until(async () => {
     const state = await snapshot();
     return state.get(2610)?.value === mode + 1 && state;
   }, `Estado ${mode + 1} ativo`);
+  if (scope === '--tap') {
+    assert.equal(widgets.get(2701).value, tapBpm, 'Mantém o BPM na troca');
+    assert.equal(widgets.get(2705).value, tapBpm ? 4 : 0, 'Mantém a confirmação dos toques');
+  }
   for (let index = 0; index < functions.length; index++) {
     assert.equal(widgets.get(indicators[index])?.value, index === mode ? 2 : 0, 'Indicador da console nativa');
   }
@@ -130,9 +180,55 @@ async function verifyActive(mode) {
   return frame;
 }
 
+// Picos do branco dos PARs centrais em Supernova e das extremidades em Voltage.
+// Usa o relógio da máquina de ensaio e amostra o universo a cada ~25 ms.
+// O teste não tem como medir o atraso do cabo, do receptor ou do aparelho.
+async function measureBeats(mode, interval) {
+  const start = performance.now();
+  for (let i = 0; i < 8; i++) {
+    if (i) await wait(Math.max(0, start + interval * i - performance.now()));
+    call(981);
+  }
+  await wait(220);
+  const widgets = await snapshot();
+  const bpm = widgets.get(2701).value;
+  assert(Math.abs(bpm - 60000 / interval) <= 2, 'Leitura de BPM divergente ' + bpm);
+  assert.equal(widgets.get(2705).value, 4);
+  const beat = 60000 / bpm;
+  const period = mode === 0 ? beat * 4 : beat;
+  const peaks = [];
+  let current;
+  const end = performance.now() + period * 5.5;
+  while (performance.now() < end) {
+    const frame = await channels();
+    const time = performance.now() - start;
+    const [a, b] = mode === 0 ? [75, 85] : [5, 155];
+    const value = Math.max(frame[a], frame[b]);
+    if (value > 110) {
+      if (!current || current.value < value) current = {time, value, side: frame[a] > frame[b]};
+    } else if (current) {
+      peaks.push(current);
+      current = null;
+    }
+    await wait(24);
+  }
+  assert(peaks.length >= 5, JSON.stringify(peaks));
+  const gaps = peaks.slice(1).map((peak, j) => peak.time - peaks[j].time);
+  const avg = gaps.reduce((a,b) => a + b, 0) / gaps.length;
+  const offsets = peaks.map(({time}) => time - period * Math.round(time / period));
+  console.log('Picos', mode === 0 ? 'Supernova' : 'Voltage', bpm, 'BPM / intervalos ms',
+    gaps.map(Math.round), 'média', Math.round(avg), 'fase ms', offsets.map(Math.round));
+  assert(gaps.every(ms => Math.abs(ms - period) < 105), 'Batida ausente ou duplicada');
+  assert(Math.abs(avg - period) < 32, 'Cadência média');
+  assert(offsets.every(ms => Math.abs(ms) < 160), 'Acento deslocado dos toques');
+  if (mode === 1) {
+    assert(peaks.slice(1).every((peak, j) => peak.side !== peaks[j].side), 'Contraponto');
+  }
+}
+
 socket.onopen = async () => {
   try {
-    socket.send('VC_PAGE|3');
+    await openPage(3);
     await wait(1100);
     const initial = await channels();
     call(979);
@@ -141,9 +237,89 @@ socket.onopen = async () => {
       const widgets = await snapshot();
       return widgets.get(43)?.value === 255 && widgets.get(2609)?.value === 255;
     }, 'GERAL a 100% nas duas abas antes de medir a saída');
+    if (scope === '--tap') {
+      const start = performance.now();
+      for (let i = 0; i < 8; i++) {
+        if (i) await wait(Math.max(0, start + 500 * i - performance.now()));
+        call(981);
+      }
+      tapBpm = await until(async () => {
+        const values = await snapshot();
+        return values.get(2705).value === 4 && values.get(2701).value;
+      }, 'Toques reconhecidos no QLC+');
+      assert(Math.abs(tapBpm - 120) <= 2, '120 BPM, leitura ' + tapBpm);
+      console.log('PASS: Tap na mesa', tapBpm, 'BPM');
+    }
+    if (scope === '--borda') {
+      // A última seleção deve sobreviver a uma entrada e uma saída do motor.
+      // Exercita a sequência 5 → apagar que antes recuperava 225 por 40 ms.
+      const values = [0,25,75,125,175,225];
+      const checkEdge = async (choice, duration) => {
+        const value = values[choice];
+        await until(async () => {
+          const frame = await channels();
+          return dimmers.slice(0,16).every(address => frame[address + 8] === value);
+        }, 'Seleção da borda ' + choice);
+        edgeCheck = {value, frames:0};
+        await wait(duration);
+        assert(edgeCheck.frames >= duration / 30, 'Poucos quadros ArtDMX na borda');
+        assert(!edgeCheck.mismatch, 'Borda ' + choice + ' instável ' + JSON.stringify(edgeCheck.mismatch));
+        console.log('PASS: borda',choice,'nos 16 PARs durante',edgeCheck.frames,'quadros');
+        edgeCheck = null;
+      };
+      call(193);
+      await wait(3200);
+      for (const choice of [1,2,3,4,5,0,4,1,3,2,5]) {
+        call(627 + choice);
+        await checkEdge(choice, 450);
+      }
+      await choose(0);
+      await verifyActive(0);
+      call(193);
+      await until(stateIs(0), 'Louvor assume após a Ressonância');
+      await checkEdge(5, 3000);
+      call(199);
+      await wait(3200);
+      await checkEdge(0, 80000);
+      return;
+    }
+    if (scope === '--prioridade') {
+      // Estrobos e borda também solicitam a saída da Ressonância. Comandos
+      // antigos não podem reaparecer e cancelar a entrada de Supernova.
+      for (let turn = 0; turn < 32; turn++) {
+        // O painel web chama diretamente as funções, mantendo a aba da mesa.
+        call(213);
+        await wait(300);
+        call(212);
+        await wait(85);
+        call(632);
+        await wait(250);
+        call(979);
+        call(961);
+        await wait(550);
+        assert(await stateIs(12)(), 'Supernova deve prevalecer na repetição ' + (turn + 1));
+        call(193);
+        await wait(420);
+        assert(await stateIs(stopCode)(), 'Louvor deve prevalecer na repetição ' + (turn + 1));
+      }
+      await until(stateIs(0), 'Conclusão de Louvor');
+      console.log('PASS: 32 entradas em Supernova intercaladas com 32 devoluções ao Culto');
+      return;
+    }
     const order = transitionOrder();
     await choose(order[0]);
     await verifyActive(order[0]);
+    if (scope === '--batidas') {
+      await measureBeats(0, 500);
+      await choose(1);
+      await verifyActive(1);
+      await measureBeats(1, 400);
+      call(965);
+      await until(stateIs(0), 'Parar durante Tap');
+      call(979);
+      console.log('PASS: relógio e acentos no universo DMX do QLC+');
+      return;
+    }
     if (scope !== '--controles') {
       const tested = new Set();
       for (let i = 1; i < order.length; i++) {
@@ -173,6 +349,14 @@ socket.onopen = async () => {
     call(functions[8]);
     await wait(650);
     assert(await stateIs(9)(), 'O botão ativo não interrompe nem reinicia');
+    if (scope === '--tap') {
+      call(979);
+      await until(async () => {
+        const values = await snapshot();
+        return !values.get(2701).value && !values.get(2705).value && values.get(2693).value === 100;
+      }, 'Volta à velocidade manual depois das trocas');
+      tapBpm = 0;
+    }
     for (const [index, percent] of [0, 40, 70, 100, 130].entries()) {
       call(976 + index);
       await until(async () => (await snapshot()).get(2693)?.value === percent, 'Velocidade ' + percent);
@@ -240,12 +424,12 @@ socket.onopen = async () => {
     socket.send('QLC+API|setFunctionStatus|967|0');
     await wait(300);
     await choose(0);
-    await wait(250); // Dá tempo ao QLC+ de consumir o primeiro pulso interno.
+    await wait(250); // Interrompe a transição já iniciada.
     call(202); // PAR Azul, de fora da aba.
     await until(stateIs(stopCode), 'Comando manual interrompe a entrada');
     await until(stateIs(0), 'Comando manual assume o controle');
     await until(async () => (await channels())[4] === 255, 'Azul original voltou', 5000);
-    socket.send('VC_PAGE|2');
+    await openPage(2);
     call(213); // Estrobos azuis em Outras Luzes.
     await until(async () => {
       const frame = await channels();
@@ -271,13 +455,14 @@ socket.onopen = async () => {
       const frame = await channels();
       return strobeAddresses.every(address => frame[address + 4] === 255 && fullWhitePanel(frame, address));
     }, 'Botão branco deixa os quatro canais em 255');
-    socket.send('VC_PAGE|3');
+    await openPage(3);
     call(632); // Borda 5 permanece configurada na base manual.
-    await wait(250); // Se a borda já estava ativa, CH9 sozinho não confirma o consumo do comando manual.
+    await wait(250); // Aguarda a seleção da borda antes da troca.
     await until(async () => (await channels())[9] === 225, 'Borda ativada na saída manual');
     call(979);
     await choose(0);
     await verifyActive(0);
+    if (artnet) handoff = {frames:0};
     call(193); // Louvor devolve o controle e preserva a borda selecionada.
     const handoffEnd = Date.now() + 3300;
     while (Date.now() < handoffEnd) {
@@ -285,6 +470,12 @@ socket.onopen = async () => {
       assert(dimmers.slice(0, 16).every(address => frame[address] > 0),
         'A restauração da borda não deve apagar os PARs na entrada de Louvor. DMX ' + dimmers.slice(0,16).map(i => frame[i]).join(','));
       await wait(50);
+    }
+    if (artnet) {
+      assert(handoff.frames >= 100, 'Poucos quadros ArtDMX');
+      assert(!handoff.zero, 'Zero em PAR durante a volta para Louvor');
+      console.log('PASS: todos os', handoff.frames, 'quadros ArtDMX na volta para Louvor com a borda ativa');
+      handoff = null;
     }
     await until(stateIs(0), 'Louvor encerra a Ressonância');
     assert.equal((await channels())[9], 225, 'Louvor restaura a borda selecionada');
@@ -297,4 +488,5 @@ socket.onopen = async () => {
     socket.close();
   }
 };
+socket.onclose = () => { if (udp) udp.close(); };
 socket.onerror = () => { process.exitCode = 1; console.error('WebSocket do QLC+ indisponível'); };

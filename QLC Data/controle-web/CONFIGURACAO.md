@@ -7,13 +7,13 @@ Referência: **QLC+ 5.2.2** e projeto `infraestrutura-iluminacao-igreja-univ1.qx
 1. Baixe a mesma revisão do projeto e de `QLC Data/controle-web/`. Extraia o [pacote de operação](../pacote-operacao-ievva.zip) completo em uma pasta local. Mantenha os oito QXFs e a pasta de texturas da Ressonância junto do QXW.
 2. Abra o QXW no QLC+ 5.2.2. Confira as seis páginas da Virtual Console **CULTO, PAR LED, OUTRAS LUZES, RESSONÂNCIA, MOVIMENTOS e MOVIMENTO AVANÇADO**. Entre em modo de operação para usar os controles. Preserve o patch e a configuração USB existentes.
 3. Localize a pasta **web** da instalação do QLC+. Ela deve conter `webaccess-v5.js` e `webaccess-v5.css`. Não é a pasta onde foi extraído o QXW. O caminho depende de como o QLC+ foi instalado.
-4. Execute o instalador abaixo a partir de `QLC Data/controle-web/`. Ele copia o painel para o QLC+. As oito texturas já vêm embutidas em `operadores.css`. Os arquivos originais `webaccess-v5.*` ficam na pasta. Se a instalação exigir permissão de administrador, use essa permissão somente para a instalação dos arquivos.
+4. Execute o instalador abaixo a partir de `QLC Data/controle-web/`. Ele copia o painel para o QLC+. As dez texturas já vêm embutidas em `operadores.css`. Os arquivos originais `webaccess-v5.*` ficam na pasta. Se a instalação exigir permissão de administrador, use essa permissão somente para a instalação dos arquivos.
 
    ```text
    python instalar-controle.py --web-dir "CAMINHO DA PASTA WEB DO QLC+"
    ```
 
-   Em uma instalação existente, copie o novo `operadores.css` e o novo `operadores.html` para essa mesma pasta e recarregue a página no celular.
+   Em uma instalação existente, execute novamente o instalador para atualizar o HTML, o CSS e os scripts. Abra o QXW da mesma revisão e recarregue a página no tablet ou celular.
 
 5. No menu de rede do QLC+ 5.2.2, abra **Server setup / Configuração do servidor**. Selecione **Web server**, use **Start server / Iniciar servidor** e confira o estado **Running / Em execução**. A opção **Native server** atende outro tipo de cliente. Opcionalmente marque início automático. Os rótulos dependem do idioma instalado.
 6. Confira a porta de escuta. A porta web padrão é **9999** quando não foi sobrescrita. Para iniciar por linha de comando, o QLC+ 5.2.2 aceita `--web --web-port 9999`; use esses parâmetros no executável da sua instalação junto do caminho do QXW. Se já houver uma instância na porta, não abra outra disputando a mesma porta.
@@ -36,11 +36,11 @@ Os controles são construídos a partir de `/vc.json` do QLC+, usando os IDs da 
 | Página | O que conferir |
 | --- | --- |
 | CULTO | Cenas, brilho geral e ritmos |
-| PAR LED | Cores e nível dos 20 PARs, bordas/velocidade e ritmos |
+| PAR LED | Cores e nível dos 16 PARs, bordas/velocidade e ritmos |
 | OUTRAS LUZES | Cores, níveis individuais e de grupo, ritmos e controles existentes de fumaça |
-| MOVIMENTO AVANÇADO | Quatro pads, brilhos, centralização, sincronismos, acender/apagar e ajustes existentes |
-| RESSONÂNCIA | Quatro estados contínuos, Velocidade, Intensidade Geral e Parar |
-| MOVIMENTOS | PADRÃO e BLACKOUT no topo |
+| RESSONÂNCIA | Dez estados, [Tap BPM](../ressonancia/README.md#tap-bpm), cinco velocidades fixas, Intensidade Geral e Parar |
+| MOVIMENTOS | Cenas de posição, cores, efeitos, acender, apagar e brilho dos quatro MOVEs |
+| MOVIMENTO AVANÇADO | Quatro pads, centralização, sincronismos e edição de posições no perfil técnico |
 | Demais abas | PARAR EFEITOS e BLACKOUT no topo |
 
 A exigência é espelhar todos os **controles operacionais visíveis** da console. Fontes internas ocultas, controles fora da tela e o SpeedDial interno não se tornam comandos extras no celular. Os focos reservados mantêm o bloqueio. A verificação de navegador compara os controles visíveis do XML com os elementos disponíveis em cada página, inclusive ao expandir os ritmos.
@@ -55,7 +55,7 @@ Faça primeiro o ensaio em uma cópia sem saída física. No local, com o respon
 | --- | --- |
 | Não abre nem no computador | Servidor Web em execução, porta e instalação do QLC+ |
 | Abre no computador, mas não no celular | IPv4 correto, mesma rede, firewall e isolamento de clientes/convidados |
-| 404 em operadores.html | Os quatro arquivos foram copiados para a pasta web usada pela instalação ativa |
+| 404 em operadores.html | Os cinco arquivos foram copiados para a pasta web usada pela instalação ativa |
 | Conecta, mas controles ficam bloqueados | QLC+ 5.2.2 e projeto/interface da mesma revisão; leia o aviso da página |
 | Alterações não aparecem | Recarregar página/cache; conferir se foi atualizada a instalação realmente aberta |
 | A tela responde, mas aparelhos não | Saída USB/DMX e liberação local com o responsável; conexão web não comprova saída física |

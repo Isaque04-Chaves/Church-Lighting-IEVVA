@@ -18,7 +18,7 @@ from lxml import etree as E
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
-from ressonancia.integracao import MIRROR, original_emitter, original_router
+from ressonancia.integracao import EXTENSION, MIRROR, SIGNAL, original_emitter, original_router
 
 PROJECT = BASE / 'infraestrutura-iluminacao-igreja-univ1.qxw'
 MOVES = {10, 11, 22, 23}
@@ -117,9 +117,38 @@ def audit(schema=None, package=None):
                 require(int(fx) in fixtures and int(channel) < int(text(fixtures[int(fx)], 'Channels')), 'Canal de script fora do modo')
     subprocess.run(['node', '-e', 'const s=JSON.parse(require("fs").readFileSync(0,"utf8"));for(const [id,code] of Object.entries(s)){try{new Function("Engine",code)}catch(e){throw Error(id+": "+e.message)}}'], input=json.dumps(scripts), text=True, check=True)
     require(int(engine.get('Autostart')) in functions, 'Autostart inexistente')
+    require(scripts[643].count(SIGNAL.strip()) == 3 and
+            all(scripts[id].startswith(SIGNAL) for id in EXTENSION['emissores']),
+            'Sinal manual ausente no roteador ou em um botão')
     scripts[643] = original_router(scripts[643])
-    resonance_source = (BASE/'ressonancia/estados.js').read_text() + '\n' + (BASE/'ressonancia/motor.js').read_text()
+    resonance_source = '\n'.join((BASE/'ressonancia'/name).read_text() for name in ('estados.js', 'tap.js', 'motor.js'))
     require(scripts[960].endswith(resonance_source.rstrip()), 'Fonte da Ressonância diverge da função 960')
+    by_id = dict(zip(ids, widgets))
+    require(by_id[2700].getparent().get('ID') == by_id[2701].getparent().get('ID') == '2600'
+            and by_id[2700].find('q:Function', ns).get('ID') == '981'
+            and by_id[2701].findtext('q:SliderMode', namespaces=ns) == 'Adjust'
+            and dict(by_id[2701].find('q:Adjust', ns).attrib) == {'Attribute': '4', 'Function': '982'},
+            'Vínculo do toque ou do monitor BPM inválido')
+    require(functions[982].get('Type') == 'EFX' and not functions[982].findall('.//q:Fixture', ns),
+            'Monitor BPM deve permanecer sem aparelhos')
+    require(text(fixtures[46], 'Universe') == '2' and text(fixtures[46], 'Address') == '176'
+            and 'Engine.setFixture' not in scripts[981]
+            and 'Engine.setFunctionAttribute(982, 6, stamp / 256)' in scripts[981]
+            and 'setBPM' not in scripts[981] + scripts[960], 'Tap deve usar somente atributos internos')
+    for code, command_id in enumerate([961,962,974,963,964,970,971,975,972,973,965], 1):
+        require(f'Engine.setFunctionAttribute(982, 3, {code} +' in scripts[command_id],
+                'Chamada de Ressonância inválida')
+    for code, command_id in enumerate(range(976, 981), 1):
+        require(f'Engine.setFunctionAttribute(982, 5, {code})' in scripts[command_id],
+                'Velocidade de Ressonância inválida')
+    for page, frame in enumerate((1, 44, 210, 2600, 2100, 275)):
+        widget = by_id[2702 + page]
+        source = widget.find('q:Input', ns)
+        require(widget.getparent().get('ID') == str(frame)
+                and source.get('Universe') == '2' and source.get('Channel') == '185'
+                and widget.find('q:Level', ns).get('HighLimit') == '5'
+                and not widget.findall('q:Level/q:Channel', ns), 'Contador de toques inconsistente')
+    checks.append('Tap BPM independente, monitor sem aparelhos, seis contadores e retomada manual')
     rhythm_scenes = [f for f in functions.values() if f.get('Type') == 'Scene' and f.get('Path') == 'Interno/Ritmos']
     require(all(f.get('Hidden', 'False') != 'True' for f in rhythm_scenes), 'Cenas ocultas perdem níveis quando o QLC+ salva o projeto')
     active_chasers = set(json.loads((BASE / 'wiki/console-nativa-audit.json').read_text())['chasers'].values())
@@ -188,7 +217,6 @@ def audit(schema=None, package=None):
         require(pad.get('InvertedAppearance', '0') == '0' and all(axis.get('Reverse', 'False') == 'False' for axis in pad.findall('q:Fixture/q:Axis', ns)), 'Pad com inversão adicional')
     checks.append('Oito leituras nativas percentuais sem canais DMX, ligadas apenas a marcadores sem saída')
 
-    by_id = {int(w.get('ID')): w for w in widgets}
     require(not {504, 2130, 2131, 2132, 2133, 2164}.intersection(by_id), 'Controles de estrobo dos MOVEs devem estar fora do painel')
     require(by_id[275].find('q:PIN', ns) is not None and bool(by_id[275].findtext('q:PIN', namespaces=ns)), 'Aba avançada sem PIN contra alterações acidentais')
     require(by_id[500].find('q:Multipage', ns).get('PagesNum') == '2', 'Movimento Avançado deve ter Efeitos e Posições')

@@ -1561,7 +1561,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -1909,7 +1909,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -2257,7 +2257,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -2605,7 +2605,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -2953,7 +2953,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -3301,7 +3301,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -3649,7 +3649,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -3997,7 +3997,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -4485,7 +4485,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C1%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -4721,7 +4721,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C2%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -4957,7 +4957,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C3%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -5193,7 +5193,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C4%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -5429,7 +5429,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C5%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -5665,7 +5665,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C6%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -5901,7 +5901,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C7%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -6137,7 +6137,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -6380,7 +6380,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C1%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -6464,7 +6464,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C2%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -6548,7 +6548,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C3%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -6632,7 +6632,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C4%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -6716,7 +6716,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C1%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -6816,7 +6816,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C2%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -6916,7 +6916,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C3%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -7016,7 +7016,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C4%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
@@ -7116,7 +7116,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
    <Command>Engine.setFixture%2838%2C144%2C20%29%3B</Command>
@@ -7128,7 +7128,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
    <Command>Engine.setFixture%2838%2C144%2C21%29%3B</Command>
@@ -7186,7 +7186,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C1%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -7437,7 +7437,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C2%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -7841,7 +7841,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C3%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -8130,7 +8130,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C4%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -8383,7 +8383,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C5%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -8838,7 +8838,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C6%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -9103,7 +9103,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C1%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -9354,7 +9354,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C2%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -9674,7 +9674,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C3%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -9939,7 +9939,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C4%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -10192,7 +10192,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C5%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -10473,7 +10473,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C6%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -10738,7 +10738,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -10989,7 +10989,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -11309,7 +11309,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -11574,7 +11574,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -11827,7 +11827,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -12108,7 +12108,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -13958,7 +13958,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C1%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C1%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C1%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -14209,7 +14209,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C2%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C2%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C2%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -14669,7 +14669,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C3%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C3%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C3%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -14974,7 +14974,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C4%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C4%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C4%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -15227,7 +15227,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C5%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C5%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C5%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -16098,7 +16098,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C6%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C6%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C6%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -16341,7 +16341,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopFunction%28890%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -16639,7 +16639,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2838%2C%2016%2C%200%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2880%29%29%20return%3B</Command>
@@ -16652,7 +16652,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2838%2C%2017%2C%200%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2880%29%29%20return%3B</Command>
@@ -16665,7 +16665,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2838%2C%2018%2C%200%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2880%29%29%20return%3B</Command>
@@ -16678,7 +16678,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2838%2C%2019%2C%200%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2880%29%29%20return%3B</Command>
@@ -16691,7 +16691,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2838%2C%2020%2C%200%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2880%29%29%20return%3B</Command>
@@ -16722,7 +16722,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%28%21Engine.isFunctionRunning%28643%29%29%7BEngine.startFunction%28643%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Breturn%3B%7D</Command>
    <Command>Engine.setFixture%2841%2C8%2C3%29%3B</Command>
@@ -17623,7 +17623,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C7%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -17904,7 +17904,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C7%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -18185,7 +18185,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -19478,7 +19478,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C4%2C7%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C228%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C5%2C7%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C7%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -19794,8 +19794,8 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C8%2C1%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C232%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C1%2C1%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%28%21Engine.isFunctionRunning%28899%29%29Engine.startFunction%28899%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
@@ -19804,8 +19804,8 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C8%2C2%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C232%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C1%2C2%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%28%21Engine.isFunctionRunning%28899%29%29Engine.startFunction%28899%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
@@ -19814,8 +19814,8 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C8%2C3%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C232%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C1%2C3%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%28%21Engine.isFunctionRunning%28899%29%29Engine.startFunction%28899%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
@@ -19824,8 +19824,8 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C8%2C4%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C232%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C1%2C4%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%28%21Engine.isFunctionRunning%28899%29%29Engine.startFunction%28899%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
@@ -19834,8 +19834,8 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C8%2C5%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C232%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C1%2C5%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%28%21Engine.isFunctionRunning%28899%29%29Engine.startFunction%28899%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
@@ -19844,8 +19844,8 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
-   <Command>Engine.setFixture%2844%2C8%2C6%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C232%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C1%2C6%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%28%21Engine.isFunctionRunning%28899%29%29Engine.startFunction%28899%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
@@ -19920,7 +19920,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.stopFunction%28639%29%3B</Command>
    <Command>Engine.stopFunction%28640%29%3B</Command>
@@ -19943,7 +19943,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.stopFunction%28638%29%3B</Command>
    <Command>Engine.stopFunction%28640%29%3B</Command>
@@ -19966,7 +19966,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.stopFunction%28638%29%3B</Command>
    <Command>Engine.stopFunction%28639%29%3B</Command>
@@ -20002,6 +20002,7 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C1%2C1%29%3B</Command>
    <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.startFunction%28886%29%3BEngine.startFunction%28887%29%3B</Command>
@@ -20129,7 +20130,7 @@
    <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7B</Command>
    <Command>%20%20var%20changed%3DJSON.stringify%28inputs%5Bm%5D%29%21%3D%3DJSON.stringify%28previous%5Bm%5D%29%2Cecho%3Dtrue%3B</Command>
    <Command>%20%20for%28var%20axis%3D0%3Baxis%3C2%3Baxis%2B%2B%29%7Bvar%20c%3Daxis%2A2%3Bif%28Math.abs%28inputs%5Bm%5D%5Bc%5D%2A256%2Binputs%5Bm%5D%5Bc%2B1%5D-padTargets%5Bm%5D%5Bc%5D%2A256-padTargets%5Bm%5D%5Bc%2B1%5D%29%3E257%29echo%3Dfalse%3B%7D</Command>
-   <Command>%20%20if%28changed%26%26%21echo%29%7B%7BEngine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3Broute%28m%2Cinputs%5Bm%5D%29%3B%7Dprevious%3Dinputs%3Breturn%3B%7D</Command>
+   <Command>%20%20if%28changed%26%26%21echo%29%7B%7BEngine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3Broute%28m%2Cinputs%5Bm%5D%29%3B%7Dprevious%3Dinputs%3Breturn%3B%7D</Command>
    <Command>%20%7D</Command>
    <Command>%7D</Command>
    <Command>var%20operationLevels%3D%5B%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%5D%3B</Command>
@@ -20196,7 +20197,7 @@
    <Command>function%20selectionTick%28%29%7B</Command>
    <Command>%20var%20blink%3DMath.floor%28Date.now%28%29%2F300%29%252%3B</Command>
    <Command>%20for%28var%20g%3D0%3Bg%3C9%3Bg%2B%2B%29%7B</Command>
-   <Command>%20%20var%20request%3DEngine.getChannelValue%282%2C224%2Bg%29%3B</Command>
+   <Command>%20%20var%20request%3Dg%3D%3D%3D8%3FEngine.getFunctionAttribute%28982%2C1%29%3AEngine.getChannelValue%282%2C224%2Bg%29%3B</Command>
    <Command>%20%20if%28request%21%3D%3DselectionRequests%5Bg%5D%29%7B</Command>
    <Command>%20%20%20var%20first%3DselectionRequests%5Bg%5D%3D%3D%3Dundefined%3BselectionRequests%5Bg%5D%3Drequest%3B</Command>
    <Command>%20%20%20if%28%21first%7C%7Crequest%21%3D%3D0%29selectionValues%5Bg%5D%3Drequest%2564%3B</Command>
@@ -20220,13 +20221,13 @@
    <Command>if%28pendingPadSync%26%26JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D</Command>
    <Command>if%28pendingPadSync%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%3D%3D%3D255%3F254%3ApadTargets%5Bm%5D%5Bc%5D%2B1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bif%28JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D%7D</Command>
    <Command>var%20first%20%3D%20inputPositions%28%29%3B%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B%20var%20current%20%3D%20inputPositions%28%29%3B</Command>
-   <Command>if%20%28%21pendingPadSync%20%26%26%20JSON.stringify%28first%29%20%3D%3D%3D%20JSON.stringify%28current%29%29%20%7B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20if%20%28JSON.stringify%28current%5Bi%5D%29%20%21%3D%3D%20JSON.stringify%28previous%5Bi%5D%29%29%20%7BEngine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3Broute%28i%2C%20current%5Bi%5D%29%3B%7D%20previous%20%3D%20current%3B%20%7D</Command>
+   <Command>if%20%28%21pendingPadSync%20%26%26%20JSON.stringify%28first%29%20%3D%3D%3D%20JSON.stringify%28current%29%29%20%7B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20if%20%28JSON.stringify%28current%5Bi%5D%29%20%21%3D%3D%20JSON.stringify%28previous%5Bi%5D%29%29%20%7BEngine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3Broute%28i%2C%20current%5Bi%5D%29%3B%7D%20previous%20%3D%20current%3B%20%7D</Command>
    <Command>if%28pendingPowerSync%29%7B</Command>
    <Command>%20var%20matched%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29if%28moveDimmerValue%28m%29%21%3D%3DpowerTarget%29matched%3Dfalse%3B</Command>
    <Command>%20if%28%21matched%29%7BEngine.setFixture%2838%2C46%2CpowerTarget%3D%3D%3D255%3F254%3A1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3BEngine.setFixture%2838%2C46%2CpowerTarget%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bmatched%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29if%28moveDimmerValue%28m%29%21%3D%3DpowerTarget%29matched%3Dfalse%3B%7D</Command>
    <Command>%20if%28matched%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29dimmerInputs%5Bm%5D%3DpowerTarget%3BpendingPowerSync%3Dfalse%3B%7D</Command>
    <Command>%7D</Command>
-   <Command>for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20dimmer%20%3D%20moveDimmerValue%28j%29%3B%20if%20%28%21pendingPowerSync%20%26%26%20dimmer%20%21%3D%3D%20dimmerInputs%5Bj%5D%29%20%7BEngine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B%20operationWrite%28fixtures%5Bj%5D%2C5%2Cdimmer%29%3B%20%7D%20dimmerInputs%5Bj%5D%3Ddimmer%3B%20%7D%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20level%20%3D%20Engine.getChannelValue%282%2C37%2Bj%29%3B%20if%20%28level%20%21%3D%3D%20shutterInputs%5Bj%5D%29%20operationWrite%28fixtures%5Bj%5D%2C6%2Clevel%29%3B%20shutterInputs%5Bj%5D%3Dlevel%3B%20%7D%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
+   <Command>for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20dimmer%20%3D%20moveDimmerValue%28j%29%3B%20if%20%28%21pendingPowerSync%20%26%26%20dimmer%20%21%3D%3D%20dimmerInputs%5Bj%5D%29%20%7BEngine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B%20operationWrite%28fixtures%5Bj%5D%2C5%2Cdimmer%29%3B%20%7D%20dimmerInputs%5Bj%5D%3Ddimmer%3B%20%7D%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20%7B%20var%20level%20%3D%20Engine.getChannelValue%282%2C37%2Bj%29%3B%20if%20%28level%20%21%3D%3D%20shutterInputs%5Bj%5D%29%20operationWrite%28fixtures%5Bj%5D%2C6%2Clevel%29%3B%20shutterInputs%5Bj%5D%3Dlevel%3B%20%7D%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
    <Command>positionTick%28%29%3BpositionFeedback%28%29%3B</Command>
    <Command>var%20readoutAddresses%20%3D%20%5B200%2C220%2C240%2C260%5D%3B%20for%20%28var%20r%20%3D%200%3B%20r%20%3C%204%3B%20r%2B%2B%29%20%7B%20for%20%28var%20axis%20%3D%200%3B%20axis%20%3C%202%3B%20axis%2B%2B%29%20%7B%20var%20base%20%3D%20readoutAddresses%5Br%5D%20%2B%20axis%20%2A%202%3B%20var%20position%20%3D%20Engine.getChannelValue%284%2Cbase%29%20%2A%20256%20%2B%20Engine.getChannelValue%284%2Cbase%20%2B%201%29%3B%20var%20readout%20%3D%20847%20%2B%20r%20%2A%202%20%2B%20axis%3B%20if%20%28%21Engine.isFunctionRunning%28readout%29%29%20%7B%20Engine.setFunctionAttribute%28readout%2C0%2C0.99%29%3B%20Engine.setFunctionAttribute%28readout%2C0%2C1%29%3B%20Engine.startFunction%28readout%29%3B%20%7D%20var%20displayed%20%3D%20Math.round%28axis%3D%3D%3D0%3FMath.max%280%2CMath.min%28100%2C%2853760-position%29%2A100%2F20480%29%29%3AMath.max%280%2CMath.min%28100%2C%28position-4352%29%2A100%2F28160%29%29%29%3B%20var%20percent%20%3D%20%28Math.max%281%2CMath.round%28displayed%20%2A%20255%20%2F%20100%29%29%20-%201%29%20%2F%20254%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20%7B%20Engine.setFunctionAttribute%28readout%2C128%2Cpercent%29%3B%20if%20%28Engine.isFunctionRunning%28readout%29%20%26%26%20Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20%7B%20var%20slot%3Dr%2A2%2Baxis%3B%20Engine.setFunctionAttribute%28readout%2CreadoutOverrideIds%5Bslot%5D%2Cpercent%29%3B%20if%20%28Math.abs%28Engine.getFunctionAttribute%28readout%2C0%29%20-%20percent%29%20%3E%200.000001%29%20readoutOverrideIds%5Bslot%5D%3DreadoutOverrideIds%5Bslot%5D%3E%3D4096%3F129%3AreadoutOverrideIds%5Bslot%5D%2B1%3B%20%7D%20%7D%20%7D%20%7D</Command>
    <Command>%7D</Command>
@@ -22267,7 +22268,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C5%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
@@ -22382,7 +22383,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C6%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
@@ -22497,7 +22498,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C7%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
@@ -22612,7 +22613,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
@@ -22727,7 +22728,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C9%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
@@ -22842,7 +22843,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C10%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
@@ -22957,7 +22958,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C11%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
@@ -23072,7 +23073,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C12%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
@@ -23227,7 +23228,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C10%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23237,7 +23238,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C11%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23247,7 +23248,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C12%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23257,7 +23258,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C13%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23267,7 +23268,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C14%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23277,7 +23278,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C15%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23287,7 +23288,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C16%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23297,7 +23298,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C17%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23323,7 +23324,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.stopFunction%28863%29%3B</Command>
    <Command>Engine.stopFunction%28865%29%3B</Command>
@@ -23356,7 +23357,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.stopFunction%28863%29%3B</Command>
    <Command>Engine.stopFunction%28864%29%3B</Command>
@@ -23373,7 +23374,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.stopFunction%28863%29%3B</Command>
    <Command>Engine.stopFunction%28864%29%3B</Command>
@@ -23390,7 +23391,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.stopFunction%28863%29%3B</Command>
    <Command>Engine.stopFunction%28864%29%3B</Command>
@@ -23487,7 +23488,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.stopFunction%28863%29%3B</Command>
    <Command>Engine.stopFunction%28864%29%3B</Command>
@@ -23508,7 +23509,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C18%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23518,7 +23519,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C19%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23528,7 +23529,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2838%2C144%2C30%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
@@ -23539,7 +23540,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2838%2C144%2C31%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
@@ -23550,7 +23551,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2838%2C144%2C32%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
@@ -23561,7 +23562,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2838%2C144%2C33%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
@@ -23572,7 +23573,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setBlackout%28false%29%3B</Command>
    <Command>Engine.startFunction%28377%29%3B</Command>
@@ -23680,7 +23681,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C4%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23691,7 +23692,7 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
-   <Command>Engine.setFixture%2846%2C6%2C%28Engine.getChannelValue%282%2C182%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C20%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
@@ -23822,12 +23823,13 @@
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
-   <Command>%2F%2F%20Os%20bot%C3%B5es%20publicam%20Off%2F1%E2%80%935%20no%20mesmo%20canal%20interno%20usado%20pelo%20feedback.</Command>
+   <Command>%2F%2F%20A%20sele%C3%A7%C3%A3o%20de%20borda%20%C3%A9%20a%20mesma%20do%20indicador.%20O%20Loopback%20pode%20devolver%20por</Command>
+   <Command>%2F%2F%20um%20instante%20a%20sele%C3%A7%C3%A3o%20anterior%20durante%20a%20composi%C3%A7%C3%A3o%20dos%20canais.</Command>
    <Command>var%20scenes%20%3D%20%5B892%2C%20893%2C%20894%2C%20895%2C%20896%2C%20897%5D%3B</Command>
    <Command>var%20activeScene%20%3D%20null%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>while%20%28true%29%20%7B</Command>
-   <Command>%20var%20selection%20%3D%20Engine.getChannelValue%282%2C%20232%29%20%25%2064%3B</Command>
+   <Command>%20var%20selection%20%3D%20Engine.getFunctionAttribute%28982%2C%201%29%3B</Command>
    <Command>%20var%20nextScene%20%3D%20scenes%5Bselection%20-%201%5D%20%7C%7C%20scenes%5B0%5D%3B</Command>
    <Command>%20if%20%28nextScene%20%21%3D%3D%20activeScene%29%20%7B</Command>
    <Command>%20%20%2F%2F%20Desativa%20tamb%C3%A9m%20uma%20cena%20que%20tenha%20ficado%20ativa%20ap%C3%B3s%20a%20parada%20deste%20script.</Command>
@@ -23942,11 +23944,12 @@
    <Command>%7D</Command>
    <Command>%2F%2F%20Dimmer%20PAR%2C%20RGB%20PAR%2C%20branco%20PAR%2C%20dimmer%20COB%2C%20propor%C3%A7%C3%A3o%20de%20branco%20frio%2C%20acento%20do%20estrobo.</Command>
    <Command>%2F%2F%20Dois%20tempos%20de%20chamada%2C%20resposta%20e%20uma%20abertura%20a%20cada%20quatro%20segundos.</Command>
-   <Command>function%20pulse%28cycle%2C%20x%2C%20drift%29%20%7B</Command>
+   <Command>function%20pulse%28cycle%2C%20x%2C%20drift%2C%20musical%29%20%7B</Command>
    <Command>%20%20%20%20var%20lane%20%3D%20Math.round%28x%20%2A%2015%29%20%25%202%3B</Command>
    <Command>%20%20%20%20var%20beat%20%3D%20cycle%20%2A%202%3B</Command>
-   <Command>%20%20%20%20var%20first%20%3D%20resonanceAccent%28beat%2C%200.10%20%2B%20lane%20%2A%200.20%2C%200.09%2C%200.17%29%3B</Command>
-   <Command>%20%20%20%20var%20reply%20%3D%20resonanceAccent%28beat%2C%200.30%20-%20lane%20%2A%200.20%2C%200.08%2C%200.13%29%3B</Command>
+   <Command>%20%20%20%20var%20spacing%20%3D%20musical%20%3F%200.25%20%3A%200.20%3B</Command>
+   <Command>%20%20%20%20var%20first%20%3D%20resonanceAccent%28beat%2C%200.10%20%2B%20lane%20%2A%20spacing%2C%200.09%2C%200.17%29%3B</Command>
+   <Command>%20%20%20%20var%20reply%20%3D%20resonanceAccent%28beat%2C%200.10%20%2B%20%281%20-%20lane%29%20%2A%20spacing%2C%200.08%2C%200.13%29%3B</Command>
    <Command>%20%20%20%20var%20lift%20%3D%20resonanceAccent%28cycle%2C%200.80%2C%200.12%2C%200.16%29%3B</Command>
    <Command>%20%20%20%20var%20hit%20%3D%20first%20%2B%200.52%20%2A%20reply%3B</Command>
    <Command>%20%20%20%20return%20%5B120%20%2B%2099%20%2A%20hit%20%2B%2034%20%2A%20lift%2C</Command>
@@ -23973,10 +23976,10 @@
    <Command>%20%20%20%20%20%20%20%20resonanceBreath%28cycle%20-%20radius%20%2A%200.17%20%2B%20drift%20%2A%200.10%29%29%2C%205%20%2B%20215%20%2A%20burst%20%2A%20burst%20%2B%2022%20%2A%20recoil%20%2A%20recoil%2C</Command>
    <Command>%20%20%20%20%20%20%20%2062%20%2B%2099%20%2A%20burst%20%2A%20burst%2C%200.28%20%2B%200.33%20%2A%20recoil%2C%20burst%20%2A%20burst%5D%3B</Command>
    <Command>%7D</Command>
-   <Command>function%20voltage%28cycle%2C%20x%2C%20drift%29%20%7B</Command>
+   <Command>function%20voltage%28cycle%2C%20x%2C%20drift%2C%20musical%29%20%7B</Command>
    <Command>%20%20%20%20var%20lane%20%3D%20x%20%3C%200.5%20%3F%200%20%3A%201%3B</Command>
-   <Command>%20%20%20%20var%20skew%20%3D%20lane%20%2A%20%280.31%20%2B%200.15%20%2A%20drift%29%20%2B%20%28lane%20%3F%201%20-%20x%20%3A%20x%29%20%2A%200.38%3B</Command>
-   <Command>%20%20%20%20var%20hit%20%3D%20resonanceAccent%28cycle%2C%200.16%20%2B%20skew%2C%200.085%2C%200.135%29%3B</Command>
+   <Command>%20%20%20%20var%20skew%20%3D%20lane%20%2A%20%28musical%20%3F%200.50%20%3A%200.31%20%2B%200.15%20%2A%20drift%29%20%2B%20%28lane%20%3F%201%20-%20x%20%3A%20x%29%20%2A%200.38%3B</Command>
+   <Command>%20%20%20%20var%20hit%20%3D%20resonanceAccent%28cycle%2C%200.16%20%2B%20skew%2C%20musical%20%3F%200.17%20%3A%200.085%2C%20musical%20%3F%200.25%20%3A%200.135%29%3B</Command>
    <Command>%20%20%20%20var%20echo%20%3D%20resonanceAccent%28cycle%2C%200.64%20%2B%20skew%2C%200.095%2C%200.16%29%20%2A%20%280.44%20%2B%200.2%20%2A%20drift%29%3B</Command>
    <Command>%20%20%20%20var%20current%20%3D%20Math.max%28hit%2C%20echo%29%3B</Command>
    <Command>%20%20%20%20return%20%5B131%20%2B%20101%20%2A%20current%2C%20resonanceColor%28%5B234%2C%20105%2C%2012%5D%2C%20%5B27%2C%2056%2C%20219%5D%2C</Command>
@@ -23992,8 +23995,8 @@
    <Command>%20%20%20%20return%20%5B145%20%2B%2061%20%2A%20fan%2C%20resonanceColor%28%5B206%2C%20112%2C%2016%5D%2C%20%5B41%2C%2081%2C%20196%5D%2C%20join%29%2C</Command>
    <Command>%20%20%20%20%20%20%20%208%20%2B%20162%20%2A%20accent%2C%2078%20%2B%2072%20%2A%20accent%2C%200.38%20%2B%200.24%20%2A%20fan%2C%20accent%5D%3B</Command>
    <Command>%7D</Command>
-   <Command>function%20vortex%28cycle%2C%20x%2C%20drift%29%20%7B</Command>
-   <Command>%20%20%20%20var%20turn%20%3D%20resonanceBreath%28cycle%20-%20x%20%2A%200.81%20%2B%200.14%20%2A%20drift%29%3B</Command>
+   <Command>function%20vortex%28cycle%2C%20x%2C%20drift%2C%20musical%29%20%7B</Command>
+   <Command>%20%20%20%20var%20turn%20%3D%20resonanceBreath%28cycle%20-%20x%20%2A%200.81%20%2B%20%28musical%20%3F%200%20%3A%200.14%20%2A%20drift%29%29%3B</Command>
    <Command>%20%20%20%20var%20trail%20%3D%20resonanceBreath%28cycle%20-%20x%20%2A%200.81%20-%200.22%20-%20drift%20%2A%200.05%29%3B</Command>
    <Command>%20%20%20%20var%20accent%20%3D%20resonanceSmooth%28%28turn%20%2A%20trail%20-%200.25%29%20%2F%200.52%29%3B</Command>
    <Command>%20%20%20%20return%20%5B146%20%2B%2054%20%2A%20turn%2C%20resonanceColor%28%5B34%2C%20156%2C%20104%5D%2C%20%5B72%2C%2037%2C%20158%5D%2C%20trail%29%2C</Command>
@@ -24105,11 +24108,28 @@
    <Command>%20%20%20%20resonanceOptics%28row%2C%206%2C%20%5B0%2C%20color%2C%20gobo%2C%20prism%20%3F%20128%20%3A%200%2C%20prism%20%3F%20127%20%3A%200%2C%20gobo%20%3F%200%20%3A%2064%2C%200%5D%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%2C%20moveTime%29%20%7B</Command>
+   <Command>%2F%2F%20Cada%20entrada%20descreve%20a%20dura%C3%A7%C3%A3o%20do%20motivo%20e%20a%20fase%20do%20primeiro%20acento.</Command>
+   <Command>%2F%2F%20A%20onda%20dos%20MOVEs%20tem%20sua%20pr%C3%B3pria%20divis%C3%A3o%20para%20respeitar%20os%20tempos%20mec%C3%A2nicos.</Command>
+   <Command>var%20tapPhrases%20%3D%20%5B</Command>
+   <Command>%20%20%20%20%7Bbeats%3A4%2C%20offset%3A0.24%20%2B%200.25%20%2F%2015%2C%20move%3A4%7D%2C%20%2F%2F%20Supernova%2C%20PARs%20centrais</Command>
+   <Command>%20%20%20%20%7Bbeats%3A2%2C%20offset%3A0.16%2C%20move%3A4%7D%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Voltage%2C%20esquerda%20e%20direita</Command>
+   <Command>%20%20%20%20%7Bbeats%3A4%2C%20offset%3A0.05%2C%20move%3A4%7D%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Pulse%2C%20resposta%20no%20contratempo</Command>
+   <Command>%20%20%20%20%7Bbeats%3A4%2C%20offset%3A0.55%20%2B%200.10%20%2F%2015%2C%20move%3A4%7D%2C%2F%2F%20Prisma%2C%20foco%20central</Command>
+   <Command>%20%20%20%20%7Bbeats%3A8%2C%20offset%3A0.5%2C%20move%3A8%7D%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Vortex</Command>
+   <Command>%20%20%20%20%7Bbeats%3A4%2C%20offset%3A0.5%2C%20move%3A4%7D%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Tidal</Command>
+   <Command>%20%20%20%20%7Bbeats%3A8%2C%20offset%3A0.5%2C%20move%3A8%7D%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Aurora</Command>
+   <Command>%20%20%20%20%7Bbeats%3A8%2C%20offset%3A0.5%2C%20move%3A8%7D%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Eden</Command>
+   <Command>%20%20%20%20%7Bbeats%3A8%2C%20offset%3A0.5%2C%20move%3A8%7D%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Nebula</Command>
+   <Command>%20%20%20%20%7Bbeats%3A16%2C%20offset%3A0.5%2C%20move%3A8%7D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Glory</Command>
+   <Command>%5D%3B</Command>
+   <Command></Command>
+   <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%2C%20moveTime%2C%20tap%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28moveTime%20%3D%3D%3D%20undefined%29%20moveTime%20%3D%20time%3B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20cycle%20%3D%20time%20%2F%20preset.period%3B</Command>
    <Command>%20%20%20%20var%20drift%20%3D%20resonanceBreath%28time%20%2F%20137%29%3B</Command>
+   <Command>%20%20%20%20var%20amount%20%3D%20tap%20%3F%20resonanceSmooth%28tap.blend%29%20%3A%200%3B</Command>
+   <Command>%20%20%20%20var%20musical%20%3D%20amount%20%3F%20tap.beat%20%2F%20tapPhrases%5Bstate%5D.beats%20%2B%20tapPhrases%5Bstate%5D.offset%20%3A%200%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20rows.length%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20rows%5Bi%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3E%3D%2024%29%20%7B</Command>
@@ -24118,7 +24138,7 @@
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Ordem%20l%C3%B3gica%20dos%20aparelhos%3B%20a%20dispers%C3%A3o%20espacial%20depende%20da%20ordem%20f%C3%ADsica.</Command>
    <Command>%20%20%20%20%20%20%20%20var%20x%20%3D%20i%20%3C%2016%20%3F%20i%20%2F%2015%20%3A%20%28i%20%25%204%29%20%2F%203%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20values%20%3D%20preset.light%28cycle%2C%20x%2C%20drift%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20values%20%3D%20tapLight%28preset%2C%20cycle%2C%20musical%2C%20x%2C%20drift%2C%20amount%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20wash%20%3D%20resonanceBreath%28time%20%2F%20137%20%2B%20x%20%2A%200.31%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20values%5B1%5D%20%3D%20resonanceColor%28values%5B1%5D%2C%20resonanceTints%5Bstate%5D%2C%20wash%20%2A%20%28state%20%3C%207%20%3F%200.43%20%3A%200.21%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3C%2016%29%20%7B</Command>
@@ -24142,6 +24162,251 @@
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20return%20rows%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>%2F%2F%20Tap%20Tempo%20da%20Resson%C3%A2ncia.%20Um%20%C3%BAnico%20rel%C3%B3gio%20na%20mesa%2C%20independente%20do%20BPM%20global.</Command>
+   <Command>%2F%2F%20A%20fun%C3%A7%C3%A3o%20982%20n%C3%A3o%20tem%20aparelhos.%20O%20atributo%205%20seleciona%20velocidade%20ou%20toque.</Command>
+   <Command>%2F%2F%20O%20atributo%206%20guarda%20os%2016%20bits%20do%20instante%20em%20unidades%20de%201%2F256%20%280%E2%80%93359%29.</Command>
+   <Command>%2F%2F%20Os%2016%20bits%20bastam%20porque%20o%20motor%20consome%20cada%20pedido%20no%20tick%20seguinte.</Command>
+   <Command>function%20tapReadTime%28now%29%20%7B</Command>
+   <Command>%20%20%20%20var%20stamp%20%3D%20Math.round%28Engine.getFunctionAttribute%28982%2C%206%29%20%2A%20256%29%3B</Command>
+   <Command>%20%20%20%20var%20age%20%3D%20%28now%20-%20stamp%20%2B%2065536%29%20%25%2065536%3B</Command>
+   <Command>%20%20%20%20return%20age%20%3C%3D%20300%20%3F%20now%20-%20age%20%3A%20now%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>%2F%2F%20Sem%20pedido%20na%20abertura%2C%20assume%20Normal.</Command>
+   <Command>var%20speedLevels%20%3D%20%5B100%2C%200%2C%2040%2C%2070%2C%20100%2C%20130%5D%3B</Command>
+   <Command></Command>
+   <Command>function%20tapClock%28%29%20%7B</Command>
+   <Command>%20%20%20%20return%20%7Btimes%3A%5B%5D%2C%20recent%3A%5B%5D%2C%20firstBeat%3A0%2C%20period%3A0%2C%20origin%3A0%2C%20beat%3A0%2C%20count%3A0%2C%20confirmed%3A0%2C%20candidate%3Anull%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20moveState%3A-1%2C%20divide%3Afalse%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20blend%3A0%2C%20speed%3A0%2C%20command%3A0%2C%20manual%3A100%2C%20feedback%3A-1%7D%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>function%20tapReset%28clock%29%20%7B</Command>
+   <Command>%20%20%20%20clock.times%20%3D%20%5B%5D%3B</Command>
+   <Command>%20%20%20%20clock.recent%20%3D%20%5B%5D%3B</Command>
+   <Command>%20%20%20%20clock.candidate%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20clock.count%20%3D%20clock.confirmed%20%3D%200%3B</Command>
+   <Command>%20%20%20%20clock.moveState%20%3D%20-1%3B</Command>
+   <Command>%20%20%20%20clock.period%20%3D%200%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>%2F%2F%20Ajuste%20linear%20dos%20%C3%BAltimos%20oito%20toques.%20Usa%20todos%20os%20instantes%2C%20sem%20propagar</Command>
+   <Command>%2F%2F%20o%20erro%20de%20um%20intervalo%20curto%20para%20os%20demais.%20Limites%20musicais%20de%2045%20a%20200%20BPM.</Command>
+   <Command>function%20tapFit%28clock%29%20%7B</Command>
+   <Command>%20%20%20%20var%20times%20%3D%20clock.times%2C%20n%20%3D%20times.length%3B</Command>
+   <Command>%20%20%20%20var%20mean%20%3D%200%2C%20slope%20%3D%200%2C%20norm%20%3D%200%3B</Command>
+   <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20n%3B%20i%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20x%20%3D%20i%20-%20%28n%20-%201%29%20%2F%202%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20delta%20%3D%20times%5Bi%5D%20-%20times%5B0%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20mean%20%2B%3D%20delta%20%2F%20n%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20slope%20%2B%3D%20x%20%2A%20delta%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20norm%20%2B%3D%20x%20%2A%20x%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%2F%2F%20Use%20o%20BPM%20mostrado%20no%20painel%20tamb%C3%A9m%20na%20grade.%20Um%20arredondamento</Command>
+   <Command>%20%20%20%20%2F%2F%20invis%C3%ADvel%20de%20fra%C3%A7%C3%B5es%20de%20BPM%20deslocaria%20os%20acentos%20numa%20m%C3%BAsica%20longa.</Command>
+   <Command>%20%20%20%20var%20bpm%20%3D%20Math.max%2845%2C%20Math.min%28200%2C%20Math.round%2860000%20%2A%20norm%20%2F%20slope%29%29%29%3B</Command>
+   <Command>%20%20%20%20var%20period%20%3D%2060000%20%2F%20bpm%3B</Command>
+   <Command>%20%20%20%20var%20start%20%3D%20times%5B0%5D%20%2B%20mean%20-%20%28n%20-%201%29%20%2A%20period%20%2F%202%3B</Command>
+   <Command>%20%20%20%20clock.period%20%3D%20period%3B</Command>
+   <Command>%20%20%20%20clock.origin%20%3D%20start%20-%20clock.firstBeat%20%2A%20period%3B</Command>
+   <Command>%20%20%20%20clock.count%20%3D%20clock.confirmed%20%3D%20Math.min%28n%2C%204%29%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>%2F%2F%20Um%20toque%20sozinho%20s%C3%B3%20arma%20a%20medi%C3%A7%C3%A3o.%20Dois%20intervalos%20novos%20compat%C3%ADveis</Command>
+   <Command>%2F%2F%20permitem%20trocar%20de%20andamento%20sem%20depender%20do%20tempo%20de%20espera%20de%20uma%20frase.</Command>
+   <Command>function%20tapHit%28clock%2C%20instant%2C%20beat%29%20%7B</Command>
+   <Command>%20%20%20%20var%20times%20%3D%20clock.times%3B</Command>
+   <Command>%20%20%20%20var%20last%20%3D%20times%5Btimes.length%20-%201%5D%3B</Command>
+   <Command>%20%20%20%20var%20gap%20%3D%20times.length%20%3F%20instant%20-%20last%20%3A%20Infinity%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Folga%20para%20duas%20extremidades%20imprecisas%20de%20um%20intervalo.%20A%20faixa%20de</Command>
+   <Command>%20%20%20%20%2F%2F%20BPM%20%C3%A9%20aplicada%20pelo%20ajuste%20da%20reta%2C%20depois%20de%20validar%20a%20sequ%C3%AAncia.</Command>
+   <Command>%20%20%20%20var%20margin%20%3D%2080%2C%20fastest%20%3D%2060000%20%2F%20200%3B</Command>
+   <Command>%20%20%20%20var%20minGap%20%3D%20fastest%20-%20margin%2C%20maxGap%20%3D%2060000%20%2F%2045%20%2B%20margin%3B</Command>
+   <Command>%20%20%20%20if%20%28gap%20%3C%20minGap%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Se%20o%20%C3%BAltimo%20toque%20foi%20muito%20adiantado%2C%20use%20o%20que%20coincidiu%20com%20a%20grade</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20prevista%20pela%20s%C3%A9rie%20anterior.%20Os%20outros%20cliques%20duplos%20s%C3%A3o%20descartados.</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28times.length%20%3E%3D%205%20%26%26%20gap%20%3E%200%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20previous%20%3D%20times%5Btimes.length%20-%202%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20expected%20%3D%20previous%20%2B%20%28previous%20-%20times%5B0%5D%29%20%2F%20%28times.length%20-%202%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28expected%20-%20last%20%3E%20margin%20%26%26%20Math.abs%28instant%20-%20expected%29%20%3C%20margin%20%2F%202%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20times%5Btimes.length%20-%201%5D%20%3D%20instant%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20clock.recent%20%3D%20%5Binstant%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20tapFit%28clock%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20return%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%2F%2F%20Um%20%C3%BAnico%20toque%20entre%20batidas%20pode%20ser%20acidental.%20Quatro%20toques</Command>
+   <Command>%20%20%20%20%2F%2F%20regulares%20no%20dobro%20do%20andamento%20devem%20mudar%20a%20grade%2C%20sem%20ficar%20presos</Command>
+   <Command>%20%20%20%20%2F%2F%20no%20filtro%20de%20toques%20extras.%20Observe%20tamb%C3%A9m%20esses%20instantes%20descartados.</Command>
+   <Command>%20%20%20%20var%20recent%20%3D%20clock.recent%3B</Command>
+   <Command>%20%20%20%20if%20%28recent.length%20%26%26%20instant%20-%20recent%5Brecent.length%20-%201%5D%20%3E%20maxGap%29%20recent.length%20%3D%200%3B</Command>
+   <Command>%20%20%20%20if%20%28%21recent.length%20%7C%7C%20instant%20-%20recent%5Brecent.length%20-%201%5D%20%3E%3D%20minGap%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20recent.push%28instant%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28recent.length%20%3E%204%29%20recent.shift%28%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28recent.length%20%3D%3D%3D%204%20%26%26%20clock.period%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20step%20%3D%20%28instant%20-%20recent%5B0%5D%29%20%2F%203%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20shift%20%3D%20Math.abs%28step%20-%20clock.period%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20consistent%20%3D%20shift%20%3E%20clock.period%20%2A%200.04%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Uma%20mudan%C3%A7a%20pequena%20tem%20de%20ser%20mais%20regular%20para%20justificar</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20substituir%20a%20m%C3%A9dia.%20Um%20novo%20andamento%20claro%20admite%20mais%20varia%C3%A7%C3%A3o.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20precision%20%3D%20shift%20%3E%20Math.max%28margin%20%2F%202%2C%20clock.period%20%2A%200.055%29%20%3F%20step%20%2A%200.10%20%3A%201%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20for%20%28var%20j%20%3D%201%3B%20j%20%3C%20recent.length%3B%20j%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20interval%20%3D%20recent%5Bj%5D%20-%20recent%5Bj%20-%201%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20%28Math.abs%28interval%20-%20step%29%20%3E%20precision%20%7C%7C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%28interval%20-%20clock.period%29%20%2A%20%28step%20-%20clock.period%29%20%3C%3D%200%20%7C%7C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20Math.abs%28interval%20-%20clock.period%29%20%3C%20clock.period%20%2A%200.02%29%20consistent%20%3D%20false%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28consistent%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20clock.times%20%3D%20recent.slice%28%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20clock.firstBeat%20%3D%20Math.round%28beat%29%20-%203%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20clock.candidate%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20tapFit%28clock%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%2F%2F%20Um%20intervalo%20menor%20que%20280%20ms%20sozinho%20pode%20ser%20um%20clique%20duplo.</Command>
+   <Command>%20%20%20%20%2F%2F%20Perto%20de%20200%20BPM%2C%20o%20toque%20seguinte%20pode%20confirmar%20a%20s%C3%A9rie%20mais%20r%C3%A1pida.</Command>
+   <Command>%20%20%20%20if%20%28times.length%20%3D%3D%3D%201%20%26%26%20gap%20%3C%20280%29%20return%3B</Command>
+   <Command>%20%20%20%20if%20%28times.length%20%3D%3D%3D%201%20%26%26%20recent.length%20%3E%3D%203%20%26%26%20recent%5Brecent.length%20-%203%5D%20%3D%3D%3D%20last%20%26%26</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20gap%20%3E%3D%202%20%2A%20fastest%20-%20margin%20%26%26%20gap%20%3C%3D%202%20%2A%20%28fastest%20%2B%20margin%29%20%26%26</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20instant%20-%20recent%5Brecent.length%20-%202%5D%20%3C%3D%20fastest%20%2B%202%20%2A%20margin%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20times.push%28recent%5Brecent.length%20-%202%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20times.push%28instant%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20tapFit%28clock%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20return%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20var%20candidate%20%3D%20clock.candidate%3B</Command>
+   <Command>%20%20%20%20if%20%28candidate%20%21%3D%3D%20null%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20other%20%3D%20instant%20-%20candidate%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20unusual%20%3D%20candidate%20-%20last%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Um%20toque%20adiantado%20n%C3%A3o%20invalida%20a%20batida%20que%20chega%20na%20hora%20certa.</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28Math.abs%28gap%20-%20clock.period%29%20%3C%3D%20clock.period%20%2A%200.2%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20clock.candidate%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28other%20%3C%20minGap%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20return%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28other%20%3C%3D%20maxGap%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20changed%20%3D%20Math.abs%28other%20-%20unusual%29%20%3C%3D%20unusual%20%2A%200.2%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20clock.times%20%3D%20changed%20%3F%20%5Blast%2C%20candidate%2C%20instant%5D%20%3A%20%5Bcandidate%2C%20instant%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Se%20faltou%20um%20toque%2C%20o%20seguinte%20continua%20no%20tempo%20musical%20correto.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20lastBeat%20%3D%20clock.firstBeat%20%2B%20times.length%20-%201%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20clock.firstBeat%20%3D%20changed%20%3F%20lastBeat%20%3A%20lastBeat%20%2B%20Math.round%28unusual%20%2F%20clock.period%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20clock.candidate%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20tapFit%28clock%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20return%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20if%20%28%21times.length%20%7C%7C%20gap%20%3E%20maxGap%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.times%20%3D%20%5Binstant%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.candidate%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.count%20%3D%201%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Ao%20retomar%20a%20medi%C3%A7%C3%A3o%2C%20use%20o%20tempo%20mais%20pr%C3%B3ximo%20da%20grade%20j%C3%A1%20em%20curso.</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.firstBeat%20%3D%20clock.blend%20%3F%20Math.round%28beat%29%20%3A%200%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20return%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%2F%2F%20Na%20terceira%20batida%20ainda%20temos%20um%20%C3%BAnico%20intervalo%20como%20refer%C3%AAncia.</Command>
+   <Command>%20%20%20%20var%20tolerance%20%3D%20Math.max%28%28times.length%20%3D%3D%3D%202%20%3F%202%20%3A%201.5%29%20%2A%20margin%2C%20clock.period%20%2A%200.15%29%3B</Command>
+   <Command>%20%20%20%20if%20%28times.length%20%3E%201%20%26%26%20Math.abs%28gap%20-%20clock.period%29%20%3E%20tolerance%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.candidate%20%3D%20instant%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20return%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20times.push%28instant%29%3B</Command>
+   <Command>%20%20%20%20if%20%28times.length%20%3E%208%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20times.shift%28%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.firstBeat%2B%2B%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20tapFit%28clock%29%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>function%20tapUpdate%28clock%2C%20command%2C%20now%2C%20dt%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28command%20%21%3D%3D%20clock.command%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.command%20%3D%20command%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28command%20%3D%3D%3D%206%20%7C%7C%20command%20%3D%3D%3D%207%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20instant%20%3D%20tapReadTime%28now%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20tapHit%28clock%2C%20instant%2C%20clock.beat%20%2B%20clock.speed%20%2A%20%28dt%20-%20%28now%20-%20instant%29%20%2F%201000%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28command%20%3E%3D%200%20%26%26%20command%20%3C%20speedLevels.length%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20clock.manual%20%3D%20speedLevels%5Bcommand%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20tapReset%28clock%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20var%20latest%20%3D%20clock.candidate%20%3D%3D%3D%20null%20%3F%20clock.times%5Bclock.times.length%20-%201%5D%20%3A%20clock.candidate%3B</Command>
+   <Command>%20%20%20%20if%20%28clock.times.length%20%26%26%20%28now%20-%20latest%20%3E%201800%20%7C%7C%20now%20%3C%20latest%29%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.times%20%3D%20%5B%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.recent%20%3D%20%5B%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.candidate%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.count%20%3D%20clock.confirmed%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20if%20%28clock.period%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20target%20%3D%20%28now%20-%20clock.origin%29%20%2F%20clock.period%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20rate%20%3D%201000%20%2F%20clock.period%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28clock.blend%20%3D%3D%3D%200%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20clock.beat%20%3D%20target%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20clock.speed%20%3D%20rate%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D%20else%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Corrige%20o%20rel%C3%B3gio%20sem%20recuar%20ou%20saltar%20de%20fase.%20Uma%20nova%20frase</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20pode%20come%C3%A7ar%20em%20qualquer%20volta%20da%20grade%20de%20dezesseis%20tempos.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20clock.speed%20%2B%3D%20%28rate%20-%20clock.speed%29%20%2A%20Math.min%281%2C%20dt%20%2F%200.19%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20predicted%20%3D%20clock.beat%20%2B%20clock.speed%20%2A%20dt%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20error%20%3D%20target%20-%20predicted%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20error%20-%3D%20Math.round%28error%20%2F%2016%29%20%2A%2016%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20limit%20%3D%20clock.speed%20%2A%20dt%20%2A%200.35%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20clock.beat%20%3D%20predicted%20%2B%20Math.max%28-limit%2C%20Math.min%28limit%2C%20error%20%2A%20Math.min%281%2C%20dt%20%2F%200.15%29%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28clock.blend%20%3E%200%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.beat%20%2B%3D%20clock.speed%20%2A%20dt%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20clock.blend%20%3D%20Math.max%280%2C%20Math.min%281%2C%20clock.blend%20%2B%20%28clock.period%20%3F%20dt%20%3A%20-dt%29%20%2F%200.7%29%29%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>%2F%2F%20A%20leitura%20BPM%20usa%20um%20atributo%20de%20EFX%20sem%20aparelhos.%20Serve%20para%20as%20seis</Command>
+   <Command>%2F%2F%20p%C3%A1ginas%20sem%20enviar%20pulsos%20a%20cada%20batida%20pela%20rede.</Command>
+   <Command>function%20tapDisplay%28clock%2C%20now%29%20%7B</Command>
+   <Command>%20%20%20%20var%20bpm%20%3D%20clock.period%20%3F%20Math.round%2860000%20%2F%20clock.period%29%20%3A%200%3B</Command>
+   <Command>%20%20%20%20if%20%28Engine.getFunctionAttribute%28982%2C%204%29%20%21%3D%3D%20bpm%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20Engine.setFunctionAttribute%28982%2C%20128%2C%20bpm%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20Engine.setFunctionAttribute%28982%2C%204%2C%20bpm%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%2F%2F%20Dois%20valores%20por%20contagem%20para%20renovar%20a%20leitura%20no%20Loopback%20quando</Command>
+   <Command>%20%20%20%20%2F%2F%20muda%20a%20p%C3%A1gina.%20A%20escala%200%E2%80%935%20reserva%20o%20teto%20para%20que%204%20tamb%C3%A9m%20tenha%20par.</Command>
+   <Command>%20%20%20%20var%20countByte%20%3D%20clock.count%20%2A%2051%20%2B%20Math.floor%28now%20%2F%20400%29%20%25%202%3B</Command>
+   <Command>%20%20%20%20if%20%28clock.feedback%20%21%3D%3D%20countByte%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20Engine.setFixture%2846%2C%209%2C%20countByte%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.feedback%20%3D%20countByte%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>function%20tapMoveRate%28clock%2C%20state%2C%20moveTime%2C%20dt%29%20%7B</Command>
+   <Command>%20%20%20%20var%20wave%20%3D%20resonanceStates%5Bstate%5D.wave%3B</Command>
+   <Command>%20%20%20%20var%20beats%20%3D%20tapPhrases%5Bstate%5D.move%3B</Command>
+   <Command>%20%20%20%20var%20maxRate%20%3D%20resonanceTempo%20%2F%20wave%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Uma%20pequena%20margem%20evita%20alternar%20a%20divis%C3%A3o%20a%20cada%20toque%20perto%20do%20limite.</Command>
+   <Command>%20%20%20%20var%20load%20%3D%20clock.speed%20%2F%20%28beats%20%2A%20maxRate%29%3B</Command>
+   <Command>%20%20%20%20if%20%28clock.moveState%20%21%3D%3D%20state%20%7C%7C%20load%20%3E%200.98%20%7C%7C%20load%20%3C%200.92%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.moveState%20%3D%20state%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.divide%20%3D%20load%20%3E%200.95%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20if%20%28clock.divide%29%20beats%20%2A%3D%202%3B</Command>
+   <Command>%20%20%20%20var%20rate%20%3D%20clock.speed%20%2F%20beats%3B</Command>
+   <Command>%20%20%20%20var%20error%20%3D%20clock.beat%20%2F%20beats%20-%20%28moveTime%20%2F%20wave%20%2B%20dt%20%2A%20rate%29%3B</Command>
+   <Command>%20%20%20%20error%20-%3D%20Math.round%28error%29%3B</Command>
+   <Command>%20%20%20%20return%20Math.min%281%2C%20%28rate%20%2B%20Math.max%28-rate%20%2A%200.25%2C%20Math.min%28rate%20%2A%200.25%2C%20error%29%29%29%20%2F%20maxRate%29%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>%2F%2F%20Mescla%20os%20par%C3%A2metros%20de%20luz%20antes%20da%20convers%C3%A3o%20para%20RGBW.%20Assim%20os%20pain%C3%A9is</Command>
+   <Command>%2F%2F%20continuam%20integralmente%20brancos%20nos%20acentos%20e%20a%20roda%20nunca%20%C3%A9%20interpolada.</Command>
+   <Command>function%20tapLight%28preset%2C%20cycle%2C%20musical%2C%20x%2C%20drift%2C%20amount%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28amount%20%3D%3D%3D%200%29%20return%20preset.light%28cycle%2C%20x%2C%20drift%29%3B</Command>
+   <Command>%20%20%20%20var%20target%20%3D%20preset.light%28musical%2C%20x%2C%20drift%2C%20true%29%3B</Command>
+   <Command>%20%20%20%20if%20%28amount%20%3D%3D%3D%201%29%20return%20target%3B</Command>
+   <Command>%20%20%20%20var%20origin%20%3D%20preset.light%28cycle%2C%20x%2C%20drift%29%3B</Command>
+   <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20target.length%3B%20i%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3D%3D%3D%201%29%20target%5Bi%5D%20%3D%20resonanceColor%28origin%5Bi%5D%2C%20target%5Bi%5D%2C%20amount%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20else%20target%5Bi%5D%20%3D%20origin%5Bi%5D%20%2B%20amount%20%2A%20%28target%5Bi%5D%20-%20origin%5Bi%5D%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20return%20target%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>%2F%2F%20O%20espelho%20interno%20conserva%20a%20mistura%20normal%20do%20QLC%2B.%20S%C3%B3%20este%20motor%20escreve%20as%20luzes%20f%C3%ADsicas.</Command>
@@ -24375,13 +24640,16 @@
    <Command>var%20resonanceFeedbackLast%20%3D%20%5B%5D%3B</Command>
    <Command>var%20resonanceIndicator%20%3D%200%2C%20resonanceIndicatorValue%20%3D%200%3B</Command>
    <Command>var%20resonanceMode%20%3D%20-1%2C%20resonanceTime%20%3D%200%2C%20resonanceMoveTime%20%3D%200%3B</Command>
-   <Command>%2F%2F%20Canal%20interno%20178.%20Sem%20pedido%20na%20abertura%2C%20assume%20Normal.</Command>
-   <Command>var%20speedLevels%20%3D%20%5B100%2C%200%2C%2040%2C%2070%2C%20100%2C%20130%5D%3B</Command>
    <Command>var%20speedTarget%20%3D%201%2C%20resonanceSpeed%20%3D%201%2C%20speedFrom%20%3D%201%2C%20speedElapsed%20%3D%200.7%3B</Command>
    <Command>var%20speedFeedback%20%3D%20-1%3B</Command>
+   <Command>var%20tap%20%3D%20tapClock%28%29%3B</Command>
    <Command>var%20resonanceFade%20%3D%20null%2C%20resonanceService%20%3D%20null%2C%20resonanceBaseline%20%3D%20null%3B</Command>
    <Command>var%20resonanceLast%20%3D%20Date.now%28%29%3B</Command>
-   <Command>var%20resonanceRequest%20%3D%200%2C%20resonanceOverride%20%3D%20Engine.getChannelValue%282%2C%20182%29%3B</Command>
+   <Command>%2F%2F%20Use%20atributos%20da%20fun%C3%A7%C3%A3o%20sem%20aparelhos%20para%20que%20a%20leitura%20durante%20a%20mistura</Command>
+   <Command>%2F%2F%20do%20Loopback%20n%C3%A3o%20recupere%20um%20pedido%20antigo.%20Ignore%20valores%20salvos%20no%20arquivo.</Command>
+   <Command>var%20resonanceRequest%20%3D%200%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%200%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%205%2C%200%29%3B</Command>
    <Command>var%20resonanceBlackout%20%3D%20false%2C%20resonanceGuard%20%3D%200%2C%20resonanceArmAt%20%3D%200%3B</Command>
    <Command>while%20%28true%29%20%7B</Command>
    <Command>%20%20%20%20var%20now%20%3D%20Date.now%28%29%3B</Command>
@@ -24391,11 +24659,11 @@
    <Command>%20%20%20%20%2F%2F%20O%20roteador%20dos%20MOVEs%20tamb%C3%A9m%20atualiza%20o%20espelho%20ao%20sincronizar%20os%20pads.</Command>
    <Command>%20%20%20%20%2F%2F%20Essas%20escritas%20internas%20n%C3%A3o%20s%C3%A3o%20interven%C3%A7%C3%A3o%20do%20operador.</Command>
    <Command>%20%20%20%20var%20baseLight%20%3D%20JSON.stringify%28base.slice%280%2C%2024%29%29%3B</Command>
-   <Command>%20%20%20%20var%20request%20%3D%20Engine.getChannelValue%282%2C%20176%29%3B</Command>
-   <Command>%20%20%20%20var%20override%20%3D%20Engine.getChannelValue%282%2C%20182%29%3B</Command>
+   <Command>%20%20%20%20var%20request%20%3D%20Engine.getFunctionAttribute%28982%2C%203%29%3B</Command>
    <Command>%20%20%20%20var%20black%20%3D%20Engine.isFunctionRunning%28967%29%3B</Command>
-   <Command>%20%20%20%20var%20requestedPercent%20%3D%20speedLevels%5BEngine.getChannelValue%282%2C%20178%29%5D%3B</Command>
-   <Command>%20%20%20%20if%20%28requestedPercent%20%3D%3D%3D%20undefined%29%20requestedPercent%20%3D%20100%3B</Command>
+   <Command>%20%20%20%20tapUpdate%28tap%2C%20Engine.getFunctionAttribute%28982%2C%205%29%2C%20now%2C%20dt%29%3B</Command>
+   <Command>%20%20%20%20tapDisplay%28tap%2C%20now%29%3B</Command>
+   <Command>%20%20%20%20var%20requestedPercent%20%3D%20tap.period%20%3F%20100%20%3A%20tap.manual%3B</Command>
    <Command>%20%20%20%20if%20%28speedTarget%20%21%3D%3D%20requestedPercent%20%2F%20100%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20speedFrom%20%3D%20resonanceSpeed%3B</Command>
    <Command>%20%20%20%20%20%20%20%20speedTarget%20%3D%20requestedPercent%20%2F%20100%3B</Command>
@@ -24403,14 +24671,15 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%2F%2F%20Confirma%20a%20sele%C3%A7%C3%A3o%20em%20todas%20as%20abas%2C%20inclusive%20ap%C3%B3s%20reconex%C3%A3o.</Command>
    <Command>%20%20%20%20%2F%2F%20Dois%20bytes%20por%20n%C3%ADvel%20mant%C3%AAm%20o%20monitor%20atualizado%20quando%20o%20QLC%2B%20troca%20de%20aba.</Command>
-   <Command>%20%20%20%20var%20speedByte%20%3D%20Math.ceil%28requestedPercent%20%2A%20255%20%2F%20132%29%20%2B%20Math.floor%28now%20%2F%20400%29%20%25%202%3B</Command>
+   <Command>%20%20%20%20var%20speedByte%20%3D%20Math.ceil%28%28tap.period%20%3F%200%20%3A%20requestedPercent%29%20%2A%20255%20%2F%20132%29%20%2B%20Math.floor%28now%20%2F%20400%29%20%25%202%3B</Command>
    <Command>%20%20%20%20if%20%28speedFeedback%20%21%3D%3D%20speedByte%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20Engine.setFixture%2846%2C%201%2C%20speedByte%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20speedFeedback%20%3D%20speedByte%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20var%20bypass%20%3D%20override%20%21%3D%3D%20resonanceOverride%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Os%20controles%20manuais%20usam%20o%20mesmo%20registro%20que%20as%20cenas.%20Assim%2C%20a</Command>
+   <Command>%20%20%20%20%2F%2F%20%C3%BAltima%20a%C3%A7%C3%A3o%20vence%20mesmo%20entre%20dois%20ticks%2C%20sem%20reprocessar%20o%20Loopback.</Command>
+   <Command>%20%20%20%20var%20bypass%20%3D%20request%20%21%3D%3D%20resonanceRequest%20%26%26%20request%20%25%2016%20%3D%3D%3D%200%3B</Command>
    <Command>%20%20%20%20var%20progress%20%3D%200%3B</Command>
-   <Command>%20%20%20%20resonanceOverride%20%3D%20override%3B</Command>
    <Command></Command>
    <Command>%20%20%20%20if%20%28black%20%21%3D%3D%20resonanceBlackout%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20Engine.setBlackout%28black%29%3B</Command>
@@ -24477,11 +24746,16 @@
    <Command>%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceTime%20%2B%3D%20dt%20%2A%20resonanceSpeed%20%2A%20resonanceTempo%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Preserva%20a%20janela%20de%20viagem%20e%20troca%20de%20%C3%B3ptica%20dos%20MOVEs%20em%20Intensa.</Command>
-   <Command>%20%20%20%20%20%20%20%20resonanceMoveTime%20%2B%3D%20dt%20%2A%20Math.min%281%2C%20resonanceSpeed%29%20%2A%20resonanceTempo%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20moveRate%20%3D%20Math.min%281%2C%20resonanceSpeed%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28tap.blend%20%3E%200%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20syncedRate%20%3D%20tapMoveRate%28tap%2C%20resonanceMode%2C%20resonanceMoveTime%2C%20dt%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20moveRate%20%2B%3D%20%28syncedRate%20-%20moveRate%29%20%2A%20resonanceSmooth%28tap.blend%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20resonanceMoveTime%20%2B%3D%20dt%20%2A%20moveRate%20%2A%20resonanceTempo%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20frame%20%3D%20resonanceService%20%7C%7C%20base%3B</Command>
    <Command>%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20frame%20%3D%20resonanceRender%28resonanceMode%2C%20resonanceTime%2C%20resonanceBlankFrame%28%29%2C%20resonancePosition%2C%20resonanceMoveTime%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20frame%20%3D%20resonanceRender%28resonanceMode%2C%20resonanceTime%2C%20resonanceBlankFrame%28%29%2C%20resonancePosition%2C%20resonanceMoveTime%2C%20tap%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20move%20%3D%2024%3B%20move%20%3C%2028%3B%20move%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20frame%5Bmove%5D%5B4%5D%20%3D%20base%5Bmove%5D%5B4%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28%21frame%5Bmove%5D.slice%280%2C%204%29.some%28function%28value%29%20%7B%20return%20value%20%21%3D%3D%200%3B%20%7D%29%29%20%7B</Command>
@@ -24506,36 +24780,51 @@
   <Function ID="961" Name="Supernova" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C1%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%201%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
   <Function ID="962" Name="Voltage" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C2%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%202%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
   <Function ID="963" Name="Prisma" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C4%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%204%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
   <Function ID="964" Name="Vortex" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C5%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%205%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
   <Function ID="965" Name="Parar" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C11%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%2011%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
   <Function ID="967" Name="BLACKOUT / Ressonância" Type="Script" Version="2" Path="Ressonancia">
@@ -24557,79 +24846,133 @@
   <Function ID="970" Name="Tidal" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C6%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%206%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
   <Function ID="971" Name="Aurora" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C7%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%207%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
   <Function ID="972" Name="Nebula" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C9%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%209%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
   <Function ID="973" Name="Glory" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C10%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%2010%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
  <Function ID="974" Name="Pulse" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C3%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%203%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
  <Function ID="975" Name="Eden" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C0%2C8%2B16%2A%28Math.floor%28Engine.getChannelValue%282%2C176%29%2F16%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%203%2C%208%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
   </Function>
   <Function ID="976" Name="Velocidade Estático 0%" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C2%2C1%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%205%2C%201%29%3B</Command>
    <Command>Engine.waitTime%2880%29%3B</Command>
   </Function>
   <Function ID="977" Name="Velocidade Suave 40%" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C2%2C2%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%205%2C%202%29%3B</Command>
    <Command>Engine.waitTime%2880%29%3B</Command>
   </Function>
   <Function ID="978" Name="Velocidade Moderada 70%" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C2%2C3%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%205%2C%203%29%3B</Command>
    <Command>Engine.waitTime%2880%29%3B</Command>
   </Function>
   <Function ID="979" Name="Velocidade Normal 100%" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C2%2C4%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%205%2C%204%29%3B</Command>
    <Command>Engine.waitTime%2880%29%3B</Command>
   </Function>
   <Function ID="980" Name="Velocidade Intensa 130%" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>if%28%21Engine.isFunctionRunning%28960%29%29Engine.startFunction%28960%29%3B</Command>
-   <Command>Engine.setFixture%2846%2C2%2C5%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%205%2C%205%29%3B</Command>
    <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="981" Name="TAP BPM" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>var%20stamp%20%3D%20Date.now%28%29%20%25%2065536%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%206%2C%20stamp%20%2F%20256%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%205%2C%20Engine.getFunctionAttribute%28982%2C%205%29%20%3D%3D%3D%206%20%3F%207%20%3A%206%29%3B</Command>
+   <Command>Engine.waitTime%2860%29%3B</Command>
+  </Function>
+  <Function ID="982" Name="Comandos e BPM / Ressonância" Type="EFX" Path="Interno/Leituras">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Axis Name="Y">
+    <Offset>0</Offset>
+   </Axis>
+   <Axis Name="X">
+    <Offset>0</Offset>
+   </Axis>
   </Function>
  </Engine>
  <VirtualConsole>
@@ -25287,6 +25630,17 @@
     <Level LowLimit="0" HighLimit="132" Value="100"/>
     <Input ID="0" Universe="2" Channel="177"/>
    </Slider>
+   <Slider Caption="INTERNO / TOQUES" ID="2702" WidgetStyle="Slider" InvertedAppearance="false">
+    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="5" Value="0"/>
+    <Input ID="0" Universe="2" Channel="185"/>
+   </Slider>
   </Frame>
   <Frame Caption="PAR LED" ID="44">
    <Appearance>
@@ -25861,6 +26215,17 @@
     <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
     <Level LowLimit="0" HighLimit="132" Value="100"/>
     <Input ID="0" Universe="2" Channel="177"/>
+   </Slider>
+   <Slider Caption="INTERNO / TOQUES" ID="2703" WidgetStyle="Slider" InvertedAppearance="false">
+    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="5" Value="0"/>
+    <Input ID="0" Universe="2" Channel="185"/>
    </Slider>
   </Frame>
   <Frame Caption="OUTRAS LUZES" ID="210">
@@ -26748,6 +27113,17 @@
     <Level LowLimit="0" HighLimit="132" Value="100"/>
     <Input ID="0" Universe="2" Channel="177"/>
    </Slider>
+   <Slider Caption="INTERNO / TOQUES" ID="2704" WidgetStyle="Slider" InvertedAppearance="false">
+    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="5" Value="0"/>
+    <Input ID="0" Universe="2" Channel="185"/>
+   </Slider>
   </Frame>
   <Frame Caption="RESSONÂNCIA" ID="2600">
    <Appearance>
@@ -26769,7 +27145,7 @@
      <Font>Segoe UI,19,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Label Caption="Escolha um estado. PARAR volta para a luz de serviço." ID="2602">
+   <Label Caption="Indicadores dos estados   ·   1 em transição   ·   2 ativo   ·   PARAR volta à luz de serviço" ID="2602">
     <WindowState Visible="True" X="16" Y="48" Width="950" Height="26"/>
     <Appearance>
      <ForegroundColor>4289905622</ForegroundColor>
@@ -26777,22 +27153,35 @@
      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Label Caption="VELOCIDADE" ID="2612">
+   <Label Caption="VELOCIDADE   ·   Toque no TAP BPM no ritmo ou escolha uma velocidade fixa" ID="2612">
     <WindowState Visible="True" X="16" Y="628" Width="1232" Height="38"/>
     <Appearance>
      <ForegroundColor>4289520090</ForegroundColor>
      <BackgroundColor>4279641144</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+   </Label>
+   <Button Caption="TAP BPM" ID="2700">
+    <WindowState Visible="True" X="16" Y="752" Width="320" Height="79"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4285154844</BackgroundColor>
      <Font>Segoe UI,18,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
-   </Label>
-   <Label Caption="1 = transição · 2 = ativo" ID="2613">
-    <WindowState Visible="True" X="16" Y="752" Width="340" Height="79"/>
+    <Function ID="981"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Slider Caption="BPM" ID="2701" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="344" Y="752" Width="164" Height="79"/>
     <Appearance>
-     <ForegroundColor>4289520090</ForegroundColor>
-     <BackgroundColor>4279641144</BackgroundColor>
-     <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4282791456</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
-   </Label>
+    <SliderMode ValueDisplayStyle="DMX">Adjust</SliderMode>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
+    <Adjust Attribute="4" Function="982"/>
+   </Slider>
    <Button Caption="SUPERNOVA" ID="2660">
     <WindowState Visible="True" X="16" Y="92" Width="640" Height="83"/>
     <Appearance>
@@ -27086,7 +27475,7 @@
     <Action>Toggle</Action>
    </Button>
    <Slider Caption="ESTADO" ID="2610" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="364" Y="752" Width="288" Height="79"/>
+    <WindowState Visible="True" X="660" Y="752" Width="160" Height="79"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279905347</BackgroundColor>
@@ -27097,7 +27486,7 @@
     <Input ID="0" Universe="2" Channel="179"/>
    </Slider>
    <Slider Caption="TRANSIÇÃO" ID="2611" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="660" Y="752" Width="288" Height="79"/>
+    <WindowState Visible="True" X="828" Y="752" Width="198" Height="79"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279905347</BackgroundColor>
@@ -27118,8 +27507,8 @@
     <Level LowLimit="0" HighLimit="255" Value="0"/>
     <Input ID="0" Universe="2" Channel="181"/>
    </Slider>
-   <Slider Caption="VELOCIDADE (%)" ID="2693" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="956" Y="752" Width="292" Height="79"/>
+   <Slider Caption="MANUAL (%)" ID="2693" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="1034" Y="752" Width="214" Height="79"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -27128,6 +27517,17 @@
     <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
     <Level LowLimit="0" HighLimit="132" Value="100"/>
     <Input ID="0" Universe="2" Channel="177"/>
+   </Slider>
+   <Slider Caption="TOQUES" ID="2705" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="516" Y="752" Width="136" Height="79"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4282791456</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="5" Value="0"/>
+    <Input ID="0" Universe="2" Channel="185"/>
    </Slider>
    <Slider Caption="INTERNO / SELECAO 0" ID="2640" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -27838,6 +28238,17 @@
     <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
     <Level LowLimit="0" HighLimit="132" Value="100"/>
     <Input ID="0" Universe="2" Channel="177"/>
+   </Slider>
+   <Slider Caption="INTERNO / TOQUES" ID="2706" WidgetStyle="Slider" InvertedAppearance="false">
+    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="5" Value="0"/>
+    <Input ID="0" Universe="2" Channel="185"/>
    </Slider>
   </Frame>
   <Frame Caption="MOVIMENTO AVANÇADO" ID="275">
@@ -31252,6 +31663,17 @@
     <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
     <Level LowLimit="0" HighLimit="132" Value="100"/>
     <Input ID="0" Universe="2" Channel="177"/>
+   </Slider>
+   <Slider Caption="INTERNO / TOQUES" ID="2707" WidgetStyle="Slider" InvertedAppearance="false">
+    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4280893777</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="5" Value="0"/>
+    <Input ID="0" Universe="2" Channel="185"/>
    </Slider>
   </Frame>
  </VirtualConsole>

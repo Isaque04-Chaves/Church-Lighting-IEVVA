@@ -1,4 +1,10 @@
-## Revisão vigente —16/11/2026
+## Tap BPM em Ressonância · 12/12/2026
+
+[Atualize o projeto e o painel web juntos](CONFIGURACAO.md). Depois de executar o instalador, recarregue `/operadores.html`. A versão de cache desta revisão é `20261212-tap`.
+
+Na aba **Ressonância**, toque em **TAP BPM** quatro vezes no ritmo da banda. A marcação é compartilhada com a mesa e os demais navegadores. Para sair do Tap, escolha uma das cinco velocidades. Consulte o [guia de andamento das dez ressonâncias](../ressonancia/README.md#tap-bpm).
+
+## Histórico de 16/11/2026
 
 Atualização de 24/11/2026. Os controles de pisca e estrobo manual dos MOVEs foram retirados do painel web e do desktop.
 

@@ -229,13 +229,16 @@ var resonanceMaster = 255;
 var resonanceFeedbackLast = [];
 var resonanceIndicator = 0, resonanceIndicatorValue = 0;
 var resonanceMode = -1, resonanceTime = 0, resonanceMoveTime = 0;
-// Canal interno 178. Sem pedido na abertura, assume Normal.
-var speedLevels = [100, 0, 40, 70, 100, 130];
 var speedTarget = 1, resonanceSpeed = 1, speedFrom = 1, speedElapsed = 0.7;
 var speedFeedback = -1;
+var tap = tapClock();
 var resonanceFade = null, resonanceService = null, resonanceBaseline = null;
 var resonanceLast = Date.now();
-var resonanceRequest = 0, resonanceOverride = Engine.getChannelValue(2, 182);
+// Use atributos da função sem aparelhos para que a leitura durante a mistura
+// do Loopback não recupere um pedido antigo. Ignore valores salvos no arquivo.
+var resonanceRequest = 0;
+Engine.setFunctionAttribute(982, 3, 0);
+Engine.setFunctionAttribute(982, 5, 0);
 var resonanceBlackout = false, resonanceGuard = 0, resonanceArmAt = 0;
 while (true) {
     var now = Date.now();
@@ -245,11 +248,11 @@ while (true) {
     // O roteador dos MOVEs também atualiza o espelho ao sincronizar os pads.
     // Essas escritas internas não são intervenção do operador.
     var baseLight = JSON.stringify(base.slice(0, 24));
-    var request = Engine.getChannelValue(2, 176);
-    var override = Engine.getChannelValue(2, 182);
+    var request = Engine.getFunctionAttribute(982, 3);
     var black = Engine.isFunctionRunning(967);
-    var requestedPercent = speedLevels[Engine.getChannelValue(2, 178)];
-    if (requestedPercent === undefined) requestedPercent = 100;
+    tapUpdate(tap, Engine.getFunctionAttribute(982, 5), now, dt);
+    tapDisplay(tap, now);
+    var requestedPercent = tap.period ? 100 : tap.manual;
     if (speedTarget !== requestedPercent / 100) {
         speedFrom = resonanceSpeed;
         speedTarget = requestedPercent / 100;
@@ -257,14 +260,15 @@ while (true) {
     }
     // Confirma a seleção em todas as abas, inclusive após reconexão.
     // Dois bytes por nível mantêm o monitor atualizado quando o QLC+ troca de aba.
-    var speedByte = Math.ceil(requestedPercent * 255 / 132) + Math.floor(now / 400) % 2;
+    var speedByte = Math.ceil((tap.period ? 0 : requestedPercent) * 255 / 132) + Math.floor(now / 400) % 2;
     if (speedFeedback !== speedByte) {
         Engine.setFixture(46, 1, speedByte);
         speedFeedback = speedByte;
     }
-    var bypass = override !== resonanceOverride;
+    // Os controles manuais usam o mesmo registro que as cenas. Assim, a
+    // última ação vence mesmo entre dois ticks, sem reprocessar o Loopback.
+    var bypass = request !== resonanceRequest && request % 16 === 0;
     var progress = 0;
-    resonanceOverride = override;
 
     if (black !== resonanceBlackout) {
         Engine.setBlackout(black);
@@ -331,11 +335,16 @@ while (true) {
     if (resonanceMode >= 0) {
         resonanceTime += dt * resonanceSpeed * resonanceTempo;
         // Preserva a janela de viagem e troca de óptica dos MOVEs em Intensa.
-        resonanceMoveTime += dt * Math.min(1, resonanceSpeed) * resonanceTempo;
+        var moveRate = Math.min(1, resonanceSpeed);
+        if (tap.blend > 0) {
+            var syncedRate = tapMoveRate(tap, resonanceMode, resonanceMoveTime, dt);
+            moveRate += (syncedRate - moveRate) * resonanceSmooth(tap.blend);
+        }
+        resonanceMoveTime += dt * moveRate * resonanceTempo;
     }
     var frame = resonanceService || base;
     if (resonanceMode >= 0) {
-        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime);
+        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime, tap);
         for (var move = 24; move < 28; move++) {
             frame[move][4] = base[move][4];
             if (!frame[move].slice(0, 4).some(function(value) { return value !== 0; })) {

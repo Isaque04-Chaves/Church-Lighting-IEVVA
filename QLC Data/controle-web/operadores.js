@@ -98,6 +98,7 @@ function operatorCompatibility(vcData) {
   const paletteControls = [2160,2161,2162,2163].every((id,i)=>widgets.get(id)?.functionId===876+i);
   const resonanceControls = resonancePresets.every(({id, fn}) => widgets.get(id)?.functionId === fn) &&
     resonanceSpeeds.every((_, i) => widgets.get(2680 + i)?.functionId === 976 + i) &&
+    widgets.get(2700)?.functionId === 981 && widgets.get(2701)?.sliderMode === 'Adjust' &&
     widgets.get(2607)?.functionId === 965 && widgets.get(2610)?.rangeHigh === 21;
   const compatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
@@ -226,7 +227,7 @@ function operatorReflow(vcData) {
       } else {
         const notice = document.createElement('p');
         notice.className = 'resonance-status';
-        notice.textContent = 'Atualize o arquivo do QLC+ para usar os cinco botões de velocidade.';
+        notice.textContent = 'Atualize o arquivo do QLC+ para usar o Tap BPM e as cinco velocidades.';
         pageEl.replaceChildren(notice);
       }
     } else if (page.caption === 'MOVIMENTOS') {
@@ -265,6 +266,7 @@ function operatorReflow(vcData) {
     el.setAttribute('role', 'button'); el.tabIndex = 0;
     el.setAttribute('aria-label', el.textContent.trim());
     el.addEventListener('keydown', ev => {
+      if (ev.repeat && el.dataset.id === '2700' && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); return; }
       if ((ev.key === 'Enter' || ev.key === ' ') && operatorConnected()) { ev.preventDefault(); el.click(); }
     });
   });
@@ -330,7 +332,8 @@ function operatorRenderFeedback(){
    const expected={2121:[2],2123:[3],2124:[4],2125:[6,7]};selected=fresh&&expected[id].includes(operatorMoveState.get(3));
   }else if(id===258||id===259){const level=operatorMoveState.get(5);selected=fresh&&(id===259?level===0:level>0&&level<=100);}
   else if(id===522)selected=fresh&&!syncActive;
-  else if(id>=2680&&id<=2684)selected=resonanceStatus.speed===resonanceSpeeds[id-2680];
+  else if(id===2700)selected=resonanceStatus.bpm>0;
+  else if(id>=2680&&id<=2684)selected=!resonanceStatus.bpm&&resonanceStatus.speed===resonanceSpeeds[id-2680];
   else if(resonancePresets.some(preset=>preset.id===id))selected=resonanceSelected(id);
   else if(id===911||[517,518,519].includes(id)||Number(w.data.actionType)===2)selected=native;
   else selected=native||(operatorPulseUntil.get(fn)||0)>Date.now();
@@ -354,7 +357,7 @@ const resonancePresets = [
 ];
 const resonanceSpeeds = [0, 40, 70, 100, 130];
 const resonanceStopCode = resonancePresets.length + 1;
-const resonanceStatus = {code: 0, progress: 0, paused: false, speed: 100, pending: null};
+const resonanceStatus = {code: 0, progress: 0, paused: false, speed: 100, bpm: 0, taps: 0, pending: null};
 
 function resonancePanel(page, children) {
   const toolbar = operatorContainer(page, 'resonance-toolbar', 'Operação da Ressonância');
@@ -412,12 +415,37 @@ function resonancePanel(page, children) {
       }
     }, true);
   });
+  const tempo = operatorContainer(sliders, 'resonance-tempo', 'Sincronizar com a música');
+  const tapWidget = children.find(widget => widget.id === 2700);
+  const tap = operatorEl(tapWidget);
+  tap.textContent = 'TAP BPM';
+  tap.setAttribute('aria-describedby', 'tapReading');
+  const hit = () => {
+    if (operatorConnected() && !vcRoot.inert) {
+      sendMessage(`QLC+API|setFunctionStatus|${tapWidget.functionId}|1`);
+    }
+  };
+  // Marque o início do toque. A duração da pressão no tablet não altera o BPM.
+  tap.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0) hit();
+  });
+  tap.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    // Teclado e tecnologias assistivas podem emitir apenas o clique.
+    if (event.detail === 0 || !window.PointerEvent) hit();
+  }, true);
+  const reading = document.createElement('output');
+  reading.id = 'tapReading';
+  reading.setAttribute('aria-live', 'polite');
+  reading.replaceChildren(document.createElement('strong'), document.createElement('span'));
+  tempo.append(tap, reading);
   const master = children.find(entry => entry.id === 2609);
   const intensity = operatorEl(master);
   intensity.querySelector('input[type=range]').setAttribute('aria-label', master.caption);
   sliders.appendChild(intensity);
 
-  for (const id of [2610, 2611, 2614, 2693, ...resonancePresets.map(preset => preset.id + 10)]) {
+  for (const id of [2610, 2611, 2614, 2693, 2701, 2705, ...resonancePresets.map(preset => preset.id + 10)]) {
     const entry = children.find(widget => widget.id === id);
     if (entry) operatorEl(entry).hidden = true;
   }
@@ -441,14 +469,29 @@ function resonanceBind(element, fn, code) {
 }
 
 function resonanceReset() {
-  Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false, speed: 100, pending: null});
+  Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false, speed: 100, bpm: 0, taps: 0, pending: null});
 }
 function resonanceLoad(consoleData) {
   for (const widget of consoleData.pages[consoleData.selectedPage]?.children || []) {
     const property = resonanceProperty(widget.id);
     if (property !== undefined) resonanceStatus[property] = resonanceValue(property, widget.value);
   }
+  // O monitor de BPM é único, mesmo quando a mesa está em outra página.
+  const monitor = consoleData.pages[3]?.children?.find(entry => entry.id === 2701);
+  resonanceStatus.bpm = Number(monitor?.value) || 0;
+  resonanceTempoRefresh();
   resonanceRefresh();
+}
+function resonanceTempoRefresh() {
+  const output = document.getElementById('tapReading');
+  if (!output) return;
+  const {bpm, taps} = resonanceStatus;
+  const reading = bpm ? bpm + ' BPM' : '— BPM';
+  const tip = taps === 1 ? 'Toque de novo' : !bpm ? 'Toque no ritmo' :
+    taps > 1 && taps < 4 ? taps + ' de 4 toques' : 'Sincronizado';
+  if (output.firstElementChild.textContent !== reading) output.firstElementChild.textContent = reading;
+  if (output.lastElementChild.textContent !== tip) output.lastElementChild.textContent = tip;
+  operatorRenderFeedback();
 }
 function resonanceTarget(code) {
   return code > resonanceStopCode ? code - resonanceStopCode : code;
@@ -481,6 +524,8 @@ function resonanceRefresh() {
   }
 }
 function resonanceProperty(id) {
+  if (id === 2701) return 'bpm';
+  if (id >= 2702 && id <= 2707) return 'taps';
   if (id >= 2690 && id <= 2695) return 'speed';
   if (id >= 2620 && id <= 2634) return ['code', 'progress', 'paused'][(id - 2620) % 3];
   return {2610:'code',2611:'progress',2614:'paused'}[id];
@@ -495,8 +540,13 @@ function resonanceMessage(data) {
   if (command !== 'SLIDER') return;
   const property = resonanceProperty(Number(id));
   if (property === undefined) return;
-  resonanceStatus[property] = resonanceValue(property, value);
-  if (property === 'speed') operatorRenderFeedback();
+  const next = resonanceValue(property, value);
+  if (resonanceStatus[property] === next && ['bpm','taps','speed'].includes(property)) return;
+  resonanceStatus[property] = next;
+  if (property === 'bpm' || property === 'taps' || property === 'speed') {
+    resonanceTempoRefresh();
+    return;
+  }
   resonanceRefresh();
 }
 function resonanceSelected(id) {

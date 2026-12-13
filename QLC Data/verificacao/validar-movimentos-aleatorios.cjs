@@ -13,7 +13,11 @@ let now=0,random=0,starts=0;const channels=new Map(),running=new Set(),writes=[]
 const key=(u,c)=>`${u}:${c}`,set=(f,c,v)=>{const [u,a]=data.fixtures[f];channels.set(key(u,a+c),v);writes.push([f,c,v]);};
 for(const [f,c,v]of data.levels)set(f,c,v);
 const math=Object.create(Math);math.random=()=>random;
-const context=vm.createContext({Math:math,Date:{now:()=>now},Engine:{stopOnExit(){},waitTime:()=>true,startFunction:id=>{running.add(id);starts++;},stopFunction:id=>running.delete(id),isFunctionRunning:id=>running.has(id),getChannelValue:(u,c)=>channels.get(key(u,c))||0,setFixture:(f,c,v)=>set(f,c,v)}});
+const attributes = new Map();
+const context=vm.createContext({Math:math,Date:{now:()=>now},Engine:{stopOnExit(){},waitTime:()=>true,startFunction:id=>{running.add(id);starts++;},stopFunction:id=>running.delete(id),isFunctionRunning:id=>running.has(id),getChannelValue:(u,c)=>channels.get(key(u,c))||0,setFixture:(f,c,v)=>set(f,c,v),
+ getFunctionAttribute:(id,attr)=>attributes.get(key(id,attr))||0,
+ setFunctionAttribute:(id,attr,value)=>attributes.set(key(id,attr),value)
+}});
 assert.equal((data.code.match(/while \(true\) \{/g)||[]).length,1);vm.runInContext(data.code.replace('while (true) {','function unusedMainLoop() {').replace(/if \(!Engine.waitTime\((\d+)\)\) return;/g, 'if (!Engine.waitTime($1)) throw new Error("bootstrap");'),context);
 const run=s=>vm.runInContext(s,context),checks=[];
 const moveFixtures=run('fixtures.slice()');
@@ -29,5 +33,12 @@ for(let last=0;last<11;last++)for(let bucket=0;bucket<10;bucket++){running.add(8
 running.add(890);run('positionMode=0;randomStart()');random=.02;run('movementTick()');const first=run('randomMotion.last');assert.equal(run('positionFade.duration'),438);now+=437;run('movementTick()');assert.notEqual(run('positionFade'),null);now++;run('movementTick()');assert.equal(run('positionFade'),null);const held=coords();now+=624;run('movementTick()');assert.deepEqual(coords(),held);assert.equal(run('randomMotion.last'),first);now++;random=.7;run('movementTick()');assert.notEqual(run('randomMotion.last'),first);checks.push('Transição aleatória438ms e pausa completa625ms após chegada; ciclo cerca de60% mais rápido');
 run('positionDispatch(3)');assert.equal(run('randomMotion'),null);assert(!running.has(890));assert.equal(run('positionFade'),null);checks.push('Controle manual cancela aleatório e transição em andamento');
 run('selectionTick()');set(44,0,65);run('selectionTick()');assert.equal(run('selectionValues[0]'),1);set(44,0,0);run('selectionTick()');assert.equal(run('selectionValues[0]'),0);checks.push('Seleção64→0 limpa estado anterior sem confundir com inicialização');
+for (const edge of [1, 6, 2, 4, 3, 5, 1]) {
+ attributes.set(key(982,1),edge);
+ for (const stale of [70, 65, 0, 4]) {
+  set(44,8,stale);run('selectionTick()');assert.equal(run('selectionValues[8]'),edge);
+ }
+}
+checks.push('Indicador de borda acompanha o último pedido mesmo com valores transitórios no Loopback');
 run('operationSyncPower(true)');const count=starts;run('operationSyncPower(true)');assert.equal(starts,count);checks.push('Sincronizadores já ativos não são reiniciados');
 const report={success:true,physicalOutput:false,kind:'simulation',checks};const out=process.argv[2];if(out)fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

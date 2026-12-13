@@ -21,6 +21,8 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Ajustar todos os PARs | Barra TODOS OS PAR |
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
 | Acionar Supernova, Voltage, Pulse, Prisma, Vortex, Tidal, Aurora, Eden, Nebula ou Glory | Aba RESSONÂNCIA |
+| Marcar o ritmo do louvor | Em RESSONÂNCIA, toque quatro vezes em **TAP BPM** no ritmo. Confira **BPM** ao lado do botão |
+| Corrigir o andamento ou sair do Tap | Marque de novo ou escolha uma velocidade fixa. **Parar** volta à luz de serviço e conserva o andamento |
 | Configurar MOVEs | Brilho, pads e ajustes em MOVIMENTO AVANÇADO |
 | Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, onze focos, Movimento Aleatório e combinações |
 | Ver posição Pan/Tilt | Leituras abaixo dos pads; posição percentual após os limites em graus |

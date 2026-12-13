@@ -40,6 +40,19 @@ with sync_playwright() as pw:
     page.wait_for_function('operatorCompatible && !vcRoot.inert')
     assert page.locator('#connectionNotice').is_hidden()
     report['checks'].append('Projeto compatível recarregado libera controles e remove aviso')
+    # Uma mesa anterior à inclusão do Tap ainda oferece as demais páginas.
+    page.evaluate('''async () => {
+      const data = await (await fetch('/vc.json')).json();
+      data.pages[3].children = data.pages[3].children.filter(w => w.id !== 2700);
+      renderPages(data);
+    }''')
+    page.locator('.page-tab', has_text='RESSONÂNCIA').click()
+    assert 'Tap BPM' in page.locator('.resonance-status').inner_text()
+    assert not page.locator('.resonance-card, .resonance-tempo').count()
+    page.locator('.page-tab', has_text='CULTO').click()
+    assert page.evaluate('operatorCompatible && !vcRoot.inert')
+    assert page.locator('.operator-scenes').is_visible()
+    report['checks'].append('Sem o botão de Tap, a aba indica a atualização e Culto permanece disponível')
     # Usa uma cópia do JSON recebido: seis páginas por si só não garantem compatibilidade.
     page.evaluate('''async () => {
       const data = await (await fetch('/vc.json')).json();

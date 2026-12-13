@@ -48,11 +48,12 @@ function resonanceColor(first, second, mix) {
 }
 // Dimmer PAR, RGB PAR, branco PAR, dimmer COB, proporção de branco frio, acento do estrobo.
 // Dois tempos de chamada, resposta e uma abertura a cada quatro segundos.
-function pulse(cycle, x, drift) {
+function pulse(cycle, x, drift, musical) {
     var lane = Math.round(x * 15) % 2;
     var beat = cycle * 2;
-    var first = resonanceAccent(beat, 0.10 + lane * 0.20, 0.09, 0.17);
-    var reply = resonanceAccent(beat, 0.30 - lane * 0.20, 0.08, 0.13);
+    var spacing = musical ? 0.25 : 0.20;
+    var first = resonanceAccent(beat, 0.10 + lane * spacing, 0.09, 0.17);
+    var reply = resonanceAccent(beat, 0.10 + (1 - lane) * spacing, 0.08, 0.13);
     var lift = resonanceAccent(cycle, 0.80, 0.12, 0.16);
     var hit = first + 0.52 * reply;
     return [120 + 99 * hit + 34 * lift,
@@ -79,10 +80,10 @@ function supernova(cycle, x, drift) {
         resonanceBreath(cycle - radius * 0.17 + drift * 0.10)), 5 + 215 * burst * burst + 22 * recoil * recoil,
         62 + 99 * burst * burst, 0.28 + 0.33 * recoil, burst * burst];
 }
-function voltage(cycle, x, drift) {
+function voltage(cycle, x, drift, musical) {
     var lane = x < 0.5 ? 0 : 1;
-    var skew = lane * (0.31 + 0.15 * drift) + (lane ? 1 - x : x) * 0.38;
-    var hit = resonanceAccent(cycle, 0.16 + skew, 0.085, 0.135);
+    var skew = lane * (musical ? 0.50 : 0.31 + 0.15 * drift) + (lane ? 1 - x : x) * 0.38;
+    var hit = resonanceAccent(cycle, 0.16 + skew, musical ? 0.17 : 0.085, musical ? 0.25 : 0.135);
     var echo = resonanceAccent(cycle, 0.64 + skew, 0.095, 0.16) * (0.44 + 0.2 * drift);
     var current = Math.max(hit, echo);
     return [131 + 101 * current, resonanceColor([234, 105, 12], [27, 56, 219],
@@ -98,8 +99,8 @@ function prisma(cycle, x, drift) {
     return [145 + 61 * fan, resonanceColor([206, 112, 16], [41, 81, 196], join),
         8 + 162 * accent, 78 + 72 * accent, 0.38 + 0.24 * fan, accent];
 }
-function vortex(cycle, x, drift) {
-    var turn = resonanceBreath(cycle - x * 0.81 + 0.14 * drift);
+function vortex(cycle, x, drift, musical) {
+    var turn = resonanceBreath(cycle - x * 0.81 + (musical ? 0 : 0.14 * drift));
     var trail = resonanceBreath(cycle - x * 0.81 - 0.22 - drift * 0.05);
     var accent = resonanceSmooth((turn * trail - 0.25) / 0.52);
     return [146 + 54 * turn, resonanceColor([34, 156, 104], [72, 37, 158], trail),
@@ -211,11 +212,28 @@ function resonanceRenderMove(row, state, time, index, position) {
     resonanceOptics(row, 6, [0, color, gobo, prism ? 128 : 0, prism ? 127 : 0, gobo ? 0 : 64, 0]);
 }
 
-function resonanceRender(state, time, rows, position, moveTime) {
+// Cada entrada descreve a duração do motivo e a fase do primeiro acento.
+// A onda dos MOVEs tem sua própria divisão para respeitar os tempos mecânicos.
+var tapPhrases = [
+    {beats:4, offset:0.24 + 0.25 / 15, move:4}, // Supernova, PARs centrais
+    {beats:2, offset:0.16, move:4},             // Voltage, esquerda e direita
+    {beats:4, offset:0.05, move:4},             // Pulse, resposta no contratempo
+    {beats:4, offset:0.55 + 0.10 / 15, move:4},// Prisma, foco central
+    {beats:8, offset:0.5, move:8},              // Vortex
+    {beats:4, offset:0.5, move:4},              // Tidal
+    {beats:8, offset:0.5, move:8},              // Aurora
+    {beats:8, offset:0.5, move:8},              // Eden
+    {beats:8, offset:0.5, move:8},              // Nebula
+    {beats:16, offset:0.5, move:8}              // Glory
+];
+
+function resonanceRender(state, time, rows, position, moveTime, tap) {
     if (moveTime === undefined) moveTime = time;
     var preset = resonanceStates[state];
     var cycle = time / preset.period;
     var drift = resonanceBreath(time / 137);
+    var amount = tap ? resonanceSmooth(tap.blend) : 0;
+    var musical = amount ? tap.beat / tapPhrases[state].beats + tapPhrases[state].offset : 0;
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         if (i >= 24) {
@@ -224,7 +242,7 @@ function resonanceRender(state, time, rows, position, moveTime) {
         }
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.
         var x = i < 16 ? i / 15 : (i % 4) / 3;
-        var values = preset.light(cycle, x, drift);
+        var values = tapLight(preset, cycle, musical, x, drift, amount);
         var wash = resonanceBreath(time / 137 + x * 0.31);
         values[1] = resonanceColor(values[1], resonanceTints[state], wash * (state < 7 ? 0.43 : 0.21));
         if (i < 16) {
