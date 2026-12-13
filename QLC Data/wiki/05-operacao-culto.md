@@ -6,7 +6,7 @@
 
 ## Escolha a cena
 
-![Paletas aproximadas dos PARs e painéis por cena](imagens/console/paletas-culto.png)
+![Paletas aproximadas dos PARs e painéis por cena](imagens/console/paletas-culto.svg)
 
 | Momento | PARs e painéis | Quatro MOVEs |
 | --- | --- | --- |
@@ -17,7 +17,18 @@
 | Avisos | Azul-petróleo e ciano com branco suave. | Púlpito |
 | Encerramento | Turquesa nas pontas e verde-jade mais claro no centro. | Frente do Altar |
 
-Nas seis cenas, os 16 PARs formam uma única fileira. O degradê é simétrico, das pontas (01 e 16) até o centro (08 e 09). Os quatro COBs mantêm a frente em branco neutro. O fade programado entre cenas do Culto é de **0,7 s**. Ao sair de Ressonância, aguarde a passagem de **2,6 s**.
+Nas seis cenas, os 16 PARs formam uma única fileira. O degradê é simétrico, das pontas (01 e 16) até o centro (08 e 09). O brilho e os focos usam **0,7 s**. A cor acompanha o momento. O par central dos COBs fica um pouco mais próximo do neutro nas cenas com temperatura marcada.
+
+| Cena | Branco dos COBs | Transição de cor |
+| --- | --- | --- |
+| Recepção | Quente | 1,25 s |
+| Louvor | Frio | 0,88 s |
+| Pregação | Neutro | 1,08 s |
+| Oração | Quente | 1,65 s |
+| Avisos | Levemente frio | 0,92 s |
+| Encerramento | Levemente quente | 1,45 s |
+
+Chamar uma cena de Culto interrompe a coreografia dos MOVEs. Ao sair de Ressonância, aguarde a passagem de **2,6 s**.
 
 ## Operar esta tela
 

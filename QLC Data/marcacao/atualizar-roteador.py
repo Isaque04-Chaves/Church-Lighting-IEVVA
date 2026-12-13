@@ -40,6 +40,8 @@ change(code[scene_start:scene_end],'selectPosition(scene);')
 change('Engine.setFixture(fixtures[j],5,dimmer);','operationWrite(fixtures[j],5,dimmer);')
 change('if (level !== shutterInputs[j]) Engine.setFixture(fixtures[j],6,level);','if (level !== shutterInputs[j]) operationWrite(fixtures[j],6,level);')
 change('if(pendingPadSync&&JSON.stringify(inputPositions())', 'watchPendingPosition();\nif(pendingPadSync&&JSON.stringify(inputPositions())')
+# Aproveita a segunda metade do intervalo de leitura dos pads sem criar outro timer.
+change('var current = inputPositions();','var current = inputPositions();if(choreography)danceTick(Date.now());')
 change('var readoutAddresses = [200,220,240,260];','positionTick();positionFeedback();\nvar readoutAddresses = [200,220,240,260];')
 change('for(var sync=884;sync<=887;sync++)Engine.stopFunction(sync);Engine.startFunction(command===20?884:886);Engine.startFunction(command===20?885:887);','operationSyncPower(command===20);')
 # Track only the values this router requests, without extra channel reads.
@@ -59,6 +61,7 @@ sync_check='var matched=true;for(var m=0;m<4;m++)if(Engine.getChannelValue(2,42+
 sync_retry='matched=true;for(var m=0;m<4;m++)if(Engine.getChannelValue(2,42+m)!==powerTarget)matched=false;}'
 for before in [sync_check,sync_retry]:
  change(before,before.replace('Engine.getChannelValue(2,42+m)','moveDimmerValue(m)'))
+change('if(command>=1&&command<=7){','if(command===8||command===9){pairedOptics(command);}else if(command>=1&&command<=7){')
 if resonance:code=linked_router(code)
 index=list(f).index(commands[0])
 for command in commands:f.remove(command)

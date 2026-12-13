@@ -885,3 +885,10 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - Prévia independente em QLC Data/ressonancia/simulacao/index.html com motor de composição e memórias da versão 61153d6. Sem acesso ao QLC+, sem saída DMX. A geometria do palco, os fachos, o prisma, o brilho e a mistura visível são aproximações. A prévia não acompanha edições futuras do QXW automaticamente.
 - Capturas da web com Tidal e Presença em Chromium 390 e 1180 px, aplicação conectada a uma cópia Art-Net local. A imagem do console nativo vem de wiki/imagens/paletas/desktop.png. Simulação conferida em sete larguras, de 320 a 1440 px. Nenhuma alteração na mesa operacional.
+
+## 13/12/2026 — direção de luz em Culto e Movimentos
+
+- Seis degradês na fileira de 16 PARs, painéis contínuos em Louvor e cinco misturas de COB além do neutro de Pregação. Funções 192–197 sinalizam a curva cromática pela função 992, atributo 3. A função 960 parte do quadro composto, sem trocar o fade nativo de brilho e foco de 700 ms ou a devolução das ressonâncias. Tempos em wiki/05-operacao-culto.md.
+- Função 643 executa Leque, Onda, Órbita e Cruzado (1040–1043) a partir de Frente do Altar e Laterais Cruzadas. O intervalo de oscilação é ajustado junto aos extremos. Pedidos 30–33 no banco interno 41, exclusão de comandos rápidos e parada na última posição. Óptica 1044/1045 por pares, sem pisca. Controles 2720–2726 nas duas interfaces. Nenhuma alteração no patch ou nas memórias.
+- Ensaios em cópias isoladas do QLC+ 5.2.2. Art-Net local com 56 trocas de Culto (5.483 quadros), interrupções, retorno manual, trajetórias, óptica e brilho apagado. Loopback com Pan/Tilt e dois clientes web, seis páginas em cinco dimensões. O teste de troca rápida web foi repetido com sucesso após corrigir a liberação dos botões. Simulações de movimentos, curvas, tap, ressonâncias, paletas, camadas, musicalidade e espelho aprovadas. Guarda, auditoria XSD e pacote aprovados.
+- Pendente ensaio presencial sem público, com brilho reduzido. Conferir percurso de entrada e excursão dos quatro feixes, recorte dos gobos e tom de pele sob os COBs antes de usar no culto.

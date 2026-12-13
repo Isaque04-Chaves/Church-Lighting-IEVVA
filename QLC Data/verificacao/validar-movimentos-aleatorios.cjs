@@ -41,4 +41,28 @@ for (const edge of [1, 6, 2, 4, 3, 5, 1]) {
 }
 checks.push('Indicador de borda acompanha o último pedido mesmo com valores transitórios no Loopback');
 run('operationSyncPower(true)');const count=starts;run('operationSyncPower(true)');assert.equal(starts,count);checks.push('Sincronizadores já ativos não são reiniciados');
+for (let i=0;i<4;i++){
+ running.add(1040+i);
+ running.add(1040+(i+1)%4);
+ run('positionDispatch('+(30+i)+')');
+ assert.equal(run('choreography.id'),1040+i);
+ assert(!running.has(1040+(i+1)%4));
+ now+=1550;run('movementTick()');
+ assert.deepEqual(coords(),endpoint[i===3?4:7]);
+ const paths=moveFixtures.map(()=>new Set());
+ for (let tick=0;tick<220;tick++){
+  now+=50;run('movementTick()');
+  coords().forEach(([p,pf,t,tf],m)=>{
+   const x=p*256+pf,y=t*256+tf;
+   assert(x>=33280&&x<=53760&&y>=4352&&y<=32512);
+   paths[m].add(x);
+  });
+ }
+ assert(paths.every(path=>path.size>40));
+ running.delete(1040+i);
+ const last=coords();
+ run('movementTick()');now+=1000;run('movementTick()');
+ assert.deepEqual(coords(),last);assert.equal(run('choreography'),null);
+}
+checks.push('Quatro trajetórias, memórias de partida, limites, troca rápida e parada sem retorno');
 const report={success:true,physicalOutput:false,kind:'simulation',checks};const out=process.argv[2];if(out)fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

@@ -1271,259 +1271,259 @@
   </Function>
   <Function ID="120" Type="Scene" Name="PAR LED 01 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="500">1,113,2,31,3,10,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="500">1,109,2,28,3,9,4,5,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="121" Type="Scene" Name="PAR LED 02 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="501">1,126,2,41,3,10,4,9,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="501">1,122,2,34,3,10,4,6,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="122" Type="Scene" Name="PAR LED 03 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="502">1,139,2,50,3,10,4,11,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="502">1,148,2,46,3,11,4,8,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="123" Type="Scene" Name="PAR LED 04 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="503">1,152,2,60,3,10,4,14,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="503">1,170,2,56,3,13,4,10,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="124" Type="Scene" Name="PAR LED 05 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="504">1,164,2,70,3,12,4,17,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="504">1,176,2,61,3,14,4,11,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="125" Type="Scene" Name="PAR LED 06 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="505">1,173,2,81,3,16,4,21,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="505">1,190,2,82,3,23,4,16,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="126" Type="Scene" Name="PAR LED 07 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="506">1,183,2,91,3,20,4,25,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="506">1,207,2,107,3,34,4,21,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="127" Type="Scene" Name="PAR LED 08 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="507">1,192,2,102,3,24,4,29,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="507">1,215,2,119,3,39,4,24,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="128" Type="Scene" Name="PAR LED 09 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="508">1,192,2,102,3,24,4,29,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="508">1,215,2,119,3,39,4,24,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="129" Type="Scene" Name="PAR LED 10 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="509">1,183,2,91,3,20,4,25,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="509">1,207,2,107,3,34,4,21,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="130" Type="Scene" Name="COB 01 / RECEPCAO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="512">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="512">1,255,2,255,3,170,4,170,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="131" Type="Scene" Name="COB 02 / RECEPCAO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="513">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="513">1,255,2,255,3,182,4,182,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="132" Type="Scene" Name="COB 03 / RECEPCAO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="514">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="514">1,255,2,255,3,182,4,182,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="133" Type="Scene" Name="COB 04 / RECEPCAO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="515">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="515">1,255,2,255,3,170,4,170,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="134" Type="Scene" Name="COB 01 / LOUVOR" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="512">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="512">1,202,2,202,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="135" Type="Scene" Name="COB 02 / LOUVOR" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="513">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="513">1,214,2,214,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="136" Type="Scene" Name="COB 03 / LOUVOR" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="514">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="514">1,214,2,214,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="137" Type="Scene" Name="COB 04 / LOUVOR" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="515">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="515">1,202,2,202,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="138" Type="Scene" Name="ESTROBO 01 / LOUVOR" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="516">1,64,2,8,3,182,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+   <FixtureVal ID="516">1,47,2,17,3,160,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
   </Function>
   <Function ID="139" Type="Scene" Name="ESTROBO 02 / LOUVOR" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="517">1,12,2,66,3,212,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+   <FixtureVal ID="517">1,15,2,70,3,200,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
   </Function>
   <Function ID="140" Type="Scene" Name="ESTROBO 03 / LOUVOR" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="518">1,12,2,66,3,212,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+   <FixtureVal ID="518">1,15,2,70,3,200,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
   </Function>
   <Function ID="141" Type="Scene" Name="ESTROBO 04 / LOUVOR" Path="Cores/ESTROBOS">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="519">1,64,2,8,3,182,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
+   <FixtureVal ID="519">1,47,2,17,3,160,4,0,5,0,6,0,7,0,8,0,9,0</FixtureVal>
   </Function>
   <Function ID="142" Type="Scene" Name="PAR LED 01 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="500">1,24,2,28,3,44,4,3,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="500">1,19,2,29,3,49,4,7,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="143" Type="Scene" Name="PAR LED 02 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="501">1,31,2,29,3,39,4,4,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="501">1,25,2,32,3,49,4,8,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="144" Type="Scene" Name="PAR LED 03 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="502">1,38,2,31,3,34,4,5,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="502">1,36,2,39,3,49,4,11,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="145" Type="Scene" Name="PAR LED 04 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="503">1,45,2,32,3,29,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="503">1,45,2,45,3,49,4,14,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="146" Type="Scene" Name="PAR LED 05 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="504">1,53,2,35,3,24,4,7,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="504">1,50,2,47,3,47,4,14,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="147" Type="Scene" Name="PAR LED 06 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="505">1,64,2,39,3,20,4,8,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="505">1,68,2,51,3,38,4,17,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="148" Type="Scene" Name="PAR LED 07 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="506">1,75,2,42,3,17,4,10,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="506">1,89,2,56,3,26,4,20,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="149" Type="Scene" Name="PAR LED 08 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="507">1,86,2,46,3,13,4,11,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="507">1,100,2,58,3,20,4,21,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="150" Type="Scene" Name="PAR LED 09 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="508">1,86,2,46,3,13,4,11,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="508">1,100,2,58,3,20,4,21,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="151" Type="Scene" Name="PAR LED 10 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="509">1,75,2,42,3,17,4,10,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="509">1,89,2,56,3,26,4,20,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="152" Type="Scene" Name="PAR LED 01 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="500">1,9,2,12,3,62,4,0,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="500">1,8,2,11,3,54,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="153" Type="Scene" Name="PAR LED 02 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="501">1,17,2,12,3,68,4,1,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="501">1,11,2,12,3,60,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="154" Type="Scene" Name="PAR LED 03 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="502">1,25,2,12,3,73,4,1,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="502">1,18,2,14,3,71,4,1,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="155" Type="Scene" Name="PAR LED 04 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="503">1,33,2,12,3,79,4,2,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="503">1,23,2,16,3,80,4,2,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="156" Type="Scene" Name="PAR LED 05 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="504">1,42,2,14,3,82,4,3,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="504">1,26,2,17,3,83,4,2,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="157" Type="Scene" Name="PAR LED 06 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="505">1,52,2,18,3,82,4,4,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="505">1,42,2,24,3,86,4,4,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="158" Type="Scene" Name="PAR LED 07 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="506">1,62,2,21,3,81,4,5,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="506">1,60,2,32,3,91,4,7,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="159" Type="Scene" Name="PAR LED 08 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="507">1,72,2,25,3,81,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="507">1,69,2,36,3,93,4,8,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="160" Type="Scene" Name="PAR LED 09 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="508">1,72,2,25,3,81,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="508">1,69,2,36,3,93,4,8,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="161" Type="Scene" Name="PAR LED 10 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="509">1,62,2,21,3,81,4,5,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="509">1,60,2,32,3,91,4,7,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="162" Type="Scene" Name="COB 01 / ORACAO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="512">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="512">1,255,2,255,3,184,4,184,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="163" Type="Scene" Name="COB 02 / ORACAO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="513">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="513">1,255,2,255,3,196,4,196,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="164" Type="Scene" Name="COB 03 / ORACAO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="514">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="514">1,255,2,255,3,196,4,196,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="165" Type="Scene" Name="COB 04 / ORACAO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="515">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="515">1,255,2,255,3,184,4,184,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="166" Type="Scene" Name="COB 01 / AVISOS" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="512">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="512">1,234,2,234,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="167" Type="Scene" Name="COB 02 / AVISOS" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="513">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="513">1,246,2,246,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="168" Type="Scene" Name="COB 03 / AVISOS" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="514">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="514">1,246,2,246,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="169" Type="Scene" Name="COB 04 / AVISOS" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="515">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="515">1,234,2,234,3,255,4,255,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="170" Type="Scene" Name="PAR LED 01 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="500">1,3,2,78,3,87,4,3,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="500">1,4,2,68,3,86,4,3,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="171" Type="Scene" Name="PAR LED 02 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="501">1,4,2,92,3,90,4,5,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="501">1,6,2,79,3,89,4,4,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="172" Type="Scene" Name="PAR LED 03 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="502">1,6,2,105,3,94,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="502">1,9,2,103,3,96,4,6,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="173" Type="Scene" Name="PAR LED 04 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="503">1,7,2,119,3,97,4,8,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="503">1,12,2,123,3,102,4,8,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="174" Type="Scene" Name="PAR LED 05 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="504">1,17,2,129,3,98,4,11,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="504">1,18,2,128,3,102,4,9,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="175" Type="Scene" Name="PAR LED 06 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="505">1,35,2,135,3,95,4,15,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="505">1,56,2,141,3,94,4,12,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="176" Type="Scene" Name="PAR LED 07 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="506">1,52,2,141,3,93,4,20,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="506">1,102,2,156,3,85,4,16,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="177" Type="Scene" Name="PAR LED 08 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="507">1,70,2,147,3,90,4,24,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="507">1,124,2,163,3,81,4,18,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="178" Type="Scene" Name="PAR LED 09 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="508">1,70,2,147,3,90,4,24,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="508">1,124,2,163,3,81,4,18,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="179" Type="Scene" Name="PAR LED 10 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="509">1,52,2,141,3,93,4,20,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="509">1,102,2,156,3,85,4,16,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="180" Type="Scene" Name="COB 01 / ENCERRAMENTO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="512">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="512">1,255,2,255,3,202,4,202,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="181" Type="Scene" Name="COB 02 / ENCERRAMENTO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="513">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="513">1,255,2,255,3,214,4,214,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="182" Type="Scene" Name="COB 03 / ENCERRAMENTO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="514">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="514">1,255,2,255,3,214,4,214,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="183" Type="Scene" Name="COB 04 / ENCERRAMENTO" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="515">1,255,2,255,3,255,4,255,5,0,6,0</FixtureVal>
+   <FixtureVal ID="515">1,255,2,255,3,202,4,202,5,0,6,0</FixtureVal>
   </Function>
   <Function ID="184" Type="Scene" Name="COB 01 / LUZ BRANCA" Path="Cores/COB">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
@@ -1562,6 +1562,7 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C3%2C1%2B%28Engine.getFunctionAttribute%28992%2C3%29%3C16%3F16%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -1570,6 +1571,10 @@
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C1%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281040%29%29Engine.stopFunction%281040%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281041%29%29Engine.stopFunction%281041%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281042%29%29Engine.stopFunction%281042%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281043%29%29Engine.stopFunction%281043%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28833%29%3B</Command>
@@ -1622,10 +1627,10 @@
    <Command>Engine.startFunction%28127%29%3B</Command>
    <Command>Engine.startFunction%28128%29%3B</Command>
    <Command>Engine.startFunction%28129%29%3B</Command>
-   <Command>Engine.startFunction%2881%29%3B</Command>
-   <Command>Engine.startFunction%2885%29%3B</Command>
-   <Command>Engine.startFunction%2889%29%3B</Command>
-   <Command>Engine.startFunction%2893%29%3B</Command>
+   <Command>Engine.startFunction%28130%29%3B</Command>
+   <Command>Engine.startFunction%28131%29%3B</Command>
+   <Command>Engine.startFunction%28132%29%3B</Command>
+   <Command>Engine.startFunction%28133%29%3B</Command>
    <Command>Engine.startFunction%2899%29%3B</Command>
    <Command>Engine.startFunction%28103%29%3B</Command>
    <Command>Engine.startFunction%28107%29%3B</Command>
@@ -1727,10 +1732,10 @@
    <Command>Engine.stopFunction%2892%29%3B</Command>
    <Command>Engine.stopFunction%2894%29%3B</Command>
    <Command>Engine.stopFunction%2895%29%3B</Command>
-   <Command>Engine.stopFunction%28130%29%3B</Command>
-   <Command>Engine.stopFunction%28131%29%3B</Command>
-   <Command>Engine.stopFunction%28132%29%3B</Command>
-   <Command>Engine.stopFunction%28133%29%3B</Command>
+   <Command>Engine.stopFunction%2881%29%3B</Command>
+   <Command>Engine.stopFunction%2885%29%3B</Command>
+   <Command>Engine.stopFunction%2889%29%3B</Command>
+   <Command>Engine.stopFunction%2893%29%3B</Command>
    <Command>Engine.stopFunction%28134%29%3B</Command>
    <Command>Engine.stopFunction%28135%29%3B</Command>
    <Command>Engine.stopFunction%28136%29%3B</Command>
@@ -1944,6 +1949,7 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C3%2C2%2B%28Engine.getFunctionAttribute%28992%2C3%29%3C16%3F16%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -1952,6 +1958,10 @@
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C2%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281040%29%29Engine.stopFunction%281040%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281041%29%29Engine.stopFunction%281041%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281042%29%29Engine.stopFunction%281042%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281043%29%29Engine.stopFunction%281043%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28833%29%3B</Command>
@@ -2005,10 +2015,10 @@
    <Command>Engine.startFunction%281007%29%3B</Command>
    <Command>Engine.startFunction%281008%29%3B</Command>
    <Command>Engine.startFunction%281009%29%3B</Command>
-   <Command>Engine.startFunction%2881%29%3B</Command>
-   <Command>Engine.startFunction%2885%29%3B</Command>
-   <Command>Engine.startFunction%2889%29%3B</Command>
-   <Command>Engine.startFunction%2893%29%3B</Command>
+   <Command>Engine.startFunction%28134%29%3B</Command>
+   <Command>Engine.startFunction%28135%29%3B</Command>
+   <Command>Engine.startFunction%28136%29%3B</Command>
+   <Command>Engine.startFunction%28137%29%3B</Command>
    <Command>Engine.startFunction%28138%29%3B</Command>
    <Command>Engine.startFunction%28139%29%3B</Command>
    <Command>Engine.startFunction%28140%29%3B</Command>
@@ -2124,10 +2134,10 @@
    <Command>Engine.stopFunction%28131%29%3B</Command>
    <Command>Engine.stopFunction%28132%29%3B</Command>
    <Command>Engine.stopFunction%28133%29%3B</Command>
-   <Command>Engine.stopFunction%28134%29%3B</Command>
-   <Command>Engine.stopFunction%28135%29%3B</Command>
-   <Command>Engine.stopFunction%28136%29%3B</Command>
-   <Command>Engine.stopFunction%28137%29%3B</Command>
+   <Command>Engine.stopFunction%2881%29%3B</Command>
+   <Command>Engine.stopFunction%2885%29%3B</Command>
+   <Command>Engine.stopFunction%2889%29%3B</Command>
+   <Command>Engine.stopFunction%2893%29%3B</Command>
    <Command>Engine.stopFunction%28142%29%3B</Command>
    <Command>Engine.stopFunction%28143%29%3B</Command>
    <Command>Engine.stopFunction%28144%29%3B</Command>
@@ -2327,6 +2337,7 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C3%2C3%2B%28Engine.getFunctionAttribute%28992%2C3%29%3C16%3F16%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -2335,6 +2346,10 @@
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C3%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281040%29%29Engine.stopFunction%281040%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281041%29%29Engine.stopFunction%281041%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281042%29%29Engine.stopFunction%281042%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281043%29%29Engine.stopFunction%281043%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28833%29%3B</Command>
@@ -2710,6 +2725,7 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C3%2C4%2B%28Engine.getFunctionAttribute%28992%2C3%29%3C16%3F16%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -2718,6 +2734,10 @@
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C4%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281040%29%29Engine.stopFunction%281040%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281041%29%29Engine.stopFunction%281041%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281042%29%29Engine.stopFunction%281042%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281043%29%29Engine.stopFunction%281043%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28833%29%3B</Command>
@@ -2771,10 +2791,10 @@
    <Command>Engine.startFunction%28159%29%3B</Command>
    <Command>Engine.startFunction%28160%29%3B</Command>
    <Command>Engine.startFunction%28161%29%3B</Command>
-   <Command>Engine.startFunction%2881%29%3B</Command>
-   <Command>Engine.startFunction%2885%29%3B</Command>
-   <Command>Engine.startFunction%2889%29%3B</Command>
-   <Command>Engine.startFunction%2893%29%3B</Command>
+   <Command>Engine.startFunction%28162%29%3B</Command>
+   <Command>Engine.startFunction%28163%29%3B</Command>
+   <Command>Engine.startFunction%28164%29%3B</Command>
+   <Command>Engine.startFunction%28165%29%3B</Command>
    <Command>Engine.startFunction%2899%29%3B</Command>
    <Command>Engine.startFunction%28103%29%3B</Command>
    <Command>Engine.startFunction%28107%29%3B</Command>
@@ -2904,10 +2924,10 @@
    <Command>Engine.stopFunction%28149%29%3B</Command>
    <Command>Engine.stopFunction%28150%29%3B</Command>
    <Command>Engine.stopFunction%28151%29%3B</Command>
-   <Command>Engine.stopFunction%28162%29%3B</Command>
-   <Command>Engine.stopFunction%28163%29%3B</Command>
-   <Command>Engine.stopFunction%28164%29%3B</Command>
-   <Command>Engine.stopFunction%28165%29%3B</Command>
+   <Command>Engine.stopFunction%2881%29%3B</Command>
+   <Command>Engine.stopFunction%2885%29%3B</Command>
+   <Command>Engine.stopFunction%2889%29%3B</Command>
+   <Command>Engine.stopFunction%2893%29%3B</Command>
    <Command>Engine.stopFunction%28166%29%3B</Command>
    <Command>Engine.stopFunction%28167%29%3B</Command>
    <Command>Engine.stopFunction%28168%29%3B</Command>
@@ -3093,6 +3113,7 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C3%2C5%2B%28Engine.getFunctionAttribute%28992%2C3%29%3C16%3F16%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -3101,6 +3122,10 @@
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C5%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281040%29%29Engine.stopFunction%281040%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281041%29%29Engine.stopFunction%281041%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281042%29%29Engine.stopFunction%281042%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281043%29%29Engine.stopFunction%281043%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28833%29%3B</Command>
@@ -3154,10 +3179,10 @@
    <Command>Engine.startFunction%281027%29%3B</Command>
    <Command>Engine.startFunction%281028%29%3B</Command>
    <Command>Engine.startFunction%281029%29%3B</Command>
-   <Command>Engine.startFunction%2881%29%3B</Command>
-   <Command>Engine.startFunction%2885%29%3B</Command>
-   <Command>Engine.startFunction%2889%29%3B</Command>
-   <Command>Engine.startFunction%2893%29%3B</Command>
+   <Command>Engine.startFunction%28166%29%3B</Command>
+   <Command>Engine.startFunction%28167%29%3B</Command>
+   <Command>Engine.startFunction%28168%29%3B</Command>
+   <Command>Engine.startFunction%28169%29%3B</Command>
    <Command>Engine.startFunction%2899%29%3B</Command>
    <Command>Engine.startFunction%28103%29%3B</Command>
    <Command>Engine.startFunction%28107%29%3B</Command>
@@ -3301,10 +3326,10 @@
    <Command>Engine.stopFunction%28163%29%3B</Command>
    <Command>Engine.stopFunction%28164%29%3B</Command>
    <Command>Engine.stopFunction%28165%29%3B</Command>
-   <Command>Engine.stopFunction%28166%29%3B</Command>
-   <Command>Engine.stopFunction%28167%29%3B</Command>
-   <Command>Engine.stopFunction%28168%29%3B</Command>
-   <Command>Engine.stopFunction%28169%29%3B</Command>
+   <Command>Engine.stopFunction%2881%29%3B</Command>
+   <Command>Engine.stopFunction%2885%29%3B</Command>
+   <Command>Engine.stopFunction%2889%29%3B</Command>
+   <Command>Engine.stopFunction%2893%29%3B</Command>
    <Command>Engine.stopFunction%28170%29%3B</Command>
    <Command>Engine.stopFunction%28171%29%3B</Command>
    <Command>Engine.stopFunction%28172%29%3B</Command>
@@ -3476,6 +3501,7 @@
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C3%2C6%2B%28Engine.getFunctionAttribute%28992%2C3%29%3C16%3F16%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C1%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C225%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C2%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C226%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C3%2C0%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C227%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
@@ -3484,6 +3510,10 @@
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C6%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281040%29%29Engine.stopFunction%281040%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281041%29%29Engine.stopFunction%281041%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281042%29%29Engine.stopFunction%281042%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281043%29%29Engine.stopFunction%281043%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28833%29%3B</Command>
@@ -3537,10 +3567,10 @@
    <Command>Engine.startFunction%28177%29%3B</Command>
    <Command>Engine.startFunction%28178%29%3B</Command>
    <Command>Engine.startFunction%28179%29%3B</Command>
-   <Command>Engine.startFunction%2881%29%3B</Command>
-   <Command>Engine.startFunction%2885%29%3B</Command>
-   <Command>Engine.startFunction%2889%29%3B</Command>
-   <Command>Engine.startFunction%2893%29%3B</Command>
+   <Command>Engine.startFunction%28180%29%3B</Command>
+   <Command>Engine.startFunction%28181%29%3B</Command>
+   <Command>Engine.startFunction%28182%29%3B</Command>
+   <Command>Engine.startFunction%28183%29%3B</Command>
    <Command>Engine.startFunction%2899%29%3B</Command>
    <Command>Engine.startFunction%28103%29%3B</Command>
    <Command>Engine.startFunction%28107%29%3B</Command>
@@ -3688,10 +3718,10 @@
    <Command>Engine.stopFunction%28167%29%3B</Command>
    <Command>Engine.stopFunction%28168%29%3B</Command>
    <Command>Engine.stopFunction%28169%29%3B</Command>
-   <Command>Engine.stopFunction%28180%29%3B</Command>
-   <Command>Engine.stopFunction%28181%29%3B</Command>
-   <Command>Engine.stopFunction%28182%29%3B</Command>
-   <Command>Engine.stopFunction%28183%29%3B</Command>
+   <Command>Engine.stopFunction%2881%29%3B</Command>
+   <Command>Engine.stopFunction%2885%29%3B</Command>
+   <Command>Engine.stopFunction%2889%29%3B</Command>
+   <Command>Engine.stopFunction%2893%29%3B</Command>
    <Command>Engine.stopFunction%28184%29%3B</Command>
    <Command>Engine.stopFunction%28185%29%3B</Command>
    <Command>Engine.stopFunction%28186%29%3B</Command>
@@ -3867,6 +3897,10 @@
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C7%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281040%29%29Engine.stopFunction%281040%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281041%29%29Engine.stopFunction%281041%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281042%29%29Engine.stopFunction%281042%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281043%29%29Engine.stopFunction%281043%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28833%29%3B</Command>
@@ -4249,6 +4283,10 @@
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C0%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C224%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281040%29%29Engine.stopFunction%281040%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281041%29%29Engine.stopFunction%281041%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281042%29%29Engine.stopFunction%281042%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281043%29%29Engine.stopFunction%281043%29%3B</Command>
    <Command>Engine.stopFunction%28843%29%3B</Command>
    <Command>Engine.stopFunction%28838%29%3B</Command>
    <Command>Engine.stopFunction%28833%29%3B</Command>
@@ -16881,6 +16919,10 @@
    <Command>Engine.setFixture%2844%2C5%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C229%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C6%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C230%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
    <Command>Engine.setFixture%2844%2C7%2C8%2B64%2A%28Math.floor%28Engine.getChannelValue%282%2C231%29%2F64%29%252%3D%3D%3D0%3F1%3A0%29%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281040%29%29Engine.stopFunction%281040%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281041%29%29Engine.stopFunction%281041%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281042%29%29Engine.stopFunction%281042%29%3B</Command>
+   <Command>if%28Engine.isFunctionRunning%281043%29%29Engine.stopFunction%281043%29%3B</Command>
    <Command>Engine.stopFunction%28803%29%3B</Command>
    <Command>Engine.stopFunction%28802%29%3B</Command>
    <Command>Engine.stopFunction%28801%29%3B</Command>
@@ -17262,8 +17304,7 @@
    <Command>Engine.setFixture%2841%2C8%2C3%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="404" Type="Scene" Name="PAR LED 11 / BRANCO" Path="Cores/PAR">
+  </Function><Function ID="404" Type="Scene" Name="PAR LED 11 / BRANCO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
    <FixtureVal ID="524">1,0,2,0,3,0,4,255,5,0,6,0,7,0</FixtureVal>
   </Function>
@@ -17297,19 +17338,19 @@
   </Function>
   <Function ID="412" Type="Scene" Name="PAR LED 11 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="524">1,173,2,81,3,16,4,21,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="524">1,190,2,82,3,23,4,16,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="413" Type="Scene" Name="PAR LED 11 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="524">1,64,2,39,3,20,4,8,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="524">1,68,2,51,3,38,4,17,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="414" Type="Scene" Name="PAR LED 11 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="524">1,52,2,18,3,82,4,4,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="524">1,42,2,24,3,86,4,4,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="415" Type="Scene" Name="PAR LED 11 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="524">1,35,2,135,3,95,4,15,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="524">1,56,2,141,3,94,4,12,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="416" Type="Scene" Name="PAR LED 12 / BRANCO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
@@ -17345,19 +17386,19 @@
   </Function>
   <Function ID="424" Type="Scene" Name="PAR LED 12 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="525">1,164,2,70,3,12,4,17,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="525">1,176,2,61,3,14,4,11,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="425" Type="Scene" Name="PAR LED 12 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="525">1,53,2,35,3,24,4,7,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="525">1,50,2,47,3,47,4,14,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="426" Type="Scene" Name="PAR LED 12 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="525">1,42,2,14,3,82,4,3,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="525">1,26,2,17,3,83,4,2,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="427" Type="Scene" Name="PAR LED 12 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="525">1,17,2,129,3,98,4,11,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="525">1,18,2,128,3,102,4,9,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="428" Type="Scene" Name="PAR LED 13 / BRANCO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
@@ -17393,19 +17434,19 @@
   </Function>
   <Function ID="436" Type="Scene" Name="PAR LED 13 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="526">1,152,2,60,3,10,4,14,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="526">1,170,2,56,3,13,4,10,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="437" Type="Scene" Name="PAR LED 13 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="526">1,45,2,32,3,29,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="526">1,45,2,45,3,49,4,14,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="438" Type="Scene" Name="PAR LED 13 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="526">1,33,2,12,3,79,4,2,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="526">1,23,2,16,3,80,4,2,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="439" Type="Scene" Name="PAR LED 13 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="526">1,7,2,119,3,97,4,8,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="526">1,12,2,123,3,102,4,8,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="440" Type="Scene" Name="PAR LED 14 / BRANCO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
@@ -17441,19 +17482,19 @@
   </Function>
   <Function ID="448" Type="Scene" Name="PAR LED 14 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="527">1,139,2,50,3,10,4,11,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="527">1,148,2,46,3,11,4,8,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="449" Type="Scene" Name="PAR LED 14 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="527">1,38,2,31,3,34,4,5,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="527">1,36,2,39,3,49,4,11,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="450" Type="Scene" Name="PAR LED 14 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="527">1,25,2,12,3,73,4,1,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="527">1,18,2,14,3,71,4,1,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="451" Type="Scene" Name="PAR LED 14 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="527">1,6,2,105,3,94,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="527">1,9,2,103,3,96,4,6,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="452" Type="Scene" Name="PAR LED 15 / BRANCO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
@@ -17489,19 +17530,19 @@
   </Function>
   <Function ID="460" Type="Scene" Name="PAR LED 15 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="528">1,126,2,41,3,10,4,9,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="528">1,122,2,34,3,10,4,6,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="461" Type="Scene" Name="PAR LED 15 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="528">1,31,2,29,3,39,4,4,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="528">1,25,2,32,3,49,4,8,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="462" Type="Scene" Name="PAR LED 15 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="528">1,17,2,12,3,68,4,1,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="528">1,11,2,12,3,60,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="463" Type="Scene" Name="PAR LED 15 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="528">1,4,2,92,3,90,4,5,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="528">1,6,2,79,3,89,4,4,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="464" Type="Scene" Name="PAR LED 16 / BRANCO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
@@ -17537,19 +17578,19 @@
   </Function>
   <Function ID="472" Type="Scene" Name="PAR LED 16 / RECEPCAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="529">1,113,2,31,3,10,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="529">1,109,2,28,3,9,4,5,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="473" Type="Scene" Name="PAR LED 16 / PREGACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="529">1,24,2,28,3,44,4,3,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="529">1,19,2,29,3,49,4,7,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="474" Type="Scene" Name="PAR LED 16 / ORACAO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="529">1,9,2,12,3,62,4,0,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="529">1,8,2,11,3,54,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="475" Type="Scene" Name="PAR LED 16 / ENCERRAMENTO" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="529">1,3,2,78,3,87,4,3,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="529">1,4,2,68,3,86,4,3,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="524" Type="Scene" Name="Passo de intensidade PAR 11" Path="Interno/Ritmos" BlendMode="Mask">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -20587,7 +20628,84 @@
    <Command>var%20positionCandidate%20%3D%20null%3B</Command>
    <Command>var%20positionFade%20%3D%20null%3B</Command>
    <Command>var%20randomMotion%20%3D%20null%3B</Command>
+   <Command>%2F%2F%20O%20banco%2041%20recebe%20um%20pedido%20por%20toque.%20O%20roteador%20%C3%A9%20o%20%C3%BAnico%20escritor%20dos%20eixos.</Command>
+   <Command>var%20choreography%3Dnull%3B</Command>
+   <Command>function%20stopDance%28%29%20%7B</Command>
+   <Command>%20if%28%21choreography%29return%3B</Command>
+   <Command>%20var%20id%3Dchoreography.id%3B</Command>
+   <Command>%20choreography%3Dnull%3B</Command>
+   <Command>%20if%28Engine.isFunctionRunning%28id%29%29Engine.stopFunction%28id%29%3B</Command>
+   <Command>%20syncPositionPads%28%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20startDance%28pattern%29%20%7B</Command>
+   <Command>%20var%20id%3D1040%2Bpattern%3B</Command>
+   <Command>%20if%28%21Engine.isFunctionRunning%28id%29%29return%3B</Command>
+   <Command>%20if%28choreography%26%26choreography.id%3D%3D%3Did%29return%3B</Command>
+   <Command>%20stopDance%28%29%3B</Command>
+   <Command>%20randomCancel%28%29%3B</Command>
+   <Command>%20%2F%2F%20A%20aproxima%C3%A7%C3%A3o%20usa%20a%20mesma%20mem%C3%B3ria%20e%20a%20leitura%20confirmada%20dos%20focos%20manuais.</Command>
+   <Command>%20positionFade%3Dnull%3B</Command>
+   <Command>%20selectPosition%28pattern%3D%3D%3D3%3F4%3A7%29%3B</Command>
+   <Command>%20if%28%21positionFade%29%7BEngine.stopFunction%28id%29%3Breturn%3B%7D</Command>
+   <Command>%20positionMode%3D0%3B</Command>
+   <Command>%20positionFade.duration%3D1550%3B</Command>
+   <Command>%20choreography%3D%7Bid%3Aid%2Cpattern%3Apattern%2Canchor%3ApositionFade.targets%2Cclock%3A0%2Clast%3A0%7D%3B</Command>
+   <Command>%7D</Command>
+   <Command>%2F%2F%20Junto%20ao%20limite%2C%20desloca%20a%20excurs%C3%A3o%20para%20dentro%20sem%20recortar%20a%20onda.</Command>
+   <Command>%2F%2F%20A%20mem%C3%B3ria%20Frente%20do%20Altar%20pode%20estar%20exatamente%20na%20extremidade%20do%20Pan.</Command>
+   <Command>function%20danceOffset%28value%2Camplitude%2Clow%2Chigh%2Cphase%29%7B</Command>
+   <Command>%20var%20lo%3DMath.max%28-amplitude%2Clow-value%29%2Chi%3DMath.min%28amplitude%2Chigh-value%29%3B</Command>
+   <Command>%20return%20%28lo%2Bhi%2B%28hi-lo%29%2Aphase%29%2F2%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20danceTick%28now%29%20%7B</Command>
+   <Command>%20var%20d%3Dchoreography%3B</Command>
+   <Command>%20if%28%21d%29return%3B</Command>
+   <Command>%20if%28%21Engine.isFunctionRunning%28d.id%29%7C%7CEngine.isFunctionRunning%28967%29%29%7B</Command>
+   <Command>%20%20positionFade%3Dnull%3BstopDance%28%29%3Breturn%3B</Command>
+   <Command>%20%7D</Command>
+   <Command>%20if%28positionFade%29return%3B</Command>
+   <Command>%20if%28d.last%29d.clock%2B%3DMath.min%28100%2CMath.max%280%2Cnow-d.last%29%29%3B</Command>
+   <Command>%20d.last%3Dnow%3B</Command>
+   <Command>%20var%20phase%3D2%2AMath.PI%2Ad.clock%2F%5B6400%2C5600%2C7200%2C8000%5D%5Bd.pattern%5D%3B</Command>
+   <Command>%20var%20gain%3DMath.min%281%2Cd.clock%2F1100%29%3B</Command>
+   <Command>%20gain%3Dgain%2Again%2A%283-2%2Again%29%3B</Command>
+   <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7B</Command>
+   <Command>%20%20var%20a%3Dd.anchor%5Bm%5D%2Couter%3Dm%3D%3D%3D0%7C%7Cm%3D%3D%3D3%2Cside%3Dm%3C2%3F-1%3A1%3B</Command>
+   <Command>%20%20var%20x%3Da%5B0%5D%2A256%2Ba%5B1%5D%2Cy%3Da%5B2%5D%2A256%2Ba%5B3%5D%2Cdx%2Cdy%3B</Command>
+   <Command>%20%20var%20ax%2Cay%3B</Command>
+   <Command>%20%20if%28d.pattern%3D%3D%3D0%29%7B</Command>
+   <Command>%20%20%20ax%3Douter%3F0.078%3A0.032%3Bay%3D0.019%3B</Command>
+   <Command>%20%20%20dx%3Dside%2AMath.sin%28phase%29%3B</Command>
+   <Command>%20%20%20dy%3DMath.sin%282%2Aphase%29%3B</Command>
+   <Command>%20%20%7Delse%20if%28d.pattern%3D%3D%3D1%29%7B</Command>
+   <Command>%20%20%20ax%3D0.051%3Bay%3D0.043%3B</Command>
+   <Command>%20%20%20dx%3DMath.sin%28phase-m%2AMath.PI%2F2%29%3B</Command>
+   <Command>%20%20%20dy%3DMath.cos%28phase-m%2AMath.PI%2F2%29%3B</Command>
+   <Command>%20%20%7Delse%20if%28d.pattern%3D%3D%3D2%29%7B</Command>
+   <Command>%20%20%20ax%3D0.053%3Bay%3D0.038%3B</Command>
+   <Command>%20%20%20dx%3DMath.cos%28phase%2Bm%2AMath.PI%2F2%29%3B</Command>
+   <Command>%20%20%20dy%3D%28outer%3F1%3A-1%29%2AMath.sin%28phase%2Bm%2AMath.PI%2F2%29%3B</Command>
+   <Command>%20%20%7Delse%7B</Command>
+   <Command>%20%20%20ax%3D0.042%3Bay%3D0.023%3B</Command>
+   <Command>%20%20%20dx%3Dside%2A%28outer%3F1%3A-1%29%2AMath.sin%28phase%29%3B</Command>
+   <Command>%20%20%20dy%3D%28outer%3F1%3A-1%29%2AMath.sin%28phase%29%3B</Command>
+   <Command>%20%20%7D</Command>
+   <Command>%20%20writePosition%28m%2Cpair%28x%2Bgain%2AdanceOffset%28x%2Cax%2A20480%2C33280%2C53760%2Cdx%29%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20y%2Bgain%2AdanceOffset%28y%2Cay%2A28160%2C4352%2C32512%2Cdy%29%29%29%3B</Command>
+   <Command>%20%7D</Command>
+   <Command>%7D</Command>
+   <Command>function%20pairedOptics%28command%29%7B</Command>
+   <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7B</Command>
+   <Command>%20%20var%20gobo%3D%28m%3D%3D%3D0%7C%7Cm%3D%3D%3D3%29%3D%3D%3D%28command%3D%3D%3D8%29%3B</Command>
+   <Command>%20%20operationWrite%28fixtures%5Bm%5D%2C8%2Cgobo%3F48%3A0%29%3B</Command>
+   <Command>%20%20operationWrite%28fixtures%5Bm%5D%2C9%2Cgobo%3F128%3A64%29%3B</Command>
+   <Command>%20%20operationWrite%28fixtures%5Bm%5D%2C10%2C127%29%3B</Command>
+   <Command>%20%20operationWrite%28fixtures%5Bm%5D%2C11%2Cgobo%3F0%3A64%29%3B</Command>
+   <Command>%20%20operationWrite%28fixtures%5Bm%5D%2C12%2C0%29%3B</Command>
+   <Command>%20%7D</Command>
+   <Command>%7D</Command>
    <Command>function%20positionRelease%28%29%20%7B</Command>
+   <Command>%20stopDance%28%29%3B</Command>
    <Command>%20for%28var%20id%3D638%3Bid%3C%3D642%3Bid%2B%2B%29if%28Engine.isFunctionRunning%28id%29%29Engine.stopFunction%28id%29%3B</Command>
    <Command>%20for%28var%20id%3D378%3Bid%3C%3D388%3Bid%2B%2B%29if%28Engine.isFunctionRunning%28id%29%29Engine.stopFunction%28id%29%3B</Command>
    <Command>%20mode%3D-1%3B</Command>
@@ -20633,27 +20751,34 @@
    <Command>function%20movementTick%28%29%20%7B</Command>
    <Command>%20if%28randomMotion%26%26%21Engine.isFunctionRunning%28890%29%29%7BrandomMotion%3Dnull%3Bif%28positionFade%29positionMode%3D0%3BpositionFade%3Dnull%3BsyncPositionPads%28%29%3B%7D</Command>
    <Command>%20var%20now%3DDate.now%28%29%3B</Command>
+   <Command>%20danceTick%28now%29%3B</Command>
    <Command>%20if%28positionFade%29%7B</Command>
    <Command>%20%20var%20fraction%3D%28now-positionFade.started%29%2FpositionFade.duration%3B</Command>
    <Command>%20%20interpolatePosition%28positionFade.from%2CpositionFade.targets%2Cfraction%2Ctrue%29%3B</Command>
-   <Command>%20%20if%28fraction%3E%3D1%29%7BpositionFade%3Dnull%3BsyncPositionPads%28%29%3Bif%28randomMotion%29randomMotion.nextAt%3Dnow%2B625%3B%7D</Command>
+   <Command>%20%20if%28fraction%3E%3D1%29%7BpositionFade%3Dnull%3Bif%28%21choreography%29syncPositionPads%28%29%3Bif%28randomMotion%29randomMotion.nextAt%3Dnow%2B625%3B%7D</Command>
    <Command>%20%7D</Command>
    <Command>%20if%28randomMotion%26%26%21positionFade%26%26now%3E%3DrandomMotion.nextAt%29%7B</Command>
    <Command>%20%20var%20next%3DMath.floor%28Math.random%28%29%2A%28randomMotion.last%3C0%3F11%3A10%29%29%3B</Command>
    <Command>%20%20if%28randomMotion.last%3E%3D0%26%26next%3E%3DrandomMotion.last%29next%2B%2B%3B</Command>
    <Command>%20%20randomMotion.last%3Dnext%3BselectPosition%28next%2Ctrue%29%3B</Command>
    <Command>%20%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%7D</Command>
    <Command>function%20cancelPosition%28%29%20%7B</Command>
-   <Command>%20randomCancel%28%29%3BpositionFade%3Dnull%3BpositionMode%3D0%3B</Command>
+   <Command>%20stopDance%28%29%3BrandomCancel%28%29%3BpositionFade%3Dnull%3BpositionMode%3D0%3B</Command>
    <Command>%7D</Command>
    <Command>function%20positionDispatch%28command%29%20%7B</Command>
-   <Command>%20if%28command%3D%3D%3D4%29randomStart%28%29%3B</Command>
+   <Command>%20%2F%2F%20Dois%20toques%20podem%20chegar%20antes%20da%20leitura%20do%20serial.%20Libera%20inclusive</Command>
+   <Command>%20%2F%2F%20os%20bot%C3%B5es%20que%20ligaram%20sem%20chegar%20a%20ser%20a%20coreografia%20em%20execu%C3%A7%C3%A3o.</Command>
+   <Command>%20for%28var%20i%3D0%3Bi%3C4%3Bi%2B%2B%29%7B</Command>
+   <Command>%20%20if%28command%21%3D%3D30%2Bi%26%26Engine.isFunctionRunning%281040%2Bi%29%29Engine.stopFunction%281040%2Bi%29%3B</Command>
+   <Command>%20%7D</Command>
+   <Command>%20if%28command%3E%3D30%26%26command%3C%3D33%29startDance%28command-30%29%3B</Command>
+   <Command>%20else%20if%28command%3D%3D%3D4%29randomStart%28%29%3B</Command>
    <Command>%20else%20if%28command%3D%3D%3D3%29%7BcancelPosition%28%29%3BpositionRelease%28%29%3BsyncPositionPads%28%29%3B%7D</Command>
    <Command>%20else%20if%28command%3E%3D10%26%26command%3C%3D20%29selectPosition%28command-10%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20syncPositionPads%28%29%20%7B</Command>
    <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29padTargets%5Bm%5D%3DmanualInput%28requests%5Bm%5D%29%3B</Command>
    <Command>%20pendingPadSync%3Dtrue%3B</Command>
@@ -20674,7 +20799,7 @@
    <Command>%20%7Delse%20if%28positionCandidate%21%3D%3Dnull%29%7BpositionDispatch%28positionCandidate%29%3BpositionCandidate%3Dnull%3B%7D</Command>
    <Command>%7D</Command>
    <Command>function%20watchPendingPosition%28%29%20%7B</Command>
-   <Command>%20if%28%28%21positionFade%26%26%21randomMotion%29%7C%7C%21pendingPadSync%29return%3B</Command>
+   <Command>%20if%28%28%21positionFade%26%26%21randomMotion%26%26%21choreography%29%7C%7C%21pendingPadSync%29return%3B</Command>
    <Command>%20var%20inputs%3DinputPositions%28%29%3B</Command>
    <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7B</Command>
    <Command>%20%20var%20changed%3DJSON.stringify%28inputs%5Bm%5D%29%21%3D%3DJSON.stringify%28previous%5Bm%5D%29%2Cecho%3Dtrue%3B</Command>
@@ -20701,7 +20826,7 @@
    <Command>%20%7D</Command>
    <Command>%20function%20same%28values%2Cmixed%29%7Bfor%28var%20i%3D1%3Bi%3Cvalues.length%3Bi%2B%2B%29if%28values%5Bi%5D%21%3D%3Dvalues%5B0%5D%29return%20mixed%3Breturn%20values%5B0%5D%3B%7D</Command>
    <Command>%20var%20color%3Dsame%28colors%2C-1%29%2CcolorCode%3Dcolor%3D%3D%3D0%3F0%3Acolor%3D%3D%3D55%3F1%3Acolor%3D%3D%3D110%3F2%3Acolor%3D%3D%3D20%3F3%3Acolor%3D%3D%3D-1%3F5%3A4%3B</Command>
-   <Command>%20var%20values%3D%5BpositionMode%2C0%2CcolorCode%2Csame%28optics%2C16%29%2Csame%28strobes%2C4%29%2Csame%28brightness%2C101%29%5D%2Cranges%3D%5B12%2C7%2C5%2C16%2C4%2C101%5D%3B</Command>
+   <Command>%20var%20values%3D%5BpositionMode%2C0%2CcolorCode%2Csame%28optics%2Coptics.join%28%29%20%3D%3D%3D%20%223%2C6%2C6%2C3%22%3F9%3Aoptics.join%28%29%20%3D%3D%3D%20%226%2C3%2C3%2C6%22%3F10%3A16%29%2Csame%28strobes%2C4%29%2Csame%28brightness%2C101%29%5D%2Cranges%3D%5B12%2C7%2C5%2C16%2C4%2C101%5D%3B</Command>
    <Command>%20%2F%2F%20Dois%20bytes%20no%20interior%20da%20faixa%20de%20arredondamento%20mant%C3%AAm%20o%20mesmo%20estado.</Command>
    <Command>%20%2F%2F%20O%20pequeno%20heartbeat%20atualiza%20os%20monitores%20ao%20trocar%20a%20p%C3%A1gina%20nativa.</Command>
    <Command>%20var%20blink%3DMath.floor%28Date.now%28%29%2F300%29%252%3B</Command>
@@ -20715,7 +20840,7 @@
    <Command>function%20positionFeedback%28%29%20%7B</Command>
    <Command>%20movementTick%28%29%3BoperationStatus%28%29%3BselectionTick%28%29%3BupdateStrobeWhite%28%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20O%20potenci%C3%B4metro%20nativo%20acompanha%20o%20atributo%20de%20intensidade%20da%20fun%C3%A7%C3%A3o%20898.</Command>
    <Command>var%20strobeWhiteCultRequest%20%3D%200%2C%20strobeWhiteColorRequest%20%3D%200%3B</Command>
    <Command>function%20updateStrobeWhite%28%29%20%7B</Command>
@@ -20740,7 +20865,7 @@
    <Command>%2F%2F%20Padr%C3%A3o%20%C3%B3ptico%20na%20abertura%3B%20n%C3%A3o%20acende%20os%20feixes.</Command>
    <Command>for%28var%20initial%3D0%3Binitial%3C4%3Binitial%2B%2B%29operationWrite%28fixtures%5Binitial%5D%2C11%2C64%29%3B</Command>
    <Command>Engine.setFixture%2838%2C34%2C64%29%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2A%20Nove%20fam%C3%ADlias%20de%20sele%C3%A7%C3%A3o%3A%20pedidos%20separados%20da%20sa%C3%ADda%20de%20feedback%2C%20sem%20API%20de%20polling.%20%2A%2F</Command>
    <Command>var%20selectionRequests%3D%5B%5D%2CselectionValues%3D%5B0%2C0%2C0%2C0%2C8%2C8%2C8%2C8%2C1%5D%2CselectionBytes%3D%5B%5D%3B</Command>
    <Command>function%20selectionTick%28%29%7B</Command>
@@ -20755,21 +20880,21 @@
    <Command>%20%20if%28selectionBytes%5Bg%5D%21%3D%3Dvalue%29%7BEngine.setFixture%2845%2Cg%2Cvalue%29%3BselectionBytes%5Bg%5D%3Dvalue%3B%7D</Command>
    <Command>%20%7D</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>while%20%28true%29%20%7B</Command>
    <Command>for%28var%20optical%3D0%3Boptical%3C5%3Boptical%2B%2B%29%7Bvar%20level%3DEngine.getChannelValue%282%2CopticControlChannels%5Boptical%5D%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Boptical%5D%2Clevel%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%26%26%28%28opticPhysicalChannels%5Boptical%5D%3D%3D%3D8%26%26level%3E0%29%7C%7C%28opticPhysicalChannels%5Boptical%5D%3D%3D%3D9%26%26level%3E7%29%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3BopticManualInputs%5Boptical%5D%3Dlevel%3B%7D</Command>
-   <Command>var%20opticRequest%3DEngine.getChannelValue%282%2C145%29%3Bif%28opticRequest%21%3D%3DlastOpticRequest%29%7Bvar%20command%3DEngine.getChannelValue%282%2C144%29%3Bvar%20power%3Dcommand%3D%3D%3D40%7C%7Ccommand%3D%3D%3D42%3F20%3Acommand%3D%3D%3D41%3F21%3Acommand%3Bif%28power%3D%3D%3D21%29cancelPosition%28%29%3Bif%28command%3D%3D%3D40%7C%7Ccommand%3D%3D%3D41%29command%3D5%3Belse%20if%28command%3D%3D%3D42%29command%3D1%3Bif%28command%3E%3D1%26%26command%3C%3D7%29%7Bvar%20options%3D%5B%5Bnull%2C16%2C0%2C0%2C0%5D%2C%5Bnull%2C0%2C64%2C0%2C0%5D%2C%5Bnull%2C160%2C0%2C0%2C0%5D%2C%5Bnull%2C48%2C128%2C0%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%2C%5Bnull%2C64%2C200%2C96%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%5D%3Bvar%20settings%3Doptions%5Bcommand-1%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20k%3D0%3Bk%3C5%3Bk%2B%2B%29if%28settings%5Bk%5D%21%3D%3Dnull%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Bk%5D%2Csettings%5Bk%5D%29%3Bif%28command%21%3D%3D7%26%26%28settings%5B1%5D%3E0%7C%7Csettings%5B2%5D%3E7%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3Bif%28command%3D%3D%3D7%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2C0%29%3B%7Delse%20if%28command%3E%3D10%26%26command%3C%3D13%29%7Bvar%20strobe%3D%5B0%2C25%2C90%2C180%5D%5Bcommand-10%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2Cstrobe%29%3B%7Dif%28command%3E%3D30%26%26command%3C%3D33%29%7Bvar%20color%3D%5B0%2C55%2C110%2C20%5D%5Bcommand-30%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C7%2Ccolor%29%3B%7Dif%28power%3D%3D%3D20%7C%7Cpower%3D%3D%3D21%29%7BoperationSyncPower%28power%3D%3D%3D20%29%3BpowerTarget%3Dpower%3D%3D%3D20%3F255%3A0%3BpendingPowerSync%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2CpowerTarget%2C700%29%3B%7DlastOpticRequest%3DopticRequest%3B%7D</Command>
-   <Command></Command>
+   <Command>var%20opticRequest%3DEngine.getChannelValue%282%2C145%29%3Bif%28opticRequest%21%3D%3DlastOpticRequest%29%7Bvar%20command%3DEngine.getChannelValue%282%2C144%29%3Bvar%20power%3Dcommand%3D%3D%3D40%7C%7Ccommand%3D%3D%3D42%3F20%3Acommand%3D%3D%3D41%3F21%3Acommand%3Bif%28power%3D%3D%3D21%29cancelPosition%28%29%3Bif%28command%3D%3D%3D40%7C%7Ccommand%3D%3D%3D41%29command%3D5%3Belse%20if%28command%3D%3D%3D42%29command%3D1%3Bif%28command%3D%3D%3D8%7C%7Ccommand%3D%3D%3D9%29%7BpairedOptics%28command%29%3B%7Delse%20if%28command%3E%3D1%26%26command%3C%3D7%29%7Bvar%20options%3D%5B%5Bnull%2C16%2C0%2C0%2C0%5D%2C%5Bnull%2C0%2C64%2C0%2C0%5D%2C%5Bnull%2C160%2C0%2C0%2C0%5D%2C%5Bnull%2C48%2C128%2C0%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%2C%5Bnull%2C64%2C200%2C96%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%5D%3Bvar%20settings%3Doptions%5Bcommand-1%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20k%3D0%3Bk%3C5%3Bk%2B%2B%29if%28settings%5Bk%5D%21%3D%3Dnull%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Bk%5D%2Csettings%5Bk%5D%29%3Bif%28command%21%3D%3D7%26%26%28settings%5B1%5D%3E0%7C%7Csettings%5B2%5D%3E7%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3Bif%28command%3D%3D%3D7%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2C0%29%3B%7Delse%20if%28command%3E%3D10%26%26command%3C%3D13%29%7Bvar%20strobe%3D%5B0%2C25%2C90%2C180%5D%5Bcommand-10%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2Cstrobe%29%3B%7Dif%28command%3E%3D30%26%26command%3C%3D33%29%7Bvar%20color%3D%5B0%2C55%2C110%2C20%5D%5Bcommand-30%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C7%2Ccolor%29%3B%7Dif%28power%3D%3D%3D20%7C%7Cpower%3D%3D%3D21%29%7BoperationSyncPower%28power%3D%3D%3D20%29%3BpowerTarget%3Dpower%3D%3D%3D20%3F255%3A0%3BpendingPowerSync%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2CpowerTarget%2C700%29%3B%7DlastOpticRequest%3DopticRequest%3B%7D</Command>
+   <Command/>
    <Command>var%20applyLimits%3DEngine.getChannelValue%282%2C143%29%3Bif%28applyLimits%3D%3D%3D255%26%26limitsTrigger%21%3D%3D255%26%26loadDegreeLimits%28%29%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29writePosition%28m%2Crequests%5Bm%5D%29%3B%7DlimitsTrigger%3DapplyLimits%3B</Command>
    <Command>var%20nextMode%20%3D%20-1%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%203%3B%20j%2B%2B%29%20if%20%28Engine.isFunctionRunning%28638%20%2B%20j%29%29%20nextMode%20%3D%20j%3B</Command>
    <Command>if%20%28nextMode%20%21%3D%3D%20mode%29%20%7B%20cancelPosition%28%29%3B%20if%20%28nextMode%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5BnextMode%5D.length%3B%20g%2B%2B%29%20if%20%28%21center%28groups%5BnextMode%5D%5Bg%5D%29%29%20return%3B%20mode%20%3D%20nextMode%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20route%28groups%5Bmode%5D%5Bg%5D%2C%20initialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20else%20mode%20%3D%20-1%3B%20%7D</Command>
    <Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%205%3B%20i%2B%2B%29%20%7B%20var%20v%20%3D%20Engine.getChannelValue%282%2C%2016%2Bi%29%3B%20if%20%28v%20%3D%3D%3D%20255%20%26%26%20centers%5Bi%5D%20%21%3D%3D%20255%29%20%7B%20cancelPosition%28%29%3Bif%20%28%21center%28i%29%29%20return%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20if%20%28i%20%3D%3D%3D%204%29%20%7B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20route%28j%2CinitialInput%29%3B%20%7D%20else%20route%28i%2CinitialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20centers%5Bi%5D%20%3D%20v%3B%20%7D</Command>
    <Command>for%20%28var%20scene%20%3D%200%3B%20scene%20%3C%2010%3B%20scene%2B%2B%29%20%7B%20var%20trigger%20%3D%20Engine.getChannelValue%282%2Cscene%3C8%3F21%2Bscene%3A162%2Bscene-8%29%3B%20if%20%28trigger%20%3D%3D%3D%20255%20%26%26%20sceneTriggers%5Bscene%5D%20%21%3D%3D%20255%29%20%7B%20selectPosition%28scene%29%3B%20%7D%20sceneTriggers%5Bscene%5D%20%3D%20trigger%3B%20%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>watchPendingPosition%28%29%3B</Command>
    <Command>if%28pendingPadSync%26%26JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D</Command>
    <Command>if%28pendingPadSync%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%3D%3D%3D255%3F254%3ApadTargets%5Bm%5D%5Bc%5D%2B1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bif%28JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D%7D</Command>
-   <Command>var%20first%20%3D%20inputPositions%28%29%3B%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B%20var%20current%20%3D%20inputPositions%28%29%3B</Command>
+   <Command>var%20first%20%3D%20inputPositions%28%29%3B%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B%20var%20current%20%3D%20inputPositions%28%29%3Bif%28choreography%29danceTick%28Date.now%28%29%29%3B</Command>
    <Command>if%20%28%21pendingPadSync%20%26%26%20JSON.stringify%28first%29%20%3D%3D%3D%20JSON.stringify%28current%29%29%20%7B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20if%20%28JSON.stringify%28current%5Bi%5D%29%20%21%3D%3D%20JSON.stringify%28previous%5Bi%5D%29%29%20%7BEngine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3Broute%28i%2C%20current%5Bi%5D%29%3B%7D%20previous%20%3D%20current%3B%20%7D</Command>
    <Command>if%28pendingPowerSync%29%7B</Command>
    <Command>%20var%20matched%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29if%28moveDimmerValue%28m%29%21%3D%3DpowerTarget%29matched%3Dfalse%3B</Command>
@@ -23782,8 +23907,7 @@
    <Command>Engine.setFixture%2841%2C8%2C10%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="856" Type="Script" Name="FOCO / IGREJA" Path="MOVEs/Cenas" Version="2">
+  </Function><Function ID="856" Type="Script" Name="FOCO / IGREJA" Path="MOVEs/Cenas" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
@@ -23792,8 +23916,7 @@
    <Command>Engine.setFixture%2841%2C8%2C11%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="857" Type="Script" Name="FOCO / MUSICOS" Path="MOVEs/Cenas" Version="2">
+  </Function><Function ID="857" Type="Script" Name="FOCO / MUSICOS" Path="MOVEs/Cenas" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
@@ -23802,8 +23925,7 @@
    <Command>Engine.setFixture%2841%2C8%2C12%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="858" Type="Script" Name="FOCO / PULPITO" Path="MOVEs/Cenas" Version="2">
+  </Function><Function ID="858" Type="Script" Name="FOCO / PULPITO" Path="MOVEs/Cenas" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
@@ -23812,8 +23934,7 @@
    <Command>Engine.setFixture%2841%2C8%2C13%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="859" Type="Script" Name="FOCO / LATERAIS CRUZADAS" Path="MOVEs/Cenas" Version="2">
+  </Function><Function ID="859" Type="Script" Name="FOCO / LATERAIS CRUZADAS" Path="MOVEs/Cenas" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
@@ -23822,8 +23943,7 @@
    <Command>Engine.setFixture%2841%2C8%2C14%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="860" Type="Script" Name="FOCO / LATERAIS" Path="MOVEs/Cenas" Version="2">
+  </Function><Function ID="860" Type="Script" Name="FOCO / LATERAIS" Path="MOVEs/Cenas" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
@@ -23832,8 +23952,7 @@
    <Command>Engine.setFixture%2841%2C8%2C15%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="861" Type="Script" Name="FOCO / TETO" Path="MOVEs/Cenas" Version="2">
+  </Function><Function ID="861" Type="Script" Name="FOCO / TETO" Path="MOVEs/Cenas" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
@@ -23842,8 +23961,7 @@
    <Command>Engine.setFixture%2841%2C8%2C16%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="862" Type="Script" Name="FOCO / FRENTE DO ALTAR" Path="MOVEs/Cenas" Version="2">
+  </Function><Function ID="862" Type="Script" Name="FOCO / FRENTE DO ALTAR" Path="MOVEs/Cenas" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
@@ -23852,8 +23970,7 @@
    <Command>Engine.setFixture%2841%2C8%2C17%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="863" Type="Script" Name="MOVEs / GOBO FIXO" Path="MOVEs/Combinacoes" Version="2">
+  </Function><Function ID="863" Type="Script" Name="MOVEs / GOBO FIXO" Path="MOVEs/Combinacoes" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
@@ -24063,8 +24180,7 @@
    <Command>Engine.setFixture%2841%2C8%2C18%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="875" Type="Script" Name="FOCO / FUNDO DA IGREJA" Path="MOVEs/Cenas" Version="2">
+  </Function><Function ID="875" Type="Script" Name="FOCO / FUNDO DA IGREJA" Path="MOVEs/Cenas" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
@@ -24073,8 +24189,7 @@
    <Command>Engine.setFixture%2841%2C8%2C19%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="876" Type="Script" Name="MOVEs / COR / BRANCO" Path="Grupos/MOVES" Version="2">
+  </Function><Function ID="876" Type="Script" Name="MOVEs / COR / BRANCO" Path="Grupos/MOVES" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>SingleShot</RunOrder>
@@ -24226,6 +24341,68 @@
    <Command>Engine.setFixture%2839%2C11%2C1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3BEngine.setFixture%2839%2C11%2C0%29%3B</Command>
    <Command>while%28Engine.getChannelValue%282%2C173%29%21%3D%3D255%29%7BEngine.setFixture%2839%2C4%2C254%29%3Bif%28%21Engine.waitTime%2840%29%29return%3BEngine.setFixture%2839%2C4%2C255%29%3Bif%28%21Engine.waitTime%2880%29%29return%3B%7Dif%28%21Engine.waitTime%28160%29%29return%3B</Command>
   </Function>
+  <Function ID="1040" Type="Script" Name="MOVEs / LEQUE" Path="MOVEs/Movimentos" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFixture%2841%2C8%2C30%29%3B</Command>
+   <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
+   <Command>while%28Engine.waitTime%281000%29%29%7B%7D</Command>
+  </Function>
+  <Function ID="1041" Type="Script" Name="MOVEs / ONDA" Path="MOVEs/Movimentos" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFixture%2841%2C8%2C31%29%3B</Command>
+   <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
+   <Command>while%28Engine.waitTime%281000%29%29%7B%7D</Command>
+  </Function>
+  <Function ID="1042" Type="Script" Name="MOVEs / ORBITA" Path="MOVEs/Movimentos" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFixture%2841%2C8%2C32%29%3B</Command>
+   <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
+   <Command>while%28Engine.waitTime%281000%29%29%7B%7D</Command>
+  </Function>
+  <Function ID="1043" Type="Script" Name="MOVEs / CRUZADO" Path="MOVEs/Movimentos" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFixture%2841%2C8%2C33%29%3B</Command>
+   <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
+   <Command>while%28Engine.waitTime%281000%29%29%7B%7D</Command>
+  </Function>
+  <Function ID="1044" Type="Script" Name="MOVEs / PRISMA + GOBO / FORA" Path="MOVEs/Combinacoes" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>SingleShot</RunOrder>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFixture%2838%2C144%2C8%29%3B</Command>
+   <Command>if%28%21Engine.waitTime%2840%29%29return%3B</Command>
+   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.waitTime%28100%29%3B</Command>
+  </Function>
+  <Function ID="1045" Type="Script" Name="MOVEs / PRISMA + GOBO / DENTRO" Path="MOVEs/Combinacoes" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>SingleShot</RunOrder>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFixture%2838%2C144%2C9%29%3B</Command>
+   <Command>if%28%21Engine.waitTime%2840%29%29return%3B</Command>
+   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
+   <Command>Engine.waitTime%28100%29%3B</Command>
+  </Function>
   <Function ID="890" Type="Script" Name="MOVIMENTO ALEATORIO" Path="MOVEs/Movimentos" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
@@ -24237,17 +24414,12 @@
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
    <Command>while%28Engine.waitTime%281000%29%29%7B%7D</Command>
   </Function>
-  <Function ID="891" Type="Script" Name="FOCO / CORREDOR CENTRAL" Path="MOVEs/Focos" Version="2">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <Direction>Forward</Direction>
-   <RunOrder>Loop</RunOrder>
-   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+  <Function ID="891" Type="Script" Name="FOCO / CORREDOR CENTRAL" Path="MOVEs/Focos" Version="2"><Speed FadeIn="0" FadeOut="0" Duration="0"/><Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.setFixture%2841%2C8%2C20%29%3B</Command>
    <Command>Engine.setFixture%2841%2C9%2C%28Engine.getChannelValue%282%2C197%29%2B1%29%25255%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2880%29%29return%3B</Command>
-  </Function>
-  <Function ID="892" Type="Scene" Name="Interno / PAR / BORDA / DESLIGADA" Path="Borda">
+  </Function><Function ID="892" Type="Scene" Name="Interno / PAR / BORDA / DESLIGADA" Path="Borda">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="500">8,0</FixtureVal>
    <FixtureVal ID="501">8,0</FixtureVal>
@@ -24435,131 +24607,131 @@
   </Monitor>
   <Function ID="1000" Type="Scene" Name="PAR LED 01 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="500">1,15,2,55,3,238,4,0,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="500">1,12,2,62,3,234,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1001" Type="Scene" Name="PAR LED 02 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="501">1,36,2,43,3,237,4,0,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="501">1,28,2,54,3,230,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1002" Type="Scene" Name="PAR LED 03 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="502">1,57,2,30,3,236,4,0,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="502">1,61,2,38,3,223,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1003" Type="Scene" Name="PAR LED 04 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="503">1,78,2,18,3,235,4,0,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="503">1,88,2,24,3,217,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1004" Type="Scene" Name="PAR LED 05 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="504">1,105,2,13,3,217,4,1,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="504">1,99,2,22,3,210,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1005" Type="Scene" Name="PAR LED 06 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="505">1,140,2,16,3,183,4,3,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="505">1,142,2,20,3,173,4,1,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1006" Type="Scene" Name="PAR LED 07 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="506">1,174,2,18,3,150,4,4,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="506">1,193,2,19,3,129,4,2,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1007" Type="Scene" Name="PAR LED 08 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="507">1,209,2,21,3,116,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="507">1,218,2,18,3,107,4,3,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1008" Type="Scene" Name="PAR LED 09 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="508">1,209,2,21,3,116,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="508">1,218,2,18,3,107,4,3,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1009" Type="Scene" Name="PAR LED 10 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="509">1,174,2,18,3,150,4,4,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="509">1,193,2,19,3,129,4,2,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1010" Type="Scene" Name="PAR LED 11 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="524">1,140,2,16,3,183,4,3,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="524">1,142,2,20,3,173,4,1,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1011" Type="Scene" Name="PAR LED 12 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="525">1,105,2,13,3,217,4,1,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="525">1,99,2,22,3,210,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1012" Type="Scene" Name="PAR LED 13 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="526">1,78,2,18,3,235,4,0,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="526">1,88,2,24,3,217,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1013" Type="Scene" Name="PAR LED 14 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="527">1,57,2,30,3,236,4,0,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="527">1,61,2,38,3,223,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1014" Type="Scene" Name="PAR LED 15 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="528">1,36,2,43,3,237,4,0,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="528">1,28,2,54,3,230,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1015" Type="Scene" Name="PAR LED 16 / LOUVOR" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="529">1,15,2,55,3,238,4,0,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="529">1,12,2,62,3,234,4,0,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1020" Type="Scene" Name="PAR LED 01 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="500">1,12,2,56,3,90,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="500">1,7,2,54,3,86,4,4,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1021" Type="Scene" Name="PAR LED 02 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="501">1,14,2,65,3,96,4,9,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="501">1,8,2,61,3,92,4,5,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1022" Type="Scene" Name="PAR LED 03 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="502">1,16,2,74,3,101,4,11,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="502">1,9,2,76,3,105,4,8,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1023" Type="Scene" Name="PAR LED 04 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="503">1,18,2,83,3,107,4,14,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="503">1,10,2,88,3,116,4,10,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1024" Type="Scene" Name="PAR LED 05 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="504">1,23,2,92,3,113,4,18,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="504">1,13,2,92,3,119,4,11,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1025" Type="Scene" Name="PAR LED 06 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="505">1,32,2,101,3,118,4,24,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="505">1,31,2,108,3,127,4,16,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1026" Type="Scene" Name="PAR LED 07 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="506">1,41,2,109,3,123,4,29,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="506">1,52,2,126,3,137,4,23,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1027" Type="Scene" Name="PAR LED 08 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="507">1,50,2,118,3,128,4,35,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="507">1,63,2,135,3,142,4,26,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1028" Type="Scene" Name="PAR LED 09 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="508">1,50,2,118,3,128,4,35,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="508">1,63,2,135,3,142,4,26,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1029" Type="Scene" Name="PAR LED 10 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="509">1,41,2,109,3,123,4,29,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="509">1,52,2,126,3,137,4,23,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1030" Type="Scene" Name="PAR LED 11 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="524">1,32,2,101,3,118,4,24,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="524">1,31,2,108,3,127,4,16,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1031" Type="Scene" Name="PAR LED 12 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="525">1,23,2,92,3,113,4,18,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="525">1,13,2,92,3,119,4,11,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1032" Type="Scene" Name="PAR LED 13 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="526">1,18,2,83,3,107,4,14,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="526">1,10,2,88,3,116,4,10,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1033" Type="Scene" Name="PAR LED 14 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="527">1,16,2,74,3,101,4,11,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="527">1,9,2,76,3,105,4,8,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1034" Type="Scene" Name="PAR LED 15 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="528">1,14,2,65,3,96,4,9,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="528">1,8,2,61,3,92,4,5,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="1035" Type="Scene" Name="PAR LED 16 / AVISOS" Path="Cores/PAR">
    <Speed FadeIn="700" FadeOut="700" Duration="0"/>
-   <FixtureVal ID="529">1,12,2,56,3,90,4,6,5,0,6,0,7,0</FixtureVal>
+   <FixtureVal ID="529">1,7,2,54,3,86,4,4,5,0,6,0,7,0</FixtureVal>
   </Function>
   <Function ID="960" Name="RESSONÂNCIA / Motor" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -24567,7 +24739,7 @@
    <Command>var%20resonanceFixtures%20%3D%20%5B%5B0%2C%200%2C%2010%5D%2C%20%5B1%2C%2010%2C%2010%5D%2C%20%5B2%2C%2020%2C%2010%5D%2C%20%5B3%2C%2030%2C%2010%5D%2C%20%5B4%2C%2040%2C%2010%5D%2C%20%5B5%2C%2050%2C%2010%5D%2C%20%5B6%2C%2060%2C%2010%5D%2C%20%5B7%2C%2070%2C%2010%5D%2C%20%5B8%2C%2080%2C%2010%5D%2C%20%5B9%2C%2090%2C%2010%5D%2C%20%5B24%2C%20100%2C%2010%5D%2C%20%5B25%2C%20110%2C%2010%5D%2C%20%5B26%2C%20120%2C%2010%5D%2C%20%5B27%2C%20130%2C%2010%5D%2C%20%5B28%2C%20140%2C%2010%5D%2C%20%5B29%2C%20150%2C%2010%5D%2C%20%5B12%2C%20344%2C%208%5D%2C%20%5B13%2C%20352%2C%208%5D%2C%20%5B14%2C%20360%2C%208%5D%2C%20%5B15%2C%20368%2C%208%5D%2C%20%5B16%2C%20282%2C%2010%5D%2C%20%5B17%2C%20297%2C%2010%5D%2C%20%5B18%2C%20312%2C%2010%5D%2C%20%5B19%2C%20327%2C%2010%5D%2C%20%5B10%2C%20200%2C%2013%5D%2C%20%5B11%2C%20220%2C%2013%5D%2C%20%5B22%2C%20240%2C%2013%5D%2C%20%5B23%2C%20260%2C%2013%5D%5D%3B</Command>
    <Command>var%20resonancePanSnapshots%20%3D%20%5B%5B%5B39%2C%2045696%5D%2C%20%5B68%2C%2039821%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%2C%20%5B%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%2C%20%5B%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%2C%20%5B%5B55%2C%2042432%5D%2C%20%5B81%2C%2037210%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%2C%20%5B%5B71%2C%2039168%5D%2C%20%5B52%2C%2043085%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%2C%20%5B%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B52%2C%2043085%5D%2C%20%5B74%2C%2038515%5D%5D%2C%20%5B%5B100%2C%2033280%5D%2C%20%5B97%2C%2033946%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B97%2C%2033946%5D%5D%2C%20%5B%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%5D%3B</Command>
    <Command>var%20resonanceTiltSnapshots%20%3D%20%5B%5B%5B47%2C%2017626%5D%2C%20%5B61%2C%2021542%5D%2C%20%5B61%2C%2021542%5D%2C%20%5B47%2C%2017626%5D%5D%2C%20%5B%5B31%2C%2013056%5D%2C%20%5B31%2C%2013056%5D%2C%20%5B31%2C%2013056%5D%2C%20%5B31%2C%2013056%5D%5D%2C%20%5B%5B96%2C%2031334%5D%2C%20%5B96%2C%2031334%5D%2C%20%5B96%2C%2031334%5D%2C%20%5B96%2C%2031334%5D%5D%2C%20%5B%5B43%2C%2016320%5D%2C%20%5B54%2C%2019584%5D%2C%20%5B54%2C%2019584%5D%2C%20%5B43%2C%2016320%5D%5D%2C%20%5B%5B22%2C%2010445%5D%2C%20%5B22%2C%2010445%5D%2C%20%5B22%2C%2010445%5D%2C%20%5B22%2C%2010445%5D%5D%2C%20%5B%5B19%2C%209792%5D%2C%20%5B22%2C%2010445%5D%2C%20%5B22%2C%2010445%5D%2C%20%5B22%2C%2010445%5D%5D%2C%20%5B%5B12%2C%207834%5D%2C%20%5B12%2C%207834%5D%2C%20%5B12%2C%207834%5D%2C%20%5B12%2C%207834%5D%5D%2C%20%5B%5B70%2C%2024154%5D%2C%20%5B70%2C%2024154%5D%2C%20%5B70%2C%2024154%5D%2C%20%5B70%2C%2024154%5D%5D%5D%3B</Command>
-   <Command>var%20resonanceEffectFunctions%20%3D%20%5B221%2C%20223%2C%20232%2C%20236%2C%20238%2C%20250%2C%20254%2C%20256%2C%20265%2C%20269%2C%20271%2C%20277%2C%20281%2C%20283%2C%20292%2C%20296%2C%20298%2C%20304%2C%20335%2C%20337%2C%20346%2C%20350%2C%20352%2C%20376%2C%20565%2C%20571%2C%20577%2C%20617%2C%20890%2C%20218%2C%20222%2C%20224%2C%20233%2C%20237%2C%20239%2C%20251%2C%20255%2C%20257%2C%20266%2C%20270%2C%20272%2C%20278%2C%20282%2C%20284%2C%20293%2C%20297%2C%20299%2C%20332%2C%20336%2C%20338%2C%20347%2C%20351%2C%20353%2C%20544%2C%20566%2C%20572%2C%20584%5D%3B</Command>
+   <Command>var%20resonanceEffectFunctions%20%3D%20%5B221%2C%20223%2C%20232%2C%20236%2C%20238%2C%20250%2C%20254%2C%20256%2C%20265%2C%20269%2C%20271%2C%20277%2C%20281%2C%20283%2C%20292%2C%20296%2C%20298%2C%20304%2C%20335%2C%20337%2C%20346%2C%20350%2C%20352%2C%20376%2C%20565%2C%20571%2C%20577%2C%20617%2C%20890%2C%201040%2C%201041%2C%201042%2C%201043%2C%20218%2C%20222%2C%20224%2C%20233%2C%20237%2C%20239%2C%20251%2C%20255%2C%20257%2C%20266%2C%20270%2C%20272%2C%20278%2C%20282%2C%20284%2C%20293%2C%20297%2C%20299%2C%20332%2C%20336%2C%20338%2C%20347%2C%20351%2C%20353%2C%20544%2C%20566%2C%20572%2C%20584%5D%3B</Command>
    <Command>%2F%2F%20Rel%C3%B3gio%20comum.%20Os%20per%C3%ADodos%20d%C3%A3o%20cad%C3%AAncia%20semelhante%20%C3%A0s%20quatro%20composi%C3%A7%C3%B5es%20anteriores.</Command>
    <Command>var%20resonanceTempo%20%3D%205.184%3B</Command>
    <Command>var%20resonanceAltar%20%3D%207%3B</Command>
@@ -24577,7 +24749,7 @@
    <Command>var%20resonanceWhite%20%3D%20%5B255%2C%20255%2C%20255%5D%3B</Command>
    <Command>%2F%2F%20Posi%C3%A7%C3%B5es%20da%20roda%20%28CH8%29%20confirmadas%20no%20equipamento.</Command>
    <Command>var%20resonanceMoveColors%20%3D%20%7Bwhite%3A0%2C%20red%3A20%2C%20blue%3A55%2C%20amber%3A110%7D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Per%C3%ADodos%20no%20rel%C3%B3gio%20do%20motor.%20As%20amplitudes%20s%C3%A3o%20fra%C3%A7%C3%B5es%20da%20escala%20nominal%20de%20cada%20eixo.</Command>
    <Command>var%20resonanceStates%20%3D%20%5B</Command>
    <Command>%20%20%20%20%7Blight%3Asupernova%2C%20period%3A13%2C%20wave%3A8%2C%20pan%3A0.10%2C%20tilt%3A0.10%2C%20anchor%3AresonanceAltar%2C%20alternate%3AresonanceSides%2C%20route%3A36%2C%20prism%3A%27outer%27%2C%20outerColor%3AresonanceMoveColors.red%7D%2C</Command>
@@ -24592,7 +24764,7 @@
    <Command>%20%20%20%20%7Blight%3Aglory%2C%20%20%20%20%20period%3A17%2C%20wave%3A9%2C%20pan%3A0.013%2Ctilt%3A0.006%2C%20%20%20%20anchor%3AresonanceRoof%2C%20strobeBed%3A%5B7%2C6%2C100%5D%7D</Command>
    <Command>%5D%3B</Command>
    <Command>var%20resonanceStop%20%3D%20resonanceStates.length%20%2B%201%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20resonanceOptics%28row%2C%20start%2C%20values%29%20%7B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20values.length%3B%20i%2B%2B%29%20row%5Bstart%20%2B%20i%5D%20%3D%20Math.round%28values%5Bi%5D%29%3B</Command>
    <Command>%7D</Command>
@@ -24685,14 +24857,14 @@
    <Command>%20%20%20%20return%20%5B145%20%2B%2014%20%2A%20rays%20%2B%207%20%2A%20shimmer%2C%20resonanceColor%28%5B31%2C%2020%2C%2011%5D%2C%20%5B25%2C%2025%2C%2031%5D%2C%20shimmer%29%2C</Command>
    <Command>%20%20%20%20%20%20%20%20165%20%2B%2042%20%2A%20rays%20%2B%2022%20%2A%20shimmer%2C%20136%20%2B%2014%20%2A%20shimmer%2C%200.22%20%2B%200.18%20%2A%20rays%20%2B%200.06%20%2A%20drift%2C%200.65%20%2A%20rays%20%2B%200.35%20%2A%20shimmer%5D%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20resonanceAim%28aim%2C%20pan%2C%20tilt%29%20%7B</Command>
    <Command>%20%20%20%20return%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20pan%3A%20aim.pan%20%2B%20Math.max%28-aim.panMargin%2C%20Math.min%28aim.panMargin%2C%20pan%20%2A%2020480%29%29%2C</Command>
    <Command>%20%20%20%20%20%20%20%20tilt%3A%20aim.tilt%20%2B%20Math.max%28-aim.tiltMargin%2C%20Math.min%28aim.tiltMargin%2C%20tilt%20%2A%2028160%29%29</Command>
    <Command>%20%20%20%20%7D%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20supernovaInnerTravelTime%28time%2C%20route%29%20%7B</Command>
    <Command>%20%20%20%20var%20roundTrip%20%3D%202%20%2A%20route%3B</Command>
    <Command>%20%20%20%20%2F%2F%20Depois%20da%20primeira%20ida%20e%20volta%2C%20segure%20os%20internos%20na%20frente%20durante%20uma%20volta%20dos%20externos.</Command>
@@ -24702,7 +24874,7 @@
    <Command>%20%20%20%20var%20completedPauses%20%3D%20Math.floor%28elapsed%20%2F%20interval%29%3B</Command>
    <Command>%20%20%20%20return%20time%20-%20completedPauses%20%2A%20roundTrip%20-%20Math.min%28elapsed%20%25%20interval%2C%20roundTrip%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20resonanceRenderMove%28row%2C%20state%2C%20time%2C%20index%2C%20position%29%20%7B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20outer%20%3D%20index%20%3D%3D%3D%200%20%7C%7C%20index%20%3D%3D%3D%203%3B</Command>
@@ -24794,7 +24966,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20resonanceOptics%28row%2C%206%2C%20%5B0%2C%20color%2C%20gobo%2C%20prism%20%3F%20128%20%3A%200%2C%20prism%20%3F%20127%20%3A%200%2C%20gobo%20%3F%200%20%3A%2064%2C%200%5D%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Cada%20entrada%20descreve%20a%20dura%C3%A7%C3%A3o%20do%20motivo%20e%20a%20fase%20do%20primeiro%20acento.</Command>
    <Command>%2F%2F%20A%20onda%20dos%20MOVEs%20tem%20sua%20pr%C3%B3pria%20divis%C3%A3o%20para%20respeitar%20os%20tempos%20mec%C3%A2nicos.</Command>
    <Command>var%20tapPhrases%20%3D%20%5B</Command>
@@ -24809,7 +24981,7 @@
    <Command>%20%20%20%20%7Bbeats%3A8%2C%20offset%3A0.5%2C%20move%3A8%7D%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Nebula</Command>
    <Command>%20%20%20%20%7Bbeats%3A16%2C%20offset%3A0.5%2C%20move%3A8%7D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Glory</Command>
    <Command>%5D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Fra%C3%A7%C3%B5es%20do%20ciclo%20da%20luz%2C%20na%20ordem%20l%C3%B3gica%2001%E2%80%9304.%20O%20Tap%20usa%20a%20mesma</Command>
    <Command>%2F%2F%20propor%C3%A7%C3%A3o%20da%20frase.%20Os%20PARs%20continuam%20marcando%20os%20tempos%20de%20refer%C3%AAncia.</Command>
    <Command>%2F%2F%20Nos%20COBs%2C%20a%20base%20sustenta%20parte%20do%20pico%20nos%20vales%20sem%20aumentar%20o%20m%C3%A1ximo.</Command>
@@ -24826,7 +24998,7 @@
    <Command>%20%20%20%20%7Bcob%3A%5B.02%2C.11%2C.05%2C.14%5D%2C%20panel%3A%5B.16%2C.04%2C.13%2C.01%5D%2C%20base%3A154%2C%20depth%3A.65%7D%2C%20%2F%2F%20Nebula</Command>
    <Command>%20%20%20%20%7Bcob%3A%5B.06%2C.02%2C.02%2C.06%5D%2C%20panel%3A%5B.18%2C.10%2C.10%2C.18%5D%2C%20base%3A150%2C%20depth%3A.60%7D%20%20%2F%2F%20Glory</Command>
    <Command>%5D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%2C%20moveTime%2C%20tap%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28moveTime%20%3D%3D%3D%20undefined%29%20moveTime%20%3D%20time%3B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%3B</Command>
@@ -24870,11 +25042,11 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20return%20rows%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Par%C3%A2metros%20iniciais%20de%20ensaio%2C%20n%C3%A3o%20medi%C3%A7%C3%B5es%20fotom%C3%A9tricas.</Command>
    <Command>%2F%2F%20Expoente%201%20conserva%20a%20mistura%20linear%20em%20DMX.%20Corre%C3%A7%C3%A3o%20apenas%20no%20dimmer.</Command>
    <Command>var%20lightGamma%20%3D%20%7Bpar%3A1.18%2C%20cob%3A1.04%2C%20panel%3A1.26%2C%20move%3A1.22%7D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20lightClamp%28t%29%20%7B</Command>
    <Command>%20%20%20%20return%20Math.min%281%2C%20Math.max%280%2C%20t%29%29%3B</Command>
    <Command>%7D</Command>
@@ -24932,7 +25104,7 @@
    <Command>function%20lightBeam%28t%29%20%7B</Command>
    <Command>%20%20%20%20return%20Math.pow%28resonanceSmooth%28t%29%2ClightGamma.move%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20A%20fase%20%C3%A9%20cont%C3%ADnua%2C%20inclusive%20antes%20do%20primeiro%20tempo.%20O%20acento%20principal</Command>
    <Command>%2F%2F%20permanece%20na%20refer%C3%AAncia%20de%20cada%20frase.%20Os%20ecos%20usam%20o%20mesmo%20rel%C3%B3gio.</Command>
    <Command>function%20musicalLight%28state%2C%20phase%2C%20x%2C%20drift%2C%20synced%29%20%7B</Command>
@@ -25004,7 +25176,7 @@
    <Command>%20%20%20%20%20%20%20%20white%20%3D%2011%2Abreath%3B</Command>
    <Command>%20%20%20%20%20%20%20%20reply%20%3D%20breath%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%20%20%20%20%2F%2F%20Reserva%20de%20intensidade%20proporcional%20%C3%A0%20folga.%20Sem%20recorte%20de%20picos.</Command>
    <Command>%20%20%20%20v%5B0%5D%20%2B%3D%20rise%20%3E%200%20%3F%20rise%2A%28255-v%5B0%5D%29%2F120%20%3A%20rise%3B</Command>
    <Command>%20%20%20%20v%5B2%5D%20%3D%20v%5B2%5D%2A%281-0.35%2Aprepare%29%20%2B%20white%2A%281-v%5B2%5D%2F255%29%3B</Command>
@@ -25014,7 +25186,7 @@
    <Command>%20%20%20%20v%5B5%5D%20%2B%3D%20%28state%20%3C%205%20%3F%200.30%20%3A%200.12%29%2Areply%2A%281-v%5B5%5D%29%3B</Command>
    <Command>%20%20%20%20return%20v%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Tap%20Tempo%20da%20Resson%C3%A2ncia.%20Um%20%C3%BAnico%20rel%C3%B3gio%20na%20mesa%2C%20independente%20do%20BPM%20global.</Command>
    <Command>%2F%2F%20A%20fun%C3%A7%C3%A3o%20982%20n%C3%A3o%20tem%20aparelhos.%20O%20atributo%205%20seleciona%20velocidade%20ou%20toque.</Command>
    <Command>%2F%2F%20O%20atributo%206%20guarda%20os%2016%20bits%20do%20instante%20em%20unidades%20de%201%2F256%20%280%E2%80%93359%29.</Command>
@@ -25024,16 +25196,16 @@
    <Command>%20%20%20%20var%20age%20%3D%20%28now%20-%20stamp%20%2B%2065536%29%20%25%2065536%3B</Command>
    <Command>%20%20%20%20return%20age%20%3C%3D%20300%20%3F%20now%20-%20age%20%3A%20now%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Sem%20pedido%20na%20abertura%2C%20assume%20Normal.</Command>
    <Command>var%20speedLevels%20%3D%20%5B100%2C%200%2C%2040%2C%2070%2C%20100%2C%20130%5D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20tapClock%28%29%20%7B</Command>
    <Command>%20%20%20%20return%20%7Btimes%3A%5B%5D%2C%20recent%3A%5B%5D%2C%20firstBeat%3A0%2C%20period%3A0%2C%20origin%3A0%2C%20beat%3A0%2C%20count%3A0%2C%20confirmed%3A0%2C%20candidate%3Anull%2C</Command>
    <Command>%20%20%20%20%20%20%20%20moveState%3A-1%2C%20divide%3Afalse%2C</Command>
    <Command>%20%20%20%20%20%20%20%20blend%3A0%2C%20speed%3A0%2C%20command%3A0%2C%20manual%3A100%2C%20feedback%3A-1%7D%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20tapReset%28clock%29%20%7B</Command>
    <Command>%20%20%20%20clock.times%20%3D%20%5B%5D%3B</Command>
    <Command>%20%20%20%20clock.recent%20%3D%20%5B%5D%3B</Command>
@@ -25042,7 +25214,7 @@
    <Command>%20%20%20%20clock.moveState%20%3D%20-1%3B</Command>
    <Command>%20%20%20%20clock.period%20%3D%200%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Ajuste%20linear%20dos%20%C3%BAltimos%20oito%20toques.%20Usa%20todos%20os%20instantes%2C%20sem%20propagar</Command>
    <Command>%2F%2F%20o%20erro%20de%20um%20intervalo%20curto%20para%20os%20demais.%20Limites%20musicais%20de%2045%20a%20200%20BPM.</Command>
    <Command>function%20tapFit%28clock%29%20%7B</Command>
@@ -25064,7 +25236,7 @@
    <Command>%20%20%20%20clock.origin%20%3D%20start%20-%20clock.firstBeat%20%2A%20period%3B</Command>
    <Command>%20%20%20%20clock.count%20%3D%20clock.confirmed%20%3D%20Math.min%28n%2C%204%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Um%20toque%20sozinho%20s%C3%B3%20arma%20a%20medi%C3%A7%C3%A3o.%20Dois%20intervalos%20novos%20compat%C3%ADveis</Command>
    <Command>%2F%2F%20permitem%20trocar%20de%20andamento%20sem%20depender%20do%20tempo%20de%20espera%20de%20uma%20frase.</Command>
    <Command>function%20tapHit%28clock%2C%20instant%2C%20beat%29%20%7B</Command>
@@ -25171,7 +25343,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20tapFit%28clock%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20tapUpdate%28clock%2C%20command%2C%20now%2C%20dt%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28command%20%21%3D%3D%20clock.command%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20clock.command%20%3D%20command%3B</Command>
@@ -25211,7 +25383,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20clock.blend%20%3D%20Math.max%280%2C%20Math.min%281%2C%20clock.blend%20%2B%20%28clock.period%20%3F%20dt%20%3A%20-dt%29%20%2F%200.7%29%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20A%20leitura%20BPM%20usa%20um%20atributo%20de%20EFX%20sem%20aparelhos.%20Serve%20para%20as%20seis</Command>
    <Command>%2F%2F%20p%C3%A1ginas%20sem%20enviar%20pulsos%20a%20cada%20batida%20pela%20rede.</Command>
    <Command>function%20tapDisplay%28clock%2C%20now%29%20%7B</Command>
@@ -25228,7 +25400,7 @@
    <Command>%20%20%20%20%20%20%20%20clock.feedback%20%3D%20countByte%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20tapMoveRate%28clock%2C%20state%2C%20moveTime%2C%20dt%29%20%7B</Command>
    <Command>%20%20%20%20var%20wave%20%3D%20resonanceStates%5Bstate%5D.wave%3B</Command>
    <Command>%20%20%20%20var%20beats%20%3D%20tapPhrases%5Bstate%5D.move%3B</Command>
@@ -25245,7 +25417,7 @@
    <Command>%20%20%20%20error%20-%3D%20Math.round%28error%29%3B</Command>
    <Command>%20%20%20%20return%20Math.min%281%2C%20%28rate%20%2B%20Math.max%28-rate%20%2A%200.25%2C%20Math.min%28rate%20%2A%200.25%2C%20error%29%29%29%20%2F%20maxRate%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Mescla%20os%20par%C3%A2metros%20de%20luz%20antes%20da%20convers%C3%A3o%20para%20RGBW.%20Assim%20os%20pain%C3%A9is</Command>
    <Command>%2F%2F%20continuam%20integralmente%20brancos%20nos%20acentos%20e%20a%20roda%20nunca%20%C3%A9%20interpolada.</Command>
    <Command>function%20tapLight%28state%2C%20cycle%2C%20musical%2C%20x%2C%20drift%2C%20amount%29%20%7B</Command>
@@ -25259,7 +25431,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20return%20target%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Receitas%20compiladas%20pelo%20gerador.%20Zero%20conserva%20o%20quadro%20nativo%20sem%20convers%C3%A3o.</Command>
    <Command>function%20paletteClock%28%29%20%7B</Command>
    <Command>%20%20%20%20return%20%7Bid%3A0%2C%20from%3Anull%2C%20last%3Anull%2C%20start%3A0%2C%20wheels%3A%5B%5D%7D%3B</Command>
@@ -25354,7 +25526,7 @@
    <Command>%20%20%20%20clock.last%20%3D%20frame%3B</Command>
    <Command>%20%20%20%20return%20frame%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20O%20espelho%20interno%20conserva%20a%20mistura%20normal%20do%20QLC%2B.%20S%C3%B3%20este%20motor%20escreve%20as%20luzes%20f%C3%ADsicas.</Command>
    <Command>function%20resonanceBlankFrame%28%29%20%7B</Command>
    <Command>%20%20%20%20return%20resonanceFixtures.map%28function%28fixture%29%20%7B</Command>
@@ -25468,7 +25640,7 @@
    <Command>%20%20%20%20%20%20%20%20return%20next%3B</Command>
    <Command>%20%20%20%20%7D%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20resonanceMorphStrobeWhite%28mixed%2C%20source%2C%20target%2C%20amount%29%20%7B</Command>
    <Command>%20%20%20%20%2F%2F%20O%20zero%20desta%20escala%20%C3%A9%20RGB%20255%3A%20valores%20positivos%20s%C3%A3o%20branco%20dedicado.</Command>
    <Command>%20%20%20%20var%20white%20%3D%20255%3B</Command>
@@ -25480,7 +25652,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20mixed%5B4%5D%20%3D%20Math.max%280%2C%20white%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20resonanceMorph%28from%2C%20to%2C%20fraction%2C%20continuousMoves%2C%20protectMoves%29%20%7B</Command>
    <Command>%20%20%20%20var%20amount%20%3D%20resonanceSmooth%28fraction%29%3B</Command>
    <Command>%20%20%20%20var%20color%20%3D%20lightColor%28fraction%29%3B</Command>
@@ -25584,7 +25756,21 @@
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
+   <Command>%2F%2F%20Comp%C3%B5e%20s%C3%B3%20as%20cores%20de%20Culto%20sobre%20a%20entrada%20nativa%20de%20700%20ms.</Command>
+   <Command>%2F%2F%20A%20posi%C3%A7%C3%A3o%2C%20o%20brilho%20geral%2C%20a%20borda%20e%20os%20programas%20continuam%20independentes.</Command>
+   <Command>var%20worshipDurations%20%3D%20%5B1250%2C880%2C1080%2C1650%2C920%2C1450%5D%3B</Command>
+   <Command>function%20worshipBlend%28base%2C%20fade%2C%20now%29%20%7B</Command>
+   <Command>%20%20%20%20var%20t%20%3D%20lightClamp%28%28now-fade.start%29%2FworshipDurations%5Bfade.id-1%5D%29%3B</Command>
+   <Command>%20%20%20%20var%20mix%20%3D%20%5BlightColor%28t%29%2C%20lightEaseOut%28t%29%2C%20resonanceSmooth%28t%29%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20lightTravel%28t%29%2C%200.5%2A%28lightEaseOut%28t%29%2Bt%29%2C%200.5%2A%28lightEaseIn%28t%29%2BlightColor%28t%29%29%5D%5Bfade.id-1%5D%3B</Command>
+   <Command>%20%20%20%20for%20%28var%20i%3D0%3Bi%3C24%3Bi%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28i%3E%3D20%29%20resonanceMorphStrobeWhite%28base%5Bi%5D%2Cfade.from%5Bi%5D%2Cbase%5Bi%5D.slice%28%29%2Cmix%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20else%20for%20%28var%20ch%3D1%3Bch%3C%3D4%3Bch%2B%2B%29%20base%5Bi%5D%5Bch%5D%3DresonanceMix%28fade.from%5Bi%5D%5Bch%5D%2Cbase%5Bi%5D%5Bch%5D%2Cmix%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20return%20t%3E%3D1%3B</Command>
+   <Command>%7D</Command>
+   <Command/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>var%20resonanceOutput%20%3D%20resonanceBlankFrame%28%29%3B</Command>
    <Command>var%20resonancePositions%20%3D%20%7B%7D%3B</Command>
@@ -25605,6 +25791,7 @@
    <Command>var%20resonanceRequest%20%3D%200%3B</Command>
    <Command>Engine.setFunctionAttribute%28982%2C%203%2C%200%29%3B</Command>
    <Command>Engine.setFunctionAttribute%28982%2C%205%2C%200%29%3B</Command>
+   <Command>var%20worshipRequest%20%3D%20Engine.getFunctionAttribute%28992%2C3%29%2C%20worshipFade%20%3D%20null%3B</Command>
    <Command>var%20resonanceBlackout%20%3D%20false%2C%20resonanceGuard%20%3D%200%2C%20resonanceArmAt%20%3D%200%3B</Command>
    <Command>while%20%28true%29%20%7B</Command>
    <Command>%20%20%20%20var%20now%20%3D%20Date.now%28%29%3B</Command>
@@ -25635,7 +25822,17 @@
    <Command>%20%20%20%20%2F%2F%20%C3%BAltima%20a%C3%A7%C3%A3o%20vence%20mesmo%20entre%20dois%20ticks%2C%20sem%20reprocessar%20o%20Loopback.</Command>
    <Command>%20%20%20%20var%20bypass%20%3D%20request%20%21%3D%3D%20resonanceRequest%20%26%26%20request%20%25%2016%20%3D%3D%3D%200%3B</Command>
    <Command>%20%20%20%20var%20progress%20%3D%200%3B</Command>
-   <Command></Command>
+   <Command>%20%20%20%20var%20cue%20%3D%20Engine.getFunctionAttribute%28992%2C3%29%3B</Command>
+   <Command>%20%20%20%20if%20%28cue%20%21%3D%3D%20worshipRequest%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20worshipRequest%20%3D%20cue%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20cueId%20%3D%20cue%20%25%2016%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20A%20devolu%C3%A7%C3%A3o%20de%20Resson%C3%A2ncia%20j%C3%A1%20tem%20sua%20pr%C3%B3pria%20transi%C3%A7%C3%A3o%20de%202%2C6%20s.</Command>
+   <Command>%20%20%20%20%20%20%20%20worshipFade%20%3D%20%21black%20%26%26%20%21resonanceFade%20%26%26%20%21resonanceService%20%26%26%20resonanceMode%20%3C%200%20%26%26</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20cueId%3E%3D1%20%26%26%20cueId%3C%3D6%20%3F%20%7Bid%3AcueId%2C%20start%3Anow%2C%20from%3AresonanceCopy%28resonanceComposed%29%7D%20%3A%20null%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20if%20%28black%20%7C%7C%20resonanceMode%3E%3D0%20%7C%7C%20resonanceFade%20%7C%7C%20resonanceService%29%20worshipFade%3Dnull%3B</Command>
+   <Command>%20%20%20%20if%20%28worshipFade%20%26%26%20worshipBlend%28base%2CworshipFade%2Cnow%29%29%20worshipFade%3Dnull%3B</Command>
+   <Command/>
    <Command>%20%20%20%20if%20%28black%20%21%3D%3D%20resonanceBlackout%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20Engine.setBlackout%28black%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceBlackout%20%3D%20black%3B</Command>
@@ -25678,7 +25875,7 @@
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20resonanceRequest%20%3D%20request%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%20%20%20%20var%20watchBase%20%3D%20resonanceMode%20%3E%3D%200%20%3F%20now%20%3E%3D%20resonanceArmAt%20%3A%20resonanceService%20%26%26%20%21resonanceFade%3B</Command>
    <Command>%20%20%20%20if%20%28%21black%20%26%26%20watchBase%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceBaseline%20%21%3D%3D%20baseLight%29%20resonanceGuard%2B%2B%3B</Command>
@@ -26072,7 +26269,7 @@
      <Font>Segoe UI,9,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Label Caption="Escolha a cena. Transicao padrao de 0,7s; os faders mantem os niveis do operador." ID="3">
+   <Label Caption="Escolha a cena. Transicao suave por momento. Os faders mantem os niveis do operador." ID="3">
     <WindowState Visible="True" X="16" Y="48" Width="950" Height="26"/>
     <Appearance>
      <ForegroundColor>4289905622</ForegroundColor>
@@ -28877,7 +29074,7 @@
    <ShowEnableButton>False</ShowEnableButton>
    <Collapsed>False</Collapsed>
    <Disabled>False</Disabled>
-   <Label Caption="03 / COMBINACOES / COR PRESERVADA" ID="2152">
+   <Label Caption="03 / COREOGRAFIAS E OPTICA" ID="2152">
     <WindowState Visible="True" X="14" Y="568" Width="1357" Height="36"/>
     <Appearance>
      <ForegroundColor>4288473051</ForegroundColor>
@@ -28917,7 +29114,7 @@
      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Label Caption="Chame um foco e combine os efeitos. Configure as posicoes em MOVIMENTO AVANCADO &gt; POSICOES." ID="2102">
+   <Label Caption="Escolha um foco ou uma coreografia. Toque novamente na coreografia para parar." ID="2102">
     <WindowState Visible="True" X="16" Y="48" Width="950" Height="26"/>
     <Appearance>
      <ForegroundColor>4289905622</ForegroundColor>
@@ -29162,7 +29359,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="GOBO + PRISMA" ID="2123">
-    <WindowState Visible="True" X="700" Y="614" Width="671" Height="91"/>
+    <WindowState Visible="True" X="356" Y="682" Width="331" Height="57"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4280695637</BackgroundColor>
@@ -29212,7 +29409,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="PRISMA FIXO" ID="2121">
-    <WindowState Visible="True" X="14" Y="614" Width="671" Height="91"/>
+    <WindowState Visible="True" X="14" Y="682" Width="331" Height="57"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4280695637</BackgroundColor>
@@ -29222,7 +29419,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="UNIFORME + PRISMA" ID="2125">
-    <WindowState Visible="True" X="700" Y="720" Width="671" Height="91"/>
+    <WindowState Visible="True" X="356" Y="748" Width="331" Height="57"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4280695637</BackgroundColor>
@@ -29292,7 +29489,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="UNIFORME" ID="2124">
-    <WindowState Visible="True" X="14" Y="720" Width="671" Height="91"/>
+    <WindowState Visible="True" X="14" Y="748" Width="331" Height="57"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4280695637</BackgroundColor>
@@ -29309,6 +29506,76 @@
      <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
     <Function ID="890"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="PRISMA + GOBO / DENTRO" ID="2726">
+    <WindowState Visible="True" X="1040" Y="682" Width="331" Height="57"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4282596201</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="1045"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="PRISMA + GOBO / FORA" ID="2725">
+    <WindowState Visible="True" X="698" Y="682" Width="331" Height="57"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4282596201</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="1044"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="PARAR MOVIMENTO" ID="2724">
+    <WindowState Visible="True" X="698" Y="748" Width="673" Height="57"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4286594131</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="389"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="CRUZADO" ID="2723">
+    <WindowState Visible="True" X="1040" Y="615" Width="331" Height="57"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279719269</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="1043"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="ORBITA" ID="2722">
+    <WindowState Visible="True" X="698" Y="615" Width="331" Height="57"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279719269</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="1042"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="ONDA" ID="2721">
+    <WindowState Visible="True" X="356" Y="615" Width="331" Height="57"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279719269</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="1041"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="LEQUE" ID="2720">
+    <WindowState Visible="True" X="14" Y="615" Width="331" Height="57"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279719269</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="1040"/>
     <Action>Toggle</Action>
    </Button>
    <Button Caption="LATERAIS CRUZADAS" ID="904">

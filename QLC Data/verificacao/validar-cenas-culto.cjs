@@ -35,7 +35,7 @@ function brightness(name) {
 }
 function check(name, row) {
   const cue = meta.cue_values[name];
-  const off = meta.cues[name] === 199;
+
   for (const [index, fx] of [...pars, ...meta.groups.ESTROBOS].entries()) {
     const address = index < 16 ? index*10 : panels[index-16];
     const values = sources[cue[fx]].split(',').map(Number);
@@ -46,7 +46,10 @@ function check(name, row) {
     rgbw(row,address).forEach((v,i) => assert(Math.abs(v-target[i]) <= 1,
       name+' CH'+(address+2+i)+' esperado '+target[i]+', recebido '+v));
   }
-  for (const address of cobs) assert.deepEqual(rgbw(row,address),Array(4).fill(off?0:255),name);
+  for (const [i,address] of cobs.entries()) {
+    const target=sources[cue[12+i]].split(',').map(Number).filter((_,j)=>j%2).slice(0,4);
+    assert.deepEqual(rgbw(row,address),target,name+' COB '+(i+1));
+  }
   const id = meta.cues[name], scene = focus[id];
   for (const [i,address] of moves.entries()) {
     const label = name+' MOVE '+(i+1);
@@ -95,7 +98,7 @@ ws.onopen = async () => {
         pairs.add(previous+' → '+name);
         for (const row of frames) {
           if (meta.cues[name] !== 199 && meta.cues[previous] !== 199) {
-            for (const i of cobs) assert(rgbw(row,i).every(v=>v===255),'Queda no COB '+previous+' → '+name);
+            for (const i of cobs) assert(rgbw(row,i).every(v=>v>=150),'Queda no COB '+previous+' → '+name);
             for (const i of pars.keys()) assert(rgbw(row,i*10).some(Boolean),'PAR apagou na troca');
           }
           for (const i of [...panels,...cobs,...pars.map((_,j)=>j*10)]) {
@@ -108,7 +111,7 @@ ws.onopen = async () => {
       previous = name;
     }
     assert.equal(pairs.size,56);
-    console.log('PASS',pairs.size,'trocas,',count,'quadros, COB neutro contínuo e sem pisca');
+    console.log('PASS',pairs.size,'trocas,',count,'quadros, COB contínuo e sem pisca');
     for (const id of [193,196,195,192,197]) { call(id); await delay(235); }
     await delay(2300);
     check('ENCERRAMENTO',frames.at(-1));

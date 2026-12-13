@@ -234,15 +234,17 @@ function operatorReflow(vcData) {
       for (const [title,ids,classes] of [
         ['Comandos dos quatro MOVEs',[258,259,908,911],'operator-move-actions operator-move-actions-primary'],
         ['Cenas de posição',[900,901,902,903,904,905,906,907,910,909],'operator-scene-window operator-move-scene-buttons'],
+        ['Coreografias contínuas',[2720,2721,2722,2723,2724],'operator-move-combinations operator-dances'],
         ['Cores dos quatro MOVEs',[2160,2161,2162,2163],'operator-move-colors'],
-        ['Combinações ópticas',[2121,2123,2124,2125],'operator-move-combinations'],
+        ['Combinações ópticas',[2121,2123,2124,2125,2725,2726],'operator-move-combinations'],
         ['Brilho dos quatro MOVEs',[503],'operator-move-brightness']
       ]) {
+        if(!children.some(w=>ids.includes(w.id)))continue;
         const titleEl=document.createElement('h2');titleEl.textContent=title;pageEl.appendChild(titleEl);
         const grid=operatorContainer(pageEl,classes,title);
         children.filter(w=>ids.includes(w.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id)).forEach(w=>{
           const el=operatorEl(w);grid.appendChild(el);
-          if(w.type!=='Button'||w.id===911)return;
+          if(w.type!=='Button'||w.id===911||isDance(w.id))return;
           el.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();if(operatorConnected()&&!vcRoot.inert)state.socket.send(`QLC+API|setFunctionStatus|${w.functionId}|1`);},true);
         });
       }
@@ -317,6 +319,7 @@ function operatorStatusMessage(message){
  }
  if((id>=2500&&id<=2544)||(id>=2640&&id<=2648)){operatorOutputAt=Date.now();operatorSelectedGroups.set(id>=2640?id-2640:(id-2500)%9,Math.round(Number(parts[2])*16/255));}
 }
+function isDance(id){return id>=2720 && id<=2723;}
 function operatorRenderFeedback(){
  const fresh=operatorConnected()&&operatorCompatible&&Date.now()-operatorOutputAt<=3500;
  const mode=fresh?operatorObservedFocus:null;
@@ -328,14 +331,14 @@ function operatorRenderFeedback(){
   if(group)selected=fresh&&operatorSelectedGroups.get(group.group)===group.value;
   else if(id>=900&&id<=910)selected=mode===(id===910?12:id-899);
   else if(id>=2160&&id<=2163)selected=fresh&&operatorMoveState.get(2)===id-2160;
-  else if([2121,2123,2124,2125].includes(id)){
-   const expected={2121:[2],2123:[3],2124:[4],2125:[6,7]};selected=fresh&&expected[id].includes(operatorMoveState.get(3));
+  else if([2121,2123,2124,2125,2725,2726].includes(id)){
+   const expected={2121:[2],2123:[3],2124:[4],2125:[6,7],2725:[9],2726:[10]};selected=fresh&&expected[id].includes(operatorMoveState.get(3));
   }else if(id===258||id===259){const level=operatorMoveState.get(5);selected=fresh&&(id===259?level===0:level>0&&level<=100);}
   else if(id===522)selected=fresh&&!syncActive;
   else if(id===2700)selected=resonanceStatus.bpm>0;
   else if(id>=2680&&id<=2684)selected=!resonanceStatus.bpm&&resonanceStatus.speed===resonanceSpeeds[id-2680];
   else if(resonancePresets.some(preset=>preset.id===id))selected=resonanceSelected(id);
-  else if(id===911||[517,518,519].includes(id)||Number(w.data.actionType)===2)selected=native;
+  else if(isDance(id)||id===911||[517,518,519].includes(id)||Number(w.data.actionType)===2)selected=native;
   else selected=native||(operatorPulseUntil.get(fn)||0)>Date.now();
   w.el.classList.toggle('operator-selected',selected);
   const value=String(selected);if(w.el.getAttribute('aria-pressed')!==value)w.el.setAttribute('aria-pressed',value);

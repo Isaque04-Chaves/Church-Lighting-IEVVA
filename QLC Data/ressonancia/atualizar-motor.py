@@ -30,7 +30,7 @@ def context(workspace):
             rf'var calibrated{axis}Targets=(\[.*?\]);', code)[1]) for axis in ('Pan', 'Tilt')},
         # Encerra supervisores antes dos sequenciadores para impedir que os reiniciem.
         'resonanceEffectFunctions': [
-            *sorted({890, *metadata['effects'].values()}),
+            *sorted({890, *range(1040,1044), *metadata['effects'].values()}),
             *sorted(set(metadata['chasers'].values())),
         ],
     }

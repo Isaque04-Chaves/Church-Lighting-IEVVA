@@ -30,6 +30,21 @@ with sync_playwright()as pw:
   report['checks'].append('Cenas, cores, temperaturas, ritmos gerais/locais e bordas: seleção compartilhada entre dois clientes')
   y.reload();y.wait_for_function('operatorCompatible&&!vcRoot.inert');selected(y,479);selected(y,525)
   report['checks'].append('Seleções recuperadas após recarregar, sem painel de estado')
+  previous=None
+  for id in range(2720,2724):
+   x.locator(f'[data-id="{id}"]').click()
+   for page in pages:
+    selected(page,id)
+    if previous:selected(page,previous,False)
+   previous=id
+  for id in (2725,2726,2124):
+   x.locator(f'[data-id="{id}"]').click()
+   for page in pages:selected(page,id)
+  x.locator('[data-id="2724"]').click()
+  for page in pages:selected(page,2723,False)
+  x.locator('[data-id="2720"]').click();selected(x,2720)
+  x.locator('[data-id="2720"]').click();selected(x,2720,False)
+  report['checks'].append('Coreografias exclusivas, óptica em pares e parada em dois clientes')
   run(891);selected(x,910);selected(y,910);x.wait_for_timeout(1100)
   x.locator('[data-id="911"]').click();selected(x,911);selected(y,911)
   seen=set()

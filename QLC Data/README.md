@@ -6,7 +6,7 @@
 
 COBs e estrobos: as cenas usam fontes em intensidade máxima, preservando cor/temperatura; barras manuais, ritmos e BLACKOUT continuam disponíveis.
 
-Escolha a cena (fade padrão fixo de 0,7 s) e ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
+Escolha a cena (brilho em 0,7 s e cor conforme o momento) e ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
 
 [Endereços DMX dos 16 PARs ativos e dos demais aparelhos](wiki/enderecos-dmx.md).
 
@@ -43,7 +43,7 @@ Abra o [projeto de operação](infraestrutura-iluminacao-igreja-univ1.qxw) mante
 
 [Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: duas barras conjuntas de ventoinhas e ejeção contínua, com PARAR FUMACA.
 
-[MOVIMENTOS: onze focos, aleatório e quatro combinações](wiki/14-movimentos.md).
+[MOVIMENTOS: onze focos, aleatório, quatro coreografias e seis combinações](wiki/14-movimentos.md).
 
 Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
 

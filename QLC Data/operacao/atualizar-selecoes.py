@@ -28,11 +28,23 @@ for fn,updates in settings['updates'].items():
   g=int(g);value=int(value)
   lines.append('Engine.setFixture(44,%d,%d+64*(Math.floor(Engine.getChannelValue(2,%d)/64)%%2===0?1:0));'%(g,value,224+g))
  if fn=='377':lines.insert(0,'Engine.stopFunction(890);')
+ if fn=='377' or int(fn) in move_power:
+  lines.extend(f'if(Engine.isFunctionRunning({i}))Engine.stopFunction({i});' for i in range(1040,1044))
  body = before
  if int(fn) in move_power:
   marker = 'Engine.stopOnExit(false);'
   assert marker in body, 'Cena precisa manter a função de brilho após sair: ' + fn
   cue = int(fn)
+  # As fontes de temperatura já existem no espelho. Troque também a lista
+  # de exclusão para que Quente, Neutro e Frio possam reassumir o controle.
+  source={192:130,193:134,195:162,196:166,197:180}.get(cue)
+  if source:
+   for i in range(4):
+    neutral=81+i*4
+    body=body.replace(f'Engine.startFunction({neutral});',f'Engine.startFunction({source+i});')
+    body=body.replace(f'Engine.stopFunction({source+i});',f'Engine.stopFunction({neutral});')
+  if cue<=197:
+   lines.insert(0,f'Engine.setFunctionAttribute(992,3,{cue-191}+(Engine.getFunctionAttribute(992,3)<16?16:0));')
   # Um único pedido no Loopback evita que a óptica sobrescreva o brilho.
   # 40 = Uniforme aceso, 41 = Uniforme apagado.
   command = 41 if move_power[cue] == 217 else 40

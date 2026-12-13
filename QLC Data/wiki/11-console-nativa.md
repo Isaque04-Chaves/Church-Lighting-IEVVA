@@ -14,7 +14,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | --- | --- |
 | Elevar todos os brilhos | INTENSIDADE / TODOS 100% em CULTO |
 | Brilho conjunto dos MOVEs | BRILHO / 4 MOVEs em MOVIMENTOS |
-| Transição entre cenas | Fade padrão fixo de0,7s; sem seletor |
+| Transição entre cenas | Brilho e focos em 0,7 s. [Cores por momento](05-operacao-culto.md) em 0,88 a 1,65 s |
 | Trocar a cena | Botão do momento em CULTO. Recepção apaga os MOVEs. Consulte os [focos de cada cena](05-operacao-culto.md) |
 | Ajustar todas as luzes | NIVEL, no quadro GERAL |
 | Mudar a cor dos 16 PARs | Cor do grupo em PAR LED |
@@ -24,7 +24,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Marcar o ritmo do louvor | Em RESSONÂNCIA, toque quatro vezes em **TAP BPM** no ritmo. Confira **BPM** ao lado do botão |
 | Corrigir o andamento ou sair do Tap | Marque de novo ou escolha uma velocidade fixa. **Parar** volta à luz de serviço e conserva o andamento |
 | Configurar MOVEs | Brilho, pads e ajustes em MOVIMENTO AVANÇADO |
-| Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, onze focos, Movimento Aleatório e combinações |
+| Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, onze focos, Movimento Aleatório, [coreografias e óptica](14-movimentos.md) |
 | Ver posição Pan/Tilt | Leituras abaixo dos pads; posição percentual após os limites em graus |
 | Centralizar os quatro | Cena editável CENTRALIZAR OS QUATRO em MOVIMENTOS; comando fixo dos joysticks no avançado |
 | Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO AVANÇADO; INDEPENDENTES libera |

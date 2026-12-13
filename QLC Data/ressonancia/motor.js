@@ -228,6 +228,20 @@ function resonanceFeedback(code, progress, paused, now) {
     }
 }
 
+// Compõe só as cores de Culto sobre a entrada nativa de 700 ms.
+// A posição, o brilho geral, a borda e os programas continuam independentes.
+var worshipDurations = [1250,880,1080,1650,920,1450];
+function worshipBlend(base, fade, now) {
+    var t = lightClamp((now-fade.start)/worshipDurations[fade.id-1]);
+    var mix = [lightColor(t), lightEaseOut(t), resonanceSmooth(t),
+        lightTravel(t), 0.5*(lightEaseOut(t)+t), 0.5*(lightEaseIn(t)+lightColor(t))][fade.id-1];
+    for (var i=0;i<24;i++) {
+        if (i>=20) resonanceMorphStrobeWhite(base[i],fade.from[i],base[i].slice(),mix);
+        else for (var ch=1;ch<=4;ch++) base[i][ch]=resonanceMix(fade.from[i][ch],base[i][ch],mix);
+    }
+    return t>=1;
+}
+
 Engine.stopOnExit(false);
 var resonanceOutput = resonanceBlankFrame();
 var resonancePositions = {};
@@ -248,6 +262,7 @@ var resonanceLast = Date.now();
 var resonanceRequest = 0;
 Engine.setFunctionAttribute(982, 3, 0);
 Engine.setFunctionAttribute(982, 5, 0);
+var worshipRequest = Engine.getFunctionAttribute(992,3), worshipFade = null;
 var resonanceBlackout = false, resonanceGuard = 0, resonanceArmAt = 0;
 while (true) {
     var now = Date.now();
@@ -278,6 +293,16 @@ while (true) {
     // última ação vence mesmo entre dois ticks, sem reprocessar o Loopback.
     var bypass = request !== resonanceRequest && request % 16 === 0;
     var progress = 0;
+    var cue = Engine.getFunctionAttribute(992,3);
+    if (cue !== worshipRequest) {
+        worshipRequest = cue;
+        var cueId = cue % 16;
+        // A devolução de Ressonância já tem sua própria transição de 2,6 s.
+        worshipFade = !black && !resonanceFade && !resonanceService && resonanceMode < 0 &&
+            cueId>=1 && cueId<=6 ? {id:cueId, start:now, from:resonanceCopy(resonanceComposed)} : null;
+    }
+    if (black || resonanceMode>=0 || resonanceFade || resonanceService) worshipFade=null;
+    if (worshipFade && worshipBlend(base,worshipFade,now)) worshipFade=null;
 
     if (black !== resonanceBlackout) {
         Engine.setBlackout(black);

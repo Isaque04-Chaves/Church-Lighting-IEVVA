@@ -12,12 +12,29 @@ Configure cada destino em **MOVIMENTO AVANÇADO → POSICOES** (na web, **EDITAR
 
 **Os controles de pisca e estrobo manual dos MOVEs estão temporariamente fora do painel.** Use **PADRÃO** para retornar à luz contínua e à combinação Uniforme.
 
+## Coreografias contínuas
+
+[Ver no celular](imagens/console/movimentos-web-mobile.png) · [Ver no computador](imagens/console/movimentos-web-desktop.png)
+
+Escolha **uma** coreografia na aba MOVIMENTOS. O brilho permanece como estava. Na primeira passagem, confira o trajeto com brilho reduzido e sem público. Os aparelhos se aproximam da memória em 1,55 s e aumentam a amplitude gradualmente.
+
+| Botão | Ponto de partida | Movimento | Ciclo |
+| --- | --- | --- | --- |
+| Leque | Frente do Altar | Abertura e fechamento espelhados | 6,4 s |
+| Onda | Frente do Altar | Uma onda percorre os quatro fachos | 5,6 s |
+| Órbita | Frente do Altar | Elipses em fases diferentes | 7,2 s |
+| Cruzado | Laterais Cruzadas | Pares internos e externos em contraponto | 8 s |
+
+Para manter os feixes na posição atual, toque novamente na coreografia ou use **PARAR MOVIMENTO**. Para mudar de destino, escolha um foco. Para apagar o feixe, use **APAGAR MOVES**. As coreografias leem as posições salvas a cada acionamento. Revalide o percurso se alterar as memórias.
+
 ## Cores independentes
 
 Os quatro botões de cor aplicam CH8 aos quatro MOVEs, sem alterar posição, brilho ou efeitos: **Branco0, Azul55, Âmbar110 e Vermelho20**. São valores confirmados pelo operador.
 
 | Combinação | Comandos |
 | --- | --- |
+| PRISMA + GOBO / FORA | Gobo 48 e prisma 128 nos MOVEs 01 e 04. Prisma 64 e Uniforme 64 nos demais |
+| PRISMA + GOBO / DENTRO | Mesmo desenho com gobo nos MOVEs 02 e 03 |
 | PRISMA FIXO | CH10=64; gobo e uniforme desligados |
 | GOBO + PRISMA | CH9=48, CH10=128 |
 | UNIFORME | CH12=64, gobo/prisma desligados |

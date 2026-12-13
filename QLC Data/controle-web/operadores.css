@@ -940,3 +940,9 @@ body[data-operator-profile="technician"] #app #pagesBar {grid-template-columns:r
   .resonance-toolbar:has(.palette-label) { grid-template-columns:minmax(0,1fr) 7rem; }
   .palette-label { grid-row:2; grid-column:1/-1; }
 }
+
+/* Coreografias e óptica na aba Movimentos */
+#vcRoot .operator-dances [data-id="2724"] {grid-column:1/-1}
+@media(min-width:800px){
+ #vcRoot .operator-page[data-console="MOVIMENTOS"] .operator-move-combinations:not(.operator-dances) {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
