@@ -211,9 +211,27 @@ var tapPhrases = [
     {beats:16, offset:0.5, move:8}              // Glory
 ];
 
+// Frações do ciclo da luz, na ordem lógica 01–04. O Tap usa a mesma
+// proporção da frase. Os PARs continuam marcando os tempos de referência.
+// Nos COBs, a base sustenta parte do pico nos vales sem aumentar o máximo.
+var resonanceLayers = [
+    //                    COBs                    painéis                 base, contraste
+    {cob:[.06,.02,.02,.06], panel:[.09,.04,.04,.09], base:161, depth:.72}, // Supernova
+    {cob:[.02,.06,.06,.02], panel:[.08,.02,.08,.02], base:144, depth:.68}, // Voltage
+    {cob:[0,.03,0,.03],     panel:[.06,0,.06,0],     base:121, depth:.75}, // Pulse
+    {cob:[.03,.07,.07,.03], panel:[.10,.02,.02,.10], base:150, depth:.70}, // Prisma
+    {cob:[0,.03,.06,.09],   panel:[.09,.06,.03,0],   base:148, depth:.74}, // Vortex
+    {cob:[.05,.08,.11,.14], panel:[.11,.13,.15,.17], base:165, depth:.80}, // Tidal
+    {cob:[.12,.08,.04,0],   panel:[0,.06,.12,.18],   base:162, depth:.72}, // Aurora
+    {cob:[0,.07,.07,0],     panel:[.13,.04,.04,.13], base:157, depth:.76}, // Eden
+    {cob:[.02,.11,.05,.14], panel:[.16,.04,.13,.01], base:154, depth:.65}, // Nebula
+    {cob:[.06,.02,.02,.06], panel:[.18,.10,.10,.18], base:150, depth:.60}  // Glory
+];
+
 function resonanceRender(state, time, rows, position, moveTime, tap) {
     if (moveTime === undefined) moveTime = time;
     var preset = resonanceStates[state];
+    var layers = resonanceLayers[state];
     var cycle = time / preset.period;
     var drift = resonanceBreath(time / 137);
     var amount = tap ? resonanceSmooth(tap.blend) : 0;
@@ -226,14 +244,16 @@ function resonanceRender(state, time, rows, position, moveTime, tap) {
         }
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.
         var x = i < 16 ? i / 15 : (i % 4) / 3;
-        var values = tapLight(preset, cycle, musical, x, drift, amount);
+        var delay = i < 16 ? 0 : (i < 20 ? layers.cob[i-16] : layers.panel[i-20]);
+        var values = tapLight(preset, cycle-delay, musical-delay, x, drift, amount);
         var wash = resonanceBreath(time / 137 + x * 0.31);
         values[1] = resonanceColor(values[1], resonanceTints[state], wash * (state < 7 ? 0.43 : 0.21));
         if (i < 16) {
             resonanceOptics(row, 0, [values[0], values[1][0], values[1][1], values[1][2], values[2]]);
         } else if (i < 20) {
             var cold = 200 * values[4];
-            resonanceOptics(row, 0, [values[3], 200 - cold, 200 - cold, cold, cold]);
+            var front = layers.base + (values[3]-layers.base)*layers.depth;
+            resonanceOptics(row, 0, [front, 200 - cold, 200 - cold, cold, cold]);
         } else if (preset.strobeBed) {
             // Branco integral com variação contínua só no dimmer.
             var bed = preset.strobeBed;

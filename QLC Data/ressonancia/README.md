@@ -28,6 +28,27 @@ Em `curvas.js`, a interpolação do dimmer aplica a curva S entre os níveis ele
 
 Execute `node verificacao/validar-curvas.cjs` a partir de `QLC Data`. Para validar na igreja, comece com o geral baixo. Observe a entrada dos PARs perto do escuro, os rostos sob os COBs e os picos nos painéis. Alterne Supernova e Glory nos dois sentidos, interrompa uma troca com outra e confira se a roda dos MOVEs termina de girar antes de o feixe reaparecer. Teste também Parar e o retorno ao Louvor.
 
+## Composição espacial · etapa 04
+
+Os 16 PARs continuam em uma única linha e marcam o tempo. Os quatro COBs sustentam a luz frontal nos intervalos. Os quatro painéis respondem em momentos diferentes do mesmo ciclo, com CH6 em zero. O Tap mantém as proporções da frase. A distribuição considera a numeração dos aparelhos. Confira presencialmente se 01 a 04 seguem a ordem visual esperada.
+
+| Estado | O que observar nos painéis em relação aos PARs |
+|---|---|
+| Supernova | A expansão chega aos extremos depois do centro. |
+| Voltage | 02 e 04 respondem mais cedo que 01 e 03 em seus respectivos lados. |
+| Pulse | 02 e 04 mantêm o contratempo original. 01 e 03 prolongam a resposta. |
+| Prisma | O centro abre primeiro e os extremos completam o leque. |
+| Vortex | A onda dos painéis é mais compacta que a dos COBs. |
+| Tidal | A crista dos PARs passa primeiro e os painéis formam uma segunda onda. |
+| Aurora | A camada dos painéis atrasa mais a cada aparelho de 01 a 04. Nos COBs, a ordem dos atrasos é inversa. |
+| Eden | O par central responde antes dos extremos na camada de branco. |
+| Nebula | Os atrasos se intercalam entre aparelhos vizinhos. |
+| Glory | O branco aparece em camadas suaves, com maior atraso nos extremos. |
+
+Para ensaiar, use **Original** e **Normal** com o geral baixo. Compare Supernova, Tidal e Glory. Observe a estabilidade nos rostos e a separação das ondas. Experimente entrar e sair do Tap em Tidal. Se as duas ondas estiverem em oposição, a variação do painel diminui no meio da mistura de 0,7 s e retorna ao completar a troca.
+
+Os valores de `resonanceLayers` em `estados.js` são frações do ciclo. O fator `depth` comprime a variação do dimmer dos COBs em torno de `base`. A sustentação pode aumentar a luminosidade média. Execute `node verificacao/validar-camadas.cjs` em `QLC Data` para comparar os quadros com e sem essa composição.
+
 ## Estados e velocidade
 
 Abra **Virtual Console → Ressonância** no QLC+ ou a aba **Ressonância** em `/operadores.html`. Os botões seguem a ordem de maior para menor agitação. A porcentagem no botão descreve o caráter da composição. Escolha a velocidade com um toque. O projeto abre em **Normal 100%**.

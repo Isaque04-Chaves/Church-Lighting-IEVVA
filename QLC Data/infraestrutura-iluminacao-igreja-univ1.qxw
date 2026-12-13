@@ -24781,9 +24781,27 @@
    <Command>%20%20%20%20%7Bbeats%3A16%2C%20offset%3A0.5%2C%20move%3A8%7D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Glory</Command>
    <Command>%5D%3B</Command>
    <Command></Command>
+   <Command>%2F%2F%20Fra%C3%A7%C3%B5es%20do%20ciclo%20da%20luz%2C%20na%20ordem%20l%C3%B3gica%2001%E2%80%9304.%20O%20Tap%20usa%20a%20mesma</Command>
+   <Command>%2F%2F%20propor%C3%A7%C3%A3o%20da%20frase.%20Os%20PARs%20continuam%20marcando%20os%20tempos%20de%20refer%C3%AAncia.</Command>
+   <Command>%2F%2F%20Nos%20COBs%2C%20a%20base%20sustenta%20parte%20do%20pico%20nos%20vales%20sem%20aumentar%20o%20m%C3%A1ximo.</Command>
+   <Command>var%20resonanceLayers%20%3D%20%5B</Command>
+   <Command>%20%20%20%20%2F%2F%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20COBs%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20pain%C3%A9is%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20base%2C%20contraste</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B.06%2C.02%2C.02%2C.06%5D%2C%20panel%3A%5B.09%2C.04%2C.04%2C.09%5D%2C%20base%3A161%2C%20depth%3A.72%7D%2C%20%2F%2F%20Supernova</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B.02%2C.06%2C.06%2C.02%5D%2C%20panel%3A%5B.08%2C.02%2C.08%2C.02%5D%2C%20base%3A144%2C%20depth%3A.68%7D%2C%20%2F%2F%20Voltage</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B0%2C.03%2C0%2C.03%5D%2C%20%20%20%20%20panel%3A%5B.06%2C0%2C.06%2C0%5D%2C%20%20%20%20%20base%3A121%2C%20depth%3A.75%7D%2C%20%2F%2F%20Pulse</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B.03%2C.07%2C.07%2C.03%5D%2C%20panel%3A%5B.10%2C.02%2C.02%2C.10%5D%2C%20base%3A150%2C%20depth%3A.70%7D%2C%20%2F%2F%20Prisma</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B0%2C.03%2C.06%2C.09%5D%2C%20%20%20panel%3A%5B.09%2C.06%2C.03%2C0%5D%2C%20%20%20base%3A148%2C%20depth%3A.74%7D%2C%20%2F%2F%20Vortex</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B.05%2C.08%2C.11%2C.14%5D%2C%20panel%3A%5B.11%2C.13%2C.15%2C.17%5D%2C%20base%3A165%2C%20depth%3A.80%7D%2C%20%2F%2F%20Tidal</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B.12%2C.08%2C.04%2C0%5D%2C%20%20%20panel%3A%5B0%2C.06%2C.12%2C.18%5D%2C%20%20%20base%3A162%2C%20depth%3A.72%7D%2C%20%2F%2F%20Aurora</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B0%2C.07%2C.07%2C0%5D%2C%20%20%20%20%20panel%3A%5B.13%2C.04%2C.04%2C.13%5D%2C%20base%3A157%2C%20depth%3A.76%7D%2C%20%2F%2F%20Eden</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B.02%2C.11%2C.05%2C.14%5D%2C%20panel%3A%5B.16%2C.04%2C.13%2C.01%5D%2C%20base%3A154%2C%20depth%3A.65%7D%2C%20%2F%2F%20Nebula</Command>
+   <Command>%20%20%20%20%7Bcob%3A%5B.06%2C.02%2C.02%2C.06%5D%2C%20panel%3A%5B.18%2C.10%2C.10%2C.18%5D%2C%20base%3A150%2C%20depth%3A.60%7D%20%20%2F%2F%20Glory</Command>
+   <Command>%5D%3B</Command>
+   <Command></Command>
    <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%2C%20moveTime%2C%20tap%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28moveTime%20%3D%3D%3D%20undefined%29%20moveTime%20%3D%20time%3B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%3B</Command>
+   <Command>%20%20%20%20var%20layers%20%3D%20resonanceLayers%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20cycle%20%3D%20time%20%2F%20preset.period%3B</Command>
    <Command>%20%20%20%20var%20drift%20%3D%20resonanceBreath%28time%20%2F%20137%29%3B</Command>
    <Command>%20%20%20%20var%20amount%20%3D%20tap%20%3F%20resonanceSmooth%28tap.blend%29%20%3A%200%3B</Command>
@@ -24796,14 +24814,16 @@
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Ordem%20l%C3%B3gica%20dos%20aparelhos%3B%20a%20dispers%C3%A3o%20espacial%20depende%20da%20ordem%20f%C3%ADsica.</Command>
    <Command>%20%20%20%20%20%20%20%20var%20x%20%3D%20i%20%3C%2016%20%3F%20i%20%2F%2015%20%3A%20%28i%20%25%204%29%20%2F%203%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20values%20%3D%20tapLight%28preset%2C%20cycle%2C%20musical%2C%20x%2C%20drift%2C%20amount%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20delay%20%3D%20i%20%3C%2016%20%3F%200%20%3A%20%28i%20%3C%2020%20%3F%20layers.cob%5Bi-16%5D%20%3A%20layers.panel%5Bi-20%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20values%20%3D%20tapLight%28preset%2C%20cycle-delay%2C%20musical-delay%2C%20x%2C%20drift%2C%20amount%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20wash%20%3D%20resonanceBreath%28time%20%2F%20137%20%2B%20x%20%2A%200.31%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20values%5B1%5D%20%3D%20resonanceColor%28values%5B1%5D%2C%20resonanceTints%5Bstate%5D%2C%20wash%20%2A%20%28state%20%3C%207%20%3F%200.43%20%3A%200.21%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3C%2016%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5Bvalues%5B0%5D%2C%20values%5B1%5D%5B0%5D%2C%20values%5B1%5D%5B1%5D%2C%20values%5B1%5D%5B2%5D%2C%20values%5B2%5D%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28i%20%3C%2020%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20cold%20%3D%20200%20%2A%20values%5B4%5D%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5Bvalues%5B3%5D%2C%20200%20-%20cold%2C%20200%20-%20cold%2C%20cold%2C%20cold%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20front%20%3D%20layers.base%20%2B%20%28values%5B3%5D-layers.base%29%2Alayers.depth%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5Bfront%2C%20200%20-%20cold%2C%20200%20-%20cold%2C%20cold%2C%20cold%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28preset.strobeBed%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Branco%20integral%20com%20varia%C3%A7%C3%A3o%20cont%C3%ADnua%20s%C3%B3%20no%20dimmer.</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20bed%20%3D%20preset.strobeBed%3B</Command>
