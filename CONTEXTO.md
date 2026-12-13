@@ -843,3 +843,9 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - Tag local baseline-artistica-v1 no commit 26a3f7a validado pelo operador. Em QLC Data/ressonancia/paletas, oito paletas com seis componentes e Original como modo nativo. Catálogo e CSV gerados a partir de biblioteca.json. Nenhuma alteração no QXW, no pacote ou no motor ativo.
 - Conferidos canais, posições de roda, regra de branco integral, limites DMX e catálogo em Chromium nas larguras 375, 768 e 1240. Guarda de 80 memórias e verificação do motor aprovadas. Receitas propostas, pendentes de integração na etapa 02 e validação presencial. Transmissão fora do escopo.
+
+## Evolução artística · Etapa 02 — 13/12/2026
+
+- Motor 960 com biblioteca RGBW incorporada e seleção no atributo 2 de 982. Indicador 2719 ligado ao EFX interno 992. Original na partida. A paleta acompanha trocas de estado, pausa e Parar. Monitor de paleta por número e nove botões no desktop. Na web, seletor sincronizado e cache 20261213-paletas. Atualizar projeto e arquivos web juntos.
+- Simulação com o script real do QXW aprovada em 90 combinações, 720 trocas, 120 interrupções e 450 combinações com velocidade e brilho em 50%. Regressões do Tap e coreografias aprovadas. QLC+ 5.2.2 isolado com nove botões no desktop e 924 quadros ArtDMX de Supernova estática, retorno exato a Original. Chromium com CSS e JS locais sobre servidor de teste, seis larguras, dois clientes, seleção compartilhada durante Tap, reconexão e Parar. Auditoria XSD, 80 memórias e pacote aprovados.
+- Validar no local o brilho dos painéis, a fidelidade cromática e a espera mecânica da roda antes da reabertura do feixe. Sem ensaio USB ou teste físico nesta etapa.

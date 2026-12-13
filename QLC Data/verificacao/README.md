@@ -241,3 +241,9 @@ node "QLC Data/verificacao/validar-cenas-culto.cjs" /PASTA-DE-TESTE/loopback.qxw
 ```
 
 O teste percorre as 56 trocas direcionais entre os oito botões de cena. Nas 42 passagens entre cenas acesas verifica se os COBs permanecem neutros e se os PARs conservam cor ou branco. Confere os canais de pisca e programa durante as trocas e os valores finais de RGBW, temperatura, brilho, gobo, prisma, uniforme e destinos de Pan e Tilt dos MOVEs em seis quadros consecutivos. A espera de 1,95 a 4,25 s inclui o processamento do comando dos MOVEs pelo roteador. Também interrompe trocas rápidas, testa cada cena após Gobo + Prisma manual e seleciona azul manual nos PARs ao final. A medição cobre a saída digital da cópia de teste.
+
+## Paletas de Ressonância
+
+- Execute `node verificacao/validar-paletas.cjs` na pasta QLC Data. A simulação usa o script embarcado, compara os destinos com Original, interrompe trocas e verifica a saída nas cinco velocidades.
+- Execute `node verificacao/validar-paletas-artnet.cjs COPIA PORTA` somente na cópia Art-Net local descrita acima, em uma nova sessão. O teste congela Supernova, compara as nove opções, volta a Original e para. Não use o projeto de operação.
+- Em outra cópia com somente Loopback, rode `python3 verificacao/validar-ressonancia-web.py COPIA PORTA --chromium /usr/bin/chromium` após instalar a web atual. O ensaio troca a paleta entre dois navegadores com Tap e testa a reconexão.

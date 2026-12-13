@@ -120,13 +120,14 @@ const clock = vm.createContext({
     },
     isFunctionRunning: () => false,
     getFunctionAttribute(id, attribute) {
+      if (id === 992) return 0;
       if (id !== 982) return 255;
       if (attribute === 3) return tick ? 5 : 0;
       return attribute === 5 ? commands[Math.floor(tick / 50)] : 0;
     },
     setFunctionAttribute(id, attribute, value) {
       assert.equal(id, 982);
-      assert([3,5].includes(attribute));
+      assert([2,3,5].includes(attribute));
       assert.equal(value, 0);
     },
     setFixture() {}, stopOnExit() {},

@@ -357,7 +357,7 @@ const resonancePresets = [
 ];
 const resonanceSpeeds = [0, 40, 70, 100, 130];
 const resonanceStopCode = resonancePresets.length + 1;
-const resonanceStatus = {code: 0, progress: 0, paused: false, speed: 100, bpm: 0, taps: 0, pending: null};
+const resonanceStatus = {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null};
 
 function resonancePanel(page, children) {
   const toolbar = operatorContainer(page, 'resonance-toolbar', 'Operação da Ressonância');
@@ -371,6 +371,27 @@ function resonancePanel(page, children) {
   status.append(statusName, progressText);
   toolbar.appendChild(status);
 
+  const palettes = children.filter(w => w.id >= 2710 && w.id <= 2718).sort((a,b) => a.id-b.id);
+  if (palettes.length === 9 && palettes.every((w,i) => w.functionId === 983+i)) {
+    const select = document.createElement('select');
+    select.className = 'resonance-palette';
+    select.setAttribute('aria-label', 'Paleta de cores');
+    palettes.forEach((widget,i) => {
+      operatorEl(widget).hidden = true;
+      select.add(new Option(widget.caption.replace(/^\d+\s+/, ''), String(i)));
+    });
+    const label = document.createElement('label');
+    label.className = 'palette-label';
+    label.append('Paleta', select);
+    toolbar.appendChild(label);
+    select.addEventListener('change', () => {
+      if (!operatorConnected() || vcRoot.inert) {
+        select.value = String(resonanceStatus.palette);
+        return;
+      }
+      sendMessage('QLC+API|setFunctionStatus|' + palettes[select.selectedIndex].functionId + '|1');
+    });
+  }
   const stop = children.find(widget => widget.id === 2607);
   if (!stop) return;
   const stopElement = operatorEl(stop);
@@ -445,7 +466,7 @@ function resonancePanel(page, children) {
   intensity.querySelector('input[type=range]').setAttribute('aria-label', master.caption);
   sliders.appendChild(intensity);
 
-  for (const id of [2610, 2611, 2614, 2693, 2701, 2705, ...resonancePresets.map(preset => preset.id + 10)]) {
+  for (const id of [2719, 2610, 2611, 2614, 2693, 2701, 2705, ...resonancePresets.map(preset => preset.id + 10)]) {
     const entry = children.find(widget => widget.id === id);
     if (entry) operatorEl(entry).hidden = true;
   }
@@ -469,7 +490,7 @@ function resonanceBind(element, fn, code) {
 }
 
 function resonanceReset() {
-  Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false, speed: 100, bpm: 0, taps: 0, pending: null});
+  Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null});
 }
 function resonanceLoad(consoleData) {
   for (const widget of consoleData.pages[consoleData.selectedPage]?.children || []) {
@@ -478,9 +499,15 @@ function resonanceLoad(consoleData) {
   }
   // O monitor de BPM é único, mesmo quando a mesa está em outra página.
   const monitor = consoleData.pages[3]?.children?.find(entry => entry.id === 2701);
+  resonanceStatus.palette = Number(consoleData.pages[3]?.children?.find(w => w.id === 2719)?.value) || 0;
+  resonancePaletteRefresh();
   resonanceStatus.bpm = Number(monitor?.value) || 0;
   resonanceTempoRefresh();
   resonanceRefresh();
+}
+function resonancePaletteRefresh() {
+  const select = document.querySelector('.resonance-palette');
+  if (select) select.value = String(resonanceStatus.palette);
 }
 function resonanceTempoRefresh() {
   const output = document.getElementById('tapReading');
@@ -524,6 +551,7 @@ function resonanceRefresh() {
   }
 }
 function resonanceProperty(id) {
+  if (id === 2719) return 'palette';
   if (id === 2701) return 'bpm';
   if (id >= 2702 && id <= 2707) return 'taps';
   if (id >= 2690 && id <= 2695) return 'speed';
@@ -543,6 +571,7 @@ function resonanceMessage(data) {
   const next = resonanceValue(property, value);
   if (resonanceStatus[property] === next && ['bpm','taps','speed'].includes(property)) return;
   resonanceStatus[property] = next;
+  if (property === 'palette') return resonancePaletteRefresh();
   if (property === 'bpm' || property === 'taps' || property === 'speed') {
     resonanceTempoRefresh();
     return;

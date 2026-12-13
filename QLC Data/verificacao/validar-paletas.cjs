@@ -1,0 +1,116 @@
+// Não abre portas nem envia comandos à mesa. Exercita o JavaScript do QXW.
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const {script, inputs, commands} = require('./ler-ressonancia.cjs');
+const data = require('../ressonancia/paletas/biblioteca.json');
+let requested;
+const Engine = {
+  getChannelValue(u,c) { assert.equal(u,2); return inputs[c]; },
+  isFunctionRunning(id) { return id === 960; },
+  stopOnExit() {}, waitTime() {return true;},
+  setFunctionAttribute(id, key, value) {
+    assert.equal(id,982);
+    assert.equal(key,2);
+    requested=value;
+  }
+};
+const c=vm.createContext({Engine});
+vm.runInContext(script.split('Engine.stopOnExit(false);')[0], c);
+c.resonancePositions={};
+assert.equal(JSON.stringify(c.resonancePalettes),JSON.stringify(data.paletas));
+function select(clock,id,now) {
+  requested=null;
+  new Function('Engine',commands[983+id])(Engine);
+  assert.equal(requested,id);
+  c.paletteSelect(clock,requested,now,true);
+  assert.equal(clock.id,id);
+}
+function check(frame, raw, prior) {
+  for (let i=0;i<28;i++) {
+    const row=frame[i];
+    assert(row.every(n=>Number.isInteger(n)&&n>=0&&n<=255));
+    if(i<24) {
+      assert.equal(row[0],raw[i][0]);
+      for(let k=5;k<row.length;k++) assert.equal(row[k],raw[i][k]);
+      if (i>=20 && row[4]) assert(row[1]===255&&row[2]===255&&row[3]===255);
+      if (i>=16 && i<20) {
+        assert.equal(row[1],row[2]);
+        assert.equal(row[3],row[4]);
+        assert(Math.abs(row[1]+row[3]-200)<=1);
+      }
+    } else {
+      for(let k=0;k<row.length;k++) if(k!==5 && k!==7) assert.equal(row[k],raw[i][k]);
+      assert([0,20,55,110].includes(row[7]));
+      if(prior && prior[i][7]!==row[7]) assert.equal(row[5],0,'Roda em movimento com feixe aberto');
+    }
+  }
+}
+let pairs=0, combinations=0;
+for(let mode=0;mode<10;mode++) {
+  const render=t=>c.resonanceRender(mode,t,c.resonanceBlankFrame(),c.resonancePosition);
+  const frames=Array.from({length:50},(_,i)=>render(i*0.04*c.resonanceTempo));
+  const variants=new Set();
+  for(let a=0;a<9;a++) {
+    const clock=c.paletteClock();
+    select(clock,a,0);
+    let last;
+    for(let i=0;i<50;i++) {
+      const f=c.paletteApply(clock,c.resonanceCopy(frames[i]),i*40);
+      check(f,frames[i],last);
+      if (!a) assert.deepEqual(f,frames[i]);
+      last=f;
+    }
+    variants.add(JSON.stringify(last.slice(0,16)));
+    combinations++;
+    for(let b=0;b<9;b++) {
+      if(a===b) continue;
+      const state=JSON.parse(JSON.stringify(clock));
+      select(state,b,2000);
+      let prior=last;
+      for(let i=0;i<50;i++) {
+        const raw=frames[i];
+        const f=c.paletteApply(state,c.resonanceCopy(raw),2000+i*40);
+        check(f,raw,prior);
+        if(i===0) for(let j=0;j<24;j++) assert.equal(String(f[j].slice(1,5)),String(last[j].slice(1,5)));
+        prior=f;
+      }
+      assert.equal(state.from,null);
+      if (!b) assert.deepEqual(prior,frames[49]);
+      pairs++;
+    }
+  }
+  assert.equal(variants.size,9);
+  const interrupted=c.paletteClock();
+  for(let i=0;i<50;i++){
+    if(i%4===0)select(interrupted,(i/4)%9,i*40);
+    const prev=interrupted.last;
+    const f=c.paletteApply(interrupted,c.resonanceCopy(frames[i]),i*40);
+    check(f,frames[i],prev);
+    if(prev && i%4===0)for(let j=0;j<24;j++)assert.deepEqual(f[j].slice(1,5),prev[j].slice(1,5));
+  }
+}
+let speeds=0;
+for (const rate of [0,0.4,0.7,1,1.3]) {
+  for(let mode=0;mode<10;mode++) {
+    for(let id=0;id<9;id++) {
+      const clock=c.paletteClock();
+      select(clock,id,0);
+      let last;
+      for(let tick=0;tick<12;tick++){
+        const t=tick*0.04*c.resonanceTempo;
+        const raw=c.resonanceRender(mode,t*rate,c.resonanceBlankFrame(),c.resonancePosition,t*Math.min(rate,1));
+        const output=c.paletteApply(clock,c.resonanceCopy(raw),tick*40);
+        check(output,raw,last);
+        const half=c.resonanceApplyMaster(output,0.5);
+        for(let i=0;i<28;i++){
+          const channel=i<24?0:5;
+          assert.equal(half[i][channel],Math.round(output[i][channel]/2));
+        }
+        last=output;
+      }
+      speeds++;
+    }
+  }
+}
+console.log('PASS',speeds,'combinações de estado, paleta e velocidade com master a 50%');
+console.log('PASS',combinations,'combinações,',pairs,'trocas, 120 interrupções');

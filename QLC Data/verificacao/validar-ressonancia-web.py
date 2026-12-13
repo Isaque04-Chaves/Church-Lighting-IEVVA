@@ -39,6 +39,7 @@ with sync_playwright() as playwright:
         page.wait_for_function('operatorCompatible && !vcRoot.inert')
         page.locator('.page-tab', has_text='RESSONÂNCIA').click()
         cards = page.locator('.resonance-card')
+        assert page.locator('.resonance-palette option').count() == 9
         assert cards.locator('strong').all_text_contents() == names
         speeds = page.locator('.resonance-speeds .vc-button')
         assert speeds.locator('strong').all_text_contents() == ['0%', '40%', '70%', '100%', '130%']
@@ -163,6 +164,13 @@ with sync_playwright() as playwright:
         desktop.get_by_role('button', name='Supernova', exact=False).click()
         phone.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Supernova · Ativo'")
         check_tap(120)
+        for i in [1,2,3,4,5,6,7,8,0,1]:
+            pages[i%2].locator('.resonance-palette').select_option(str(i))
+            for client in pages:
+                client.wait_for_function("n => resonanceStatus.palette === n && document.querySelector('.resonance-palette').value === String(n)",arg=i,timeout=3500)
+                assert client.inner_text('.resonance-status span') == 'Supernova · Ativo'
+        check_tap(120)
+        print('PASS nove paletas nos dois clientes com Tap ativo')
         if args.capturas:
             for client in pages:
                 client.screenshot(path=args.capturas / f"tap-{client.viewport_size['width']}.png", full_page=True)
@@ -175,6 +183,9 @@ with sync_playwright() as playwright:
         phone.wait_for_function('operatorConnected() && operatorCompatible && !vcRoot.inert')
         phone.locator('.page-tab', has_text='RESSONÂNCIA').click()
         check_tap(150)
+        for client in pages:
+            assert client.locator('.resonance-palette').input_value() == '1'
+        phone.locator('.resonance-palette').select_option('0')
         phone.get_by_role('button', name='PARAR', exact=True).click()
         desktop.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Inativo'")
         check_tap(150)

@@ -208,13 +208,14 @@ const engine = {
     return inputs[ch] || 0;
   },
   getFunctionAttribute(id, index) {
+    if (id === 992) return 0;
     if (id === 982) return attr[index];
     assert([968,969].includes(id));
     return 255;
   },
   setFunctionAttribute(id, index, value) {
     assert.equal(id, 982);
-    assert([3,4,5,6,128].includes(index));
+    assert([2,3,4,5,6,128].includes(index));
     attr[index] = Math.fround(value);
   },
   isFunctionRunning(id) { return id === 960 || (id === 967 && blackout); },

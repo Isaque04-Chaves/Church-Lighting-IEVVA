@@ -20,6 +20,7 @@ def context(workspace):
     code = '\n'.join(unquote(row.text or '') for row in router.findall('q:Command', NS))
     metadata = json.loads((DATA / 'wiki/console-nativa-audit.json').read_text())
     return {
+        'resonancePalettes': json.loads((BASE / 'paletas/biblioteca.json').read_text(encoding='utf-8'))['paletas'],
         'resonanceFixtures': [
             [id, int(fixtures[id].findtext('q:Address', namespaces=NS)),
              int(fixtures[id].findtext('q:Channels', namespaces=NS)) - (id in (10, 11, 22, 23))]
@@ -39,7 +40,7 @@ def update(file, check):
     text = file.read_text()
     root = E.fromstring(text.encode())
     head = '\n'.join(f'var {name} = {json.dumps(value)};' for name, value in context(root).items())
-    source = head + '\n' + '\n'.join((BASE / name).read_text() for name in ('estados.js', 'tap.js', 'motor.js'))
+    source = head + '\n' + '\n'.join((BASE / name).read_text() for name in ('estados.js', 'tap.js', 'paletas/compor.js', 'motor.js'))
     pattern = r'(<Function\b[^<>]*\bID="960"[^<>]*>)(.*?)(</Function>)'
 
     def replace(match):

@@ -121,9 +121,23 @@ def audit(schema=None, package=None):
             all(scripts[id].startswith(SIGNAL) for id in EXTENSION['emissores']),
             'Sinal manual ausente no roteador ou em um botão')
     scripts[643] = original_router(scripts[643])
-    resonance_source = '\n'.join((BASE/'ressonancia'/name).read_text() for name in ('estados.js', 'tap.js', 'motor.js'))
+    resonance_source = '\n'.join((BASE/'ressonancia'/name).read_text() for name in ('estados.js', 'tap.js', 'paletas/compor.js', 'motor.js'))
     require(scripts[960].endswith(resonance_source.rstrip()), 'Fonte da Ressonância diverge da função 960')
     by_id = dict(zip(ids, widgets))
+    palettes = json.loads((BASE/'ressonancia/paletas/biblioteca.json').read_text(encoding='utf-8'))
+    require('var resonancePalettes = ' + json.dumps(palettes['paletas']) + ';' in scripts[960],
+            'Receitas das paletas divergem do motor embarcado')
+    for choice, recipe in enumerate([palettes['original'], *palettes['paletas']]):
+        button = by_id[2710 + choice]
+        require(button.getparent().get('ID') == '2600'
+                and button.get('Caption').split(maxsplit=1) == [str(choice), recipe['nome']]
+                and button.find('q:Function', ns).get('ID') == str(983 + choice)
+                and f'Engine.setFunctionAttribute(982, 2, {choice});' in scripts[983 + choice],
+                'Vínculo inválido da paleta ' + recipe['nome'])
+    require(functions[992].get('Type') == 'EFX' and not functions[992].findall('.//q:Fixture', ns)
+            and dict(by_id[2719].find('q:Adjust', ns).attrib) == {'Attribute':'4', 'Function':'992'},
+            'Indicador da paleta deve usar apenas o EFX interno 992')
+    checks.append('Nove opções de paleta e indicador interno conferidos')
     require(by_id[2700].getparent().get('ID') == by_id[2701].getparent().get('ID') == '2600'
             and by_id[2700].find('q:Function', ns).get('ID') == '981'
             and by_id[2701].findtext('q:SliderMode', namespaces=ns) == 'Adjust'

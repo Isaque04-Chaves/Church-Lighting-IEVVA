@@ -232,6 +232,8 @@ var resonanceMode = -1, resonanceTime = 0, resonanceMoveTime = 0;
 var speedTarget = 1, resonanceSpeed = 1, speedFrom = 1, speedElapsed = 0.7;
 var speedFeedback = -1;
 var tap = tapClock();
+var palette = paletteClock();
+Engine.setFunctionAttribute(982, 2, 0);
 var resonanceFade = null, resonanceService = null, resonanceBaseline = null;
 var resonanceLast = Date.now();
 // Use atributos da função sem aparelhos para que a leitura durante a mistura
@@ -342,9 +344,15 @@ while (true) {
         }
         resonanceMoveTime += dt * moveRate * resonanceTempo;
     }
+    paletteSelect(palette, Engine.getFunctionAttribute(982, 2), now, resonanceMode >= 0);
+    if (Engine.getFunctionAttribute(992, 4) !== palette.id) {
+        Engine.setFunctionAttribute(992, 128, palette.id);
+        Engine.setFunctionAttribute(992, 4, palette.id);
+    }
     var frame = resonanceService || base;
     if (resonanceMode >= 0) {
         frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime, tap);
+        paletteApply(palette, frame, now);
         for (var move = 24; move < 28; move++) {
             frame[move][4] = base[move][4];
             if (!frame[move].slice(0, 4).some(function(value) { return value !== 0; })) {

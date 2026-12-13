@@ -24563,6 +24563,7 @@
   </Function>
   <Function ID="960" Name="RESSONÂNCIA / Motor" Type="Script" Version="2" Path="Ressonancia">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>var%20resonancePalettes%20%3D%20%5B%7B%22id%22%3A%20%22majestade%22%2C%20%22nome%22%3A%20%22Majestade%22%2C%20%22uso%22%3A%20%22Celebra%5Cu00e7%5Cu00e3o%20%5Cu00b7%20violeta%20e%20ouro%22%2C%20%22par%22%3A%20%5B%5B100%2C%206%2C%20226%2C%200%5D%2C%20%5B184%2C%2014%2C%20152%2C%200%5D%2C%20%5B28%2C%204%2C%20100%2C%200%5D%2C%20%5B255%2C%20138%2C%2012%2C%207%5D%2C%20%5B0%2C%200%2C%200%2C%20206%5D%2C%20%5B207%2C%2050%2C%2096%2C%205%5D%5D%2C%20%22painel%22%3A%20%5B%5B83%2C%203%2C%20174%2C%200%5D%2C%20%5B147%2C%208%2C%20115%2C%200%5D%2C%20%5B20%2C%202%2C%2070%2C%200%5D%2C%20%5B210%2C%20104%2C%206%2C%200%5D%2C%20%5B255%2C%20255%2C%20255%2C%20160%5D%2C%20%5B158%2C%2032%2C%2068%2C%200%5D%5D%2C%20%22cobFrio%22%3A%20%5B92%2C%2086%2C%20108%2C%2064%2C%2094%2C%2080%5D%2C%20%22roda%22%3A%20%5B%22white%22%2C%20%22blue%22%2C%20%22blue%22%2C%20%22amber%22%2C%20%22white%22%2C%20%22white%22%5D%7D%2C%20%7B%22id%22%3A%20%22presenca%22%2C%20%22nome%22%3A%20%22Presen%5Cu00e7a%22%2C%20%22uso%22%3A%20%22Adora%5Cu00e7%5Cu00e3o%20%5Cu00b7%20azul%20profundo%20e%20lavanda%22%2C%20%22par%22%3A%20%5B%5B15%2C%2032%2C%20198%2C%200%5D%2C%20%5B121%2C%2066%2C%20218%2C%2020%5D%2C%20%5B4%2C%208%2C%2069%2C%200%5D%2C%20%5B154%2C%20139%2C%20242%2C%2046%5D%2C%20%5B0%2C%200%2C%200%2C%20178%5D%2C%20%5B57%2C%2041%2C%20202%2C%2012%5D%5D%2C%20%22painel%22%3A%20%5B%5B8%2C%2020%2C%20150%2C%200%5D%2C%20%5B91%2C%2046%2C%20169%2C%200%5D%2C%20%5B2%2C%205%2C%2048%2C%200%5D%2C%20%5B126%2C%20105%2C%20195%2C%200%5D%2C%20%5B255%2C%20255%2C%20255%2C%20129%5D%2C%20%5B42%2C%2025%2C%20162%2C%200%5D%5D%2C%20%22cobFrio%22%3A%20%5B118%2C%20105%2C%20116%2C%20104%2C%20106%2C%20112%5D%2C%20%22roda%22%3A%20%5B%22blue%22%2C%20%22white%22%2C%20%22blue%22%2C%20%22white%22%2C%20%22white%22%2C%20%22white%22%5D%7D%2C%20%7B%22id%22%3A%20%22gloria%22%2C%20%22nome%22%3A%20%22Gl%5Cu00f3ria%22%2C%20%22uso%22%3A%20%22Eleva%5Cu00e7%5Cu00e3o%20%5Cu00b7%20champagne%20e%20%5Cu00e2mbar%22%2C%20%22par%22%3A%20%5B%5B233%2C%20152%2C%2057%2C%2060%5D%2C%20%5B255%2C%20104%2C%2012%2C%207%5D%2C%20%5B108%2C%2034%2C%204%2C%200%5D%2C%20%5B255%2C%20197%2C%2098%2C%2094%5D%2C%20%5B38%2C%2017%2C%202%2C%20225%5D%2C%20%5B234%2C%20128%2C%2036%2C%2036%5D%5D%2C%20%22painel%22%3A%20%5B%5B186%2C%20115%2C%2040%2C%200%5D%2C%20%5B202%2C%2076%2C%207%2C%200%5D%2C%20%5B78%2C%2021%2C%201%2C%200%5D%2C%20%5B221%2C%20164%2C%2073%2C%200%5D%2C%20%5B255%2C%20255%2C%20255%2C%20174%5D%2C%20%5B184%2C%2091%2C%2024%2C%200%5D%5D%2C%20%22cobFrio%22%3A%20%5B60%2C%2048%2C%2062%2C%2070%2C%2080%2C%2054%5D%2C%20%22roda%22%3A%20%5B%22white%22%2C%20%22amber%22%2C%20%22amber%22%2C%20%22white%22%2C%20%22white%22%2C%20%22amber%22%5D%7D%2C%20%7B%22id%22%3A%20%22avivamento%22%2C%20%22nome%22%3A%20%22Avivamento%22%2C%20%22uso%22%3A%20%22%5Cu00c1pice%20musical%20%5Cu00b7%20rubi%2C%20fogo%20e%20magenta%22%2C%20%22par%22%3A%20%5B%5B248%2C%208%2C%2016%2C%200%5D%2C%20%5B233%2C%205%2C%20101%2C%200%5D%2C%20%5B106%2C%200%2C%2031%2C%200%5D%2C%20%5B255%2C%20107%2C%204%2C%200%5D%2C%20%5B0%2C%200%2C%200%2C%20230%5D%2C%20%5B236%2C%2028%2C%2049%2C%200%5D%5D%2C%20%22painel%22%3A%20%5B%5B204%2C%203%2C%209%2C%200%5D%2C%20%5B184%2C%202%2C%2072%2C%200%5D%2C%20%5B79%2C%200%2C%2020%2C%200%5D%2C%20%5B228%2C%2085%2C%202%2C%200%5D%2C%20%5B255%2C%20255%2C%20255%2C%20180%5D%2C%20%5B194%2C%2017%2C%2032%2C%200%5D%5D%2C%20%22cobFrio%22%3A%20%5B82%2C%2088%2C%2086%2C%2058%2C%2094%2C%2074%5D%2C%20%22roda%22%3A%20%5B%22red%22%2C%20%22white%22%2C%20%22red%22%2C%20%22amber%22%2C%20%22white%22%2C%20%22red%22%5D%7D%2C%20%7B%22id%22%3A%20%22eternidade%22%2C%20%22nome%22%3A%20%22Eternidade%22%2C%20%22uso%22%3A%20%22Imers%5Cu00e3o%20%5Cu00b7%20azul%20el%5Cu00e9trico%20e%20ciano%22%2C%20%22par%22%3A%20%5B%5B0%2C%2081%2C%20247%2C%200%5D%2C%20%5B0%2C%20204%2C%20226%2C%204%5D%2C%20%5B0%2C%2014%2C%20106%2C%200%5D%2C%20%5B92%2C%20226%2C%20255%2C%2034%5D%2C%20%5B0%2C%2012%2C%2035%2C%20198%5D%2C%20%5B0%2C%20141%2C%20239%2C%203%5D%5D%2C%20%22painel%22%3A%20%5B%5B0%2C%2056%2C%20192%2C%200%5D%2C%20%5B0%2C%20155%2C%20178%2C%200%5D%2C%20%5B0%2C%208%2C%2073%2C%200%5D%2C%20%5B61%2C%20184%2C%20216%2C%200%5D%2C%20%5B255%2C%20255%2C%20255%2C%20154%5D%2C%20%5B0%2C%20102%2C%20183%2C%200%5D%5D%2C%20%22cobFrio%22%3A%20%5B131%2C%20123%2C%20126%2C%20132%2C%20138%2C%20128%5D%2C%20%22roda%22%3A%20%5B%22blue%22%2C%20%22white%22%2C%20%22blue%22%2C%20%22white%22%2C%20%22white%22%2C%20%22blue%22%5D%7D%2C%20%7B%22id%22%3A%20%22graca%22%2C%20%22nome%22%3A%20%22Gra%5Cu00e7a%22%2C%20%22uso%22%3A%20%22Ora%5Cu00e7%5Cu00e3o%20%5Cu00b7%20rosa%20suave%20e%20lil%5Cu00e1s%22%2C%20%22par%22%3A%20%5B%5B199%2C%2063%2C%20122%2C%2028%5D%2C%20%5B128%2C%2077%2C%20193%2C%2035%5D%2C%20%5B75%2C%2016%2C%2084%2C%205%5D%2C%20%5B236%2C%20125%2C%20147%2C%2064%5D%2C%20%5B24%2C%205%2C%2013%2C%20186%5D%2C%20%5B163%2C%2064%2C%20159%2C%2030%5D%5D%2C%20%22painel%22%3A%20%5B%5B159%2C%2045%2C%2094%2C%200%5D%2C%20%5B94%2C%2054%2C%20142%2C%200%5D%2C%20%5B54%2C%2010%2C%2060%2C%200%5D%2C%20%5B195%2C%2097%2C%20113%2C%200%5D%2C%20%5B255%2C%20255%2C%20255%2C%20125%5D%2C%20%5B124%2C%2046%2C%20119%2C%200%5D%5D%2C%20%22cobFrio%22%3A%20%5B86%2C%2098%2C%2095%2C%2080%2C%2092%2C%2090%5D%2C%20%22roda%22%3A%20%5B%22white%22%2C%20%22white%22%2C%20%22blue%22%2C%20%22white%22%2C%20%22white%22%2C%20%22white%22%5D%7D%2C%20%7B%22id%22%3A%20%22esperanca%22%2C%20%22nome%22%3A%20%22Esperan%5Cu00e7a%22%2C%20%22uso%22%3A%20%22Renova%5Cu00e7%5Cu00e3o%20%5Cu00b7%20jade%20e%20turquesa%22%2C%20%22par%22%3A%20%5B%5B4%2C%20183%2C%2097%2C%205%5D%2C%20%5B0%2C%20171%2C%20194%2C%200%5D%2C%20%5B0%2C%2064%2C%2054%2C%200%5D%2C%20%5B147%2C%20227%2C%20105%2C%2029%5D%2C%20%5B0%2C%2016%2C%208%2C%20191%5D%2C%20%5B0%2C%20191%2C%20151%2C%207%5D%5D%2C%20%22painel%22%3A%20%5B%5B1%2C%20135%2C%2068%2C%200%5D%2C%20%5B0%2C%20131%2C%20152%2C%200%5D%2C%20%5B0%2C%2045%2C%2039%2C%200%5D%2C%20%5B105%2C%20181%2C%2075%2C%200%5D%2C%20%5B255%2C%20255%2C%20255%2C%20142%5D%2C%20%5B0%2C%20147%2C%20115%2C%200%5D%5D%2C%20%22cobFrio%22%3A%20%5B97%2C%20114%2C%20107%2C%2081%2C%20102%2C%20103%5D%2C%20%22roda%22%3A%20%5B%22white%22%2C%20%22blue%22%2C%20%22white%22%2C%20%22amber%22%2C%20%22white%22%2C%20%22white%22%5D%7D%2C%20%7B%22id%22%3A%20%22santidade%22%2C%20%22nome%22%3A%20%22Santidade%22%2C%20%22uso%22%3A%20%22Contempla%5Cu00e7%5Cu00e3o%20%5Cu00b7%20p%5Cu00e9rola%20e%20azul%20suave%22%2C%20%22par%22%3A%20%5B%5B15%2C%2019%2C%2031%2C%20161%5D%2C%20%5B57%2C%2092%2C%20143%2C%20103%5D%2C%20%5B17%2C%2034%2C%2062%2C%2038%5D%2C%20%5B99%2C%2069%2C%2031%2C%20153%5D%2C%20%5B0%2C%200%2C%200%2C%20220%5D%2C%20%5B38%2C%2053%2C%2074%2C%20129%5D%5D%2C%20%22painel%22%3A%20%5B%5B255%2C%20255%2C%20255%2C%2086%5D%2C%20%5B76%2C%20108%2C%20153%2C%200%5D%2C%20%5B27%2C%2045%2C%2071%2C%200%5D%2C%20%5B164%2C%20137%2C%20105%2C%200%5D%2C%20%5B255%2C%20255%2C%20255%2C%20150%5D%2C%20%5B100%2C%20124%2C%20147%2C%200%5D%5D%2C%20%22cobFrio%22%3A%20%5B101%2C%20118%2C%20113%2C%2076%2C%2099%2C%20108%5D%2C%20%22roda%22%3A%20%5B%22white%22%2C%20%22white%22%2C%20%22white%22%2C%20%22white%22%2C%20%22white%22%2C%20%22white%22%5D%7D%5D%3B</Command>
    <Command>var%20resonanceFixtures%20%3D%20%5B%5B0%2C%200%2C%2010%5D%2C%20%5B1%2C%2010%2C%2010%5D%2C%20%5B2%2C%2020%2C%2010%5D%2C%20%5B3%2C%2030%2C%2010%5D%2C%20%5B4%2C%2040%2C%2010%5D%2C%20%5B5%2C%2050%2C%2010%5D%2C%20%5B6%2C%2060%2C%2010%5D%2C%20%5B7%2C%2070%2C%2010%5D%2C%20%5B8%2C%2080%2C%2010%5D%2C%20%5B9%2C%2090%2C%2010%5D%2C%20%5B24%2C%20100%2C%2010%5D%2C%20%5B25%2C%20110%2C%2010%5D%2C%20%5B26%2C%20120%2C%2010%5D%2C%20%5B27%2C%20130%2C%2010%5D%2C%20%5B28%2C%20140%2C%2010%5D%2C%20%5B29%2C%20150%2C%2010%5D%2C%20%5B12%2C%20344%2C%208%5D%2C%20%5B13%2C%20352%2C%208%5D%2C%20%5B14%2C%20360%2C%208%5D%2C%20%5B15%2C%20368%2C%208%5D%2C%20%5B16%2C%20282%2C%2010%5D%2C%20%5B17%2C%20297%2C%2010%5D%2C%20%5B18%2C%20312%2C%2010%5D%2C%20%5B19%2C%20327%2C%2010%5D%2C%20%5B10%2C%20200%2C%2013%5D%2C%20%5B11%2C%20220%2C%2013%5D%2C%20%5B22%2C%20240%2C%2013%5D%2C%20%5B23%2C%20260%2C%2013%5D%5D%3B</Command>
    <Command>var%20resonancePanSnapshots%20%3D%20%5B%5B%5B39%2C%2045696%5D%2C%20%5B68%2C%2039821%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%2C%20%5B%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%2C%20%5B%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%2C%20%5B%5B55%2C%2042432%5D%2C%20%5B81%2C%2037210%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%2C%20%5B%5B71%2C%2039168%5D%2C%20%5B52%2C%2043085%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%2C%20%5B%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B52%2C%2043085%5D%2C%20%5B74%2C%2038515%5D%5D%2C%20%5B%5B100%2C%2033280%5D%2C%20%5B97%2C%2033946%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B97%2C%2033946%5D%5D%2C%20%5B%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%2C%20%5B100%2C%2033280%5D%5D%5D%3B</Command>
    <Command>var%20resonanceTiltSnapshots%20%3D%20%5B%5B%5B47%2C%2017626%5D%2C%20%5B61%2C%2021542%5D%2C%20%5B61%2C%2021542%5D%2C%20%5B47%2C%2017626%5D%5D%2C%20%5B%5B31%2C%2013056%5D%2C%20%5B31%2C%2013056%5D%2C%20%5B31%2C%2013056%5D%2C%20%5B31%2C%2013056%5D%5D%2C%20%5B%5B96%2C%2031334%5D%2C%20%5B96%2C%2031334%5D%2C%20%5B96%2C%2031334%5D%2C%20%5B96%2C%2031334%5D%5D%2C%20%5B%5B43%2C%2016320%5D%2C%20%5B54%2C%2019584%5D%2C%20%5B54%2C%2019584%5D%2C%20%5B43%2C%2016320%5D%5D%2C%20%5B%5B22%2C%2010445%5D%2C%20%5B22%2C%2010445%5D%2C%20%5B22%2C%2010445%5D%2C%20%5B22%2C%2010445%5D%5D%2C%20%5B%5B19%2C%209792%5D%2C%20%5B22%2C%2010445%5D%2C%20%5B22%2C%2010445%5D%2C%20%5B22%2C%2010445%5D%5D%2C%20%5B%5B12%2C%207834%5D%2C%20%5B12%2C%207834%5D%2C%20%5B12%2C%207834%5D%2C%20%5B12%2C%207834%5D%5D%2C%20%5B%5B70%2C%2024154%5D%2C%20%5B70%2C%2024154%5D%2C%20%5B70%2C%2024154%5D%2C%20%5B70%2C%2024154%5D%5D%5D%3B</Command>
@@ -25082,6 +25083,98 @@
    <Command>%20%20%20%20return%20target%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
+   <Command>%2F%2F%20Receitas%20compiladas%20pelo%20gerador.%20Zero%20conserva%20o%20quadro%20nativo%20sem%20convers%C3%A3o.</Command>
+   <Command>function%20paletteClock%28%29%20%7B</Command>
+   <Command>%20%20%20%20return%20%7Bid%3A0%2C%20from%3Anull%2C%20last%3Anull%2C%20start%3A0%2C%20wheels%3A%5B%5D%7D%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20paletteSelect%28clock%2C%20id%2C%20now%2C%20active%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28id%20%21%3D%3D%20clock.id%20%26%26%20id%20%3E%3D%200%20%26%26%20id%20%3C%3D%20resonancePalettes.length%20%26%26%20id%20%3D%3D%3D%20Math.floor%28id%29%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.from%20%3D%20active%20%3F%20clock.last%20%3A%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.start%20%3D%20now%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.id%20%3D%20id%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20if%20%28%21active%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.from%20%3D%20clock.last%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20clock.wheels%20%3D%20%5B%5D%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%7D</Command>
+   <Command>function%20paletteMix%28a%2C%20b%2C%20t%29%20%7B</Command>
+   <Command>%20%20%20%20var%20result%20%3D%20%5B%5D%3B</Command>
+   <Command>%20%20%20%20for%20%28var%20c%3D0%3B%20c%3Ca.length%3B%20c%2B%2B%29%20result.push%28resonanceMix%28a%5Bc%5D%2C%20b%5Bc%5D%2C%20t%29%29%3B</Command>
+   <Command>%20%20%20%20return%20result%3B</Command>
+   <Command>%7D</Command>
+   <Command>%2F%2F%20Reaproveita%20o%20contraste%2C%20a%20fase%20crom%C3%A1tica%20e%20os%20acentos%20da%20coreografia.</Command>
+   <Command>function%20paletteTone%28p%2C%20index%2C%20row%29%20%7B</Command>
+   <Command>%20%20%20%20var%20panel%20%3D%20index%20%3E%3D%2020%3B</Command>
+   <Command>%20%20%20%20var%20recipe%20%3D%20panel%20%3F%20p.painel%20%3A%20p.par%3B</Command>
+   <Command>%20%20%20%20var%20rgb%20%3D%20row.slice%281%2C4%29%3B</Command>
+   <Command>%20%20%20%20var%20peak%20%3D%20Math.max.apply%28null%2C%20rgb%29%3B</Command>
+   <Command>%20%20%20%20var%20phase%20%3D%20resonanceSmooth%280.5%20%2B%20%28rgb%5B2%5D%20-%20rgb%5B0%5D%29%20%2F%20420%29%3B</Command>
+   <Command>%20%20%20%20var%20tone%20%3D%20phase%20%3C%200.5%20%3F%20paletteMix%28recipe%5B0%5D%2C%20recipe%5B5%5D%2C%20phase%2A2%29%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20paletteMix%28recipe%5B5%5D%2C%20recipe%5B1%5D%2C%20phase%2A2-1%29%3B</Command>
+   <Command>%20%20%20%20var%20depth%20%3D%20resonanceSmooth%28%28peak%20-%2040%29%20%2F%20155%29%3B</Command>
+   <Command>%20%20%20%20tone%20%3D%20paletteMix%28recipe%5B2%5D%2C%20tone%2C%20depth%29%3B</Command>
+   <Command>%20%20%20%20var%20accent%20%3D%20resonanceSmooth%28%28row%5B0%5D%20-%20%28panel%20%3F%2032%20%3A%20155%29%29%20%2F%20%28panel%20%3F%2090%20%3A%20100%29%29%3B</Command>
+   <Command>%20%20%20%20tone%20%3D%20paletteMix%28tone%2C%20recipe%5B3%5D%2C%20accent%29%3B</Command>
+   <Command>%20%20%20%20if%20%28panel%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Ao%20entrar%20no%20branco%20f%C3%ADsico%20primeiro%20completa%20o%20RGB%20do%20painel%20inteiro.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20white%20%3D%20%5Brow%5B0%5D%2C255%2C255%2C255%2Crecipe%5B4%5D%5B3%5D%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20mixed%20%3D%20row.slice%28%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20amount%20%3D%20row%5B4%5D%20%3F%200.72%20%2B%200.28%2AMath.min%281%2Crow%5B4%5D%2F184%29%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceSmooth%28%28Math.min.apply%28null%2C%20rgb%29-110%29%2F145%29%2A0.72%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20resonanceMorphStrobeWhite%28mixed%2C%20%5Brow%5B0%5D%5D.concat%28tone%29%2C%20white%2C%20amount%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20return%20mixed.slice%281%2C5%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20var%20lift%20%3D%20Math.min%281%2C%20row%5B4%5D%2F220%29%3B</Command>
+   <Command>%20%20%20%20var%20color%20%3D%20paletteMix%28tone%2C%20recipe%5B4%5D%2C%20lift%2A0.55%29%3B</Command>
+   <Command>%20%20%20%20color%5B3%5D%20%3D%20resonanceMix%28tone%5B3%5D%2C%20recipe%5B4%5D%5B3%5D%2C%20lift%29%3B</Command>
+   <Command>%20%20%20%20return%20color%3B</Command>
+   <Command>%7D</Command>
+   <Command>%2F%2F%20A%20roda%20s%C3%B3%20muda%20com%20o%20feixe%20fechado.%20Uma%20nova%20sele%C3%A7%C3%A3o%20reaproveita%20a%20rampa%20corrente.</Command>
+   <Command>function%20paletteWheel%28clock%2C%20index%2C%20row%2C%20wanted%2C%20now%29%20%7B</Command>
+   <Command>%20%20%20%20var%20wheel%20%3D%20clock.wheels%5Bindex%5D%3B</Command>
+   <Command>%20%20%20%20if%20%28%21wheel%29%20wheel%20%3D%20clock.wheels%5Bindex%5D%20%3D%20%7Bcolor%3Arow%5B7%5D%2C%20gain%3A1%2C%20time%3Anow%2C%20hold%3A0%7D%3B</Command>
+   <Command>%20%20%20%20var%20step%20%3D%20Math.max%280%2CMath.min%28100%2Cnow-wheel.time%29%29%2F360%3B</Command>
+   <Command>%20%20%20%20wheel.time%20%3D%20now%3B</Command>
+   <Command>%20%20%20%20if%20%28wanted%20%21%3D%3D%20wheel.color%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28wheel.gain%20%3D%3D%3D%200%20%7C%7C%20row%5B5%5D%20%3D%3D%3D%200%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20wheel.color%20%3D%20wanted%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20wheel.gain%20%3D%200%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20wheel.hold%20%3D%20now%2B320%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D%20else%20wheel.gain%20%3D%20Math.max%280%2Cwheel.gain-step%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28now%20%3E%3D%20wheel.hold%29%20wheel.gain%20%3D%20Math.min%281%2Cwheel.gain%2Bstep%29%3B</Command>
+   <Command>%20%20%20%20row%5B7%5D%20%3D%20wheel.color%3B</Command>
+   <Command>%20%20%20%20row%5B5%5D%20%3D%20Math.round%28row%5B5%5D%2AresonanceSmooth%28wheel.gain%29%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20paletteApply%28clock%2C%20frame%2C%20now%29%20%7B</Command>
+   <Command>%20%20%20%20var%20p%20%3D%20resonancePalettes%5Bclock.id-1%5D%3B</Command>
+   <Command>%20%20%20%20var%20t%20%3D%20clock.from%20%3F%20resonanceSmooth%28%28now-clock.start%29%2F1400%29%20%3A%201%3B</Command>
+   <Command>%20%20%20%20if%20%28t%20%3D%3D%3D%201%29%20clock.from%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20for%20%28var%20i%3D0%3B%20i%3Cframe.length%3B%20i%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20frame%5Bi%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3E%3D%2024%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20role%20%3D%20row%5B7%5D%20%3D%3D%3D%200%20%3F%204%20%3A%20row%5B7%5D%20%3D%3D%3D%2055%20%3F%201%20%3A%20row%5B7%5D%20%3D%3D%3D%20110%20%3F%203%20%3A%200%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20wanted%20%3D%20p%20%3F%20resonanceMoveColors%5Bp.roda%5Brole%5D%5D%20%3A%20row%5B7%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28p%20%7C%7C%20clock.wheels%5Bi%5D%29%20paletteWheel%28clock%2Ci%2Crow%2Cwanted%2Cnow%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28%21p%20%26%26%20clock.wheels%5Bi%5D%20%26%26%20clock.wheels%5Bi%5D.gain%20%3D%3D%3D%201%29%20clock.wheels%5Bi%5D%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20continue%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28p%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28i%20%3E%3D%2016%20%26%26%20i%20%3C%2020%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20cold%20%3D%20resonanceMix%28p.cobFrio%5B0%5D%2Cp.cobFrio%5B1%5D%2Crow%5B3%5D%2F200%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20cold%20%3D%20resonanceMix%28cold%2Cp.cobFrio%5B3%5D%2CresonanceSmooth%28%28row%5B0%5D-95%29%2F95%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C1%2C%5B200-cold%2C200-cold%2Ccold%2Ccold%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20resonanceOptics%28row%2C1%2CpaletteTone%28p%2Ci%2Crow%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28%21clock.from%29%20continue%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20source%20%3D%20clock.from%5Bi%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3E%3D%2020%29%20resonanceMorphStrobeWhite%28row%2Csource%2Crow.slice%28%29%2Ct%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20else%20for%20%28var%20c%3D1%3Bc%3C%3D4%3Bc%2B%2B%29%20row%5Bc%5D%20%3D%20resonanceMix%28source%5Bc%5D%2Crow%5Bc%5D%2Ct%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20clock.last%20%3D%20frame%3B</Command>
+   <Command>%20%20%20%20return%20frame%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
    <Command>%2F%2F%20O%20espelho%20interno%20conserva%20a%20mistura%20normal%20do%20QLC%2B.%20S%C3%B3%20este%20motor%20escreve%20as%20luzes%20f%C3%ADsicas.</Command>
    <Command>function%20resonanceBlankFrame%28%29%20%7B</Command>
    <Command>%20%20%20%20return%20resonanceFixtures.map%28function%28fixture%29%20%7B</Command>
@@ -25316,6 +25409,8 @@
    <Command>var%20speedTarget%20%3D%201%2C%20resonanceSpeed%20%3D%201%2C%20speedFrom%20%3D%201%2C%20speedElapsed%20%3D%200.7%3B</Command>
    <Command>var%20speedFeedback%20%3D%20-1%3B</Command>
    <Command>var%20tap%20%3D%20tapClock%28%29%3B</Command>
+   <Command>var%20palette%20%3D%20paletteClock%28%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%202%2C%200%29%3B</Command>
    <Command>var%20resonanceFade%20%3D%20null%2C%20resonanceService%20%3D%20null%2C%20resonanceBaseline%20%3D%20null%3B</Command>
    <Command>var%20resonanceLast%20%3D%20Date.now%28%29%3B</Command>
    <Command>%2F%2F%20Use%20atributos%20da%20fun%C3%A7%C3%A3o%20sem%20aparelhos%20para%20que%20a%20leitura%20durante%20a%20mistura</Command>
@@ -25426,9 +25521,15 @@
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceMoveTime%20%2B%3D%20dt%20%2A%20moveRate%20%2A%20resonanceTempo%3B</Command>
    <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20paletteSelect%28palette%2C%20Engine.getFunctionAttribute%28982%2C%202%29%2C%20now%2C%20resonanceMode%20%3E%3D%200%29%3B</Command>
+   <Command>%20%20%20%20if%20%28Engine.getFunctionAttribute%28992%2C%204%29%20%21%3D%3D%20palette.id%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20Engine.setFunctionAttribute%28992%2C%20128%2C%20palette.id%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20Engine.setFunctionAttribute%28992%2C%204%2C%20palette.id%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20frame%20%3D%20resonanceService%20%7C%7C%20base%3B</Command>
    <Command>%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20frame%20%3D%20resonanceRender%28resonanceMode%2C%20resonanceTime%2C%20resonanceBlankFrame%28%29%2C%20resonancePosition%2C%20resonanceMoveTime%2C%20tap%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20paletteApply%28palette%2C%20frame%2C%20now%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20move%20%3D%2024%3B%20move%20%3C%2028%3B%20move%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20frame%5Bmove%5D%5B4%5D%20%3D%20base%5Bmove%5D%5B4%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28%21frame%5Bmove%5D.slice%280%2C%204%29.some%28function%28value%29%20%7B%20return%20value%20%21%3D%3D%200%3B%20%7D%29%29%20%7B</Command>
@@ -25637,6 +25738,105 @@
    <Command>Engine.setFunctionAttribute%28982%2C%206%2C%20stamp%20%2F%20256%29%3B</Command>
    <Command>Engine.setFunctionAttribute%28982%2C%205%2C%20Engine.getFunctionAttribute%28982%2C%205%29%20%3D%3D%3D%206%20%3F%207%20%3A%206%29%3B</Command>
    <Command>Engine.waitTime%2860%29%3B</Command>
+  </Function>
+  <Function ID="983" Name="Paleta / Original" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%202%2C%200%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="984" Name="Paleta / Majestade" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%202%2C%201%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="985" Name="Paleta / Presença" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%202%2C%202%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="986" Name="Paleta / Glória" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%202%2C%203%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="987" Name="Paleta / Avivamento" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%202%2C%204%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="988" Name="Paleta / Eternidade" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%202%2C%205%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="989" Name="Paleta / Graça" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%202%2C%206%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="990" Name="Paleta / Esperança" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%202%2C%207%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="991" Name="Paleta / Santidade" Type="Script" Version="2" Path="Ressonancia">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>if%20%28%21Engine.isFunctionRunning%28960%29%29%20%7B</Command>
+   <Command>%20%20%20%20Engine.startFunction%28960%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21Engine.waitTime%28120%29%29%20return%3B</Command>
+   <Command>%7D</Command>
+   <Command>Engine.setFunctionAttribute%28982%2C%202%2C%208%29%3B</Command>
+   <Command>Engine.waitTime%2880%29%3B</Command>
+  </Function>
+  <Function ID="992" Name="Leitura da paleta" Type="EFX" Path="Interno/Leituras">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Axis Name="Y">
+    <Offset>0</Offset>
+   </Axis>
+   <Axis Name="X">
+    <Offset>0</Offset>
+   </Axis>
   </Function>
   <Function ID="982" Name="Comandos e BPM / Ressonância" Type="EFX" Path="Interno/Leituras">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -27811,21 +28011,122 @@
    <Collapsed>False</Collapsed>
    <Disabled>False</Disabled>
    <Label Caption="Ressonância" ID="2601">
-    <WindowState Visible="True" X="16" Y="10" Width="950" Height="36"/>
+    <WindowState Visible="True" X="16" Y="10" Width="633" Height="36"/>
     <Appearance>
      <ForegroundColor>4294178815</ForegroundColor>
      <BackgroundColor>4278981666</BackgroundColor>
      <Font>Segoe UI,19,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Label Caption="Indicadores dos estados   ·   1 em transição   ·   2 ativo   ·   PARAR volta à luz de serviço" ID="2602">
-    <WindowState Visible="True" X="16" Y="48" Width="950" Height="26"/>
+   <Label Caption="Indicadores dos estados   ·   1 em transição   ·   2 ativo" ID="2602">
+    <WindowState Visible="True" X="16" Y="48" Width="633" Height="26"/>
     <Appearance>
      <ForegroundColor>4289905622</ForegroundColor>
      <BackgroundColor>4278981666</BackgroundColor>
      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
+   <Button Caption="0  Original" ID="2710">
+    <WindowState Visible="True" X="16" Y="557" Width="145" Height="62"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4280761171</BackgroundColor>
+     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="983"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="1  Majestade" ID="2711">
+    <WindowState Visible="True" X="167" Y="557" Width="145" Height="62"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4283573632</BackgroundColor>
+     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="984"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="2  Presença" ID="2712">
+    <WindowState Visible="True" X="318" Y="557" Width="145" Height="62"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4280694907</BackgroundColor>
+     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="985"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="3  Glória" ID="2713">
+    <WindowState Visible="True" X="469" Y="557" Width="145" Height="62"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4286664731</BackgroundColor>
+     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="986"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="4  Avivamento" ID="2714">
+    <WindowState Visible="True" X="620" Y="557" Width="145" Height="62"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4288030266</BackgroundColor>
+     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="987"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="5  Eternidade" ID="2715">
+    <WindowState Visible="True" X="771" Y="557" Width="145" Height="62"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4278736760</BackgroundColor>
+     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="988"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="6  Graça" ID="2716">
+    <WindowState Visible="True" X="922" Y="557" Width="145" Height="62"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4286068065</BackgroundColor>
+     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="989"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="7  Esperança" ID="2717">
+    <WindowState Visible="True" X="1073" Y="557" Width="145" Height="62"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4278608467</BackgroundColor>
+     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="990"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="8  Santidade" ID="2718">
+    <WindowState Visible="True" X="1224" Y="557" Width="145" Height="62"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4282735989</BackgroundColor>
+     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="991"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Slider Caption="PALETA" ID="2719" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="1375" Y="557" Width="149" Height="62"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4282791456</BackgroundColor>
+     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <SliderMode ValueDisplayStyle="DMX">Adjust</SliderMode>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
+    <Adjust Attribute="4" Function="992"/>
+   </Slider>
    <Label Caption="VELOCIDADE   ·   Toque no TAP BPM no ritmo ou escolha uma velocidade fixa" ID="2612">
     <WindowState Visible="True" X="16" Y="628" Width="1232" Height="38"/>
     <Appearance>
@@ -28076,7 +28377,7 @@
     <Input ID="0" Universe="2" Channel="258"/>
    </Slider>
    <Button Caption="PARAR" ID="2607">
-    <WindowState Visible="True" X="16" Y="562" Width="1508" Height="56"/>
+    <WindowState Visible="True" X="664" Y="12" Width="302" Height="52"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4285609289</BackgroundColor>

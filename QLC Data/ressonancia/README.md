@@ -1,5 +1,17 @@
 # Ressonância
 
+## Como trocar as cores
+
+Na mesa, use a faixa de botões entre os estados e as velocidades. O número no indicador **Paleta** identifica a opção escolhida. Na web, use a lista **Paleta** perto de **Parar**. A escolha vale para todos os operadores conectados. Atualize o projeto e [instale o painel web da mesma versão](../controle-web/CONFIGURACAO.md).
+
+1. Escolha uma ressonância. A mesa inicia com **0 Original**, que conserva as cores próprias de cada estado.
+2. Experimente outra paleta durante a música. A cor muda em 1,4 s. O andamento, a posição, o movimento e o ajuste de intensidade continuam. A troca pode ser interrompida por outra seleção. Os MOVEs reduzem o feixe se precisarem mudar a roda.
+3. Troque de ressonância ou pressione **Parar**. A seleção fica guardada até outra escolha ou reinício do motor. Com a ressonância parada, selecionar uma paleta apenas prepara a próxima entrada. As cenas de Culto permanecem independentes.
+
+[Console desktop](../wiki/imagens/paletas/desktop.png) · [Painel web](../wiki/imagens/paletas/web.png) · [Celular](../wiki/imagens/paletas/celular.png)
+
+## Estados e velocidade
+
 Abra **Virtual Console → Ressonância** no QLC+ ou a aba **Ressonância** em `/operadores.html`. Os botões seguem a ordem de maior para menor agitação. A porcentagem no botão descreve o caráter da composição. Escolha a velocidade com um toque. O projeto abre em **Normal 100%**.
 
 - **Estático 0%** desacelera até congelar os ciclos. Uma transição de cena em andamento termina normalmente. Toque em outra velocidade para retomar do ponto em que parou.
@@ -80,7 +92,7 @@ O atributo 3 conserva somente a última solicitação. O número da ressonância
 
 O atributo 1 da mesma função guarda a borda dos PARs. O seletor 899 e o indicador leem a última ordem dos botões 627–632. Assim, uma leitura intermediária do Loopback durante a mistura dos canais não pode recolocar uma borda que o operador já desligou. A abertura do projeto inicializa a borda desligada.
 
-Após editar `estados.js`, `tap.js` ou `motor.js`, execute
+Após editar `estados.js`, `tap.js`, `paletas/compor.js`, `paletas/biblioteca.json` ou `motor.js`, execute
 
 ```text
 python "QLC Data/ressonancia/atualizar-motor.py"
@@ -102,4 +114,4 @@ O ensaio no local deve verificar cobertura de fachos, trajetória real durante a
 
 ## Desenvolvimento artístico
 
-[Etapa 01 · Biblioteca de paletas e receitas DMX](paletas/README.md). O catálogo é uma prévia independente da mesa.
+[Biblioteca, catálogo e receitas DMX](paletas/README.md).
