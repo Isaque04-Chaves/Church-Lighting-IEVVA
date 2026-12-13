@@ -15,7 +15,7 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Elevar todos os brilhos | INTENSIDADE / TODOS 100% em CULTO |
 | Brilho conjunto dos MOVEs | BRILHO / 4 MOVEs em MOVIMENTOS |
 | Transição entre cenas | Fade padrão fixo de0,7s; sem seletor |
-| Trocar a cena | Botão do momento em CULTO. A cena também acende os MOVEs |
+| Trocar a cena | Botão do momento em CULTO. Recepção apaga os MOVEs. Consulte os [focos de cada cena](05-operacao-culto.md) |
 | Ajustar todas as luzes | NIVEL, no quadro GERAL |
 | Mudar a cor dos 16 PARs | Cor do grupo em PAR LED |
 | Ajustar todos os PARs | Barra TODOS OS PAR |

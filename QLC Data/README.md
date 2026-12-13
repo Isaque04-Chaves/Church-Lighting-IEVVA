@@ -16,7 +16,7 @@ Escolha a cena (fade padrão fixo de 0,7 s) e ajuste o brilho, acompanhe o culto
 
 **Para acompanhar o louvor**, abra [Ressonância](ressonancia/README.md#tap-bpm) e toque quatro vezes em **TAP BPM**, uma vez por batida. O andamento permanece ao trocar de ressonância. Toque em **Normal 100%** ou em outra velocidade fixa para sair do Tap.
 
-**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,7s; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Onze focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. As cenas de CULTO acendem os quatro MOVEs a 100%. APAGAR CULTO apaga também os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
+**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,7s; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Onze focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. Em CULTO, Recepção apaga os MOVEs. As demais [cenas acesas](wiki/05-operacao-culto.md) usam 100% e chamam os focos salvos, exceto Luz Branca, que conserva a posição. APAGAR CULTO apaga também os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
 
 Abra o [projeto de operação](infraestrutura-iluminacao-igreja-univ1.qxw) mantendo os oito perfis QXF na mesma pasta.
 

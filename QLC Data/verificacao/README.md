@@ -231,3 +231,13 @@ Abra a Virtual Console em modo de operação antes dos testes de motor. `validar
 `node validar-leitura-espelho.cjs` simula o zero transitório durante a recomposição HTP, a leitura inconsistente, a mudança real, o cancelamento de zeros transitórios e o apagamento confirmado no tick seguinte. A confirmação de zero acrescenta até40ms à borda de apagamento de dimmer/RGBW; estrobo/modos discretos e BLACKOUT não são filtrados.
 
 Com uma cópia Art-Net local preparada pelo script acima, execute `node validar-culto-estavel.cjs COPIA PORTA RELATORIO.json`. O teste observa os quadros ArtDMX completos de quatro cenas (incluindo APAGAR CULTO) por20s cada, sem iniciar Ressonância, e rejeita qualquer oscilação nos canais de PARs, COBs e estrobos após a entrada da cena. Ele não usa somente a API de monitoramento, que também pode observar valores transitórios. Não equivale a teste nos aparelhos ou na SL1000.
+
+## Paletas e transições de Culto
+
+Com a cópia Art-Net local descrita acima aberta em uma instância exclusiva do QLC+ 5.2.2, comece com os níveis em 100% e sem efeitos ativos.
+
+```text
+node "QLC Data/verificacao/validar-cenas-culto.cjs" /PASTA-DE-TESTE/loopback.qxw PORTA
+```
+
+O teste percorre as 56 trocas direcionais entre os oito botões de cena. Nas 42 passagens entre cenas acesas verifica se os COBs permanecem neutros e se os PARs conservam cor ou branco. Confere os canais de pisca e programa durante as trocas e os valores finais de RGBW, temperatura, brilho, gobo, prisma, uniforme e destinos de Pan e Tilt dos MOVEs em seis quadros consecutivos. A espera de 1,95 a 4,25 s inclui o processamento do comando dos MOVEs pelo roteador. Também interrompe trocas rápidas, testa cada cena após Gobo + Prisma manual e seleciona azul manual nos PARs ao final. A medição cobre a saída digital da cópia de teste.
