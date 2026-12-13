@@ -231,11 +231,11 @@ function tapMoveRate(clock, state, moveTime, dt) {
 
 // Mescla os parâmetros de luz antes da conversão para RGBW. Assim os painéis
 // continuam integralmente brancos nos acentos e a roda nunca é interpolada.
-function tapLight(preset, cycle, musical, x, drift, amount) {
-    if (amount === 0) return preset.light(cycle, x, drift);
-    var target = preset.light(musical, x, drift, true);
+function tapLight(state, cycle, musical, x, drift, amount) {
+    if (amount === 0) return musicalLight(state, cycle, x, drift, false);
+    var target = musicalLight(state, musical, x, drift, true);
     if (amount === 1) return target;
-    var origin = preset.light(cycle, x, drift);
+    var origin = musicalLight(state, cycle, x, drift, false);
     for (var i = 0; i < target.length; i++) {
         if (i === 1) target[i] = resonanceColor(origin[i], target[i], amount);
         else target[i] = origin[i] + amount * (target[i] - origin[i]);

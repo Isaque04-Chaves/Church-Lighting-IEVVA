@@ -70,6 +70,29 @@ Em **Original**, **Normal** e com intensidade geral baixa, observe pelo menos 35
 
 **Teste de regressão.** Execute `node verificacao/simular-ressonancias.cjs` a partir de `QLC Data`. Para medir a saída, abra uma cópia descartável criada por `wiki/preparar-teste-loopback.py` com Art-Net exclusivamente local e servidor web ativo. Rode `node verificacao/validar-rotas-artnet.cjs COPIA.qxw PORTA`. O ensaio chama as dez posições manuais em sequência, verifica os demais canais e depois observa 35 segundos da Supernova. As cenas manuais são exercitadas fora das ressonâncias. Nunca use o projeto de operação para este ensaio.
 
+## Musicalidade · etapa 06
+
+Os acentos acompanham o relógio da velocidade fixa ou o **Tap BPM**. Com o Tap, comece a marcar no primeiro tempo que quiser destacar. A mesa segue seus toques e não reconhece a estrutura da música. Pode trocar de ressonância no meio da música. Em **Estático**, a camada musical para junto com a coreografia.
+
+| Ressonância | O que observar |
+|---|---|
+| Supernova | Os PARs reduzem luz e branco meio tempo antes da expansão. No terceiro tempo começa uma resposta menor das pontas para o centro. |
+| Voltage | No Tap, o lado oposto devolve um acento entre batidas. A força dessa resposta alterna a cada volta. |
+| Pulse | Pares e ímpares invertem a resposta nos tempos 2 e 4. |
+| Prisma | As extremidades destacam o segundo tempo e o centro responde no quarto. |
+| Vortex | Acentos percorrem a linha em rotações de dois tempos. |
+| Tidal | Uma onda de branco retorna e se transforma em duas ondas que convergem. Os painéis continuam desenhando a crista original. |
+| Aurora | Duas cortinas se sobrepõem. O branco cresce onde se encontram. |
+| Eden | A onda de branco e a resposta dos painéis se alternam. |
+| Nebula | Pequenas variações alternadas entre vizinhos deixam a luz difusa. |
+| Glory | Dois movimentos coletivos de branco se sobrepõem à respiração de 16 tempos. |
+
+Em `musicalidade.js`, a resposta se soma à composição antes da mistura entre os dois relógios e antes da aplicação das paletas. Os COBs respondem com pequenas variações de temperatura e mantêm a curva de intensidade anterior. Os painéis usam a luz contínua. Os MOVEs mantêm as trajetórias e a divisão de tempo protegida da etapa 05.
+
+Para ensaiar na igreja, use **Original**, comece com o geral baixo e marque quatro toques a 120 BPM. Em Supernova, observe a preparação seguida da expansão a cada dois segundos. Troque para Voltage sem marcar novamente e confira a alternância dos lados. Compare Tidal e Glory durante a mesma música. Volte a **Normal** e confira a saída gradual do Tap.
+
+Para testar em software, rode `node verificacao/validar-musicalidade.cjs` e `node verificacao/validar-tap.cjs` em `QLC Data`. Para medir os picos no QLC+ em cópia Art-Net exclusivamente local, rode `node verificacao/validar-ressonancia.cjs COPIA.qxw PORTA --artnet --batidas`.
+
 ## Estados e velocidade
 
 Abra **Virtual Console → Ressonância** no QLC+ ou a aba **Ressonância** em `/operadores.html`. Os botões seguem a ordem de maior para menor agitação. A porcentagem no botão descreve o caráter da composição. Escolha a velocidade com um toque. O projeto abre em **Normal 100%**.
@@ -152,7 +175,7 @@ O atributo 3 conserva somente a última solicitação. O número da ressonância
 
 O atributo 1 da mesma função guarda a borda dos PARs. O seletor 899 e o indicador leem a última ordem dos botões 627–632. Assim, uma leitura intermediária do Loopback durante a mistura dos canais não pode recolocar uma borda que o operador já desligou. A abertura do projeto inicializa a borda desligada.
 
-Após editar `curvas.js`, `estados.js`, `tap.js`, `paletas/compor.js`, `paletas/biblioteca.json` ou `motor.js`, execute
+Após editar `musicalidade.js`, `curvas.js`, `estados.js`, `tap.js`, `paletas/compor.js`, `paletas/biblioteca.json` ou `motor.js`, execute
 
 ```text
 python "QLC Data/ressonancia/atualizar-motor.py"

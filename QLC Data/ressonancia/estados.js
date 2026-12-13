@@ -274,7 +274,7 @@ function resonanceRender(state, time, rows, position, moveTime, tap) {
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.
         var x = i < 16 ? i / 15 : (i % 4) / 3;
         var delay = i < 16 ? 0 : (i < 20 ? layers.cob[i-16] : layers.panel[i-20]);
-        var values = tapLight(preset, cycle-delay, musical-delay, x, drift, amount);
+        var values = tapLight(state, cycle-delay, musical-delay, x, drift, amount);
         var wash = resonanceBreath(time / 137 + x * 0.31);
         values[1] = resonanceColor(values[1], resonanceTints[state], wash * (state < 7 ? 0.43 : 0.21));
         if (i < 16) {

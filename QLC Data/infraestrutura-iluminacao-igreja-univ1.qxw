@@ -24844,7 +24844,7 @@
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Ordem%20l%C3%B3gica%20dos%20aparelhos%3B%20a%20dispers%C3%A3o%20espacial%20depende%20da%20ordem%20f%C3%ADsica.</Command>
    <Command>%20%20%20%20%20%20%20%20var%20x%20%3D%20i%20%3C%2016%20%3F%20i%20%2F%2015%20%3A%20%28i%20%25%204%29%20%2F%203%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20delay%20%3D%20i%20%3C%2016%20%3F%200%20%3A%20%28i%20%3C%2020%20%3F%20layers.cob%5Bi-16%5D%20%3A%20layers.panel%5Bi-20%5D%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20values%20%3D%20tapLight%28preset%2C%20cycle-delay%2C%20musical-delay%2C%20x%2C%20drift%2C%20amount%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20values%20%3D%20tapLight%28state%2C%20cycle-delay%2C%20musical-delay%2C%20x%2C%20drift%2C%20amount%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20wash%20%3D%20resonanceBreath%28time%20%2F%20137%20%2B%20x%20%2A%200.31%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20values%5B1%5D%20%3D%20resonanceColor%28values%5B1%5D%2C%20resonanceTints%5Bstate%5D%2C%20wash%20%2A%20%28state%20%3C%207%20%3F%200.43%20%3A%200.21%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3C%2016%29%20%7B</Command>
@@ -24931,6 +24931,88 @@
    <Command>%7D</Command>
    <Command>function%20lightBeam%28t%29%20%7B</Command>
    <Command>%20%20%20%20return%20Math.pow%28resonanceSmooth%28t%29%2ClightGamma.move%29%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>%2F%2F%20A%20fase%20%C3%A9%20cont%C3%ADnua%2C%20inclusive%20antes%20do%20primeiro%20tempo.%20O%20acento%20principal</Command>
+   <Command>%2F%2F%20permanece%20na%20refer%C3%AAncia%20de%20cada%20frase.%20Os%20ecos%20usam%20o%20mesmo%20rel%C3%B3gio.</Command>
+   <Command>function%20musicalLight%28state%2C%20phase%2C%20x%2C%20drift%2C%20synced%29%20%7B</Command>
+   <Command>%20%20%20%20var%20kind%20%3D%20resonanceStates%5Bstate%5D.light%3B</Command>
+   <Command>%20%20%20%20var%20v%20%3D%20kind%28phase%2C%20x%2C%20drift%2C%20synced%29%3B</Command>
+   <Command>%20%20%20%20var%20t%20%3D%20phase%20-%20tapPhrases%5Bstate%5D.offset%3B</Command>
+   <Command>%20%20%20%20var%20radius%20%3D%20Math.abs%282%2Ax-1%29%3B</Command>
+   <Command>%20%20%20%20var%20lane%20%3D%20Math.round%28x%2A15%29%252%3B</Command>
+   <Command>%20%20%20%20var%20rise%20%3D%200%2C%20white%20%3D%200%2C%20reply%20%3D%200%2C%20prepare%20%3D%200%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%20%3D%3D%3D%20supernova%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Comprime%20antes%20do%20primeiro%20tempo.%20O%20terceiro%20devolve%20luz%20ao%20centro.</Command>
+   <Command>%20%20%20%20%20%20%20%20prepare%20%3D%20resonanceAccent%28t%2C%20-0.125%2C%200.12%2C%200.125%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20reply%20%3D%20resonanceAccent%28t%2C%200.5%20%2B%200.10%2A%281-radius%29%2C%200.10%2C%200.15%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rise%20%3D%2024%2Areply%20-%2022%2Aprepare%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%2054%2Areply%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20v%5B5%5D%20%2A%3D%201%20-%200.25%2Aprepare%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20voltage%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Contratempo%20no%20lado%20oposto%20ao%20ataque.%20O%20segundo%20par%20de%20tempos</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20responde%20com%20outra%20for%C3%A7a%2C%20sem%20deslocar%20os%20picos%20das%20extremidades.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20side%20%3D%20x%20%3C%200.5%20%3F%200%20%3A%201%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20strength%20%3D%200.58%20%2B%200.42%2AresonanceBreath%28t%2F2%20%2B%20side%2F2%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20reply%20%3D%20strength%2AresonanceAccent%28t%2C%200.75%20-%20side%2A0.5%2C%200.17%2C%200.21%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rise%20%3D%2031%2Areply%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%2061%2Areply%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20pulse%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Resposta%20invertida%20nos%20tempos%202%20e%204%20entre%20os%20pares%20e%20%C3%ADmpares.</Command>
+   <Command>%20%20%20%20%20%20%20%20reply%20%3D%20resonanceAccent%28t%2A2%2C%200.5%20%2B%20%281-lane%29%2A0.25%2C%200.17%2C%200.19%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20reply%20%2A%3D%200.6%20%2B%200.4%2AresonanceBreath%28t%2B0.25%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rise%20%3D%2023%2Areply%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%2050%2Areply%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20prisma%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20facet%20%3D%20resonanceAccent%28t%2C%200.25%2C%200.14%2C%200.17%29%2Aradius%20%2B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceAccent%28t%2C%200.75%2C%200.14%2C%200.17%29%2A%281-radius%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20reply%20%3D%20facet%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rise%20%3D%2020%2Afacet%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%2044%2Afacet%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20vortex%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Acentos%20em%20rota%C3%A7%C3%A3o%20a%20cada%20dois%20tempos%2C%20com%20profundidade%20vari%C3%A1vel.</Command>
+   <Command>%20%20%20%20%20%20%20%20reply%20%3D%20resonanceAccent%28t%2A4%2C%20x%2C%200.34%2C%200.42%29%2A%280.5%2B0.5%2Adrift%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rise%20%3D%2015%2Areply%2AlightClamp%28%28200-v%5B0%5D%29%2F54%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%2032%2Areply%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20tidal%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20O%20painel%20mant%C3%A9m%20a%20crista%20original.%20No%20PAR%20uma%20onda%20volta%2C%20outra</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20converge.%20A%20deriva%20transfere%20gradualmente%20o%20peso%20entre%20as%20duas.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20back%20%3D%20resonanceBreath%28t%20%2B%200.74%2Ax%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20meet%20%3D%20resonanceBreath%28t%20%2B%200.56%2Aradius%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20crest%20%3D%20back%20%2B%20%28meet-back%29%2Adrift%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rise%20%3D%2014%2A%28crest-0.5%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%2033%2Acrest%2Acrest%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20aurora%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20curtain%20%3D%20resonanceBreath%28t%2A2-x%2A0.36%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20lift%20%3D%20resonanceBreath%28t%2Bx%2A0.5%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rise%20%3D%2012%2A%28curtain-0.5%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%2026%2Acurtain%2Alift%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20reply%20%3D%20lift%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20eden%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20warmth%20%3D%20resonanceBreath%28t%2A2%2Bradius%2A0.3%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rise%20%3D%209%2A%28warmth-0.5%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%2019%2Awarmth%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20reply%20%3D%201-warmth%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20nebula%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20mist%20%3D%20resonanceBreath%28t%2A2%20%2B%20lane%2A0.5%20%2B%20drift%2A0.16%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rise%20%3D%207%2A%28mist-0.5%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%2013%2Amist%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20reply%20%3D%20mist%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%20%3D%3D%3D%20glory%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20breath%20%3D%20resonanceBreath%28t%2A2%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rise%20%3D%205%2A%28breath-0.5%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%20%3D%2011%2Abreath%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20reply%20%3D%20breath%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command></Command>
+   <Command>%20%20%20%20%2F%2F%20Reserva%20de%20intensidade%20proporcional%20%C3%A0%20folga.%20Sem%20recorte%20de%20picos.</Command>
+   <Command>%20%20%20%20v%5B0%5D%20%2B%3D%20rise%20%3E%200%20%3F%20rise%2A%28255-v%5B0%5D%29%2F120%20%3A%20rise%3B</Command>
+   <Command>%20%20%20%20v%5B2%5D%20%3D%20v%5B2%5D%2A%281-0.35%2Aprepare%29%20%2B%20white%2A%281-v%5B2%5D%2F255%29%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Os%20COBs%20acompanham%20pela%20temperatura%20sem%20pulsar%20o%20dimmer%20frontal.</Command>
+   <Command>%20%20%20%20v%5B4%5D%20%2B%3D%20%28state%20%3C%205%20%3F%200.035%20%3A%20-0.018%29%2Areply%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20A%20resposta%20sozinha%20n%C3%A3o%20chega%20ao%20limiar%20do%20branco%20dedicado%20do%20painel.</Command>
+   <Command>%20%20%20%20v%5B5%5D%20%2B%3D%20%28state%20%3C%205%20%3F%200.30%20%3A%200.12%29%2Areply%2A%281-v%5B5%5D%29%3B</Command>
+   <Command>%20%20%20%20return%20v%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>%2F%2F%20Tap%20Tempo%20da%20Resson%C3%A2ncia.%20Um%20%C3%BAnico%20rel%C3%B3gio%20na%20mesa%2C%20independente%20do%20BPM%20global.</Command>
@@ -25166,11 +25248,11 @@
    <Command></Command>
    <Command>%2F%2F%20Mescla%20os%20par%C3%A2metros%20de%20luz%20antes%20da%20convers%C3%A3o%20para%20RGBW.%20Assim%20os%20pain%C3%A9is</Command>
    <Command>%2F%2F%20continuam%20integralmente%20brancos%20nos%20acentos%20e%20a%20roda%20nunca%20%C3%A9%20interpolada.</Command>
-   <Command>function%20tapLight%28preset%2C%20cycle%2C%20musical%2C%20x%2C%20drift%2C%20amount%29%20%7B</Command>
-   <Command>%20%20%20%20if%20%28amount%20%3D%3D%3D%200%29%20return%20preset.light%28cycle%2C%20x%2C%20drift%29%3B</Command>
-   <Command>%20%20%20%20var%20target%20%3D%20preset.light%28musical%2C%20x%2C%20drift%2C%20true%29%3B</Command>
+   <Command>function%20tapLight%28state%2C%20cycle%2C%20musical%2C%20x%2C%20drift%2C%20amount%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28amount%20%3D%3D%3D%200%29%20return%20musicalLight%28state%2C%20cycle%2C%20x%2C%20drift%2C%20false%29%3B</Command>
+   <Command>%20%20%20%20var%20target%20%3D%20musicalLight%28state%2C%20musical%2C%20x%2C%20drift%2C%20true%29%3B</Command>
    <Command>%20%20%20%20if%20%28amount%20%3D%3D%3D%201%29%20return%20target%3B</Command>
-   <Command>%20%20%20%20var%20origin%20%3D%20preset.light%28cycle%2C%20x%2C%20drift%29%3B</Command>
+   <Command>%20%20%20%20var%20origin%20%3D%20musicalLight%28state%2C%20cycle%2C%20x%2C%20drift%2C%20false%29%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20target.length%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3D%3D%3D%201%29%20target%5Bi%5D%20%3D%20resonanceColor%28origin%5Bi%5D%2C%20target%5Bi%5D%2C%20amount%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20else%20target%5Bi%5D%20%3D%20origin%5Bi%5D%20%2B%20amount%20%2A%20%28target%5Bi%5D%20-%20origin%5Bi%5D%29%3B</Command>
