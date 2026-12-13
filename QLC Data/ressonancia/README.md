@@ -99,3 +99,7 @@ python "QLC Data/verificacao/validar-ressonancia-web.py" COPIA_LOOPBACK PORTA
 Para testar quadro a quadro a volta para Louvor, use a [cópia com Art-Net local](../verificacao/README.md#tap-bpm-em-ressonância). O monitor WebSocket pode ler valores intermediários enquanto o QLC+ compõe os canais. Um valor isolado de zero nessa API precisa ser comparado com os quadros efetivamente transmitidos.
 
 O ensaio no local deve verificar cobertura de fachos, trajetória real durante a entrada e os ciclos, resposta mecânica a ±10 pontos e a leitura das diferenças de intensidade no palco. A tag `ponto-de-regresso` aponta para a versão de operação anterior à primeira Ressonância.
+
+## Desenvolvimento artístico
+
+[Etapa 01 · Biblioteca de paletas e receitas DMX](paletas/README.md). O catálogo é uma prévia independente da mesa.

@@ -838,3 +838,8 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 
 - Encerramento passa a usar Frente do Altar (862) e Uniforme com brilho em 100%, como Oração. Retirados Laterais Cruzadas e Gobo Fixo apenas dessa cena. Preservada a paleta turquesa e jade.
 - QLC+ 5.2.2 em Art-Net local, seis trocas (581 quadros), interrupções e limpeza de Gobo + Prisma manual em Oração e Encerramento aprovadas. Auditoria, pacote e 80 memórias conferidos. Sem teste físico.
+
+## Evolução artística · Etapa 01 — 13/12/2026
+
+- Tag local baseline-artistica-v1 no commit 26a3f7a validado pelo operador. Em QLC Data/ressonancia/paletas, oito paletas com seis componentes e Original como modo nativo. Catálogo e CSV gerados a partir de biblioteca.json. Nenhuma alteração no QXW, no pacote ou no motor ativo.
+- Conferidos canais, posições de roda, regra de branco integral, limites DMX e catálogo em Chromium nas larguras 375, 768 e 1240. Guarda de 80 memórias e verificação do motor aprovadas. Receitas propostas, pendentes de integração na etapa 02 e validação presencial. Transmissão fora do escopo.
