@@ -23,22 +23,6 @@ var resonanceStates = [
 ];
 var resonanceStop = resonanceStates.length + 1;
 
-function resonanceSmooth(value) {
-    var t = Math.max(0, Math.min(1, value));
-    return t * t * (3 - 2 * t);
-}
-function resonanceMix(a, b, amount) {
-    return Math.round(a + (b - a) * amount);
-}
-function resonanceBreath(phase) {
-    return (1 - Math.cos(phase * 2 * Math.PI)) / 2;
-}
-function resonanceAccent(phase, center, attack, release) {
-    var elapsed = phase - center;
-    elapsed -= Math.floor(elapsed + 0.5);
-    if (elapsed < -attack || elapsed > release) return 0;
-    return resonanceSmooth(elapsed < 0 ? 1 + elapsed / attack : 1 - elapsed / release);
-}
 function resonanceOptics(row, start, values) {
     for (var i = 0; i < values.length; i++) row[start + i] = Math.round(values[i]);
 }
@@ -185,10 +169,10 @@ function resonanceRenderMove(row, state, time, index, position) {
             secondLook = fraction < 0.54 ? returning : !returning;
             var start = returning ? alternate : aim;
             var end = returning ? aim : alternate;
-            var travel = resonanceSmooth((fraction - 0.40) / 0.29);
+            var travel = lightTravel((fraction - 0.40) / 0.29);
             aim = {pan:resonanceMix(start.pan, end.pan, travel), tilt:resonanceMix(start.tilt, end.tilt, travel)};
-            var light = fraction < 0.4 ? 1 - resonanceSmooth((fraction - 0.27) / 0.13) :
-                resonanceSmooth((fraction - 0.82) / 0.18);
+            var light = fraction < 0.4 ? lightBeam((0.4 - fraction) / 0.13) :
+                lightBeam((fraction - 0.82) / 0.18);
             dimmer = Math.round(255 * light);
         }
     }

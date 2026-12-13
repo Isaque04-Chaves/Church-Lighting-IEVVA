@@ -10,6 +10,24 @@ Na mesa, use a faixa de botões entre os estados e as velocidades. O número no 
 
 [Console desktop](../wiki/imagens/paletas/desktop.png) · [Painel web](../wiki/imagens/paletas/web.png) · [Celular](../wiki/imagens/paletas/celular.png)
 
+## Curvas de luz · etapa 03
+
+Em **Ressonância**, a intensidade entra e sai com uma curva própria de cada família. A duração das trocas, o Tap e as velocidades continuam iguais. O controle geral continua direto. As cenas nativas de Culto mantêm os fades já validados.
+
+Exemplo de uma subida de dimmer de 0 a 255, com o tempo expresso em porcentagem do fade. Os números são valores DMX calculados, sem medição de iluminância.
+
+| Família | Expoente | 10% | 25% | 50% | 75% | 90% |
+|---|---:|---:|---:|---:|---:|---:|
+| Curva anterior | 1 | 7 | 40 | 128 | 215 | 248 |
+| PAR | 1,18 | 4 | 29 | 113 | 209 | 247 |
+| COB | 1,04 | 6 | 37 | 124 | 214 | 248 |
+| Painel estrobo | 1,26 | 3 | 25 | 106 | 206 | 246 |
+| MOVE | 1,22 | 3 | 26 | 109 | 207 | 246 |
+
+Em `curvas.js`, a interpolação do dimmer aplica a curva S entre os níveis elevados a 1/γ e reconverte o resultado com γ. Os coeficientes são iniciais. A mistura RGBW dos PARs usa um progresso comum para preservar as proporções das primárias. Os COBs mantêm os pares quente e frio. Os painéis mantêm RGB pleno quando o branco está ativo. Pan e Tilt aceleram e freiam suavemente, com a mesma velocidade máxima normalizada da curva anterior. As trocas protegidas de óptica mantêm a janela de feixe fechado.
+
+Execute `node verificacao/validar-curvas.cjs` a partir de `QLC Data`. Para validar na igreja, comece com o geral baixo. Observe a entrada dos PARs perto do escuro, os rostos sob os COBs e os picos nos painéis. Alterne Supernova e Glory nos dois sentidos, interrompa uma troca com outra e confira se a roda dos MOVEs termina de girar antes de o feixe reaparecer. Teste também Parar e o retorno ao Louvor.
+
 ## Estados e velocidade
 
 Abra **Virtual Console → Ressonância** no QLC+ ou a aba **Ressonância** em `/operadores.html`. Os botões seguem a ordem de maior para menor agitação. A porcentagem no botão descreve o caráter da composição. Escolha a velocidade com um toque. O projeto abre em **Normal 100%**.
@@ -92,7 +110,7 @@ O atributo 3 conserva somente a última solicitação. O número da ressonância
 
 O atributo 1 da mesma função guarda a borda dos PARs. O seletor 899 e o indicador leem a última ordem dos botões 627–632. Assim, uma leitura intermediária do Loopback durante a mistura dos canais não pode recolocar uma borda que o operador já desligou. A abertura do projeto inicializa a borda desligada.
 
-Após editar `estados.js`, `tap.js`, `paletas/compor.js`, `paletas/biblioteca.json` ou `motor.js`, execute
+Após editar `curvas.js`, `estados.js`, `tap.js`, `paletas/compor.js`, `paletas/biblioteca.json` ou `motor.js`, execute
 
 ```text
 python "QLC Data/ressonancia/atualizar-motor.py"

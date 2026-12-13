@@ -59,11 +59,11 @@ function paletteWheel(clock, index, row, wanted, now) {
         } else wheel.gain = Math.max(0,wheel.gain-step);
     } else if (now >= wheel.hold) wheel.gain = Math.min(1,wheel.gain+step);
     row[7] = wheel.color;
-    row[5] = Math.round(row[5]*resonanceSmooth(wheel.gain));
+    row[5] = Math.round(row[5]*lightBeam(wheel.gain));
 }
 function paletteApply(clock, frame, now) {
     var p = resonancePalettes[clock.id-1];
-    var t = clock.from ? resonanceSmooth((now-clock.start)/1400) : 1;
+    var t = clock.from ? lightColor((now-clock.start)/1400) : 1;
     if (t === 1) clock.from = null;
     for (var i=0; i<frame.length; i++) {
         var row = frame[i];

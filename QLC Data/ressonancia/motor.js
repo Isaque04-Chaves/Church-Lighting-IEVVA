@@ -126,11 +126,18 @@ function resonanceMorphStrobeWhite(mixed, source, target, amount) {
 
 function resonanceMorph(from, to, fraction, continuousMoves, protectMoves) {
     var amount = resonanceSmooth(fraction);
+    var color = lightColor(fraction);
+    var motion = lightTravel(fraction);
     return from.map(function(source, index) {
         var target = to[index];
         var mixed = source.map(function(value, channel) {
-            var continuous = index < 24 ? channel < 5 : channel === 5;
-            return continuous ? resonanceMix(value, target[channel], amount) : fraction < 0.5 ? value : target[channel];
+            if (channel === (index < 24 ? 0 : 5))
+                return lightLevel(value, target[channel], amount, lightFamily(index));
+            if (index < 24 && channel < 5) {
+                // Os COBs mantêm uma soma constante de quentes e frios.
+                return resonanceMix(value, target[channel], index < 16 ? color : amount);
+            }
+            return fraction < 0.5 ? value : target[channel];
         });
         if (resonanceIsStrobe(index) && (source[4] > 0 || target[4] > 0)) {
             resonanceMorphStrobeWhite(mixed, source, target, amount);
@@ -140,23 +147,23 @@ function resonanceMorph(from, to, fraction, continuousMoves, protectMoves) {
             var movement = source.slice(0, 4).some(function(value, i) { return value !== target[i]; });
             if (discreteChanged || (!continuousMoves && (movement || protectMoves))) {
                 // Fecha o feixe antes do trajeto, espera a posição e só então reabre.
-                var travel = resonanceSmooth((fraction - 0.22) / 0.51);
+                var travel = lightTravel((fraction - 0.22) / 0.51);
                 var pan = resonanceMix(source[0] * 256 + source[1], target[0] * 256 + target[1], travel);
                 var tilt = resonanceMix(source[2] * 256 + source[3], target[2] * 256 + target[3], travel);
                 resonanceOptics(mixed, 0, resonancePack(pan, tilt));
-                mixed[5] = fraction < 0.22 ? resonanceMix(source[5], 0, resonanceSmooth(fraction / 0.22)) :
-                    fraction < 0.82 ? 0 : resonanceMix(0, target[5], resonanceSmooth((fraction - 0.82) / 0.18));
+                mixed[5] = fraction < 0.22 ? Math.round(source[5] * lightBeam(1 - fraction / 0.22)) :
+                    fraction < 0.82 ? 0 : Math.round(target[5] * lightBeam((fraction - 0.82) / 0.18));
             } else if (continuousMoves) {
                 resonanceOptics(mixed, 0, resonancePack(
-                    resonanceMix(source[0] * 256 + source[1], target[0] * 256 + target[1], amount),
-                    resonanceMix(source[2] * 256 + source[3], target[2] * 256 + target[3], amount)));
+                    resonanceMix(source[0] * 256 + source[1], target[0] * 256 + target[1], motion),
+                    resonanceMix(source[2] * 256 + source[3], target[2] * 256 + target[3], motion)));
             }
         } else if (source.slice(5, index < 16 ? 8 : source.length).some(function(value, i) {
             return value !== target[i + 5];
         })) {
             // Mudanças de estrobo/programa fecham o dimmer. A borda dos PARs tem controle separado.
-            mixed[0] = fraction < 0.25 ? resonanceMix(source[0], 0, resonanceSmooth(fraction / 0.25)) :
-                fraction < 0.52 ? 0 : resonanceMix(0, target[0], resonanceSmooth((fraction - 0.52) / 0.48));
+            mixed[0] = fraction < 0.25 ? lightLevel(source[0], 0, resonanceSmooth(fraction / 0.25), lightFamily(index)) :
+                fraction < 0.52 ? 0 : lightLevel(0, target[0], resonanceSmooth((fraction - 0.52) / 0.48), lightFamily(index));
         }
         return mixed;
     });

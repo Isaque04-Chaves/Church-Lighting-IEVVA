@@ -121,7 +121,7 @@ def audit(schema=None, package=None):
             all(scripts[id].startswith(SIGNAL) for id in EXTENSION['emissores']),
             'Sinal manual ausente no roteador ou em um botão')
     scripts[643] = original_router(scripts[643])
-    resonance_source = '\n'.join((BASE/'ressonancia'/name).read_text() for name in ('estados.js', 'tap.js', 'paletas/compor.js', 'motor.js'))
+    resonance_source = '\n'.join((BASE/'ressonancia'/name).read_text() for name in ('estados.js', 'curvas.js', 'tap.js', 'paletas/compor.js', 'motor.js'))
     require(scripts[960].endswith(resonance_source.rstrip()), 'Fonte da Ressonância diverge da função 960')
     by_id = dict(zip(ids, widgets))
     palettes = json.loads((BASE/'ressonancia/paletas/biblioteca.json').read_text(encoding='utf-8'))

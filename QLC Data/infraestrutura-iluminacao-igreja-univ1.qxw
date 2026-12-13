@@ -24593,22 +24593,6 @@
    <Command>%5D%3B</Command>
    <Command>var%20resonanceStop%20%3D%20resonanceStates.length%20%2B%201%3B</Command>
    <Command></Command>
-   <Command>function%20resonanceSmooth%28value%29%20%7B</Command>
-   <Command>%20%20%20%20var%20t%20%3D%20Math.max%280%2C%20Math.min%281%2C%20value%29%29%3B</Command>
-   <Command>%20%20%20%20return%20t%20%2A%20t%20%2A%20%283%20-%202%20%2A%20t%29%3B</Command>
-   <Command>%7D</Command>
-   <Command>function%20resonanceMix%28a%2C%20b%2C%20amount%29%20%7B</Command>
-   <Command>%20%20%20%20return%20Math.round%28a%20%2B%20%28b%20-%20a%29%20%2A%20amount%29%3B</Command>
-   <Command>%7D</Command>
-   <Command>function%20resonanceBreath%28phase%29%20%7B</Command>
-   <Command>%20%20%20%20return%20%281%20-%20Math.cos%28phase%20%2A%202%20%2A%20Math.PI%29%29%20%2F%202%3B</Command>
-   <Command>%7D</Command>
-   <Command>function%20resonanceAccent%28phase%2C%20center%2C%20attack%2C%20release%29%20%7B</Command>
-   <Command>%20%20%20%20var%20elapsed%20%3D%20phase%20-%20center%3B</Command>
-   <Command>%20%20%20%20elapsed%20-%3D%20Math.floor%28elapsed%20%2B%200.5%29%3B</Command>
-   <Command>%20%20%20%20if%20%28elapsed%20%3C%20-attack%20%7C%7C%20elapsed%20%3E%20release%29%20return%200%3B</Command>
-   <Command>%20%20%20%20return%20resonanceSmooth%28elapsed%20%3C%200%20%3F%201%20%2B%20elapsed%20%2F%20attack%20%3A%201%20-%20elapsed%20%2F%20release%29%3B</Command>
-   <Command>%7D</Command>
    <Command>function%20resonanceOptics%28row%2C%20start%2C%20values%29%20%7B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20values.length%3B%20i%2B%2B%29%20row%5Bstart%20%2B%20i%5D%20%3D%20Math.round%28values%5Bi%5D%29%3B</Command>
    <Command>%7D</Command>
@@ -24755,10 +24739,10 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20secondLook%20%3D%20fraction%20%3C%200.54%20%3F%20returning%20%3A%20%21returning%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20start%20%3D%20returning%20%3F%20alternate%20%3A%20aim%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20end%20%3D%20returning%20%3F%20aim%20%3A%20alternate%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20travel%20%3D%20resonanceSmooth%28%28fraction%20-%200.40%29%20%2F%200.29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20travel%20%3D%20lightTravel%28%28fraction%20-%200.40%29%20%2F%200.29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20aim%20%3D%20%7Bpan%3AresonanceMix%28start.pan%2C%20end.pan%2C%20travel%29%2C%20tilt%3AresonanceMix%28start.tilt%2C%20end.tilt%2C%20travel%29%7D%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20light%20%3D%20fraction%20%3C%200.4%20%3F%201%20-%20resonanceSmooth%28%28fraction%20-%200.27%29%20%2F%200.13%29%20%3A</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceSmooth%28%28fraction%20-%200.82%29%20%2F%200.18%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20light%20%3D%20fraction%20%3C%200.4%20%3F%20lightBeam%28%280.4%20-%20fraction%29%20%2F%200.13%29%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20lightBeam%28%28fraction%20-%200.82%29%20%2F%200.18%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20dimmer%20%3D%20Math.round%28255%20%2A%20light%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
@@ -24836,6 +24820,68 @@
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20return%20rows%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>%2F%2F%20Par%C3%A2metros%20iniciais%20de%20ensaio%2C%20n%C3%A3o%20medi%C3%A7%C3%B5es%20fotom%C3%A9tricas.</Command>
+   <Command>%2F%2F%20Expoente%201%20conserva%20a%20mistura%20linear%20em%20DMX.%20Corre%C3%A7%C3%A3o%20apenas%20no%20dimmer.</Command>
+   <Command>var%20lightGamma%20%3D%20%7Bpar%3A1.18%2C%20cob%3A1.04%2C%20panel%3A1.26%2C%20move%3A1.22%7D%3B</Command>
+   <Command></Command>
+   <Command>function%20lightClamp%28t%29%20%7B</Command>
+   <Command>%20%20%20%20return%20Math.min%281%2C%20Math.max%280%2C%20t%29%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20resonanceSmooth%28value%29%20%7B</Command>
+   <Command>%20%20%20%20var%20t%20%3D%20lightClamp%28value%29%3B</Command>
+   <Command>%20%20%20%20return%20t%20%2A%20t%20%2A%20%283%20-%202%20%2A%20t%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20resonanceMix%28a%2C%20b%2C%20amount%29%20%7B</Command>
+   <Command>%20%20%20%20return%20Math.round%28a%20%2B%20%28b%20-%20a%29%20%2A%20amount%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20resonanceBreath%28phase%29%20%7B</Command>
+   <Command>%20%20%20%20return%20%281%20-%20Math.cos%28phase%20%2A%202%20%2A%20Math.PI%29%29%20%2F%202%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20resonanceAccent%28phase%2C%20center%2C%20attack%2C%20release%29%20%7B</Command>
+   <Command>%20%20%20%20var%20elapsed%20%3D%20phase%20-%20center%3B</Command>
+   <Command>%20%20%20%20elapsed%20-%3D%20Math.floor%28elapsed%20%2B%200.5%29%3B</Command>
+   <Command>%20%20%20%20if%20%28elapsed%20%3C%20-attack%20%7C%7C%20elapsed%20%3E%20release%29%20return%200%3B</Command>
+   <Command>%20%20%20%20return%20resonanceSmooth%28elapsed%20%3C%200%20%3F%201%20%2B%20elapsed%20%2F%20attack%20%3A%201%20-%20elapsed%20%2F%20release%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20lightEaseIn%28t%29%20%7B</Command>
+   <Command>%20%20%20%20t%20%3D%20lightClamp%28t%29%3B</Command>
+   <Command>%20%20%20%20return%20t%2At%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20lightEaseOut%28t%29%20%7B</Command>
+   <Command>%20%20%20%20return%201-lightEaseIn%281-t%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>%2F%2F%20Velocidade%20senoidal%20na%20partida%20e%20na%20chegada.%20O%20trecho%20central%20tem</Command>
+   <Command>%2F%2F%20velocidade%20normalizada%201%2C5%2C%20o%20mesmo%20m%C3%A1ximo%20da%20S%20c%C3%BAbica%20anterior.</Command>
+   <Command>function%20lightTravel%28t%29%20%7B</Command>
+   <Command>%20%20%20%20t%20%3D%20lightClamp%28t%29%3B</Command>
+   <Command>%20%20%20%20var%20edge%20%3D%20Math.min%28t%2C%201-t%29%3B</Command>
+   <Command>%20%20%20%20if%20%28edge%20%3E%3D%201%2F3%29%20return%201.5%2At%20-%200.25%3B</Command>
+   <Command>%20%20%20%20var%20distance%20%3D%200.75%2A%28edge%20-%20Math.sin%283%2AMath.PI%2Aedge%29%2F%283%2AMath.PI%29%29%3B</Command>
+   <Command>%20%20%20%20return%20t%20%3C%200.5%20%3F%20distance%20%3A%201-distance%3B</Command>
+   <Command>%7D</Command>
+   <Command>%2F%2F%20Interpola%20a%20luminosidade%20estimada%20e%20volta%20a%20DMX.%20Mesma%20resposta%20nos</Command>
+   <Command>%2F%2F%20dois%20sentidos%2C%20inclusive%20ao%20interromper%20uma%20transi%C3%A7%C3%A3o%20em%20andamento.</Command>
+   <Command>function%20lightLevel%28a%2C%20b%2C%20t%2C%20gamma%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28t%20%3C%3D%200%20%7C%7C%20a%20%3D%3D%3D%20b%29%20return%20a%3B</Command>
+   <Command>%20%20%20%20if%20%28t%20%3E%3D%201%29%20return%20b%3B</Command>
+   <Command>%20%20%20%20if%20%28gamma%20%3D%3D%3D%201%29%20return%20resonanceMix%28a%2Cb%2Ct%29%3B</Command>
+   <Command>%20%20%20%20var%20start%20%3D%20Math.pow%28a%2C1%2Fgamma%29%3B</Command>
+   <Command>%20%20%20%20var%20end%20%3D%20Math.pow%28b%2C1%2Fgamma%29%3B</Command>
+   <Command>%20%20%20%20return%20Math.round%28Math.pow%28start%2B%28end-start%29%2At%2Cgamma%29%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20lightFamily%28index%29%20%7B</Command>
+   <Command>%20%20%20%20return%20index%20%3C%2016%20%3F%20lightGamma.par%20%3A%20index%20%3C%2020%20%3F%20lightGamma.cob%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20index%20%3C%2024%20%3F%20lightGamma.panel%20%3A%20lightGamma.move%3B</Command>
+   <Command>%7D</Command>
+   <Command>%2F%2F%20Mant%C3%A9m%20o%20RGBW%20no%20mesmo%20eixo%20de%20mistura.%20A%20entrada%20e%20a%20sa%C3%ADda%20de%20cor</Command>
+   <Command>%2F%2F%20desaceleram%20nas%20extremidades%2C%20sem%20corrigir%20cada%20prim%C3%A1ria%20separadamente.</Command>
+   <Command>function%20lightColor%28t%29%20%7B</Command>
+   <Command>%20%20%20%20return%200.5%2A%28resonanceSmooth%28t%29%2BlightTravel%28t%29%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20lightBeam%28t%29%20%7B</Command>
+   <Command>%20%20%20%20return%20Math.pow%28resonanceSmooth%28t%29%2ClightGamma.move%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>%2F%2F%20Tap%20Tempo%20da%20Resson%C3%A2ncia.%20Um%20%C3%BAnico%20rel%C3%B3gio%20na%20mesa%2C%20independente%20do%20BPM%20global.</Command>
@@ -25144,11 +25190,11 @@
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20wheel.gain%20%3D%20Math.max%280%2Cwheel.gain-step%29%3B</Command>
    <Command>%20%20%20%20%7D%20else%20if%20%28now%20%3E%3D%20wheel.hold%29%20wheel.gain%20%3D%20Math.min%281%2Cwheel.gain%2Bstep%29%3B</Command>
    <Command>%20%20%20%20row%5B7%5D%20%3D%20wheel.color%3B</Command>
-   <Command>%20%20%20%20row%5B5%5D%20%3D%20Math.round%28row%5B5%5D%2AresonanceSmooth%28wheel.gain%29%29%3B</Command>
+   <Command>%20%20%20%20row%5B5%5D%20%3D%20Math.round%28row%5B5%5D%2AlightBeam%28wheel.gain%29%29%3B</Command>
    <Command>%7D</Command>
    <Command>function%20paletteApply%28clock%2C%20frame%2C%20now%29%20%7B</Command>
    <Command>%20%20%20%20var%20p%20%3D%20resonancePalettes%5Bclock.id-1%5D%3B</Command>
-   <Command>%20%20%20%20var%20t%20%3D%20clock.from%20%3F%20resonanceSmooth%28%28now-clock.start%29%2F1400%29%20%3A%201%3B</Command>
+   <Command>%20%20%20%20var%20t%20%3D%20clock.from%20%3F%20lightColor%28%28now-clock.start%29%2F1400%29%20%3A%201%3B</Command>
    <Command>%20%20%20%20if%20%28t%20%3D%3D%3D%201%29%20clock.from%20%3D%20null%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%3D0%3B%20i%3Cframe.length%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20frame%5Bi%5D%3B</Command>
@@ -25303,11 +25349,18 @@
    <Command></Command>
    <Command>function%20resonanceMorph%28from%2C%20to%2C%20fraction%2C%20continuousMoves%2C%20protectMoves%29%20%7B</Command>
    <Command>%20%20%20%20var%20amount%20%3D%20resonanceSmooth%28fraction%29%3B</Command>
+   <Command>%20%20%20%20var%20color%20%3D%20lightColor%28fraction%29%3B</Command>
+   <Command>%20%20%20%20var%20motion%20%3D%20lightTravel%28fraction%29%3B</Command>
    <Command>%20%20%20%20return%20from.map%28function%28source%2C%20index%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20target%20%3D%20to%5Bindex%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20mixed%20%3D%20source.map%28function%28value%2C%20channel%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20continuous%20%3D%20index%20%3C%2024%20%3F%20channel%20%3C%205%20%3A%20channel%20%3D%3D%3D%205%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20return%20continuous%20%3F%20resonanceMix%28value%2C%20target%5Bchannel%5D%2C%20amount%29%20%3A%20fraction%20%3C%200.5%20%3F%20value%20%3A%20target%5Bchannel%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28channel%20%3D%3D%3D%20%28index%20%3C%2024%20%3F%200%20%3A%205%29%29</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20lightLevel%28value%2C%20target%5Bchannel%5D%2C%20amount%2C%20lightFamily%28index%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28index%20%3C%2024%20%26%26%20channel%20%3C%205%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Os%20COBs%20mant%C3%AAm%20uma%20soma%20constante%20de%20quentes%20e%20frios.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20resonanceMix%28value%2C%20target%5Bchannel%5D%2C%20index%20%3C%2016%20%3F%20color%20%3A%20amount%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20return%20fraction%20%3C%200.5%20%3F%20value%20%3A%20target%5Bchannel%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceIsStrobe%28index%29%20%26%26%20%28source%5B4%5D%20%3E%200%20%7C%7C%20target%5B4%5D%20%3E%200%29%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceMorphStrobeWhite%28mixed%2C%20source%2C%20target%2C%20amount%29%3B</Command>
@@ -25317,23 +25370,23 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20movement%20%3D%20source.slice%280%2C%204%29.some%28function%28value%2C%20i%29%20%7B%20return%20value%20%21%3D%3D%20target%5Bi%5D%3B%20%7D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28discreteChanged%20%7C%7C%20%28%21continuousMoves%20%26%26%20%28movement%20%7C%7C%20protectMoves%29%29%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Fecha%20o%20feixe%20antes%20do%20trajeto%2C%20espera%20a%20posi%C3%A7%C3%A3o%20e%20s%C3%B3%20ent%C3%A3o%20reabre.</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20travel%20%3D%20resonanceSmooth%28%28fraction%20-%200.22%29%20%2F%200.51%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20travel%20%3D%20lightTravel%28%28fraction%20-%200.22%29%20%2F%200.51%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20pan%20%3D%20resonanceMix%28source%5B0%5D%20%2A%20256%20%2B%20source%5B1%5D%2C%20target%5B0%5D%20%2A%20256%20%2B%20target%5B1%5D%2C%20travel%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20tilt%20%3D%20resonanceMix%28source%5B2%5D%20%2A%20256%20%2B%20source%5B3%5D%2C%20target%5B2%5D%20%2A%20256%20%2B%20target%5B3%5D%2C%20travel%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28mixed%2C%200%2C%20resonancePack%28pan%2C%20tilt%29%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20mixed%5B5%5D%20%3D%20fraction%20%3C%200.22%20%3F%20resonanceMix%28source%5B5%5D%2C%200%2C%20resonanceSmooth%28fraction%20%2F%200.22%29%29%20%3A</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20fraction%20%3C%200.82%20%3F%200%20%3A%20resonanceMix%280%2C%20target%5B5%5D%2C%20resonanceSmooth%28%28fraction%20-%200.82%29%20%2F%200.18%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20mixed%5B5%5D%20%3D%20fraction%20%3C%200.22%20%3F%20Math.round%28source%5B5%5D%20%2A%20lightBeam%281%20-%20fraction%20%2F%200.22%29%29%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20fraction%20%3C%200.82%20%3F%200%20%3A%20Math.round%28target%5B5%5D%20%2A%20lightBeam%28%28fraction%20-%200.82%29%20%2F%200.18%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20if%20%28continuousMoves%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28mixed%2C%200%2C%20resonancePack%28</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMix%28source%5B0%5D%20%2A%20256%20%2B%20source%5B1%5D%2C%20target%5B0%5D%20%2A%20256%20%2B%20target%5B1%5D%2C%20amount%29%2C</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMix%28source%5B2%5D%20%2A%20256%20%2B%20source%5B3%5D%2C%20target%5B2%5D%20%2A%20256%20%2B%20target%5B3%5D%2C%20amount%29%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMix%28source%5B0%5D%20%2A%20256%20%2B%20source%5B1%5D%2C%20target%5B0%5D%20%2A%20256%20%2B%20target%5B1%5D%2C%20motion%29%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMix%28source%5B2%5D%20%2A%20256%20%2B%20source%5B3%5D%2C%20target%5B2%5D%20%2A%20256%20%2B%20target%5B3%5D%2C%20motion%29%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28source.slice%285%2C%20index%20%3C%2016%20%3F%208%20%3A%20source.length%29.some%28function%28value%2C%20i%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20return%20value%20%21%3D%3D%20target%5Bi%20%2B%205%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%29%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Mudan%C3%A7as%20de%20estrobo%2Fprograma%20fecham%20o%20dimmer.%20A%20borda%20dos%20PARs%20tem%20controle%20separado.</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20mixed%5B0%5D%20%3D%20fraction%20%3C%200.25%20%3F%20resonanceMix%28source%5B0%5D%2C%200%2C%20resonanceSmooth%28fraction%20%2F%200.25%29%29%20%3A</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20fraction%20%3C%200.52%20%3F%200%20%3A%20resonanceMix%280%2C%20target%5B0%5D%2C%20resonanceSmooth%28%28fraction%20-%200.52%29%20%2F%200.48%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20mixed%5B0%5D%20%3D%20fraction%20%3C%200.25%20%3F%20lightLevel%28source%5B0%5D%2C%200%2C%20resonanceSmooth%28fraction%20%2F%200.25%29%2C%20lightFamily%28index%29%29%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20fraction%20%3C%200.52%20%3F%200%20%3A%20lightLevel%280%2C%20target%5B0%5D%2C%20resonanceSmooth%28%28fraction%20-%200.52%29%20%2F%200.48%29%2C%20lightFamily%28index%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20return%20mixed%3B</Command>
    <Command>%20%20%20%20%7D%29%3B</Command>
