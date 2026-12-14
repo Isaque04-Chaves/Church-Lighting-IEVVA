@@ -127,7 +127,7 @@ function validateLight(frame, mode) {
       assert([0,48].includes(frame[address + 8]), 'Gobo conhecido');
     }
     else assert([0, 20, 55, 110].includes(color), 'A roda usa somente posições conhecidas');
-    assert([0, 128].includes(frame[address + 9]), 'Prisma é um canal discreto');
+    assert([0, 64, 128].includes(frame[address + 9]), 'Prisma é um canal discreto');
     if (frame[address + 9]) assert.equal(frame[address + 10], 127, 'Foco do prisma');
   }
   for (const address of strobeAddresses) {

@@ -78,7 +78,7 @@ A numeração segue a vista da plateia. Os externos são 01 e 04, os internos s�
 
 Em **Original**, **Normal** e com intensidade geral baixa, observe pelo menos 35 segundos de Supernova após a entrada. Confira o revezamento e a volta extra dos externos. Compare Prisma e Vortex e termine com Glory. Na calibração atual, o Teto está no limite vertical e o desenho ocorre pelo Pan. Verifique no local a direção dos feixes, a acomodação mecânica antes da reabertura e a incidência sobre o público. O teste em software verifica os comandos enviados.
 
-**Teste de regressão.** Execute `node verificacao/simular-ressonancias.cjs` a partir de `QLC Data`. Para medir a saída, abra uma cópia descartável criada por `wiki/preparar-teste-loopback.py` com Art-Net exclusivamente local e servidor web ativo. Rode `node verificacao/validar-rotas-artnet.cjs COPIA.qxw PORTA`. O ensaio chama as dez posições manuais em sequência, verifica os demais canais e depois observa 35 segundos da Supernova. As cenas manuais são exercitadas fora das ressonâncias. Nunca use o projeto de operação para este ensaio.
+**Teste de regressão.** Em `QLC Data`, execute `node verificacao/simular-ressonancias.cjs` e `node verificacao/validar-formacoes.cjs` para testar os limites, as variações e as trocas interrompidas. Para medir a saída, abra uma cópia descartável criada por `wiki/preparar-teste-loopback.py` com Art-Net exclusivamente local e servidor web ativo. Rode `node verificacao/validar-rotas-artnet.cjs COPIA.qxw PORTA`. O ensaio chama as dez posições manuais em sequência, confere Pan e Tilt nos cinco quadros finais de cada chamada, verifica os demais canais e depois observa 72 segundos da Supernova para conferir as trocas de óptica. As cenas manuais são exercitadas fora das ressonâncias. Nunca use o projeto de operação para este ensaio.
 
 ## Musicalidade · etapa 06
 
@@ -140,6 +140,27 @@ Um operador de cada vez deve marcar o ritmo. O desktop e os navegadores usam o m
 
 As luzes entram no ritmo e saem dele gradualmente em cerca de 0,7 s. As ondas dos MOVEs acompanham frases de quatro ou oito tempos, dobradas quando necessário para preservar a cadência mecânica de Normal. Os percursos longos e as trocas de óptica conservam sua sequência. A duração das transições entre estados independe do BPM.
 
+## Variações automáticas dos MOVEs
+
+Escolha a ressonância normalmente. Não é preciso acionar outro botão. A cada oito ondas dos MOVEs, duas mantêm o desenho original, duas introduzem a variação, duas a sustentam e duas trazem o desenho inicial de volta. O ciclo acompanha o andamento dos MOVEs, inclusive com Tap. Ao trocar de estado, o relógio continua. Em Estático, o desenho para junto com o restante da luz.
+
+| Ressonância | O que observar |
+| --- | --- |
+| Supernova | Leque aberto e cruzado se alternam a cada bloco de oito ondas. |
+| Voltage | Diagonais cruzadas passam de um aparelho ao seguinte. |
+| Pulse | Pares internos e externos se cruzam com respostas verticais opostas. |
+| Prisma | Leque com abertura maior nos extremos e alturas opostas por par. |
+| Vortex | Órbitas em sentidos opostos com um quarto de volta de defasagem. |
+| Tidal | Uma onda percorre os quatro fachos e muda de amplitude a cada crista. |
+| Aurora | O centro sobe mais que as laterais na passagem da onda. |
+| Eden | Os externos abrem no teto enquanto os internos ondulam na frente do altar. |
+| Nebula | Pequenas órbitas se misturam à trajetória original. |
+| Glory | Um leque discreto acompanha os fachos no teto. |
+
+Em **Supernova, Voltage, Prisma e Aurora**, cada par alterna o desenho original e duas variações nas visitas ao segundo foco. Na primeira variação os externos recebem gobo com prisma giratório e os internos recebem prisma fixo com Uniforme. Na próxima, os papéis se invertem. Os pares podem chegar em momentos diferentes. A troca acontece com o dimmer fechado durante o deslocamento já previsto. Os outros seis estados mantêm sua óptica contínua.
+
+Para ensaiar, deixe **Prisma** em Normal por cerca de 50 segundos, sem Tap, e observe os dois pares. Comece com brilho reduzido e sem público. Verifique o tempo de acomodação da roda e o alcance dos fachos antes de usar no culto. O [simulador](simulacao/index.html) ilustra a sequência e não mede a direção real do feixe.
+
 ## Dez coreografias
 
 Os tempos abaixo são de um motivo principal com Velocidade a 100%. O relógio da versão anterior foi preservado. Os movimentos têm ciclos próprios de aproximadamente 1,54 a 2,12 s, e as trajetórias entre dois focos reservam tempo adicional para que o aparelho se desloque com o feixe apagado. Camadas com defasagens e períodos diferentes evoluem continuamente.
@@ -157,7 +178,7 @@ Os tempos abaixo são de um motivo principal com Velocidade a 100%. O relógio d
 | **Nebula** | Fluida · 25% | 2,89 s | Roxo e lavanda pouco saturados atrás de branco difuso. Ondas pequenas com defasagens individuais se sobrepõem à variação térmica dos COBs. MOVEs fazem microvariações na Frente do Altar. Os estrobos mantêm um branco difuso, com dimmer entre 14 e 24 em DMX. |
 | **Glory** | Atmosférica · 10% | 3,28 s | Branco dedicado dos PARs e COBs sustenta a cena, com traços de âmbar e branco frio. Ondas pequenas e frequentes passam pelos aparelhos. Os MOVEs usam a memória Teto com microvariações de Pan e Tilt limitadas pela margem de cada eixo. O branco dos estrobos acompanha a respiração da cena, com dimmer entre 7 e 13 em DMX. |
 
-Os MOVEs acendem a 100% com o GERAL no máximo. Em Supernova, os externos vermelhos dão lugar aos internos azuis durante o revezamento. Voltage alterna internos azuis e externos em âmbar. Pulse usa vermelho nos externos, Prisma e Eden usam âmbar nos externos e Tidal usa azul nos externos. Os demais fachos ficam brancos. As trocas de roda, gobo e prisma ocorrem com dimmer fechado. O gobo usa CH9 em 48, como em GOBO + PRISMA da mesa. Pan e Tilt usam as memórias atuais em 16 bits e se afastam delas em até ±10 pontos percentuais, reduzidos conforme o estado e os limites de cada aparelho. Nos trajetos maiores, o dimmer fecha antes do deslocamento e abre após a chegada. Onde há prisma, o CH10 usa 128 e o foco CH11 usa 127. Os quatro estrobos participam de todos os estados em luz contínua. O dimmer faz os acentos ou sustenta o branco suave conforme a coreografia. Quando o branco dedicado deles sobe, RGB já está em 255 para iluminar o painel inteiro. A ordem dos efeitos acompanha a numeração dos aparelhos. Confirme a direção percebida no local.
+Os MOVEs acendem a 100% com o GERAL no máximo. Em Supernova, os externos vermelhos dão lugar aos internos azuis durante o revezamento. Voltage alterna internos azuis e externos em âmbar. Pulse usa vermelho nos externos, Prisma e Eden usam âmbar nos externos e Tidal usa azul nos externos. Os demais fachos ficam brancos. As trocas de roda, gobo e prisma ocorrem com dimmer fechado. O gobo usa CH9 em 48, como em GOBO + PRISMA da mesa. Pan e Tilt usam as memórias atuais em 16 bits e se afastam delas em até ±10 pontos percentuais, reduzidos conforme o estado e os limites de cada aparelho. Nos trajetos maiores, o dimmer fecha antes do deslocamento e abre após a chegada. O prisma usa CH10 em 128 para giro ou 64 para prisma fixo. O foco CH11 fica em 127 nos dois casos. Os quatro estrobos participam de todos os estados em luz contínua. O dimmer faz os acentos ou sustenta o branco suave conforme a coreografia. Quando o branco dedicado deles sobe, RGB já está em 255 para iluminar o painel inteiro. A ordem dos efeitos acompanha a numeração dos aparelhos. Confirme a direção percebida no local.
 
 Em **Supernova**, **Voltage**, **Pulse**, **Prisma** e **Vortex**, o branco dos PARs e estrobos fica concentrado nos acentos com rampas suaves. Entre pulsos, os COBs mantêm um branco de fundo mais baixo para dar espaço às cores.
 

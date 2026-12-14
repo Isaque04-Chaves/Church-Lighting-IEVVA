@@ -133,6 +133,60 @@ function supernovaInnerTravelTime(time, route) {
     return time - completedPauses * roundTrip - Math.min(elapsed % interval, roundTrip);
 }
 
+// Oito ondas do relógio dos MOVEs. Duas originais, duas de entrada,
+// duas com o novo desenho e duas de saída. O Tap continua regendo a fase.
+function resonanceFormation(kind, cycles, index, pan, tilt) {
+    var step = cycles % 8;
+    if (step <= 2) return null;
+    var mix = resonanceSmooth(Math.min(step - 2, 8 - step) / 2);
+    var outer = index === 0 || index === 3;
+    var side = index < 2 ? -1 : 1;
+    var pair = outer ? 1 : -1;
+    var angle = cycles * 2 * Math.PI;
+    var wave = angle - index * Math.PI / 2;
+    var swing = Math.sin(angle);
+    var fan = side * (outer ? 1 : 0.41) * swing;
+    var cross = side * pair * swing;
+    var x, y;
+    if (kind === supernova) {
+        // A cada reaparição, troca leque e cruzado com os pares espelhados.
+        var opening = Math.floor(cycles / 8) % 2 === 0;
+        x = opening ? fan : cross;
+        y = opening ? 0.65 * Math.sin(2 * angle) : pair * swing;
+    } else if (kind === voltage) {
+        x = side * pair * Math.sin(angle - index * Math.PI / 3);
+        y = pair * Math.cos(wave);
+    } else if (kind === pulse) {
+        x = cross;
+        y = pair * Math.cos(angle);
+    } else if (kind === prisma) {
+        x = fan;
+        y = pair * Math.cos(angle);
+    } else if (kind === vortex) {
+        x = Math.cos(wave);
+        y = pair * Math.sin(wave);
+    } else if (kind === tidal) {
+        var crest = 0.72 + 0.28 * Math.cos(wave / 2);
+        x = crest * Math.sin(wave);
+        y = crest * Math.cos(wave);
+    } else if (kind === aurora) {
+        x = Math.sin(wave);
+        y = (outer ? 0.6 : 1) * Math.cos(wave);
+    } else if (kind === eden) {
+        x = outer ? fan : Math.sin(wave);
+        y = outer ? 0.4 * swing : Math.cos(wave);
+    } else if (kind === nebula) {
+        x = 0.65 * Math.cos(wave);
+        y = 0.55 * pair * Math.sin(wave);
+        mix *= 0.6;
+    } else { // Glory mantém o leque junto ao Teto.
+        x = fan;
+        y = 0.35 * Math.sin(2 * angle);
+        mix *= 0.45;
+    }
+    return [pan + (x - pan) * mix, tilt + (y - tilt) * mix];
+}
+
 function resonanceRenderMove(row, state, time, index, position) {
     var preset = resonanceStates[state];
     var outer = index === 0 || index === 3;
@@ -183,9 +237,14 @@ function resonanceRenderMove(row, state, time, index, position) {
         // O Teto pode estar no limite do Tilt. O Pan sustenta a resposta.
         if (!outer) pan = side * 0.45 * Math.sin(angle - Math.PI / 2);
     }
+    var formation = resonanceFormation(kind, time / preset.wave, index, pan, tilt);
+    if (formation) {
+        pan = formation[0];
+        tilt = formation[1];
+    }
     var amplitude = exact * (0.68 + 0.32 * phrase);
     var aim = resonanceAim(anchor, pan * preset.pan * amplitude, tilt * preset.tilt * amplitude);
-    var dimmer = 255, secondLook = false;
+    var dimmer = 255, secondLook = false, pairedLook = 0;
     if (preset.alternate !== undefined) {
         var alternate = position(preset.alternate, index);
         if (alternate) {
@@ -196,6 +255,10 @@ function resonanceRenderMove(row, state, time, index, position) {
             var returning = Math.floor(travelPhase) % 2 !== 0;
             // A roda e o prisma só trocam dentro da janela de feixe fechado.
             secondLook = fraction < 0.54 ? returning : !returning;
+            // Cada par conta suas próprias chegadas. Só troca de óptica a
+            // 54% da viagem, inclusive na volta e na pausa interna da Supernova.
+            var visit = Math.floor(travelPhase + 0.46);
+            if (secondLook && visit > 0) pairedLook = Math.floor(visit / 2) % 3;
             var start = returning ? alternate : aim;
             var end = returning ? aim : alternate;
             var travel = lightTravel((fraction - 0.40) / 0.29);
@@ -222,7 +285,13 @@ function resonanceRenderMove(row, state, time, index, position) {
             gobo = 48;
         }
     }
-    resonanceOptics(row, 6, [0, color, gobo, prism ? 128 : 0, prism ? 127 : 0, gobo ? 0 : 64, 0]);
+    var prismValue = prism ? 128 : 0;
+    if (pairedLook) {
+        var patterned = outer === (pairedLook === 1);
+        gobo = patterned ? 48 : 0;
+        prismValue = patterned ? 128 : 64;
+    }
+    resonanceOptics(row, 6, [0, color, gobo, prismValue, prismValue ? 127 : 0, gobo ? 0 : 64, 0]);
 }
 
 // Cada entrada descreve a duração do motivo e a fase do primeiro acento.
