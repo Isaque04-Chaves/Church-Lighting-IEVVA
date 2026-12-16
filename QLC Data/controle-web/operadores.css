@@ -612,6 +612,7 @@ body {font-optical-sizing:auto;font-weight:400;}
  min-height: calc(100dvh / var(--operator-ui-scale));
 }
 
+.marking-stage { grid-column: 1 / -1; margin: .3rem 0; text-align: center; }
 
 /* Acesso técnico discreto. A aba avançada só aparece após liberar o perfil. */
 .profile-access { flex: 0 0 auto; min-height: 44px; min-width: 44px; padding: 8px 12px; border: 1px solid #4e6d8d; border-radius: 8px; background: transparent; color: #b0c4e0; font: inherit; cursor: pointer; }

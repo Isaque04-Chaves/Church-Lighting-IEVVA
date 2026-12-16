@@ -910,3 +910,8 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 ## Prévia das paletas na interface web
 
 O seletor de Ressonância mostra cinco tons dos PARs por opção, calculados pelo gerador do catálogo. Original acompanha a composição nativa. Abrir e fechar a lista não envia seleção. O indicador acompanha o monitor 2719 da mesa. Reinstalar os arquivos web e recarregar operadores.html. Testado em cópia isolada do QLC+ com dois clientes Chromium, seis dimensões, nove opções, Tap ativo e reconexão. Capturas atualizadas na wiki.
+
+## Restauração da Marcação A/B
+
+- A Marcação volta a Movimentos e o editor volta a Movimento Avançado, tanto no QLC+ quanto na web. Recuperados os 16 valores A/B e os quatro tempos de fd0d68f, com chegada de 1 s, percurso de 7 s, sinal de 0,1 s e espera após o sinal de 0 s. As cenas de formatura continuam fora.
+- O banco A usa o bloco interno 268–279 para evitar conflito com o banco de Ressonância. O início interrompe coreografias, e o motor respeita o corte intencional do sinal mesmo com filtragem de zeros. Validação física pendente.

@@ -8,7 +8,7 @@ A marca ✓ indica a escolha confirmada pela mesa. Toque em uma opção para apl
 
 ## Tap BPM em Ressonância · 12/12/2026
 
-[Atualize o projeto e o painel web juntos](CONFIGURACAO.md). Depois de executar o instalador, recarregue `/operadores.html`. A versão de cache desta revisão é `paletas-visuais-1`.
+[Atualize o projeto e o painel web juntos](CONFIGURACAO.md). Depois de executar o instalador, recarregue `/operadores.html`. A versão de cache desta revisão é `marcacao-ab-1`.
 
 Na aba **Ressonância**, toque em **TAP BPM** quatro vezes no ritmo da banda. A marcação é compartilhada com a mesa e os demais navegadores. Para sair do Tap, escolha uma das cinco velocidades. Consulte o [guia de andamento das dez ressonâncias](../ressonancia/README.md#tap-bpm).
 

@@ -28,6 +28,7 @@ for fn,updates in settings['updates'].items():
   g=int(g);value=int(value)
   lines.append('Engine.setFixture(44,%d,%d+64*(Math.floor(Engine.getChannelValue(2,%d)/64)%%2===0?1:0));'%(g,value,224+g))
  if fn=='377':lines.insert(0,'Engine.stopFunction(890);')
+ if fn=='377':lines.append('Engine.startFunction(889);')
  if fn=='377' or int(fn) in move_power:
   lines.extend(f'if(Engine.isFunctionRunning({i}))Engine.stopFunction({i});' for i in range(1040,1044))
  body = before
