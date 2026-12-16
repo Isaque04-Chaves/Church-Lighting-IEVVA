@@ -4,7 +4,7 @@
 
 [Apresentação dos resultados e roteiro presencial (PDF)](resultados.pdf)
 
-Ajustamos a média do dimmer frontal em Supernova, Voltage, Prisma e Vortex, conservando o contraste da etapa 06. As oito paletas agora comprimem gradualmente a parte alta do branco dos PARs acima de 185 DMX. Antes, valores de entrada de 220 a 255 produziam a mesma proporção de branco. Original continua usando o RGBW da composição sem conversão.
+Ajustamos a média do dimmer frontal em Supernova, Voltage, Prisma e Vortex, conservando o contraste da etapa 06. As oito paletas distribuem tons diferentes ao longo da fileira. A onda de cor acompanha a velocidade da luz e para em Estático. O branco dedicado entra nas cristas de cada ressonância. Nas mais suaves, o destaque é gradual e tem pico menor. Os painéis de Eden, Nebula e Glory sustentam a cor da paleta. Para manter o fundo branco dessas três composições, escolha **Original**. O PDF registra a etapa anterior a esse ajuste.
 
 Para reproduzir a comparação, execute `node verificacao/comparar-artistica.cjs` em `QLC Data` com o histórico Git disponível. A saída traz os motores de 26a3f7a e da versão de trabalho com as mesmas memórias atuais, em Normal, sem Tap, usando as cores nativas. São 3.000 quadros por estado em passos de 40 ms, em regime contínuo. Os gráficos mostram comandos DMX. A avaliação de brilho, sincronismo físico e conforto depende do ensaio no local.
 
@@ -12,7 +12,7 @@ Para conferir posições manuais isoladamente, abra a cópia de ensaio do zero. 
 
 ## Como trocar as cores
 
-Na mesa, use a faixa de botões entre os estados e as velocidades. O número no indicador **Paleta** identifica a opção escolhida. Na web, use a lista **Paleta** perto de **Parar**. A escolha vale para todos os operadores conectados. Atualize o projeto e [instale o painel web da mesma versão](../controle-web/CONFIGURACAO.md).
+Na mesa, use a faixa de botões entre os estados e as velocidades. O número no indicador **Paleta** identifica a opção escolhida. Na web, abra **Paleta** perto de **Parar** para comparar cinco tons de cada opção. A luz só muda ao escolher uma paleta. A escolha vale para todos os operadores conectados. Atualize o projeto e [instale o painel web da mesma versão](../controle-web/CONFIGURACAO.md).
 
 1. Escolha uma ressonância. A mesa inicia com **0 Original**, que conserva as cores próprias de cada estado.
 2. Experimente outra paleta durante a música. A cor muda em 1,4 s. O andamento, a posição, o movimento e o ajuste de intensidade continuam. A troca pode ser interrompida por outra seleção. Os MOVEs reduzem o feixe se precisarem mudar a roda.

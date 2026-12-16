@@ -900,3 +900,13 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 - Em software, validar-formacoes.cjs conferiu 480 mil amostras individuais, 90 trocas e 90 interrupções. Passaram as simulações de curvas, Tap, paletas, camadas, musicalidade, espelho, aleatório e ressonâncias. Prévia HTML verificada em Chromium com largura de 390 px. Guarda da calibração, fonte embarcada e auditoria do pacote aprovadas.
 - QLC+ 5.2.2 isolado com Art-Net local confirmou os cinco quadros finais de cada um dos dez focos após 2,2 s e 3.597 quadros de Supernova sem apagamento simultâneo ou troca óptica com feixe aberto. Passaram os controles, interrupções e a volta para Louvor. As duas primeiras leituras pontuais de Pan no Loopback divergiram após 1,4 s em focos diferentes (8 e 4). A repetição instrumentada passou nos dez focos na primeira amostra de cada um, sem precisar de novas leituras. A causa da divergência intermitente não foi confirmada.
 - Antes de operar com público, conferir com brilho reduzido a direção dos fachos, a estabilização das rodas e o recorte dos gobos no templo. Ensaio físico pendente.
+
+## Paletas com maior separação de tons
+
+- Oito paletas recoloridas no motor 960 e no simulador. Original mantém o quadro nativo. Onda cromática no relógio da luz, branco dos PARs restrito às cristas por estado, painéis coloridos entre acentos e fundo colorido contínuo em Eden, Nebula e Glory. Sem alteração de COBs, MOVEs, focos, Culto ou patch.
+- Comparação de comandos CH5 nos 16 PARs, oito paletas e dez estados em 160 amostras por combinação, com passo de 0,67 no relógio interno e sem Tap. Média arredondada de 100 para 19 DMX, com pico de 230 em Supernova. Medição digital, sem equivalência fotométrica.
+- Passaram simulações de paletas, Tap, curvas, formações, camadas e estados, 90 seleções no simulador móvel e catálogo em três larguras. QLC+ 5.2.2 em Art-Net local com 918 quadros em Supernova estática e retorno exato a Original. Guarda, motor e pacote conferidos. Pendente conferir saturação e impacto do branco no templo.
+
+## Prévia das paletas na interface web
+
+O seletor de Ressonância mostra cinco tons dos PARs por opção, calculados pelo gerador do catálogo. Original acompanha a composição nativa. Abrir e fechar a lista não envia seleção. O indicador acompanha o monitor 2719 da mesa. Reinstalar os arquivos web e recarregar operadores.html. Testado em cópia isolada do QLC+ com dois clientes Chromium, seis dimensões, nove opções, Tap ativo e reconexão. Capturas atualizadas na wiki.

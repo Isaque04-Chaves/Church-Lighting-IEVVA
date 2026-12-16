@@ -55,7 +55,7 @@ for(let mode=0;mode<10;mode++) {
     select(clock,a,0);
     let last;
     for(let i=0;i<50;i++) {
-      const f=c.paletteApply(clock,c.resonanceCopy(frames[i]),i*40);
+      const f=c.paletteApply(clock,c.resonanceCopy(frames[i]),i*40,i*.04*c.resonanceTempo,mode);
       check(f,frames[i],last);
       if (!a) assert.deepEqual(f,frames[i]);
       last=f;
@@ -69,7 +69,7 @@ for(let mode=0;mode<10;mode++) {
       let prior=last;
       for(let i=0;i<50;i++) {
         const raw=frames[i];
-        const f=c.paletteApply(state,c.resonanceCopy(raw),2000+i*40);
+        const f=c.paletteApply(state,c.resonanceCopy(raw),2000+i*40,i*.04*c.resonanceTempo,mode);
         check(f,raw,prior);
         if(i===0) for(let j=0;j<24;j++) assert.equal(String(f[j].slice(1,5)),String(last[j].slice(1,5)));
         prior=f;
@@ -84,7 +84,7 @@ for(let mode=0;mode<10;mode++) {
   for(let i=0;i<50;i++){
     if(i%4===0)select(interrupted,(i/4)%9,i*40);
     const prev=interrupted.last;
-    const f=c.paletteApply(interrupted,c.resonanceCopy(frames[i]),i*40);
+    const f=c.paletteApply(interrupted,c.resonanceCopy(frames[i]),i*40,i*.04*c.resonanceTempo,mode);
     check(f,frames[i],prev);
     if(prev && i%4===0)for(let j=0;j<24;j++)assert.deepEqual(f[j].slice(1,5),prev[j].slice(1,5));
   }
@@ -99,7 +99,7 @@ for (const rate of [0,0.4,0.7,1,1.3]) {
       for(let tick=0;tick<12;tick++){
         const t=tick*0.04*c.resonanceTempo;
         const raw=c.resonanceRender(mode,t*rate,c.resonanceBlankFrame(),c.resonancePosition,t*Math.min(rate,1));
-        const output=c.paletteApply(clock,c.resonanceCopy(raw),tick*40);
+        const output=c.paletteApply(clock,c.resonanceCopy(raw),tick*40,t*rate,mode);
         check(output,raw,last);
         const half=c.resonanceApplyMaster(output,0.5);
         for(let i=0;i<28;i++){
@@ -114,11 +114,20 @@ for (const rate of [0,0.4,0.7,1,1.3]) {
 }
 console.log('PASS',speeds,'combinações de estado, paleta e velocidade com master a 50%');
 console.log('PASS',combinations,'combinações,',pairs,'trocas, 120 interrupções');
-// O branco alto da Glory deve continuar respirando também nas oito paletas.
-for (const p of c.resonancePalettes) {
-  const levels = Array.from({length:256},(_,w)=>c.paletteTone(p,0,[153,30,20,15,w])[3]);
-  assert.equal(levels[255],p.par[4][3]);
-  assert(levels.every((v,i)=>!i || v>=levels[i-1]));
-  assert(levels[230]>levels[220],p.nome);
+// Branco em repouso, crista e diversidade de tons sobre uma mesma base.
+for(const p of c.resonancePalettes) {
+  for(const [mode,[floor,peak,gain]] of c.paletteAccents.entries()){
+    const levels=Array.from({length:256},(_,w)=>c.paletteTone(p,0,[153,30,20,15,w],0,mode)[3]);
+    assert.equal(levels[floor],0);
+    assert.equal(levels[peak],Math.round(p.par[4][3]*gain));
+    assert(levels.every((v,i)=>!i || v>=levels[i-1]));
+    if(mode===9)assert(levels[230]>levels[220]);
+    const tones=Array.from({length:16},(_,i)=>c.paletteTone(p,i,[140,140,20,140,0],0,mode));
+    assert(new Set(tones.map(String)).size>=6,p.nome);
+    assert(tones.every(r=>r[3]===0));
+    const panel=c.paletteTone(p,20,[29,255,255,255,100],0,mode);
+    assert.equal(panel[3],0);
+    assert(Math.min(...panel.slice(0,3))<150);
+  }
 }
-console.log('PASS faixa alta do branco nas oito paletas');
+console.log('PASS tons distribuídos, branco restrito às cristas e painéis coloridos em repouso');

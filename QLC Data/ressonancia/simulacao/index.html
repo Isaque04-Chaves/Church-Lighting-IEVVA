@@ -13,7 +13,7 @@
 <div id="photo" hidden><h1>Interface de operação</h1><p id="source"></p><nav><button>Celular</button><button>Tablet</button><button>Desktop QLC+</button></nav><img alt="Painel de ressonâncias"></div>
 <footer>Simulação independente · Sem saída DMX. Palco, óptica e cores aproximados. As capturas mostram o painel real.<br>Há pulsações de luz. Use +0,5 s para avançar sem reprodução contínua.</footer></main>
 <script>
-var resonancePalettes = [{"id": "majestade", "nome": "Majestade", "uso": "Celebra\u00e7\u00e3o \u00b7 violeta e ouro", "par": [[100, 6, 226, 0], [184, 14, 152, 0], [28, 4, 100, 0], [255, 138, 12, 7], [0, 0, 0, 206], [207, 50, 96, 5]], "painel": [[83, 3, 174, 0], [147, 8, 115, 0], [20, 2, 70, 0], [210, 104, 6, 0], [255, 255, 255, 160], [158, 32, 68, 0]], "cobFrio": [92, 86, 108, 64, 94, 80], "roda": ["white", "blue", "blue", "amber", "white", "white"]}, {"id": "presenca", "nome": "Presen\u00e7a", "uso": "Adora\u00e7\u00e3o \u00b7 azul profundo e lavanda", "par": [[15, 32, 198, 0], [121, 66, 218, 20], [4, 8, 69, 0], [154, 139, 242, 46], [0, 0, 0, 178], [57, 41, 202, 12]], "painel": [[8, 20, 150, 0], [91, 46, 169, 0], [2, 5, 48, 0], [126, 105, 195, 0], [255, 255, 255, 129], [42, 25, 162, 0]], "cobFrio": [118, 105, 116, 104, 106, 112], "roda": ["blue", "white", "blue", "white", "white", "white"]}, {"id": "gloria", "nome": "Gl\u00f3ria", "uso": "Eleva\u00e7\u00e3o \u00b7 champagne e \u00e2mbar", "par": [[233, 152, 57, 60], [255, 104, 12, 7], [108, 34, 4, 0], [255, 197, 98, 94], [38, 17, 2, 225], [234, 128, 36, 36]], "painel": [[186, 115, 40, 0], [202, 76, 7, 0], [78, 21, 1, 0], [221, 164, 73, 0], [255, 255, 255, 174], [184, 91, 24, 0]], "cobFrio": [60, 48, 62, 70, 80, 54], "roda": ["white", "amber", "amber", "white", "white", "amber"]}, {"id": "avivamento", "nome": "Avivamento", "uso": "\u00c1pice musical \u00b7 rubi, fogo e magenta", "par": [[248, 8, 16, 0], [233, 5, 101, 0], [106, 0, 31, 0], [255, 107, 4, 0], [0, 0, 0, 230], [236, 28, 49, 0]], "painel": [[204, 3, 9, 0], [184, 2, 72, 0], [79, 0, 20, 0], [228, 85, 2, 0], [255, 255, 255, 180], [194, 17, 32, 0]], "cobFrio": [82, 88, 86, 58, 94, 74], "roda": ["red", "white", "red", "amber", "white", "red"]}, {"id": "eternidade", "nome": "Eternidade", "uso": "Imers\u00e3o \u00b7 azul el\u00e9trico e ciano", "par": [[0, 81, 247, 0], [0, 204, 226, 4], [0, 14, 106, 0], [92, 226, 255, 34], [0, 12, 35, 198], [0, 141, 239, 3]], "painel": [[0, 56, 192, 0], [0, 155, 178, 0], [0, 8, 73, 0], [61, 184, 216, 0], [255, 255, 255, 154], [0, 102, 183, 0]], "cobFrio": [131, 123, 126, 132, 138, 128], "roda": ["blue", "white", "blue", "white", "white", "blue"]}, {"id": "graca", "nome": "Gra\u00e7a", "uso": "Ora\u00e7\u00e3o \u00b7 rosa suave e lil\u00e1s", "par": [[199, 63, 122, 28], [128, 77, 193, 35], [75, 16, 84, 5], [236, 125, 147, 64], [24, 5, 13, 186], [163, 64, 159, 30]], "painel": [[159, 45, 94, 0], [94, 54, 142, 0], [54, 10, 60, 0], [195, 97, 113, 0], [255, 255, 255, 125], [124, 46, 119, 0]], "cobFrio": [86, 98, 95, 80, 92, 90], "roda": ["white", "white", "blue", "white", "white", "white"]}, {"id": "esperanca", "nome": "Esperan\u00e7a", "uso": "Renova\u00e7\u00e3o \u00b7 jade e turquesa", "par": [[4, 183, 97, 5], [0, 171, 194, 0], [0, 64, 54, 0], [147, 227, 105, 29], [0, 16, 8, 191], [0, 191, 151, 7]], "painel": [[1, 135, 68, 0], [0, 131, 152, 0], [0, 45, 39, 0], [105, 181, 75, 0], [255, 255, 255, 142], [0, 147, 115, 0]], "cobFrio": [97, 114, 107, 81, 102, 103], "roda": ["white", "blue", "white", "amber", "white", "white"]}, {"id": "santidade", "nome": "Santidade", "uso": "Contempla\u00e7\u00e3o \u00b7 p\u00e9rola e azul suave", "par": [[15, 19, 31, 161], [57, 92, 143, 103], [17, 34, 62, 38], [99, 69, 31, 153], [0, 0, 0, 220], [38, 53, 74, 129]], "painel": [[255, 255, 255, 86], [76, 108, 153, 0], [27, 45, 71, 0], [164, 137, 105, 0], [255, 255, 255, 150], [100, 124, 147, 0]], "cobFrio": [101, 118, 113, 76, 99, 108], "roda": ["white", "white", "white", "white", "white", "white"]}];
+var resonancePalettes = [{"id": "majestade", "nome": "Majestade", "uso": "Celebra\u00e7\u00e3o \u00b7 violeta e ouro", "par": [[82, 3, 235, 0], [223, 5, 139, 0], [32, 0, 105, 0], [255, 138, 7, 0], [0, 0, 0, 206], [162, 4, 220, 0]], "painel": [[65, 2, 186, 0], [176, 4, 110, 0], [25, 0, 83, 0], [201, 109, 6, 0], [255, 255, 255, 160], [128, 3, 174, 0]], "cobFrio": [92, 86, 108, 64, 94, 80], "roda": ["white", "blue", "blue", "amber", "white", "white"]}, {"id": "presenca", "nome": "Presen\u00e7a", "uso": "Adora\u00e7\u00e3o \u00b7 azul profundo e lavanda", "par": [[3, 28, 225, 0], [149, 33, 236, 0], [3, 6, 86, 0], [119, 142, 255, 0], [0, 0, 0, 178], [57, 19, 232, 0]], "painel": [[2, 22, 178, 0], [118, 26, 186, 0], [2, 5, 68, 0], [94, 112, 201, 0], [255, 255, 255, 129], [45, 15, 183, 0]], "cobFrio": [118, 105, 116, 104, 106, 112], "roda": ["blue", "white", "blue", "white", "white", "white"]}, {"id": "gloria", "nome": "Gl\u00f3ria", "uso": "Eleva\u00e7\u00e3o \u00b7 champagne e \u00e2mbar", "par": [[243, 152, 36, 0], [255, 66, 2, 0], [114, 24, 1, 0], [255, 199, 86, 0], [38, 17, 2, 225], [251, 105, 7, 0]], "painel": [[192, 120, 28, 0], [201, 52, 2, 0], [90, 19, 1, 0], [201, 157, 68, 0], [255, 255, 255, 174], [198, 83, 6, 0]], "cobFrio": [60, 48, 62, 70, 80, 54], "roda": ["white", "amber", "amber", "white", "white", "amber"]}, {"id": "avivamento", "nome": "Avivamento", "uso": "\u00c1pice musical \u00b7 rubi, fogo e magenta", "par": [[255, 2, 21, 0], [226, 1, 150, 0], [131, 0, 32, 0], [255, 108, 0, 0], [0, 0, 0, 230], [255, 13, 66, 0]], "painel": [[201, 2, 17, 0], [179, 1, 118, 0], [103, 0, 25, 0], [201, 85, 0, 0], [255, 255, 255, 180], [201, 10, 52, 0]], "cobFrio": [82, 88, 86, 58, 94, 74], "roda": ["red", "white", "red", "amber", "white", "red"]}, {"id": "eternidade", "nome": "Eternidade", "uso": "Imers\u00e3o \u00b7 azul el\u00e9trico e ciano", "par": [[0, 45, 255, 0], [0, 222, 203, 0], [0, 9, 118, 0], [59, 198, 255, 0], [0, 12, 35, 198], [0, 131, 251, 0]], "painel": [[0, 36, 201, 0], [0, 175, 160, 0], [0, 7, 93, 0], [47, 156, 201, 0], [255, 255, 255, 154], [0, 103, 198, 0]], "cobFrio": [131, 123, 126, 132, 138, 128], "roda": ["blue", "white", "blue", "white", "white", "blue"]}, {"id": "graca", "nome": "Gra\u00e7a", "uso": "Ora\u00e7\u00e3o \u00b7 rosa suave e lil\u00e1s", "par": [[229, 28, 112, 0], [117, 41, 228, 0], [78, 6, 100, 0], [250, 108, 107, 0], [24, 5, 13, 186], [188, 35, 191, 0]], "painel": [[181, 22, 88, 0], [92, 32, 180, 0], [62, 5, 79, 0], [198, 85, 85, 0], [255, 255, 255, 125], [149, 28, 151, 0]], "cobFrio": [86, 98, 95, 80, 92, 90], "roda": ["white", "white", "blue", "white", "white", "white"]}, {"id": "esperanca", "nome": "Esperan\u00e7a", "uso": "Renova\u00e7\u00e3o \u00b7 jade e turquesa", "par": [[0, 202, 65, 0], [0, 160, 218, 0], [0, 63, 49, 0], [151, 238, 39, 0], [0, 16, 8, 191], [0, 200, 146, 0]], "painel": [[0, 160, 51, 0], [0, 126, 172, 0], [0, 50, 39, 0], [119, 188, 31, 0], [255, 255, 255, 142], [0, 158, 115, 0]], "cobFrio": [97, 114, 107, 81, 102, 103], "roda": ["white", "blue", "white", "amber", "white", "white"]}, {"id": "santidade", "nome": "Santidade", "uso": "Contempla\u00e7\u00e3o \u00b7 p\u00e9rola e azul suave", "par": [[94, 130, 205, 0], [37, 76, 182, 0], [14, 29, 87, 0], [234, 157, 56, 0], [0, 0, 0, 220], [63, 98, 195, 0]], "painel": [[74, 103, 162, 0], [29, 60, 144, 0], [11, 23, 69, 0], [185, 124, 44, 0], [255, 255, 255, 150], [50, 77, 154, 0]], "cobFrio": [101, 118, 113, 76, 99, 108], "roda": ["white", "white", "white", "white", "white", "white"]}];
 var resonanceFixtures = [[0, 0, 10], [1, 10, 10], [2, 20, 10], [3, 30, 10], [4, 40, 10], [5, 50, 10], [6, 60, 10], [7, 70, 10], [8, 80, 10], [9, 90, 10], [24, 100, 10], [25, 110, 10], [26, 120, 10], [27, 130, 10], [28, 140, 10], [29, 150, 10], [12, 344, 8], [13, 352, 8], [14, 360, 8], [15, 368, 8], [16, 282, 10], [17, 297, 10], [18, 312, 10], [19, 327, 10], [10, 200, 13], [11, 220, 13], [22, 240, 13], [23, 260, 13]];
 var resonancePanSnapshots = [[[39, 45696], [68, 39821], [100, 33280], [100, 33280]], [[100, 33280], [100, 33280], [100, 33280], [100, 33280]], [[100, 33280], [100, 33280], [100, 33280], [100, 33280]], [[55, 42432], [81, 37210], [100, 33280], [100, 33280]], [[71, 39168], [52, 43085], [100, 33280], [100, 33280]], [[100, 33280], [100, 33280], [52, 43085], [74, 38515]], [[100, 33280], [97, 33946], [100, 33280], [97, 33946]], [[100, 33280], [100, 33280], [100, 33280], [100, 33280]]];
 var resonanceTiltSnapshots = [[[47, 17626], [61, 21542], [61, 21542], [47, 17626]], [[31, 13056], [31, 13056], [31, 13056], [31, 13056]], [[96, 31334], [96, 31334], [96, 31334], [96, 31334]], [[43, 16320], [54, 19584], [54, 19584], [43, 16320]], [[22, 10445], [22, 10445], [22, 10445], [22, 10445]], [[19, 9792], [22, 10445], [22, 10445], [22, 10445]], [[12, 7834], [12, 7834], [12, 7834], [12, 7834]], [[70, 24154], [70, 24154], [70, 24154], [70, 24154]]];
@@ -589,34 +589,42 @@ function paletteMix(a, b, t) {
     for (var c=0; c<a.length; c++) result.push(resonanceMix(a[c], b[c], t));
     return result;
 }
-// Reaproveita o contraste, a fase cromática e os acentos da coreografia.
-function paletteTone(p, index, row) {
+// Piso e crista de CH5 na coreografia original, ganho do pico e
+// início do destaque de cor no dimmer. Mesma ordem de resonanceStates.
+var paletteAccents = [
+    [65,215,1,185], [54,200,1,180], [62,172,1,171],
+    [78,170,.90,183], [60,166,.86,178], [125,218,.74,178],
+    [142,200,.64,175], [136,187,.50,162], [148,187,.40,168],
+    [185,230,.48,156]
+];
+function paletteTone(p, index, row, time, state) {
     var panel = index >= 20;
     var recipe = panel ? p.painel : p.par;
+    var profile = paletteAccents[state] || paletteAccents[0];
     var rgb = row.slice(1,4);
-    var peak = Math.max.apply(null, rgb);
-    var phase = resonanceSmooth(0.5 + (rgb[2] - rgb[0]) / 420);
-    var tone = phase < 0.5 ? paletteMix(recipe[0], recipe[5], phase*2) :
-        paletteMix(recipe[5], recipe[1], phase*2-1);
-    var depth = resonanceSmooth((peak - 40) / 155);
-    tone = paletteMix(recipe[2], tone, depth);
-    var accent = resonanceSmooth((row[0] - (panel ? 32 : 155)) / (panel ? 90 : 100));
-    tone = paletteMix(tone, recipe[3], accent);
+    // A onda cromática usa o relógio da luz e para junto com Estático.
+    var x = panel ? (index-20)/3 : index/15;
+    var lane = state === 0 || state === 3 ? Math.abs(2*x-1) : x;
+    var wave = resonanceBreath((time || 0)/83 + lane*.72);
+    var phase = resonanceSmooth(.5 + (rgb[2]-rgb[0])/780 + (wave-.5)*.94);
+    var tone = phase < .5 ? paletteMix(recipe[0],recipe[5],phase*2) :
+        paletteMix(recipe[5],recipe[1],phase*2-1);
+    var depth = resonanceSmooth((Math.max.apply(null,rgb)-35)/135);
+    tone = paletteMix(recipe[2],tone,.46+.54*depth);
     if (panel) {
-        // Ao entrar no branco físico primeiro completa o RGB do painel inteiro.
-        var white = [row[0],255,255,255,recipe[4][3]];
+        // Os três últimos estados usam painéis de fundo em luz contínua.
+        var crest = state >= 7 ? 0 : lightClamp((row[0]-(state<3?29:25))/(state<3?112:64));
+        tone = paletteMix(tone,recipe[3],resonanceSmooth((crest-.25)/.45));
         var mixed = row.slice();
-        var amount = row[4] ? 0.72 + 0.28*Math.min(1,row[4]/184) :
-            resonanceSmooth((Math.min.apply(null, rgb)-110)/145)*0.72;
-        resonanceMorphStrobeWhite(mixed, [row[0]].concat(tone), white, amount);
+        resonanceMorphStrobeWhite(mixed,[row[0]].concat(tone),[row[0]].concat(recipe[4]),
+            resonanceSmooth((crest-.62)/.38));
         return mixed.slice(1,5);
     }
-    // Preserva a resposta até 185 e comprime suavemente a faixa alta.
-    // A derivada vai de 1 a 0 entre 185 e 255, sem patamar em 220.
-    var excess = Math.max(0, row[4]-185);
-    var lift = (row[4] - excess*excess/140)/220;
-    var color = paletteMix(tone, recipe[4], lift*0.55);
-    color[3] = resonanceMix(tone[3], recipe[4][3], lift);
+    var accent = resonanceSmooth((row[0]-profile[3])/38);
+    tone = paletteMix(tone,recipe[3],accent);
+    var lift = profile[2]*resonanceSmooth((row[4]-profile[0])/(profile[1]-profile[0]));
+    var color = paletteMix(tone,recipe[4],lift*.28);
+    color[3] = Math.round(recipe[4][3]*lift);
     return color;
 }
 // A roda só muda com o feixe fechado. Uma nova seleção reaproveita a rampa corrente.
@@ -635,7 +643,7 @@ function paletteWheel(clock, index, row, wanted, now) {
     row[7] = wheel.color;
     row[5] = Math.round(row[5]*lightBeam(wheel.gain));
 }
-function paletteApply(clock, frame, now) {
+function paletteApply(clock, frame, now, time, state) {
     var p = resonancePalettes[clock.id-1];
     var t = clock.from ? lightColor((now-clock.start)/1400) : 1;
     if (t === 1) clock.from = null;
@@ -653,7 +661,7 @@ function paletteApply(clock, frame, now) {
                 var cold = resonanceMix(p.cobFrio[0],p.cobFrio[1],row[3]/200);
                 cold = resonanceMix(cold,p.cobFrio[3],resonanceSmooth((row[0]-95)/95));
                 resonanceOptics(row,1,[200-cold,200-cold,cold,cold]);
-            } else resonanceOptics(row,1,paletteTone(p,i,row));
+            } else resonanceOptics(row,1,paletteTone(p,i,row,time,state));
         }
         if (!clock.from) continue;
         var source = clock.from[i];
@@ -844,7 +852,7 @@ function render(dt,paint=true){
  let speed=+$('rate').value;
  t+=dt*.001*speed*resonanceTempo;mt+=dt*.001*Math.min(1,speed)*resonanceTempo;spin+=dt*speed;
  frame=resonanceRender(mode,t,resonanceBlankFrame(),resonancePosition,mt);
- paletteApply(palette,frame,elapsed);
+ paletteApply(palette,frame,elapsed,t,mode);
  if(fade){
   let f=Math.min(1,(elapsed-fade.start)/fade.len);
   frame=resonanceMorph(fade.from,frame,f,fade.continuous,!fade.continuous);

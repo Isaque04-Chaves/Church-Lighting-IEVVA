@@ -1,6 +1,14 @@
+## Prévia de paletas
+
+Em **Ressonância**, toque em **Paleta** para comparar as oito opções. Cada faixa mostra cinco cores aproximadas dos PARs, da profundidade ao destaque. O branco dos acentos varia durante a execução. **Original** usa as cores próprias do estado.
+
+A marca ✓ indica a escolha confirmada pela mesa. Toque em uma opção para aplicá-la a todos os operadores. Para fechar sem trocar, toque em **Paleta** novamente ou pressione Esc.
+
+[Ver no celular](../wiki/imagens/paletas/celular.png) · [Ver no computador](../wiki/imagens/paletas/web.png)
+
 ## Tap BPM em Ressonância · 12/12/2026
 
-[Atualize o projeto e o painel web juntos](CONFIGURACAO.md). Depois de executar o instalador, recarregue `/operadores.html`. A versão de cache desta revisão é `20261213-paletas`.
+[Atualize o projeto e o painel web juntos](CONFIGURACAO.md). Depois de executar o instalador, recarregue `/operadores.html`. A versão de cache desta revisão é `paletas-visuais-1`.
 
 Na aba **Ressonância**, toque em **TAP BPM** quatro vezes no ritmo da banda. A marcação é compartilhada com a mesa e os demais navegadores. Para sair do Tap, escolha uma das cinco velocidades. Consulte o [guia de andamento das dez ressonâncias](../ressonancia/README.md#tap-bpm).
 

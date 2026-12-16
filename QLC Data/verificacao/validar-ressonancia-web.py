@@ -26,8 +26,11 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=args.chromium, args=['--no-sandbox'])
     pages = []
     tap_messages = []
+    selections = []
 
     def track_tap(message):
+        if re.fullmatch(r'QLC\+API\|setFunctionStatus\|(?:98[3-9]|99[01])\|1', message):
+            selections.append(message)
         if message == 'QLC+API|setFunctionStatus|981|1':
             tap_messages.append(message)
 
@@ -39,7 +42,19 @@ with sync_playwright() as playwright:
         page.wait_for_function('operatorCompatible && !vcRoot.inert')
         page.locator('.page-tab', has_text='RESSONÂNCIA').click()
         cards = page.locator('.resonance-card')
-        assert page.locator('.resonance-palette option').count() == 9
+        page.locator('.palette-label').tap()
+        options = page.locator('.palette-option')
+        assert options.count() == 9
+        assert page.locator('.palette-strip i').count() == 40
+        assert options.evaluate_all('items => items.every(e => e.offsetHeight>=44 && e.scrollWidth<=e.clientWidth+1)'), width
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        assert page.locator('.palette-option[aria-pressed=true]').count()==1
+        if args.capturas and width in (390, 1280):
+            args.capturas.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=args.capturas / f'paletas-{width}.png', full_page=True)
+        page.keyboard.press('Escape')
+        assert page.locator('#paletteOptions').is_hidden()
+        assert not selections
         assert cards.locator('strong').all_text_contents() == names
         speeds = page.locator('.resonance-speeds .vc-button')
         assert speeds.locator('strong').all_text_contents() == ['0%', '40%', '70%', '100%', '130%']
@@ -165,9 +180,10 @@ with sync_playwright() as playwright:
         phone.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Supernova · Ativo'")
         check_tap(120)
         for i in [1,2,3,4,5,6,7,8,0,1]:
-            pages[i%2].locator('.resonance-palette').select_option(str(i))
+            pages[i%2].locator('.palette-label').click()
+            pages[i%2].locator('.palette-option').nth(i).click()
             for client in pages:
-                client.wait_for_function("n => resonanceStatus.palette === n && document.querySelector('.resonance-palette').value === String(n)",arg=i,timeout=3500)
+                client.wait_for_function("n => resonanceStatus.palette === n && document.querySelectorAll('.palette-option')[n].getAttribute('aria-pressed') === 'true'",arg=i,timeout=3500)
                 assert client.inner_text('.resonance-status span') == 'Supernova · Ativo'
         check_tap(120)
         print('PASS nove paletas nos dois clientes com Tap ativo')
@@ -184,8 +200,9 @@ with sync_playwright() as playwright:
         phone.locator('.page-tab', has_text='RESSONÂNCIA').click()
         check_tap(150)
         for client in pages:
-            assert client.locator('.resonance-palette').input_value() == '1'
-        phone.locator('.resonance-palette').select_option('0')
+            assert client.locator('.palette-option').nth(1).get_attribute('aria-pressed') == 'true'
+        phone.locator('.palette-label').click()
+        phone.locator('.palette-option').first.click()
         phone.get_by_role('button', name='PARAR', exact=True).click()
         desktop.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Inativo'")
         check_tap(150)

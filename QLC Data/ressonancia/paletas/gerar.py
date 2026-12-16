@@ -39,6 +39,15 @@ def preview(rgbw):
 def build():
     data = json.loads((BASE / 'biblioteca.json').read_text(encoding='utf-8'))
     validate(data)
+    # A mesa web recebe as mesmas cores do catálogo sem carregar arquivos extras.
+    panel = BASE.parents[1] / 'controle-web/operadores.js'
+    samples = [[p['uso'].split(' · ')[-1], *[preview(p['par'][i]) for i in (2,0,5,1,3)]]
+               for p in data['paletas']]
+    line = 'const paletteSamples = ' + json.dumps(samples, ensure_ascii=False) + ';'
+    script, count = re.subn(r'^const paletteSamples = .*?;$', lambda _: line,
+                            panel.read_text(encoding='utf-8'), flags=re.M)
+    assert count == 1
+    panel.write_text(script, encoding='utf-8')
     cards = []
     with (BASE / 'receitas.csv').open('w', newline='', encoding='utf-8-sig') as out:
         writer = csv.writer(out, delimiter=';', lineterminator='\n')

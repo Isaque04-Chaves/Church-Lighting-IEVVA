@@ -18,34 +18,42 @@ function paletteMix(a, b, t) {
     for (var c=0; c<a.length; c++) result.push(resonanceMix(a[c], b[c], t));
     return result;
 }
-// Reaproveita o contraste, a fase cromática e os acentos da coreografia.
-function paletteTone(p, index, row) {
+// Piso e crista de CH5 na coreografia original, ganho do pico e
+// início do destaque de cor no dimmer. Mesma ordem de resonanceStates.
+var paletteAccents = [
+    [65,215,1,185], [54,200,1,180], [62,172,1,171],
+    [78,170,.90,183], [60,166,.86,178], [125,218,.74,178],
+    [142,200,.64,175], [136,187,.50,162], [148,187,.40,168],
+    [185,230,.48,156]
+];
+function paletteTone(p, index, row, time, state) {
     var panel = index >= 20;
     var recipe = panel ? p.painel : p.par;
+    var profile = paletteAccents[state] || paletteAccents[0];
     var rgb = row.slice(1,4);
-    var peak = Math.max.apply(null, rgb);
-    var phase = resonanceSmooth(0.5 + (rgb[2] - rgb[0]) / 420);
-    var tone = phase < 0.5 ? paletteMix(recipe[0], recipe[5], phase*2) :
-        paletteMix(recipe[5], recipe[1], phase*2-1);
-    var depth = resonanceSmooth((peak - 40) / 155);
-    tone = paletteMix(recipe[2], tone, depth);
-    var accent = resonanceSmooth((row[0] - (panel ? 32 : 155)) / (panel ? 90 : 100));
-    tone = paletteMix(tone, recipe[3], accent);
+    // A onda cromática usa o relógio da luz e para junto com Estático.
+    var x = panel ? (index-20)/3 : index/15;
+    var lane = state === 0 || state === 3 ? Math.abs(2*x-1) : x;
+    var wave = resonanceBreath((time || 0)/83 + lane*.72);
+    var phase = resonanceSmooth(.5 + (rgb[2]-rgb[0])/780 + (wave-.5)*.94);
+    var tone = phase < .5 ? paletteMix(recipe[0],recipe[5],phase*2) :
+        paletteMix(recipe[5],recipe[1],phase*2-1);
+    var depth = resonanceSmooth((Math.max.apply(null,rgb)-35)/135);
+    tone = paletteMix(recipe[2],tone,.46+.54*depth);
     if (panel) {
-        // Ao entrar no branco físico primeiro completa o RGB do painel inteiro.
-        var white = [row[0],255,255,255,recipe[4][3]];
+        // Os três últimos estados usam painéis de fundo em luz contínua.
+        var crest = state >= 7 ? 0 : lightClamp((row[0]-(state<3?29:25))/(state<3?112:64));
+        tone = paletteMix(tone,recipe[3],resonanceSmooth((crest-.25)/.45));
         var mixed = row.slice();
-        var amount = row[4] ? 0.72 + 0.28*Math.min(1,row[4]/184) :
-            resonanceSmooth((Math.min.apply(null, rgb)-110)/145)*0.72;
-        resonanceMorphStrobeWhite(mixed, [row[0]].concat(tone), white, amount);
+        resonanceMorphStrobeWhite(mixed,[row[0]].concat(tone),[row[0]].concat(recipe[4]),
+            resonanceSmooth((crest-.62)/.38));
         return mixed.slice(1,5);
     }
-    // Preserva a resposta até 185 e comprime suavemente a faixa alta.
-    // A derivada vai de 1 a 0 entre 185 e 255, sem patamar em 220.
-    var excess = Math.max(0, row[4]-185);
-    var lift = (row[4] - excess*excess/140)/220;
-    var color = paletteMix(tone, recipe[4], lift*0.55);
-    color[3] = resonanceMix(tone[3], recipe[4][3], lift);
+    var accent = resonanceSmooth((row[0]-profile[3])/38);
+    tone = paletteMix(tone,recipe[3],accent);
+    var lift = profile[2]*resonanceSmooth((row[4]-profile[0])/(profile[1]-profile[0]));
+    var color = paletteMix(tone,recipe[4],lift*.28);
+    color[3] = Math.round(recipe[4][3]*lift);
     return color;
 }
 // A roda só muda com o feixe fechado. Uma nova seleção reaproveita a rampa corrente.
@@ -64,7 +72,7 @@ function paletteWheel(clock, index, row, wanted, now) {
     row[7] = wheel.color;
     row[5] = Math.round(row[5]*lightBeam(wheel.gain));
 }
-function paletteApply(clock, frame, now) {
+function paletteApply(clock, frame, now, time, state) {
     var p = resonancePalettes[clock.id-1];
     var t = clock.from ? lightColor((now-clock.start)/1400) : 1;
     if (t === 1) clock.from = null;
@@ -82,7 +90,7 @@ function paletteApply(clock, frame, now) {
                 var cold = resonanceMix(p.cobFrio[0],p.cobFrio[1],row[3]/200);
                 cold = resonanceMix(cold,p.cobFrio[3],resonanceSmooth((row[0]-95)/95));
                 resonanceOptics(row,1,[200-cold,200-cold,cold,cold]);
-            } else resonanceOptics(row,1,paletteTone(p,i,row));
+            } else resonanceOptics(row,1,paletteTone(p,i,row,time,state));
         }
         if (!clock.from) continue;
         var source = clock.from[i];

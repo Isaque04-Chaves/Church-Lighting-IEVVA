@@ -362,6 +362,63 @@ const resonanceSpeeds = [0, 40, 70, 100, 130];
 const resonanceStopCode = resonancePresets.length + 1;
 const resonanceStatus = {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null};
 
+// Amostras geradas por ressonancia/paletas/gerar.py a partir dos PARs.
+const paletteSamples = [["violeta e ouro", "#41008e", "#790ef2", "#bd10e7", "#e913ab", "#ffaa18"], ["azul profundo e lavanda", "#0e157c", "#0e3beb", "#5f2ef0", "#b342f2", "#9aadff"], ["champagne e âmbar", "#963607", "#f7b546", "#fc8e18", "#ff690a", "#ffd97c"], ["rubi, fogo e magenta", "#a40041", "#ff0a31", "#ff2469", "#eb07b4", "#ff9100"], ["azul elétrico e ciano", "#001c99", "#0051ff", "#00a4fc", "#00e9db", "#61d8ff"], ["rosa suave e lilás", "#751589", "#ee3b94", "#d145d3", "#984ced", "#fc9190"], ["jade e turquesa", "#006556", "#00db67", "#00d9b0", "#00bbe6", "#b4f44a"], ["pérola e azul suave", "#263d7d", "#84a3dd", "#6588d6", "#4773cc", "#f1b95e"]];
+
+function palettePicker(toolbar, palettes) {
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'palette-label';
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.setAttribute('aria-controls', 'paletteOptions');
+  const current = document.createElement('strong');
+  trigger.append('Paleta', current);
+  toolbar.appendChild(trigger);
+  const list = operatorContainer(toolbar, 'palette-options', 'Paletas de cores');
+  list.id = 'paletteOptions';
+  list.hidden = true;
+
+  function expand(open) {
+    list.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    if (!open) trigger.focus({preventScroll:true});
+  }
+  trigger.onclick = () => expand(list.hidden);
+  toolbar.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !list.hidden) {
+      event.preventDefault();
+      expand(false);
+    }
+  });
+  palettes.forEach((widget,i) => {
+    operatorEl(widget).hidden = true;
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.className = 'palette-option';
+    const name = widget.caption.replace(/^\d+\s+/, '');
+    option.dataset.name = name;
+    const samples = document.createElement('span');
+    samples.className = 'palette-strip';
+    if (i === 0) samples.textContent = 'Cores do estado';
+    else {
+      const [description, ...colors] = paletteSamples[i-1];
+      option.setAttribute('aria-label', name + ', ' + description);
+      for (const color of colors) {
+        const chip = document.createElement('i');
+        chip.style.backgroundColor = color;
+        samples.appendChild(chip);
+      }
+    }
+    option.append(name, samples);
+    option.onclick = () => {
+      if (!operatorConnected() || vcRoot.inert) return;
+      expand(false);
+      sendMessage('QLC+API|setFunctionStatus|' + widget.functionId + '|1');
+    };
+    list.appendChild(option);
+  });
+}
+
 function resonancePanel(page, children) {
   const toolbar = operatorContainer(page, 'resonance-toolbar', 'Operação da Ressonância');
   const status = document.createElement('p');
@@ -376,24 +433,7 @@ function resonancePanel(page, children) {
 
   const palettes = children.filter(w => w.id >= 2710 && w.id <= 2718).sort((a,b) => a.id-b.id);
   if (palettes.length === 9 && palettes.every((w,i) => w.functionId === 983+i)) {
-    const select = document.createElement('select');
-    select.className = 'resonance-palette';
-    select.setAttribute('aria-label', 'Paleta de cores');
-    palettes.forEach((widget,i) => {
-      operatorEl(widget).hidden = true;
-      select.add(new Option(widget.caption.replace(/^\d+\s+/, ''), String(i)));
-    });
-    const label = document.createElement('label');
-    label.className = 'palette-label';
-    label.append('Paleta', select);
-    toolbar.appendChild(label);
-    select.addEventListener('change', () => {
-      if (!operatorConnected() || vcRoot.inert) {
-        select.value = String(resonanceStatus.palette);
-        return;
-      }
-      sendMessage('QLC+API|setFunctionStatus|' + palettes[select.selectedIndex].functionId + '|1');
-    });
+    palettePicker(toolbar, palettes);
   }
   const stop = children.find(widget => widget.id === 2607);
   if (!stop) return;
@@ -509,8 +549,13 @@ function resonanceLoad(consoleData) {
   resonanceRefresh();
 }
 function resonancePaletteRefresh() {
-  const select = document.querySelector('.resonance-palette');
-  if (select) select.value = String(resonanceStatus.palette);
+  const label = document.querySelector('.palette-label strong');
+  if (!label) return;
+  document.querySelectorAll('#paletteOptions .palette-option').forEach((option,i) => {
+    const active = i === resonanceStatus.palette;
+    option.setAttribute('aria-pressed', String(active));
+    if (active) label.textContent = option.dataset.name;
+  });
 }
 function resonanceTempoRefresh() {
   const output = document.getElementById('tapReading');
