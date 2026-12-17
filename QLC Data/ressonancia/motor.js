@@ -398,10 +398,6 @@ while (true) {
         if (progress >= 1) resonanceFade = null;
     }
     if (black && resonanceService) frame = resonanceService;
-    // O corte de partida é intencional e pode ser mais curto que o filtro do espelho.
-    if (!black && resonanceMode < 0 && Engine.getFunctionAttribute(982,7) === 1) {
-        for (var m = 24; m < 28; m++) frame[m][5] = 0;
-    }
     resonanceComposed = frame;
     resonanceMaster = resonanceMasterValue();
     resonanceWrite(resonanceApplyMaster(frame, Math.max(0, Math.min(1, resonanceMaster / 255))));

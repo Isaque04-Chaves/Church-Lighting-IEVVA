@@ -9,7 +9,6 @@ function moveDimmerValue(index) {
  return Math.min(255,Math.round(Engine.getChannelValue(2,42+index)*255/254));
 }
 // O banco de posições recebe somente pedidos de focos, controle manual e aleatório.
-var marking=null,markingStatus=0;
 var positionSerial = Engine.getChannelValue(2,197);
 var positionMode = 0;
 var positionCommand = Engine.getChannelValue(2,196);
@@ -93,7 +92,6 @@ function pairedOptics(command){
  }
 }
 function positionRelease() {
- markingCancel();
  stopDance();
  for(var id=638;id<=642;id++)if(Engine.isFunctionRunning(id))Engine.stopFunction(id);
  for(var id=378;id<=388;id++)if(Engine.isFunctionRunning(id))Engine.stopFunction(id);
@@ -139,7 +137,6 @@ function movementTick() {
 
 }
 function cancelPosition() {
- markingCancel();markingStatus=0;
  stopDance();randomCancel();positionFade=null;positionMode=0;
 }
 function positionDispatch(command) {
@@ -148,9 +145,7 @@ function positionDispatch(command) {
  for(var i=0;i<4;i++){
   if(command!==30+i&&Engine.isFunctionRunning(1040+i))Engine.stopFunction(1040+i);
  }
- if(command===1)markingStart();
- else if(command===2){markingCancel();markingStatus=0;}
- else if(command>=30&&command<=33)startDance(command-30);
+ if(command>=30&&command<=33)startDance(command-30);
  else if(command===4)randomStart();
  else if(command===3){cancelPosition();positionRelease();syncPositionPads();}
  else if(command>=10&&command<=20)selectPosition(command-10);
@@ -168,60 +163,6 @@ function interpolatePosition(from,to,fraction,smooth) {
   writePosition(m,pair(x,y));
  }
 }
-function markingOwnPower(value) {
- if(!marking)return false;
- if(Engine.isFunctionRunning(884)||Engine.isFunctionRunning(885))marking.powerSyncUntil=Date.now()+400;
- return value===255 || (value===254 && Date.now()<(marking.powerSyncUntil||0));
-}
-function markingRead(index) { return Engine.getChannelValue(2,index<12?268+index:176+index); }
-function markingTargets(offset) {
- var result=[];
- for(var m=0;m<4;m++)result.push(pair(53760-Math.max(0,Math.min(100,markingRead(offset+m*2)))*20480/100,4352+Math.max(0,Math.min(100,markingRead(offset+m*2+1)))*28160/100));
- return result;
-}
-function syncPositionPads() {
- for(var m=0;m<4;m++)padTargets[m]=manualInput(requests[m]);
- pendingPadSync=true;
-}
-function markingCancel(reason,keepDark) {
- if(reason===1||reason===3||reason===4){randomCancel();positionFade=null;positionMode=0;markingStatus=0;}
- if(keepDark){randomCancel();positionFade=null;}
- if(!marking)return;
- if(marking.phase===3&&!keepDark)for(var m=0;m<4;m++)operationWrite(fixtures[m],5,255);
- marking=null;markingStatus=0;positionMode=0;syncPositionPads();
-}
-function markingStart() {
- cancelPosition();
- if(markingRead(17)<=markingRead(16)){markingStatus=7;return;}
- operationSyncPower(true);
- powerTarget=255;pendingPowerSync=true;
- for(var m=0;m<4;m++){operationWrite(fixtures[m],5,255);operationWrite(fixtures[m],6,0);}
- positionRelease();positionMode=11;
- marking={started:Date.now(),from:requests.map(function(p){return p.slice();}),a:markingTargets(0),b:markingTargets(8),fast:Math.max(1,Math.min(10,markingRead(16)))*1000,slow:Math.max(3,Math.min(120,markingRead(17)))*1000,pulse:Math.max(1,Math.min(10,markingRead(18)))*100,postFlashWait:Math.max(0,Math.min(120,markingRead(19)))*1000,resonanceRequest:Engine.getFunctionAttribute(982,3),cultRequest:Engine.getFunctionAttribute(992,3),phase:0};
- previous=inputPositions();
-}
-function markingTick() {
- if(!marking)return;
- var request=Engine.getFunctionAttribute(982,3);
- if(Engine.isFunctionRunning(967)||(request!==marking.resonanceRequest&&request%16!==0)||
-    Engine.getFunctionAttribute(992,3)!==marking.cultRequest){markingCancel(0,true);return;}
- var now=Date.now(),elapsed=now-marking.started;
- var phase=marking.phase||1;
- var duration=phase===1?marking.fast:phase===2?1000:phase===4?marking.postFlashWait:phase===3?marking.pulse:marking.slow;
- if(elapsed>=duration){
-  if(phase===1)interpolatePosition(marking.a,marking.a,1,false);
-  if(phase===5)interpolatePosition(marking.b,marking.b,1,false);
-  phase++;if(phase===4&&marking.postFlashWait===0)phase=5;marking.started=now;elapsed=0;
- }
- if(phase!==marking.phase){
-  for(var m=0;m<4;m++)operationWrite(fixtures[m],5,phase===3?0:255);
-  marking.phase=phase;markingStatus=phase;
- }
- if(phase===1)interpolatePosition(marking.from,marking.a,elapsed/marking.fast,true);
- else if(phase<5)interpolatePosition(marking.a,marking.a,1,false);
- else if(phase===5)interpolatePosition(marking.a,marking.b,elapsed/marking.slow,false);
- if(phase===6){marking=null;syncPositionPads();}
-}
 function positionTick() {
  var serial=Engine.getChannelValue(2,197),command=Engine.getChannelValue(2,196);
  // Aguarda o par comando/serial estabilizar antes de aplicar o último pedido.
@@ -230,7 +171,7 @@ function positionTick() {
  }else if(positionCandidate!==null){positionDispatch(positionCandidate);positionCandidate=null;}
 }
 function watchPendingPosition() {
- if((!positionFade&&!randomMotion&&!choreography&&!marking)||!pendingPadSync)return;
+ if((!positionFade&&!randomMotion&&!choreography)||!pendingPadSync)return;
  var inputs=inputPositions();
  for(var m=0;m<4;m++){
   var changed=JSON.stringify(inputs[m])!==JSON.stringify(previous[m]),echo=true;
@@ -257,21 +198,19 @@ function operationStatus() {
  }
  function same(values,mixed){for(var i=1;i<values.length;i++)if(values[i]!==values[0])return mixed;return values[0];}
  var color=same(colors,-1),colorCode=color===0?0:color===55?1:color===110?2:color===20?3:color===-1?5:4;
- var values=[positionMode,markingStatus,colorCode,same(optics,optics.join() === "3,6,6,3"?9:optics.join() === "6,3,3,6"?10:16),same(strobes,4),same(brightness,101)],ranges=[12,7,5,16,4,101];
+ var values=[positionMode,0,colorCode,same(optics,optics.join() === "3,6,6,3"?9:optics.join() === "6,3,3,6"?10:16),same(strobes,4),same(brightness,101)],ranges=[12,7,5,16,4,101];
  // Dois bytes no interior da faixa de arredondamento mantêm o mesmo estado.
  // O pequeno heartbeat atualiza os monitores ao trocar a página nativa.
  var blink=Math.floor(Date.now()/300)%2;
  for(var i=0;i<values.length;i++){
-
+  if(i===1)continue;
   var encoded=Math.max(0,Math.min(254,Math.ceil((values[i]-0.49)*255/ranges[i])));
   var byte=encoded+blink;
   if(operationLastBytes[i]!==byte){Engine.setFixture(42,i,byte);operationLastBytes[i]=byte;}
  }
 }
 function positionFeedback() {
- movementTick();markingTick();operationStatus();
- Engine.setFunctionAttribute(982,7,marking&&marking.phase===3?1:0);selectionTick();updateStrobeWhite();
- Engine.setFixture(41,10,Math.min(255,Math.ceil(markingStatus*255/7)+Math.floor(Date.now()/300)%2));
+ movementTick();operationStatus();selectionTick();updateStrobeWhite();
 }
 
 // O potenciômetro nativo acompanha o atributo de intensidade da função 898.

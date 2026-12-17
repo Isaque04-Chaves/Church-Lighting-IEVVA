@@ -48,7 +48,6 @@
   ],
   "sinal": "Engine.setFunctionAttribute(982,3,Engine.getFunctionAttribute(982,3)===0?16:0);\n",
   "emissores": [
-    888,
     192,
     193,
     194,

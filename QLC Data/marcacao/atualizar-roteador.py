@@ -37,8 +37,8 @@ change('padTargets[source]=p.slice();','cancelPosition();padTargets[source]=p.sl
 scene_start=code.index('mode = -1; var targets = [];')
 scene_end=code.index('pendingPadSync=true; } sceneTriggers[scene]',scene_start)+len('pendingPadSync=true;')
 change(code[scene_start:scene_end],'selectPosition(scene);')
-change('Engine.setFixture(fixtures[j],5,dimmer);','if(!markingOwnPower(dimmer)){markingCancel(0,dimmer===0);operationWrite(fixtures[j],5,dimmer);}')
-change('if (level !== shutterInputs[j]) Engine.setFixture(fixtures[j],6,level);','if (level !== shutterInputs[j]) {markingCancel();operationWrite(fixtures[j],6,level);}')
+change('Engine.setFixture(fixtures[j],5,dimmer);','operationWrite(fixtures[j],5,dimmer);')
+change('if (level !== shutterInputs[j]) Engine.setFixture(fixtures[j],6,level);','if (level !== shutterInputs[j]) operationWrite(fixtures[j],6,level);')
 change('if(pendingPadSync&&JSON.stringify(inputPositions())', 'watchPendingPosition();\nif(pendingPadSync&&JSON.stringify(inputPositions())')
 # Aproveita a segunda metade do intervalo de leitura dos pads sem criar outro timer.
 change('var current = inputPositions();','var current = inputPositions();if(choreography)danceTick(Date.now());')
@@ -68,7 +68,7 @@ for command in commands:f.remove(command)
 for offset,line in enumerate(code.split('\n')):
  command=E.Element('{'+n['q']+'}Command');command.text=quote(line,safe='');command.tail='\n';f.insert(index+offset,command)
 command_edits=[]
-for id,command in [(389,3),(888,1),(889,2)]+[(855+i,10+i)for i in range(8)]+[(874,18),(875,19),(891,20)]:
+for id,command in [(389,3)]+[(855+i,10+i)for i in range(8)]+[(874,18),(875,19),(891,20)]:
  function=t.find('.//q:Function[@ID="%d"]'%id,n)
  before_xml=E.tostring(function,encoding='unicode')
  # Publica antes de aguardar80ms para o motor consumir as escritas.

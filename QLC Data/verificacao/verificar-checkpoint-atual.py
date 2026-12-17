@@ -42,7 +42,7 @@ def verify(project, checkpoint=None):
   template=next(f for f in current.findall('q:Engine/q:Fixture',cn) if f.findtext('q:ID',namespaces=cn)=='39')
   for fixture in added:
    i=int(fixture.findtext('q:ID',namespaces=cn));expected_fixture=deepcopy(template)
-   for tag,value in [('ID',i),('Name',bank_names[i]),('Address',268 if i==40 else 188)]:expected_fixture.find('q:'+tag,cn).text=str(value)
+   for tag,value in [('ID',i),('Name',bank_names[i]),('Address',176+(i-40)*12)]:expected_fixture.find('q:'+tag,cn).text=str(value)
    canon=lambda x:E.tostring(E.fromstring(E.tostring(x),E.XMLParser(remove_blank_text=True)),method='c14n')
    if canon(fixture)!=canon(expected_fixture):raise ValueError('Banco interno de posição alterado')
    fixture.getparent().remove(fixture)
@@ -63,7 +63,7 @@ def verify(project, checkpoint=None):
    bank.getparent().remove(bank);present.append(identifier)
   if present and present!=[43,44,45]:raise ValueError('Bancos internos adicionais incompletos')
   params=current.find('.//q:Universe[@ID="2"]/q:Output/q:PluginParameters',cn)
-  if params.get('UniverseChannels')!=('280' if '40' in bank_ids else '248' if present else '212' if telemetry is not None else '200'):raise ValueError('Marcação: tamanho do Loopback alterado')
+  if params.get('UniverseChannels')!=('248' if present else '212' if telemetry is not None else '200'):raise ValueError('Marcação: tamanho do Loopback alterado')
   params.set('UniverseChannels','176')
   resonance=current.find('.//q:Engine/q:Function[@ID="960"]',cn) is not None
   if resonance:
