@@ -23,7 +23,11 @@ if __name__ == '__main__':
     parser.add_argument('--verificar', action='store_true')
     args = parser.parse_args()
     current = CSS.read_text(encoding='utf-8')
-    updated = current.split(MARKER, 1)[0].rstrip() + '\n\n' + render()
+    before, _, after = current.partition(MARKER)
+    lines = after.removeprefix('\n').splitlines(keepends=True)
+    while lines and lines[0].startswith('[data-resonance="') and '--resonance-texture:' in lines[0]:
+        lines.pop(0)
+    updated = before.rstrip() + '\n\n' + render() + ''.join(lines)
     if args.verificar:
         if current != updated:
             parser.error('As texturas embutidas estão desatualizadas.')

@@ -910,3 +910,7 @@ Validação desta revisão: seis verificações estruturais; 15 verificações n
 ## Prévia das paletas na interface web
 
 O seletor de Ressonância mostra cinco tons dos PARs por opção, calculados pelo gerador do catálogo. Original acompanha a composição nativa. Abrir e fechar a lista não envia seleção. O indicador acompanha o monitor 2719 da mesa. Reinstalar os arquivos web e recarregar operadores.html. Testado em cópia isolada do QLC+ com dois clientes Chromium, seis dimensões, nove opções, Tap ativo e reconexão. Capturas atualizadas na wiki.
+
+### Fundos das ressonâncias após o revert 9f51441
+
+Oito SVGs renovados, com Eden e Pulse preservados. Desktop e web compartilham as artes via pacote de operação e CSS incorporado. Prévia dos cartões conferida no Chromium em 390 px. Pendente conferir a renderização nativa no QLC+.
