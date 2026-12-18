@@ -229,3 +229,26 @@ O ensaio no local deve verificar cobertura de fachos, trajetória real durante a
 ## Desenvolvimento artístico
 
 [Biblioteca, catálogo e receitas DMX](paletas/README.md).
+
+## Direção ao vivo — troca entre estados
+
+A linha de 16 PARs recebe a fase espacial de stagePhase em estados.js. Os painéis respondem com deslocamento de 0,42 ciclo, o COB varia a mistura quente/frio e o relógio dos feixes modula vales e respostas. As receitas de paletas/compor.js passam por dominante, secundária, transição, sombra e destaque. As posições calibradas e a óptica permanecem nas rotas anteriores.
+
+| Estado | Leitura no palco | Luz em ms | Dispersão RGB anterior → nova |
+|---|---|---:|---:|
+| Supernova | Núcleo abre para as pontas | 440 | 53,6 → 80,8 |
+| Voltage | Laterais em oposição | 460 | 56,6 → 76,3 |
+| Pulse | Pares e ímpares respondem | 480 | 54,6 → 79,6 |
+| Prisma | Faixas espelhadas em leque | 520 | 49,2 → 66,4 |
+| Vortex | Giro com frente deformável | 560 | 54,4 → 64,5 |
+| Tidal | Contracorrente sob a crista | 620 | 50,7 → 63,6 |
+| Aurora | Cortinas sobrepostas | 680 | 50,2 → 63,4 |
+| Eden | Simetria atravessada por reflexos | 720 | 45,4 → 58,5 |
+| Nebula | Deriva difusa entre planos | 780 | 46,0 → 54,7 |
+| Glory | Halo central sobre branco | 840 | 23,2 → 48,1 |
+
+Em QLC Data, executar node verificacao/validar-direcao.cjs. A coluna mede a raiz da soma das variâncias RGB dos 16 PARs, média de 90 instantes e oito paletas, antes do dimmer. O ensaio anterior usou o script decodificado da função 960 antes da reformulação como argumento. A métrica não inclui branco, fotometria nem percepção humana.
+
+stageFadeMs em motor.js controla a luz. Os MOVEs usam 1,2 s nas rotas compatíveis ou 2,32–2,56 s com proteção. O indicador acompanha a conclusão dos MOVEs. Primeira entrada 2,8 s, Parar 1,9 s, devolução ao Culto 2,6 s. O ensaio isolado no QLC+ 5.2.2 recebeu 1.864 quadros Art-Net, intervalo máximo 50,5 ms, sem apagamento simultâneo dos três dimmers monitorados (PAR 01/02 e COB 01) nem violação dos limites coarse dos MOVEs, shutter, automático ou reset. Não mede o USB.
+
+Na igreja, compare da plateia com brilho moderado e depois no nível usual. Use Supernova → Glory → Voltage para observar a leitura do primeiro tempo e a reabertura. Em Pulse confirme a separação de pares e ímpares. Em Tidal e Aurora confira a direção das ondas. Em Eden, Nebula e Glory confira rostos, branco e saturação. Repita com Tap e com uma troca antes do término da anterior. Registre paleta, estado, brilho e posição do observador.

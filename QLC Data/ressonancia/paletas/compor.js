@@ -33,13 +33,21 @@ function paletteTone(p, index, row, time, state) {
     var rgb = row.slice(1,4);
     // A onda cromática usa o relógio da luz e para junto com Estático.
     var x = panel ? (index-20)/3 : index/15;
-    var lane = state === 0 || state === 3 ? Math.abs(2*x-1) : x;
-    var wave = resonanceBreath((time || 0)/83 + lane*.72);
-    var phase = resonanceSmooth(.5 + (rgb[2]-rgb[0])/780 + (wave-.5)*.94);
+    time = time || 0;
+    var cycle = time/resonanceStates[state].period;
+    var field = stagePhase(state,x,cycle,resonanceBreath(time/137));
+    var energy = stageContrast[state];
+    // Defasagem entre planos e faixas de cor plena, sem diluir todos os tons.
+    var wave = resonanceBreath(field + (panel ? .42 : 0));
+    var phase = resonanceSmooth((wave-.5)*1.32+.5+(rgb[2]-rgb[0])/1600);
     var tone = phase < .5 ? paletteMix(recipe[0],recipe[5],phase*2) :
         paletteMix(recipe[5],recipe[1],phase*2-1);
-    var depth = resonanceSmooth((Math.max.apply(null,rgb)-35)/135);
-    tone = paletteMix(recipe[2],tone,.46+.54*depth);
+    var contour = resonanceBreath(field*.63 + x*.58 + (panel ? .25 : 0));
+    var depth = resonanceSmooth((contour-.62)/.38);
+    tone = paletteMix(tone,recipe[2],depth*(.42+.46*energy));
+    // O destaque cruza o degradê em outra direção, inclusive em adoração.
+    var ribbon = resonanceSmooth((resonanceBreath(cycle*.41-field*.37+x*.84)-.68)/.32);
+    tone = paletteMix(tone,recipe[3],ribbon*(.38+.54*energy));
     if (panel) {
         // Os três últimos estados usam painéis de fundo em luz contínua.
         var crest = state >= 7 ? 0 : lightClamp((row[0]-(state<3?29:25))/(state<3?112:64));
@@ -50,7 +58,7 @@ function paletteTone(p, index, row, time, state) {
         return mixed.slice(1,5);
     }
     var accent = resonanceSmooth((row[0]-profile[3])/38);
-    tone = paletteMix(tone,recipe[3],accent);
+    tone = paletteMix(tone,recipe[3],accent*(.42+.48*energy));
     var lift = profile[2]*resonanceSmooth((row[4]-profile[0])/(profile[1]-profile[0]));
     var color = paletteMix(tone,recipe[4],lift*.28);
     color[3] = Math.round(recipe[4][3]*lift);
@@ -88,7 +96,9 @@ function paletteApply(clock, frame, now, time, state) {
         if (p) {
             if (i >= 16 && i < 20) {
                 var cold = resonanceMix(p.cobFrio[0],p.cobFrio[1],row[3]/200);
-                cold = resonanceMix(cold,p.cobFrio[3],resonanceSmooth((row[0]-95)/95));
+                var front = resonanceBreath(stagePhase(state,(i-16)/3,time/resonanceStates[state].period,resonanceBreath(time/137)));
+                cold = resonanceMix(cold,p.cobFrio[3],resonanceSmooth((row[0]-95)/95)*front);
+                cold = resonanceMix(cold,p.cobFrio[2],(1-front)*.44);
                 resonanceOptics(row,1,[200-cold,200-cold,cold,cold]);
             } else resonanceOptics(row,1,paletteTone(p,i,row,time,state));
         }

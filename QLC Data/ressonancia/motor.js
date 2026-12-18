@@ -16,19 +16,25 @@ function resonanceReadMirror() {
         return values;
     });
 }
+function sameMirror(first, second) {
+    for (var i = 0; i < first.length; i++) {
+        var a = first[i], b = second[i];
+        for (var ch = 0; ch < a.length; ch++) if (a[ch] !== b[ch]) return false;
+    }
+    return true;
+}
 var resonanceStableBase = null;
 var resonanceZeroPending = {};
 function resonanceReadBase() {
-    var encoded = JSON.stringify(resonanceReadMirror());
+    var sample = resonanceReadMirror();
     var accepted = null;
     for (var attempt = 0; attempt < 3; attempt++) {
         var next = resonanceReadMirror();
-        var nextEncoded = JSON.stringify(next);
-        if (encoded === nextEncoded) {
+        if (sameMirror(sample, next)) {
             accepted = next;
             break;
         }
-        encoded = nextEncoded;
+        sample = next;
     }
     if (accepted) {
         // Dois snapshots podem coincidir no intervalo HTP zerado. Confirma as
@@ -124,20 +130,50 @@ function resonanceMorphStrobeWhite(mixed, source, target, amount) {
     mixed[4] = Math.max(0, white);
 }
 
-function resonanceMorph(from, to, fraction, continuousMoves, protectMoves) {
-    var amount = resonanceSmooth(fraction);
-    var color = lightColor(fraction);
+// Calcula uma janela por aparelho, uma única vez por transição.
+// Curso normalizado por eixo. A viagem termina antes da reabertura (82%).
+function resonanceTravelWindows(fade, target, mode) {
+    var windows = [];
+    for (var i = 24; i < 28; i++) {
+        var a = fade.from[i], b = target[i];
+        var dx = (a[0]-b[0])*256 + a[1]-b[1];
+        var dy = (a[2]-b[2])*256 + a[3]-b[3];
+        var distance = Math.max(Math.abs(dx)/20480, Math.abs(dy)/28160);
+        // A onda mais rápida ganha tempo de acompanhamento antes da reabertura.
+        var preset = resonanceStates[mode];
+        var speed = preset ? Math.min(1, 8 / preset.wave) : 0;
+        var duration = 0.44 + 0.14 * Math.sqrt(Math.min(1, distance)) - 0.04 * speed;
+        windows.push(duration);
+    }
+    return windows;
+}
+// Tempos de luz em ms. Óptica e eixos têm janela própria.
+var stageFadeMs = [440,460,480,520,560,620,680,720,780,840];
+function stageWashProgress(elapsed, mode) {
+    var t = lightClamp(elapsed / stageFadeMs[mode]);
+    return t*(1.8-.8*t);
+}
+function stageTravelMs(continuous, mode) {
+    return continuous ? 1200 : 2320 + 280*(1-stageContrast[mode]);
+}
+function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windows, washProgress) {
+    var wash = washProgress === undefined ? fraction : washProgress;
+    var amount = resonanceSmooth(wash);
+    var color = lightColor(wash);
     var motion = lightTravel(fraction);
     return from.map(function(source, index) {
         var target = to[index];
+        if (index < 24 && wash >= 1) return target;
+        var progress = index < 24 ? wash : fraction;
+        var level = index < 24 ? amount : resonanceSmooth(fraction);
         var mixed = source.map(function(value, channel) {
             if (channel === (index < 24 ? 0 : 5))
-                return lightLevel(value, target[channel], amount, lightFamily(index));
+                return lightLevel(value, target[channel], level, lightFamily(index));
             if (index < 24 && channel < 5) {
                 // Os COBs mantêm uma soma constante de quentes e frios.
                 return resonanceMix(value, target[channel], index < 16 ? color : amount);
             }
-            return fraction < 0.5 ? value : target[channel];
+            return progress < 0.5 ? value : target[channel];
         });
         if (resonanceIsStrobe(index) && (source[4] > 0 || target[4] > 0)) {
             resonanceMorphStrobeWhite(mixed, source, target, amount);
@@ -147,7 +183,9 @@ function resonanceMorph(from, to, fraction, continuousMoves, protectMoves) {
             var movement = source.slice(0, 4).some(function(value, i) { return value !== target[i]; });
             if (discreteChanged || (!continuousMoves && (movement || protectMoves))) {
                 // Fecha o feixe antes do trajeto, espera a posição e só então reabre.
-                var travel = lightTravel((fraction - 0.22) / 0.51);
+                // A troca discreta não deve trocar a curva no meio de um trajeto contínuo.
+                var travel = continuousMoves ? motion :
+                    lightTravel((fraction - 0.22) / (windows ? windows[index - 24] : 0.51));
                 var pan = resonanceMix(source[0] * 256 + source[1], target[0] * 256 + target[1], travel);
                 var tilt = resonanceMix(source[2] * 256 + source[3], target[2] * 256 + target[3], travel);
                 resonanceOptics(mixed, 0, resonancePack(pan, tilt));
@@ -162,8 +200,8 @@ function resonanceMorph(from, to, fraction, continuousMoves, protectMoves) {
             return value !== target[i + 5];
         })) {
             // Mudanças de estrobo/programa fecham o dimmer. A borda dos PARs tem controle separado.
-            mixed[0] = fraction < 0.25 ? lightLevel(source[0], 0, resonanceSmooth(fraction / 0.25), lightFamily(index)) :
-                fraction < 0.52 ? 0 : lightLevel(0, target[0], resonanceSmooth((fraction - 0.52) / 0.48), lightFamily(index));
+            mixed[0] = wash < 0.25 ? lightLevel(source[0], 0, resonanceSmooth(wash / 0.25), lightFamily(index)) :
+                wash < 0.52 ? 0 : lightLevel(0, target[0], resonanceSmooth((wash - 0.52) / 0.48), lightFamily(index));
         }
         return mixed;
     });
@@ -256,6 +294,9 @@ var tap = tapClock();
 var palette = paletteClock();
 Engine.setFunctionAttribute(982, 2, 0);
 var resonanceFade = null, resonanceService = null, resonanceBaseline = null;
+// A onda local pode recuperar a fase após atraso. Os deslocamentos entre
+// focos ficam no relógio da óptica para respeitar a janela de feixe fechado.
+var resonanceWaveTime = 0;
 var resonanceLast = Date.now();
 // Use atributos da função sem aparelhos para que a leitura durante a mistura
 // do Loopback não recupere um pedido antigo. Ignore valores salvos no arquivo.
@@ -266,7 +307,10 @@ var worshipRequest = Engine.getFunctionAttribute(992,3), worshipFade = null;
 var resonanceBlackout = false, resonanceGuard = 0, resonanceArmAt = 0;
 while (true) {
     var now = Date.now();
-    var dt = Math.max(0, Math.min(100, now - resonanceLast)) / 1000;
+    // Os canais ópticos compartilham a fase dos MOVEs. Uma pausa longa
+    // não pode saltar a janela de fechamento do feixe durante uma viagem.
+    var elapsed = Math.max(0, now - resonanceLast) / 1000;
+    var dt = Math.min(0.1, elapsed);
     resonanceLast = now;
     var base = resonanceReadBase();
     // O roteador dos MOVEs também atualiza o espelho ao sincronizar os pads.
@@ -330,12 +374,13 @@ while (true) {
                 outgoing.outerAnchor === incoming.outerAnchor &&
                 outgoing.alternate === undefined && incoming.alternate === undefined && outgoing.prism === incoming.prism;
             resonanceMode = command - 1;
-            if (previousState < 0) resonanceTime = resonanceMoveTime = 0;
+            if (previousState < 0) resonanceTime = resonanceMoveTime = resonanceWaveTime = 0;
             resonancePositions = {};
             resonanceArmAt = now + 2300;
             resonanceService = null;
             resonanceFade = {from:resonanceCopy(resonanceComposed), start:now,
-                length:2800 + (previousState < 0 ? 0 : 90 * Math.abs(previousState - resonanceMode)),
+                length:previousState < 0 ? 2800 : stageTravelMs(continuousMoves,resonanceMode),
+                live:previousState >= 0,
                 continuousMoves:continuousMoves, protectMoves:!continuousMoves};
         } else if (command === resonanceStop && resonanceMode >= 0) {
             resonanceService = resonanceRest(base, resonanceComposed);
@@ -375,6 +420,7 @@ while (true) {
             moveRate += (syncedRate - moveRate) * resonanceSmooth(tap.blend);
         }
         resonanceMoveTime += dt * moveRate * resonanceTempo;
+        resonanceWaveTime += elapsed * moveRate * resonanceTempo;
     }
     paletteSelect(palette, Engine.getFunctionAttribute(982, 2), now, resonanceMode >= 0);
     if (Engine.getFunctionAttribute(992, 4) !== palette.id) {
@@ -383,7 +429,7 @@ while (true) {
     }
     var frame = resonanceService || base;
     if (resonanceMode >= 0) {
-        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime, tap);
+        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime, tap, resonanceWaveTime);
         paletteApply(palette, frame, now, resonanceTime, resonanceMode);
         for (var move = 24; move < 28; move++) {
             frame[move][4] = base[move][4];
@@ -394,7 +440,12 @@ while (true) {
     }
     if (resonanceFade) {
         progress = Math.min(1, Math.max(0, (now - resonanceFade.start) / resonanceFade.length));
-        frame = resonanceMorph(resonanceFade.from, frame, progress, resonanceFade.continuousMoves, resonanceFade.protectMoves);
+        if (!resonanceFade.windows && !resonanceFade.continuousMoves) {
+            resonanceFade.windows = resonanceTravelWindows(resonanceFade, frame, resonanceMode);
+        }
+        frame = resonanceMorph(resonanceFade.from, frame, progress, resonanceFade.continuousMoves,
+            resonanceFade.protectMoves, resonanceFade.windows,
+            resonanceFade.live ? stageWashProgress(now-resonanceFade.start,resonanceMode) : progress);
         if (progress >= 1) resonanceFade = null;
     }
     if (black && resonanceService) frame = resonanceService;

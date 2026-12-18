@@ -914,3 +914,10 @@ O seletor de Ressonância mostra cinco tons dos PARs por opção, calculados pel
 ### Fundos das ressonâncias após o revert 9f51441
 
 Oito SVGs renovados, com Eden e Pulse preservados. Desktop e web compartilham as artes via pacote de operação e CSS incorporado. Prévia dos cartões conferida no Chromium em 390 px. Pendente conferir a renderização nativa no QLC+.
+
+### MOVEs e Open TX 30 Hz — base b98ff8e
+
+Roteador 643 usa a amostra intermediária também nos focos e no aleatório. Motor 960 conserva a saída diferencial e separa fase local da viagem protegida. Ver QLC Data/ressonancia/ensaio-eixos.md para resultados, limites e validação pendente na SL1000.
+
+### Direção artística ao vivo
+Dez estados com desenho espacial de cor e relógios distintos para luz e movimento. Ver QLC Data/ressonancia/README.md para os resultados e o ensaio presencial pendente. A referência inclui as otimizações locais dos eixos.

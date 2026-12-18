@@ -116,10 +116,20 @@ function glory(cycle, x, drift) {
         165 + 42 * rays + 22 * shimmer, 136 + 14 * shimmer, 0.22 + 0.18 * rays + 0.06 * drift, 0.65 * rays + 0.35 * shimmer];
 }
 
+// Arredonda somente o encontro com o limite, com derivada de 1 até 0.
+function resonanceOffset(delta, margin) {
+    var magnitude = Math.abs(delta);
+    var knee = margin * 0.10;
+    if (magnitude <= margin - knee) return delta;
+    if (magnitude >= margin + knee) return delta < 0 ? -margin : margin;
+    var remaining = margin + knee - magnitude;
+    var eased = margin - remaining * remaining / (4 * knee);
+    return delta < 0 ? -eased : eased;
+}
 function resonanceAim(aim, pan, tilt) {
     return {
-        pan: aim.pan + Math.max(-aim.panMargin, Math.min(aim.panMargin, pan * 20480)),
-        tilt: aim.tilt + Math.max(-aim.tiltMargin, Math.min(aim.tiltMargin, tilt * 28160))
+        pan: aim.pan + resonanceOffset(pan * 20480, aim.panMargin),
+        tilt: aim.tilt + resonanceOffset(tilt * 28160, aim.tiltMargin)
     };
 }
 
@@ -187,7 +197,8 @@ function resonanceFormation(kind, cycles, index, pan, tilt) {
     return [pan + (x - pan) * mix, tilt + (y - tilt) * mix];
 }
 
-function resonanceRenderMove(row, state, time, index, position) {
+function resonanceRenderMove(row, state, time, index, position, routeTime) {
+    if (routeTime === undefined) routeTime = time;
     var preset = resonanceStates[state];
     var outer = index === 0 || index === 3;
     var side = index < 2 ? -1 : 1;
@@ -248,7 +259,7 @@ function resonanceRenderMove(row, state, time, index, position) {
     if (preset.alternate !== undefined) {
         var alternate = position(preset.alternate, index);
         if (alternate) {
-            var travelTime = kind === supernova && !outer ? supernovaInnerTravelTime(time, preset.route) : time;
+            var travelTime = kind === supernova && !outer ? supernovaInnerTravelTime(routeTime, preset.route) : routeTime;
             var travelPhase = travelTime / preset.route - (kind === voltage ? [0, 0.28, 0.53, 0.81][index] :
                 (outer ? 0 : 0.50));
             var fraction = travelPhase - Math.floor(travelPhase);
@@ -326,7 +337,57 @@ var resonanceLayers = [
     {cob:[.06,.02,.02,.06], panel:[.18,.10,.10,.18], base:150, depth:.60}  // Glory
 ];
 
-function resonanceRender(state, time, rows, position, moveTime, tap) {
+// Geometria da cor na linha dos PARs. O painel responde do plano posterior.
+// Fases contínuas em ciclos, sem sorteio nem mudança de posição dos feixes.
+function stagePhase(state, x, cycle, drift) {
+    var radius = Math.abs(2*x-1);
+    switch (state) {
+    case 0: return cycle*.5 - radius*.72 + drift*.18; // expansão do núcleo
+    case 1: return cycle*.73 + (x<.5 ? x : 1.5-x) + drift*.17;
+    case 2: return cycle + Math.round(15*x)%2*.5 + x*.26;
+    case 3: return cycle*.37 + radius*1.47 - drift*.21;
+    case 4: return cycle*.64 - x + .15*resonanceBreath(cycle+x);
+    case 5: return cycle*.46 + x*.87 - .23*resonanceBreath(cycle-x);
+    case 6: return cycle*.34 - x*.71 + .31*resonanceBreath(cycle*.73+x);
+    case 7: return cycle*.29 + radius*.57 + .23*resonanceBreath(cycle*1.43+x);
+    case 8: return cycle*.23 + x*.61 + .19*resonanceBreath(cycle*.63-x*.44);
+    default: return cycle*.19 - radius*.42 + drift*.11;
+    }
+}
+var stageContrast = [1,.96,.90,.81,.74,.64,.54,.45,.31,.16];
+
+// A tinta original atravessa a linha seguindo a abertura dos fachos.
+// A temperatura frontal responde em contraponto sem mudar o nível de rosto.
+function stageCompose(values,state,x,cycle,drift,beam,index) {
+    var energy = stageContrast[state];
+    var phase = stagePhase(state,x,cycle,drift);
+    var crest = resonanceBreath(phase + (index>=20 ? .42 : 0));
+    if (index>=16 && index<20) {
+        values[4] = lightClamp(values[4] + (.5-crest)*(.08+.14*energy));
+        return;
+    }
+    var wash = resonanceSmooth(crest)*(state===2 ? .24 : .19+.48*energy);
+    var rgb = resonanceColor(values[1],resonanceTints[state],wash);
+    var floor = Math.min(rgb[0],rgb[1],rgb[2]);
+    var peak = Math.max(rgb[0],rgb[1],rgb[2]);
+    for(var c=0;c<3;c++) {
+        var gain = energy*(state===2 ? .74 : .32)*(1-peak/255);
+        rgb[c] = Math.round(rgb[c]*(1+gain)-floor*energy*.54);
+    }
+    values[1] = rgb;
+    if (index<16) {
+        // Preserva as cristas do Tap e aprofunda os vales.
+        var shadow = energy*(1-crest)*(1-beam)*.19;
+        values[0] -= Math.max(0,190-values[0])*shadow;
+        var whiteFloor = state<5 ? 34 : state<8 ? 100 : 147;
+        values[2] *= 1-resonanceSmooth((whiteFloor-values[2])/whiteFloor)*energy*.65;
+    } else if (state!==5) {
+        values[5] *= .72+.28*beam;
+    }
+}
+
+function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
+    if (waveTime === undefined) waveTime = moveTime === undefined ? time : moveTime;
     if (moveTime === undefined) moveTime = time;
     var preset = resonanceStates[state];
     var layers = resonanceLayers[state];
@@ -337,15 +398,15 @@ function resonanceRender(state, time, rows, position, moveTime, tap) {
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         if (i >= 24) {
-            resonanceRenderMove(row, state, moveTime, i - 24, position);
+            resonanceRenderMove(row, state, waveTime, i - 24, position, moveTime);
             continue;
         }
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.
         var x = i < 16 ? i / 15 : (i % 4) / 3;
         var delay = i < 16 ? 0 : (i < 20 ? layers.cob[i-16] : layers.panel[i-20]);
         var values = tapLight(state, cycle-delay, musical-delay, x, drift, amount);
-        var wash = resonanceBreath(time / 137 + x * 0.31);
-        values[1] = resonanceColor(values[1], resonanceTints[state], wash * (state < 7 ? 0.43 : 0.21));
+        var beam = resonanceBreath(waveTime/preset.wave - Math.floor(x*3.999)*.25);
+        stageCompose(values,state,x,cycle-delay,drift,beam,i);
         if (i < 16) {
             resonanceOptics(row, 0, [values[0], values[1][0], values[1][1], values[1][2], values[2]]);
         } else if (i < 20) {

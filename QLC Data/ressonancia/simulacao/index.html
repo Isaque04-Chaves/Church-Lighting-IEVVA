@@ -136,10 +136,20 @@ function glory(cycle, x, drift) {
         165 + 42 * rays + 22 * shimmer, 136 + 14 * shimmer, 0.22 + 0.18 * rays + 0.06 * drift, 0.65 * rays + 0.35 * shimmer];
 }
 
+// Arredonda somente o encontro com o limite, com derivada de 1 até 0.
+function resonanceOffset(delta, margin) {
+    var magnitude = Math.abs(delta);
+    var knee = margin * 0.10;
+    if (magnitude <= margin - knee) return delta;
+    if (magnitude >= margin + knee) return delta < 0 ? -margin : margin;
+    var remaining = margin + knee - magnitude;
+    var eased = margin - remaining * remaining / (4 * knee);
+    return delta < 0 ? -eased : eased;
+}
 function resonanceAim(aim, pan, tilt) {
     return {
-        pan: aim.pan + Math.max(-aim.panMargin, Math.min(aim.panMargin, pan * 20480)),
-        tilt: aim.tilt + Math.max(-aim.tiltMargin, Math.min(aim.tiltMargin, tilt * 28160))
+        pan: aim.pan + resonanceOffset(pan * 20480, aim.panMargin),
+        tilt: aim.tilt + resonanceOffset(tilt * 28160, aim.tiltMargin)
     };
 }
 
@@ -207,7 +217,8 @@ function resonanceFormation(kind, cycles, index, pan, tilt) {
     return [pan + (x - pan) * mix, tilt + (y - tilt) * mix];
 }
 
-function resonanceRenderMove(row, state, time, index, position) {
+function resonanceRenderMove(row, state, time, index, position, routeTime) {
+    if (routeTime === undefined) routeTime = time;
     var preset = resonanceStates[state];
     var outer = index === 0 || index === 3;
     var side = index < 2 ? -1 : 1;
@@ -268,7 +279,7 @@ function resonanceRenderMove(row, state, time, index, position) {
     if (preset.alternate !== undefined) {
         var alternate = position(preset.alternate, index);
         if (alternate) {
-            var travelTime = kind === supernova && !outer ? supernovaInnerTravelTime(time, preset.route) : time;
+            var travelTime = kind === supernova && !outer ? supernovaInnerTravelTime(routeTime, preset.route) : routeTime;
             var travelPhase = travelTime / preset.route - (kind === voltage ? [0, 0.28, 0.53, 0.81][index] :
                 (outer ? 0 : 0.50));
             var fraction = travelPhase - Math.floor(travelPhase);
@@ -346,7 +357,57 @@ var resonanceLayers = [
     {cob:[.06,.02,.02,.06], panel:[.18,.10,.10,.18], base:150, depth:.60}  // Glory
 ];
 
-function resonanceRender(state, time, rows, position, moveTime, tap) {
+// Geometria da cor na linha dos PARs. O painel responde do plano posterior.
+// Fases contínuas em ciclos, sem sorteio nem mudança de posição dos feixes.
+function stagePhase(state, x, cycle, drift) {
+    var radius = Math.abs(2*x-1);
+    switch (state) {
+    case 0: return cycle*.5 - radius*.72 + drift*.18; // expansão do núcleo
+    case 1: return cycle*.73 + (x<.5 ? x : 1.5-x) + drift*.17;
+    case 2: return cycle + Math.round(15*x)%2*.5 + x*.26;
+    case 3: return cycle*.37 + radius*1.47 - drift*.21;
+    case 4: return cycle*.64 - x + .15*resonanceBreath(cycle+x);
+    case 5: return cycle*.46 + x*.87 - .23*resonanceBreath(cycle-x);
+    case 6: return cycle*.34 - x*.71 + .31*resonanceBreath(cycle*.73+x);
+    case 7: return cycle*.29 + radius*.57 + .23*resonanceBreath(cycle*1.43+x);
+    case 8: return cycle*.23 + x*.61 + .19*resonanceBreath(cycle*.63-x*.44);
+    default: return cycle*.19 - radius*.42 + drift*.11;
+    }
+}
+var stageContrast = [1,.96,.90,.81,.74,.64,.54,.45,.31,.16];
+
+// A tinta original atravessa a linha seguindo a abertura dos fachos.
+// A temperatura frontal responde em contraponto sem mudar o nível de rosto.
+function stageCompose(values,state,x,cycle,drift,beam,index) {
+    var energy = stageContrast[state];
+    var phase = stagePhase(state,x,cycle,drift);
+    var crest = resonanceBreath(phase + (index>=20 ? .42 : 0));
+    if (index>=16 && index<20) {
+        values[4] = lightClamp(values[4] + (.5-crest)*(.08+.14*energy));
+        return;
+    }
+    var wash = resonanceSmooth(crest)*(state===2 ? .24 : .19+.48*energy);
+    var rgb = resonanceColor(values[1],resonanceTints[state],wash);
+    var floor = Math.min(rgb[0],rgb[1],rgb[2]);
+    var peak = Math.max(rgb[0],rgb[1],rgb[2]);
+    for(var c=0;c<3;c++) {
+        var gain = energy*(state===2 ? .74 : .32)*(1-peak/255);
+        rgb[c] = Math.round(rgb[c]*(1+gain)-floor*energy*.54);
+    }
+    values[1] = rgb;
+    if (index<16) {
+        // Preserva as cristas do Tap e aprofunda os vales.
+        var shadow = energy*(1-crest)*(1-beam)*.19;
+        values[0] -= Math.max(0,190-values[0])*shadow;
+        var whiteFloor = state<5 ? 34 : state<8 ? 100 : 147;
+        values[2] *= 1-resonanceSmooth((whiteFloor-values[2])/whiteFloor)*energy*.65;
+    } else if (state!==5) {
+        values[5] *= .72+.28*beam;
+    }
+}
+
+function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
+    if (waveTime === undefined) waveTime = moveTime === undefined ? time : moveTime;
     if (moveTime === undefined) moveTime = time;
     var preset = resonanceStates[state];
     var layers = resonanceLayers[state];
@@ -357,15 +418,15 @@ function resonanceRender(state, time, rows, position, moveTime, tap) {
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         if (i >= 24) {
-            resonanceRenderMove(row, state, moveTime, i - 24, position);
+            resonanceRenderMove(row, state, waveTime, i - 24, position, moveTime);
             continue;
         }
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.
         var x = i < 16 ? i / 15 : (i % 4) / 3;
         var delay = i < 16 ? 0 : (i < 20 ? layers.cob[i-16] : layers.panel[i-20]);
         var values = tapLight(state, cycle-delay, musical-delay, x, drift, amount);
-        var wash = resonanceBreath(time / 137 + x * 0.31);
-        values[1] = resonanceColor(values[1], resonanceTints[state], wash * (state < 7 ? 0.43 : 0.21));
+        var beam = resonanceBreath(waveTime/preset.wave - Math.floor(x*3.999)*.25);
+        stageCompose(values,state,x,cycle-delay,drift,beam,i);
         if (i < 16) {
             resonanceOptics(row, 0, [values[0], values[1][0], values[1][1], values[1][2], values[2]]);
         } else if (i < 20) {
@@ -604,13 +665,21 @@ function paletteTone(p, index, row, time, state) {
     var rgb = row.slice(1,4);
     // A onda cromática usa o relógio da luz e para junto com Estático.
     var x = panel ? (index-20)/3 : index/15;
-    var lane = state === 0 || state === 3 ? Math.abs(2*x-1) : x;
-    var wave = resonanceBreath((time || 0)/83 + lane*.72);
-    var phase = resonanceSmooth(.5 + (rgb[2]-rgb[0])/780 + (wave-.5)*.94);
+    time = time || 0;
+    var cycle = time/resonanceStates[state].period;
+    var field = stagePhase(state,x,cycle,resonanceBreath(time/137));
+    var energy = stageContrast[state];
+    // Defasagem entre planos e faixas de cor plena, sem diluir todos os tons.
+    var wave = resonanceBreath(field + (panel ? .42 : 0));
+    var phase = resonanceSmooth((wave-.5)*1.32+.5+(rgb[2]-rgb[0])/1600);
     var tone = phase < .5 ? paletteMix(recipe[0],recipe[5],phase*2) :
         paletteMix(recipe[5],recipe[1],phase*2-1);
-    var depth = resonanceSmooth((Math.max.apply(null,rgb)-35)/135);
-    tone = paletteMix(recipe[2],tone,.46+.54*depth);
+    var contour = resonanceBreath(field*.63 + x*.58 + (panel ? .25 : 0));
+    var depth = resonanceSmooth((contour-.62)/.38);
+    tone = paletteMix(tone,recipe[2],depth*(.42+.46*energy));
+    // O destaque cruza o degradê em outra direção, inclusive em adoração.
+    var ribbon = resonanceSmooth((resonanceBreath(cycle*.41-field*.37+x*.84)-.68)/.32);
+    tone = paletteMix(tone,recipe[3],ribbon*(.38+.54*energy));
     if (panel) {
         // Os três últimos estados usam painéis de fundo em luz contínua.
         var crest = state >= 7 ? 0 : lightClamp((row[0]-(state<3?29:25))/(state<3?112:64));
@@ -621,7 +690,7 @@ function paletteTone(p, index, row, time, state) {
         return mixed.slice(1,5);
     }
     var accent = resonanceSmooth((row[0]-profile[3])/38);
-    tone = paletteMix(tone,recipe[3],accent);
+    tone = paletteMix(tone,recipe[3],accent*(.42+.48*energy));
     var lift = profile[2]*resonanceSmooth((row[4]-profile[0])/(profile[1]-profile[0]));
     var color = paletteMix(tone,recipe[4],lift*.28);
     color[3] = Math.round(recipe[4][3]*lift);
@@ -659,7 +728,9 @@ function paletteApply(clock, frame, now, time, state) {
         if (p) {
             if (i >= 16 && i < 20) {
                 var cold = resonanceMix(p.cobFrio[0],p.cobFrio[1],row[3]/200);
-                cold = resonanceMix(cold,p.cobFrio[3],resonanceSmooth((row[0]-95)/95));
+                var front = resonanceBreath(stagePhase(state,(i-16)/3,time/resonanceStates[state].period,resonanceBreath(time/137)));
+                cold = resonanceMix(cold,p.cobFrio[3],resonanceSmooth((row[0]-95)/95)*front);
+                cold = resonanceMix(cold,p.cobFrio[2],(1-front)*.44);
                 resonanceOptics(row,1,[200-cold,200-cold,cold,cold]);
             } else resonanceOptics(row,1,paletteTone(p,i,row,time,state));
         }
@@ -748,20 +819,50 @@ function resonanceMorphStrobeWhite(mixed, source, target, amount) {
     mixed[4] = Math.max(0, white);
 }
 
-function resonanceMorph(from, to, fraction, continuousMoves, protectMoves) {
-    var amount = resonanceSmooth(fraction);
-    var color = lightColor(fraction);
+// Calcula uma janela por aparelho, uma única vez por transição.
+// Curso normalizado por eixo. A viagem termina antes da reabertura (82%).
+function resonanceTravelWindows(fade, target, mode) {
+    var windows = [];
+    for (var i = 24; i < 28; i++) {
+        var a = fade.from[i], b = target[i];
+        var dx = (a[0]-b[0])*256 + a[1]-b[1];
+        var dy = (a[2]-b[2])*256 + a[3]-b[3];
+        var distance = Math.max(Math.abs(dx)/20480, Math.abs(dy)/28160);
+        // A onda mais rápida ganha tempo de acompanhamento antes da reabertura.
+        var preset = resonanceStates[mode];
+        var speed = preset ? Math.min(1, 8 / preset.wave) : 0;
+        var duration = 0.44 + 0.14 * Math.sqrt(Math.min(1, distance)) - 0.04 * speed;
+        windows.push(duration);
+    }
+    return windows;
+}
+// Tempos de luz em ms. Óptica e eixos têm janela própria.
+var stageFadeMs = [440,460,480,520,560,620,680,720,780,840];
+function stageWashProgress(elapsed, mode) {
+    var t = lightClamp(elapsed / stageFadeMs[mode]);
+    return t*(1.8-.8*t);
+}
+function stageTravelMs(continuous, mode) {
+    return continuous ? 1200 : 2320 + 280*(1-stageContrast[mode]);
+}
+function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windows, washProgress) {
+    var wash = washProgress === undefined ? fraction : washProgress;
+    var amount = resonanceSmooth(wash);
+    var color = lightColor(wash);
     var motion = lightTravel(fraction);
     return from.map(function(source, index) {
         var target = to[index];
+        if (index < 24 && wash >= 1) return target;
+        var progress = index < 24 ? wash : fraction;
+        var level = index < 24 ? amount : resonanceSmooth(fraction);
         var mixed = source.map(function(value, channel) {
             if (channel === (index < 24 ? 0 : 5))
-                return lightLevel(value, target[channel], amount, lightFamily(index));
+                return lightLevel(value, target[channel], level, lightFamily(index));
             if (index < 24 && channel < 5) {
                 // Os COBs mantêm uma soma constante de quentes e frios.
                 return resonanceMix(value, target[channel], index < 16 ? color : amount);
             }
-            return fraction < 0.5 ? value : target[channel];
+            return progress < 0.5 ? value : target[channel];
         });
         if (resonanceIsStrobe(index) && (source[4] > 0 || target[4] > 0)) {
             resonanceMorphStrobeWhite(mixed, source, target, amount);
@@ -771,7 +872,9 @@ function resonanceMorph(from, to, fraction, continuousMoves, protectMoves) {
             var movement = source.slice(0, 4).some(function(value, i) { return value !== target[i]; });
             if (discreteChanged || (!continuousMoves && (movement || protectMoves))) {
                 // Fecha o feixe antes do trajeto, espera a posição e só então reabre.
-                var travel = lightTravel((fraction - 0.22) / 0.51);
+                // A troca discreta não deve trocar a curva no meio de um trajeto contínuo.
+                var travel = continuousMoves ? motion :
+                    lightTravel((fraction - 0.22) / (windows ? windows[index - 24] : 0.51));
                 var pan = resonanceMix(source[0] * 256 + source[1], target[0] * 256 + target[1], travel);
                 var tilt = resonanceMix(source[2] * 256 + source[3], target[2] * 256 + target[3], travel);
                 resonanceOptics(mixed, 0, resonancePack(pan, tilt));
@@ -786,8 +889,8 @@ function resonanceMorph(from, to, fraction, continuousMoves, protectMoves) {
             return value !== target[i + 5];
         })) {
             // Mudanças de estrobo/programa fecham o dimmer. A borda dos PARs tem controle separado.
-            mixed[0] = fraction < 0.25 ? lightLevel(source[0], 0, resonanceSmooth(fraction / 0.25), lightFamily(index)) :
-                fraction < 0.52 ? 0 : lightLevel(0, target[0], resonanceSmooth((fraction - 0.52) / 0.48), lightFamily(index));
+            mixed[0] = wash < 0.25 ? lightLevel(source[0], 0, resonanceSmooth(wash / 0.25), lightFamily(index)) :
+                wash < 0.52 ? 0 : lightLevel(0, target[0], resonanceSmooth((wash - 0.52) / 0.48), lightFamily(index));
         }
         return mixed;
     });
@@ -855,7 +958,8 @@ function render(dt,paint=true){
  paletteApply(palette,frame,elapsed,t,mode);
  if(fade){
   let f=Math.min(1,(elapsed-fade.start)/fade.len);
-  frame=resonanceMorph(fade.from,frame,f,fade.continuous,!fade.continuous);
+  if(!fade.windows)fade.windows=resonanceTravelWindows(fade,frame,mode);
+  frame=resonanceMorph(fade.from,frame,f,fade.continuous,!fade.continuous,fade.windows,stageWashProgress(elapsed-fade.start,mode));
   if(f===1)fade=null;
  }
  if(!paint)return;draw(frame);
@@ -874,7 +978,8 @@ function start(on){
 }
 function choose(i){
  const a=resonanceStates[mode],b=resonanceStates[i];
- fade=playing && i!==mode ? {start:elapsed,len:2800+90*Math.abs(i-mode),from:frame,continuous:!fade&&a.anchor===b.anchor&&a.outerAnchor===b.outerAnchor&&a.alternate===undefined&&b.alternate===undefined&&a.prism===b.prism}:null;
+ fade=playing && i!==mode ? {start:elapsed,from:frame,continuous:!fade&&a.anchor===b.anchor&&a.outerAnchor===b.outerAnchor&&a.alternate===undefined&&b.alternate===undefined&&a.prism===b.prism}:null;
+ if(fade)fade.len=stageTravelMs(fade.continuous,i);
  mode=i;
  $('name').textContent=names[i];$('caption').textContent=descriptions[i];
  Array.from($('grid').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));

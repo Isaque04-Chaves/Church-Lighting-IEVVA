@@ -51,7 +51,7 @@ function danceTick(now) {
   positionFade=null;stopDance();return;
  }
  if(positionFade)return;
- if(d.last)d.clock+=Math.min(100,Math.max(0,now-d.last));
+ if(d.last)d.clock+=Math.max(0,now-d.last);
  d.last=now;
  var phase=2*Math.PI*d.clock/[6400,5600,7200,8000][d.pattern];
  var gain=Math.min(1,d.clock/1100);
@@ -156,7 +156,15 @@ function syncPositionPads() {
  pendingPadSync=true;
 }
 function interpolatePosition(from,to,fraction,smooth) {
- var t=Math.max(0,Math.min(1,fraction));if(smooth)t=t*t*(3-2*t);
+ var t=Math.max(0,Math.min(1,fraction));if(smooth){
+  // Rampa senoidal nas bordas, velocidade de cruzeiro de 1,5 vezes a média.
+  var edge=Math.min(t,1-t);
+  if(edge>=1/3)t=1.5*t-0.25;
+  else {
+   var travel=0.75*(edge-Math.sin(3*Math.PI*edge)/(3*Math.PI));
+   t=t<0.5?travel:1-travel;
+  }
+ }
  for(var m=0;m<4;m++){
   var x=(from[m][0]*256+from[m][1])*(1-t)+(to[m][0]*256+to[m][1])*t;
   var y=(from[m][2]*256+from[m][3])*(1-t)+(to[m][2]*256+to[m][3])*t;

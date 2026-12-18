@@ -41,7 +41,7 @@ change('Engine.setFixture(fixtures[j],5,dimmer);','operationWrite(fixtures[j],5,
 change('if (level !== shutterInputs[j]) Engine.setFixture(fixtures[j],6,level);','if (level !== shutterInputs[j]) operationWrite(fixtures[j],6,level);')
 change('if(pendingPadSync&&JSON.stringify(inputPositions())', 'watchPendingPosition();\nif(pendingPadSync&&JSON.stringify(inputPositions())')
 # Aproveita a segunda metade do intervalo de leitura dos pads sem criar outro timer.
-change('var current = inputPositions();','var current = inputPositions();if(choreography)danceTick(Date.now());')
+change('var current = inputPositions();','var current = inputPositions();if(positionFade||choreography)movementTick();')
 change('var readoutAddresses = [200,220,240,260];','positionTick();positionFeedback();\nvar readoutAddresses = [200,220,240,260];')
 change('for(var sync=884;sync<=887;sync++)Engine.stopFunction(sync);Engine.startFunction(command===20?884:886);Engine.startFunction(command===20?885:887);','operationSyncPower(command===20);')
 # Track only the values this router requests, without extra channel reads.
