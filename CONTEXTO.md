@@ -921,3 +921,6 @@ Roteador 643 usa a amostra intermediária também nos focos e no aleatório. Mot
 
 ### Direção artística ao vivo
 Dez estados com desenho espacial de cor e relógios distintos para luz e movimento. Ver QLC Data/ressonancia/README.md para os resultados e o ensaio presencial pendente. A referência inclui as otimizações locais dos eixos.
+
+### Operação de ressonâncias, branco e pares de cores
+O painel usa PARAR EFEITOS (377) para devolver o controle à cena estática. A função 965 permanece interna. A barra 2550 ajusta apenas o branco dos painéis. MOVIMENTOS oferece quatro combinações adicionais com CH8 confirmado, nas pontas e no centro. Ensaio em QLC+ isolado, pendente validação física.

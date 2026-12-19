@@ -31,6 +31,8 @@ Para manter os feixes na posição atual, toque novamente na coreografia ou use 
 
 Os quatro botões de cor aplicam CH8 aos quatro MOVEs, sem alterar posição, brilho ou efeitos: **Branco0, Azul55, Âmbar110 e Vermelho20**. São valores confirmados pelo operador.
 
+Nas combinações **Azul + Branco**, **Âmbar + Branco**, **Azul + Âmbar** e **Verm. + Azul**, a primeira cor ilumina os MOVEs 01 e 04 e a segunda ilumina 02 e 03.
+
 | Combinação | Comandos |
 | --- | --- |
 | PRISMA + GOBO / FORA | Gobo 48 e prisma 128 nos MOVEs 01 e 04. Prisma 64 e Uniforme 64 nos demais |

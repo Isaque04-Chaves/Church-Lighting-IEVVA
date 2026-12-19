@@ -72,7 +72,8 @@ with sync_playwright() as playwright:
             assert match and b'<svg' in b64decode(match[1]), name
         assert page.evaluate('document.documentElement.scrollWidth') <= width, (width, height)
         assert cards.evaluate_all('cards => cards.every(card => card.scrollWidth <= card.clientWidth + 1)')
-        assert page.get_by_role('button', name='PARAR', exact=True).is_visible()
+        assert not page.get_by_role('button', name='PARAR', exact=True).count()
+        assert page.get_by_role('button', name='PARAR EFEITOS', exact=True).is_visible()
         if args.capturas and width in (390, 1280):
             args.capturas.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=args.capturas / f'ressonancia-{width}.png', full_page=True)
@@ -80,10 +81,10 @@ with sync_playwright() as playwright:
             pages.append(page)
         else:
             page.close()
-    print('PASS: seis tamanhos, dez texturas locais, ordem, nomes e botão Parar.')
+    print('PASS: seis tamanhos, dez texturas locais, ordem, nomes e botão Parar Efeitos.')
     if not args.somente_layout:
         phone, desktop = pages
-        desktop.get_by_role('button', name='PARAR', exact=True).click()
+        desktop.get_by_role('button', name='PARAR EFEITOS', exact=True).click()
         desktop.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Inativo'")
         def check_speed(index):
             for client in pages:
@@ -117,7 +118,7 @@ with sync_playwright() as playwright:
                 assert page.get_by_role('button', name=name, exact=False).get_attribute('aria-pressed') == 'true'
             if args.capturas:
                 client.screenshot(path=args.capturas / f'{name}.png', full_page=True)
-        phone.get_by_role('button', name='PARAR', exact=True).click()
+        phone.get_by_role('button', name='PARAR EFEITOS', exact=True).click()
         for page in pages:
             page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Inativo'")
         print('PASS: dois clientes, feedback de transição, troca interrompida e Parar.')
@@ -203,7 +204,7 @@ with sync_playwright() as playwright:
             assert client.locator('.palette-option').nth(1).get_attribute('aria-pressed') == 'true'
         phone.locator('.palette-label').click()
         phone.locator('.palette-option').first.click()
-        phone.get_by_role('button', name='PARAR', exact=True).click()
+        phone.get_by_role('button', name='PARAR EFEITOS', exact=True).click()
         desktop.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Inativo'")
         check_tap(150)
         for index in (0, 1, 2, 4, 3):

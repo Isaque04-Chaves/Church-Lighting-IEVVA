@@ -194,6 +194,13 @@ function operationWrite(fixture,channel,value,time) {
  if(index>=0)operationLevels[index][channel]=value;
  return Engine.setFixture(fixture,channel,value,time||0);
 }
+// CH8 na ordem física 01–04. Primeiro tom nas pontas, segundo no centro.
+var moveWheels = [[0,0,0,0],[55,55,55,55],[110,110,110,110],[20,20,20,20],
+                  [55,0,0,55],[110,0,0,110],[55,110,110,55],[20,55,55,20]];
+function applyMoveWheels(index) {
+ var colors=moveWheels[index];
+ for(var i=0;i<4;i++)operationWrite(fixtures[i],7,colors[i]);
+}
 function operationStatus() {
  var colors=[],optics=[],strobes=[],brightness=[];
  for(var m=0;m<4;m++){
@@ -205,8 +212,14 @@ function operationStatus() {
   brightness.push(Math.round(channels[5]*100/255));
  }
  function same(values,mixed){for(var i=1;i<values.length;i++)if(values[i]!==values[0])return mixed;return values[0];}
- var color=same(colors,-1),colorCode=color===0?0:color===55?1:color===110?2:color===20?3:color===-1?5:4;
- var values=[positionMode,0,colorCode,same(optics,optics.join() === "3,6,6,3"?9:optics.join() === "6,3,3,6"?10:16),same(strobes,4),same(brightness,101)],ranges=[12,7,5,16,4,101];
+ var colorCode=moveWheels.length;
+ for(var k=0;k<moveWheels.length;k++){
+  var wheel=moveWheels[k];
+  if(colors[0]===wheel[0]&&colors[1]===wheel[1]&&colors[2]===wheel[2]&&colors[3]===wheel[3]){
+   colorCode=k;break;
+  }
+ }
+ var values=[positionMode,0,colorCode,same(optics,optics.join() === "3,6,6,3"?9:optics.join() === "6,3,3,6"?10:16),same(strobes,4),same(brightness,101)],ranges=[12,7,moveWheels.length,16,4,101];
  // Dois bytes no interior da faixa de arredondamento mantêm o mesmo estado.
  // O pequeno heartbeat atualiza os monitores ao trocar a página nativa.
  var blink=Math.floor(Date.now()/300)%2;

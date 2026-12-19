@@ -20822,6 +20822,13 @@
    <Command>%20if%28index%3E%3D0%29operationLevels%5Bindex%5D%5Bchannel%5D%3Dvalue%3B</Command>
    <Command>%20return%20Engine.setFixture%28fixture%2Cchannel%2Cvalue%2Ctime%7C%7C0%29%3B</Command>
    <Command>%7D</Command>
+   <Command>%2F%2F%20CH8%20na%20ordem%20f%C3%ADsica%2001%E2%80%9304.%20Primeiro%20tom%20nas%20pontas%2C%20segundo%20no%20centro.</Command>
+   <Command>var%20moveWheels%20%3D%20%5B%5B0%2C0%2C0%2C0%5D%2C%5B55%2C55%2C55%2C55%5D%2C%5B110%2C110%2C110%2C110%5D%2C%5B20%2C20%2C20%2C20%5D%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%5B55%2C0%2C0%2C55%5D%2C%5B110%2C0%2C0%2C110%5D%2C%5B55%2C110%2C110%2C55%5D%2C%5B20%2C55%2C55%2C20%5D%5D%3B</Command>
+   <Command>function%20applyMoveWheels%28index%29%20%7B</Command>
+   <Command>%20var%20colors%3DmoveWheels%5Bindex%5D%3B</Command>
+   <Command>%20for%28var%20i%3D0%3Bi%3C4%3Bi%2B%2B%29operationWrite%28fixtures%5Bi%5D%2C7%2Ccolors%5Bi%5D%29%3B</Command>
+   <Command>%7D</Command>
    <Command>function%20operationStatus%28%29%20%7B</Command>
    <Command>%20var%20colors%3D%5B%5D%2Coptics%3D%5B%5D%2Cstrobes%3D%5B%5D%2Cbrightness%3D%5B%5D%3B</Command>
    <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7B</Command>
@@ -20833,8 +20840,14 @@
    <Command>%20%20brightness.push%28Math.round%28channels%5B5%5D%2A100%2F255%29%29%3B</Command>
    <Command>%20%7D</Command>
    <Command>%20function%20same%28values%2Cmixed%29%7Bfor%28var%20i%3D1%3Bi%3Cvalues.length%3Bi%2B%2B%29if%28values%5Bi%5D%21%3D%3Dvalues%5B0%5D%29return%20mixed%3Breturn%20values%5B0%5D%3B%7D</Command>
-   <Command>%20var%20color%3Dsame%28colors%2C-1%29%2CcolorCode%3Dcolor%3D%3D%3D0%3F0%3Acolor%3D%3D%3D55%3F1%3Acolor%3D%3D%3D110%3F2%3Acolor%3D%3D%3D20%3F3%3Acolor%3D%3D%3D-1%3F5%3A4%3B</Command>
-   <Command>%20var%20values%3D%5BpositionMode%2C0%2CcolorCode%2Csame%28optics%2Coptics.join%28%29%20%3D%3D%3D%20%223%2C6%2C6%2C3%22%3F9%3Aoptics.join%28%29%20%3D%3D%3D%20%226%2C3%2C3%2C6%22%3F10%3A16%29%2Csame%28strobes%2C4%29%2Csame%28brightness%2C101%29%5D%2Cranges%3D%5B12%2C7%2C5%2C16%2C4%2C101%5D%3B</Command>
+   <Command>%20var%20colorCode%3DmoveWheels.length%3B</Command>
+   <Command>%20for%28var%20k%3D0%3Bk%3CmoveWheels.length%3Bk%2B%2B%29%7B</Command>
+   <Command>%20%20var%20wheel%3DmoveWheels%5Bk%5D%3B</Command>
+   <Command>%20%20if%28colors%5B0%5D%3D%3D%3Dwheel%5B0%5D%26%26colors%5B1%5D%3D%3D%3Dwheel%5B1%5D%26%26colors%5B2%5D%3D%3D%3Dwheel%5B2%5D%26%26colors%5B3%5D%3D%3D%3Dwheel%5B3%5D%29%7B</Command>
+   <Command>%20%20%20colorCode%3Dk%3Bbreak%3B</Command>
+   <Command>%20%20%7D</Command>
+   <Command>%20%7D</Command>
+   <Command>%20var%20values%3D%5BpositionMode%2C0%2CcolorCode%2Csame%28optics%2Coptics.join%28%29%20%3D%3D%3D%20%223%2C6%2C6%2C3%22%3F9%3Aoptics.join%28%29%20%3D%3D%3D%20%226%2C3%2C3%2C6%22%3F10%3A16%29%2Csame%28strobes%2C4%29%2Csame%28brightness%2C101%29%5D%2Cranges%3D%5B12%2C7%2CmoveWheels.length%2C16%2C4%2C101%5D%3B</Command>
    <Command>%20%2F%2F%20Dois%20bytes%20no%20interior%20da%20faixa%20de%20arredondamento%20mant%C3%AAm%20o%20mesmo%20estado.</Command>
    <Command>%20%2F%2F%20O%20pequeno%20heartbeat%20atualiza%20os%20monitores%20ao%20trocar%20a%20p%C3%A1gina%20nativa.</Command>
    <Command>%20var%20blink%3DMath.floor%28Date.now%28%29%2F300%29%252%3B</Command>
@@ -20891,7 +20904,7 @@
    <Command></Command>
    <Command>while%20%28true%29%20%7B</Command>
    <Command>for%28var%20optical%3D0%3Boptical%3C5%3Boptical%2B%2B%29%7Bvar%20level%3DEngine.getChannelValue%282%2CopticControlChannels%5Boptical%5D%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Boptical%5D%2Clevel%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%26%26%28%28opticPhysicalChannels%5Boptical%5D%3D%3D%3D8%26%26level%3E0%29%7C%7C%28opticPhysicalChannels%5Boptical%5D%3D%3D%3D9%26%26level%3E7%29%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3BopticManualInputs%5Boptical%5D%3Dlevel%3B%7D</Command>
-   <Command>var%20opticRequest%3DEngine.getChannelValue%282%2C145%29%3Bif%28opticRequest%21%3D%3DlastOpticRequest%29%7Bvar%20command%3DEngine.getChannelValue%282%2C144%29%3Bvar%20power%3Dcommand%3D%3D%3D40%7C%7Ccommand%3D%3D%3D42%3F20%3Acommand%3D%3D%3D41%3F21%3Acommand%3Bif%28power%3D%3D%3D21%29cancelPosition%28%29%3Bif%28command%3D%3D%3D40%7C%7Ccommand%3D%3D%3D41%29command%3D5%3Belse%20if%28command%3D%3D%3D42%29command%3D1%3Bif%28command%3D%3D%3D8%7C%7Ccommand%3D%3D%3D9%29%7BpairedOptics%28command%29%3B%7Delse%20if%28command%3E%3D1%26%26command%3C%3D7%29%7Bvar%20options%3D%5B%5Bnull%2C16%2C0%2C0%2C0%5D%2C%5Bnull%2C0%2C64%2C0%2C0%5D%2C%5Bnull%2C160%2C0%2C0%2C0%5D%2C%5Bnull%2C48%2C128%2C0%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%2C%5Bnull%2C64%2C200%2C96%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%5D%3Bvar%20settings%3Doptions%5Bcommand-1%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20k%3D0%3Bk%3C5%3Bk%2B%2B%29if%28settings%5Bk%5D%21%3D%3Dnull%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Bk%5D%2Csettings%5Bk%5D%29%3Bif%28command%21%3D%3D7%26%26%28settings%5B1%5D%3E0%7C%7Csettings%5B2%5D%3E7%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3Bif%28command%3D%3D%3D7%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2C0%29%3B%7Delse%20if%28command%3E%3D10%26%26command%3C%3D13%29%7Bvar%20strobe%3D%5B0%2C25%2C90%2C180%5D%5Bcommand-10%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2Cstrobe%29%3B%7Dif%28command%3E%3D30%26%26command%3C%3D33%29%7Bvar%20color%3D%5B0%2C55%2C110%2C20%5D%5Bcommand-30%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C7%2Ccolor%29%3B%7Dif%28power%3D%3D%3D20%7C%7Cpower%3D%3D%3D21%29%7BoperationSyncPower%28power%3D%3D%3D20%29%3BpowerTarget%3Dpower%3D%3D%3D20%3F255%3A0%3BpendingPowerSync%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2CpowerTarget%2C700%29%3B%7DlastOpticRequest%3DopticRequest%3B%7D</Command>
+   <Command>var%20opticRequest%3DEngine.getChannelValue%282%2C145%29%3Bif%28opticRequest%21%3D%3DlastOpticRequest%29%7Bvar%20command%3DEngine.getChannelValue%282%2C144%29%3Bvar%20power%3Dcommand%3D%3D%3D40%7C%7Ccommand%3D%3D%3D42%3F20%3Acommand%3D%3D%3D41%3F21%3Acommand%3Bif%28power%3D%3D%3D21%29cancelPosition%28%29%3Bif%28command%3D%3D%3D40%7C%7Ccommand%3D%3D%3D41%29command%3D5%3Belse%20if%28command%3D%3D%3D42%29command%3D1%3Bif%28command%3D%3D%3D8%7C%7Ccommand%3D%3D%3D9%29%7BpairedOptics%28command%29%3B%7Delse%20if%28command%3E%3D1%26%26command%3C%3D7%29%7Bvar%20options%3D%5B%5Bnull%2C16%2C0%2C0%2C0%5D%2C%5Bnull%2C0%2C64%2C0%2C0%5D%2C%5Bnull%2C160%2C0%2C0%2C0%5D%2C%5Bnull%2C48%2C128%2C0%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%2C%5Bnull%2C64%2C200%2C96%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%5D%3Bvar%20settings%3Doptions%5Bcommand-1%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20k%3D0%3Bk%3C5%3Bk%2B%2B%29if%28settings%5Bk%5D%21%3D%3Dnull%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Bk%5D%2Csettings%5Bk%5D%29%3Bif%28command%21%3D%3D7%26%26%28settings%5B1%5D%3E0%7C%7Csettings%5B2%5D%3E7%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3Bif%28command%3D%3D%3D7%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2C0%29%3B%7Delse%20if%28command%3E%3D10%26%26command%3C%3D13%29%7Bvar%20strobe%3D%5B0%2C25%2C90%2C180%5D%5Bcommand-10%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2Cstrobe%29%3B%7Dif%28command%3E%3D30%26%26command%3C30%2BmoveWheels.length%29applyMoveWheels%28command-30%29%3Bif%28power%3D%3D%3D20%7C%7Cpower%3D%3D%3D21%29%7BoperationSyncPower%28power%3D%3D%3D20%29%3BpowerTarget%3Dpower%3D%3D%3D20%3F255%3A0%3BpendingPowerSync%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2CpowerTarget%2C700%29%3B%7DlastOpticRequest%3DopticRequest%3B%7D</Command>
    <Command></Command>
    <Command>var%20applyLimits%3DEngine.getChannelValue%282%2C143%29%3Bif%28applyLimits%3D%3D%3D255%26%26limitsTrigger%21%3D%3D255%26%26loadDegreeLimits%28%29%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29writePosition%28m%2Crequests%5Bm%5D%29%3B%7DlimitsTrigger%3DapplyLimits%3B</Command>
    <Command>var%20nextMode%20%3D%20-1%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%203%3B%20j%2B%2B%29%20if%20%28Engine.isFunctionRunning%28638%20%2B%20j%29%29%20nextMode%20%3D%20j%3B</Command>
@@ -24208,6 +24221,50 @@
    <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
+  <Function ID="1046" Type="Script" Name="MOVEs / COR / AZUL + BRANCO" Path="Grupos/MOVES" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>SingleShot</RunOrder>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFixture%2838%2C144%2C34%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
+   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
+  </Function>
+  <Function ID="1047" Type="Script" Name="MOVEs / COR / AMBAR + BRANCO" Path="Grupos/MOVES" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>SingleShot</RunOrder>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFixture%2838%2C144%2C35%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
+   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
+  </Function>
+  <Function ID="1048" Type="Script" Name="MOVEs / COR / AZUL + AMBAR" Path="Grupos/MOVES" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>SingleShot</RunOrder>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFixture%2838%2C144%2C36%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
+   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
+  </Function>
+  <Function ID="1049" Type="Script" Name="MOVEs / COR / VERM. + AZUL" Path="Grupos/MOVES" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>SingleShot</RunOrder>
+   <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
+   <Command>Engine.stopOnExit%28false%29%3B</Command>
+   <Command>Engine.setFixture%2838%2C144%2C37%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
+   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
+   <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
+  </Function>
   <Function ID="877" Type="Script" Name="MOVEs / COR / AZUL" Path="Grupos/MOVES" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
@@ -24757,7 +24814,7 @@
    <Command>var%20resonanceWhite%20%3D%20%5B255%2C%20255%2C%20255%5D%3B</Command>
    <Command>%2F%2F%20Posi%C3%A7%C3%B5es%20da%20roda%20%28CH8%29%20confirmadas%20no%20equipamento.</Command>
    <Command>var%20resonanceMoveColors%20%3D%20%7Bwhite%3A0%2C%20red%3A20%2C%20blue%3A55%2C%20amber%3A110%7D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Per%C3%ADodos%20no%20rel%C3%B3gio%20do%20motor.%20As%20amplitudes%20s%C3%A3o%20fra%C3%A7%C3%B5es%20da%20escala%20nominal%20de%20cada%20eixo.</Command>
    <Command>var%20resonanceStates%20%3D%20%5B</Command>
    <Command>%20%20%20%20%7Blight%3Asupernova%2C%20period%3A13%2C%20wave%3A8%2C%20pan%3A0.10%2C%20tilt%3A0.10%2C%20anchor%3AresonanceAltar%2C%20alternate%3AresonanceSides%2C%20route%3A36%2C%20prism%3A%27outer%27%2C%20outerColor%3AresonanceMoveColors.red%7D%2C</Command>
@@ -24772,7 +24829,7 @@
    <Command>%20%20%20%20%7Blight%3Aglory%2C%20%20%20%20%20period%3A17%2C%20wave%3A9%2C%20pan%3A0.013%2Ctilt%3A0.006%2C%20%20%20%20anchor%3AresonanceRoof%2C%20strobeBed%3A%5B7%2C6%2C100%5D%7D</Command>
    <Command>%5D%3B</Command>
    <Command>var%20resonanceStop%20%3D%20resonanceStates.length%20%2B%201%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20resonanceOptics%28row%2C%20start%2C%20values%29%20%7B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20values.length%3B%20i%2B%2B%29%20row%5Bstart%20%2B%20i%5D%20%3D%20Math.round%28values%5Bi%5D%29%3B</Command>
    <Command>%7D</Command>
@@ -24865,7 +24922,7 @@
    <Command>%20%20%20%20return%20%5B145%20%2B%2014%20%2A%20rays%20%2B%207%20%2A%20shimmer%2C%20resonanceColor%28%5B31%2C%2020%2C%2011%5D%2C%20%5B25%2C%2025%2C%2031%5D%2C%20shimmer%29%2C</Command>
    <Command>%20%20%20%20%20%20%20%20165%20%2B%2042%20%2A%20rays%20%2B%2022%20%2A%20shimmer%2C%20136%20%2B%2014%20%2A%20shimmer%2C%200.22%20%2B%200.18%20%2A%20rays%20%2B%200.06%20%2A%20drift%2C%200.65%20%2A%20rays%20%2B%200.35%20%2A%20shimmer%5D%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Arredonda%20somente%20o%20encontro%20com%20o%20limite%2C%20com%20derivada%20de%201%20at%C3%A9%200.</Command>
    <Command>function%20resonanceOffset%28delta%2C%20margin%29%20%7B</Command>
    <Command>%20%20%20%20var%20magnitude%20%3D%20Math.abs%28delta%29%3B</Command>
@@ -24882,7 +24939,7 @@
    <Command>%20%20%20%20%20%20%20%20tilt%3A%20aim.tilt%20%2B%20resonanceOffset%28tilt%20%2A%2028160%2C%20aim.tiltMargin%29</Command>
    <Command>%20%20%20%20%7D%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20supernovaInnerTravelTime%28time%2C%20route%29%20%7B</Command>
    <Command>%20%20%20%20var%20roundTrip%20%3D%202%20%2A%20route%3B</Command>
    <Command>%20%20%20%20%2F%2F%20Depois%20da%20primeira%20ida%20e%20volta%2C%20segure%20os%20internos%20na%20frente%20durante%20uma%20volta%20dos%20externos.</Command>
@@ -24892,7 +24949,7 @@
    <Command>%20%20%20%20var%20completedPauses%20%3D%20Math.floor%28elapsed%20%2F%20interval%29%3B</Command>
    <Command>%20%20%20%20return%20time%20-%20completedPauses%20%2A%20roundTrip%20-%20Math.min%28elapsed%20%25%20interval%2C%20roundTrip%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Oito%20ondas%20do%20rel%C3%B3gio%20dos%20MOVEs.%20Duas%20originais%2C%20duas%20de%20entrada%2C</Command>
    <Command>%2F%2F%20duas%20com%20o%20novo%20desenho%20e%20duas%20de%20sa%C3%ADda.%20O%20Tap%20continua%20regendo%20a%20fase.</Command>
    <Command>function%20resonanceFormation%28kind%2C%20cycles%2C%20index%2C%20pan%2C%20tilt%29%20%7B</Command>
@@ -24946,7 +25003,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20return%20%5Bpan%20%2B%20%28x%20-%20pan%29%20%2A%20mix%2C%20tilt%20%2B%20%28y%20-%20tilt%29%20%2A%20mix%5D%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20resonanceRenderMove%28row%2C%20state%2C%20time%2C%20index%2C%20position%2C%20routeTime%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28routeTime%20%3D%3D%3D%20undefined%29%20routeTime%20%3D%20time%3B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%3B</Command>
@@ -25054,7 +25111,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20resonanceOptics%28row%2C%206%2C%20%5B0%2C%20color%2C%20gobo%2C%20prismValue%2C%20prismValue%20%3F%20127%20%3A%200%2C%20gobo%20%3F%200%20%3A%2064%2C%200%5D%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Cada%20entrada%20descreve%20a%20dura%C3%A7%C3%A3o%20do%20motivo%20e%20a%20fase%20do%20primeiro%20acento.</Command>
    <Command>%2F%2F%20A%20onda%20dos%20MOVEs%20tem%20sua%20pr%C3%B3pria%20divis%C3%A3o%20para%20respeitar%20os%20tempos%20mec%C3%A2nicos.</Command>
    <Command>var%20tapPhrases%20%3D%20%5B</Command>
@@ -25069,7 +25126,7 @@
    <Command>%20%20%20%20%7Bbeats%3A8%2C%20offset%3A0.5%2C%20move%3A8%7D%2C%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Nebula</Command>
    <Command>%20%20%20%20%7Bbeats%3A16%2C%20offset%3A0.5%2C%20move%3A8%7D%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Glory</Command>
    <Command>%5D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Fra%C3%A7%C3%B5es%20do%20ciclo%20da%20luz%2C%20na%20ordem%20l%C3%B3gica%2001%E2%80%9304.%20O%20Tap%20usa%20a%20mesma</Command>
    <Command>%2F%2F%20propor%C3%A7%C3%A3o%20da%20frase.%20Os%20PARs%20continuam%20marcando%20os%20tempos%20de%20refer%C3%AAncia.</Command>
    <Command>%2F%2F%20Nos%20COBs%2C%20a%20base%20sustenta%20parte%20do%20pico%20nos%20vales%20sem%20aumentar%20o%20m%C3%A1ximo.</Command>
@@ -25086,7 +25143,7 @@
    <Command>%20%20%20%20%7Bcob%3A%5B.02%2C.11%2C.05%2C.14%5D%2C%20panel%3A%5B.16%2C.04%2C.13%2C.01%5D%2C%20base%3A154%2C%20depth%3A.65%7D%2C%20%2F%2F%20Nebula</Command>
    <Command>%20%20%20%20%7Bcob%3A%5B.06%2C.02%2C.02%2C.06%5D%2C%20panel%3A%5B.18%2C.10%2C.10%2C.18%5D%2C%20base%3A150%2C%20depth%3A.60%7D%20%20%2F%2F%20Glory</Command>
    <Command>%5D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Geometria%20da%20cor%20na%20linha%20dos%20PARs.%20O%20painel%20responde%20do%20plano%20posterior.</Command>
    <Command>%2F%2F%20Fases%20cont%C3%ADnuas%20em%20ciclos%2C%20sem%20sorteio%20nem%20mudan%C3%A7a%20de%20posi%C3%A7%C3%A3o%20dos%20feixes.</Command>
    <Command>function%20stagePhase%28state%2C%20x%2C%20cycle%2C%20drift%29%20%7B</Command>
@@ -25105,7 +25162,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
    <Command>var%20stageContrast%20%3D%20%5B1%2C.96%2C.90%2C.81%2C.74%2C.64%2C.54%2C.45%2C.31%2C.16%5D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20A%20tinta%20original%20atravessa%20a%20linha%20seguindo%20a%20abertura%20dos%20fachos.</Command>
    <Command>%2F%2F%20A%20temperatura%20frontal%20responde%20em%20contraponto%20sem%20mudar%20o%20n%C3%ADvel%20de%20rosto.</Command>
    <Command>function%20stageCompose%28values%2Cstate%2Cx%2Ccycle%2Cdrift%2Cbeam%2Cindex%29%20%7B</Command>
@@ -25135,7 +25192,7 @@
    <Command>%20%20%20%20%20%20%20%20values%5B5%5D%20%2A%3D%20.72%2B.28%2Abeam%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%2C%20moveTime%2C%20tap%2C%20waveTime%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28waveTime%20%3D%3D%3D%20undefined%29%20waveTime%20%3D%20moveTime%20%3D%3D%3D%20undefined%20%3F%20time%20%3A%20moveTime%3B</Command>
    <Command>%20%20%20%20if%20%28moveTime%20%3D%3D%3D%20undefined%29%20moveTime%20%3D%20time%3B</Command>
@@ -25180,11 +25237,11 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20return%20rows%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Par%C3%A2metros%20iniciais%20de%20ensaio%2C%20n%C3%A3o%20medi%C3%A7%C3%B5es%20fotom%C3%A9tricas.</Command>
    <Command>%2F%2F%20Expoente%201%20conserva%20a%20mistura%20linear%20em%20DMX.%20Corre%C3%A7%C3%A3o%20apenas%20no%20dimmer.</Command>
    <Command>var%20lightGamma%20%3D%20%7Bpar%3A1.18%2C%20cob%3A1.04%2C%20panel%3A1.26%2C%20move%3A1.22%7D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20lightClamp%28t%29%20%7B</Command>
    <Command>%20%20%20%20return%20Math.min%281%2C%20Math.max%280%2C%20t%29%29%3B</Command>
    <Command>%7D</Command>
@@ -25242,7 +25299,7 @@
    <Command>function%20lightBeam%28t%29%20%7B</Command>
    <Command>%20%20%20%20return%20Math.pow%28resonanceSmooth%28t%29%2ClightGamma.move%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20A%20fase%20%C3%A9%20cont%C3%ADnua%2C%20inclusive%20antes%20do%20primeiro%20tempo.%20O%20acento%20principal</Command>
    <Command>%2F%2F%20permanece%20na%20refer%C3%AAncia%20de%20cada%20frase.%20Os%20ecos%20usam%20o%20mesmo%20rel%C3%B3gio.</Command>
    <Command>function%20musicalLight%28state%2C%20phase%2C%20x%2C%20drift%2C%20synced%29%20%7B</Command>
@@ -25314,7 +25371,7 @@
    <Command>%20%20%20%20%20%20%20%20white%20%3D%2011%2Abreath%3B</Command>
    <Command>%20%20%20%20%20%20%20%20reply%20%3D%20breath%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%20%20%20%20%2F%2F%20Reserva%20de%20intensidade%20proporcional%20%C3%A0%20folga.%20Sem%20recorte%20de%20picos.</Command>
    <Command>%20%20%20%20v%5B0%5D%20%2B%3D%20rise%20%3E%200%20%3F%20rise%2A%28255-v%5B0%5D%29%2F120%20%3A%20rise%3B</Command>
    <Command>%20%20%20%20v%5B2%5D%20%3D%20v%5B2%5D%2A%281-0.35%2Aprepare%29%20%2B%20white%2A%281-v%5B2%5D%2F255%29%3B</Command>
@@ -25324,7 +25381,7 @@
    <Command>%20%20%20%20v%5B5%5D%20%2B%3D%20%28state%20%3C%205%20%3F%200.30%20%3A%200.12%29%2Areply%2A%281-v%5B5%5D%29%3B</Command>
    <Command>%20%20%20%20return%20v%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Tap%20Tempo%20da%20Resson%C3%A2ncia.%20Um%20%C3%BAnico%20rel%C3%B3gio%20na%20mesa%2C%20independente%20do%20BPM%20global.</Command>
    <Command>%2F%2F%20A%20fun%C3%A7%C3%A3o%20982%20n%C3%A3o%20tem%20aparelhos.%20O%20atributo%205%20seleciona%20velocidade%20ou%20toque.</Command>
    <Command>%2F%2F%20O%20atributo%206%20guarda%20os%2016%20bits%20do%20instante%20em%20unidades%20de%201%2F256%20%280%E2%80%93359%29.</Command>
@@ -25334,16 +25391,16 @@
    <Command>%20%20%20%20var%20age%20%3D%20%28now%20-%20stamp%20%2B%2065536%29%20%25%2065536%3B</Command>
    <Command>%20%20%20%20return%20age%20%3C%3D%20300%20%3F%20now%20-%20age%20%3A%20now%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Sem%20pedido%20na%20abertura%2C%20assume%20Normal.</Command>
    <Command>var%20speedLevels%20%3D%20%5B100%2C%200%2C%2040%2C%2070%2C%20100%2C%20130%5D%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20tapClock%28%29%20%7B</Command>
    <Command>%20%20%20%20return%20%7Btimes%3A%5B%5D%2C%20recent%3A%5B%5D%2C%20firstBeat%3A0%2C%20period%3A0%2C%20origin%3A0%2C%20beat%3A0%2C%20count%3A0%2C%20confirmed%3A0%2C%20candidate%3Anull%2C</Command>
    <Command>%20%20%20%20%20%20%20%20moveState%3A-1%2C%20divide%3Afalse%2C</Command>
    <Command>%20%20%20%20%20%20%20%20blend%3A0%2C%20speed%3A0%2C%20command%3A0%2C%20manual%3A100%2C%20feedback%3A-1%7D%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20tapReset%28clock%29%20%7B</Command>
    <Command>%20%20%20%20clock.times%20%3D%20%5B%5D%3B</Command>
    <Command>%20%20%20%20clock.recent%20%3D%20%5B%5D%3B</Command>
@@ -25352,7 +25409,7 @@
    <Command>%20%20%20%20clock.moveState%20%3D%20-1%3B</Command>
    <Command>%20%20%20%20clock.period%20%3D%200%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Ajuste%20linear%20dos%20%C3%BAltimos%20oito%20toques.%20Usa%20todos%20os%20instantes%2C%20sem%20propagar</Command>
    <Command>%2F%2F%20o%20erro%20de%20um%20intervalo%20curto%20para%20os%20demais.%20Limites%20musicais%20de%2045%20a%20200%20BPM.</Command>
    <Command>function%20tapFit%28clock%29%20%7B</Command>
@@ -25374,7 +25431,7 @@
    <Command>%20%20%20%20clock.origin%20%3D%20start%20-%20clock.firstBeat%20%2A%20period%3B</Command>
    <Command>%20%20%20%20clock.count%20%3D%20clock.confirmed%20%3D%20Math.min%28n%2C%204%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Um%20toque%20sozinho%20s%C3%B3%20arma%20a%20medi%C3%A7%C3%A3o.%20Dois%20intervalos%20novos%20compat%C3%ADveis</Command>
    <Command>%2F%2F%20permitem%20trocar%20de%20andamento%20sem%20depender%20do%20tempo%20de%20espera%20de%20uma%20frase.</Command>
    <Command>function%20tapHit%28clock%2C%20instant%2C%20beat%29%20%7B</Command>
@@ -25481,7 +25538,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20tapFit%28clock%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20tapUpdate%28clock%2C%20command%2C%20now%2C%20dt%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28command%20%21%3D%3D%20clock.command%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20clock.command%20%3D%20command%3B</Command>
@@ -25521,7 +25578,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20clock.blend%20%3D%20Math.max%280%2C%20Math.min%281%2C%20clock.blend%20%2B%20%28clock.period%20%3F%20dt%20%3A%20-dt%29%20%2F%200.7%29%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20A%20leitura%20BPM%20usa%20um%20atributo%20de%20EFX%20sem%20aparelhos.%20Serve%20para%20as%20seis</Command>
    <Command>%2F%2F%20p%C3%A1ginas%20sem%20enviar%20pulsos%20a%20cada%20batida%20pela%20rede.</Command>
    <Command>function%20tapDisplay%28clock%2C%20now%29%20%7B</Command>
@@ -25538,7 +25595,7 @@
    <Command>%20%20%20%20%20%20%20%20clock.feedback%20%3D%20countByte%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20tapMoveRate%28clock%2C%20state%2C%20moveTime%2C%20dt%29%20%7B</Command>
    <Command>%20%20%20%20var%20wave%20%3D%20resonanceStates%5Bstate%5D.wave%3B</Command>
    <Command>%20%20%20%20var%20beats%20%3D%20tapPhrases%5Bstate%5D.move%3B</Command>
@@ -25555,7 +25612,7 @@
    <Command>%20%20%20%20error%20-%3D%20Math.round%28error%29%3B</Command>
    <Command>%20%20%20%20return%20Math.min%281%2C%20%28rate%20%2B%20Math.max%28-rate%20%2A%200.25%2C%20Math.min%28rate%20%2A%200.25%2C%20error%29%29%29%20%2F%20maxRate%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Mescla%20os%20par%C3%A2metros%20de%20luz%20antes%20da%20convers%C3%A3o%20para%20RGBW.%20Assim%20os%20pain%C3%A9is</Command>
    <Command>%2F%2F%20continuam%20integralmente%20brancos%20nos%20acentos%20e%20a%20roda%20nunca%20%C3%A9%20interpolada.</Command>
    <Command>function%20tapLight%28state%2C%20cycle%2C%20musical%2C%20x%2C%20drift%2C%20amount%29%20%7B</Command>
@@ -25569,7 +25626,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20return%20target%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Receitas%20compiladas%20pelo%20gerador.%20Zero%20conserva%20o%20quadro%20nativo%20sem%20convers%C3%A3o.</Command>
    <Command>function%20paletteClock%28%29%20%7B</Command>
    <Command>%20%20%20%20return%20%7Bid%3A0%2C%20from%3Anull%2C%20last%3Anull%2C%20start%3A0%2C%20wheels%3A%5B%5D%7D%3B</Command>
@@ -25682,7 +25739,7 @@
    <Command>%20%20%20%20clock.last%20%3D%20frame%3B</Command>
    <Command>%20%20%20%20return%20frame%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20O%20espelho%20interno%20conserva%20a%20mistura%20normal%20do%20QLC%2B.%20S%C3%B3%20este%20motor%20escreve%20as%20luzes%20f%C3%ADsicas.</Command>
    <Command>function%20resonanceBlankFrame%28%29%20%7B</Command>
    <Command>%20%20%20%20return%20resonanceFixtures.map%28function%28fixture%29%20%7B</Command>
@@ -25740,13 +25797,8 @@
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceStableBase%20%3D%20accepted%3B</Command>
    <Command>%20%20%20%20%7D%20else%20resonanceZeroPending%20%3D%20%7B%7D%3B</Command>
-   <Command>%20%20%20%20var%20frame%20%3D%20resonanceCopy%28resonanceStableBase%20%7C%7C%20resonanceBlankFrame%28%29%29%3B</Command>
-   <Command>%20%20%20%20for%20%28var%20index%20%3D%200%3B%20index%20%3C%20frame.length%3B%20index%2B%2B%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28resonanceIsStrobe%28index%29%20%26%26%20frame%5Bindex%5D%5B4%5D%20%3E%200%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28frame%5Bindex%5D%2C%201%2C%20%5B255%2C%20255%2C%20255%5D%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20return%20frame%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20A%20cena%20898%20soma%20apenas%20CH5.%20As%20receitas%20de%20branco%20j%C3%A1%20fornecem%20RGB%20integral.</Command>
+   <Command>%20%20%20%20return%20resonanceCopy%28resonanceStableBase%20%7C%7C%20resonanceBlankFrame%28%29%29%3B</Command>
    <Command>%7D</Command>
    <Command>function%20resonanceIsStrobe%28index%29%20%7B</Command>
    <Command>%20%20%20%20return%20index%20%3E%3D%2020%20%26%26%20index%20%3C%2024%3B</Command>
@@ -25802,7 +25854,10 @@
    <Command>%20%20%20%20%20%20%20%20return%20next%3B</Command>
    <Command>%20%20%20%20%7D%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
+   <Command>function%20fullPanelWhite%28row%29%20%7B</Command>
+   <Command>%20%20%20%20return%20%21row%5B4%5D%20%7C%7C%20%28row%5B1%5D%20%3D%3D%3D%20255%20%26%26%20row%5B2%5D%20%3D%3D%3D%20255%20%26%26%20row%5B3%5D%20%3D%3D%3D%20255%29%3B</Command>
+   <Command>%7D</Command>
    <Command>function%20resonanceMorphStrobeWhite%28mixed%2C%20source%2C%20target%2C%20amount%29%20%7B</Command>
    <Command>%20%20%20%20%2F%2F%20O%20zero%20desta%20escala%20%C3%A9%20RGB%20255%3A%20valores%20positivos%20s%C3%A3o%20branco%20dedicado.</Command>
    <Command>%20%20%20%20var%20white%20%3D%20255%3B</Command>
@@ -25814,7 +25869,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20mixed%5B4%5D%20%3D%20Math.max%280%2C%20white%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Calcula%20uma%20janela%20por%20aparelho%2C%20uma%20%C3%BAnica%20vez%20por%20transi%C3%A7%C3%A3o.</Command>
    <Command>%2F%2F%20Curso%20normalizado%20por%20eixo.%20A%20viagem%20termina%20antes%20da%20reabertura%20%2882%25%29.</Command>
    <Command>function%20resonanceTravelWindows%28fade%2C%20target%2C%20mode%29%20%7B</Command>
@@ -25860,7 +25915,7 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20return%20progress%20%3C%200.5%20%3F%20value%20%3A%20target%5Bchannel%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28resonanceIsStrobe%28index%29%20%26%26%20%28source%5B4%5D%20%3E%200%20%7C%7C%20target%5B4%5D%20%3E%200%29%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28resonanceIsStrobe%28index%29%20%26%26%20fullPanelWhite%28source%29%20%26%26%20fullPanelWhite%28target%29%20%26%26%20%28source%5B4%5D%20%3E%200%20%7C%7C%20target%5B4%5D%20%3E%200%29%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceMorphStrobeWhite%28mixed%2C%20source%2C%20target%2C%20amount%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28index%20%3E%3D%2024%29%20%7B</Command>
@@ -25950,7 +26005,7 @@
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20Comp%C3%B5e%20s%C3%B3%20as%20cores%20de%20Culto%20sobre%20a%20entrada%20nativa%20de%20700%20ms.</Command>
    <Command>%2F%2F%20A%20posi%C3%A7%C3%A3o%2C%20o%20brilho%20geral%2C%20a%20borda%20e%20os%20programas%20continuam%20independentes.</Command>
    <Command>var%20worshipDurations%20%3D%20%5B1250%2C880%2C1080%2C1650%2C920%2C1450%5D%3B</Command>
@@ -25959,12 +26014,12 @@
    <Command>%20%20%20%20var%20mix%20%3D%20%5BlightColor%28t%29%2C%20lightEaseOut%28t%29%2C%20resonanceSmooth%28t%29%2C</Command>
    <Command>%20%20%20%20%20%20%20%20lightTravel%28t%29%2C%200.5%2A%28lightEaseOut%28t%29%2Bt%29%2C%200.5%2A%28lightEaseIn%28t%29%2BlightColor%28t%29%29%5D%5Bfade.id-1%5D%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%3D0%3Bi%3C24%3Bi%2B%2B%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28i%3E%3D20%29%20resonanceMorphStrobeWhite%28base%5Bi%5D%2Cfade.from%5Bi%5D%2Cbase%5Bi%5D.slice%28%29%2Cmix%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28i%3E%3D20%20%26%26%20fullPanelWhite%28base%5Bi%5D%29%20%26%26%20fullPanelWhite%28fade.from%5Bi%5D%29%29%20resonanceMorphStrobeWhite%28base%5Bi%5D%2Cfade.from%5Bi%5D%2Cbase%5Bi%5D.slice%28%29%2Cmix%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20else%20for%20%28var%20ch%3D1%3Bch%3C%3D4%3Bch%2B%2B%29%20base%5Bi%5D%5Bch%5D%3DresonanceMix%28fade.from%5Bi%5D%5Bch%5D%2Cbase%5Bi%5D%5Bch%5D%2Cmix%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20return%20t%3E%3D1%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>var%20resonanceOutput%20%3D%20resonanceBlankFrame%28%29%3B</Command>
    <Command>var%20resonancePositions%20%3D%20%7B%7D%3B</Command>
@@ -26032,7 +26087,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20if%20%28black%20%7C%7C%20resonanceMode%3E%3D0%20%7C%7C%20resonanceFade%20%7C%7C%20resonanceService%29%20worshipFade%3Dnull%3B</Command>
    <Command>%20%20%20%20if%20%28worshipFade%20%26%26%20worshipBlend%28base%2CworshipFade%2Cnow%29%29%20worshipFade%3Dnull%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%20%20%20%20if%20%28black%20%21%3D%3D%20resonanceBlackout%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20Engine.setBlackout%28black%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceBlackout%20%3D%20black%3B</Command>
@@ -26076,7 +26131,7 @@
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20resonanceRequest%20%3D%20request%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%20%20%20%20var%20watchBase%20%3D%20resonanceMode%20%3E%3D%200%20%3F%20now%20%3E%3D%20resonanceArmAt%20%3A%20resonanceService%20%26%26%20%21resonanceFade%3B</Command>
    <Command>%20%20%20%20if%20%28%21black%20%26%26%20watchBase%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceBaseline%20%21%3D%3D%20baseLight%29%20resonanceGuard%2B%2B%3B</Command>
@@ -28967,16 +29022,6 @@
     <Level LowLimit="0" HighLimit="2" Value="0"/>
     <Input ID="0" Universe="2" Channel="258"/>
    </Slider>
-   <Button Caption="PARAR" ID="2607">
-    <WindowState Visible="True" X="664" Y="12" Width="302" Height="52"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4285609289</BackgroundColor>
-     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="965"/>
-    <Action>Toggle</Action>
-   </Button>
    <Slider Caption="INTENSIDADE GERAL" ID="2609" WidgetStyle="Slider" InvertedAppearance="false">
     <WindowState Visible="True" X="1262" Y="637" Width="262" Height="194"/>
     <Appearance>
@@ -29259,7 +29304,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="PARAR EFEITOS" ID="2616">
-    <WindowState Visible="True" X="990" Y="12" Width="262" Height="54"/>
+    <WindowState Visible="True" X="664" Y="12" Width="588" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279393632</BackgroundColor>
@@ -29506,7 +29551,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="BRANCO" ID="2160">
-    <WindowState Visible="True" X="14" Y="502" Width="331" Height="58"/>
+    <WindowState Visible="True" X="14" Y="502" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4283655557</BackgroundColor>
@@ -29515,8 +29560,48 @@
     <Function ID="876"/>
     <Action>Toggle</Action>
    </Button>
+   <Button Caption="VERM. + AZUL" ID="2173">
+    <WindowState Visible="True" X="1211" Y="502" Width="160" Height="58"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4286660452</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="1049"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="AZUL + AMBAR" ID="2172">
+    <WindowState Visible="True" X="1040" Y="502" Width="160" Height="58"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4283716218</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="1048"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="AMBAR + BRANCO" ID="2171">
+    <WindowState Visible="True" X="869" Y="502" Width="160" Height="58"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4286667820</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="1047"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="AZUL + BRANCO" ID="2170">
+    <WindowState Visible="True" X="698" Y="502" Width="160" Height="58"/>
+    <Appearance>
+     <ForegroundColor>4293455603</ForegroundColor>
+     <BackgroundColor>4281422723</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="1046"/>
+    <Action>Toggle</Action>
+   </Button>
    <Button Caption="AZUL" ID="2161">
-    <WindowState Visible="True" X="356" Y="502" Width="331" Height="58"/>
+    <WindowState Visible="True" X="185" Y="502" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280893777</BackgroundColor>
@@ -29526,7 +29611,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="VERMELHO" ID="2163">
-    <WindowState Visible="True" X="1040" Y="502" Width="331" Height="58"/>
+    <WindowState Visible="True" X="527" Y="502" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4288958015</BackgroundColor>
@@ -29546,7 +29631,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="AMBAR" ID="2162">
-    <WindowState Visible="True" X="698" Y="502" Width="331" Height="58"/>
+    <WindowState Visible="True" X="356" Y="502" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4287265561</BackgroundColor>

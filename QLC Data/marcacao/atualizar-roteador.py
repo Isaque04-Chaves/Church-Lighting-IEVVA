@@ -50,9 +50,11 @@ for before in [
  'Engine.setFixture(fixtures[m],opticPhysicalChannels[k],settings[k])',
  'if(command===7)for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,0)',
  'Engine.setFixture(fixtures[m],6,strobe)',
- 'Engine.setFixture(fixtures[m],7,color)',
+
  'Engine.setFixture(fixtures[m],5,powerTarget,800)'
 ]:change(before,before.replace('Engine.setFixture','operationWrite'))
+change('if(command>=30&&command<=33){var color=[0,55,110,20][command-30];for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],7,color);}',
+       'if(command>=30&&command<30+moveWheels.length)applyMoveWheels(command-30);')
 change('operationWrite(fixtures[m],5,powerTarget,800)','operationWrite(fixtures[m],5,powerTarget,700)')
 change('[null,0,0,0,0]];var settings','[null,0,0,64,0]];var settings')
 change('[null,48,180,0,0]','[null,48,128,0,0]')

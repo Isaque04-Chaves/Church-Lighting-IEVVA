@@ -8,15 +8,15 @@ Ajustamos a média do dimmer frontal em Supernova, Voltage, Prisma e Vortex, con
 
 Para reproduzir a comparação, execute `node verificacao/comparar-artistica.cjs` em `QLC Data` com o histórico Git disponível. A saída traz os motores de 26a3f7a e da versão de trabalho com as mesmas memórias atuais, em Normal, sem Tap, usando as cores nativas. São 3.000 quadros por estado em passos de 40 ms, em regime contínuo. Os gráficos mostram comandos DMX. A avaliação de brilho, sincronismo físico e conforto depende do ensaio no local.
 
-Para conferir posições manuais isoladamente, abra a cópia de ensaio do zero. Após **Parar**, a luz de serviço fica ativa. Ao chamar uma posição manual, o motor devolve também a iluminação ao controle anterior ao longo de 2,6 s. Essa transição afeta outros canais além de Pan e Tilt.
+Use **Parar efeitos** para voltar à iluminação estática anterior em 2,6 s.
 
 ## Como trocar as cores
 
-Na mesa, use a faixa de botões entre os estados e as velocidades. O número no indicador **Paleta** identifica a opção escolhida. Na web, abra **Paleta** perto de **Parar** para comparar cinco tons de cada opção. A luz só muda ao escolher uma paleta. A escolha vale para todos os operadores conectados. Atualize o projeto e [instale o painel web da mesma versão](../controle-web/CONFIGURACAO.md).
+Na mesa, use a faixa de botões entre os estados e as velocidades. O número no indicador **Paleta** identifica a opção escolhida. Na web, abra **Paleta** perto de **Parar efeitos** para comparar cinco tons de cada opção. A luz só muda ao escolher uma paleta. A escolha vale para todos os operadores conectados. Atualize o projeto e [instale o painel web da mesma versão](../controle-web/CONFIGURACAO.md).
 
 1. Escolha uma ressonância. A mesa inicia com **0 Original**, que conserva as cores próprias de cada estado.
 2. Experimente outra paleta durante a música. A cor muda em 1,4 s. O andamento, a posição, o movimento e o ajuste de intensidade continuam. A troca pode ser interrompida por outra seleção. Os MOVEs reduzem o feixe se precisarem mudar a roda.
-3. Troque de ressonância ou pressione **Parar**. A seleção fica guardada até outra escolha ou reinício do motor. Com a ressonância parada, selecionar uma paleta apenas prepara a próxima entrada. As cenas de Culto permanecem independentes.
+3. Troque de ressonância ou pressione **Parar efeitos**. A seleção fica guardada até outra escolha ou reinício do motor. Com a ressonância parada, selecionar uma paleta apenas prepara a próxima entrada. As cenas de Culto permanecem independentes.
 
 [Console desktop](../wiki/imagens/paletas/desktop.png) · [Painel web](../wiki/imagens/paletas/web.png) · [Celular](../wiki/imagens/paletas/celular.png)
 
@@ -114,14 +114,14 @@ Abra **Virtual Console → Ressonância** no QLC+ ou a aba **Ressonância** em `
 
 As mudanças de velocidade levam cerca de 0,7 s. A seleção é compartilhada e permanece ao trocar de ressonância. Confira **Manual (%)** no console ou o botão destacado na web. **Intensidade Geral** continua independente. Atualize o QXW e o painel web juntos.
 
-Na web, o botão escolhido recebe destaque e a barra superior informa a transição e mostra **Parar**. No QLC+, o indicador ao lado de cada botão mostra 0 (inativo), 1 (em transição) ou 2 (ativo). Mantenha `ressonancia/texturas/` junto ao QXW para exibir as texturas no desktop. Para a web, execute [o instalador do painel](../controle-web/CONFIGURACAO.md), que usa as mesmas artes embutidas no CSS. Ao editar os SVGs, rode `python "QLC Data/controle-web/incorporar-texturas.py"` para atualizar a versão web.
+Na web, o botão escolhido recebe destaque e a barra superior informa a transição e mostra **Parar efeitos**. No QLC+, o indicador ao lado de cada botão mostra 0 (inativo), 1 (em transição) ou 2 (ativo). Mantenha `ressonancia/texturas/` junto ao QXW para exibir as texturas no desktop. Para a web, execute [o instalador do painel](../controle-web/CONFIGURACAO.md), que usa as mesmas artes embutidas no CSS. Ao editar os SVGs, rode `python "QLC Data/controle-web/incorporar-texturas.py"` para atualizar a versão web.
 
 ## Tap BPM
 
 1. Em **Ressonância**, toque quatro vezes em **TAP BPM** no ritmo da música. Comece no primeiro tempo do compasso. Pode marcar antes de escolher uma coreografia ou enquanto ela toca.
 2. Confira a leitura **BPM** ao lado do botão. O primeiro toque prepara a medição, o segundo já sincroniza e os seguintes refinam a estimativa. **Toques** conta até quatro. Na web, o botão acende no segundo toque válido. A indicação muda para **Sincronizado** ao confirmar os quatro toques.
 3. Troque de ressonância à vontade. O andamento continua o mesmo. Se a banda mudar de ritmo ou as luzes saírem do tempo, volte a marcar de quatro a oito batidas regulares. Para marcar uma música nova, espere dois segundos antes de tocar novamente.
-4. Para sair do Tap, escolha qualquer velocidade fixa. **Estático** pausa os ciclos, **Normal** recupera a velocidade original. **Parar** encerra a coreografia e mantém o andamento disponível para a próxima entrada.
+4. Para sair do Tap, escolha qualquer velocidade fixa. **Estático** pausa os ciclos, **Normal** recupera a velocidade original. **Parar efeitos** encerra a coreografia e mantém o andamento disponível para a próxima entrada.
 
 O Tap mede de **45 a 200 BPM** e vale apenas para as dez ressonâncias. O BPM no topo do QLC+ é independente. Com o Tap ativo, a leitura **Manual (%)** fica em zero. A intensidade geral continua disponível. O sistema abre em Normal 100%.
 
@@ -192,7 +192,7 @@ As únicas memórias de destino das coreografias são **Frente do Altar, Laterai
 
 - A ressonância escolhida segue ativa continuamente. Chamar outra inicia uma transição a partir do último quadro composto, mesmo quando interrompe uma transição em andamento. O relógio segue entre estados; cada estado o interpreta com seus próprios períodos.
 - As entradas e trocas levam de 2,8 a 3,61 s. PARs e COBs sustentam a luz durante a mudança. MOVEs com o mesmo foco e a mesma óptica podem interpolar Pan/Tilt em 16 bits com o feixe aceso. Nas outras trocas, o feixe escurece para fazer a trajetória e a mudança de óptica. O RGB dos estrobos e seu branco dedicado usam uma curva contínua compatível com a regra de painel inteiro.
-- **Intensidade Geral** compartilha o GERAL da aba **Culto**. Em 0% as luzes apagam e o estado continua. **Parar** volta à luz de serviço com PARs brancos, COBs neutros, MOVEs e estrobos apagados. **Blackout** corta a saída e encerra a Ressonância. Comandos manuais das outras abas retomam o controle. A fumaça continua em Outras Luzes.
+- **Intensidade Geral** compartilha o GERAL da aba **Culto**. Em 0% as luzes apagam e o estado continua. **Parar efeitos** retorna à iluminação estática anterior. **Blackout** corta a saída e encerra a Ressonância. Comandos manuais das outras abas retomam o controle. A fumaça continua em Outras Luzes.
 
 ## Manutenção e ensaio
 
@@ -249,6 +249,6 @@ A linha de 16 PARs recebe a fase espacial de stagePhase em estados.js. Os painé
 
 Em QLC Data, executar node verificacao/validar-direcao.cjs. A coluna mede a raiz da soma das variâncias RGB dos 16 PARs, média de 90 instantes e oito paletas, antes do dimmer. O ensaio anterior usou o script decodificado da função 960 antes da reformulação como argumento. A métrica não inclui branco, fotometria nem percepção humana.
 
-stageFadeMs em motor.js controla a luz. Os MOVEs usam 1,2 s nas rotas compatíveis ou 2,32–2,56 s com proteção. O indicador acompanha a conclusão dos MOVEs. Primeira entrada 2,8 s, Parar 1,9 s, devolução ao Culto 2,6 s. O ensaio isolado no QLC+ 5.2.2 recebeu 1.864 quadros Art-Net, intervalo máximo 50,5 ms, sem apagamento simultâneo dos três dimmers monitorados (PAR 01/02 e COB 01) nem violação dos limites coarse dos MOVEs, shutter, automático ou reset. Não mede o USB.
+stageFadeMs em motor.js controla a luz. Os MOVEs usam 1,2 s nas rotas compatíveis ou 2,32–2,56 s com proteção. O indicador acompanha a conclusão dos MOVEs. Primeira entrada 2,8 s, Parar efeitos 2,6 s. O ensaio isolado no QLC+ 5.2.2 recebeu 1.864 quadros Art-Net, intervalo máximo 50,5 ms, sem apagamento simultâneo dos três dimmers monitorados (PAR 01/02 e COB 01) nem violação dos limites coarse dos MOVEs, shutter, automático ou reset. Não mede o USB.
 
 Na igreja, compare da plateia com brilho moderado e depois no nível usual. Use Supernova → Glory → Voltage para observar a leitura do primeiro tempo e a reabertura. Em Pulse confirme a separação de pares e ímpares. Em Tidal e Aurora confira a direção das ondas. Em Eden, Nebula e Glory confira rostos, branco e saturação. Repita com Tap e com uma troca antes do término da anterior. Registre paleta, estado, brilho e posição do observador.

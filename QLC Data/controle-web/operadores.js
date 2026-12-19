@@ -99,7 +99,7 @@ function operatorCompatibility(vcData) {
   const resonanceControls = resonancePresets.every(({id, fn}) => widgets.get(id)?.functionId === fn) &&
     resonanceSpeeds.every((_, i) => widgets.get(2680 + i)?.functionId === 976 + i) &&
     widgets.get(2700)?.functionId === 981 && widgets.get(2701)?.sliderMode === 'Adjust' &&
-    widgets.get(2607)?.functionId === 965 && widgets.get(2610)?.rangeHigh === 21;
+    widgets.get(2616)?.functionId === 377 && widgets.get(2610)?.rangeHigh === 21;
   const compatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
     numericControls && manualControls && brightnessControls && paletteControls;
@@ -235,7 +235,7 @@ function operatorReflow(vcData) {
         ['Comandos dos quatro MOVEs',[258,259,908,911],'operator-move-actions operator-move-actions-primary'],
         ['Cenas de posição',[900,901,902,903,904,905,906,907,910,909],'operator-scene-window operator-move-scene-buttons'],
         ['Coreografias contínuas',[2720,2721,2722,2723,2724],'operator-move-combinations operator-dances'],
-        ['Cores dos quatro MOVEs',[2160,2161,2162,2163],'operator-move-colors'],
+        ['Cores dos quatro MOVEs',[2160,2161,2162,2163,2170,2171,2172,2173],'operator-move-colors'],
         ['Combinações ópticas',[2121,2123,2124,2125,2725,2726],'operator-move-combinations'],
         ['Brilho dos quatro MOVEs',[503],'operator-move-brightness']
       ]) {
@@ -313,7 +313,7 @@ function operatorStatusMessage(message){
  if(parts[0]==='FUNCTION'&&parts[2]==='Running')operatorPulseUntil.set(Number(parts[1]),Date.now()+900);
  if(parts[1]!=='SLIDER')return;
  if((id>=2400&&id<=2429)||(id>=2650&&id<=2655)){
-  const channel=id>=2650?id-2650:(id-2400)%6,range=[12,7,5,16,4,101][channel],value=Math.round(Number(parts[2])*range/255);
+  const channel=id>=2650?id-2650:(id-2400)%6,range=[12,7,8,16,4,101][channel],value=Math.round(Number(parts[2])*range/255);
   operatorOutputAt=Date.now();operatorMoveState.set(channel,value);
   if(channel===0)operatorObservedFocus=value;
  }
@@ -330,7 +330,7 @@ function operatorRenderFeedback(){
   const group=operatorGroupByWidget.get(id);
   if(group)selected=fresh&&operatorSelectedGroups.get(group.group)===group.value;
   else if(id>=900&&id<=910)selected=mode===(id===910?12:id-899);
-  else if(id>=2160&&id<=2163)selected=fresh&&operatorMoveState.get(2)===id-2160;
+  else if((id>=2160&&id<=2163)||(id>=2170&&id<=2173))selected=fresh&&operatorMoveState.get(2)===(id>=2170?id-2170+4:id-2160);
   else if([2121,2123,2124,2125,2725,2726].includes(id)){
    const expected={2121:[2],2123:[3],2124:[4],2125:[6,7],2725:[9],2726:[10]};selected=fresh&&expected[id].includes(operatorMoveState.get(3));
   }else if(id===258||id===259){const level=operatorMoveState.get(5);selected=fresh&&(id===259?level===0:level>0&&level<=100);}
@@ -435,12 +435,6 @@ function resonancePanel(page, children) {
   if (palettes.length === 9 && palettes.every((w,i) => w.functionId === 983+i)) {
     palettePicker(toolbar, palettes);
   }
-  const stop = children.find(widget => widget.id === 2607);
-  if (!stop) return;
-  const stopElement = operatorEl(stop);
-  toolbar.appendChild(stopElement);
-  resonanceBind(stopElement, stop.functionId, resonanceStopCode);
-
   const buttons = operatorContainer(page, 'resonance-buttons', 'Estados de ressonância por ordem de agitação');
   for (const [index, preset] of resonancePresets.entries()) {
     const widget = children.find(entry => entry.id === preset.id);

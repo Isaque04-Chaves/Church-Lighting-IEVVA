@@ -22,12 +22,13 @@ Abra o arquivo vigente → Virtual Console em modo de operação → confira as 
 | Ajustar COBs ou estrobos | Cor e barras da coluna em OUTRAS LUZES |
 | Acionar Supernova, Voltage, Pulse, Prisma, Vortex, Tidal, Aurora, Eden, Nebula ou Glory | Aba RESSONÂNCIA |
 | Marcar o ritmo do louvor | Em RESSONÂNCIA, toque quatro vezes em **TAP BPM** no ritmo. Confira **BPM** ao lado do botão |
-| Corrigir o andamento ou sair do Tap | Marque de novo ou escolha uma velocidade fixa. **Parar** volta à luz de serviço e conserva o andamento |
+| Corrigir o andamento ou sair do Tap | Marque de novo ou escolha uma velocidade fixa. **Parar efeitos** volta à iluminação estática anterior e conserva o andamento |
 | Configurar MOVEs | Brilho, pads e ajustes em MOVIMENTO AVANÇADO |
 | Chamar focos e efeitos dos MOVEs | Aba MOVIMENTOS: ACENDER/APAGAR, onze focos, Movimento Aleatório, [coreografias e óptica](14-movimentos.md) |
 | Ver posição Pan/Tilt | Leituras abaixo dos pads; posição percentual após os limites em graus |
 | Centralizar os quatro | Cena editável CENTRALIZAR OS QUATRO em MOVIMENTOS; comando fixo dos joysticks no avançado |
 | Sincronizar MOVEs | 1/4, 2/3 ou A/B em MOVIMENTO AVANÇADO; INDEPENDENTES libera |
+| Dosar branco nos estrobos | A barra BRANCO altera apenas CH5. O botão BRANCO aplica RGBW integral. |
 | Parar um ritmo | PARAR EFEITOS; confira a luz contínua |
 | Emitir fumaça | Barra EJECAO DE FUMACA, para as duas máquinas |
 | Parar fumaça | PARAR FUMACA; ventoinhas na barra conjunta |

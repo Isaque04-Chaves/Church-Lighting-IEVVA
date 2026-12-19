@@ -438,12 +438,12 @@ socket.onopen = async () => {
     socket.send('2550|128');
     await until(async () => {
       const frame = await channels();
-      return strobeAddresses.every(address => frame[address + 4] === 128 && fullWhitePanel(frame, address));
-    }, 'Barra branca acende todos os segmentos nas quatro unidades');
+      return strobeAddresses.every(address => frame.slice(address+1,address+5).join(',') === '0,0,255,128');
+    }, 'Barra altera somente W nos quatro painéis');
     socket.send('43|128');
     await wait(500);
     const half = await channels();
-    assert(strobeAddresses.every(address => half[address + 4] === 128 && fullWhitePanel(half, address)),
+    assert(strobeAddresses.every(address => half.slice(address+1,address+5).join(',') === '0,0,255,128'),
       'GERAL preserva a mistura RGBW dos estrobos');
     socket.send('2550|0');
     await until(async () => {

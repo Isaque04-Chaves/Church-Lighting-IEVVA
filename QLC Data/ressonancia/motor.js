@@ -55,13 +55,8 @@ function resonanceReadBase() {
         }
         resonanceStableBase = accepted;
     } else resonanceZeroPending = {};
-    var frame = resonanceCopy(resonanceStableBase || resonanceBlankFrame());
-    for (var index = 0; index < frame.length; index++) {
-        if (resonanceIsStrobe(index) && frame[index][4] > 0) {
-            resonanceOptics(frame[index], 1, [255, 255, 255]);
-        }
-    }
-    return frame;
+    // A cena 898 soma apenas CH5. As receitas de branco já fornecem RGB integral.
+    return resonanceCopy(resonanceStableBase || resonanceBlankFrame());
 }
 function resonanceIsStrobe(index) {
     return index >= 20 && index < 24;
@@ -118,6 +113,9 @@ function resonanceRest(base, from) {
     });
 }
 
+function fullPanelWhite(row) {
+    return !row[4] || (row[1] === 255 && row[2] === 255 && row[3] === 255);
+}
 function resonanceMorphStrobeWhite(mixed, source, target, amount) {
     // O zero desta escala é RGB 255: valores positivos são branco dedicado.
     var white = 255;
@@ -175,7 +173,7 @@ function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windo
             }
             return progress < 0.5 ? value : target[channel];
         });
-        if (resonanceIsStrobe(index) && (source[4] > 0 || target[4] > 0)) {
+        if (resonanceIsStrobe(index) && fullPanelWhite(source) && fullPanelWhite(target) && (source[4] > 0 || target[4] > 0)) {
             resonanceMorphStrobeWhite(mixed, source, target, amount);
         }
         if (index >= 24) {
@@ -274,7 +272,7 @@ function worshipBlend(base, fade, now) {
     var mix = [lightColor(t), lightEaseOut(t), resonanceSmooth(t),
         lightTravel(t), 0.5*(lightEaseOut(t)+t), 0.5*(lightEaseIn(t)+lightColor(t))][fade.id-1];
     for (var i=0;i<24;i++) {
-        if (i>=20) resonanceMorphStrobeWhite(base[i],fade.from[i],base[i].slice(),mix);
+        if (i>=20 && fullPanelWhite(base[i]) && fullPanelWhite(fade.from[i])) resonanceMorphStrobeWhite(base[i],fade.from[i],base[i].slice(),mix);
         else for (var ch=1;ch<=4;ch++) base[i][ch]=resonanceMix(fade.from[i][ch],base[i][ch],mix);
     }
     return t>=1;
