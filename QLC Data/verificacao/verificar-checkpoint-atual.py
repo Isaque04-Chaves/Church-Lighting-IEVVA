@@ -153,6 +153,9 @@ def verify(project, checkpoint=None):
  if a['fixtures_sha256']==active_digest:expected['fixtures_sha256']=active_digest
  for name,digest in expected['perfis_sha256'].items():
   data=(BASE/'perfis-orcamento'/name).read_bytes()
+  # Reconstitui somente a categoria histórica antes de conferir o hash integral.
+  if name=='orcamento-estrobo.qxf':data=data.replace(b'<Type>Strobe</Type>',b'<Type>Color Changer</Type>',1)
+  if name=='orcamento-fumaca.qxf':data=data.replace(b'<Type>Hazer</Type>',b'<Type>Other</Type>',1)
   if hashlib.sha256(data.replace(b'\r\n',b'\n')).hexdigest()==digest:a['perfis_sha256'][name]=digest
  software_reference=None
  software_dir=BASE/'calibracao/2026-11-15-software-2a168a4'

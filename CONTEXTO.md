@@ -931,3 +931,8 @@ O painel usa PARAR EFEITOS (377) para devolver o controle à cena estática. A f
 - Reservados os índices 6–11 do fixture 42 no Loopback, universo 3 canais 207–212 da API. Ordem de publicação por janela de cerca de 1 s — ciclos/s, maior intervalo, cálculo máximo, ciclos acima de 80 ms, leituras instáveis e sequência 1–127 com bit alto para blackout. Sem mudança de patch ou USB.
 - gerar-projeto.py verifica por padrão e aplica com --aplicar. Diagnóstico web opcional em /diagnostico.html, com histórico local exportável. Para reverter, restaurar fontes, QXW, simulador e pacote da mesma revisão e reinstalar o painel correspondente.
 - Comparação de 1.100 quadros das dez ressonâncias com atrasos e devolução sem diferenças na composição, incluindo eixos. Teste de leitura web em QLC+ 5.2.2 isolado. Pendente validar na mesa durante ensaio e comparar incidentes com o Monitor DMX.
+
+## Orientação e modelos 3D — 19/12/2026
+
+- Quatro montagens virtuais giradas para Z crescente, lado dos COBs e estrobos. A matriz Qt3D em Pan 170 / Tilt 72 passou de Z −0,848129 para +0,848129. Zero 170/127 vertical preservado. O teste rejeita a orientação anterior.
+- Categorias dos perfis de estrobo e névoa alteradas para Strobe e Hazer. Guarda restaura apenas a categoria antiga em memória para conferir o hash histórico e auditoria exige as novas categorias. Canais, cenas, posições físicas e USB intactos. Pacote regenerado. Pendente conferência visual no QLC+ da mesa, sem medidas físicas do espaço ou aparelhos.

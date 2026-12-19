@@ -8,7 +8,7 @@
   </Creator>
   <Manufacturer>IEVV - perfil local</Manufacturer>
   <Model>FOG HAZER - canais corrigidos</Model>
-  <Type>Other</Type>
+  <Type>Hazer</Type>
   <Channel Name="Ejeção">
     <Group Byte="0">Effect</Group>
     <Capability Min="0" Max="255">Controle 0–255</Capability>

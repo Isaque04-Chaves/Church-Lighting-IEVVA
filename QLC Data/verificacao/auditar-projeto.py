@@ -47,6 +47,9 @@ def audit(schema=None, package=None):
     for file in sorted((BASE / 'perfis-orcamento').glob('*.qxf')):
         profile = E.parse(str(file))
         pn = {'q': profile.getroot().nsmap[None]}
+        category = {'orcamento-estrobo.qxf': 'Strobe', 'orcamento-fumaca.qxf': 'Hazer'}.get(file.name)
+        if category:
+            require(profile.findtext('q:Type', namespaces=pn) == category, 'Modelo 3D incorreto em ' + file.name)
         if schema:
             schema.assertValid(profile)
         key = tuple(profile.findtext('q:' + tag, namespaces=pn) for tag in ['Manufacturer', 'Model'])

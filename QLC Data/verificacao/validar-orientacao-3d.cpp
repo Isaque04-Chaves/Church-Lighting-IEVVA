@@ -34,6 +34,10 @@ int main(int argc,char **argv){
    QVector3D(1,0,0),-a.value("XRot").toDouble(),QVector3D(0,1,0),-a.value("YRot").toDouble(),QVector3D(0,0,1),-a.value("ZRot").toDouble()));
   const auto beam=[&](int p,int t){auto m=mounting;m.rotate(panMax*p/65535,QVector3D(0,1,0));m.rotate(tiltMax/2-tiltMax*t/65535,QVector3D(1,0,0));return m.mapVector(QVector3D(0,-1,0)).normalized();};
   const auto down=beam(pan,tilt),left=beam(210*256,72*256),right=beam(130*256,72*256);
+  // A vertical sozinha não detecta uma montagem virada 180 graus.
+  const auto front=beam(pan,72*256);
+  if(front.z()<=0 || front.y()>=0 || std::abs(front.x())>1e-5 || left.z()<=0 || right.z()<=0)return 1;
+  printf("Pan170/Tilt72 Z=%.6f (lado dos COBs e estrobos) ",front.z());
   if((down-QVector3D(0,-1,0)).length()>1e-5||left.x()*right.x()>=0||std::abs(left.y()-right.y())>1e-5||std::abs(left.z()-right.z())>1e-5)return 1;
   printf("MOVE ID%d: zero=(%.8f,%.8f,%.8f); Pan210/130 espelhado somente no eixo horizontal\n",id,down.x(),down.y(),down.z());
  }

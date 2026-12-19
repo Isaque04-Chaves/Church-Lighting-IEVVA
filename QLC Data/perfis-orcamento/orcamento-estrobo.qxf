@@ -8,7 +8,7 @@
   </Creator>
   <Manufacturer>IEVV - perfil local</Manufacturer>
   <Model>STROBO - oficial 10CH</Model>
-  <Type>Color Changer</Type>
+  <Type>Strobe</Type>
   <Channel Name="Dimmer total">
     <Group Byte="0">Intensity</Group>
     <Capability Min="0" Max="255">Controle 0–255</Capability>

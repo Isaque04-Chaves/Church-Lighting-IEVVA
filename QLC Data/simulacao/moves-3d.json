@@ -22,9 +22,10 @@
   "angularRangeSource": "Defaults do QLC+5.2.2; perfil atual sem Physical/Focus. Não são medidas confirmadas dos aparelhos.",
   "monitorRotationDegrees": {
     "XRot": -2.04710972,
-    "YRot": 239.050031639,
-    "ZRot": -1.755834489
+    "YRot": 59.050031639,
+    "ZRot": 1.755834489
   },
+  "tiltDirection": "Pan 170, Tilt 72 aponta para Z positivo (COBs e estrobos)",
   "positionsBefore": {
     "10": {
       "ID": "10",
