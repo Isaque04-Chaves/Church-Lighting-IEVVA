@@ -936,3 +936,10 @@ O painel usa PARAR EFEITOS (377) para devolver o controle à cena estática. A f
 
 - Quatro montagens virtuais giradas para Z crescente, lado dos COBs e estrobos. A matriz Qt3D em Pan 170 / Tilt 72 passou de Z −0,848129 para +0,848129. Zero 170/127 vertical preservado. O teste rejeita a orientação anterior.
 - Categorias dos perfis de estrobo e névoa alteradas para Strobe e Hazer. Guarda restaura apenas a categoria antiga em memória para conferir o hash histórico e auditoria exige as novas categorias. Canais, cenas, posições físicas e USB intactos. Pacote regenerado. Pendente conferência visual no QLC+ da mesa, sem medidas físicas do espaço ou aparelhos.
+
+## Revisão artística após os dez vídeos — base fa139e8
+
+- Alteração do QXW limitada à função 960. Mantidos Monitor, ordem física informada, memórias, roteador, relógios, saídas e interface. Referências permitidas nas ressonâncias continuam Laterais Cruzadas, Laterais, Teto e Frente do Altar. A abertura de Glory usa Pan, pois Teto está no limite de Tilt.
+- Novos desenhos relativos, defasagens e camadas de branco. Oito paletas com receitas e distribuição espacial próprias. Painel web, catálogo, CSV, simulador e pacote atualizados. A comparação em verificacao/contraste-paletas.cjs usa os 16 PARs, 64 instantes por estado espaçados 320 ms no relógio normal, todos os 28 pares. Diferença absoluta média RGB por canal de 85,33 para 99,77, menor média de 48,07 para 63,30. Sem inferência fotométrica.
+- Simulações JS do QXW passaram em simular-ressonancias, validar-paletas, validar-tap e medir-eixos. Chromium em 390 px percorreu os dez estados com Original e oito paletas. No ensaio comparar no mesmo enquadramento com velocidade Normal, começar em baixa intensidade e conferir trajetórias sem público. Validar cruzamentos e abertura antes de elevar o brilho, principalmente com o eixo X reorganizado pelo operador.
+- Auditoria de pacote chegou à guarda final, reprovada também antes desta revisão. Loopback salvo com 268 em vez de 248 e saída USB None no arquivo recebido. Não substituir a configuração em uso na igreja sem conferir essas saídas. Sem teste físico.

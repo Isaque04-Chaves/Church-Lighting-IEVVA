@@ -38,7 +38,7 @@ function pulse(cycle, x, drift, musical) {
     var first = resonanceAccent(beat, 0.10 + lane * spacing, 0.09, 0.17);
     var reply = resonanceAccent(beat, 0.10 + (1 - lane) * spacing, 0.08, 0.13);
     var lift = resonanceAccent(cycle, 0.80, 0.12, 0.16);
-    var hit = first + 0.52 * reply;
+    var hit = first + 0.62 * reply;
     return [120 + 99 * hit + 34 * lift,
         resonanceColor([210, 15, 106], [25, 32, 194], resonanceBreath(cycle + lane * 0.38 + drift * 0.17)),
         6 + 105 * reply + 156 * lift, 96 + 25 * hit + 22 * lift,
@@ -47,19 +47,22 @@ function pulse(cycle, x, drift, musical) {
 function eden(cycle, x, drift) {
     var leaf = resonanceBreath(cycle * 1.43 + x * 1.7 + drift * 0.24);
     var sun = resonanceBreath(cycle - x * 0.58);
-    var gold = resonanceBreath(cycle * 0.32 + x * 0.38 - drift * 0.22);
-    return [145 + 16 * sun + 17 * leaf, resonanceColor([46, 121, 78], [193, 132, 48], gold),
-        85 + 53 * sun + 44 * leaf * leaf, 136 + 21 * sun, 0.22 + 0.25 * (1 - gold), leaf * sun];
+    var gold = resonanceSmooth((resonanceBreath(cycle * 0.32 + x * 0.91 - drift * 0.22) - .58)/.42);
+    return [145 + 16 * sun + 17 * leaf, resonanceColor([7, 164, 55], [245, 125, 12], gold),
+        18 + 30 * leaf + 115 * gold * sun, 136 + 21 * sun, 0.22 + 0.25 * (1 - gold), leaf * sun];
 }
 // Uma terceira cor atravessa a cena em frases longas, sem reiniciar a fase.
 var resonanceTints = [[241,12,113],[202,23,32],[231,39,32],[112,49,174],[19,77,169],
-    [31,55,158],[182,58,151],[216,177,116],[156,117,147],[46,31,15]];
+    [31,55,158],[146,19,207],[15,126,70],[215,51,148],[46,31,15]];
 function supernova(cycle, x, drift) {
     var radius = Math.abs(2 * x - 1);
     var burst = resonanceAccent(cycle, 0.24 + radius * 0.25, 0.105, 0.17);
     var recoil = resonanceAccent(cycle, 0.79 - radius * 0.16, 0.09, 0.14);
     var compression = resonanceAccent(cycle, 0.15 - radius * 0.14, 0.08, 0.09);
-    return [133 - 44 * compression + 105 * burst + 17 * recoil, resonanceColor([238, 24, 14], [68, 23, 221],
+    // Ataque coletivo antes da expansão do núcleo para as bordas.
+    var flash = resonanceAccent(cycle, tapPhrases[0].offset, .075, .105);
+    burst = Math.max(burst, flash * (1 - .15 * radius));
+    return [133 - 56 * compression + 105 * burst + 17 * recoil, resonanceColor([238, 24, 14], [68, 23, 221],
         resonanceBreath(cycle - radius * 0.17 + drift * 0.10)), 5 + 215 * burst * burst + 22 * recoil * recoil,
         62 + 99 * burst * burst, 0.28 + 0.33 * recoil, burst * burst];
 }
@@ -69,13 +72,13 @@ function voltage(cycle, x, drift, musical) {
     var hit = resonanceAccent(cycle, 0.16 + skew, musical ? 0.17 : 0.085, musical ? 0.25 : 0.135);
     var echo = resonanceAccent(cycle, 0.64 + skew, 0.095, 0.16) * (0.44 + 0.2 * drift);
     var current = Math.max(hit, echo);
-    return [131 + 101 * current, resonanceColor([234, 105, 12], [27, 56, 219],
+    return [113 + 119 * current - 21 * resonanceBreath(cycle - skew + .09), resonanceColor([234, 105, 12], [27, 56, 219],
         resonanceBreath(cycle - lane * 0.5 + x * 0.12)), 4 + 192 * hit * hit + 48 * echo * echo,
         64 + 80 * hit * hit + 28 * echo, 0.27 + 0.42 * resonanceBreath(cycle - lane * 0.5), hit * hit];
 }
 function prisma(cycle, x, drift) {
     var radius = Math.abs(2 * x - 1);
-    var fan = resonanceBreath(cycle - radius * 0.25);
+    var fan = resonanceSmooth(resonanceBreath(cycle - radius * 0.42));
     var join = resonanceBreath(cycle + radius * 0.36 + drift * 0.11);
     var focus = resonanceAccent(cycle, 0.55 + radius * 0.10, 0.11, 0.16);
     var accent = Math.max(Math.pow(fan * join, 3), focus * (1 - 0.13 * radius));
@@ -85,6 +88,7 @@ function prisma(cycle, x, drift) {
 function vortex(cycle, x, drift, musical) {
     var turn = resonanceBreath(cycle - x * 0.81 + (musical ? 0 : 0.14 * drift));
     var trail = resonanceBreath(cycle - x * 0.81 - 0.22 - drift * 0.05);
+    trail += (resonanceBreath(cycle + x*.81 - .22)-trail)*resonanceSmooth(drift);
     var accent = resonanceSmooth((turn * trail - 0.25) / 0.52);
     return [146 + 54 * turn, resonanceColor([34, 156, 104], [72, 37, 158], trail),
         10 + 150 * accent, 82 + 66 * accent, 0.42 + 0.19 * turn, accent];
@@ -92,27 +96,29 @@ function vortex(cycle, x, drift, musical) {
 function tidal(cycle, x, drift) {
     var crest = resonanceBreath(cycle - x * 0.75);
     var swell = resonanceBreath(cycle * 0.73 + x * 0.44 + drift * 0.15);
-    return [151 + 41 * crest + 8 * swell, resonanceColor([25, 100, 173], [57, 165, 158], swell),
-        44 + 114 * crest * crest + 55 * swell * swell, 132 + 33 * swell, 0.43 + 0.19 * crest, crest];
+    return [151 + 41 * crest + 8 * swell, resonanceColor([2, 24, 173], [0, 213, 231], .7*crest+.3*swell),
+        9 + (151 + 28*swell) * crest * crest * crest, 132 + 33 * swell, 0.43 + 0.19 * crest, crest];
 }
 function aurora(cycle, x, drift) {
     var curtain = resonanceBreath(cycle + x * 0.47);
     var veil = resonanceBreath(cycle * 0.79 - x * 0.62 + drift * 0.2);
-    var tint = resonanceBreath(cycle * 0.61 + x * 0.22);
-    return [152 + 21 * curtain + 20 * veil, resonanceColor([49, 143, 152], [111, 81, 166], tint),
-        65 + 72 * curtain + 43 * veil + 20 * tint, 138 + 24 * veil, 0.40 + 0.20 * tint, curtain * veil];
+    var tint = resonanceBreath(cycle * 0.61 + x * 1.22);
+    var silk = resonanceColor([0,192,88], [0,186,222], veil);
+    var dusk = resonanceColor([16,48,231], [156,12,212], curtain);
+    return [152 + 21 * curtain + 20 * veil, resonanceColor(silk, dusk, resonanceSmooth(tint)),
+        11 + 136 * curtain * curtain + 31 * veil * tint, 138 + 24 * veil, 0.40 + 0.20 * tint, curtain * veil];
 }
 function nebula(cycle, x, drift) {
-    var cloud = resonanceBreath(cycle + x * 0.38);
+    var cloud = resonanceBreath(cycle + x * 1.17);
     var grain = resonanceBreath(cycle * 1.37 - x * 0.73);
-    return [150 + 21 * cloud + 11 * grain, resonanceColor([103, 79, 131], [102, 112, 137], drift * 0.5 + grain * 0.5),
-        109 + 47 * cloud + 27 * grain, 137 + 17 * grain, 0.38 + 0.24 * cloud + 0.06 * drift, 0.72 * cloud + 0.28 * grain];
+    return [150 + 21 * cloud + 11 * grain, resonanceColor([56, 24, 164], [172, 73, 196], resonanceSmooth(drift * 0.25 + grain * 0.75)),
+        38 + 119 * cloud * cloud + 18 * grain, 137 + 17 * grain, 0.38 + 0.24 * cloud + 0.06 * drift, 0.72 * cloud + 0.28 * grain];
 }
 function glory(cycle, x, drift) {
     var rays = resonanceBreath(cycle + x * 0.43);
     var shimmer = resonanceBreath(cycle * 1.31 - x * 0.63 + drift * 0.11);
     return [145 + 14 * rays + 7 * shimmer, resonanceColor([31, 20, 11], [25, 25, 31], shimmer),
-        165 + 42 * rays + 22 * shimmer, 136 + 14 * shimmer, 0.22 + 0.18 * rays + 0.06 * drift, 0.65 * rays + 0.35 * shimmer];
+        165 + 42 * rays + 22 * shimmer, 136 + 14 * shimmer, 0.23 + 0.24 * resonanceBreath(cycle*.58+x*.66) + 0.06 * drift, 0.65 * rays + 0.35 * shimmer];
 }
 
 // Arredonda somente o encontro com o limite, com derivada de 1 até 0.
@@ -154,44 +160,53 @@ function resonanceFormation(kind, cycles, index, pan, tilt) {
     var angle = cycles * 2 * Math.PI;
     var wave = angle - index * Math.PI / 2;
     var swing = Math.sin(angle);
-    var fan = side * (outer ? 1 : 0.41) * swing;
-    var cross = side * pair * swing;
+    // Formações relativas a cada memória. A mistura tem derivada nula nas bordas.
+    var fan = side * (outer ? 1 : .38);
+    var cross = side * pair;
+    var depth = Math.cos(angle);
     var x, y;
     if (kind === supernova) {
-        // A cada reaparição, troca leque e cruzado com os pares espelhados.
-        var opening = Math.floor(cycles / 8) % 2 === 0;
-        x = opening ? fan : cross;
-        y = opening ? 0.65 * Math.sin(2 * angle) : pair * swing;
+        // Convergência e explosão, depois cruzamento duplo.
+        var spread = resonanceSmooth((swing + 1)/2)*2-1;
+        var split = resonanceBreath(cycles/4);
+        x = spread * (fan + (cross-fan)*split);
+        y = pair * depth * (.48 + .52*split);
     } else if (kind === voltage) {
-        x = side * pair * Math.sin(angle - index * Math.PI / 3);
-        y = pair * Math.cos(wave);
+        // Diagonais em resposta, com a segunda dupla defasada.
+        x = cross * Math.sin(angle - pair*.78);
+        y = .72*side*x + .28*Math.cos(wave);
     } else if (kind === pulse) {
-        x = cross;
-        y = pair * Math.cos(angle);
+        var call = .5 + .5*pair*depth;
+        x = cross * swing * (.45+.55*call);
+        y = pair * depth;
     } else if (kind === prisma) {
-        x = fan;
-        y = pair * Math.cos(angle);
+        // Patamares suaves sustentam X, leque e W nos extremos.
+        var facet = 2*resonanceSmooth(.5+.77*swing)-1;
+        var fold = resonanceBreath(cycles/2);
+        x = facet*(cross+(fan-cross)*fold);
+        y = pair*(.65*facet+.35*depth);
     } else if (kind === vortex) {
+        // Reversão contínua pela mudança de excentricidade da órbita.
         x = Math.cos(wave);
-        y = pair * Math.sin(wave);
+        y = Math.sin(wave)*Math.cos(angle/4);
     } else if (kind === tidal) {
-        var crest = 0.72 + 0.28 * Math.cos(wave / 2);
+        var crest = .65 + .35 * Math.cos(wave / 2);
         x = crest * Math.sin(wave);
-        y = crest * Math.cos(wave);
+        y = (.78+.22*pair)*Math.cos(wave);
     } else if (kind === aurora) {
-        x = Math.sin(wave);
-        y = (outer ? 0.6 : 1) * Math.cos(wave);
+        x = Math.sin(wave)*(.65+.35*depth);
+        y = .64*Math.cos(wave)+.36*pair*swing;
     } else if (kind === eden) {
-        x = outer ? fan : Math.sin(wave);
-        y = outer ? 0.4 * swing : Math.cos(wave);
+        x = outer ? fan*swing : .65*Math.sin(wave);
+        y = outer ? 0 : .68*Math.cos(wave)+.32*Math.sin(angle*.57);
     } else if (kind === nebula) {
-        x = 0.65 * Math.cos(wave);
-        y = 0.55 * pair * Math.sin(wave);
-        mix *= 0.6;
-    } else { // Glory mantém o leque junto ao Teto.
-        x = fan;
-        y = 0.35 * Math.sin(2 * angle);
-        mix *= 0.45;
+        x = .64*Math.cos(wave)+.22*Math.sin(angle*.63+index);
+        y = .58*pair*Math.sin(wave)+.24*Math.cos(angle*.79-index);
+        mix *= .72;
+    } else { // Glory abre o leque em Pan. Teto já está no limite de Tilt.
+        x = fan*(.64*swing+.36*Math.sin(angle*.5));
+        y = 0;
+        mix *= .72;
     }
     return [pan + (x - pan) * mix, tilt + (y - tilt) * mix];
 }
@@ -290,7 +305,8 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
         }
         if (kind === voltage) color = outer ? resonanceMoveColors.amber : resonanceMoveColors.white;
         // Mesma combinação CH9/10 de GOBO + PRISMA da aba Movimentos.
-        if (kind === prisma || kind === aurora) {
+        if (kind === prisma && outer) prism = false;
+        if ((kind === prisma && !outer) || kind === aurora) {
             prism = true;
             gobo = 48;
         }
@@ -325,8 +341,8 @@ var tapPhrases = [
 var resonanceLayers = [
     //                    COBs                    painéis                 base, contraste
     {cob:[.06,.02,.02,.06], panel:[.09,.04,.04,.09], base:126, depth:.72}, // Supernova
-    {cob:[.02,.06,.06,.02], panel:[.08,.02,.08,.02], base:114, depth:.68}, // Voltage
-    {cob:[0,.03,0,.03],     panel:[.06,0,.06,0],     base:121, depth:.75}, // Pulse
+    {cob:[.02,.06,.06,.02], panel:[.12,.08,.08,.12], base:114, depth:.68}, // Voltage
+    {cob:[0,.03,0,.03],     panel:[.09,.02,.02,.09],     base:121, depth:.75}, // Pulse
     {cob:[.03,.07,.07,.03], panel:[.10,.02,.02,.10], base:125, depth:.70}, // Prisma
     {cob:[0,.03,.06,.09],   panel:[.09,.06,.03,0],   base:124, depth:.74}, // Vortex
     {cob:[.05,.08,.11,.14], panel:[.11,.13,.15,.17], base:165, depth:.80}, // Tidal
@@ -417,8 +433,8 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
             resonanceOptics(row, 0, [bed[0] + bed[1] * values[5], 255, 255, 255, bed[2]]);
         } else {
             var accent = values[5];
-            var whiteAt = 0.56;
-            var blend = resonanceSmooth((accent - 0.19) / (whiteAt - 0.19));
+            var whiteAt = state < 5 ? .65 : .79;
+            var blend = resonanceSmooth((accent - .38) / (whiteAt - .38));
             var white = resonanceSmooth((accent - whiteAt) / (1 - whiteAt));
             var rgb = resonanceColor(values[1], resonanceWhite, blend);
             var dimmer = state < 3 ? 29 + 112 * accent : 25 + 64 * accent;

@@ -18,8 +18,21 @@ function paletteMix(a, b, t) {
     for (var c=0; c<a.length; c++) result.push(resonanceMix(a[c], b[c], t));
     return result;
 }
-// Piso e crista de CH5 na coreografia original, ganho do pico e
-// início do destaque de cor no dimmer. Mesma ordem de resonanceStates.
+// O desenho do estado orienta a onda. Cada paleta distribui a segunda cor
+// de um modo próprio, sem alterar o relógio do Tap ou a posição dos MOVEs.
+function paletteField(id, x, cycle, field) {
+    var radius = Math.abs(2*x-1);
+    switch (id) {
+    case 'majestade': return field*.68 + radius*.64;
+    case 'presenca': return field*.74 + x*.42 - cycle*.13;
+    case 'gloria': return field*.58 - radius*.53;
+    case 'avivamento': return field + (x<.5 ? 0 : .5);
+    case 'eternidade': return field*.77 - x*.69;
+    case 'graca': return field*.47 + .38*resonanceBreath(cycle*.43+x);
+    case 'esperanca': return field*.62 + .48*resonanceBreath(cycle*.72-x*1.6);
+    default: return field*.51 + radius*.43;
+    }
+}
 function paletteTone(p, index, row, time, state) {
     var panel = index >= 20;
     var recipe = panel ? p.painel : p.par;
@@ -31,17 +44,18 @@ function paletteTone(p, index, row, time, state) {
     var cycle = time/resonanceStates[state].period;
     var field = stagePhase(state,x,cycle,resonanceBreath(time/137));
     var energy = stageContrast[state];
+    field = paletteField(p.id, x, cycle, field);
     // Defasagem entre planos e faixas de cor plena, sem diluir todos os tons.
     var wave = resonanceBreath(field + (panel ? .42 : 0));
-    var phase = resonanceSmooth((wave-.5)*1.32+.5+(rgb[2]-rgb[0])/1600);
+    var phase = resonanceSmooth((wave-.5)*1.48+.5+(rgb[2]-rgb[0])/1800);
     var tone = phase < .5 ? paletteMix(recipe[0],recipe[5],phase*2) :
         paletteMix(recipe[5],recipe[1],phase*2-1);
     var contour = resonanceBreath(field*.63 + x*.58 + (panel ? .25 : 0));
     var depth = resonanceSmooth((contour-.62)/.38);
-    tone = paletteMix(tone,recipe[2],depth*(.42+.46*energy));
+    tone = paletteMix(tone,recipe[2],depth*(.36+.39*energy));
     // O destaque cruza o degradê em outra direção, inclusive em adoração.
     var ribbon = resonanceSmooth((resonanceBreath(cycle*.41-field*.37+x*.84)-.68)/.32);
-    tone = paletteMix(tone,recipe[3],ribbon*(.38+.54*energy));
+    tone = paletteMix(tone,recipe[3],ribbon*(.54+.40*energy));
     if (panel) {
         // Os três últimos estados usam painéis de fundo em luz contínua.
         var crest = state >= 7 ? 0 : lightClamp((row[0]-(state<3?29:25))/(state<3?112:64));
@@ -52,9 +66,9 @@ function paletteTone(p, index, row, time, state) {
         return mixed.slice(1,5);
     }
     var accent = resonanceSmooth((row[0]-profile[3])/38);
-    tone = paletteMix(tone,recipe[3],accent*(.42+.48*energy));
+    tone = paletteMix(tone,recipe[3],accent*(.32+.47*energy));
     var lift = profile[2]*resonanceSmooth((row[4]-profile[0])/(profile[1]-profile[0]));
-    var color = paletteMix(tone,recipe[4],lift*.28);
+    var color = paletteMix(tone,recipe[4],lift*.12);
     color[3] = Math.round(recipe[4][3]*lift);
     return color;
 }
