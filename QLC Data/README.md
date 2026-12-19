@@ -74,3 +74,20 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 
 
 [Orientação dos MOVEs na vista3D — referência física e limites da simulação](wiki/simulacao-3d-moves.md).
+
+## Manutenção e diagnóstico
+
+- [Diagnóstico durante o culto e exportação do histórico](controle-web/CONFIGURACAO.md#diagnóstico-durante-o-culto).
+- Na pasta `QLC Data`, com Python 3 e lxml, rode `python gerar-projeto.py`.
+  O comando usa o QXW atual como base numa cópia temporária, verifica a calibração,
+  incorpora fontes do roteador e do motor, atualiza paletas, texturas web,
+  simulador e pacote e executa a auditoria. Retorna 1 se houver diferenças.
+  Use `python gerar-projeto.py --aplicar` para gravá-las após as verificações.
+  Opcionalmente acrescente `--xsd CAMINHO/fixture.xsd` para validar perfis.
+  Feche o projeto antes de gravar e confira o diff. O comando não instala o painel.
+- Edite tempos, curvas, contrastes e acentos em `ressonancia/config.js`.
+  A ordem dos módulos da função 960 fica em `ressonancia/integracao.py`.
+  O simulador reaproveita as definições incorporadas e as memórias do QXW.
+  Fotos e interface da prévia permanecem no HTML. A geração exige o projeto e
+  os modelos existentes. Não recria a mesa do zero.
+- Teste de telemetria sem saída física com `node verificacao/validar-telemetria.cjs`.

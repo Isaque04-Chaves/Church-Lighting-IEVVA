@@ -55,10 +55,33 @@ Faça primeiro o ensaio em uma cópia sem saída física. No local, com o respon
 | --- | --- |
 | Não abre nem no computador | Servidor Web em execução, porta e instalação do QLC+ |
 | Abre no computador, mas não no celular | IPv4 correto, mesma rede, firewall e isolamento de clientes/convidados |
-| 404 em operadores.html | Os cinco arquivos foram copiados para a pasta web usada pela instalação ativa |
+| 404 em operadores.html | Os seis arquivos foram copiados para a pasta web usada pela instalação ativa |
 | Conecta, mas controles ficam bloqueados | QLC+ 5.2.2 e projeto/interface da mesma revisão; leia o aviso da página |
 | Alterações não aparecem | Recarregar página/cache; conferir se foi atualizada a instalação realmente aberta |
 | A tela responde, mas aparelhos não | Saída USB/DMX e liberação local com o responsável; conexão web não comprova saída física |
 | Sem conexão após funcionar | Computador suspenso, QLC+ fechado, IP alterado ou queda de Wi-Fi; a página bloqueia e tenta reconectar sem guardar comandos |
 
 BLACKOUT não para motores nem emissão de fumaça. Queda de Wi-Fi também não interrompe a emissão: use os controles da mesa conforme o procedimento de operação.
+
+## Diagnóstico durante o culto
+
+Atualize o QXW e execute novamente o instalador acima. Na mesa, abra
+[Diagnóstico](http://127.0.0.1:9999/diagnostico.html). No tablet, troque
+`operadores.html` por `diagnostico.html` no endereço da mesa. A página só
+consulta dados. Mantenha-a em primeiro plano num dispositivo durante o ensaio.
+Antes de recarregar ou fechar, exporte o JSON com os horários em UTC. As últimas
+3.600 amostras e mudanças de estado ficam apenas na memória desse navegador.
+
+| Indício | Como investigar |
+|---|---|
+| Conexão perdida ou resposta lenta | Compare o tablet com a mesa. Verifique Wi-Fi e servidor web. O tempo de ida e volta inclui o navegador. |
+| Sem atualização do motor | Confirme a versão do QXW e se a função 960 está rodando. O alerta aparece após 3,5 s sem avanço da sequência. |
+| Atraso no motor | Houve intervalo superior a 80 ms. Compare o pico de cálculo com o de intervalo e a carga do PC. |
+| Leitura instável | O motor detectou instabilidade na cópia interna dos canais. Registre a cena e o horário para reproduzir. |
+| Blackout ativo | Confira a função 967 e a intenção do operador antes de liberar a luz. |
+| Motor ativo durante uma queda | Compare com o Monitor DMX. Se os valores seguem corretos, verifique saída USB, SL1000, cabo e terminação. |
+
+A função 960 publica aproximadamente uma janela por segundo. O alvo de 25 ciclos/s
+é do motor de software. A frequência física de saída é independente. O cálculo
+exclui a espera e a própria publicação. Os picos em ms e contadores saturam em
+255 (indicados por +). Uma aba suspensa ou rede lenta pode perder janelas.

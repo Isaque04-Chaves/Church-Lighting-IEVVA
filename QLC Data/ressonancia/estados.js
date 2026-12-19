@@ -1,5 +1,4 @@
 // Relógio comum. Os períodos dão cadência semelhante às quatro composições anteriores.
-var resonanceTempo = 5.184;
 var resonanceAltar = 7;
 var resonanceRoof = 6;
 var resonanceSides = 5;
@@ -354,7 +353,6 @@ function stagePhase(state, x, cycle, drift) {
     default: return cycle*.19 - radius*.42 + drift*.11;
     }
 }
-var stageContrast = [1,.96,.90,.81,.74,.64,.54,.45,.31,.16];
 
 // A tinta original atravessa a linha seguindo a abertura dos fachos.
 // A temperatura frontal responde em contraponto sem mudar o nível de rosto.

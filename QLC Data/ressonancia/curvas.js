@@ -1,6 +1,5 @@
 // Parâmetros iniciais de ensaio, não medições fotométricas.
 // Expoente 1 conserva a mistura linear em DMX. Correção apenas no dimmer.
-var lightGamma = {par:1.18, cob:1.04, panel:1.26, move:1.22};
 
 function lightClamp(t) {
     return Math.min(1, Math.max(0, t));

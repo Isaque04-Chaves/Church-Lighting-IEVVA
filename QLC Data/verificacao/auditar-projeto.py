@@ -18,7 +18,7 @@ from lxml import etree as E
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
-from ressonancia.integracao import EXTENSION, MIRROR, SIGNAL, original_emitter, original_router
+from ressonancia.integracao import EXTENSION, MIRROR, SIGNAL, original_emitter, original_router, motor_source
 
 PROJECT = BASE / 'infraestrutura-iluminacao-igreja-univ1.qxw'
 MOVES = {10, 11, 22, 23}
@@ -121,7 +121,7 @@ def audit(schema=None, package=None):
             all(scripts[id].startswith(SIGNAL) for id in EXTENSION['emissores']),
             'Sinal manual ausente no roteador ou em um botão')
     scripts[643] = original_router(scripts[643])
-    resonance_source = '\n'.join((BASE/'ressonancia'/name).read_text() for name in ('estados.js', 'curvas.js', 'musicalidade.js', 'tap.js', 'paletas/compor.js', 'motor.js'))
+    resonance_source = motor_source()
     require(scripts[960].endswith(resonance_source.rstrip()), 'Fonte da Ressonância diverge da função 960')
     by_id = dict(zip(ids, widgets))
     palettes = json.loads((BASE/'ressonancia/paletas/biblioteca.json').read_text(encoding='utf-8'))
@@ -244,6 +244,11 @@ def audit(schema=None, package=None):
             source=monitor.find('q:Input',ns)
             require(source.get('Universe')=='2' and source.get('Channel')==str(200+channel), 'Telemetria ligada a canal incorreto')
             require(not list(monitor.find('q:Level',ns)), 'Monitor de estado não pode escrever canais')
+    outputs = engine.findall('q:InputOutputMap/q:Universe[@ID="2"]/q:Output', ns)
+    require(all(o.get('Plugin') == 'Loopback' for o in outputs), 'Telemetria em saída física')
+    for channel in range(206, 212):
+        require(not root.findall(f'.//q:Input[@Universe="2"][@Channel="{channel}"]', ns),
+                f'Entrada de operador no canal reservado de diagnóstico {channel+1}')
     require(text(fixtures[42],'Universe')=='2' and text(fixtures[42],'Address')=='200' and text(fixtures[42],'Channels')=='12', 'Banco de estado deve ser somente interno')
     for i in range(80):
         widget = by_id[800+i]; level = widget.find('q:Level', ns)

@@ -54,3 +54,11 @@ def linked_emitter(code, function):
     if function not in EXTENSION['emissores']:
         return code
     return SIGNAL + border_command(function, code, restore=False)
+
+
+SOURCES = ('config.js', 'estados.js', 'curvas.js', 'musicalidade.js', 'tap.js',
+           'paletas/compor.js', 'telemetria.js', 'motor.js')
+
+
+def motor_source():
+    return '\n'.join((BASE / name).read_text(encoding='utf-8') for name in SOURCES)

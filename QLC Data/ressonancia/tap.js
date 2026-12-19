@@ -9,7 +9,6 @@ function tapReadTime(now) {
 }
 
 // Sem pedido na abertura, assume Normal.
-var speedLevels = [100, 0, 40, 70, 100, 130];
 
 function tapClock() {
     return {times:[], recent:[], firstBeat:0, period:0, origin:0, beat:0, count:0, confirmed:0, candidate:null,

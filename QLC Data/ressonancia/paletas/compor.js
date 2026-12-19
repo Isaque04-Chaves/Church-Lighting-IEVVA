@@ -20,12 +20,6 @@ function paletteMix(a, b, t) {
 }
 // Piso e crista de CH5 na coreografia original, ganho do pico e
 // início do destaque de cor no dimmer. Mesma ordem de resonanceStates.
-var paletteAccents = [
-    [65,215,1,185], [54,200,1,180], [62,172,1,171],
-    [78,170,.90,183], [60,166,.86,178], [125,218,.74,178],
-    [142,200,.64,175], [136,187,.50,162], [148,187,.40,168],
-    [185,230,.48,156]
-];
 function paletteTone(p, index, row, time, state) {
     var panel = index >= 20;
     var recipe = panel ? p.painel : p.par;
@@ -82,7 +76,7 @@ function paletteWheel(clock, index, row, wanted, now) {
 }
 function paletteApply(clock, frame, now, time, state) {
     var p = resonancePalettes[clock.id-1];
-    var t = clock.from ? lightColor((now-clock.start)/1400) : 1;
+    var t = clock.from ? lightColor((now-clock.start)/engineTiming.paletteMs) : 1;
     if (t === 1) clock.from = null;
     for (var i=0; i<frame.length; i++) {
         var row = frame[i];

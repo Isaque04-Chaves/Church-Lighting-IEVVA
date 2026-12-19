@@ -23,6 +23,7 @@ function sameMirror(first, second) {
     }
     return true;
 }
+var mirrorUnstable = false;
 var resonanceStableBase = null;
 var resonanceZeroPending = {};
 function resonanceReadBase() {
@@ -36,6 +37,7 @@ function resonanceReadBase() {
         }
         sample = next;
     }
+    mirrorUnstable = !accepted;
     if (accepted) {
         // Dois snapshots podem coincidir no intervalo HTP zerado. Confirma as
         // quedas para zero também no tick seguinte (40 ms); demais valores passam
@@ -146,13 +148,12 @@ function resonanceTravelWindows(fade, target, mode) {
     return windows;
 }
 // Tempos de luz em ms. Óptica e eixos têm janela própria.
-var stageFadeMs = [440,460,480,520,560,620,680,720,780,840];
 function stageWashProgress(elapsed, mode) {
     var t = lightClamp(elapsed / stageFadeMs[mode]);
     return t*(1.8-.8*t);
 }
 function stageTravelMs(continuous, mode) {
-    return continuous ? 1200 : 2320 + 280*(1-stageContrast[mode]);
+    return continuous ? engineTiming.continuousMs : engineTiming.protectedMs + engineTiming.protectedExtraMs*(1-stageContrast[mode]);
 }
 function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windows, washProgress) {
     var wash = washProgress === undefined ? fraction : washProgress;
@@ -266,7 +267,6 @@ function resonanceFeedback(code, progress, paused, now) {
 
 // Compõe só as cores de Culto sobre a entrada nativa de 700 ms.
 // A posição, o brilho geral, a borda e os programas continuam independentes.
-var worshipDurations = [1250,880,1080,1650,920,1450];
 function worshipBlend(base, fade, now) {
     var t = lightClamp((now-fade.start)/worshipDurations[fade.id-1]);
     var mix = [lightColor(t), lightEaseOut(t), resonanceSmooth(t),
@@ -286,7 +286,7 @@ var resonanceMaster = 255;
 var resonanceFeedbackLast = [];
 var resonanceIndicator = 0, resonanceIndicatorValue = 0;
 var resonanceMode = -1, resonanceTime = 0, resonanceMoveTime = 0;
-var speedTarget = 1, resonanceSpeed = 1, speedFrom = 1, speedElapsed = 0.7;
+var speedTarget = 1, resonanceSpeed = 1, speedFrom = 1, speedElapsed = engineTiming.speedRampSeconds;
 var speedFeedback = -1;
 var tap = tapClock();
 var palette = paletteClock();
@@ -303,19 +303,7 @@ Engine.setFunctionAttribute(982, 3, 0);
 Engine.setFunctionAttribute(982, 5, 0);
 var worshipRequest = Engine.getFunctionAttribute(992,3), worshipFade = null;
 var resonanceBlackout = false, resonanceGuard = 0, resonanceArmAt = 0;
-while (true) {
-    var now = Date.now();
-    // Os canais ópticos compartilham a fase dos MOVEs. Uma pausa longa
-    // não pode saltar a janela de fechamento do feixe durante uma viagem.
-    var elapsed = Math.max(0, now - resonanceLast) / 1000;
-    var dt = Math.min(0.1, elapsed);
-    resonanceLast = now;
-    var base = resonanceReadBase();
-    // O roteador dos MOVEs também atualiza o espelho ao sincronizar os pads.
-    // Essas escritas internas não são intervenção do operador.
-    var baseLight = JSON.stringify(base.slice(0, 24));
-    var request = Engine.getFunctionAttribute(982, 3);
-    var black = Engine.isFunctionRunning(967);
+function readTempo(now, dt) {
     tapUpdate(tap, Engine.getFunctionAttribute(982, 5), now, dt);
     tapDisplay(tap, now);
     var requestedPercent = tap.period ? 100 : tap.manual;
@@ -331,10 +319,9 @@ while (true) {
         Engine.setFixture(46, 1, speedByte);
         speedFeedback = speedByte;
     }
-    // Os controles manuais usam o mesmo registro que as cenas. Assim, a
-    // última ação vence mesmo entre dois ticks, sem reprocessar o Loopback.
-    var bypass = request !== resonanceRequest && request % 16 === 0;
-    var progress = 0;
+}
+
+function blendWorshipCue(base, black, now) {
     var cue = Engine.getFunctionAttribute(992,3);
     if (cue !== worshipRequest) {
         worshipRequest = cue;
@@ -345,7 +332,35 @@ while (true) {
     }
     if (black || resonanceMode>=0 || resonanceFade || resonanceService) worshipFade=null;
     if (worshipFade && worshipBlend(base,worshipFade,now)) worshipFade=null;
+}
 
+function activateState(command, now) {
+    var previousState = resonanceMode;
+    if (previousState < 0) {
+        for (var effect = 0; effect < resonanceEffectFunctions.length; effect++) {
+            var functionId = resonanceEffectFunctions[effect];
+            if (Engine.isFunctionRunning(functionId)) Engine.stopFunction(functionId);
+        }
+    }
+    var incoming = resonanceStates[command - 1];
+    var outgoing = resonanceStates[previousState];
+    var continuousMoves = !resonanceFade && outgoing && outgoing.anchor === incoming.anchor &&
+        outgoing.outerAnchor === incoming.outerAnchor &&
+        outgoing.alternate === undefined && incoming.alternate === undefined && outgoing.prism === incoming.prism;
+    resonanceMode = command - 1;
+    if (previousState < 0) resonanceTime = resonanceMoveTime = resonanceWaveTime = 0;
+    resonancePositions = {};
+    resonanceArmAt = now + engineTiming.armMs;
+    resonanceService = null;
+    resonanceFade = {from:resonanceCopy(resonanceComposed), start:now,
+        length:previousState < 0 ? engineTiming.entryMs : stageTravelMs(continuousMoves,resonanceMode),
+        live:previousState >= 0,
+        continuousMoves:continuousMoves, protectMoves:!continuousMoves};
+}
+
+function resolveCommands(base, baseLight, black, now) {
+    var request = Engine.getFunctionAttribute(982, 3);
+    var bypass = request !== resonanceRequest && request % 16 === 0;
     if (black !== resonanceBlackout) {
         Engine.setBlackout(black);
         resonanceBlackout = black;
@@ -359,32 +374,12 @@ while (true) {
     if (request !== resonanceRequest && !black) {
         var command = request % 16;
         if (command >= 1 && command < resonanceStop && command - 1 !== resonanceMode) {
-            var previousState = resonanceMode;
-            if (previousState < 0) {
-                for (var effect = 0; effect < resonanceEffectFunctions.length; effect++) {
-                    var functionId = resonanceEffectFunctions[effect];
-                    if (Engine.isFunctionRunning(functionId)) Engine.stopFunction(functionId);
-                }
-            }
-            var incoming = resonanceStates[command - 1];
-            var outgoing = resonanceStates[previousState];
-            var continuousMoves = !resonanceFade && outgoing && outgoing.anchor === incoming.anchor &&
-                outgoing.outerAnchor === incoming.outerAnchor &&
-                outgoing.alternate === undefined && incoming.alternate === undefined && outgoing.prism === incoming.prism;
-            resonanceMode = command - 1;
-            if (previousState < 0) resonanceTime = resonanceMoveTime = resonanceWaveTime = 0;
-            resonancePositions = {};
-            resonanceArmAt = now + 2300;
-            resonanceService = null;
-            resonanceFade = {from:resonanceCopy(resonanceComposed), start:now,
-                length:previousState < 0 ? 2800 : stageTravelMs(continuousMoves,resonanceMode),
-                live:previousState >= 0,
-                continuousMoves:continuousMoves, protectMoves:!continuousMoves};
+            activateState(command, now);
         } else if (command === resonanceStop && resonanceMode >= 0) {
             resonanceService = resonanceRest(base, resonanceComposed);
             resonanceBaseline = baseLight;
             resonanceGuard = 0;
-            resonanceFade = {from:resonanceCopy(resonanceComposed),start:now,length:1900};
+            resonanceFade = {from:resonanceCopy(resonanceComposed),start:now,length:engineTiming.serviceMs};
             resonanceMode = -1;
         }
     }
@@ -401,14 +396,17 @@ while (true) {
     }
     if (!black && bypass) {
         if (resonanceMode >= 0 || resonanceService || resonanceFade) {
-            resonanceFade = {from:resonanceCopy(resonanceComposed), start:now, length:2600};
+            resonanceFade = {from:resonanceCopy(resonanceComposed), start:now, length:engineTiming.returnMs};
             resonanceMode = -1;
             resonanceService = null;
         }
     }
-    speedElapsed = Math.min(0.7, speedElapsed + dt);
-    resonanceSpeed = speedElapsed >= 0.7 ? speedTarget :
-        speedFrom + (speedTarget - speedFrom) * resonanceSmooth(speedElapsed / 0.7);
+}
+
+function advanceClocks(dt, elapsed) {
+    speedElapsed = Math.min(engineTiming.speedRampSeconds, speedElapsed + dt);
+    resonanceSpeed = speedElapsed >= engineTiming.speedRampSeconds ? speedTarget :
+        speedFrom + (speedTarget - speedFrom) * resonanceSmooth(speedElapsed / engineTiming.speedRampSeconds);
     if (resonanceMode >= 0) {
         resonanceTime += dt * resonanceSpeed * resonanceTempo;
         // Preserva a janela de viagem e troca de óptica dos MOVEs em Intensa.
@@ -420,6 +418,9 @@ while (true) {
         resonanceMoveTime += dt * moveRate * resonanceTempo;
         resonanceWaveTime += elapsed * moveRate * resonanceTempo;
     }
+}
+
+function composeStage(base, now) {
     paletteSelect(palette, Engine.getFunctionAttribute(982, 2), now, resonanceMode >= 0);
     if (Engine.getFunctionAttribute(992, 4) !== palette.id) {
         Engine.setFunctionAttribute(992, 128, palette.id);
@@ -436,6 +437,11 @@ while (true) {
             }
         }
     }
+    return frame;
+}
+
+function publishStage(frame, black, now) {
+    var progress = 0;
     if (resonanceFade) {
         progress = Math.min(1, Math.max(0, (now - resonanceFade.start) / resonanceFade.length));
         if (!resonanceFade.windows && !resonanceFade.continuousMoves) {
@@ -452,5 +458,23 @@ while (true) {
     resonanceWrite(resonanceApplyMaster(frame, Math.max(0, Math.min(1, resonanceMaster / 255))));
     resonanceFeedback(resonanceStateCode(resonanceMode) + (resonanceFade ? resonanceStop : 0),
         resonanceFade ? progress : 0, resonanceMode >= 0 && resonanceSpeed === 0, now);
-    if (!Engine.waitTime(40)) break;
+}
+
+var report = performanceWindow(resonanceLast, 0);
+while (true) {
+    var now = Date.now();
+    var interval = Math.max(0, now - resonanceLast);
+    var dt = Math.min(engineTiming.maxStepMs, interval) / 1000;
+    resonanceLast = now;
+    var base = resonanceReadBase();
+    // Ignora o retorno dos pads no detector de intervenção manual.
+    var baseLight = JSON.stringify(base.slice(0, 24));
+    var black = Engine.isFunctionRunning(967);
+    readTempo(now, dt);
+    blendWorshipCue(base, black, now);
+    resolveCommands(base, baseLight, black, now);
+    advanceClocks(dt, interval / 1000);
+    publishStage(composeStage(base, now), black, now);
+    recordPerformance(now, interval, mirrorUnstable, black);
+    if (!Engine.waitTime(engineTiming.tickMs)) break;
 }

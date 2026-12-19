@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IEVVA · Diagnóstico</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0 auto;padding:clamp(16px,4vw,48px);max-width:1000px;background:#0b1522;color:#eff6ff;font:16px/1.5 system-ui}
+header,footer {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,p {margin:0} h1 {font-size:1.55rem} h2 {font-size:1.1rem}
+section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin:24px 0}
+article,button {background:#16293e;border:1px solid #38526b;border-radius:10px;padding:16px}
+article,p,time {color:#b3c6dc}
+strong {display:block;color:white;font-size:1.7rem;font-variant-numeric:tabular-nums}
+button {font:inherit;color:#92f1dc;cursor:pointer;padding:10px 16px}
+#status {color:#ffca7a} #status[data-ok=true] {color:#64e2c2}
+ol {list-style:none;padding:0;max-height:36vh;overflow:auto}
+li {border-top:1px solid #31445b;padding:10px 0}
+time {margin-right:14px}
+</style>
+<header><h1>IEVVA · Diagnóstico</h1><span id="status" role="status">Conectando…</span></header>
+<p>Motor de iluminação · QLC+ 5.2.2</p>
+<section>
+<article>Ciclos por segundo<strong>—</strong></article>
+<article>Maior intervalo<strong>—</strong></article>
+<article>Maior tempo de cálculo<strong>—</strong></article>
+<article>Ciclos atrasados<strong>—</strong></article>
+<article>Leituras rejeitadas<strong>—</strong></article>
+<article>Resposta web<strong>—</strong></article>
+</section>
+<footer><h2>Eventos da sessão</h2><button id="save">Exportar diagnóstico</button></footer>
+<ol id="events"></ol>
+<p>As medições cobrem o motor e a conexão deste navegador. A saída USB e o sinal no cabo DMX exigem verificação local.</p>
+<script>
+'use strict';
+const statusEl = document.querySelector('#status');
+const metrics = document.querySelectorAll('strong');
+const events = document.querySelector('#events');
+const historyRows = [];
+let previous = '', sequence = 0, updated = 0;
+function record(label, sample) {
+    const date = new Date();
+    if (sample || previous !== label) {
+        historyRows.push({time:date.toISOString(), status:label, ...sample});
+        if (historyRows.length > 3600) historyRows.shift();
+    }
+    if (previous === label) return;
+    previous = label;
+    statusEl.textContent = label;
+    statusEl.dataset.ok = label === 'Motor ativo';
+    const item = document.createElement('li');
+    const stamp = document.createElement('time');
+    stamp.textContent = date.toLocaleTimeString('pt-BR');
+    item.append(stamp,label);
+    events.prepend(item);
+    if (events.children.length > 80) events.lastChild.remove();
+}
+function unavailable(message) {
+    metrics.forEach(field => field.textContent='—');
+    record(message);
+}
+function receive(values,rtt) {
+    const [hz,gapMs,workMs,late,rejected,flag] = values;
+    const now = performance.now();
+    if (!flag || flag === sequence) {
+        if (now-updated > 3500) unavailable('Sem atualização do motor · confira a função 960 e o projeto');
+        return;
+    }
+    const first = sequence === 0;
+    sequence = flag;
+    updated = now;
+    if (first) return; // Confirma avanço antes de exibir uma amostra.
+    const blackout = flag > 127;
+    const label = blackout ? 'Blackout ativo' : late ? 'Atraso no motor' :
+        rejected ? 'Leitura instável do espelho interno' : rtt > 300 ? 'Resposta web lenta' : 'Motor ativo';
+    [hz,gapMs,workMs,late,rejected,rtt].forEach((v,i)=>{
+        metrics[i].textContent = v + (i<5 && v===255 ? '+' : '') + ([1,2,5].includes(i)?' ms':'');
+    });
+    record(label,{hz,gapMs,workMs,late,rejected,blackout,rttMs:rtt,sequence:flag&127});
+}
+function connect() {
+    const socket = new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/qlcplusWS');
+    let sent = null, timer;
+    const timeout = setTimeout(()=>socket.close(),5000);
+    function poll() {
+        if (sent !== null) {
+            if (performance.now()-sent > 3000) {
+                unavailable('Sem resposta da API · confira o acesso à mesa');
+                socket.close();
+            }
+            return;
+        }
+        if (socket.readyState !== WebSocket.OPEN) return;
+        sent = performance.now();
+        socket.send('QLC+API|getChannelsValues|3|207|6');
+    }
+    socket.onopen = ()=>{
+        clearTimeout(timeout);
+        sequence=0;
+        updated=performance.now();
+        record('Aguardando dados do motor');
+        poll();
+        timer=setInterval(poll,750);
+    };
+    socket.onmessage = event=>{
+        if (sent===null || typeof event.data!=='string' || !event.data.startsWith('QLC+API|getChannelsValues|')) return;
+        const fields=event.data.split('|').slice(2);
+        const values=[];
+        for(let i=0;i<6;i++){
+            if (+fields[i*4]!==207+i || !/^\d+$/.test(fields[i*4+1]) || +fields[i*4+1]>255) return;
+            values.push(+fields[i*4+1]);
+        }
+        receive(values,Math.round(performance.now()-sent));
+        sent=null;
+    };
+    socket.onclose=()=>{
+        clearTimeout(timeout);
+        clearInterval(timer);
+        unavailable('Conexão perdida · reconectando');
+        setTimeout(connect,3000);
+    };
+}
+document.querySelector('#save').onclick=()=>{
+    const url=URL.createObjectURL(new Blob([JSON.stringify(historyRows,null,2)],{type:'application/json'}));
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='ievva-'+Date.now()+'.json';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+connect();
+</script>
+</html>

@@ -924,3 +924,10 @@ Dez estados com desenho espacial de cor e relógios distintos para luz e movimen
 
 ### Operação de ressonâncias, branco e pares de cores
 O painel usa PARAR EFEITOS (377) para devolver o controle à cena estática. A função 965 permanece interna. A barra 2550 ajusta apenas o branco dos painéis. MOVIMENTOS oferece quatro combinações adicionais com CH8 confirmado, nas pontas e no centro. Ensaio em QLC+ isolado, pendente validação física.
+
+## Manutenção do motor e diagnóstico de operação
+
+- Função 960 dividida por responsabilidade. Configuração compartilhada em ressonancia/config.js. A lista de fontes serve ao gerador e à auditoria. O QXW continua autônomo.
+- Reservados os índices 6–11 do fixture 42 no Loopback, universo 3 canais 207–212 da API. Ordem de publicação por janela de cerca de 1 s — ciclos/s, maior intervalo, cálculo máximo, ciclos acima de 80 ms, leituras instáveis e sequência 1–127 com bit alto para blackout. Sem mudança de patch ou USB.
+- gerar-projeto.py verifica por padrão e aplica com --aplicar. Diagnóstico web opcional em /diagnostico.html, com histórico local exportável. Para reverter, restaurar fontes, QXW, simulador e pacote da mesma revisão e reinstalar o painel correspondente.
+- Comparação de 1.100 quadros das dez ressonâncias com atrasos e devolução sem diferenças na composição, incluindo eixos. Teste de leitura web em QLC+ 5.2.2 isolado. Pendente validar na mesa durante ensaio e comparar incidentes com o Monitor DMX.

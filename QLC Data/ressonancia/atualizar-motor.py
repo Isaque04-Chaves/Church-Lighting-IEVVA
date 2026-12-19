@@ -6,7 +6,7 @@ import json
 import re
 
 from lxml import etree as E
-from integracao import BASE, LIGHTS
+from integracao import BASE, LIGHTS, motor_source
 
 DATA = BASE.parent
 PROJECT = DATA / 'infraestrutura-iluminacao-igreja-univ1.qxw'
@@ -40,7 +40,7 @@ def update(file, check):
     text = file.read_text()
     root = E.fromstring(text.encode())
     head = '\n'.join(f'var {name} = {json.dumps(value)};' for name, value in context(root).items())
-    source = head + '\n' + '\n'.join((BASE / name).read_text() for name in ('estados.js', 'curvas.js', 'musicalidade.js', 'tap.js', 'paletas/compor.js', 'motor.js'))
+    source = head + '\n' + motor_source()
     pattern = r'(<Function\b[^<>]*\bID="960"[^<>]*>)(.*?)(</Function>)'
 
     def replace(match):
