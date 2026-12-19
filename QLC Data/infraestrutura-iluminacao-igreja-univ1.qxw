@@ -26258,17 +26258,17 @@
    <RunOrder>Loop</RunOrder>
    <Algorithm>Circle</Algorithm>
    <Width>1</Width>
-   <Height>2</Height>
-   <Rotation>25</Rotation>
-   <StartOffset>135</StartOffset>
+   <Height>0</Height>
+   <Rotation>16</Rotation>
+   <StartOffset>131</StartOffset>
    <IsRelative>0</IsRelative>
    <Axis Name="X">
-    <Offset>69</Offset>
+    <Offset>0</Offset>
     <Frequency>0</Frequency>
     <Phase>0</Phase>
    </Axis>
    <Axis Name="Y">
-    <Offset>7</Offset>
+    <Offset>4</Offset>
     <Frequency>0</Frequency>
     <Phase>0</Phase>
    </Axis>
@@ -26393,7 +26393,7 @@
    <StartOffset>0</StartOffset>
    <IsRelative>0</IsRelative>
    <Axis Name="X">
-    <Offset>2</Offset>
+    <Offset>0</Offset>
     <Frequency>0</Frequency>
     <Phase>0</Phase>
    </Axis>
@@ -26643,18 +26643,18 @@
    <ValueStyle>0</ValueStyle>
    <Grid Width="6" Height="3" Depth="5" Units="0" POV="1"/>
    <StageItem>0</StageItem>
-   <FxItem ID="0" XPos="525" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="1" XPos="835" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="2" XPos="1145" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="3" XPos="1455" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="4" XPos="1765" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="5" XPos="2075" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="6" XPos="2385" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="7" XPos="2695" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="8" XPos="3005" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="9" XPos="3315" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="10" XPos="750" YPos="1500" ZPos="983.33" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
-   <FxItem ID="11" XPos="2150" YPos="1500" ZPos="983.33" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
+   <FxItem ID="0" XPos="525" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="1" XPos="835" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="2" XPos="1145" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="3" XPos="1455" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="4" XPos="1765" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="5" XPos="2075" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="6" XPos="2385" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="7" XPos="2695" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="8" XPos="3005" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="9" XPos="3315" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="10" XPos="4950" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
+   <FxItem ID="11" XPos="3550" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
    <FxItem ID="12" XPos="1550" YPos="1500" ZPos="2150" XRot="-45"/>
    <FxItem ID="13" XPos="2450" YPos="1500" ZPos="2150" XRot="-45"/>
    <FxItem ID="14" XPos="3250" YPos="1500" ZPos="2150" XRot="-45"/>
@@ -26665,14 +26665,14 @@
    <FxItem ID="19" XPos="4110" YPos="1500" ZPos="3016.67" XRot="-90"/>
    <FxItem ID="20" XPos="750" YPos="1500" ZPos="2216.67"/>
    <FxItem ID="21" XPos="4950" YPos="1500" ZPos="2216.67"/>
-   <FxItem ID="22" XPos="3550" YPos="1500" ZPos="983.33" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
-   <FxItem ID="23" XPos="4950" YPos="1500" ZPos="983.33" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
-   <FxItem ID="24" XPos="3625" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="25" XPos="3935" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="26" XPos="4245" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="27" XPos="4555" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="28" XPos="4865" YPos="2000" ZPos="750" XRot="25"/>
-   <FxItem ID="29" XPos="5175" YPos="2000" ZPos="750" XRot="25"/>
+   <FxItem ID="22" XPos="2150" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
+   <FxItem ID="23" XPos="750" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
+   <FxItem ID="24" XPos="3625" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="25" XPos="3935" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="26" XPos="4245" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="27" XPos="4555" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="28" XPos="4865" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="29" XPos="5175" YPos="2000" ZPos="750" XRot="10"/>
    <FxItem ID="34" XPos="500" YPos="1000" ZPos="3300"/>
    <FxItem ID="35" XPos="850" YPos="1000" ZPos="3300"/>
    <FxItem ID="36" XPos="1200" YPos="1000" ZPos="3300"/>
@@ -26924,7 +26924,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="179"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="21" Value="0"/>
+    <Level LowLimit="0" HighLimit="21" Value="6"/>
    </Slider>
    <Slider Caption="INTERNO / SELECAO 2" ID="2502" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -27369,7 +27369,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="185"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="5" Value="0"/>
+    <Level LowLimit="0" HighLimit="5" Value="3"/>
    </Slider>
    <Slider Caption="INTERNO / VELOCIDADE" ID="2690" WidgetStyle="Slider" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -27380,7 +27380,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="177"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="132" Value="100"/>
+    <Level LowLimit="0" HighLimit="132" Value="0"/>
    </Slider>
   </Frame>
   <Frame Caption="PAR LED" ID="44">
@@ -28808,7 +28808,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="179"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="21" Value="9"/>
+    <Level LowLimit="0" HighLimit="21" Value="6"/>
    </Slider>
    <Slider Caption="INTERNO / RESSONÂNCIA TRANSIÇÃO" ID="2627" WidgetStyle="Slider" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -29146,7 +29146,7 @@
      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
     <SliderMode ValueDisplayStyle="Exact">Adjust</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="2"/>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
     <Adjust Attribute="4" Function="992"/>
    </Slider>
    <Label Caption="VELOCIDADE   ·   Toque no TAP BPM no ritmo ou escolha uma velocidade fixa" ID="2612">
@@ -29182,7 +29182,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="241"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="121"/>
+    <Level LowLimit="0" HighLimit="255" Value="120"/>
    </Slider>
    <Slider Caption="INTERNO / ESTADO 5" ID="2655" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -29193,7 +29193,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="205"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="253"/>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
    </Slider>
    <Slider Caption="INTERNO / SELECAO 8" ID="2648" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -29204,7 +29204,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="244"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="10"/>
+    <Level LowLimit="0" HighLimit="255" Value="9"/>
    </Slider>
    <Slider Caption="INTERNO / ESTADO 0" ID="2650" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -29215,7 +29215,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="200"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="12"/>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
    </Slider>
    <Slider Caption="VELOCIDADE ZERADA" ID="2614" WidgetStyle="Slider" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -29259,7 +29259,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="237"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
    </Slider>
    <Slider Caption="INTERNO / ESTADO 3" ID="2653" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -29270,7 +29270,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="203"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="57"/>
+    <Level LowLimit="0" HighLimit="255" Value="56"/>
    </Slider>
    <Slider Caption="INTERNO / SELECAO 0" ID="2640" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -29281,7 +29281,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="236"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="26"/>
+    <Level LowLimit="0" HighLimit="255" Value="120"/>
    </Slider>
    <Slider Caption="INTERNO / SELECAO 2" ID="2642" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -29292,7 +29292,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="238"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
    </Slider>
    <Slider Caption="INTERNO / ESTADO 4" ID="2654" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
@@ -29303,7 +29303,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="204"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
    </Slider>
    <Slider Caption="BPM" ID="2701" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="344" Y="752" Width="164" Height="79"/>
@@ -29313,7 +29313,7 @@
      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
     <SliderMode ValueDisplayStyle="Exact">Adjust</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="69"/>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
     <Adjust Attribute="4" Function="982"/>
    </Slider>
    <Slider Caption="INTERNO / SELECAO 3" ID="2643" WidgetStyle="Knob" InvertedAppearance="false">
@@ -29325,7 +29325,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="239"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
    </Slider>
    <Slider Caption="TOQUES" ID="2705" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="516" Y="752" Width="136" Height="79"/>
@@ -29358,7 +29358,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="240"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="121"/>
+    <Level LowLimit="0" HighLimit="255" Value="120"/>
    </Slider>
    <Slider Caption="TRANSIÇÃO" ID="2611" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="828" Y="752" Width="198" Height="79"/>
@@ -29447,7 +29447,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="243"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="121"/>
+    <Level LowLimit="0" HighLimit="255" Value="120"/>
    </Slider>
    <Slider Caption="83%" ID="2678" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="664" Y="185" Width="100" Height="83"/>
@@ -29480,7 +29480,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="202"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
+    <Level LowLimit="0" HighLimit="255" Value="0"/>
    </Slider>
    <Slider Caption="65%" ID="2673" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="664" Y="278" Width="100" Height="83"/>
@@ -29513,7 +29513,7 @@
     </Appearance>
     <Input ID="0" Universe="2" Channel="242"/>
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="121"/>
+    <Level LowLimit="0" HighLimit="255" Value="120"/>
    </Slider>
   </Frame>
   <Frame Caption="MOVIMENTOS" ID="2100">
@@ -30185,7 +30185,7 @@
    <ShowEnableButton>False</ShowEnableButton>
    <Collapsed>False</Collapsed>
    <Disabled>False</Disabled>
-   <PIN>AwJPL0MnNGVi</PIN>
+   <PIN>AwJuDmIGFURD</PIN>
    <Frame Caption="MOVE 1" ID="281">
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
@@ -30256,7 +30256,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="64"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="848"/>
      </Slider>
      <Slider Caption="PAN (%)" ID="701" WidgetStyle="Knob" InvertedAppearance="false">
@@ -30267,7 +30267,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="207"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="847"/>
      </Slider>
     </Frame>
@@ -32517,7 +32517,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="36"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="853"/>
      </Slider>
      <Slider Caption="TILT (%)" ID="711" WidgetStyle="Knob" InvertedAppearance="false">
@@ -32528,7 +32528,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="82"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="854"/>
      </Slider>
     </Frame>
@@ -32685,7 +32685,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="79"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="850"/>
      </Slider>
      <Slider Caption="PAN (%)" ID="704" WidgetStyle="Knob" InvertedAppearance="false">
@@ -32696,7 +32696,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="204"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="849"/>
      </Slider>
     </Frame>
@@ -32792,7 +32792,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="51"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="851"/>
      </Slider>
      <Slider Caption="TILT (%)" ID="708" WidgetStyle="Knob" InvertedAppearance="false">
@@ -32803,7 +32803,7 @@
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="1" HighLimit="255" Value="77"/>
+      <Level LowLimit="1" HighLimit="255" Value="1"/>
       <Adjust Attribute="0" Function="852"/>
      </Slider>
     </Frame>
