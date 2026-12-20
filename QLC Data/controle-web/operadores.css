@@ -841,8 +841,7 @@ body[data-operator-profile="technician"] #app #pagesBar {grid-template-columns:r
 #vcRoot .vc-button::before, #app .operator-safety .vc-button::before {border-color:#d1e6ff36;border-radius:inherit}
 #vcRoot .operator-page .vc-button.operator-selected {box-shadow:inset 0 0 0 3px #89f4d8;filter:brightness(1.15)}
 #vcRoot .vc-button:active {filter:brightness(1.35)}
-#vcRoot .operator-scenes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#vcRoot [data-id="2731"] {--tone:#135538;--tone-light:#22784c}
+#vcRoot .operator-scenes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 #vcRoot .operator-scene {padding:7px}
 #vcRoot .operator-scene .vc-button {font-size:clamp(16px,1.5vw,23px) !important;min-height:86px}
 #vcRoot .operator-scene .vc-label {font-size:14px !important;padding:6px 2px}
@@ -874,7 +873,6 @@ body[data-operator-profile="technician"] #app #pagesBar {grid-template-columns:r
 @media(max-width:799px){
  #app .topbar {gap:6px;padding:6px}
  #vcRoot .operator-scenes, #vcRoot .operator-page[data-console="MOVIMENTOS"] :is(.operator-scene-window,.operator-move-actions-primary,.operator-move-colors,.operator-move-combinations) {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- #vcRoot .operator-scenes > .operator-scene:last-child:nth-child(odd) {grid-column:1/-1}
  #vcRoot .operator-scene {padding:4px}
  #vcRoot .operator-scene .vc-button {min-height:62px}
  #vcRoot .operator-scene-window .vc-button {font-size:14px !important}

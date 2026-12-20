@@ -16,9 +16,8 @@
 | Oração | Índigo e lavanda com pouco branco e menos brilho no fundo. | Frente do Altar |
 | Avisos | Azul-petróleo e ciano com branco suave. | Púlpito |
 | Encerramento | Turquesa nas pontas e verde-jade mais claro no centro. | Frente do Altar |
-| Cantata | Verde-esmeralda nas pontas até verde-lima no centro. Painéis em vermelho contínuo. | Onda em âmbar |
 
-Nas sete cenas, os 16 PARs formam uma única fileira. O degradê é simétrico, das pontas (01 e 16) até o centro (08 e 09). O brilho e os focos usam **0,7 s**. A cor acompanha o momento. Nas seis cenas anteriores a Cantata, o par central dos COBs fica um pouco mais próximo do neutro nas cenas com temperatura marcada. Em Cantata os quatro COBs usam somente branco quente.
+Nas seis cenas, os 16 PARs formam uma única fileira. O degradê é simétrico, das pontas (01 e 16) até o centro (08 e 09). O brilho e os focos usam **0,7 s**. A cor acompanha o momento. O par central dos COBs fica um pouco mais próximo do neutro nas cenas com temperatura marcada.
 
 | Cena | Branco dos COBs | Transição de cor |
 | --- | --- | --- |
@@ -28,20 +27,19 @@ Nas sete cenas, os 16 PARs formam uma única fileira. O degradê é simétrico, 
 | Oração | Quente | 1,65 s |
 | Avisos | Levemente frio | 0,92 s |
 | Encerramento | Levemente quente | 1,45 s |
-| Cantata | Quente | 0,70 s |
 
-**Cantata** inicia a coreografia Onda. Para encerrar o movimento, use **Parar efeitos** ou chame outra cena de Culto. Ao sair de Ressonância, aguarde a passagem de **2,6 s**.
+Chamar uma cena de Culto interrompe a coreografia dos MOVEs. Ao sair de Ressonância, aguarde a passagem de **2,6 s**.
 
 ## Operar esta tela
 
 | Controle na imagem | O que fazer |
 | --- | --- |
-| Botões RECEPCAO, LOUVOR, PREGACAO, ORACAO, AVISOS, ENCERRAMENTO, CANTATA e LUZ BRANCA | Escolha a cena combinada para o momento. Os MOVEs acendem a 100% exceto em Recepção |
+| Botões RECEPCAO, LOUVOR, PREGACAO, ORACAO, AVISOS, ENCERRAMENTO e LUZ BRANCA | Escolha a cena combinada para o momento. Os MOVEs acendem a 100% exceto em Recepção |
 | Barra NIVEL no quadro GERAL, à direita | Ajuste o brilho de todas as luzes aos poucos |
 | APAGAR CULTO | Apague PARs, COBs, estrobos e os quatro MOVEs |
 | BLACKOUT, no alto à direita | Suspenda a luz temporariamente; ela pode voltar ao liberar |
 | PARAR EFEITOS, no alto | Encerre um ritmo e confira a volta da luz contínua |
 
-Os MOVEs acendem e apagam com fade de **0,7 s**. Luz Branca mantém a posição atual. Todas as cenas de Culto aplicam **Uniforme** e retiram gobo e prisma, mesmo após um ajuste manual. Recepção e Apagar Culto fazem isso com os MOVEs apagados. Cantata seleciona âmbar. As demais cenas mantêm a cor atual dos feixes até o operador escolher outra em Movimentos. Para mudar o foco manualmente, use MOVIMENTOS. Para alterar os destinos das cenas, ajuste as posições em MOVIMENTO AVANÇADO e salve o projeto.
+Os MOVEs acendem e apagam com fade de **0,7 s**. Luz Branca mantém a posição atual. Todas as cenas de Culto aplicam **Uniforme** e retiram gobo e prisma, mesmo após um ajuste manual. Recepção e Apagar Culto fazem isso com os MOVEs apagados. A cor dos feixes continua sob controle do operador. Para mudar o foco manualmente, use MOVIMENTOS. Para alterar os destinos das cenas, ajuste as posições em MOVIMENTO AVANÇADO e salve o projeto.
 
 **Ritmos:** os sete botões na metade inferior aguardam liberação do responsável. BLACKOUT não é desligamento elétrico nem parada dos motores.

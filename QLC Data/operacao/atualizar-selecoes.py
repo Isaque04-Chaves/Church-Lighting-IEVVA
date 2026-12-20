@@ -31,15 +31,6 @@ for fn,updates in settings['updates'].items():
  if fn=='377' or int(fn) in move_power:
   lines.extend(f'if(Engine.isFunctionRunning({i}))Engine.stopFunction({i});' for i in range(1040,1044))
  body = before
- # Uma nova cena ou cor manual cancela o disparo pendente de Cantata.
- if int(fn)!=1050 and 'Engine.stopFunction(193);' in body:
-  lines.insert(0,'Engine.stopFunction(1050);')
- if 192 <= int(fn) <= 207:
-  # As 16 fontes de verde compartilham o grupo de exclusão dos PARs.
-  stops = ''.join(f'Engine.stopFunction({1060+i});\n' for i in range(16))
-  release = 'if (!Engine.waitTime(60)) return;\n'
-  assert release in body
-  body = body.replace(release, release+stops, 1)
  if int(fn) in move_power:
   marker = 'Engine.stopOnExit(false);'
   assert marker in body, 'Cena precisa manter a função de brilho após sair: ' + fn
@@ -55,17 +46,13 @@ for fn,updates in settings['updates'].items():
   if cue<=197:
    lines.insert(0,f'Engine.setFunctionAttribute(992,3,{cue-191}+(Engine.getFunctionAttribute(992,3)<16?16:0));')
   # Um único pedido no Loopback evita que a óptica sobrescreva o brilho.
-  # 40 = Uniforme aceso, 41 = apagado, 43 = Uniforme aceso em âmbar.
-  command = 43 if cue == 1050 else 41 if move_power[cue] == 217 else 40
+  # 40 = Uniforme aceso, 41 = Uniforme apagado.
+  command = 41 if move_power[cue] == 217 else 40
   commands = [marker,
               'if (!Engine.isFunctionRunning(643)) { Engine.startFunction(643); if (!Engine.waitTime(600)) return; }',
               f'Engine.setFixture(38,144,{command});',
               'if (!Engine.waitTime(40)) return;',
               'Engine.setFixture(38,145,(Engine.getChannelValue(2,145)+1)%255);']
-  if cue == 1050:
-   # Reinicia o fade de cor. A Onda e a roda âmbar usam bancos distintos.
-   lines.insert(0,'Engine.setFunctionAttribute(992,3,Engine.getFunctionAttribute(992,3)<16?16:0);')
-   commands.append('Engine.startFunction(1041);')
   if cue in focus:
    commands.append(f'Engine.startFunction({focus[cue]});')
   body = body.replace(marker, '\n'.join(commands), 1)

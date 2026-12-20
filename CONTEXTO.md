@@ -944,6 +944,6 @@ O painel usa PARAR EFEITOS (377) para devolver o controle à cena estática. A f
 - Simulações JS do QXW passaram em simular-ressonancias, validar-paletas, validar-tap e medir-eixos. Chromium em 390 px percorreu os dez estados com Original e oito paletas. No ensaio comparar no mesmo enquadramento com velocidade Normal, começar em baixa intensidade e conferir trajetórias sem público. Validar cruzamentos e abertura antes de elevar o brilho, principalmente com o eixo X reorganizado pelo operador.
 - Auditoria de pacote chegou à guarda final, reprovada também antes desta revisão. Loopback salvo com 268 em vez de 248 e saída USB None no arquivo recebido. Não substituir a configuração em uso na igreja sem conferir essas saídas. Sem teste físico.
 
-## Cantata em Culto
+## Retirada da Cantata
 
-Base 818fa5b com o revert do Blind preservado. A função 1050 (botão 2731) inicia Onda 1041 com o comando interno 43 do roteador para acender os quatro MOVEs em Uniforme e âmbar (CH8 110). Esse pedido único evita que cor e brilho disputem o mesmo canal de comando. Onda usa a memória de Frente do Altar já existente. As fontes 1060–1075 formam um degradê verde simétrico na linha dos 16 PARs. COBs usam Quente e os quatro painéis usam Vermelho contínuo. As outras cenas preservam a cor da roda como antes. Instalar QXW e painel web juntos. Conferir em ensaio a saturação do verde e a trajetória da Onda. Nenhuma saída física foi usada.
+Após o evento, restaurada a configuração de 818fa5b com oito cenas em Culto e Onda disponível em Movimentos. Blind permanece removido.
