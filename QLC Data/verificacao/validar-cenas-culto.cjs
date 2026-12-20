@@ -54,6 +54,7 @@ function check(name, row) {
   for (const [i,address] of moves.entries()) {
     const label = name+' MOVE '+(i+1);
     assert.equal(row[address],brightness(name),label+' brilho');
+    if (name==='CANTATA') assert.equal(row[address+2],110,label+' âmbar');
     assert.equal(row[address+3],0,label+' gobo');
     assert.equal(row[address+4],0,label+' prisma');
     assert.equal(row[address+6],64,label+' uniforme');
@@ -98,7 +99,13 @@ ws.onopen = async () => {
         pairs.add(previous+' → '+name);
         for (const row of frames) {
           if (meta.cues[name] !== 199 && meta.cues[previous] !== 199) {
-            for (const i of cobs) assert(rgbw(row,i).every(v=>v>=150),'Queda no COB '+previous+' → '+name);
+            for (const i of cobs) {
+              const channels = rgbw(row,i);
+              // Cantata apaga deliberadamente as duas fontes frias.
+              if ([name,previous].includes('CANTATA')) {
+                assert(channels[0]>=150 && channels[1]>=150,'Queda no branco quente');
+              } else assert(channels.every(v=>v>=150),'Queda no COB '+previous+' → '+name);
+            }
             for (const i of pars.keys()) assert(rgbw(row,i*10).some(Boolean),'PAR apagou na troca');
           }
           for (const i of [...panels,...cobs,...pars.map((_,j)=>j*10)]) {
@@ -110,7 +117,7 @@ ws.onopen = async () => {
       }
       previous = name;
     }
-    assert.equal(pairs.size,56);
+    assert.equal(pairs.size,names.length*(names.length-1));
     console.log('PASS',pairs.size,'trocas,',count,'quadros, COB contínuo e sem pisca');
     for (const id of [193,196,195,192,197]) { call(id); await delay(235); }
     await delay(2300);
@@ -123,7 +130,7 @@ ws.onopen = async () => {
       await delay(2600);
       check(name,frames.at(-1));
     }
-    console.log('PASS óptica das oito cenas após Gobo + Prisma manual');
+    console.log('PASS óptica das nove cenas após Gobo + Prisma manual');
     call(202);
     await delay(1250);
     for (const i of pars.keys()) assert.deepEqual(rgbw(frames.at(-1),10*i),[0,0,255,0]);

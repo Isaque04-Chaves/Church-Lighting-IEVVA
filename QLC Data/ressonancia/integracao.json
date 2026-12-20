@@ -35,7 +35,7 @@
     ],
     [
       "if(command===21)cancelPosition();",
-      "var power=command===40||command===42?20:command===41?21:command;if(power===21)cancelPosition();if(command===40||command===41)command=5;else if(command===42)command=1;"
+      "if(command===43){applyMoveWheels(2);command=40;}var power=command===40||command===42?20:command===41?21:command;if(power===21)cancelPosition();if(command===40||command===41)command=5;else if(command===42)command=1;"
     ],
     [
       "if(command===20||command===21){operationSyncPower(command===20);powerTarget=command===20?255:0;",
@@ -151,6 +151,7 @@
     1046,
     1047,
     1048,
-    1049
+    1049,
+    1050
   ]
 }
