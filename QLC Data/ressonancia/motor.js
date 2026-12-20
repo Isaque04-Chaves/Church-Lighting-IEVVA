@@ -440,6 +440,36 @@ function composeStage(base, now) {
     return frame;
 }
 
+// A última saída já permanece no fader do QLC+. O ensaio continua no espelho.
+// Ao liberar, há uma única transição para o quadro corrente, sem fila de cenas.
+var blindActive = false, blindRelease = null, blindFeedback = -1;
+function publishLighting(frame, now) {
+    var blind = Engine.isFunctionRunning(1051);
+    if (blind !== blindActive) {
+        blindActive = blind;
+        blindRelease = blind ? null : {start:now, from:resonanceCopy(resonanceOutput)};
+    }
+    // Só a aba visível recebe o Loopback. Escala 0..2 por truncamento no QLC+.
+    var feedback = (blind ? 128 : 0) + Math.floor(now / 400) % 2;
+    if (feedback !== blindFeedback) {
+        Engine.setFixture(47, 10, feedback);
+        blindFeedback = feedback;
+    }
+    if (blind) return;
+    var live = resonanceApplyMaster(frame, lightClamp(resonanceMaster / 255));
+    if (blindRelease) {
+        var elapsed = Math.max(0, now - blindRelease.start);
+        var progress = lightClamp(elapsed / engineTiming.protectedMs);
+        if (progress >= 1) blindRelease = null;
+        else {
+            if (!blindRelease.windows) blindRelease.windows = resonanceTravelWindows(blindRelease, live, resonanceMode);
+            live = resonanceMorph(blindRelease.from, live, progress, false, false,
+                blindRelease.windows, lightClamp(elapsed / engineTiming.blindWashMs));
+        }
+    }
+    resonanceWrite(live);
+}
+
 function publishStage(frame, black, now) {
     var progress = 0;
     if (resonanceFade) {
@@ -455,7 +485,7 @@ function publishStage(frame, black, now) {
     if (black && resonanceService) frame = resonanceService;
     resonanceComposed = frame;
     resonanceMaster = resonanceMasterValue();
-    resonanceWrite(resonanceApplyMaster(frame, Math.max(0, Math.min(1, resonanceMaster / 255))));
+    publishLighting(frame, now);
     resonanceFeedback(resonanceStateCode(resonanceMode) + (resonanceFade ? resonanceStop : 0),
         resonanceFade ? progress : 0, resonanceMode >= 0 && resonanceSpeed === 0, now);
 }

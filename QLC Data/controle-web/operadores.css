@@ -973,3 +973,16 @@ body[data-operator-profile="technician"] #app #pagesBar {grid-template-columns:r
 @media(min-width:800px){
  #vcRoot .operator-page[data-console="MOVIMENTOS"] .operator-move-combinations:not(.operator-dances) {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* O estado persistente do Blind é independente do pulso do botão. */
+#app .operator-safety:has(.operator-blind) {
+  grid-template-columns: minmax(0,1.3fr) minmax(0,.86fr) minmax(0,1.1fr);
+  gap: 5px;
+}
+#app .operator-safety:has(.operator-blind) .vc-button {padding:4px !important; min-width:0}
+#app .operator-safety .operator-blind {--vc-bg:#514076 !important;--vc-bg-light:#665490 !important}
+#app .operator-safety .operator-blind[aria-pressed=true] {
+  --vc-bg:#f5bd52 !important; --vc-bg-light:#ffe09a !important;
+  color:#171421 !important; background:#f5bd52 !important;
+  box-shadow:inset 0 0 0 2px #fff2c2;
+}

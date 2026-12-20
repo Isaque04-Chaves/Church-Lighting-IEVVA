@@ -142,7 +142,20 @@ function operatorReflow(vcData) {
     const safety = operatorContainer(safetyHost, 'operator-safety', 'Controles gerais');
     safety.dataset.pageIndex = index;
     children.filter(w => w.type === 'Label').slice(0, 2).forEach(w => header.appendChild(operatorEl(w)));
-    children.filter(w => w.caption === 'PARAR EFEITOS' || w.caption === 'PADRÃO' || w.caption === 'BLACKOUT').forEach(w => safety.appendChild(operatorEl(w)));
+    children.filter(w => w.caption === 'PARAR EFEITOS' || w.caption === 'PADRÃO' || (w.caption === 'BLIND' && w.type === 'Button') || w.caption === 'BLACKOUT').forEach(w => safety.appendChild(operatorEl(w)));
+    const blind = children.find(w => w.functionId === 1050);
+    if (blind) {
+      const button = state.widgets[blind.id].el;
+      button.classList.add('operator-blind');
+      button.title = 'Reter a luz atual ou publicar a preparação. Fumaça permanece direta.';
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (operatorConnected() && !vcRoot.inert) sendMessage('QLC+API|setFunctionStatus|1050|1');
+      }, true);
+      const indicator = children.find(w => w.id === 2740 + index);
+      if (indicator) operatorEl(indicator).hidden = true;
+    }
     const effects = (parent, source) => {
       const details = document.createElement('details');
       details.className = 'operator-rhythms';
@@ -260,6 +273,7 @@ function operatorReflow(vcData) {
     });
   });
   resonanceLoad(vcData);
+  if (document.querySelector('.operator-blind')) sendMessage('QLC+API|getFunctionStatus|1051');
   const colorNames = new Set(['AMARELO', 'AMBAR', 'AZUL', 'BRANCO', 'CIANO', 'FRIO', 'LAVANDA', 'NEUTRO', 'QUENTE', 'ROSA', 'ROXO', 'TURQUESA', 'VERDE', 'VERMELHO']);
   document.querySelectorAll('.vc-button').forEach(el => {
     const caption = state.widgets[el.dataset.id]?.data?.caption || '';
@@ -268,7 +282,7 @@ function operatorReflow(vcData) {
     el.setAttribute('role', 'button'); el.tabIndex = 0;
     el.setAttribute('aria-label', el.textContent.trim());
     el.addEventListener('keydown', ev => {
-      if (ev.repeat && el.dataset.id === '2700' && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); return; }
+      if (ev.repeat && (el.dataset.id === '2700' || el.classList.contains('operator-blind')) && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); return; }
       if ((ev.key === 'Enter' || ev.key === ' ') && operatorConnected()) { ev.preventDefault(); el.click(); }
     });
   });
@@ -308,8 +322,14 @@ const operatorSelectionGroups = [{"name":"culto","buttons":[{"widget":9,"functio
 const operatorGroupByWidget=new Map(operatorSelectionGroups.flatMap((g,index)=>g.buttons.map(b=>[b.widget,{group:index,value:b.value}])));
 let operatorOutputAt=0,operatorObservedFocus=null;
 const operatorMoveState=new Map(),operatorSelectedGroups=new Map(),operatorPulseUntil=new Map();
+let blindActive = false;
 function operatorStatusMessage(message){
  const parts=String(message).split('|'),id=Number(parts[0]);
+ if((parts[0]==='FUNCTION' && parts[1]==='1051') ||
+    (parts[0]==='QLC+API' && parts[1]==='getFunctionStatus')){
+   blindActive=parts[2]==='Running';
+   operatorRenderFeedback();
+ }
  if(parts[0]==='FUNCTION'&&parts[2]==='Running')operatorPulseUntil.set(Number(parts[1]),Date.now()+900);
  if(parts[1]!=='SLIDER')return;
  if((id>=2400&&id<=2429)||(id>=2650&&id<=2655)){
@@ -328,7 +348,8 @@ function operatorRenderFeedback(){
   if(w.type!=='button')continue;
   const id=w.data.id,fn=w.data.functionId,native=[2,255].includes(Number(w.data.state));let selected=false;
   const group=operatorGroupByWidget.get(id);
-  if(group)selected=fresh&&operatorSelectedGroups.get(group.group)===group.value;
+  if(fn===1050)selected=blindActive;
+  else if(group)selected=fresh&&operatorSelectedGroups.get(group.group)===group.value;
   else if(id>=900&&id<=910)selected=mode===(id===910?12:id-899);
   else if((id>=2160&&id<=2163)||(id>=2170&&id<=2173))selected=fresh&&operatorMoveState.get(2)===(id>=2170?id-2170+4:id-2160);
   else if([2121,2123,2124,2125,2725,2726].includes(id)){
