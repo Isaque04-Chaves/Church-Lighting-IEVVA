@@ -160,7 +160,16 @@ function operatorReflow(vcData) {
     };
     if (page.caption === 'CULTO') {
       const generalActions = operatorContainer(pageEl, 'operator-general-actions', 'Intensidade geral');
-      children.filter(w => w.type === 'Button' && w.id===2290).forEach(w => generalActions.appendChild(operatorEl(w)));
+      children.filter(w => w.type === 'Button' && w.id===2290).forEach(w => {
+        const button = operatorEl(w);
+        generalActions.appendChild(button);
+        // Na web a navegação não troca a aba nativa que recebe o Loopback.
+        button.addEventListener('click', () => {
+          if (!operatorConnected() || vcRoot.inert) return;
+          for (const id of [43,2609,209,228,248,223,224,225,226,243,244,245,246]) sendWidgetValue(id,255);
+          for (const id of [503,262,263,264,265]) sendWidgetValue(id,254);
+        }, true);
+      });
       const body = operatorContainer(pageEl, 'operator-cult-body');
       const scenes = operatorContainer(body, 'operator-scenes', 'Momentos do culto');
       children.filter(w => w.type === 'Frame' && w.caption !== 'MASTER').forEach(w => scenes.appendChild(operatorFrame(w, 'operator-scene')));

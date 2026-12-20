@@ -63,6 +63,9 @@ sync_check='var matched=true;for(var m=0;m<4;m++)if(Engine.getChannelValue(2,42+
 sync_retry='matched=true;for(var m=0;m<4;m++)if(Engine.getChannelValue(2,42+m)!==powerTarget)matched=false;}'
 for before in [sync_check,sync_retry]:
  change(before,before.replace('Engine.getChannelValue(2,42+m)','moveDimmerValue(m)'))
+# Uma aba oculta não confirma o pulso de brilho. Nunca prender o controle manual.
+change('if(matched){for(var m=0;m<4;m++)dimmerInputs[m]=powerTarget;pendingPowerSync=false;}',
+       'for(var m=0;m<4;m++)dimmerInputs[m]=moveDimmerValue(m);pendingPowerSync=false;')
 change('if(command>=1&&command<=7){','if(command===8||command===9){pairedOptics(command);}else if(command>=1&&command<=7){')
 if resonance:code=linked_router(code)
 index=list(f).index(commands[0])

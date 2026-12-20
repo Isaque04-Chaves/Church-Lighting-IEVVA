@@ -964,3 +964,9 @@ Após o evento, restaurada a configuração de 818fa5b com oito cenas em Culto e
 ## Prévia das dez novas ressonâncias
 
 O HTML independente em `QLC Data/ressonancia/simulacao/index.html` abre pausado na segunda coleção. Sequência opcional de 10 segundos por estado, troca manual e comparação com a primeira coleção pela mesma posição da grade. O relógio da sequência existe apenas na prévia. Desenho frontal ilustrativo com telão central, 16 PARs, quatro COBs, quatro painéis e dois pares laterais de MOVEs. Testado em Chromium de 320 a 1920 px sem saída DMX.
+
+## Intensidade / Todos 100% · liberação dos dimmers
+
+Reproduzido em QLC+ 5.2.2 isolado. Após 2290, sliders em 80 e saída 255 nos quatro grupos. O Loopback só alcança a página nativa aberta. Os scripts 881–887 aguardavam indefinidamente confirmações e 882/883 mantinham valores HTP de 255 no espelho. Agora são pulsos finitos. O botão 880 repõe os dois gerais e sinaliza pelo atributo 1 do EFX interno 992. O motor 960 libera o máximo por aparelho quando o dimmer de base muda. O roteador dos MOVEs encerra a espera após uma tentativa. A web envia os níveis diretamente. No desktop, barras de abas fechadas podem manter a posição anterior até o próximo ajuste.
+
+Passaram --intensidade (repetição, quatro grupos, navegação e geral), Pan relativo em Loopback, redução pelo navegador até DMX 1, simular-ressonancias, validar-tap e validar-paletas. Pacote regenerado. Auditoria continua parando na mesma divergência prévia de Loopback 268/248. Sem teste físico. Instalar QXW e painel web juntos.

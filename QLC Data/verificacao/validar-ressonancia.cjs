@@ -5,7 +5,7 @@ const [workspace, port = '9999', ...options] = process.argv.slice(2);
 const artnet = options.includes('--artnet');
 const [scope, extra] = options.filter(option => option !== '--artnet');
 assert(!extra && /^\d+$/.test(port));
-assert(!scope || ['--colecao', '--trocas', '--controles', '--tap', '--batidas', '--prioridade', '--borda'].includes(scope));
+assert(!scope || ['--intensidade', '--colecao', '--trocas', '--controles', '--tap', '--batidas', '--prioridade', '--borda'].includes(scope));
 assert(scope !== '--borda' || artnet, 'O teste de borda exige --artnet');
 assert(workspace, 'Informe o caminho do QXW de teste');
 let latest, lastPacket, handoff, pageChange, edgeCheck;
@@ -246,6 +246,34 @@ socket.onopen = async () => {
       const widgets = await snapshot();
       return widgets.get(43)?.value === 255 && widgets.get(2609)?.value === 255;
     }, 'GERAL a 100% nas duas abas antes de medir a saída');
+    if (scope === '--intensidade') {
+      const set = (id, value) => socket.send(id + '|' + value);
+      const levels = async (expected, label) => {
+        await wait(850);
+        const frame = await channels();
+        assert.deepEqual([1,283,345,206].map(address => frame[address]), expected, label);
+      };
+      // A web não troca a página do desktop. Não confirmar as abas ocultas.
+      await openPage(0);
+      for (const low of [80, 35]) {
+        for (const id of [209,243,223,503]) set(id, 100);
+        await levels([100,100,100,100], 'Base manual');
+        set(2290,255);
+        await wait(900);
+        await levels([255,255,255,255], 'Todos a 100%');
+        set(209,low);
+        await levels([low,255,255,255], 'PAR independente');
+        for (const id of [243,223,503]) set(id,low);
+        await levels([low,low,low,low], 'Redução individual');
+        for (const page of [1,2,4,5,0]) await openPage(page);
+        await levels([low,low,low,low], 'Sem retorno ao máximo após navegar');
+        set(43,120);
+        await levels(Array(4).fill(Math.round(low*120/255)), 'Geral após ajuste');
+        set(43,255);
+      }
+      console.log('PASS: intensidade máxima, redução manual, troca de abas e repetição');
+      return;
+    }
     if (scope === '--tap') {
       const start = performance.now();
       for (let i = 0; i < 8; i++) {

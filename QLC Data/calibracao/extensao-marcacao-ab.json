@@ -98,6 +98,10 @@
       "after": "matched=true;for(var m=0;m<4;m++)if(moveDimmerValue(m)!==powerTarget)matched=false;}"
     },
     {
+      "before": "if(matched){for(var m=0;m<4;m++)dimmerInputs[m]=powerTarget;pendingPowerSync=false;}",
+      "after": "for(var m=0;m<4;m++)dimmerInputs[m]=moveDimmerValue(m);pendingPowerSync=false;"
+    },
+    {
       "before": "if(command>=1&&command<=7){",
       "after": "if(command===8||command===9){pairedOptics(command);}else if(command>=1&&command<=7){"
     }

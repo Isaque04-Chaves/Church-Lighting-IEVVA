@@ -472,6 +472,23 @@ function publishStage(frame, black, now) {
         resonanceFade ? progress : 0, resonanceMode >= 0 && resonanceSpeed === 0, now);
 }
 
+// O Loopback só alcança a página nativa aberta. Nas demais, considere
+// o nível anterior substituído até o primeiro ajuste daquele aparelho.
+// Nunca escrever 255 no espelho HTP, pois bloquearia valores menores.
+var fullRequest = Engine.getFunctionAttribute(992, 1);
+var fullLevels = [];
+function applyFullLevels(base) {
+    var request = Engine.getFunctionAttribute(992, 1);
+    if (request !== fullRequest) {
+        fullRequest = request;
+        fullLevels = base.slice(0,24).map(function(row){return row[0];});
+    }
+    for (var i=0; i<fullLevels.length; i++) {
+        if (base[i][0] !== fullLevels[i]) fullLevels[i] = null;
+        else base[i][0] = 255;
+    }
+}
+
 var report = performanceWindow(resonanceLast, 0);
 while (true) {
     var now = Date.now();
@@ -479,6 +496,7 @@ while (true) {
     var dt = Math.min(engineTiming.maxStepMs, interval) / 1000;
     resonanceLast = now;
     var base = resonanceReadBase();
+    applyFullLevels(base);
     // Ignora o retorno dos pads no detector de intervenção manual.
     var baseLight = JSON.stringify(base.slice(0, 24));
     var black = Engine.isFunctionRunning(967);

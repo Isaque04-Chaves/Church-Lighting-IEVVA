@@ -67,7 +67,7 @@ Os valores mostrados nos prints são exemplos, não níveis recomendados para o 
 
 [Calibração atual dos dez focos — checkpoint e tabela](calibracao/2026-11-04-bcb3326/README.md). Referências anteriores preservadas.
 
-**Intensidade máxima:** em CULTO, INTENSIDADE/TODOS100% eleva as barras de brilho, inclusive das outras abas. Libera BLACKOUT e para ritmos de intensidade; preserva cores e posições. Cores apagadas continuam apagadas. Não altera fumaça nem ajustes de efeito. BRILHO/4MOVEs fica em MOVIMENTOS. Cenas de culto usam COBs neutros; QUENTE/FRIO manuais continuam disponíveis.
+**Intensidade máxima:** em CULTO, INTENSIDADE/TODOS100% leva os dimmers ao máximo. Cada ajuste posterior reassume o respectivo nível. Na web, o botão atualiza também as barras das outras abas. No desktop, abas fechadas podem exibir a posição anterior até mover a barra. Libera BLACKOUT e para ritmos de intensidade; preserva cores e posições. Cores apagadas continuam apagadas. Não altera fumaça nem ajustes de efeito. BRILHO/4MOVEs fica em MOVIMENTOS. Cenas de culto usam COBs neutros; QUENTE/FRIO manuais continuam disponíveis.
 
 
 [Operador, acesso técnico com PIN e modo kiosk no Windows](wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com cinco abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.

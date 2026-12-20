@@ -1,3 +1,13 @@
+## Intensidade após TODOS 100%
+
+Com o QLC+ aberto exclusivamente na cópia de teste isolada, execute na raiz do repositório
+
+```sh
+node "QLC Data/verificacao/validar-ressonancia.cjs" COPIA_LOOPBACK.qxw 9999 --intensidade
+```
+
+O teste aciona o botão duas vezes e lê os dimmers na saída do motor antes e depois de reduzir os níveis, navegar pelas abas e alterar o geral.
+
 ## Tap BPM em Ressonância
 
 Com Node 22+, Python e lxml, na raiz do repositório
