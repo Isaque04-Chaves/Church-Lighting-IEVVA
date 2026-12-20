@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 140" width="480" height="140" preserveAspectRatio="none">
+<defs>
+<radialGradient id="g" cx="83%" cy="54%" r="75%"><stop stop-color="#d59850"/><stop offset="1" stop-color="#453124"/></radialGradient>
+<linearGradient id="shade"><stop stop-color="#453124" stop-opacity=".28"/><stop offset=".42" stop-color="#090515" stop-opacity=".7"/><stop offset=".65" stop-color="#090515" stop-opacity=".64"/><stop offset="1" stop-color="#453124" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="480" height="140" fill="url(#g)"/>
+<g fill="none" stroke="#fffbd4">
+<path d="M398 -10L360 146h12Z" stroke-width="0.4" opacity="0.30" fill="#fffbd4"/>
+<path d="M398 -10L359 146h18Z" stroke-width="0.4" opacity="0.23" fill="#fffbd4"/>
+<path d="M398 -10L286 146h6Z" stroke-width="0.4" opacity="0.43" fill="#fffbd4"/>
+<path d="M398 -10L303 146h18Z" stroke-width="0.4" opacity="0.16" fill="#fffbd4"/>
+<path d="M398 -10L58 146h12Z" stroke-width="0.4" opacity="0.59" fill="#fffbd4"/>
+<path d="M398 -10L139 146h12Z" stroke-width="0.4" opacity="0.16" fill="#fffbd4"/>
+<path d="M398 -10L400 146h24Z" stroke-width="0.4" opacity="0.43" fill="#fffbd4"/>
+<path d="M398 -10L231 146h12Z" stroke-width="0.4" opacity="0.66" fill="#fffbd4"/>
+<path d="M398 -10L434 146h18Z" stroke-width="0.4" opacity="0.63" fill="#fffbd4"/>
+<path d="M398 -10L23 146h18Z" stroke-width="0.4" opacity="0.30" fill="#fffbd4"/>
+<path d="M398 -10L468 146h18Z" stroke-width="0.4" opacity="0.42" fill="#fffbd4"/>
+<path d="M398 -10L16 146h18Z" stroke-width="0.4" opacity="0.51" fill="#fffbd4"/>
+<path d="M398 -10L113 146h24Z" stroke-width="0.4" opacity="0.57" fill="#fffbd4"/>
+<path d="M398 -10L302 146h24Z" stroke-width="0.4" opacity="0.45" fill="#fffbd4"/>
+<path d="M398 -10L59 146h6Z" stroke-width="0.4" opacity="0.65" fill="#fffbd4"/>
+<path d="M398 -10L343 146h24Z" stroke-width="0.4" opacity="0.71" fill="#fffbd4"/>
+<path d="M398 -10L90 146h6Z" stroke-width="0.4" opacity="0.50" fill="#fffbd4"/>
+<path d="M398 -10L304 146h24Z" stroke-width="0.4" opacity="0.83" fill="#fffbd4"/>
+<path d="M398 -10L456 146h12Z" stroke-width="0.4" opacity="0.45" fill="#fffbd4"/>
+<path d="M398 -10L274 146h12Z" stroke-width="0.4" opacity="0.46" fill="#fffbd4"/>
+<path d="M398 -10L164 146h18Z" stroke-width="0.4" opacity="0.37" fill="#fffbd4"/>
+<path d="M398 -10L405 146h12Z" stroke-width="0.4" opacity="0.77" fill="#fffbd4"/>
+<path d="M398 -10L25 146h6Z" stroke-width="0.4" opacity="0.86" fill="#fffbd4"/>
+<path d="M398 -10L84 146h12Z" stroke-width="0.4" opacity="0.28" fill="#fffbd4"/>
+<path d="M398 -10L399 146h6Z" stroke-width="0.4" opacity="0.65" fill="#fffbd4"/>
+<path d="M398 -10L294 146h6Z" stroke-width="0.4" opacity="0.82" fill="#fffbd4"/>
+<path d="M398 -10L238 146h12Z" stroke-width="0.4" opacity="0.80" fill="#fffbd4"/>
+<path d="M398 -10L363 146h6Z" stroke-width="0.4" opacity="0.62" fill="#fffbd4"/>
+<path d="M398 -10L509 146h24Z" stroke-width="0.4" opacity="0.81" fill="#fffbd4"/>
+<path d="M398 -10L277 146h6Z" stroke-width="0.4" opacity="0.27" fill="#fffbd4"/></g><rect width="480" height="140" fill="url(#shade)"/></svg>

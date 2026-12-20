@@ -20,7 +20,7 @@ var resonanceStates = [
     {light:nebula,    period:15, wave:9, pan:0.021,tilt:0.018,anchor:resonanceAltar, strobeBed:[14,10,128]},
     {light:glory,     period:17, wave:9, pan:0.013,tilt:0.006,    anchor:resonanceRoof, strobeBed:[7,6,100]}
 ];
-var resonanceStop = resonanceStates.length + 1;
+
 
 function resonanceOptics(row, start, values) {
     for (var i = 0; i < values.length; i++) row[start + i] = Math.round(values[i]);
@@ -262,14 +262,16 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
         // O Teto pode estar no limite do Tilt. O Pan sustenta a resposta.
         if (!outer) pan = side * 0.45 * Math.sin(angle - Math.PI / 2);
     }
-    var formation = resonanceFormation(kind, time / preset.wave, index, pan, tilt);
+    var formation = preset.colors ? scoreMotion(kind,time/preset.wave,index,outer,side) :
+        resonanceFormation(kind, time / preset.wave, index, pan, tilt);
     if (formation) {
         pan = formation[0];
         tilt = formation[1];
     }
-    var amplitude = exact * (0.68 + 0.32 * phrase);
+    var amplitude = preset.colors ? 1 : exact * (0.68 + 0.32 * phrase);
     var aim = resonanceAim(anchor, pan * preset.pan * amplitude, tilt * preset.tilt * amplitude);
-    var dimmer = 255, secondLook = false, pairedLook = 0;
+    var dimmer = kind===ignition ? Math.round(255*(.17+.83*resonanceAccent(time/preset.wave,index*.59/3,.14,.48))) : 255;
+    var secondLook = false, pairedLook = 0;
     if (preset.alternate !== undefined) {
         var alternate = position(preset.alternate, index);
         if (alternate) {
@@ -356,6 +358,12 @@ var resonanceLayers = [
 // Fases contínuas em ciclos, sem sorteio nem mudança de posição dos feixes.
 function stagePhase(state, x, cycle, drift) {
     var radius = Math.abs(2*x-1);
+    if (state>=10) {
+        // Preserva o contorno do motivo também nas oito paletas alternativas.
+        var lane = Math.round(15*x);
+        var motif = resonanceStates[state].light(cycle,x,lane,radius);
+        return .32*cycle + .51*motif[1] + .22*motif[0] + .7*x;
+    }
     switch (state) {
     case 0: return cycle*.5 - radius*.72 + drift*.18; // expansão do núcleo
     case 1: return cycle*.73 + (x<.5 ? x : 1.5-x) + drift*.17;
@@ -413,6 +421,10 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
         var row = rows[i];
         if (i >= 24) {
             resonanceRenderMove(row, state, waveTime, i - 24, position, moveTime);
+            continue;
+        }
+        if (preset.colors) {
+            scoreLight(row,state,i,cycle,musical,amount);
             continue;
         }
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.

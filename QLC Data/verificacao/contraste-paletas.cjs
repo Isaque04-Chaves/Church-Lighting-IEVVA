@@ -10,7 +10,7 @@ const palettes=c.resonancePalettes;
 const pairs=[];
 for(let i=0;i<palettes.length;i++) for(let j=0;j<i;j++) pairs.push({i,j,sum:0});
 let samples=0;
-for(let state=0;state<10;state++){
+for(let state=0;state<c.resonanceStates.length;state++){
   for(let k=0;k<64;k++){
     const time=k*0.32*c.resonanceTempo;
     const frame=c.resonanceRender(state,time,c.resonanceBlankFrame(),c.resonancePosition);

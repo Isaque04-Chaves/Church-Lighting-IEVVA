@@ -16,6 +16,20 @@ const read = (state, time, index) => {
   return row;
 };
 for (const [state,preset] of c.resonanceStates.entries()) {
+  if (preset.colors) {
+    // A segunda coleção tem trajetórias próprias sem a janela de oito ondas.
+    for(let m=0;m<4;m++) {
+      const points = new Set();
+      const first = read(state,0,m);
+      for(let tick=0;tick<1200;tick++){
+        const row = read(state,tick*.05,m);
+        assert.deepEqual(row.slice(6),first.slice(6));
+        points.add(row.slice(0,4).join());
+      }
+      assert(points.size>40,preset.light.name+' MOVE '+m);
+    }
+    continue;
+  }
   let changed = 0, original = 0;
   for (let m=0;m<4;m++) {
     const optics = new Set();
@@ -67,7 +81,7 @@ assert(scenes.some(frame=>frame.slice(24).some(row=>row[9]===64)));
 let total = 0;
 for (const [i,start] of scenes.entries()) for (const [j,end] of scenes.entries()) {
   if (i===j) continue;
-  const next=scenes[(j+1)%10];
+  const next=scenes[(j+1)%scenes.length];
   const interrupted=c.resonanceMorph(start,end,.43,false,true);
   assert.deepEqual(c.resonanceMorph(interrupted,next,0,false,true),interrupted);
   for (const [a,b] of [[start,end],[interrupted,next]]) {
@@ -80,5 +94,5 @@ for (const [i,start] of scenes.entries()) for (const [j,end] of scenes.entries()
   }
   total++;
 }
-assert.equal(total,90);
-console.log('PASS 90 trocas e 90 redirecionamentos durante as variações');
+assert.equal(total,380);
+console.log('PASS 380 trocas e 380 redirecionamentos durante as variações');

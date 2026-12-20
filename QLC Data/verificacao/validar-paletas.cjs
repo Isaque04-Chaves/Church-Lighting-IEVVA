@@ -46,7 +46,7 @@ function check(frame, raw, prior) {
   }
 }
 let pairs=0, combinations=0;
-for(let mode=0;mode<10;mode++) {
+for(let mode=0;mode<20;mode++) {
   const render=t=>c.resonanceRender(mode,t,c.resonanceBlankFrame(),c.resonancePosition);
   const frames=Array.from({length:50},(_,i)=>render(i*0.04*c.resonanceTempo));
   const variants=new Set();
@@ -91,7 +91,7 @@ for(let mode=0;mode<10;mode++) {
 }
 let speeds=0;
 for (const rate of [0,0.4,0.7,1,1.3]) {
-  for(let mode=0;mode<10;mode++) {
+  for(let mode=0;mode<20;mode++) {
     for(let id=0;id<9;id++) {
       const clock=c.paletteClock();
       select(clock,id,0);
@@ -113,7 +113,7 @@ for (const rate of [0,0.4,0.7,1,1.3]) {
   }
 }
 console.log('PASS',speeds,'combinações de estado, paleta e velocidade com master a 50%');
-console.log('PASS',combinations,'combinações,',pairs,'trocas, 120 interrupções');
+console.log('PASS',combinations,'combinações,',pairs,'trocas, 240 interrupções');
 // Branco em repouso, crista e diversidade de tons sobre uma mesma base.
 for(const p of c.resonancePalettes) {
   for(const [mode,[floor,peak,gain]] of c.paletteAccents.entries()){

@@ -1,5 +1,29 @@
 # Ressonância
 
+## Segunda coleção · guia para o louvor
+
+**Ensaio da segunda coleção.** A mesa e a web exibem somente os dez botões de Rupture a Sanctum. A primeira coluna da tabela indica a referência da coleção anterior. O simulador mantém as vinte opções para comparação. Escolha **Original** para ouvir a música e comparar as composições sem recoloração. A porcentagem identifica a agitação. A velocidade e a intensidade geral continuam independentes. **Parar efeitos** devolve a cena estática. [Abrir a simulação local](simulacao/index.html).
+
+**Prévia sem DMX.** O [palco virtual](simulacao/index.html) abre pausado em Rupture. **Iniciar** mantém a seleção em execução. **Sequência · 10 s** percorre a coleção em ciclo, a partir da seleção atual. Tocar em uma miniatura encerra a sequência e mantém a escolha. Para comparar, alterne entre **Novas** e **Anteriores** na mesma posição da grade. Há pulsos de luz. Com a reprodução pausada, **+0,5 s** avança por etapas. O desenho do palco é ilustrativo e o tempo de dez segundos vale só para a prévia.
+
+| Referência | Nova opção | Energia | Motivo em Normal | Tap | O que observar |
+|---|---|---|---|---|---|
+| Supernova | Rupture | 100% | 2 s | 4 tempos | A linha se divide em oito fragmentos rubi e violeta. O leque dos MOVEs se desfaz em trajetórias independentes e volta ao eixo. |
+| Voltage | Ignition | 90% | 2,6 s | 4 | O vermelho se abre em âmbar. Cada facho ganha brilho após o anterior, com pico de 100% e base de 17% antes do geral. |
+| Pulse | Echo | 82% | 2 s | 4 | Um ataque rosa e azul atravessa quatro setores. A resposta perde força e a direção muda com a frase. |
+| Prisma | Kaleido | 76% | 3,2 s | 8 | Ouro e turquesa em reflexos espelhados. Os externos em âmbar se opõem aos internos brancos. Prisma giratório em 128 e foco em 127, sem troca de gobo. |
+| Vortex | Pendulum | 65% | 2,7 s | 8 | Quatro pêndulos percorrem grupos de quatro PARs em verde e azul. A diferença de 4% entre frequências vizinhas desfaz e recompõe o alinhamento. |
+| Tidal | Gravity | 50% | 4 s | 8 | Duas faixas índigo e violeta convergem. O branco marca a suspensão central e os fachos voltam às laterais. |
+| Aurora | Rain | 40% | 3 s | 4 | Gotas azuis com caudas ciano, reflexos brancos nos painéis e pequenas quedas em Tilt. |
+| Eden | Horizon | 32% | 6 s | 16 | Uma borda clara viaja entre azul e âmbar. Externos azuis no Teto, internos âmbar na Frente do Altar. |
+| Nebula | Ember | 25% | 4 s | 8 | Brasas em ritmos independentes. COBs quentes, fachos externos âmbar e acentos pequenos nos painéis. |
+| Glory | Sanctum | 10% | 6 s | 16 | Branco perolado sobre um fundo de tons frios e quentes. Os quatro fachos brancos abrem arcos em Pan no Teto. |
+
+As posições de referência são **Frente do Altar** em Rupture até Rain e em Ember, **Teto** em Sanctum e ambas em Horizon. As trajetórias partem das memórias individuais e respeitam a margem disponível em cada eixo. A foto orientou a composição, com os MOVEs 01/02 de um lado e 03/04 do outro. A prévia é ilustrativa, sem escala física.
+
+**Primeiro ensaio sem público.** Comece com intensidade reduzida, em Normal. Compare Gravity e Horizon para conferir o centro da fileira e a altura dos externos. Veja se os fachos atingem o telão, rostos ou a plateia, especialmente durante as trocas. Teste Pendulum, Kaleido e Rupture apenas depois dessa conferência. Os painéis usam luz contínua e acentos pelo dimmer. Ainda há pulsações luminosas. Confira o conforto visual, reduza a intensidade ou troque de estado se necessário.
+
+
 ## Etapa 07 · balanço e ensaio
 
 [Apresentação dos resultados e roteiro presencial (PDF)](resultados.pdf)
@@ -123,7 +147,7 @@ Na web, o botão escolhido recebe destaque e a barra superior informa a transiç
 3. Troque de ressonância à vontade. O andamento continua o mesmo. Se a banda mudar de ritmo ou as luzes saírem do tempo, volte a marcar de quatro a oito batidas regulares. Para marcar uma música nova, espere dois segundos antes de tocar novamente.
 4. Para sair do Tap, escolha qualquer velocidade fixa. **Estático** pausa os ciclos, **Normal** recupera a velocidade original. **Parar efeitos** encerra a coreografia e mantém o andamento disponível para a próxima entrada.
 
-O Tap mede de **45 a 200 BPM** e vale apenas para as dez ressonâncias. O BPM no topo do QLC+ é independente. Com o Tap ativo, a leitura **Manual (%)** fica em zero. A intensidade geral continua disponível. O sistema abre em Normal 100%.
+O Tap mede de **45 a 200 BPM** e vale apenas para as vinte ressonâncias. O BPM no topo do QLC+ é independente. Com o Tap ativo, a leitura **Manual (%)** fica em zero. A intensidade geral continua disponível. O sistema abre em Normal 100%.
 
 Um operador de cada vez deve marcar o ritmo. O desktop e os navegadores usam o mesmo relógio na mesa, inclusive após uma reconexão. Um toque isolado não muda a velocidade e a indicação de espera desaparece em cerca de 1,8 s. O painel não escuta o áudio. O Wi-Fi, o instante em que o QLC+ recebe cada comando e a regularidade da banda influenciam o resultado.
 
@@ -161,7 +185,18 @@ Em **Supernova, Voltage, Prisma e Aurora**, cada par alterna o desenho original 
 
 Para ensaiar, deixe **Prisma** em Normal por cerca de 50 segundos, sem Tap, e observe os dois pares. Comece com brilho reduzido e sem público. Verifique o tempo de acomodação da roda e o alcance dos fachos antes de usar no culto. O [simulador](simulacao/index.html) ilustra a sequência e não mede a direção real do feixe.
 
-## Dez coreografias
+## Como restaurar os botões
+
+Feche o QLC+ e execute na pasta `QLC Data` do repositório.
+
+```sh
+python ressonancia/botoes.py todas
+python gerar-pacote-operacao.py
+```
+
+Use `novas` no lugar de `todas` para voltar ao ensaio. O comando altera a grade da aba e a contagem de controles da auditoria. Os botões e indicadores anteriores ficam em `botoes-originais.xml`. A versão web atual acompanha a grade carregada pelo QLC+ ao recarregar a página.
+
+## Primeira coleção
 
 Os tempos abaixo são de um motivo principal com Velocidade a 100%. O relógio da versão anterior foi preservado. Os movimentos têm ciclos próprios de aproximadamente 1,54 a 2,12 s, e as trajetórias entre dois focos reservam tempo adicional para que o aparelho se desloque com o feixe apagado. Camadas com defasagens e períodos diferentes evoluem continuamente.
 
@@ -186,27 +221,27 @@ Em **Supernova**, **Voltage**, **Pulse**, **Prisma** e **Vortex**, o branco dos 
 
 A 100% de velocidade, a amplitude evolui em cerca de 24,5 s e a terceira cor atravessa a cena em 26,4 s. Esses ciclos coexistem com o pulso rápido e os percursos intermediários. No Tap, os acentos seguem o andamento marcado e as camadas de cor continuam evoluindo em paralelo.
 
-As únicas memórias de destino das coreografias são **Frente do Altar, Laterais, Laterais Cruzadas e Teto**. Igreja, Músicos, Fundo da Igreja e Corredor Central permanecem disponíveis manualmente e ficam fora das dez coreografias. As posições que já estavam ativas no controle manual podem ser o ponto de partida da transição.
+As únicas memórias de destino das coreografias são **Frente do Altar, Laterais, Laterais Cruzadas e Teto**. Igreja, Músicos, Fundo da Igreja e Corredor Central permanecem disponíveis manualmente e ficam fora das vinte coreografias. As posições que já estavam ativas no controle manual podem ser o ponto de partida da transição.
 
 ## Operação e transições
 
 - A ressonância escolhida segue ativa continuamente. Chamar outra inicia uma transição a partir do último quadro composto, mesmo quando interrompe uma transição em andamento. O relógio segue entre estados; cada estado o interpreta com seus próprios períodos.
-- As entradas e trocas levam de 2,8 a 3,61 s. PARs e COBs sustentam a luz durante a mudança. MOVEs com o mesmo foco e a mesma óptica podem interpolar Pan/Tilt em 16 bits com o feixe aceso. Nas outras trocas, o feixe escurece para fazer a trajetória e a mudança de óptica. O RGB dos estrobos e seu branco dedicado usam uma curva contínua compatível com a regra de painel inteiro.
+- A entrada inicial leva 2,8 s. Nas trocas, as cores entram em 440–840 ms. Os MOVEs usam 1,2 s em movimento contínuo e até 2,6 s na trajetória protegida. PARs e COBs sustentam a luz durante a mudança. MOVEs com o mesmo foco e a mesma óptica podem interpolar Pan/Tilt em 16 bits com o feixe aceso. Nas outras trocas, o feixe escurece para fazer a trajetória e a mudança de óptica. O RGB dos estrobos e seu branco dedicado usam uma curva contínua compatível com a regra de painel inteiro.
 - **Intensidade Geral** compartilha o GERAL da aba **Culto**. Em 0% as luzes apagam e o estado continua. **Parar efeitos** retorna à iluminação estática anterior. **Blackout** corta a saída e encerra a Ressonância. Comandos manuais das outras abas retomam o controle. A fumaça continua em Outras Luzes.
 
 ## Manutenção e ensaio
 
-O Universo 5 guarda o espelho dos controles manuais sem conexão física. A função 960 continua sendo a única a escrever os canais físicos das luzes que compõem a Ressonância. As dez receitas compartilham o mesmo relógio, a entrada do operador e o intervalo de 40 ms; somente os canais que mudam são escritos. Os indicadores do desktop usam o banco interno 47 e são atualizados ao trocar de estado ou condição. As funções 961–964 e 970–975 solicitam os estados. A função 965 solicita a parada. A ordem das chamadas é 961, 962, 974, 963, 964, 970, 971, 975, 972 e 973. Os códigos 1–10 indicam estados ativos, 11 indica a saída e 12–21 indicam entradas. O valor do monitor é convertido proporcionalmente para o intervalo DMX 0–255. Atualize o projeto e o painel web juntos.
+O Universo 5 guarda o espelho dos controles manuais sem conexão física. A função 960 continua sendo a única a escrever os canais físicos das luzes que compõem a Ressonância. As vinte receitas compartilham o relógio e o intervalo de 40 ms. O motor escreve somente os canais alterados. As funções 961, 962, 974, 963, 964, 970, 971, 975, 972 e 973 continuam chamando a primeira coleção. As funções 1060–1069 chamam a segunda, de Rupture até Sanctum. O monitor usa 1–20 para estados ativos, 21 para a saída e 22–41 para entradas. Os dez novos indicadores usam os índices internos livres 266, 267, 176, 178, 182, 183, 184, 186, 187 e 245 do Universo 3. Atualize QXW, pasta de texturas e painel web juntos.
 
 Para conferir 120 segundos de cada estado com as posições gravadas, execute `node "QLC Data/verificacao/simular-ressonancias.cjs"`. O teste valida destinos, limites, óptica, branco dedicado, canais de estrobo e continuidade dos fachos. Não mede a geometria ou a velocidade mecânica dos aparelhos.
 
 O botão 2700 chama a função 981. A função 982 é um EFX sem aparelhos que guarda os pedidos de estado e andamento nos atributos 3 e 5. O atributo 6 guarda o instante do toque no relógio da mesa, e o atributo 4 informa o BPM ao monitor 2701. O contador 2702–2707 usa o índice 9 do banco interno 46. Não há novo universo nem pulsos de rede por batida. A função 960 ajusta uma reta aos últimos oito toques válidos, usa o BPM inteiro exibido e corrige a fase progressivamente.
 
-O atributo 3 conserva somente a última solicitação. O número da ressonância ocupa os quatro bits inferiores, com 11 para Parar e zero para um comando manual. O bit de valor 16 alterna para permitir que o operador chame o mesmo botão após uma interrupção. O arquivo `integracao.json` descreve a mesma sinalização nos emissores e no roteador dos MOVEs. Os antigos pedidos via Loopback 176, 178 e 182 deixam de participar da decisão. O espelho de intensidades e os avisos da console continuam independentes do Tap.
+O atributo 3 conserva a última solicitação. A primeira coleção mantém os códigos 1–10 com alternância de 16. A segunda usa 33–42 e 65–74 com alternância de 32. Os valores 0 e 16 devolvem o controle manual. O pedido 11 da função 965 continua reservado à parada interna de serviço. O botão **Parar efeitos** usa 377.
 
 O atributo 1 da mesma função guarda a borda dos PARs. O seletor 899 e o indicador leem a última ordem dos botões 627–632. Assim, uma leitura intermediária do Loopback durante a mistura dos canais não pode recolocar uma borda que o operador já desligou. A abertura do projeto inicializa a borda desligada.
 
-Após editar `musicalidade.js`, `curvas.js`, `estados.js`, `tap.js`, `paletas/compor.js`, `paletas/biblioteca.json` ou `motor.js`, execute
+Após editar `colecao.js`, `musicalidade.js`, `curvas.js`, `estados.js`, `tap.js`, `paletas/compor.js`, `paletas/biblioteca.json` ou `motor.js`, execute
 
 ```text
 python "QLC Data/ressonancia/atualizar-motor.py"
@@ -214,9 +249,10 @@ python "QLC Data/ressonancia/atualizar-motor.py" --verificar
 node "QLC Data/verificacao/validar-tap.cjs"
 ```
 
-Em uma cópia isolada, carregada no QLC+ sem saída física, execute o ensaio das 90 trocas e o teste do painel
+Em uma cópia isolada, carregada no QLC+ sem saída física, execute o ensaio das 380 trocas e o teste do painel
 
 ```text
+node "QLC Data/verificacao/validar-ressonancia.cjs" COPIA_LOOPBACK PORTA --colecao
 node "QLC Data/verificacao/validar-ressonancia.cjs" COPIA_LOOPBACK PORTA --tap
 node "QLC Data/verificacao/validar-ressonancia.cjs" COPIA_LOOPBACK PORTA --batidas
 python "QLC Data/verificacao/validar-ressonancia-web.py" COPIA_LOOPBACK PORTA

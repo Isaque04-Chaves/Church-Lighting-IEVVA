@@ -129,7 +129,7 @@ const long = run(series(120, 8), 3600000);
 assert(Math.abs(long.beat - 7200) < 0.001);
 console.log('PASS 45–200 BPM, jitter, duplicados, toque extra, lacuna, retomada, 180 pares e 1 h de relógio');
 
-const expected = [4, 2, 4, 4, 8, 4, 8, 8, 8, 16];
+const expected = [4, 2, 4, 4, 8, 4, 8, 8, 8, 16, 4, 4, 4, 8, 8, 8, 4, 16, 8, 16];
 assert.deepEqual(Array.from(ctx.tapPhrases, p => p.beats), expected);
 function frameAt(state, beat, amount = 1) {
   return ctx.resonanceRender(state, 0, ctx.resonanceBlankFrame(), ctx.resonancePosition, 0, {beat, blend: amount});
@@ -185,7 +185,7 @@ for (const [state, preset] of ctx.resonanceStates.entries()) {
     assert(range.size > 10, preset.light.name + ' mantém atividade');
   }
 }
-console.log('PASS acentos musicais e 37.500 quadros nas dez ressonâncias, branco integral, posições e óptica');
+console.log('PASS acentos musicais e 75.000 quadros nas vinte ressonâncias, branco integral, posições e óptica');
 
 // Executa a função 960 junto com as funções dos botões. Simula valores
 // anteriores transientes, inclusive um comando de estado salvo no arquivo.

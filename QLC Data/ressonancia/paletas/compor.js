@@ -58,7 +58,7 @@ function paletteTone(p, index, row, time, state) {
     tone = paletteMix(tone,recipe[3],ribbon*(.54+.40*energy));
     if (panel) {
         // Os três últimos estados usam painéis de fundo em luz contínua.
-        var crest = state >= 7 ? 0 : lightClamp((row[0]-(state<3?29:25))/(state<3?112:64));
+        var crest = state >= 10 ? lightClamp((row[0]-29)/Math.max(26,91*energy)) : state >= 7 ? 0 : lightClamp((row[0]-(state<3?29:25))/(state<3?112:64));
         tone = paletteMix(tone,recipe[3],resonanceSmooth((crest-.25)/.45));
         var mixed = row.slice();
         resonanceMorphStrobeWhite(mixed,[row[0]].concat(tone),[row[0]].concat(recipe[4]),

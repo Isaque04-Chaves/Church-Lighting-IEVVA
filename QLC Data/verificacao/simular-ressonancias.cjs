@@ -8,7 +8,7 @@ vm.runInContext(script.split('Engine.stopOnExit(false);')[0],ctx);
 ctx.resonancePositions={};
 const allowed=new Set([4,5,6,7]);
 const results=[],preview=[];
-assert.equal(ctx.resonanceStates.length,10);
+assert.equal(ctx.resonanceStates.length,20);
 for(const [index,preset] of ctx.resonanceStates.entries()){
   const used=new Set();
   function position(scene,move){
@@ -108,11 +108,11 @@ function render(index,seconds){
   return ctx.resonanceRender(index,seconds*ctx.resonanceTempo,ctx.resonanceBlankFrame(),ctx.resonancePosition);
 }
 let interruptions=0;
-for(let a=0;a<10;a++)for(let b=0;b<10;b++){
+for(let a=0;a<20;a++)for(let b=0;b<20;b++){
   if(a===b)continue;
   for(const fraction of [0.13,0.5,0.91]){
     const live=ctx.resonanceMorph(render(a,6.4),render(b,6.4+3*fraction),fraction,false,true);
-    const next=render((b+1)%10,6.4+3*fraction);
+    const next=render((b+1)%20,6.4+3*fraction);
     assert.deepEqual(ctx.resonanceMorph(live,next,0,false,true),live,'Retomada precisa partir da mistura atual');
     assert.deepEqual(ctx.resonanceMorph(live,next,1,false,true),next);
     for(const amount of [0.26,0.49,0.51,0.75]){
@@ -124,8 +124,8 @@ for(let a=0;a<10;a++)for(let b=0;b<10;b++){
     interruptions++;
   }
 }
-assert.equal(interruptions,270);
-console.error('PASS 270 interrupções simuladas');
+assert.equal(interruptions,1140);
+console.error('PASS 1140 interrupções simuladas');
 
 // O VCSlider do QLC+ trunca a conversão de 0–255 para o limite do monitor.
 // As duas fases do sinal precisam identificar exatamente a mesma cena.
@@ -135,13 +135,13 @@ ctx.resonanceIndicatorValue=0;
 ctx.Engine.setFixture=(id,ch,value)=>{
   if(id===46 && ch===3)ctx.feedbackByte=value;
 };
-for(let code=0;code<=21;code++){
+for(let code=0;code<=41;code++){
   for(const ms of [0,400]){
     ctx.resonanceFeedback(code,0,false,ms);
-    assert.equal(Math.floor(ctx.feedbackByte*21/255),code,'Código de estado alternou no monitor');
+    assert.equal(Math.floor(ctx.feedbackByte*41/255),code,'Código de estado alternou no monitor');
   }
 }
-console.error('PASS 22 códigos nas duas fases do indicador');
+console.error('PASS 42 códigos nas duas fases do indicador');
 
 // Reproduz o relógio do script embarcado a 25 Hz com os canais internos simulados.
 const levels = [100, 0, 40, 70, 100, 130];

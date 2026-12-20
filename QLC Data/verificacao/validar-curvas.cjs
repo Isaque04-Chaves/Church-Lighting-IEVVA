@@ -36,7 +36,7 @@ for(const [family,gamma] of Object.entries(c.lightGamma)){
 }
 const render=(mode,t)=>c.resonanceRender(mode,t,c.resonanceBlankFrame(),c.resonancePosition);
 let pairs=0;
-for(let a=0;a<10;a++)for(let b=0;b<10;b++)if(a!==b){
+for(let a=0;a<20;a++)for(let b=0;b<20;b++)if(a!==b){
   const from=render(a,2.7), to=render(b,6.1);
   for(let i=0;i<=100;i++){
     const t=i/100, frame=c.resonanceMorph(from,to,t,false,true);

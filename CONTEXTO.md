@@ -947,3 +947,20 @@ O painel usa PARAR EFEITOS (377) para devolver o controle à cena estática. A f
 ## Retirada da Cantata
 
 Após o evento, restaurada a configuração de 818fa5b com oito cenas em Culto e Onda disponível em Movimentos. Blind permanece removido.
+
+## Segunda coleção de ressonâncias · base 659d65d
+
+- As dez propostas do simulador IEVVA-20 foram integradas à função 960. Rupture, Ignition, Echo, Kaleido, Pendulum, Gravity, Rain, Horizon, Ember e Sanctum aparecem junto das dez originais. Fonte em `QLC Data/ressonancia/colecao.js`. Mesa, web, simulação e pacote de operação atualizados juntos. Ao instalar, atualizar o QXW e a web na mesma ocasião, pois a codificação do estado mudou.
+- A foto orientou a distribuição dos 16 PARs em uma linha, quatro setores e dois pares de MOVEs em torno do telão. As novas trajetórias usam apenas Frente do Altar e Teto, com margens individuais. Painéis em cor contínua e acentos por intensidade, sem disparar o canal de estrobo. Patch, saídas, memórias e roteador preservados. As chamadas 1060–1069 usam o mesmo relógio e os indicadores reaproveitam canais internos livres.
+- Testes sem saída física no QLC+ 5.2.2 com cópia isolada, dez novos estados, controles, Pan relativo e dois navegadores. Em simulação passaram 380 transições direcionais, 1.140 interrupções e 900 combinações de estado, velocidade e paleta. Comparação pontual com a base confirmou 2.000 quadros idênticos das dez originais em Original.
+- A auditoria integral segue bloqueada pelo Loopback já salvo com 268 canais. A guarda antiga espera 248 e os indicadores chegam ao canal 268. Não reduzir o universo. A saída USB está em None no arquivo recebido. Conferir o roteamento no PC da igreja, recarregar o painel web e ensaiar sem público em baixa intensidade. Conferir telão, rostos, plateia, cruzamentos e conforto das pulsações. A foto não estabelece medidas nem certifica trajetórias.
+
+## Ensaio com dez botões de ressonância
+
+- Retirados da mesa e da web os dez botões originais e os indicadores correspondentes. A grade tem duas colunas de cinco opções, de Rupture a Sanctum. As vinte coreografias permanecem no motor e na prévia independente. Nenhuma mudança nas funções, memórias ou saídas durante a troca de grade.
+- Para restaurar a interface completa, fechar o QLC+, executar `python ressonancia/botoes.py todas` e `python gerar-pacote-operacao.py` em QLC Data. Para ensaio, usar `novas`. A web atualizada segue a grade do QXW. A restauração reproduziu o QXW anterior de vinte botões byte a byte.
+- QLC+ isolado aprovou Pan relativo, as dez opções e seus indicadores. Web aprovada em seis tamanhos, com dois clientes, Tap, paletas, reconexão e parada. A auditoria de pacote chegou à mesma divergência prévia de Loopback antes documentada. Sem saída física.
+
+## Prévia das dez novas ressonâncias
+
+O HTML independente em `QLC Data/ressonancia/simulacao/index.html` abre pausado na segunda coleção. Sequência opcional de 10 segundos por estado, troca manual e comparação com a primeira coleção pela mesma posição da grade. O relógio da sequência existe apenas na prévia. Desenho frontal ilustrativo com telão central, 16 PARs, quatro COBs, quatro painéis e dois pares laterais de MOVEs. Testado em Chromium de 320 a 1920 px sem saída DMX.

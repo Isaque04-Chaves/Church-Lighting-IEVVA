@@ -1,4 +1,4 @@
-"""Valida o painel de dez estados no QLC+ aberto em uma cópia sem saída física."""
+"""Valida a grade de ensaio ou completa no QLC+ aberto em uma cópia sem saída física."""
 from argparse import ArgumentParser
 from base64 import b64decode
 import re
@@ -18,6 +18,9 @@ ns = {'q': tree.getroot().nsmap[None]}
 assert all(e.get('Plugin') == 'Loopback' for e in tree.xpath('//q:InputOutputMap//q:Output', namespaces=ns))
 
 names = ['Supernova', 'Voltage', 'Pulse', 'Prisma', 'Vortex', 'Tidal', 'Aurora', 'Eden', 'Nebula', 'Glory']
+new_names = ['Rupture', 'Ignition', 'Echo', 'Kaleido', 'Pendulum', 'Gravity', 'Rain', 'Horizon', 'Ember', 'Sanctum']
+full = tree.find('.//q:Button[@ID="2660"]', ns) is not None
+names = [name for pair in zip(names, new_names) for name in pair] if full else new_names
 sizes = [(320, 640), (390, 844), (844, 390), (1024, 768), (1280, 800), (1920, 1080)]
 url = f'http://127.0.0.1:{args.port}/operadores.html'
 errors = []
@@ -66,7 +69,7 @@ with sync_playwright() as playwright:
         assert page.locator('.resonance-tempo').evaluate(
             'e => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1'), width
         backgrounds = cards.evaluate_all("(cards) => cards.map(card => getComputedStyle(card).backgroundImage)")
-        assert len(set(backgrounds)) == 10
+        assert len(set(backgrounds)) == len(names)
         for name, background in zip(names, backgrounds):
             match = re.search(r'data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)', background)
             assert match and b'<svg' in b64decode(match[1]), name
@@ -81,7 +84,7 @@ with sync_playwright() as playwright:
             pages.append(page)
         else:
             page.close()
-    print('PASS: seis tamanhos, dez texturas locais, ordem, nomes e botão Parar Efeitos.')
+    print('PASS: seis tamanhos, texturas locais, ordem, nomes e botão Parar Efeitos.')
     if not args.somente_layout:
         phone, desktop = pages
         desktop.get_by_role('button', name='PARAR EFEITOS', exact=True).click()
@@ -96,22 +99,22 @@ with sync_playwright() as playwright:
         for index in (0, 1, 2, 3, 4):
             pages[index % 2].locator('.resonance-speeds .vc-button').nth(index).click()
             check_speed(index)
-        desktop.get_by_role('button', name='Supernova', exact=False).click()
+        desktop.get_by_role('button', name='Rupture', exact=False).click()
         for page in pages:
-            page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Entrando em Supernova'")
-            assert page.get_by_role('button', name='Supernova', exact=False).get_attribute('aria-pressed') == 'true'
-        phone.get_by_role('button', name='Glory', exact=False).click()
+            page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Entrando em Rupture'")
+            assert page.get_by_role('button', name='Rupture', exact=False).get_attribute('aria-pressed') == 'true'
+        phone.get_by_role('button', name='Sanctum', exact=False).click()
         for page in pages:
-            page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Glory · Ativo'")
-            assert page.get_by_role('button', name='Glory', exact=False).get_attribute('aria-pressed') == 'true'
+            page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Sanctum · Ativo'")
+            assert page.get_by_role('button', name='Sanctum', exact=False).get_attribute('aria-pressed') == 'true'
         check_speed(4)
         phone.locator('.resonance-speeds .vc-button').nth(0).click()
         check_speed(0)
-        desktop.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Glory · Em pausa'")
+        desktop.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Sanctum · Em pausa'")
         desktop.locator('.resonance-speeds .vc-button').nth(3).click()
         check_speed(3)
         print('PASS: cinco velocidades nos dois clientes, persistência e pausa.')
-        for name, client in [('Pulse', desktop), ('Eden', phone)]:
+        for name, client in [('Pulse' if full else 'Echo', desktop), ('Eden' if full else 'Horizon', phone), ('Rupture', desktop), ('Sanctum', phone)]:
             client.get_by_role('button', name=name, exact=False).click()
             for page in pages:
                 page.wait_for_function("name => document.querySelector('.resonance-status span').textContent === name + ' · Ativo'", arg=name)
@@ -177,22 +180,22 @@ with sync_playwright() as playwright:
         beat(phone, 500)
         check_tap(120)
         assert desktop.inner_text('.resonance-status span') == 'Inativo'
-        desktop.get_by_role('button', name='Supernova', exact=False).click()
-        phone.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Supernova · Ativo'")
+        desktop.get_by_role('button', name='Rupture', exact=False).click()
+        phone.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Rupture · Ativo'")
         check_tap(120)
         for i in [1,2,3,4,5,6,7,8,0,1]:
             pages[i%2].locator('.palette-label').click()
             pages[i%2].locator('.palette-option').nth(i).click()
             for client in pages:
                 client.wait_for_function("n => resonanceStatus.palette === n && document.querySelectorAll('.palette-option')[n].getAttribute('aria-pressed') === 'true'",arg=i,timeout=3500)
-                assert client.inner_text('.resonance-status span') == 'Supernova · Ativo'
+                assert client.inner_text('.resonance-status span') == 'Rupture · Ativo'
         check_tap(120)
         print('PASS nove paletas nos dois clientes com Tap ativo')
         if args.capturas:
             for client in pages:
                 client.screenshot(path=args.capturas / f"tap-{client.viewport_size['width']}.png", full_page=True)
-        desktop.get_by_role('button', name='Voltage', exact=False).click()
-        phone.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Entrando em Voltage'")
+        desktop.get_by_role('button', name='Ignition', exact=False).click()
+        phone.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Entrando em Ignition'")
         beat(desktop, 400)
         check_tap(150)
         phone.evaluate('state.socket.close()')

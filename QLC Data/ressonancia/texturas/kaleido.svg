@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 140" width="480" height="140" preserveAspectRatio="none">
+<defs>
+<radialGradient id="g" cx="83%" cy="54%" r="75%"><stop stop-color="#ff9f12"/><stop offset="1" stop-color="#35200a"/></radialGradient>
+<linearGradient id="shade"><stop stop-color="#35200a" stop-opacity=".28"/><stop offset=".42" stop-color="#090515" stop-opacity=".7"/><stop offset=".65" stop-color="#090515" stop-opacity=".64"/><stop offset="1" stop-color="#35200a" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="480" height="140" fill="url(#g)"/>
+<g fill="none" stroke="#68fff5">
+<path d="M0 0l55 0L32 70Z" stroke-width="1" opacity="0.40" fill="#68fff5"/>
+<path d="M55 0l55 0L32 70Z" stroke-width="1" opacity="0.24" fill="#35200a"/>
+<path d="M110 0l55 0L32 70Z" stroke-width="1" opacity="0.66" fill="#ff9f12"/>
+<path d="M165 0l55 0L32 70Z" stroke-width="1" opacity="0.69" fill="#68fff5"/>
+<path d="M220 0l55 0L32 70Z" stroke-width="1" opacity="0.76" fill="#35200a"/>
+<path d="M275 0l55 0L420 70Z" stroke-width="1" opacity="0.58" fill="#ff9f12"/>
+<path d="M330 0l55 0L420 70Z" stroke-width="1" opacity="0.45" fill="#68fff5"/>
+<path d="M385 0l55 0L420 70Z" stroke-width="1" opacity="0.24" fill="#35200a"/>
+<path d="M440 0l55 0L420 70Z" stroke-width="1" opacity="0.30" fill="#ff9f12"/>
+<path d="M495 0l55 0L420 70Z" stroke-width="1" opacity="0.19" fill="#68fff5"/>
+<path d="M0 140l55 0L32 70Z" stroke-width="1" opacity="0.65" fill="#35200a"/>
+<path d="M55 140l55 0L32 70Z" stroke-width="1" opacity="0.25" fill="#ff9f12"/>
+<path d="M110 140l55 0L32 70Z" stroke-width="1" opacity="0.50" fill="#68fff5"/>
+<path d="M165 140l55 0L32 70Z" stroke-width="1" opacity="0.28" fill="#35200a"/>
+<path d="M220 140l55 0L32 70Z" stroke-width="1" opacity="0.86" fill="#ff9f12"/>
+<path d="M275 140l55 0L420 70Z" stroke-width="1" opacity="0.60" fill="#68fff5"/>
+<path d="M330 140l55 0L420 70Z" stroke-width="1" opacity="0.71" fill="#35200a"/>
+<path d="M385 140l55 0L420 70Z" stroke-width="1" opacity="0.56" fill="#ff9f12"/>
+<path d="M440 140l55 0L420 70Z" stroke-width="1" opacity="0.87" fill="#68fff5"/>
+<path d="M495 140l55 0L420 70Z" stroke-width="1" opacity="0.36" fill="#35200a"/></g><rect width="480" height="140" fill="url(#shade)"/></svg>

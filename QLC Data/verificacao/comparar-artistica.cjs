@@ -34,7 +34,7 @@ function measure(source) {
     });
 }
 const before=measure(baseline), after=measure(script);
-for(const [i,row] of after.entries()){
+for(const [i,row] of after.slice(0,before.length).entries()){
     assert.equal(row.name,before[i].name);
     assert.equal(row.dark,0);
     assert(row.range>0 && row.range<before[i].range);

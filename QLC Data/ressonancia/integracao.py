@@ -56,7 +56,7 @@ def linked_emitter(code, function):
     return SIGNAL + border_command(function, code, restore=False)
 
 
-SOURCES = ('config.js', 'estados.js', 'curvas.js', 'musicalidade.js', 'tap.js',
+SOURCES = ('config.js', 'estados.js', 'colecao.js', 'curvas.js', 'musicalidade.js', 'tap.js',
            'paletas/compor.js', 'telemetria.js', 'motor.js')
 
 

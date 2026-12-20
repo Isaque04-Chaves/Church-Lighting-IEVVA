@@ -96,10 +96,12 @@ function operatorCompatibility(vcData) {
   const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
   const brightnessControls = widgets.get(2290)?.functionId===880 && (vcData.pages?.find(page => page.caption === 'MOVIMENTOS')?.children || []).some(w=>w.id===503 && w.type==='Slider');
   const paletteControls = [2160,2161,2162,2163].every((id,i)=>widgets.get(id)?.functionId===876+i);
-  const resonanceControls = resonancePresets.every(({id, fn}) => widgets.get(id)?.functionId === fn) &&
+  const originals = resonancePresets.slice(0, 10);
+  const visiblePresets = originals.some(({id}) => widgets.has(id)) ? resonancePresets : resonancePresets.slice(10);
+  const resonanceControls = visiblePresets.every(({id, fn}) => widgets.get(id)?.functionId === fn) &&
     resonanceSpeeds.every((_, i) => widgets.get(2680 + i)?.functionId === 976 + i) &&
     widgets.get(2700)?.functionId === 981 && widgets.get(2701)?.sliderMode === 'Adjust' &&
-    widgets.get(2616)?.functionId === 377 && widgets.get(2610)?.rangeHigh === 21;
+    widgets.get(2616)?.functionId === 377 && widgets.get(2610)?.rangeHigh === 41;
   const compatible = vcData.app?.version === '5.2.2' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
     numericControls && manualControls && brightnessControls && paletteControls;
@@ -356,7 +358,17 @@ const resonancePresets = [
   {id:2665, fn:971, name:'Aurora', family:'Fluida', activity:40},
   {id:2669, fn:975, name:'Eden', family:'Fluida', activity:32},
   {id:2666, fn:972, name:'Nebula', family:'Fluida', activity:25},
-  {id:2667, fn:973, name:'Glory', family:'Atmosférica', activity:10}
+  {id:2667, fn:973, name:'Glory', family:'Atmosférica', activity:10},
+  {id:2740, fn:1060, name:'Rupture', family:'Explosiva', activity:100},
+  {id:2741, fn:1061, name:'Ignition', family:'Explosiva', activity:90},
+  {id:2742, fn:1062, name:'Echo', family:'Cinética', activity:82},
+  {id:2743, fn:1063, name:'Kaleido', family:'Cinética', activity:76},
+  {id:2744, fn:1064, name:'Pendulum', family:'Cinética', activity:65},
+  {id:2745, fn:1065, name:'Gravity', family:'Fluida', activity:50},
+  {id:2746, fn:1066, name:'Rain', family:'Fluida', activity:40},
+  {id:2747, fn:1067, name:'Horizon', family:'Fluida', activity:32},
+  {id:2748, fn:1068, name:'Ember', family:'Fluida', activity:25},
+  {id:2749, fn:1069, name:'Sanctum', family:'Atmosférica', activity:10}
 ];
 const resonanceSpeeds = [0, 40, 70, 100, 130];
 const resonanceStopCode = resonancePresets.length + 1;
@@ -447,10 +459,14 @@ function resonancePanel(page, children) {
     const info = document.createElement('span');
     info.textContent = `${preset.family} · ${preset.activity}%`;
     element.replaceChildren(title, info);
-    buttons.appendChild(element);
+    // Mantém os códigos antigos e intercala os dois repertórios por energia.
+    const original = index >= 10 && operatorEl(resonancePresets[index - 10]);
+    if (original) original.after(element);
+    else buttons.appendChild(element);
     resonanceBind(element, widget.functionId, index + 1);
   }
 
+  buttons.classList.toggle('resonance-single', buttons.childElementCount === 10);
   const sliders = operatorContainer(page, 'resonance-sliders', 'Ajustes');
   const speeds = operatorContainer(sliders, 'resonance-speeds', 'Velocidade');
   const label = document.createElement('h2');

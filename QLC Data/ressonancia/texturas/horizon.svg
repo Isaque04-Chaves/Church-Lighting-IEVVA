@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 140" width="480" height="140" preserveAspectRatio="none">
+<defs>
+<radialGradient id="g" cx="83%" cy="54%" r="75%"><stop stop-color="#5144c2"/><stop offset="1" stop-color="#10184a"/></radialGradient>
+<linearGradient id="shade"><stop stop-color="#10184a" stop-opacity=".28"/><stop offset=".42" stop-color="#090515" stop-opacity=".7"/><stop offset=".65" stop-color="#090515" stop-opacity=".64"/><stop offset="1" stop-color="#10184a" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="480" height="140" fill="url(#g)"/>
+<g fill="none" stroke="#ffb05b">
+<path d="M0 147Q170 40 360 82T500 147" stroke-width="1.6" opacity="0.84" fill="none"/>
+<path d="M0 62Q170 41 360 82T500 62" stroke-width="1.6" opacity="0.47" fill="none"/>
+<path d="M0 53Q170 42 360 82T500 53" stroke-width="1.6" opacity="0.83" fill="none"/>
+<path d="M0 41Q170 43 360 82T500 41" stroke-width="1.6" opacity="0.81" fill="none"/>
+<path d="M0 48Q170 44 360 82T500 48" stroke-width="1.6" opacity="0.64" fill="none"/>
+<path d="M0 72Q170 45 360 82T500 72" stroke-width="1.6" opacity="0.42" fill="none"/>
+<path d="M0 92Q170 46 360 82T500 92" stroke-width="1.6" opacity="0.76" fill="none"/>
+<path d="M0 90Q170 47 360 82T500 90" stroke-width="1.6" opacity="0.65" fill="none"/>
+<path d="M0 45Q170 48 360 82T500 45" stroke-width="1.6" opacity="0.62" fill="none"/>
+<path d="M0 124Q170 49 360 82T500 124" stroke-width="1.6" opacity="0.64" fill="none"/>
+<path d="M0 129Q170 50 360 82T500 129" stroke-width="1.6" opacity="0.68" fill="none"/>
+<path d="M0 38Q170 51 360 82T500 38" stroke-width="1.6" opacity="0.80" fill="none"/>
+<path d="M0 137Q170 52 360 82T500 137" stroke-width="1.6" opacity="0.85" fill="none"/>
+<path d="M0 11Q170 53 360 82T500 11" stroke-width="1.6" opacity="0.58" fill="none"/>
+<path d="M0 15Q170 54 360 82T500 15" stroke-width="1.6" opacity="0.14" fill="none"/>
+<path d="M0 116Q170 55 360 82T500 116" stroke-width="1.6" opacity="0.15" fill="none"/>
+<path d="M0 45Q170 56 360 82T500 45" stroke-width="1.6" opacity="0.58" fill="none"/>
+<path d="M0 78Q170 57 360 82T500 78" stroke-width="1.6" opacity="0.27" fill="none"/>
+<path d="M0 98Q170 58 360 82T500 98" stroke-width="1.6" opacity="0.53" fill="none"/>
+<path d="M0 0Q170 59 360 82T500 0" stroke-width="1.6" opacity="0.77" fill="none"/>
+<path d="M0 71Q170 60 360 82T500 71" stroke-width="1.6" opacity="0.47" fill="none"/>
+<path d="M0 16Q170 61 360 82T500 16" stroke-width="1.6" opacity="0.26" fill="none"/>
+<path d="M0 95Q170 62 360 82T500 95" stroke-width="1.6" opacity="0.50" fill="none"/>
+<path d="M0 133Q170 63 360 82T500 133" stroke-width="1.6" opacity="0.68" fill="none"/></g><rect width="480" height="140" fill="url(#shade)"/></svg>

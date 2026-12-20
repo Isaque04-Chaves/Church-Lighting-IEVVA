@@ -25,6 +25,23 @@ assert(compare(5,0,.5,true,0).white>compare(5,0,.5,true,1).white);
 assert(compare(9,.25,0).white>compare(9,0,0).white);
 let count=0;
 for(const [state,preset] of c.resonanceStates.entries()){
+  if(preset.colors){
+    for(let i=0;i<16;i++){
+      const sample = t => preset.light(t,i/15,i,Math.abs(2*i/15-1));
+      const levels=new Set();
+      for(let tick=0;tick<1024;tick++){
+        const value=sample(tick/128);
+        assert(value.every(v=>Number.isFinite(v)&&v>=0&&v<=1));
+        levels.add(Math.round(255*value[0]));
+        if(tick%128===0){
+          const prior=sample(tick/128-1e-7);
+          assert(value.every((v,k)=>Math.abs(v-prior[k])<.01));
+        }
+      }
+      assert(levels.size>10,preset.light.name);
+    }
+    continue;
+  }
   for(const synced of [true,false]){
     let whiteMax=0, active=0;
     for(let i=0;i<16;i++){

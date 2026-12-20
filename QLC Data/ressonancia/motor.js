@@ -243,6 +243,15 @@ function resonanceMasterValue() {
 function resonanceStateCode(mode) {
     return mode < 0 ? 0 : mode + 1;
 }
+// Canais livres nos bancos internos existentes, sem ampliar o universo.
+var scoreIndicators = [[47,10],[47,11],[46,0],[46,2],[46,6],[46,7],[46,8],[46,10],[46,11],[45,9]];
+function writeIndicator(id,value) {
+    if (id<=10) Engine.setFixture(47,id-1,value);
+    else {
+        var target = scoreIndicators[id-11];
+        Engine.setFixture(target[0],target[1],value);
+    }
+}
 function resonanceFeedback(code, progress, paused, now) {
     // O heartbeat alterna dois bytes que representam a mesma condição na interface.
     var encoded = Math.min(255, Math.ceil(code * 255 / (2 * resonanceStop - 1)) + (Math.floor(now / 400) % 2));
@@ -252,8 +261,8 @@ function resonanceFeedback(code, progress, paused, now) {
     var indicator = selected === resonanceStop ? 0 : selected;
     var indicatorValue = code > resonanceStop ? 128 : 255;
     if (indicator !== resonanceIndicator || indicatorValue !== resonanceIndicatorValue) {
-        if (resonanceIndicator && resonanceIndicator !== indicator) Engine.setFixture(47, resonanceIndicator - 1, 0);
-        if (indicator) Engine.setFixture(47, indicator - 1, indicatorValue);
+        if (resonanceIndicator && resonanceIndicator !== indicator) writeIndicator(resonanceIndicator,0);
+        if (indicator) writeIndicator(indicator,indicatorValue);
         resonanceIndicator = indicator;
         resonanceIndicatorValue = indicatorValue;
     }
@@ -360,7 +369,9 @@ function activateState(command, now) {
 
 function resolveCommands(base, baseLight, black, now) {
     var request = Engine.getFunctionAttribute(982, 3);
-    var bypass = request !== resonanceRequest && request % 16 === 0;
+    // Preserva 0/16 (devolução), 1..10 e 11 (parada interna).
+    // A segunda série usa 33..42 e 65..74 sem colisão com os pulsos antigos.
+    var bypass = request !== resonanceRequest && (request===0 || request===16);
     if (black !== resonanceBlackout) {
         Engine.setBlackout(black);
         resonanceBlackout = black;
@@ -372,7 +383,8 @@ function resolveCommands(base, baseLight, black, now) {
         resonanceFade = null;
     }
     if (request !== resonanceRequest && !black) {
-        var command = request % 16;
+        var command = request >= 32 ? 10 + request % 32 : request % 16;
+        if (request < 32 && command === 11) command = resonanceStop;
         if (command >= 1 && command < resonanceStop && command - 1 !== resonanceMode) {
             activateState(command, now);
         } else if (command === resonanceStop && resonanceMode >= 0) {

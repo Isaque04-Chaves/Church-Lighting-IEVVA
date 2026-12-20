@@ -5,7 +5,7 @@ const [workspace, port = '9999', ...options] = process.argv.slice(2);
 const artnet = options.includes('--artnet');
 const [scope, extra] = options.filter(option => option !== '--artnet');
 assert(!extra && /^\d+$/.test(port));
-assert(!scope || ['--trocas', '--controles', '--tap', '--batidas', '--prioridade', '--borda'].includes(scope));
+assert(!scope || ['--colecao', '--trocas', '--controles', '--tap', '--batidas', '--prioridade', '--borda'].includes(scope));
 assert(scope !== '--borda' || artnet, 'O teste de borda exige --artnet');
 assert(workspace, 'Informe o caminho do QXW de teste');
 let latest, lastPacket, handoff, pageChange, edgeCheck;
@@ -98,9 +98,12 @@ async function openPage(index) {
   pageChange = null;
 }
 const call = id => socket.send(`QLC+API|setFunctionStatus|${id}|1`);
-const functions = [961, 962, 974, 963, 964, 970, 971, 975, 972, 973];
+const functions = [961, 962, 974, 963, 964, 970, 971, 975, 972, 973, ...Array.from({length:10},(_,i)=>1060+i)];
 const stopCode = functions.length + 1;
-const indicators = [2670,2671,2678,2672,2673,2674,2675,2679,2676,2677];
+const indicators = [2670,2671,2678,2672,2673,2674,2675,2679,2676,2677,...Array.from({length:10},(_,i)=>2750+i)];
+const projectXml = require('node:fs').readFileSync(workspace, 'utf8');
+const originalCount = indicators.slice(0, 10).filter(id => projectXml.includes('ID="' + id + '"')).length;
+assert([0, 10].includes(originalCount), 'Indicadores da primeira coleção incompletos');
 const strobeAddresses = [283, 298, 313, 328];
 const fullWhitePanel = (frame, address) =>
   frame.slice(address + 1, address + 4).every(value => value === 255);
@@ -112,7 +115,9 @@ const stateIs = code => async () => (await snapshot()).get(2610)?.value === code
 
 const moveColors = [
   [20, 0, 0, 20], [0, 55, 55, 0], [20, 0, 0, 20], [110, 0, 0, 110], [0, 0, 0, 0],
-  [55, 0, 0, 55], [0, 0, 0, 0], [110, 0, 0, 110], [0, 0, 0, 0], [0, 0, 0, 0]
+  [55, 0, 0, 55], [0, 0, 0, 0], [110, 0, 0, 110], [0, 0, 0, 0], [0, 0, 0, 0],
+  [20,0,0,20], [110,20,20,110], [55,0,0,55], [110,0,0,110], [55,0,0,55],
+  [0,0,0,0], [55,0,0,55], [55,110,110,55], [110,0,0,110], [0,0,0,0]
 ];
 
 function validateLight(frame, mode) {
@@ -134,7 +139,7 @@ function validateLight(frame, mode) {
     assert.equal(frame[address + 5], 0, 'Estrobo em luz contínua');
     if (frame[address + 4] > 0) assert(fullWhitePanel(frame, address), 'Branco de painel inteiro');
     if (mode >= 0) assert(frame[address] > 0, `Estrobo em ${address}, estado ${mode + 1}, dimmer ${frame[address]}`);
-    if (mode >= 7) {
+    if (mode >= 7 && mode < 10) {
       const [low, high, white] = mode === 7 ? [16, 28, 112] : mode === 8 ? [14, 24, 128] : [7, 13, 100];
       assert(frame[address] >= low && frame[address] <= high, 'Base suave em Nebula e Glory');
       assert.equal(frame[address + 4], white, 'Branco dedicado na base suave');
@@ -171,6 +176,10 @@ async function verifyActive(mode) {
     assert.equal(widgets.get(2705).value, tapBpm ? 4 : 0, 'Mantém a confirmação dos toques');
   }
   for (let index = 0; index < functions.length; index++) {
+    if (!originalCount && index < 10) {
+      assert(!widgets.has(indicators[index]), 'Indicador antigo ainda presente');
+      continue;
+    }
     assert.equal(widgets.get(indicators[index])?.value, index === mode ? 2 : 0, 'Indicador da console nativa');
   }
   // O indicador chega por Loopback e pode anteceder a leitura do universo físico.
@@ -297,13 +306,25 @@ socket.onopen = async () => {
         call(979);
         call(961);
         await wait(550);
-        assert(await stateIs(12)(), 'Supernova deve prevalecer na repetição ' + (turn + 1));
+        assert(await stateIs(stopCode+1)(), 'Supernova deve prevalecer na repetição ' + (turn + 1));
         call(193);
         await wait(420);
         assert(await stateIs(stopCode)(), 'Louvor deve prevalecer na repetição ' + (turn + 1));
       }
       await until(stateIs(0), 'Conclusão de Louvor');
       console.log('PASS: 32 entradas em Supernova intercaladas com 32 devoluções ao Culto');
+      return;
+    }
+    if (scope === '--colecao') {
+      for (let target = 10; target < functions.length; target++) {
+        await choose(target);
+        await verifyActive(target);
+        console.log('PASS estado',target+1);
+      }
+      await choose(0);
+      await choose(19);
+      call(377);
+      await until(stateIs(0), 'Parar efeitos interrompe a troca');
       return;
     }
     const order = transitionOrder();
@@ -326,15 +347,15 @@ socket.onopen = async () => {
         const source = order[i - 1], target = order[i];
         await choose(target);
         const entering = await snapshot();
-        assert.equal(entering.get(indicators[target])?.value, 1, 'Indicador de transição');
+        if (originalCount || target >= 10) assert.equal(entering.get(indicators[target])?.value, 1, 'Indicador de transição');
         await wait(1000);
         validateLight(await channels(), -1);
         await verifyActive(target);
         tested.add(`${source + 1}→${target + 1}`);
         if (i % 8 === 0) console.log(`PASS: ${i} trocas direcionais`);
       }
-      assert.equal(tested.size, 90);
-      console.log('PASS: 90 trocas direcionais no motor real');
+      assert.equal(tested.size, 380);
+      console.log('PASS: 380 trocas direcionais no motor real');
     }
     if (scope === '--trocas') return;
 

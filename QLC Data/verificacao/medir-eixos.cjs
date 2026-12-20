@@ -8,7 +8,7 @@ engine.resonancePositions = {};
 const point = (row,i) => row[i]*256+row[i+1];
 const trajectory = [];
 const start = process.cpuUsage();
-for(let state=0; state<10; state++){
+for(let state=0; state<20; state++){
   for(let move=0; move<4; move++){
     const samples=[];
     for(let tick=0; tick<=750; tick++){
@@ -20,7 +20,7 @@ for(let state=0; state<10; state++){
   }
 }
 const cpu = process.cpuUsage(start);
-console.log('CPU 30040 posições (ms)',(cpu.user+cpu.system)/1000);
+console.log('CPU 60080 posições (ms)',(cpu.user+cpu.system)/1000);
 const router = require('node:child_process').execFileSync('python3',['-c',`
 from urllib.parse import unquote
 import xml.etree.ElementTree as E,sys
@@ -59,7 +59,7 @@ for(const hz of [25,30,35,40]){
 }
 
 // Mesmo destino móvel, inclusive quando a óptica troca no meio do fade.
-for (let a=0;a<10;a++) for(let b=0;b<10;b++) {
+for (let a=0;a<20;a++) for(let b=0;b<20;b++) {
   if(a===b) continue;
   const render=(mode,t)=>engine.resonanceRender(mode,t,engine.resonanceBlankFrame(),engine.resonancePosition);
   const from=render(a,12);
@@ -69,8 +69,8 @@ for (let a=0;a<10;a++) for(let b=0;b<10;b++) {
     const mixed=engine.resonanceMorph(from,target,t,false,true,windows);
     if(t===0) assert.deepEqual(mixed,from);
     if(t===1) assert.deepEqual(mixed,target);
-    const next=render((b+1)%10,27);
-    const redirected=engine.resonanceTravelWindows({from:mixed},next,(b+1)%10);
+    const next=render((b+1)%20,27);
+    const redirected=engine.resonanceTravelWindows({from:mixed},next,(b+1)%20);
     assert.deepEqual(engine.resonanceMorph(mixed,next,0,false,true,redirected),mixed);
     for(let m=24;m<28;m++) for(const axis of [0,2]){
       const x=point(from[m],axis), y=point(target[m],axis);
@@ -79,7 +79,7 @@ for (let a=0;a<10;a++) for(let b=0;b<10;b++) {
     }
   }
 }
-console.log('PASS 90 transições adaptativas, 720 retomadas');
+console.log('PASS 380 transições adaptativas, 3040 retomadas');
 if(process.argv[2]){
   const baseline=require('node:fs').readFileSync(process.argv[2],'utf8');
   function replay(source){

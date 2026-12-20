@@ -1,0 +1,142 @@
+// Segunda coleção. Uma linha de 16 PARs, quatro setores de luz e dois pares
+// laterais. Os períodos do estudo IEVVA-20 são segundos na velocidade Normal.
+function addScore(light, seconds, beats, offset, energy, colors, optics, profile, fade) {
+    var period = seconds * resonanceTempo;
+    var preset = {light:light, period:period, wave:period, colors:colors,
+        anchor:resonanceAltar, pan:.10*energy, tilt:.08*energy};
+    for (var key in optics) preset[key] = optics[key];
+    resonanceStates.push(preset);
+    // Conserva uma frente estável sob a projeção. Os dois lados respondem
+    // após os PARs e antes dos painéis, sem criar um relógio por equipamento.
+    resonanceLayers.push({cob:[.035,.025,.025,.035],panel:[.075,.065,.065,.075],
+        base:120+20*energy,depth:.60+.16*energy});
+    tapPhrases.push({beats:beats, offset:offset, move:Math.min(8,beats)});
+    stageContrast.push(energy);
+    stageFadeMs.push(fade);
+    paletteAccents.push(profile);
+}
+addScore(rupture,2,4,.16,1,[[255,8,38],[42,18,238]],{outerColor:20},[58,209,1,180],440);
+addScore(ignition,2.6,4,.07,.90,[[215,9,0],[255,143,5]],{outerColor:110,innerColor:20},[45,200,1,177],460);
+addScore(echo,2,4,0,.82,[[235,20,127],[37,40,217]],{outerColor:55},[36,165,.94,161],480);
+addScore(kaleido,3.2,8,.5-1.6/15,.76,[[240,155,14],[0,182,209]],{prism:'all',outerColor:110},[62,191,.91,175],520);
+addScore(pendulum,2.7,8,0,.65,[[9,187,118],[20,65,233]],{outerColor:55},[58,186,.84,163],560);
+addScore(gravity,4,8,.5,.50,[[16,22,179],[157,34,241]],{},[45,178,.85,162],620);
+addScore(rain,3,4,0,.40,[[5,63,182],[35,200,249]],{outerColor:55},[36,169,.75,154],660);
+addScore(horizon,6,16,.5,.32,[[14,45,183],[247,120,20]],{outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[41,167,.70,150],710);
+addScore(ember,4,8,0,.25,[[130,6,2],[251,126,12]],{outerColor:110},[18,51,.36,146],780);
+addScore(sanctum,6,16,.5,.10,[[113,138,180],[222,179,119]],{anchor:resonanceRoof},[169,235,.65,152],840);
+var resonanceStop = resonanceStates.length + 1;
+
+// Cada partitura devolve energia, mistura cromática e branco independente.
+// Os atrasos são frações da frase, inclusive durante a sincronização por Tap.
+function rupture(q,x,i,r) {
+    var fracture = resonanceBreath(q/3), block = Math.floor(i/2);
+    var hit = resonanceAccent(q,.16+fracture*.53*resonanceBreath(block*.37),.09,.22);
+    return [hit,resonanceBreath(q*.5+fracture*block*.38),hit*hit*(.84+.16*resonanceBreath(q*.37+x))];
+}
+function ignition(q,x,i,r) {
+    var distance = x+(r-x)*resonanceBreath(q/4);
+    var fire = resonanceAccent(q,.07+.65*distance,.09,.42);
+    return [fire,fire*.75+.25*resonanceBreath(q+x),Math.pow(fire,5)];
+}
+function echoDelay(q,lane) {
+    return (lane+(3-2*lane)*resonanceBreath(q/4))/16;
+}
+function echo(q,x,i) {
+    var lag = echoDelay(q,Math.floor(i/4));
+    var hit = (resonanceAccent(q,lag,.055,.19)+.58*resonanceAccent(q,.42+lag,.06,.2))*(1-lag*2.2);
+    return [hit,resonanceBreath(q*.5+x*.7),hit*hit];
+}
+function kaleido(q,x,i,r) {
+    var facet = resonanceBreath(q+r*1.6);
+    return [facet,resonanceSmooth(resonanceBreath(q*.5-r*2)),Math.pow(facet,5)];
+}
+function pendulum(q,x,i) {
+    var lane = Math.floor(i/4), swing = Math.sin(2*Math.PI*q*(1+lane*.04));
+    var distance = swing-((i%4)-1.5)/1.5;
+    var light = Math.exp(-5*distance*distance);
+    return [light,(1+swing)/2,light*light];
+}
+function gravity(q,x,i,r) {
+    var center = Math.pow(resonanceBreath(q),2);
+    var delta = r-resonanceSmooth(1-center);
+    var light = Math.exp(-11*delta*delta);
+    return [light,.3*resonanceBreath(q*.23)+.7*light,light*center];
+}
+function rain(q,x,i) {
+    var drop = resonanceAccent(q*(.83+.34*resonanceBreath(i*.72)),resonanceBreath(i*.381),.055,.38);
+    return [drop,.5*drop+.5*resonanceBreath(q*.42+x),drop*drop*drop];
+}
+function horizon(q,x) {
+    var distance = x-.14-.72*resonanceBreath(q*.23);
+    return [resonanceBreath(q*.74+x*.28),resonanceSmooth(.5+2.7*distance),Math.exp(-37*distance*distance)];
+}
+function ember(q,x,i) {
+    var heat = Math.pow(resonanceBreath(q*(.6+.64*resonanceBreath(i*.4))+i*.713),2);
+    return [heat,.8*heat+.2*resonanceBreath(q+x),.29*heat*heat];
+}
+function sanctum(q,x,i,r) {
+    var arc = resonanceBreath(q-r*.4);
+    return [arc,resonanceBreath(q*.61+r*.47),.72+.28*arc];
+}
+
+function scoreLight(row,state,index,cycle,musical,amount) {
+    var preset = resonanceStates[state], energy = stageContrast[state];
+    var panel = index>=20, par = index<16;
+    // A frente e os painéis respondem aos centros dos quatro setores da fileira.
+    var lane = index%4, i = par ? index : [1,5,10,14][lane];
+    var x = i/15, radius = Math.abs(2*x-1);
+    var layer = resonanceLayers[state];
+    var lag = par ? 0 : panel ? layer.panel[lane] : layer.cob[lane];
+    var values = preset.light((amount===1 ? musical : cycle)-lag,x,i,radius);
+    if (amount>0 && amount<1) {
+        var sync = preset.light(musical-lag,x,i,radius);
+        for (var j=0;j<3;j++) values[j]+=amount*(sync[j]-values[j]);
+    }
+    var level = values[0], hue = values[1], white = values[2];
+    if (!par && !panel) {
+        var cold = preset.light===ember ? 21+20*hue : preset.light===rain ? 125+33*hue : 58+77*(1-hue);
+        cold = Math.round(cold);
+        var levelCOB = layer.base+(103+21*energy+34*level-layer.base)*layer.depth;
+        resonanceOptics(row,0,[levelCOB,200-cold,200-cold,cold,cold]);
+        return;
+    }
+    var rgb = resonanceColor(preset.colors[0],preset.colors[1],hue);
+    if (par) {
+        resonanceOptics(row,0,[134-50*energy+(24+128*energy)*level,rgb[0],rgb[1],rgb[2],
+            (preset.light===sanctum ? 236 : 166+50*energy)*white]);
+    } else {
+        // O vermelho das brasas permanece entre acentos bem discretos.
+        if (preset.light===ember) white *= 2.35;
+        rgb = resonanceColor(rgb,resonanceWhite,resonanceSmooth(white/.54));
+        resonanceOptics(row,0,[13+(14+91*energy)*level,rgb[0],rgb[1],rgb[2],155*resonanceSmooth((white-.54)/.46)]);
+    }
+}
+
+// Coordenadas relativas à memória individual. A saída passa pelo mesmo
+// limitador de curso e pelo mesmo empacotamento de 16 bits da primeira série.
+function scoreMotion(kind,z,i,outer,side) {
+    var angle = z*2*Math.PI, swing = Math.sin(angle), depth = Math.cos(angle);
+    if (kind===rupture) {
+        var split = resonanceBreath(z/3);
+        return [side*swing*(1-split)+split*Math.sin(angle*1.28+i*2),Math.cos(angle+i*1.7*split)];
+    }
+    if (kind===ignition) return [Math.sin(angle-i*.91),Math.cos(angle-i*.91)];
+    if (kind===echo) {
+        var lag = echoDelay(z,i), a = angle-lag*2*Math.PI;
+        return [Math.sin(a)*(1-2*lag),Math.cos(a)*(1-2*lag)];
+    }
+    if (kind===kaleido) return [side*(outer?1:-1)*swing,depth*(outer?1:-1)];
+    if (kind===pendulum) {
+        var displacement = Math.sin(angle*(1+i*.04));
+        return [displacement,displacement*displacement-.5];
+    }
+    if (kind===gravity) {
+        var pull = resonanceBreath(z);
+        return [side*(1-2*resonanceSmooth(pull*pull)),-.66*pull];
+    }
+    if (kind===rain) return [.4*Math.sin(angle+i),2*resonanceAccent(z,i*.73/3,.34,.15)-1];
+    if (kind===horizon) return [Math.sin(angle*.6+i*.2),.28*swing];
+    if (kind===ember) return [.52*Math.sin(angle+i*1.4),.4*Math.cos(angle*.82+i)];
+    return [side*(outer?1:.4)*swing,0];
+}

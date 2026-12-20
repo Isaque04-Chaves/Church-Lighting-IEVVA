@@ -7,7 +7,7 @@ const c=vm.createContext({Engine:{getChannelValue:(u,i)=>inputs[i]}});
 vm.runInContext(source.split('Engine.stopOnExit(false);')[0],c);
 c.resonancePositions={};
 const render=(mode,time)=>c.resonanceRender(mode,time,c.resonanceBlankFrame(),c.resonancePosition);
-for(let mode=0;mode<10;mode++){
+for(let mode=0;mode<c.resonanceStates.length;mode++){
   let native=0, palettes=0;
   for(let k=0;k<90;k++){
     const time=k*.71;
@@ -32,7 +32,7 @@ for(let mode=0;mode<10;mode++){
 }
 if(!process.argv[2]){
   let min=Infinity;
-  for(let a=0;a<10;a++)for(let b=0;b<10;b++){
+  for(let a=0;a<20;a++)for(let b=0;b<20;b++){
     if(a===b)continue;
     const from=render(a,17), length=c.stageTravelMs(false,b);
     const windows=c.resonanceTravelWindows({from},render(b,17),b);
@@ -47,5 +47,5 @@ if(!process.argv[2]){
     }
   }
   assert(min>0);
-  console.log('90 trocas com resposta no primeiro tick de 40 ms. Menor variação máxima DMX',min);
+  console.log('380 trocas com resposta no primeiro tick de 40 ms. Menor variação máxima DMX',min);
 }

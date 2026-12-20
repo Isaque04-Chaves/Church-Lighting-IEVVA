@@ -155,6 +155,11 @@ def audit(schema=None, package=None):
     for code, command_id in enumerate([961,962,974,963,964,970,971,975,972,973,965], 1):
         require(f'Engine.setFunctionAttribute(982, 3, {code} +' in scripts[command_id],
                 'Chamada de Ressonância inválida')
+    for i in range(10):
+        require(f'Engine.setFunctionAttribute(982, 3, {33+i} +' in scripts[1060+i]
+                and by_id[2740+i].find('q:Function',ns).get('ID') == str(1060+i)
+                and by_id[2750+i].find('q:Input',ns).get('Channel') == str([266,267,176,178,182,183,184,186,187,245][i]),
+                'Chamada ou indicador da segunda coleção divergente')
     for code, command_id in enumerate(range(976, 981), 1):
         require(f'Engine.setFunctionAttribute(982, 5, {code})' in scripts[command_id],
                 'Velocidade de Ressonância inválida')

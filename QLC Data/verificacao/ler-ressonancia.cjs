@@ -9,7 +9,7 @@ root = E.parse(sys.argv[1])
 codes = {}
 for element in root.findall('.//{*}Engine/{*}Function'):
     number = int(element.get('ID'))
-    if 960 <= number <= 991:
+    if 960 <= number <= 991 or 1060 <= number <= 1069:
         codes[number] = '\\n'.join(unquote(c.text or '') for c in element.findall('{*}Command'))
 levels = {}
 for i in [*range(800, 864), *range(2004, 2036)]:

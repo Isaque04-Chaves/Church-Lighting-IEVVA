@@ -1,0 +1,202 @@
+<Controles>
+   <Button Caption="NEBULA" ID="2666">
+    <WindowState Visible="True" X="16" Y="464" Width="290" Height="83"/>
+    <Appearance>
+     <BackgroundImage>ressonancia/texturas/nebula.svg</BackgroundImage>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="972"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="EDEN" ID="2669">
+    <WindowState Visible="True" X="776" Y="371" Width="290" Height="83"/>
+    <Appearance>
+     <BackgroundImage>ressonancia/texturas/eden.svg</BackgroundImage>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="975"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="GLORY" ID="2667">
+    <WindowState Visible="True" X="776" Y="464" Width="290" Height="83"/>
+    <Appearance>
+     <BackgroundImage>ressonancia/texturas/glory.svg</BackgroundImage>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="973"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="TIDAL" ID="2664">
+    <WindowState Visible="True" X="776" Y="278" Width="290" Height="83"/>
+    <Appearance>
+     <BackgroundImage>ressonancia/texturas/tidal.svg</BackgroundImage>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="970"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="VORTEX" ID="2663">
+    <WindowState Visible="True" X="16" Y="278" Width="290" Height="83"/>
+    <Appearance>
+     <BackgroundImage>ressonancia/texturas/vortex.svg</BackgroundImage>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="964"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="AURORA" ID="2665">
+    <WindowState Visible="True" X="16" Y="371" Width="290" Height="83"/>
+    <Appearance>
+     <BackgroundImage>ressonancia/texturas/aurora.svg</BackgroundImage>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="971"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="SUPERNOVA" ID="2660">
+    <WindowState Visible="True" X="16" Y="92" Width="290" Height="83"/>
+    <Appearance>
+     <BackgroundImage>ressonancia/texturas/supernova.svg</BackgroundImage>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="961"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="PRISMA" ID="2662">
+    <WindowState Visible="True" X="776" Y="185" Width="290" Height="83"/>
+    <Appearance>
+     <BackgroundImage>ressonancia/texturas/prisma.svg</BackgroundImage>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="963"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="VOLTAGE" ID="2661">
+    <WindowState Visible="True" X="776" Y="92" Width="290" Height="83"/>
+    <Appearance>
+     <BackgroundImage>ressonancia/texturas/voltage.svg</BackgroundImage>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="962"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Button Caption="PULSE" ID="2668">
+    <WindowState Visible="True" X="16" Y="185" Width="290" Height="83"/>
+    <Appearance>
+     <BackgroundImage>ressonancia/texturas/pulse.svg</BackgroundImage>
+     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Function ID="974"/>
+    <Action>Toggle</Action>
+   </Button>
+   <Slider Caption="25%" ID="2676" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="311" Y="464" Width="74" Height="83"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279905347</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Input ID="0" Universe="2" Channel="264"/>
+    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="2" Value="0"/>
+   </Slider>
+   <Slider Caption="32%" ID="2679" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="1071" Y="371" Width="74" Height="83"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279905347</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Input ID="0" Universe="2" Channel="263"/>
+    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="2" Value="0"/>
+   </Slider>
+   <Slider Caption="76%" ID="2672" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="1071" Y="185" Width="74" Height="83"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279905347</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Input ID="0" Universe="2" Channel="259"/>
+    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="2" Value="0"/>
+   </Slider>
+   <Slider Caption="100%" ID="2670" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="311" Y="92" Width="74" Height="83"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279905347</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Input ID="0" Universe="2" Channel="256"/>
+    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="2" Value="0"/>
+   </Slider>
+   <Slider Caption="10%" ID="2677" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="1071" Y="464" Width="74" Height="83"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279905347</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Input ID="0" Universe="2" Channel="265"/>
+    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="2" Value="0"/>
+   </Slider>
+   <Slider Caption="40%" ID="2675" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="311" Y="371" Width="74" Height="83"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279905347</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Input ID="0" Universe="2" Channel="262"/>
+    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="2" Value="0"/>
+   </Slider>
+   <Slider Caption="50%" ID="2674" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="1071" Y="278" Width="74" Height="83"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279905347</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Input ID="0" Universe="2" Channel="261"/>
+    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="2" Value="0"/>
+   </Slider>
+   <Slider Caption="83%" ID="2678" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="311" Y="185" Width="74" Height="83"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279905347</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Input ID="0" Universe="2" Channel="258"/>
+    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="2" Value="0"/>
+   </Slider>
+   <Slider Caption="90%" ID="2671" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="1071" Y="92" Width="74" Height="83"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279905347</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Input ID="0" Universe="2" Channel="257"/>
+    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="2" Value="0"/>
+   </Slider>
+   <Slider Caption="65%" ID="2673" WidgetStyle="Knob" InvertedAppearance="false">
+    <WindowState Visible="True" X="311" Y="278" Width="74" Height="83"/>
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279905347</BackgroundColor>
+     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <Input ID="0" Universe="2" Channel="260"/>
+    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+    <Level LowLimit="0" HighLimit="2" Value="0"/>
+   </Slider>
+</Controles>

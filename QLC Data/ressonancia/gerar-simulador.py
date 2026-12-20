@@ -21,8 +21,11 @@ for widget in (*range(800,864), *range(2004,2036)):
 if set(levels) != set(range(47,143)):
     raise ValueError('Memórias ou limites incompletos')
 textures = []
-for widget in (2660,2661,2668,2662,2663,2664,2665,2669,2666,2667):
+originais = E.parse(str(BASE / 'botoes-originais.xml'))
+for widget in (2660,2661,2668,2662,2663,2664,2665,2669,2666,2667,*range(2740,2750)):
     name = root.findtext(f'.//{{*}}Button[@ID="{widget}"]/{{*}}Appearance/{{*}}BackgroundImage')
+    if name is None:
+        name = originais.findtext(f'./Button[@ID="{widget}"]/Appearance/BackgroundImage')
     path = BASE.parent / name
     if path.resolve().parent != (BASE/'texturas').resolve():
         raise ValueError(name)

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 140" width="480" height="140" preserveAspectRatio="none">
+<defs>
+<radialGradient id="g" cx="83%" cy="54%" r="75%"><stop stop-color="#f84a06"/><stop offset="1" stop-color="#390c12"/></radialGradient>
+<linearGradient id="shade"><stop stop-color="#390c12" stop-opacity=".28"/><stop offset=".42" stop-color="#090515" stop-opacity=".7"/><stop offset=".65" stop-color="#090515" stop-opacity=".64"/><stop offset="1" stop-color="#390c12" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="480" height="140" fill="url(#g)"/>
+<g fill="none" stroke="#ffdf71">
+<path d="M87 160Q327 72 367 72T537 -18" stroke-width="2" opacity="0.61" fill="none"/>
+<path d="M87 160Q327 83 367 83T537 -18" stroke-width="3" opacity="0.39" fill="none"/>
+<path d="M-153 160Q87 87 127 87T297 -18" stroke-width="4" opacity="0.40" fill="none"/>
+<path d="M-235 160Q5 95 45 95T215 -18" stroke-width="3" opacity="0.48" fill="none"/>
+<path d="M-131 160Q109 34 149 34T319 -18" stroke-width="1" opacity="0.48" fill="none"/>
+<path d="M-2 160Q238 34 278 34T448 -18" stroke-width="4" opacity="0.84" fill="none"/>
+<path d="M-51 160Q189 91 229 91T399 -18" stroke-width="1" opacity="0.84" fill="none"/>
+<path d="M98 160Q338 30 378 30T548 -18" stroke-width="1" opacity="0.30" fill="none"/>
+<path d="M-162 160Q78 127 118 127T288 -18" stroke-width="1" opacity="0.35" fill="none"/>
+<path d="M-144 160Q96 7 136 7T306 -18" stroke-width="4" opacity="0.83" fill="none"/>
+<path d="M-2 160Q238 43 278 43T448 -18" stroke-width="4" opacity="0.45" fill="none"/>
+<path d="M259 160Q499 19 539 19T709 -18" stroke-width="4" opacity="0.60" fill="none"/>
+<path d="M-148 160Q92 20 132 20T302 -18" stroke-width="2" opacity="0.77" fill="none"/>
+<path d="M191 160Q431 104 471 104T641 -18" stroke-width="4" opacity="0.42" fill="none"/>
+<path d="M-62 160Q178 6 218 6T388 -18" stroke-width="1" opacity="0.34" fill="none"/>
+<path d="M-52 160Q188 91 228 91T398 -18" stroke-width="3" opacity="0.82" fill="none"/>
+<path d="M-103 160Q137 9 177 9T347 -18" stroke-width="4" opacity="0.16" fill="none"/>
+<path d="M5 160Q245 13 285 13T455 -18" stroke-width="2" opacity="0.72" fill="none"/>
+<path d="M-30 160Q210 22 250 22T420 -18" stroke-width="3" opacity="0.65" fill="none"/>
+<path d="M-215 160Q25 78 65 78T235 -18" stroke-width="1" opacity="0.30" fill="none"/>
+<path d="M-178 160Q62 4 102 4T272 -18" stroke-width="3" opacity="0.87" fill="none"/>
+<path d="M233 160Q473 85 513 85T683 -18" stroke-width="1" opacity="0.36" fill="none"/>
+<path d="M-174 160Q66 11 106 11T276 -18" stroke-width="2" opacity="0.80" fill="none"/>
+<path d="M-85 160Q155 3 195 3T365 -18" stroke-width="4" opacity="0.61" fill="none"/>
+<path d="M-194 160Q46 124 86 124T256 -18" stroke-width="2" opacity="0.59" fill="none"/></g><rect width="480" height="140" fill="url(#shade)"/></svg>

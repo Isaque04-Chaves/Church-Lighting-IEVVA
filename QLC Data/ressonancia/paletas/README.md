@@ -4,7 +4,7 @@
 
 ![Oito paletas para os PARs](paletas.png)
 
-**Original** preserva a composição nativa das dez ressonâncias. O motor usa as receitas incorporadas ao QXW. O catálogo é independente e não envia comandos. As receitas são pontos de partida para avaliação presencial.
+**Original** preserva a composição nativa das vinte ressonâncias. O motor usa as receitas incorporadas ao QXW. O catálogo é independente e não envia comandos. As receitas são pontos de partida para avaliação presencial.
 
 ## Cor e destaques
 
