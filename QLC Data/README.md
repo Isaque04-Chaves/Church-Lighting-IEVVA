@@ -2,14 +2,6 @@
 
 **QLC+ 5.2.2 · Arquivo: infraestrutura-iluminacao-igreja-univ1.qxw**
 
-## Blind — preparar a próxima iluminação
-
-1. Toque em **Blind** para manter a saída atual de PARs, COBs, estrobos e MOVEs. Na web o botão fica âmbar. Na mesa, o indicador ao lado mostra **1** quando ativo e **0** quando livre.
-2. Prepare cenas, cores, posições ou efeitos em qualquer aba. A seleção mostra a preparação. O Blind vale para todos os operadores conectados.
-3. Toque novamente em **Blind** para aplicar a preparação atual. A luz faz uma transição de 0,7 s e os MOVEs têm até 2,32 s para a troca protegida. Comandos intermediários não são reproduzidos.
-
-**Blackout continua imediato.** A fumaça permanece em controle direto. O Blind mantém os valores DMX enviados pela mesa. Efeitos internos do aparelho, como pisca e prisma giratório, podem continuar. Ritmos e ressonâncias avançam em segundo plano e entram na fase corrente ao liberar. Para apagar em emergência use Blackout.
-
 **MAPAS OFICIAIS VIGENTES:** [PAR 10CH · ESTROBO 10CH · BEAM 14CH · COB 8CH](wiki/canais-oficiais.md). BEAMs: CH6 dimmer confirmado pelo operador; CH7=0/251–255 contínua, 1–250 estrobo.
 
 COBs e estrobos: as cenas usam fontes em intensidade máxima, preservando cor/temperatura; barras manuais, ritmos e BLACKOUT continuam disponíveis.

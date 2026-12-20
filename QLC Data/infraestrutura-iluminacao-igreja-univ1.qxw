@@ -24550,7 +24550,7 @@
    <Command>%20%20%20%20tickMs%3A%2040%2C%20maxStepMs%3A%20100%2C%20speedRampSeconds%3A%200.7%2C</Command>
    <Command>%20%20%20%20armMs%3A%202300%2C%20entryMs%3A%202800%2C%20serviceMs%3A%201900%2C%20returnMs%3A%202600%2C</Command>
    <Command>%20%20%20%20continuousMs%3A%201200%2C%20protectedMs%3A%202320%2C%20protectedExtraMs%3A%20280%2C</Command>
-   <Command>%20%20%20%20blindWashMs%3A%20700%2C%20paletteMs%3A%201400%2C%20reportMs%3A%201000%2C%20lateMs%3A%2080</Command>
+   <Command>%20%20%20%20paletteMs%3A%201400%2C%20reportMs%3A%201000%2C%20lateMs%3A%2080</Command>
    <Command>%7D%3B</Command>
    <Command>var%20resonanceTempo%20%3D%205.184%3B</Command>
    <Command>var%20stageContrast%20%3D%20%5B1%2C.96%2C.90%2C.81%2C.74%2C.64%2C.54%2C.45%2C.31%2C.16%5D%3B</Command>
@@ -25986,36 +25986,6 @@
    <Command>%20%20%20%20return%20frame%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>%2F%2F%20A%20%C3%BAltima%20sa%C3%ADda%20j%C3%A1%20permanece%20no%20fader%20do%20QLC%2B.%20O%20ensaio%20continua%20no%20espelho.</Command>
-   <Command>%2F%2F%20Ao%20liberar%2C%20h%C3%A1%20uma%20%C3%BAnica%20transi%C3%A7%C3%A3o%20para%20o%20quadro%20corrente%2C%20sem%20fila%20de%20cenas.</Command>
-   <Command>var%20blindActive%20%3D%20false%2C%20blindRelease%20%3D%20null%2C%20blindFeedback%20%3D%20-1%3B</Command>
-   <Command>function%20publishLighting%28frame%2C%20now%29%20%7B</Command>
-   <Command>%20%20%20%20var%20blind%20%3D%20Engine.isFunctionRunning%281051%29%3B</Command>
-   <Command>%20%20%20%20if%20%28blind%20%21%3D%3D%20blindActive%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20blindActive%20%3D%20blind%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20blindRelease%20%3D%20blind%20%3F%20null%20%3A%20%7Bstart%3Anow%2C%20from%3AresonanceCopy%28resonanceOutput%29%7D%3B</Command>
-   <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20%2F%2F%20S%C3%B3%20a%20aba%20vis%C3%ADvel%20recebe%20o%20Loopback.%20Escala%200..2%20por%20truncamento%20no%20QLC%2B.</Command>
-   <Command>%20%20%20%20var%20feedback%20%3D%20%28blind%20%3F%20128%20%3A%200%29%20%2B%20Math.floor%28now%20%2F%20400%29%20%25%202%3B</Command>
-   <Command>%20%20%20%20if%20%28feedback%20%21%3D%3D%20blindFeedback%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20Engine.setFixture%2847%2C%2010%2C%20feedback%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20blindFeedback%20%3D%20feedback%3B</Command>
-   <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20if%20%28blind%29%20return%3B</Command>
-   <Command>%20%20%20%20var%20live%20%3D%20resonanceApplyMaster%28frame%2C%20lightClamp%28resonanceMaster%20%2F%20255%29%29%3B</Command>
-   <Command>%20%20%20%20if%20%28blindRelease%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20elapsed%20%3D%20Math.max%280%2C%20now%20-%20blindRelease.start%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20progress%20%3D%20lightClamp%28elapsed%20%2F%20engineTiming.protectedMs%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28progress%20%3E%3D%201%29%20blindRelease%20%3D%20null%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20else%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28%21blindRelease.windows%29%20blindRelease.windows%20%3D%20resonanceTravelWindows%28blindRelease%2C%20live%2C%20resonanceMode%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20live%20%3D%20resonanceMorph%28blindRelease.from%2C%20live%2C%20progress%2C%20false%2C%20false%2C</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20blindRelease.windows%2C%20lightClamp%28elapsed%20%2F%20engineTiming.blindWashMs%29%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20resonanceWrite%28live%29%3B</Command>
-   <Command>%7D</Command>
-   <Command></Command>
    <Command>function%20publishStage%28frame%2C%20black%2C%20now%29%20%7B</Command>
    <Command>%20%20%20%20var%20progress%20%3D%200%3B</Command>
    <Command>%20%20%20%20if%20%28resonanceFade%29%20%7B</Command>
@@ -26031,7 +26001,7 @@
    <Command>%20%20%20%20if%20%28black%20%26%26%20resonanceService%29%20frame%20%3D%20resonanceService%3B</Command>
    <Command>%20%20%20%20resonanceComposed%20%3D%20frame%3B</Command>
    <Command>%20%20%20%20resonanceMaster%20%3D%20resonanceMasterValue%28%29%3B</Command>
-   <Command>%20%20%20%20publishLighting%28frame%2C%20now%29%3B</Command>
+   <Command>%20%20%20%20resonanceWrite%28resonanceApplyMaster%28frame%2C%20Math.max%280%2C%20Math.min%281%2C%20resonanceMaster%20%2F%20255%29%29%29%29%3B</Command>
    <Command>%20%20%20%20resonanceFeedback%28resonanceStateCode%28resonanceMode%29%20%2B%20%28resonanceFade%20%3F%20resonanceStop%20%3A%200%29%2C</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceFade%20%3F%20progress%20%3A%200%2C%20resonanceMode%20%3E%3D%200%20%26%26%20resonanceSpeed%20%3D%3D%3D%200%2C%20now%29%3B</Command>
    <Command>%7D</Command>
@@ -26114,18 +26084,6 @@
    <Command>%7D</Command>
    <Command>Engine.setFunctionAttribute%28982%2C%203%2C%2011%20%2B%20%28Engine.getFunctionAttribute%28982%2C%203%29%20%3C%2016%20%3F%2016%20%3A%200%29%29%3B</Command>
    <Command>Engine.waitTime%28120%29%3B</Command>
-  </Function>
-  <Function ID="1050" Type="Script" Name="BLIND / Alternar" Path="Operacao" Version="2">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <Direction>Forward</Direction>
-   <RunOrder>Loop</RunOrder>
-   <Command>Engine.stopOnExit%28false%29%3B%20if%20%28Engine.isFunctionRunning%281051%29%29%20Engine.stopFunction%281051%29%3B%20else%20Engine.startFunction%281051%29%3B%20Engine.waitTime%28100%29%3B</Command>
-  </Function>
-  <Function ID="1051" Type="Script" Name="BLIND / Saída retida" Path="Operacao" Version="2">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <Direction>Forward</Direction>
-   <RunOrder>Loop</RunOrder>
-   <Command>while%20%28Engine.waitTime%28200%29%29%20%7B%7D</Command>
   </Function>
   <Function ID="967" Type="Script" Name="BLACKOUT / Ressonância" Path="Ressonancia" Version="2">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -27206,7 +27164,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="PARAR EFEITOS" ID="4">
-    <WindowState Visible="True" X="990" Y="12" Width="192" Height="54"/>
+    <WindowState Visible="True" X="990" Y="12" Width="262" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279393632</BackgroundColor>
@@ -27225,29 +27183,8 @@
     <Function ID="617"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="BLIND" ID="2730">
-    <WindowState Visible="True" X="1190" Y="12" Width="96" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1050"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Slider Caption="BLIND" ID="2740" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="1292" Y="12" Width="50" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4294967295</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,8,-1,5,600,0,0,0,0,0,0,0,1,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="266"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="2" Value="0"/>
-   </Slider>
    <Button Caption="BLACKOUT" ID="5">
-    <WindowState Visible="True" X="1350" Y="12" Width="174" Height="54"/>
+    <WindowState Visible="True" X="1262" Y="12" Width="262" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4287770441</BackgroundColor>
@@ -27790,7 +27727,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="PARAR EFEITOS" ID="47">
-    <WindowState Visible="True" X="990" Y="12" Width="192" Height="54"/>
+    <WindowState Visible="True" X="990" Y="12" Width="262" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279393632</BackgroundColor>
@@ -27829,29 +27766,8 @@
     <Function ID="236"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="BLIND" ID="2731">
-    <WindowState Visible="True" X="1190" Y="12" Width="96" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1050"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Slider Caption="BLIND" ID="2741" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="1292" Y="12" Width="50" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4294967295</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,8,-1,5,600,0,0,0,0,0,0,0,1,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="266"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="2" Value="0"/>
-   </Slider>
    <Button Caption="BLACKOUT" ID="48">
-    <WindowState Visible="True" X="1350" Y="12" Width="174" Height="54"/>
+    <WindowState Visible="True" X="1262" Y="12" Width="262" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4287770441</BackgroundColor>
@@ -28738,7 +28654,7 @@
     </Slider>
    </Frame>
    <Button Caption="PARAR EFEITOS" ID="213">
-    <WindowState Visible="True" X="990" Y="12" Width="192" Height="54"/>
+    <WindowState Visible="True" X="990" Y="12" Width="262" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279393632</BackgroundColor>
@@ -28747,29 +28663,8 @@
     <Function ID="377"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="BLIND" ID="2732">
-    <WindowState Visible="True" X="1190" Y="12" Width="96" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1050"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Slider Caption="BLIND" ID="2742" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="1292" Y="12" Width="50" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4294967295</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,8,-1,5,600,0,0,0,0,0,0,0,1,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="266"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="2" Value="0"/>
-   </Slider>
    <Button Caption="BLACKOUT" ID="214">
-    <WindowState Visible="True" X="1350" Y="12" Width="174" Height="54"/>
+    <WindowState Visible="True" X="1262" Y="12" Width="262" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4287770441</BackgroundColor>
@@ -29032,27 +28927,6 @@
     <Function ID="979"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="BLIND" ID="2733">
-    <WindowState Visible="True" X="1010" Y="12" Width="188" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1050"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Slider Caption="BLIND" ID="2743" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="1204" Y="12" Width="50" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4294967295</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,8,-1,5,600,0,0,0,0,0,0,0,1,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="266"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="2" Value="0"/>
-   </Slider>
    <Button Caption="BLACKOUT" ID="2615">
     <WindowState Visible="True" X="1262" Y="12" Width="262" Height="54"/>
     <Appearance>
@@ -29093,7 +28967,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="PARAR EFEITOS" ID="2616">
-    <WindowState Visible="True" X="664" Y="12" Width="338" Height="54"/>
+    <WindowState Visible="True" X="664" Y="12" Width="588" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279393632</BackgroundColor>
@@ -30059,7 +29933,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="PADRÃO" ID="2103">
-    <WindowState Visible="True" X="990" Y="12" Width="192" Height="54"/>
+    <WindowState Visible="True" X="990" Y="12" Width="262" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279393632</BackgroundColor>
@@ -30118,29 +29992,8 @@
     <Function ID="1041"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="BLIND" ID="2734">
-    <WindowState Visible="True" X="1190" Y="12" Width="96" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1050"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Slider Caption="BLIND" ID="2744" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="1292" Y="12" Width="50" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4294967295</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,8,-1,5,600,0,0,0,0,0,0,0,1,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="266"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="2" Value="0"/>
-   </Slider>
    <Button Caption="BLACKOUT" ID="2104">
-    <WindowState Visible="True" X="1350" Y="12" Width="174" Height="54"/>
+    <WindowState Visible="True" X="1262" Y="12" Width="262" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4287770441</BackgroundColor>
@@ -33680,7 +33533,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="PARAR EFEITOS" ID="278">
-    <WindowState Visible="True" X="990" Y="12" Width="192" Height="44"/>
+    <WindowState Visible="True" X="990" Y="12" Width="262" Height="44"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279393632</BackgroundColor>
@@ -33699,29 +33552,8 @@
     <Function ID="382"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="BLIND" ID="2735">
-    <WindowState Visible="True" X="1190" Y="12" Width="96" Height="44"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1050"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Slider Caption="BLIND" ID="2745" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="1292" Y="12" Width="50" Height="44"/>
-    <Appearance>
-     <ForegroundColor>4294967295</ForegroundColor>
-     <BackgroundColor>4283125644</BackgroundColor>
-     <Font>Segoe UI,8,-1,5,600,0,0,0,0,0,0,0,1,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="266"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="2" Value="0"/>
-   </Slider>
    <Button Caption="BLACKOUT" ID="279">
-    <WindowState Visible="True" X="1350" Y="12" Width="174" Height="44"/>
+    <WindowState Visible="True" X="1262" Y="12" Width="262" Height="44"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4287770441</BackgroundColor>
