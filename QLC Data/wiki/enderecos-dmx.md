@@ -37,4 +37,12 @@ Os canais 161–200 ficam livres no projeto. Os quatro PARs de reserva foram ret
 | COB 03 | **A361** | 8 canais | 361–368 |
 | COB 04 | **A369** | 8 canais | 369–376 |
 
-Universo 1: 332 canais ocupados, último endereço 376. Lacunas permanecem livres. PARs em 10CH, estrobos em 10CH, BEAMs em 14CH e COBs em 8CH. Fumaça em 2CH: ejeção CH1 e ventoinha CH2, conforme correção relatada. Os controles internos dos joysticks não são aparelhos físicos e não mudam estes endereços.
+## Ocupação do universo 1
+
+São **292 canais ocupados**. A conta é 16 × 10 dos PARs, 4 × 14 dos MOVEs, 2 × 2 das máquinas, 4 × 10 dos painéis e 4 × 8 dos COBs. A ocupação termina em 376. O último número inclui intervalos vazios.
+
+**Intervalos livres** — 161–200, 215–220, 235–240, 255–260, 275–280, 293–297, 308–312, 323–327, 338–342 e 377–512. Total de 220 canais livres. Preserve as lacunas e os endereços na manutenção.
+
+Para achar um canal no monitor, some ao endereço inicial o número do canal menos um. No COB 01, CH2 e CH3 são 346 e 347, CH4 e CH5 são 348 e 349. No MOVE 02, CH6 é 226. Os [bancos internos](tecnico/03-equipamentos-dmx.md) não ocupam esta linha.
+
+[Voltar ao guia](../README.md)

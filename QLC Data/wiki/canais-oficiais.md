@@ -1,93 +1,71 @@
-# Mapas DMX oficiais — referência vigente
+# Mapas DMX de operação
 
-**Fonte: descrição dos canais fornecida pelo responsável em 14/10/2026.** Esta página substitui os mapas ilustrativos anteriores. Identidades dos perfis locais são rótulos do projeto; a marca física dos aparelhos não foi deduzida do mapa.
+[Endereços A001–A376](enderecos-dmx.md) · [Origem dos perfis](tecnico/07-fontes-infra-real.md) · [Universos e índices XML](tecnico/03-equipamentos-dmx.md)
 
-**Mudanças importantes:** estrobos em modo **10CH**, BEAMs em **14CH**. **CH6 do BEAM é dimmer, confirmado pelo operador após corrigir a tabela.** CH7 atualizado pelo operador: 0 e 251–255 deixam luz contínua; 1–250 produzem estrobo crescente. CH6=0 apaga o feixe; CH6=255 fornece intensidade máxima. Nos COBs, quente em CH2/CH3, frio em CH4/CH5 (corrigido pelo operador em 17/10/2026); CH8 é velocidade, não reset.
-
-| Aparelhos | Endereços mantidos | Ocupação real |
-| --- | --- | --- |
-| 16 PARs, 10CH | 001, 011, …, 151 | 001–160 |
-| BEAMs, 14CH | 201 / 221 / 241 / 261 | 201–214 / 221–234 / 241–254 / 261–274 |
-| Fumaça, 2CH | 281 / 343 | 281–282 / 343–344 |
-| Estrobos, 10CH | 283 / 298 / 313 / 328 | 283–292 / 298–307 / 313–322 / 328–337 |
-| COBs, 8CH | 345 / 353 / 361 / 369 | 345–376 |
-
-Universo 1: **332 canais ocupados**, último endereço 376. Lacunas entre equipamentos ficam livres; nenhum endereço inicial foi alterado. A saída USB permanece no Universo 1. Universo 3 usa Loopback interno para atualizar joysticks; Universo 4 recebe entradas internas dos pads. Esses controles não são equipamentos físicos nem acrescentam saída física.
+As tabelas usam a ordem local de cada aparelho e os valores inteiros de 0 a 255. Reúnem os modos empregados no projeto e as correções do operador. O nome do canal indica sua função. Um valor alto em roda, macromodo ou reset pode disparar um efeito ou reinicialização. Evite aplicar 255 indiscriminadamente. O botão Todos 100% trata intensidade.
 
 ## PAR LED — 10CH
 
-| Canal | Função | Valores e significado |
-| --- | --- | --- |
-| 1 | Dimmer total | 0–255: Controle 0–255 |
-| 2 | Vermelho | 0–255: Controle 0–255 |
-| 3 | Verde | 0–255: Controle 0–255 |
-| 4 | Azul | 0–255: Controle 0–255 |
-| 5 | Branco | 0–255: Controle 0–255 |
-| 6 | Estrobo | 0–255: Controle de estrobo; faixas não informadas |
-| 7 | Opções de função | 0–50: Sem função; 51–100: Seleção de cores; 101–150: Jump; 151–200: Fade; 201–250: Pulse; 251–255: Controle por som |
-| 8 | Velocidade de função | 0–255: Velocidade em CH7 51–250; modo de som em CH7 251–255 |
-| 9 | Função de borda | 0: Desligado; 4–50: Função 1; 51–100: Função 2; 101–150: Função 3; 151–200: Função 4; 201–255: Função 5 |
-| 10 | Velocidade de borda | 0–255: Controle 0–255 |
+| Canal | Função | Comportamento |
+|---|---|---|
+| 1 | Dimmer | 0 apagado a 255 máximo |
+| 2, 3, 4, 5 | Vermelho, verde, azul e branco, respectivamente | 0–255 por emissor |
+| 6 | Estroboscópio | Controle do efeito. Base contínua em 0 no projeto. |
+| 7 | Programa | 0–50 sem função, 51–100 seleção de cores, 101–150 salto, 151–200 gradual, 201–250 pulso, 251–255 som |
+| 8 | Velocidade | Lento a rápido quando CH7 está em 51–250. Em 251–255 seleciona modo de som. |
+| 9 | Borda | 0–3 desligada, 4–50 função 1, 51–100 função 2, 101–150 função 3, 151–200 função 4, 201–255 função 5 |
+| 10 | Velocidade da borda | 0–255 |
 
-## ESTROBOS — 10CH
+O comando de desligamento da borda usa CH9. Mudar apenas CH10 altera o ritmo do desenho selecionado. A operação de grupo preserva os endereços individuais necessários aos degradês.
 
-| Canal | Função | Valores e significado |
-| --- | --- | --- |
-| 1 | Dimmer total | 0–255: Controle 0–255 |
-| 2 | Vermelho | 0–255: Controle 0–255 |
-| 3 | Verde | 0–255: Controle 0–255 |
-| 4 | Azul | 0–255: Controle 0–255 |
-| 5 | Branco | 0–255: Controle 0–255 |
-| 6 | Estrobo | 0–255: Controle de estrobo; faixas não informadas |
-| 7 | Opções de função | 0–50: Sem função; 51–100: Seleção de cores; 101–150: Jump; 151–200: Fade; 201–250: Pulse; 251–255: Controle por som |
-| 8 | Velocidade de função | 0–255: Velocidade em CH7 51–250; modo de som em CH7 251–255 |
-| 9 | Função de círculo | 0: Desligado; 4–50: Função 1; 51–100: Função 2; 101–150: Função 3; 151–200: Função 4; 201–255: Função 5 |
-| 10 | Velocidade de círculo | 0–255: Controle 0–255 |
+## Estrobos — 10CH
+
+| Canal | Função | Comportamento |
+|---|---|---|
+| 1 | Dimmer | 0–255 intensidade geral |
+| 2, 3, 4, 5 | R, G, B e W | 0–255 por emissor |
+| 6 | Estroboscópio | Efeito e velocidade. Em ressonâncias, o painel recebe acentos de intensidade com CH6 em 0. |
+| 7 | Programa | 0–50 sem função, 51–100 cores, 101–150 salto, 151–200 gradual, 201–250 pulso, 251–255 som |
+| 8 | Velocidade | Ajusta a função de CH7 em 51–250 ou seleciona o modo de som em 251–255. |
+| 9 | Círculo | 0–3 desligado, 4–50 função 1, 51–100 função 2, 101–150 função 3, 151–200 função 4, 201–255 função 5 |
+| 10 | Velocidade do círculo | 0–255 do lento ao rápido |
+
+A barra **Branco** escreve apenas CH5 dos quatro painéis, nos endereços **287, 302, 317 e 332**. O botão de cor Branco acende o painel inteiro com RGBW. O CH1 permanece o controle de nível. Evite implementar o slider copiando a receita do botão.
 
 ## BEAM 230W — 14CH
 
-| Canal | Função | Valores e significado |
-| --- | --- | --- |
-| 1 | Pan | 0–255: Controle 0–255 |
-| 2 | Pan fino | 0–255: Controle 0–255 |
-| 3 | Tilt | 0–255: Controle 0–255 |
-| 4 | Tilt fino | 0–255: Controle 0–255 |
-| 5 | Velocidade Pan Tilt | 0–255: Controle 0–255 |
-| 6 | Dimmer (confirmado pelo operador) | 0: Apagado; 1–255: Intensidade crescente |
-| 7 | Estrobo | 0: Luz contínua; 1–250: Estrobo do lento ao rápido; 251–255: Luz contínua 100% |
-| 8 | Roda de cores | 0–127: Cores fixas; valores por cor não informados; 128–191: Rotação rápido ao lento; 192–255: Rotação inversa lento ao rápido |
-| 9 | Gobos | 0–127: Padrões fixos; valores por padrão não informados; 128–191: Rotação progressiva rápido ao lento; 192–255: Rotação inversa lento ao rápido |
-| 10 | Prisma e rotação | 0–7: Desligado; 8–127: Prisma ativado; 128–255: Rotação com velocidade crescente |
-| 11 | Foco | 0–255: Controle 0–255 |
-| 12 | Luz uniforme e colorido | 0–7: Desligado; 8–127: Homogeneização; 128–255: Efeito colorido |
-| 13 | Modo automático | 0–9: Outros efeitos dos canais; 10–104: Automático rápido; 105–255: Ativado por som |
-| 14 | Reset | 0–249: Sem reset; 250–255: Reset após 5 segundos; sem controle na console |
+| Canal | Função | Comportamento |
+|---|---|---|
+| 1 / 2 | Pan principal / fino | Dois bytes de 0–255. Faixa útil do eixo de 130 a 210 no principal. |
+| 3 / 4 | Tilt principal / fino | Dois bytes de 0–255. Faixa útil de 17 a 127 no principal. |
+| 5 | Velocidade de Pan e Tilt | 0–255. O tempo calculado da trajetória é outra variável. |
+| 6 | **Dimmer** | 0 apaga o feixe, 1–255 brilho crescente |
+| 7 | Estrobo | **0 contínuo**, 1–250 pisca crescente, 251–255 contínuo. Para apagar use CH6. |
+| 8 | Roda de cores | 0–127 fixas, 128–191 rotação rápida a lenta, 192–255 inversa lenta a rápida. Branco 0, vermelho 20, azul 55, âmbar 110. |
+| 9 | Roda de gobos | 0–127 fixos, 128–191 rotação rápida a lenta, 192–255 inversa lenta a rápida |
+| 10 | Prisma | 0–7 desligado, 8–127 ligado, 128–255 rotação crescente |
+| 11 | Foco óptico | 0–255. As combinações com gobo ou prisma chamam 127. |
+| 12 | Uniforme / colorido | 0–7 desligado, 8–127 homogeneização, 128–255 colorido. Uniforme padrão em 64. |
+| 13 | Automação interna | 0–9 comandos dos demais canais, 10–104 automático rápido, 105–255 som. O projeto abre em 0. |
+| 14 | Reinicialização | 0–249 sem reset, 250–255 por cinco segundos reinicia. Sem botão de operação. |
+
+[Posições e escalas](limites-graus.md) · [Combinações ópticas](combinacoes-moves.md). A troca de cor usa valores discretos. Interpolar numericamente entre duas cores percorreria outros filtros.
 
 ## COB — 8CH
 
-| Canal | Função | Valores e significado |
-| --- | --- | --- |
-| 1 | Dimmer total | 0–255: Controle 0–255 |
-| 2 | Branco quente 1 | 0: Desligado; 1–255: Branco quente |
-| 3 | Branco quente 2 | 0: Desligado; 1–255: Branco quente |
-| 4 | Branco frio 1 | 0: Desligado; 1–255: Branco frio |
-| 5 | Branco frio 2 | 0: Desligado; 1–255: Branco frio |
-| 6 | Estrobo | 0–255: Controle 0–255 |
-| 7 | Opções de função | 0–50: Controle DMX; 51–100: Cores programadas; 101–150: Jump; 151–200: Fade; 201–250: Pulse; 251–255: Pulse conforme manual |
-| 8 | Velocidade de função | 0–255: Controle 0–255 |
+| Canal | Função | Comportamento |
+|---|---|---|
+| 1 | Dimmer | 0 apagado a 255 máximo |
+| 2 e 3 | **Branco quente**, emissores 1 e 2 | 0 desligado, 1–255 intensidade |
+| 4 e 5 | **Branco frio**, emissores 1 e 2 | 0 desligado, 1–255 intensidade |
+| 6 | Estrobo | 0–255 velocidade |
+| 7 | Programa | 0–50 controle DMX, 51–100 cores programadas, 101–150 salto, 151–200 gradual, 201–250 pulso, 251–255 pulso conforme tabela recebida |
+| 8 | Velocidade da função | 0–255 |
 
-## Fumaça — correção relatada, separada dos mapas oficiais acima
+Quente atua no primeiro par. Frio atua no segundo. Neutro mistura as duas temperaturas. Uma cena pode trabalhar proporções diferentes entre centro e pontas.
 
-Não foi fornecida nova tabela oficial da fumaça. O responsável informou que os controles estavam invertidos: **CH1 ejeção, CH2 ventoinha**. Canais trocados nos perfis, controladores e cenas de parada. Faixas já usadas no projeto foram mantidas: ejeção 40–100, ventoinha 180–255 para os níveis acima de zero; zero desliga. Precisam de conferência física. As duas máquinas respondem juntas; PARAR FUMACA zera CH1 e preserva CH2.
+## Fumaça — 2CH
 
-## Instalação e operação
+CH1 regula a ejeção e CH2, a ventoinha. Zero desliga cada canal. Valores positivos no painel percorrem as faixas de trabalho 40–100 e 180–255, respectivamente. Consulte os [controles e a parada](fumaca.md). As duas máquinas completam os 30 aparelhos e os **292 canais físicos** do universo 1.
 
-Configure os aparelhos nos modos 10CH/14CH/8CH acima, mantendo seus endereços. Copie o projeto junto dos QXFs fornecidos na mesma pasta e reabra o QLC+. Perfis novos têm identificação própria para evitar o uso de versões antigas em cache.
-
-Reset do BEAM CH14 (250–255 por 5 s) não tem controle na console. Automático/som CH13 permanece em zero ao abrir. Cores e gobos fixos possuem faixas gerais 0–127, mas não foram fornecidos os valores individuais por cor/padrão; não foram inventados presets de roda.
-
-Focos do palco continuam pendentes de medição. O joystick centraliza visualmente; isso não é calibração do palco nem reset mecânico. Limites e posições numéricos em 0–100% ficam na console pelo navegador, conectados ao mesmo joystick nativo. As direções dos dois eixos são invertidas: uma posição crescente no joystick reduz o DMX do eixo correspondente.
-
-## Operação manual dos MOVEs
-
-Todos os controles ficam em MOVIMENTO. Cenas e ritmos não atribuem valores aos quatro aparelhos. ACENDER/APAGAR e as cinco barras de brilho operam CH6; Pan é espelhado nos grupos, Tilt permanece igual. O slider CH8 foi mantido, sem cores nomeadas por falta das faixas individuais. GERAL/BLACKOUT são controles globais de intensidade. O controlador interno passou a 47 canais, com nova identidade para impedir reutilização do perfil antigo.
+[Voltar ao guia](../README.md)

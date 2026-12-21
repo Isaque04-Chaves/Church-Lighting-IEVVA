@@ -1,51 +1,37 @@
-# Paletas de ressonância
+# Biblioteca cromática
 
-[Catálogo visual](catalogo.html) · [Tabela DMX para impressão ou planilha](receitas.csv) · [Fonte das receitas](biblioteca.json)
+[Catálogo local em HTML](catalogo.html) · [Valores DMX em CSV](receitas.csv) · [Fonte das receitas](biblioteca.json) · [Guia da mesa](../../wiki/16-paletas.md)
 
-![Oito paletas para os PARs](paletas.png)
+![Menu de paletas aberto na interface web](../../wiki/imagens/formacao/paletas.png)
 
-**Original** preserva a composição nativa das vinte ressonâncias. O motor usa as receitas incorporadas ao QXW. O catálogo é independente e não envia comandos. As receitas são pontos de partida para avaliação presencial.
+## Escolhas do operador
 
-## Cor e destaques
+**0 Original** conserva a composição nativa de cada uma das vinte ressonâncias. As outras oito opções recolorem a composição em andamento. As amostras do menu representam as cores dos PARs. A imagem na tela é uma aproximação. A projeção na superfície, o nível ajustado e a contribuição das demais fontes influenciam a cor percebida.
 
-As oito paletas usam o branco dedicado dos PARs nos acentos. A curva de CH5 acompanha o piso e a crista de cada estado. A cor permanece sob o branco durante o pico. Fora dele, uma onda distribui a dominante, a transição e a secundária entre os PARs. Supernova e Prisma trabalham do centro para as laterais. Nas demais, a onda percorre a fileira.
+| Código | Paleta | Uso visual | Compare com |
+|---|---|---|---|
+| 1 | Majestade | Violeta real e ouro, celebração | Kaleido em Original |
+| 2 | Presença | Azul profundo e lavanda, adoração | Rain em Original |
+| 3 | Glória | Champagne e âmbar, elevação | Horizon em Santidade |
+| 4 | Avivamento | Rubi, fogo e magenta para o ápice | Ignition em Majestade |
+| 5 | Eternidade | Azul elétrico e ciano, imersão | Gravity em Presença |
+| 6 | Graça | Rosa, coral e lilás, oração | Ember em Glória |
+| 7 | Esperança | Jade e turquesa, renovação | Pendulum em Eternidade |
+| 8 | Santidade | Pérola e azul glacial, contemplação | Sanctum em Original |
 
-Para comparar, experimente **Majestade** em Supernova e **Presença** em Tidal. Em Glory, alterne **Santidade** e **Original** para comparar o azul com destaques perolados e a composição branca nativa.
+Para treinar, use a mesma ressonância e mantenha o brilho e o andamento ao mudar a paleta. Compare fundo, painel e frente em momentos semelhantes do ciclo. Depois deixe a paleta fixa e passe para outra ressonância. Isso separa a contribuição da cor e da coreografia.
 
-## Como ler os seis componentes
+## Receita e distribuição
 
-| Componente | Papel na composição |
-| --- | --- |
-| Dominante | Estabelece a cor de base. |
-| Secundária | Responde à dominante em outro grupo de equipamentos. |
-| Profundidade | Sustenta os vales de intensidade entre os acentos. |
-| Destaque | Marca uma expansão ou acento musical. |
-| Branco | Define uma referência própria de branco, sem obrigar o uso permanente. |
-| Transição | Oferece uma tonalidade intermediária para ligar as duas cores principais. |
+A ordem de cada receita é **dominante, secundária, profundidade, destaque, branco e transição**. São funções da composição. A dominante define a base. A secundária cria outra região de cor. A profundidade define os vales. O destaque prepara o acento. O branco dá luminosidade própria. A transição liga as cores. O motor mistura essas referências conforme posição e fase.
 
-A ordem das colunas é fixa. Os componentes são referências de cor e não uma sequência de seis passos. A coreografia continuará definindo o brilho, o ritmo e a distribuição espacial.
+- **PARs** — `par` contém seis vetores RGBW. O CH5 tem sua própria curva de destaque. A mistura permite ver a cor por baixo do branco e ondas independentes ao longo da linha.
+- **Painéis** — `painel` contém seis vetores próprios. A fase cromática tem deslocamento de 0,42 ciclo. No tratamento de branco do motor, o RGB chega ao máximo antes da subida de W. A volta reduz W antes da recoloração. O slider de branco manual em Outras Luzes é uma exceção intencional, limitado ao canal W.
+- **COBs** — a receita `cobFrio` orienta a mistura espacial e temporal. Para uma fração fria em valor DMX `f`, CH4 e CH5 recebem `f`, CH2 e CH3 recebem `200 − f`. O brilho depende de CH1. A cena de Culto tem sua própria temperatura.
+- **MOVEs** — `roda` usa somente posições conhecidas de CH8. Branco 0, vermelho 20, azul 55 e âmbar 110. O código mapeia o papel da cor original para a receita. Para trocar o filtro, reduz o feixe, seleciona discretamente a roda e recupera o nível. O passo de rampa usa 360 ms e a retenção, 320 ms. As receitas não comandam direção ou reset.
 
-## Canais por família
+## Edição por agentes
 
-- **16 PARs em uma linha** usam CH2–5 em RGBW. Na prévia, cada cor de tela é uma aproximação da soma de RGB com branco, limitada a 255 e corrigida com expoente 0,66. Essa conversão serve apenas para a tela.
-- **Quatro painéis de estrobo** usam receitas próprias de CH2–5. Quando CH5 é positivo, os três canais RGB ficam em 255. A interpolação completa o RGB antes de subir o branco e reduz o branco antes de recolorir. Nenhuma receita aciona pisca.
-- **Quatro COBs** usam CH2 e CH3 para quente e CH4 e CH5 para frio. Cada valor de `cobFrio` corresponde aos dois canais frios. Os dois quentes recebem 200 menos esse valor, seguindo a escala de mistura do motor. O total digital constante não garante a mesma luminosidade física. A temperatura de cada cena de Culto continua independente.
-- **Quatro MOVEs** usam somente posições confirmadas da roda CH8. Branco 0, vermelho 20, azul 55 e âmbar 110. O branco original permanece branco. Azul, âmbar e vermelho da coreografia são associados a secundária, destaque e dominante. A roda muda com o feixe fechado, com rampas de 360 ms e espera programada de 320 ms antes da reabertura. Confirmar esse tempo com os aparelhos. As receitas não incluem movimento, prisma ou reset.
+O [compositor](compor.js) transforma o quadro já calculado pela coreografia. O relógio de paleta guarda a mistura visível como origem quando há nova escolha. A duração compartilhada é 1,4 s. Os códigos 0–8 são usados na mesa e no navegador. Conserve a ordem de `biblioteca.json`, incluindo os seis componentes por família.
 
-## Avaliação na igreja
-
-1. Compare cada paleta com Original na mesma ressonância e com o mesmo brilho e andamento. Comece com intensidade baixa e sem público.
-2. Observe as duas pontas e o centro da linha de PARs. Verifique se a dominante permanece reconhecível e se os painéis deixam as cores dos PARs visíveis.
-3. Confira a legibilidade da frente com os COBs e se o branco dos painéis não domina os acentos. Observe as trocas da roda dos MOVEs separadamente.
-4. Anote paleta, componente, aparelho e ajuste necessário. Priorize corrigir a receita do equipamento que destoou.
-
-## Manutenção
-
-Edite apenas `biblioteca.json` para ajustar cores. Nesta pasta, execute `python3 gerar.py` para validar os valores e gerar novamente o HTML e o CSV. Para atualizar a imagem com Chromium e Playwright instalados, execute `python3 conferir.py`. Essas ferramentas não são necessárias na mesa.
-
-
-## Integração no QLC+
-
-O gerador também atualiza as cinco amostras por paleta em `controle-web/operadores.js`. Reinstale o painel web após mudar as receitas. Rode também `python3 ressonancia/atualizar-motor.py` e `python3 gerar-pacote-operacao.py` a partir de QLC Data. O motor 960 recebe uma única seleção compartilhada pelo atributo 2 da função interna 982. As funções 983 a 991 acionam as opções. A função 992 não tem aparelhos e informa a seleção ao monitor 2719.
-
-A camada cromática usa o contraste da composição nativa para escolher profundidade, dominante, transição e secundária. A intensidade e o branco da coreografia controlam os acentos e a mistura. COBs usam as proporções quente e fria das receitas sem substituir os dimmers. As trocas partem das últimas cores compostas e a passagem entre estados continua sob controle do motor. O relógio do Tap, a trajetória e a barra geral não recebem comandos da paleta. O tempo de troca independe da velocidade musical, inclusive em Estático.
+Com uma alteração autorizada e em cópia de trabalho, `python ressonancia/paletas/gerar.py` a partir de `QLC Data` valida e atualiza catálogo, receitas CSV e amostras em `controle-web/operadores.js`. `conferir.py` usa Playwright e Chromium em 375, 768 e 1240 px e escreve `paletas.png`. Reincorpore as receitas no motor, na simulação e no pacote pelo [fluxo de geração](../../../CONTRIBUTING.md). Confira `node verificacao/validar-paletas.cjs`. Reinstale o painel web ao distribuir uma mudança de amostras.

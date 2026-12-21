@@ -1,23 +1,51 @@
-# Desenvolvimento e manutenção
+# Como manter a iluminação IEVVA
 
-A branch `main` é a referência vigente. Comece pela leitura de [AGENTS.md](AGENTS.md), [CONTEXTO.md](CONTEXTO.md) e do [manual atual](QLC%20Data/README.md).
+A referência de integração é `main`. Leia [CONTEXTO.md](CONTEXTO.md), [AGENTS.md](AGENTS.md), [wiki](QLC%20Data/README.md) e [mapa dos comandos](QLC%20Data/wiki/revisao-comandos.md) antes de alterar um comportamento. As orientações valem para pessoas e agentes de IA.
 
-## Fluxo de trabalho
+## 1. Entenda a origem
 
-1. Atualize as referências remotas antes de criar sua branch. Compare a versão do projeto, os perfis e a interface web: IDs de uma revisão antiga não devem comandar a revisão atual.
-2. Trabalhe em uma branch por alteração. Preserve configurações USB, patch, equipamentos e calibrações, salvo solicitação explícita.
-3. Execute a [auditoria vigente](QLC%20Data/verificacao/README.md). Testes que enviam comandos só podem apontar para uma cópia isolada sem saída física, com os perfis corretos.
-4. Atualize a documentação e registre no CONTEXTO o que foi alterado, as verificações executadas e as pendências. Identifique testes históricos pela data e pela versão.
-5. Revise o diff e integre à `main`. Atualize pacote e cópia de ensaio somente quando os arquivos que eles contêm forem alterados.
+Na raiz, identifique a revisão, estado local e diferenças já existentes.
 
-## Destino dos arquivos
+```sh
+git status -sb
+git log -1 --oneline
+git diff --stat
+git diff --cached --stat
+```
 
-- Operação, perfis e pacote: `QLC Data/`; mantenha os perfis adjacentes ao QXW.
-- Interface vigente: `QLC Data/controle-web/`.
-- Verificações atuais: `QLC Data/verificacao/`.
-- Documentação/evidências: `QLC Data/wiki/`, com experimentos datados em `evidencias/` e textos substituídos em `historico/`.
-- Integrações: `integracoes/<nome>/`.
-- Protótipos: `prototipos/<nome>/`, com README indicando a base e os limites.
-- Relatórios temporários, logs, dependências e capturas exploratórias: fora do repositório. Evidências selecionadas entram com origem e contexto.
+Verifique a origem e a relação com o remoto quando a tarefa envolver integração. Preserve o QXW salvo pelo responsável. Para conflitos, compare objetos XML por ID e os oito valores de cada posição. Não resolva um conflito de arquivo inteiro escolhendo um lado sem verificar os ajustes da equipe. Mantenha segredos, logs temporários e configurações de rede fora do Git.
 
-Não reorganize QXFs, scripts e referências por simples renomeação: antes, verifique imports, links, empacotamento e dependências do computador de operação.
+## 2. Delimite o alcance
+
+| Solicitação | Editar e conferir |
+|---|---|
+| Texto ou imagem de treinamento | Fontes em `wiki/`, [gerador do manual](QLC%20Data/wiki/impressao/README.md) e índices. O pacote da mesa só muda se o conteúdo de operação mudar. |
+| Cor de paleta | `ressonancia/paletas/biblioteca.json`, amostras da web, receita no motor, prévia e catálogo |
+| Nova composição | `estados.js` ou `colecao.js`, listas paralelas, parâmetros, indicadores, botões, web e simulador |
+| Ação de botão | Widget e função reais, emissor, roteador, consumidores, feedback e atalhos. Comparar nativo e web. |
+| Posição | [Memórias](QLC%20Data/wiki/focos-moves.md), pares finos e dependências nas cenas e trajetórias |
+| Ajuste do roteador | `marcacao/roteador.js`, `operacao/selecoes-roteador.js`, transformação do script, integração com espelho, calibração e função 643 |
+| Layout web | Arquivos de `controle-web/`, referências de cache e [instalação](QLC%20Data/controle-web/CONFIGURACAO.md) |
+| Perfil ou instalação | QXF de origem e adjacente, endereço, limites, universo, saída, pacote e documentação técnica. Exige alteração solicitada do hardware ou mapa. |
+
+## 3. Geração e validação
+
+Entre em `QLC Data`. Os exemplos abaixo usam Python 3 com lxml. Os testes dos scripts usam Node.js 22 ou posterior e alguns invocam `python3`. O navegador automatizado usa Playwright e Chromium. A impressão usa Pandoc e WeasyPrint.
+
+```sh
+python verificacao/verificar-checkpoint-atual.py
+python ressonancia/atualizar-motor.py --verificar
+python controle-web/incorporar-texturas.py --verificar
+python gerar-projeto.py
+```
+
+O último comando constrói em diretório temporário e compara. A geração verifica a referência, reconstrói o roteador quando necessário, atualiza paletas, texturas, motor, simulador e ZIP, confere o motor e audita o resultado. Se houver um XSD da versão correta, forneça `--xsd CAMINHO`. A opção `--aplicar` escreve os artefatos modificados. Use-a somente para mudanças de projeto solicitadas e após revisar os resultados. Ela também verifica se os arquivos mudaram durante a geração.
+
+**Comportamento da revisão de referência** — a guarda histórica compara o Loopback com 248 canais. O arquivo ativo utiliza 268. A verificação do checkpoint, a auditoria que a invoca e o gerador completo interrompem nesse ponto. Preserve os canais e registre a causa específica. Não distribua um novo pacote com base apenas em testes parciais. A documentação pode ser gerada de forma independente. Veja a [matriz de verificação](QLC%20Data/verificacao/README.md).
+
+## 4. Revisão e entrega
+
+- Registre o problema reproduzido, a mudança, o resultado esperado, as versões dos arquivos e os comandos executados. Diferencie inspeção, simulação, QLC+ isolado e observação do operador.
+- Se uma cena mudar, atualize a referência de operação, o capítulo do aluno e a folha rápida. Se uma regra técnica mudar, registre a decisão em CONTEXTO e a orientação de manutenção em AGENTS. Mantenha material datado em sua versão original.
+- Execute `git diff --check`, revise arquivos novos e binários e confirme que o diff respeita o escopo. Ao receber pedido de commit e push, inclua apenas o que pertence à entrega, confirme a ponta remota e informe revisão e estado final.
+- Relatórios e experimentos históricos ficam em `wiki/evidencias/` e `wiki/historico/`. Protótipos ficam separados. Uma restauração histórica deve usar o [procedimento de retorno](QLC%20Data/wiki/tecnico/04-validacao-manutencao.md).

@@ -1,15 +1,32 @@
-# Ritmos
+# Ritmos • controle o contraste
 
-[Guia dos operadores](../README.md)
+Um ritmo varia o brilho de luzes que já têm uma cor. Comece por uma cena contínua. Para preservar a frente de quem está cantando, prefira um movimento restrito aos PARs. Para um culto sensível a flashes, use a cena contínua e mudanças graduais de nível.
 
-**Não use ritmos no culto até a liberação do responsável.** Os padrões passaram no motor QLC+, mas ainda precisam de ensaio nos aparelhos.
+## Escolha onde o ritmo vai atuar
 
-Se um ritmo estiver ligado, pressione **PARAR EFEITOS**. Escolha novamente a cena desejada e confira a luz. Se não recuperar o resultado esperado, use BLACKOUT e peça ajuda.
+| Local | Alcance |
+|---|---|
+| Culto | PARs, COBs e painéis juntos |
+| PAR LED | Fileira de fundo |
+| Outras Luzes → COB | Quatro refletores de frente |
+| Outras Luzes → Estrobos | Quatro painéis |
 
-O ensaio e a liberação dos padrões ficam com o responsável técnico. A console atual não tem os antigos modos de sincronização automática dos moves.
+Os ritmos deste quadro deixam a direção dos MOVEs a cargo de Movimentos. Na web, expanda a área **Ritmos** para ver as opções. O menu recolhido continua permitindo que um ritmo já escolhido seja executado.
 
-[Ver tela CULTO](05-operacao-culto.md) · [Ver tela MOVIMENTO](09-ritmos-focos.md)
+## Reconheça os sete desenhos
 
-**CAUDA:** varia apenas intensidades, com pico de 100%, rastro 80% → 60% → 40% e piso de 20% do nível ajustado. Está disponível para PARs, COBs, estrobos, moves e todos os aparelhos. Cada passo dura 180 ms. Cores e direção são preservadas; níveis zerados, emissores apagados e BLACKOUT continuam apagando a luz.
+| Padrão | Efeito visual |
+|---|---|
+| Pulso suave | O brilho cresce e recua gradualmente. |
+| Cauda | Um pico percorre o conjunto e deixa um rastro. Os pontos permanecem com uma base de luz. |
+| Varredura | A região acesa percorre os aparelhos com separação mais marcada. |
+| Alternado | Partes do conjunto respondem umas às outras. |
+| Pisca lento | Alternância coletiva com intervalos mais longos. |
+| Pisca rápido | Alternância coletiva curta e mais incisiva. |
+| Duplo flash | Dois acentos próximos e uma pausa. |
 
-Os passos dos ritmos agora usam rampas nativas: 350 ms no pisca lento, 100 ms no rápido, 90 ms no pulso suave, 220 ms no alternado, 70 ms no duplo flash e 150 ms na varredura/cauda. Esses tempos somam-se à sustentação de cada passo; as cores e as bordas são preservadas.
+**Para voltar** — Parar efeitos e os botões Luz contínua chamam a mesma parada geral. Isso também pode encerrar uma ressonância ou coreografia que outro operador iniciou. Confira o conjunto antes de prosseguir. Borda OFF e Parar fumaça têm funções separadas.
+
+> **Conforto visual** — pulsações e contrastes podem afetar pessoas fotossensíveis. Evite sequências de flashes e incidência direta sobre o público. Ao perceber desconforto, retire o ritmo e escolha uma base estável. Não experimente combinações de pisca durante o culto.
+
+[Voltar ao guia](../README.md)

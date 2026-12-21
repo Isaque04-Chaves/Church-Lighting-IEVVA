@@ -1,18 +1,18 @@
-# MOVIMENTO AVANÇADO — configuração dos MOVEs
+# Movimento Avançado • acesso técnico
 
-[Guia dos operadores](../README.md)
+Use esta tela com o responsável pela programação. Para chamar uma posição que já existe, fique em Movimentos. Na web, o acesso técnico libera a aba **Avançado**.
 
-![Tela MOVIMENTO AVANÇADO da Virtual Console](imagens/console/movimento.png)
+![Topo do painel técnico na web com quatro pads e grupos](imagens/formacao/avancado.png)
 
-1. **ACENDER / APAGAR MOVES** ficam em **MOVIMENTOS**. Aqui, as barras de **BRILHO** ajustam a intensidade. A barra **BRILHO / 4 MOVEs**, à direita, permanece disponível em todas as áreas. As cenas de foco alteram somente a posição.
-2. **CONTROLE MANUAL** libera os pads com Pan invertido em torno de 170 e Tilt direto. Referências e faixas DMX: **Pan zero 170, extremos 210/130; Tilt zero 127, extremo 17**. [Detalhes dos limites](limites-graus.md).
-3. **CENTRALIZAR** mantém o zero físico, com indicação **50%/100%**, e pede **CH1=170 / CH3=127**, finos zero, respeitando os limites configurados e sem reset. Nos sincronismos, somente Pan é espelhado em torno de 170; Tilt permanece igual. Qualquer pad participante comanda.
-4. Em **AJUSTES DOS MOVEs → EFEITOS**, ajuste velocidade, estrobo, cores, gobos, prisma, foco, uniforme e automático. Reset não tem controle.
-5. Tilt usa todo o mapa: **0%=DMX17 / 50%=DMX72 / 100%=DMX127**. O Pan usa a mesma escala relativa no editor e no pad: **0%=DMX210 / 50%=DMX170 / 100%=DMX130**. Em **POSICOES**, selecione um foco e ajuste **PAN (%) / TILT (%)** de cada MOVE. Editar esses controles não movimenta os aparelhos. No navegador, os mesmos valores podem ser digitados em EDITAR POSIÇÕES; toque ATUALIZAR POSIÇÕES.
-6. Na aba **MOVIMENTOS**, chame **Ministro, Igreja, Músicos, Púlpito, Laterais Cruzadas, Laterais, Teto ou Frente do Altar** para testar. A chamada libera o sincronismo e aplica as quatro posições individuais. Depois de ajustar, use **Salvar no QLC+ (Ctrl+S)**. Fechar sem salvar perde as alterações.
+## Direção ao vivo
 
-As posições calibradas pelo operador estão gravadas no projeto e foram preservadas. A abertura usa Pan 170 / Tilt 127. Na abertura, os feixes ficam apagados e nenhuma cena é chamada automaticamente.
+1. Encerre a automação, reduza o brilho dos MOVEs e identifique o aparelho da esquerda para a direita, visto da plateia. Use **Controle manual / Liberar focos** para assumir os controles.
+2. Em **Independentes**, cada área com ponto colorido, chamada pad, controla um aparelho. **Pan** desloca na horizontal e **Tilt** na vertical. As porcentagens usam a faixa útil de cada eixo.
+3. Nos pares **1/4** e **2/3** o Pan se espelha e o Tilt segue igual. Em **A 1/2 × B 3/4**, cada dupla segue junta e os dois lados espelham o Pan entre si. A seleção de grupo centraliza antes da sincronização. Qualquer pad do grupo pode conduzir.
+4. Para separar, volte a **Independentes**. Centralizar aqui usa a referência física de **50% de Pan e 100% de Tilt**. Em Movimentos, o botão de mesmo nome chama uma posição gravada.
 
-**PAN (%) / TILT (%)** usam a mesma referência dos pads e dos campos de edição das cenas. Ao chamar um foco, os indicadores mostram os percentuais aplicados para cada MOVE, após os limites; os percentuais acompanham as coordenadas do pad. Não medem ângulos reais. As cenas e ritmos de culto continuam separados dos focos. [Ficha dos focos](focos-moves.md).
+## Registre uma memória
 
-[Chamar os oito focos, usar pisca e combinações em MOVIMENTOS](14-movimentos.md). Os ajustes ópticos com indicação MANUAL mostram o último ajuste feito naquela barra; movê-la assume o respectivo canal. Uma combinação pode aplicar outros valores sem deslocar essas barras.
+Anote os valores anteriores. Em **Posições** ou **Editar posições**, selecione a linha correta e ajuste Pan e Tilt de cada MOVE. Chame a posição em Movimentos para aplicá-la. Para persistir, use **Ctrl+S** no QLC+ da mesa em abertura normal. A edição também pode afetar cenas e trajetórias que consultam a memória.
+
+[Voltar ao guia](../README.md)

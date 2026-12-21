@@ -1,46 +1,19 @@
-# Antes de começar
+# Antes de abrir as portas
 
-[Guia dos operadores](../README.md)
+Você conduz a luz de um ambiente ocupado por pessoas. Acompanhe o que acontece no palco, mantenha a frente legível e prefira uma cena contínua quando estiver em dúvida.
 
-**IEVVA · QLC+ 5.2.2**
+![Culto no painel web, com Louvor selecionado](imagens/formacao/web-culto.png)
 
-## Abrir a mesa
+## Combine a operação
 
-1. Abra **infraestrutura-iluminacao-igreja-univ1.qxw**, dentro de **QLC Data**.
-2. Entre na **Virtual Console**, em **modo de operação**.
-3. Confira as cinco abas: **CULTO, PAR LED, OUTRAS LUZES e MOVIMENTO AVANÇADO**.
-4. Níveis iniciais: PARs/COBs/estrobos 100%; MOVEs apagados (pad Pan 50%/Tilt 40%); fumaça/ventilação zero. Confira os níveis antes de liberar BLACKOUT.
-5. Escolha a cena combinada para o início do culto e observe os aparelhos.
+1. Pergunte ao líder a ordem dos momentos, quem inicia a fala e qual sinal indica a próxima mudança. Combine quem comanda a mesa e quem observa da plateia.
+2. Identifique a luz de serviço do ambiente com o responsável. Mantenha corredores e saídas visíveis. Confirme restrições a flashes e fumaça.
+3. No PC, confira se o QLC+ já está aberto. Se estiver fechado, use o atalho da igreja ou abra **infraestrutura-iluminacao-igreja-univ1.qxw** uma única vez. Use a Virtual Console em operação. Deixe a configuração de saída com o técnico.
+4. Confira **Blackout**, geral e níveis dos grupos. Os MOVEs iniciam apagados. Antes de liberar um Blackout já ativo, descubra com o responsável qual cena voltará.
+5. Em **Culto**, selecione **Recepção**. Observe o fundo âmbar, a frente quente e os MOVEs apagados. Peça ao colega que confirme a leitura do palco de onde o público se senta.
 
-Use o atalho em tela inteira preparado pelo responsável para a tela Full HD da mesa.
+> **Durante a reunião** — faça uma mudança de cada vez. Observe o resultado antes de repetir. Trocar de aba apenas mostra outros controles. O programa anterior pode continuar tocando.
 
-Não salve uma sessão antiga sobre o arquivo vigente. Se a tela estiver diferente dos prints deste guia, peça ajuda antes de operar.
+Se o tablet estiver sem conexão, assuma pelo PC. Se a mesa estiver diferente do esperado, siga [Recuperação](04-validacao-manutencao.md) antes de alterar níveis ou cabos.
 
-## Onde encontrar cada controle
-
-| Quero… | Abra… |
-| --- | --- |
-| Escolher a cena do culto e ajustar todas as luzes | CULTO |
-| Mudar cor, brilho ou bordas dos 20 PARs | PAR LED |
-| Ajustar COBs ou estrobos | OUTRAS LUZES |
-| Mudar a direção dos moves | MOVIMENTO AVANÇADO |
-
-A **barra deslizante** controla o brilho. **Grupo** controla um conjunto de aparelhos. **GERAL** controla os dimmers de todas as luzes; os BEAMs também têm ajuste separado de estrobo. Mudar de aba não interrompe a iluminação.
-
-## Lembretes da operação
-
-- Use as cenas e os níveis combinados para o culto.
-- **Ritmos:** não use até a liberação do responsável. Se um ritmo estiver ligado, use PARAR EFEITOS.
-- **Movimento:** somente nos aparelhos instalados e liberados para uso.
-- **Focos:** configure as posições no local e salve no QLC+ antes de usar.
-- Se algo não responder, use a consulta rápida e chame o responsável. Não altere cabos, perfis ou endereços durante a operação.
-
-## Como usar este guia
-
-As próximas cinco páginas mostram prints reais da Virtual Console. Os valores exibidos são exemplos do arquivo, não uma recomendação de brilho para o culto. A aparência pode variar um pouco conforme o computador.
-
-Responsável pela mesa: ______________________________
-
-Contato: ___________________________________________
-
-**Modos atuais:** PAR 10CH, estrobo 10CH, BEAM 14CH e COB 8CH. Instale os perfis locais atualizados. Consulte [canais oficiais](canais-oficiais.md). O controle dos joysticks usa o plugin interno Loopback; a saída USB do Universo 1 foi preservada.
+[Voltar ao guia](../README.md)

@@ -1,24 +1,36 @@
-# Referência técnica das combinações dos MOVEs
+# MOVEs • cor, desenho e brilho
 
-[Operação da aba MOVIMENTOS](14-movimentos.md).
+Em **Movimentos**, a posição e a óptica são escolhas distintas. Acender e Apagar trabalham sobre o dimmer CH6 com transição de 0,7 s. A roda de cor usa CH8. Os comandos de óptica preservam a roda. Para limpar uma combinação, pressione **Padrão**. Para iluminar em branco, selecione Branco também.
 
-Valores DMX baseados apenas nas faixas do manual fornecido. Os nomes descrevem funções, sem inventar a cor ou o desenho de cada posição. As rodas usam posições fixas 0–127; prisma 8–127 é fixo e 128–255 gira; uniforme 8–127 homogeneíza e 128–255 aplica efeito colorido.
+## Cores disponíveis
 
-| Botão | CH8 cor | CH9 gobo | CH10 prisma | CH12 uniforme | CH13 auto/som |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| COR + GOBO | 16 | 16 | 0 | 0 | 0 |
-| COR + PRISMA | 40 | 0 | 64 | 0 | 0 |
-| GOBO + PRISMA | preserva | 32 | 96 | 0 | 0 |
-| PRISMA GIRANDO | preserva | 48 | 180 | 0 | 0 |
-| UNIFORME | preserva | 0 | 0 | 64 | 0 |
-| UNIFORME + PRISMA | preserva | 64 | 200 | 96 | 0 |
+| Botão | Externos 01 e 04 | Internos 02 e 03 |
+|---|---|---|
+| Branco | Branco 0 | Branco 0 |
+| Azul | Azul 55 | Azul 55 |
+| Âmbar | Âmbar 110 | Âmbar 110 |
+| Vermelho | Vermelho 20 | Vermelho 20 |
+| Azul + Branco | 55 | 0 |
+| Âmbar + Branco | 110 | 0 |
+| Azul + Âmbar | 55 | 110 |
+| Verm. + Azul | 20 | 55 |
 
-Pisca usa somente CH7: contínua 0, lento 25, médio 90, rápido 180. As combinações não alteram CH7. PADRÃO local zera CH7/CH8/CH9/CH10/CH12/CH13, sem mover ou apagar o feixe e sem alterar os outros aparelhos. Os demais canais ficam preservados.
+## Combinações
 
-O roteador 643 é o único escritor destes canais: ajustes manuais usam canais virtuais próprios; botões enviam comando e sequência separados. Isso evita um preset bloquear a barra manual ou uma barra antiga desfazer a combinação. Controle virtual em 146CH; canais de comando óptico 144/145 (zero-based), sem alteração de patch físico. Barras marcadas MANUAL guardam o último ajuste manual e não são monitores do preset.
+Os trios a seguir representam **CH9 gobo / CH10 prisma / CH12 uniforme**. Nas escolhas com gobo ou prisma o foco CH11 vai a 127. As receitas mantêm CH13 em 0.
 
-Focos são aplicados diretamente à saída mesmo com os pads avançados ocultos. Pulsos internos sincronizam os pads ao voltar ao Avançado, sem enviar a oscilação de sincronismo aos aparelhos. Verificações no motor e capturas nativas não substituem conferir as cores, desenhos e sentidos nos equipamentos reais.
+| Seleção | 01 e 04 | 02 e 03 | Desenho |
+|---|---|---|---|
+| Prisma + Gobo / Fora | 48 / 128 / 0 | 0 / 64 / 64 | Padrão girando nas extremidades |
+| Prisma + Gobo / Dentro | 0 / 64 / 64 | 48 / 128 / 0 | Padrão girando no centro |
+| Prisma fixo | 0 / 64 / 0 | 0 / 64 / 0 | Feixe dividido |
+| Gobo + Prisma | 48 / 128 / 0 | 48 / 128 / 0 | Desenho e rotação no início da faixa |
+| Uniforme | 0 / 0 / 64 | 0 / 0 / 64 | Facho homogeneizado |
+| Uniforme + Prisma | 64 / 200 / 96 | 64 / 200 / 96 | Desenho, rotação e difusão |
+| Padrão | 0 / 0 / 64 | 0 / 0 / 64 | Recupera Uniforme e coloca CH7 em 0 |
 
-ACENDER/APAGAR MOVES usam o mesmo protocolo, comandos 20/21. O roteador aplica CH6 diretamente e sincroniza as cinco barras de brilho quando MOVIMENTO AVANÇADO volta a ficar visível; a luz funciona mesmo com a aba avançada oculta.
+**Exemplo de retorno à fala** — encerre o movimento, escolha o destino da fala e use Padrão e Branco. Se for trocar o ambiente inteiro, selecione a cena em Culto. A cena recupera Uniforme e pode também chamar o foco programado.
 
-O perfil do BEAM acrescenta apenas os presets semânticos de CH7: ShutterOpen em 0 e 251–255; StrobeSlowToFast em 1–250. Nenhuma faixa DMX foi alterada. O renderizador chama FixtureUtils::shutterTimings e ShutterAnimator; capacidades sem preset não eram reconhecidas como pisca. A rotina real foi ensaiada nos limites e em 25/90/180, mas isso não equivale a um ensaio visual 3D completo ou físico.
+Os controles manuais avançados guardam o último ajuste de cada barra. Para investigar o resultado real do comando, use o Monitor DMX do U1. Os controles de pisca manual dos MOVEs estão fora da interface de operação.
+
+[Voltar ao guia](../README.md)

@@ -1,51 +1,31 @@
-# Operador, acesso técnico e modo kiosk
+# Perfis de acesso e modo kiosk
 
-**PIN inicial do desktop e da web:4826.** A finalidade é evitar alterações acidentais. Não foram criadas contas de usuário nem bloqueios dos comandos no servidor.
+O perfil de operação reduz a exposição a alterações acidentais. O PIN não substitui a proteção da rede. Mantenha o código com a equipe responsável e evite incluí-lo em manuais impressos, capturas ou mensagens de suporte.
 
-## No celular ou navegador
+## Tablet e celular
 
-O painel abre como **Operador**, com CULTO, PAR LED, OUTRAS LUZES e MOVIMENTOS.
+1. O navegador entra como **Operador** em Culto, PAR LED, Outras Luzes, Ressonância e Movimentos.
+2. Com a conexão ativa, toque na **engrenagem**, informe o PIN técnico e toque em **Entrar**. A aba **Avançado** aparece nesta sessão.
+3. Ao finalizar, use o comando **Voltar ao modo Operador** do cabeçalho. A recarga ou perda da conexão também encerra o acesso técnico. Um aparelho liberado mantém os demais no perfil em que estavam.
+4. Ajustar uma memória altera os controles do projeto aberto. Para gravar no arquivo, use a abertura normal do QLC+ e Ctrl+S no PC. Bloquear novamente o perfil não desfaz alterações.
 
-1. Toque na **engrenagem** do cabeçalho.
-2. Digite4826 e toque **Entrar**.
-3. A aba **AVANÇADO** aparece. As áreas de efeitos e posições usam as memórias do projeto.
-4. Para encerrar o acesso, toque no **cadeado aberto** do cabeçalho, identificado como “Voltar ao modo Operador”. A aba avançada desaparece.
+A definição da web fica em `technicianPIN` em `controle-web/perfis-acesso.js`. Depois de uma troca autorizada, reinstale o painel e recarregue os navegadores. Como o código é entregue ao navegador, essa barreira é de conveniência operacional.
 
-Recarregar a página ou perder a conexão com a mesa encerra o acesso técnico. Cada navegador libera sua própria interface; não libera os outros celulares. Mudar de modo não apaga ou salva posições. Use Salvar no QLC+ para persistir configurações.
+## Desktop
 
-Atualize os arquivos web com `controle-web/instalar-controle.py`, incluindo o novo `perfis-acesso.js`. Depois, recarregue a página. O PIN web fica no início desse arquivo, em `technicianPIN`; sua troca exige reinstalar o arquivo nos dados web do QLC+ e recarregar os clientes. Trocar o PIN desktop não altera automaticamente o PIN web.
+Na abertura normal, entre na página **Movimento Avançado** com o PIN. Para que seja solicitado de novo, deixe desmarcada a opção **Lembrar nesta sessão**. Para alterar o PIN nativo, use as propriedades de segurança da página e **Set a PIN / Definir PIN**. O valor zero representa ausência de PIN. Salve a versão correta do projeto. O PIN da web é administrado separadamente.
 
-## No desktop
+## Atalho de operação no Windows
 
-MOVIMENTO AVANÇADO solicita o PIN ao clicar na aba. Deixe **Remember for this session / Lembrar nesta sessão** desmarcado para pedir novamente ao sair e retornar. As quatro abas operacionais continuam acessíveis. O PIN não muda as posições das cenas.
+O modo kiosk abre a Virtual Console em tela inteira e esconde ferramentas de edição. Use o atalho normal para manutenção. Alguns layouts e versões do modo kiosk podem restringir a navegação em páginas protegidas.
 
-Para trocar o PIN: abra o QLC+ normalmente, entre na página avançada com o PIN atual e acesse as propriedades da página, **Security / Segurança → Set a PIN / Definir PIN**. Use quatro dígitos diferentes de0000 (zero representa ausência de PIN no QLC+). Salve o projeto após a troca.
-
-## Abrir em modo kiosk no Windows
-
-O kiosk abre a Virtual Console em tela inteira e oculta os recursos de edição, equipamentos e entradas/saídas. Para acessar a página avançada e configurar o projeto, prefira a abertura normal com PIN.
-
-1. Feche a instância atual do QLC+.
-2. Faça uma cópia do atalho do QLC+ e renomeie-a para **Operação IEVVA**.
-3. Clique com o botão direito no novo atalho → **Propriedades**.
-4. No campo **Destino**, mantenha o caminho real do executável entre aspas, acrescente `--kiosk` e depois o caminho completo do QXW, também entre aspas.
-
-Exemplo de formato; substitua os caminhos pelos existentes no seu PC:
+1. Feche a instância atual em janela de manutenção. Duplique o atalho do QLC+ e nomeie a cópia **Operação IEVVA**.
+2. Em Propriedades → Destino, mantenha o executável real entre aspas. Adicione `--kiosk` e o caminho completo do QXW. Adapte o exemplo aos diretórios da instalação.
 
 ```text
-"C:\QLC+\qlcplus.exe" --kiosk "C:\SuaPasta\Church-Lighting-IEVVA\QLC Data\infraestrutura-iluminacao-igreja-univ1.qxw"
+"C:\QLC+\qlcplus.exe" --kiosk "C:\Iluminacao\QLC Data\infraestrutura-iluminacao-igreja-univ1.qxw"
 ```
 
-5. Clique **Aplicar → OK** e abra esse atalho. Confira que as cenas e o BLACKOUT estão acessíveis e que as ferramentas de edição não aparecem.
+3. Aplique, abra e confira Culto, o comando Parar efeitos e Blackout. Para voltar à edição, use Alt+F4 em momento apropriado e abra pelo atalho normal. Mantenha os dois atalhos apontando para o mesmo QXW e apenas uma instância em execução.
 
-Para sair, use **Alt+F4**. Para configurar e salvar posições, feche a sessão kiosk e abra o projeto pelo atalho normal, sem `--kiosk`; use Ctrl+S após editar. Não abra os dois atalhos simultaneamente. O arquivo é o mesmo: não crie uma cópia de operação com calibração separada.
-
-Na build Linux5.2.2 testada, o kiosk apresentou quatro cabeçalhos, embora o projeto e a API conservem cinco páginas; a abertura normal exibiu a quinta e solicitou o PIN. Não dependemos do kiosk para acessar configurações avançadas. Sob Xvfb sem gerenciador de janelas, a janela de teste foi ajustada a1920×1080 para a captura.
-
-Os caminhos do exemplo não foram detectados no seu Windows. O teste nesta revisão foi feito no QLC+5.2.2 para Linux, em cópia sem saída física.
-
-## Prints
-
-[PIN no desktop](evidencias/2026-11-08-perfis/desktop-pin.png) · [Modo kiosk](evidencias/2026-11-08-perfis/desktop-kiosk.png)
-
-[Web: Operador no celular](evidencias/2026-11-08-perfis/web-operador-mobile.png) · [Web: entrada por PIN](evidencias/2026-11-08-perfis/web-pin-mobile.png) · [Web: acesso técnico](evidencias/2026-11-08-perfis/web-tecnico-mobile.png)
+[Configuração da web](../controle-web/CONFIGURACAO.md) · [Operação no celular](13-interface-mobile-web.md)

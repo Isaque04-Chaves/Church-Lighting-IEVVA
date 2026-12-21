@@ -1,7 +1,5 @@
-# Protótipos e experimentos
+# Protótipos e estudos de interface
 
-Esta pasta guarda trabalhos exploratórios separados da operação vigente.
+O [protótipo móvel de Culto](interface-web-mobile-24/README.md) preserva a exploração visual da revisão `0ea8ba4`, com 24 aparelhos. O transporte está desativado na demonstração. Os IDs e os testes dessa versão pertencem ao [registro histórico](interface-web-mobile-24/HISTORICO.md).
 
-- [Interface mobile CULTO de 24 aparelhos](interface-web-mobile-24/README.md): demonstração histórica baseada em `0ea8ba4`. A conexão foi retirada da página ao integrar à main, pois o projeto vigente usa outra estrutura.
-
-Para operar, consulte o [controle web vigente](../QLC%20Data/controle-web/README.md). Um protótipo não substitui a interface nem os testes atuais.
+Para treinamento use a [galeria atual](../QLC%20Data/wiki/imagens/formacao/README.md) e o [simulador das duas coleções](../QLC%20Data/ressonancia/simulacao/index.html). Para instalar o painel, siga o [guia do servidor web do QLC+](../QLC%20Data/controle-web/CONFIGURACAO.md).

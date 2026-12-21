@@ -1,14 +1,5 @@
-# Origem dos prints
+# Arquivo de capturas da Virtual Console
 
-Capturas reais da interface nativa do QLC+ 5.2.2 em Linux, com Qt 6.8.2 e janela de 1920 × 1080 pixels. As abas foram selecionadas na aplicação em modo de operação/kiosk. Captura direta da região da janela; sem redesenho, anotações ou alteração do conteúdo das imagens.
+As imagens desta pasta registram versões anteriores da console, incluindo a antiga página Movimento. Para estudar os botões em uso, consulte a [galeria de formação](../formacao/README.md) e a [consulta rápida](../../11-console-nativa.md).
 
-Projeto carregado: cópia de teste de infraestrutura-iluminacao-igreja-univ1.qxw com Input/Output removidos. Perfis carregados pelo mecanismo local do QLC+. Os valores de nível são os do arquivo na abertura. Nenhum aparelho físico foi acionado.
-
-- culto.png: CULTO.
-- par-led.png: PAR LED.
-- outras-luzes.png: OUTRAS LUZES.
-- movimento.png: MOVIMENTO.
-
-Atualizadas na revisão de 12/10/2026 (America/Sao_Paulo) para a área útil de 1888 × 1040 pixels em Full HD/kiosk.
-
-Estas capturas documentam a aparência das telas; não são novo ensaio funcional nem validação física. A aparência de fontes pode variar no Windows.
+Os [metadados das capturas](capturas.json) identificam o material registrado em QLC+ 5.2.2, Linux, Qt 6.8.2 e janela de 1920 × 1080. As imagens nativas foram feitas na área da aplicação em modo kiosk, com uma cópia de operação sem saída física. Os valores observados pertencem à sessão de captura. Preserve imagens e metadados juntos ao comparar revisões.

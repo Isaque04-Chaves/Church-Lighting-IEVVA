@@ -1,34 +1,20 @@
-# Referências físicas e limites dos MOVEs
+# Pan e Tilt • referência relativa
 
-Valores DMX medidos nos aparelhos e confirmados pelo operador em 17/10/2026, válidos para os quatro MOVEs:
+A interface usa porcentagens da faixa útil. Os números são referências DMX do equipamento. Converter para graus exigiria a curva angular específica do modelo. O operador não precisa digitar limites.
 
-| Eixo | Zero físico | Extremos físicos | Faixa numérica permitida |
-| --- | --- | --- | --- |
-| Pan (CH1) | 170 | mínimo 210 / máximo 130 | 130–210 |
-| Tilt (CH3) | 127 | máximo 17 | 17–127 |
+| Eixo | 0% | 50% | 100% | Limite em 16 bits |
+|---|---|---|---|---|
+| Pan, CH1 + CH2 | 210 | 170 | 130 | 33280 a 53760 |
+| Tilt, CH3 + CH4 | 17 | 72 | 127 | 4352 a 32512 |
 
-Abertura e CENTRALIZAR usam Pan 170 / Tilt 127, com os canais finos em zero. O controle manual inverte somente Pan, uma vez no roteador, em torno de 170 (340−entrada). Tilt permanece direto. As flags InvertedAppearance=0 e Reverse=False são mantidas para evitar dupla inversão. O espelhamento solicitado dos grupos é somente no Pan e usa 170 como centro (Pan espelhado = 340 − Pan); Tilt continua igual.
+Para um percentual `p`, a referência contínua antes da quantização é `210 − 0,8 × p` em Pan e `17 + 1,1 × p` em Tilt. Os bytes finos representam as frações. A posição composta é `256 × principal + fino`. Compare a posição completa ao cruzar de um valor principal para o próximo. Fino 255 seguido de 0 pode representar um único passo.
 
-**Tilt relativo:** 0% = DMX17, 50% = DMX72 e 100% = DMX127. Todo o mapa é utilizável, sem metade presa no limite. O zero físico medido (127) continua válido e aparece em 100%; o centro do mapa (50%) é o meio da faixa, DMX72. Abertura e CENTRALIZAR mantêm o zero físico Tilt127 (100% no mapa).
+Abertura e centro fixo usam **170 / 0 / 127 / 0** em CH1–4. O centro de Pan aparece no meio do pad. O zero físico de Tilt aparece em 100%. Centro visual do intervalo de Tilt é 72. Em Movimentos, Centralizar os Quatro usa a [memória 874](focos-moves.md). O centro fixo pertence ao avançado, função 382.
 
-**Pan relativo:** 0% = DMX210, 50% = DMX170 e 100% = DMX130, no pad, na indicação e no editor das cenas. O Pan continua no sentido invertido solicitado. CENTRALIZAR coloca Pan no meio e Tilt no zero físico (50%/100%) e aplica DMX170/127.
+## Inversão e simetria
 
-As 32 memórias de Pan foram convertidas à escala relativa. Os destinos DMX originais aplicados foram guardados no próprio roteador para preservar a precisão dos focos já calibrados, inclusive a fração entre dois valores inteiros do editor. Enquanto o campo mantiver o valor migrado, usa esse alvo exato; ao alterar o campo, usa a nova escala. Pan50% sempre significa DMX170. As 32 memórias de Tilt também foram convertidas e seus destinos físicos exatos preservados no roteador. Os valores do editor são inteiros e os indicadores arredondam à mesma porcentagem.
+Pan já decresce de 210 para 130. Aplique a inversão uma vez no roteador. Para obter o outro lado de um grupo espelhado use `340 − Pan` sobre a posição contínua, preservando a resolução fina e limitando ao intervalo. Tilt acompanha o valor do par. O espelho de Pan e a inversão do eixo manual são operações diferentes.
 
-Os quatro dimmers iniciam zerados, inclusive ao reabrir um projeto salvo com as luzes ligadas. ACENDER MOVES permanece disponível para ligar depois da abertura.
+**Exemplo** — 25% de Pan e 50% de Tilt correspondem a 190 e 72. No aparelho espelhado, o resultado é 150 e 72. Evite acrescentar nova inversão no navegador ou no widget. Na manutenção, confira pad, campo de edição e saída DMX separadamente.
 
-O motor mantém a normalização interna anterior para guardar os limites; ela foi recalibrada para esses pontos DMX. Não há novos ângulos físicos medidos nesta atualização.
-
-## Interface web
-
-A edição dos limites foi removida da interface web por solicitação do operador. Pan/Tilt mínimo e máximo e APLICAR LIMITES não são mais exibidos. Os limites já gravados no projeto continuam ativos no motor e valem para os pads, sincronismos e cenas.
-
-Os campos de posição em porcentagem e o editor dos oito focos permanecem disponíveis. Remover o formulário de limites não altera as posições calibradas nem redefine os valores salvos.
-
-**CENTRALIZAR** pede o zero físico (Pan170 / Tilt127); se uma faixa personalizada excluir zero, respeita a borda permitida. Nos grupos, o Pan é espelhado em torno da referência física e cada destino respeita seus próprios limites; Tilt não é espelhado. Faixas diferentes podem restringir um seguidor antes dos demais.
-
-As oito cenas continuam editáveis em porcentagem. Os limites prevalecem sobre posições fora da faixa, sem alterar a memória da cena. Os destinos físicos das 64 posições foram preservados; uma posição fora dos novos limites é restringida na saída, sem sobrescrever a memória.
-
-Atualize o **pacote completo** e os quatro arquivos web: o perfil virtual interno agora tem 146 canais para guardar os limites. Endereços e perfis dos aparelhos físicos não mudam. Preserve as calibrações salvas em um QXW local antes de substituí-lo; o repositório não contém alterações feitas somente no PC da mesa.
-
-A inversão afeta somente o controle manual. As cenas mantêm seus destinos físicos calibrados, com as memórias de Pan convertidas à escala relativa. Ao chamar um foco, o pad recebe a coordenada manual inversa do destino aplicado para permitir retomar o controle sem salto.
+[Voltar ao guia](../README.md)

@@ -1,22 +1,21 @@
-# PAR LED — todos juntos
+# PAR LED • pinte o fundo
 
-[Guia dos operadores](../README.md)
+A barra à direita no desktop controla o brilho da fileira inteira. Os botões de cor preenchem os 16 aparelhos. Para recuperar o desenho das pontas ao centro, chame novamente o momento de Culto.
 
-![Tela PAR LED da Virtual Console](imagens/console/par-led.png)
+![Cor, intensidade, bordas e ritmos no QLC+](imagens/formacao/par.png)
 
-## Operar esta tela
+## Escolha uma cor contínua
 
-1. Escolha a cor no quadro **TODOS OS PAR**: os 16 aparelhos mudam juntos.
-2. Ajuste a barra **TODOS OS PAR** para definir a mesma intensidade nos 16 aparelhos.
-3. **APAGAR** apaga o grupo inteiro. Para suspender toda a iluminação, use BLACKOUT.
-4. Escolher outra cena em CULTO reaplica as cores previstas; a barra mantém o brilho escolhido.
+1. Para sair de uma composição em andamento, use **Parar efeitos**. Confirme o ambiente recuperado.
+2. Selecione **Branco, Âmbar, Azul, Roxo, Vermelho, Verde** ou **Rosa**. Para retirar só o fundo, escolha **Apagar** nesta aba.
+3. Corrija o brilho do grupo. Verifique a leitura da projeção e do rosto. Um fundo muito brilhante reduz a separação entre a pessoa e a parede.
 
-**Borda:** BORDA OFF desliga; BORDA 1–5 selecionam as funções documentadas do perfil. Ajuste VELOCIDADE BORDA. Esses controles valem para os 16 PARs e permanecem ao trocar cores/cenas. APAGAR desliga também a borda.
+## Use a borda sem perder o controle
 
-Não há controles individuais de PAR nesta console. Uma cena de culto pode usar cores diferentes entre os PARs; ao escolher uma cor nesta tela, todos recebem a mesma cor.
+**Borda 1 a 5** selecionam desenhos próprios dos PARs. A barra de velocidade altera a rapidez do desenho escolhido. Para mudar, selecione diretamente outro número. Para retirar o desenho, pressione **Borda OFF**. Com velocidade zero pode permanecer uma borda parada.
 
-**CAUDA:** percorre o grupo variando apenas intensidades, com pico de 100% e rastro de 80%, 60% e 40%, mantendo os demais em 20% do brilho ajustado. Se a barra estiver em zero ou a cor apagada, o ritmo não acende a luz. **PARAR EFEITOS** recupera o nível contínuo. Ritmos exigem liberação no local.
+**Exemplo** — no refrão, use um tom frio com uma borda discreta. Na passagem para fala, desligue a borda e chame Pregação. Se deseja apenas reduzir a presença do fundo, mantenha a cena e baixe a barra do grupo.
 
-**Se os PARs estiverem apagados:** confira cor, TODOS OS PAR, GERAL e BLACKOUT.
+> **Borda e ritmo são independentes.** Se a borda sumiu, mas a luz ainda pulsa, use Parar efeitos. Se a cor parece apagada, confira o nível do grupo, o geral e o Blackout antes de tentar outra cor.
 
-ÂMBAR usa pouco branco (20/255) para um tom mais quente. Os tons quentes de RECEPCAO e PREGACAO acompanham essa redução. Cores mudam com fade de 1,6 segundos; PULSO SUAVE usa uma curva contínua de aproximadamente 3,37 segundos por ciclo.
+[Voltar ao guia](../README.md)

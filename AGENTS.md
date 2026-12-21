@@ -1,49 +1,47 @@
-# Instruções do projeto
+# Como trabalhar no projeto de iluminação IEVVA
 
-## Comunicação e precisão
+Responda em português do Brasil. Diferencie o que foi lido no projeto, o que o operador informou, o que foi observado em software e o que é inferência. Não invente marcas, modos, endereços, ângulos, percursos, senhas de rede ou medições. O sistema é usado durante cultos. Preserve o trabalho local da equipe.
 
-Responda em português. Priorize precisão, clareza e execução. Diferencie fatos documentados, inferências e hipóteses. Não invente faixas DMX nem posições físicas. Registre decisões relevantes e pendências em CONTEXTO.md. Tilt também é relativo (0%=DMX17, 50%=DMX72, 100%=DMX127); preserve os snapshots Tilt. A escala vigente de Pan é relativa (0%=DMX210, 50%=DMX170, 100%=DMX130); valide posições com QLC Data/verificacao/validar-pan-relativo.cjs e preserve os snapshots de precisão das cenas migradas.
+## Primeiros passos de um agente
 
-## Fontes e versão vigente
+1. Leia [CONTEXTO.md](CONTEXTO.md), [índice da operação](QLC%20Data/README.md) e [consulta da mesa](QLC%20Data/wiki/11-console-nativa.md). Identifique o perfil que o pedido afeta. A página técnica da web tem o nome curto Avançado.
+2. Confirme diretório, branch, HEAD, árvore e alterações preparadas com `git status -sb`, `git log -1 --oneline`, `git diff --stat` e `git diff --cached --stat`. Se o pedido envolver versão remota, confira a origem e atualize as referências. Use a versão que contém as mudanças do operador. Não descarte alterações, não use push forçado e não salve cópias de teste sobre a mesa.
+3. O projeto ativo é `QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw`, no **QLC+ 5.2.2**. Leia a parte relevante do XML real. Os IDs de função, widget, fixture e endereço DMX têm espaços distintos. `Slider 880` é uma memória, `Function 880` é Todos 100%, `Button 2290` chama essa função. Nunca substitua um número no texto inteiro.
+4. Use [arquitetura e roteamento](QLC%20Data/wiki/revisao-comandos.md), [mapas oficiais](QLC%20Data/wiki/canais-oficiais.md), [endereços](QLC%20Data/wiki/enderecos-dmx.md) e [origem dos dados](QLC%20Data/wiki/tecnico/07-fontes-infra-real.md). Evidências, backups, protótipos e capturas datadas documentam as revisões indicadas. Não execute migrações históricas, em especial `wiki/reconstruir-console.py`, para atualizar a mesa atual. Elas podem substituir cenas, focos e controles.
+5. Delimite o pedido. Mudança de documentação não exige regravar o QXW. Mudança do simulador não autoriza modificar o patch. Preserve configurações físicas, saídas, posições e perfis salvo pedido explícito. Se uma alteração aparece em mais de uma interface, confira os dois caminhos.
 
-Leia CONTEXTO.md, QLC Data/README.md e QLC Data/wiki/11-console-nativa.md antes de modificar a iluminação. O arquivo de operação é QLC Data/infraestrutura-iluminacao-igreja-univ1.qxw; a versão de referência é QLC+ 5.2.2.
+## Fontes, consumidores e artefatos
 
-As páginas vigentes são CULTO, PAR LED, OUTRAS LUZES, RESSONÂNCIA, MOVIMENTOS e MOVIMENTO AVANÇADO. Guias antigos e scripts de migração são históricos; não os execute sobre o projeto atual sem avaliar suas consequências.
+Caminhos na tabela relativos a `QLC Data/`. Consulte [desenvolvimento](CONTRIBUTING.md) para a ordem de geração.
 
-## Alterações e validação
+| Tarefa | Fonte ou entrada | Destino e verificação |
+|---|---|---|
+| Entender uma cena | `VirtualConsole/Frame` → botão → `Engine/Function` → scripts e cenas internas | Use o namespace do QXW. Decodifique cada `Command` com `urllib.parse.unquote` e una em ordem com quebra de linha. |
+| Ressonâncias, fades, Tap e telemetria | `ressonancia/integracao.py` lista as fontes, `config.js` guarda os tempos, `estados.js` e `colecao.js` definem as duas coleções | `ressonancia/atualizar-motor.py` gera 960. Use `--verificar` para comparar e `gerar-simulador.py` para atualizar o HTML. |
+| Paletas | `ressonancia/paletas/biblioteca.json`, `compor.js` e `modelo.html` | `ressonancia/paletas/gerar.py` atualiza catálogo, CSV e amostras web. Atualize motor e prévia. |
+| Texturas e grade | SVG locais, botões e indicadores da página 2600 | `controle-web/incorporar-texturas.py`, `ressonancia/botoes.py novas` ou `todas` somente para a troca pedida. Preserve códigos dos 20 estados e texturas. |
+| MOVEs | `marcacao/roteador.js`, `operacao/selecoes-roteador.js`, transformações de `marcacao/atualizar-roteador.py` e `ressonancia/integracao.json` | Função 643 e manifesto `calibracao/extensao-marcacao-ab.json`. O nome histórico não indica que a marcação A/B esteja ativa. |
+| Seleções e bordas | `operacao/selecoes.json`, `borda-par.js`, emissores no XML | Revise `operacao/atualizar-selecoes.py` antes de aplicá-lo e confira as integrações posteriores. Compare o feedback da web e as cenas no XML. |
+| Web | `controle-web/operadores.html`, JS, CSS, `posicoes-moves.js`, `perfis-acesso.js`, `diagnostico.html` | Se mudar recursos em cache, atualize a referência correspondente. Use instalador em cópia. Preserve os arquivos originais do QLC+. |
+| Operação instalada | QXW, oito QXF adjacentes, originais em `perfis-orcamento/`, SVG lidos pelo XML | `gerar-pacote-operacao.py` para mudanças no conteúdo do pacote. O painel web é instalado à parte. |
+| Treinamento | Guias Markdown em `wiki/` e capturas reais | `wiki/gerar-manual.py` gera HTML e PDF A4. Confira a paginação, os links e a leitura dos rótulos. |
 
-Preserve equipamentos, endereços, perfis e configuração USB salvo solicitação explícita para alterá-los. Trabalhe em cópias de teste sem saída física ao executar testes automáticos. As cenas de intensidade de Interno/Ritmos devem permanecer visíveis para o motor (sem Hidden=True): o QLC+ 5.2.2 salva valores de cenas ocultas como zero. Não confunda validação XML, simulação ou resultados históricos com uma nova validação no motor real ou nos aparelhos.
+## Invariantes de iluminação
 
-Regenerar a console com wiki/reconstruir-console.py substitui cenas e controles. Antes disso, incorpore ao gerador quaisquer calibrações e alterações manuais que devam ser mantidas.
+- Há 30 aparelhos em U1. A referência é **16 PARs em uma linha**, quatro BEAMs em dois pares, quatro COBs, quatro estrobos e duas máquinas de fumaça. U2 reserva, U3 Loopback interno, U4 pads, U5 espelho. XML inicia em zero. Preserve os oito QXF e o vínculo de saída local. A interface SL1000 usa Open TX a 30 Hz conforme o operador. Não confunda com o ciclo do script.
+- O autostart 643 inicia 960. A base das luzes usa o espelho no U5. Evite segundo escritor no U1. Preserve leituras estáveis, proteção contra zeros HTP, atualizações diferenciais, devolução manual e canais discretos. Cenas de intensidade `Interno/Ritmos` precisam continuar visíveis ao motor. `Hidden=True` pode zerar seus valores ao salvar no QLC+.
+- A web navega localmente. Não reintroduza `VC_PAGE` a cada toque nem sincronizadores que aguardam para sempre a confirmação de uma aba fechada. Todos 100% é um comando pontual. Ao mexer em intensidade, testar redução independente e em grupo após reabrir abas.
+- Dimmer BEAM CH6, luz contínua CH7=0, Uniforme CH12=64 na abertura, MOVEs apagados. Roda CH8 em 0/20/55/110 para branco/vermelho/azul/âmbar. Não interpolar rodas, gobos ou modos como RGB. Sem reset, lâmpada, fumaça ou disparos físicos em automação de testes. Preservar CH5 isolado no slider branco de estrobos.
+- Pan 0/50/100% → 210/170/130. Tilt 0/50/100% → 17/72/127. Preservar CH1–4 em 16 bits e os snapshots de precisão. Espelhar apenas Pan. Os 11 destinos são 88 valores nos sliders 800–879 e 880–887. Não preencher nem recentralizar ao reformatar. Centralizar em Movimentos usa memória, no avançado é fixo.
+- Para trajetórias de Ressonância, usar apenas Laterais Cruzadas, Laterais, Teto e Frente do Altar. Nunca usar Igreja, Músicos, Fundo da Igreja nem Corredor Central. O Aleatório manual continua com os 11 destinos. Não reativar controles históricos de calibração, marcação, pisca ou cenas sazonais sem solicitação.
+- Conservar as 20 composições, a grade de 10 novas e o retorno por Parar efeitos. Não converter o modo Sequência da prévia em temporizador na operação. Não confundir 0% de velocidade com saída apagada.
 
-Não acione fumaça, reset/lâmpada ou faixas não documentadas. Focos reservados permanecem desabilitados até calibração real. Consulte Info/ e wiki/07-fontes-infra-real.md para evidências e limitações dos perfis.
+## Proteção, geração e revisão
 
-Alguns scripts dependem de instalações, caminhos e serviços locais. Verifique essas dependências antes de executar em outro PC ou na nuvem. Relate exatamente quais verificações foram executadas e quais continuam pendentes.
+Antes e depois de editar projeto ou interface, execute da raiz `python "QLC Data/verificacao/verificar-checkpoint-atual.py"`. A guarda protege as referências de dez focos, perfis, posições, saídas, roteador e vínculos. A divergência conhecida é 268 canais no Loopback vigente contra 248 na guarda. Registre o resultado real. Não reduza canais, não pule validações nem altere a referência para obter aprovação. Compare também a versão anterior e a nova por IDs e componentes. Ver [roteiro](QLC%20Data/verificacao/README.md).
 
-## Calibração física dos MOVEs
+A confirmação dos dez focos está em `calibracao/2026-11-04-bcb3326/`. A base `2026-11-15-software-2a168a4` é referência de software. Valores novos do operador prevalecem no QXW ativo. Preserve backups, hashes, ZIPs de recuperação e manifestos históricos. Uma nova referência autorizada recebe pasta própria e registro de origem. O antigo verificador de 64 memórias não cobre o sistema atual.
 
-A referência vigente, confirmada fisicamente pelo operador para as dez cenas, está em `QLC Data/calibracao/2026-11-04-bcb3326/`. Antes e depois de editar a interface/projeto, execute `python "QLC Data/verificacao/verificar-checkpoint-atual.py"`. Essa guarda protege80 memórias, vínculos, limites, chamadas dos focos, roteador completo, fixtures, saídas e oito perfis; confere também o ZIP de recuperação e os hashes de cada arquivo. A auditoria principal executa essa guarda.
+Trabalhe em cópias isoladas para comandos de motor, navegador e testes de gravação. Use `wiki/preparar-teste-loopback.py --somente-interno` com entrada e destino diferentes. Confira o XML da cópia, processo, porta e ausência de saída externa antes de conectar clientes. Nunca use a sessão de um culto. Não publique endereços internos reais, PINs, senhas nem dados de rede em capturas ou relatórios.
 
-O checkpointe7c9add e `verificacao/verificar-calibracao-moves.py` são históricos: comparam64 memórias e um roteador anterior às extensões autorizadas. Sua divergência com a main atual já foi documentada; não restaurar o projeto antigo nem sobrescrever checkpoints para aprovar testes. Uma recalibração física autorizada exige outra pasta datada, mantendo a referência anterior e registrando origem/justificativa.
-
-O fade fixo de0,8s em ACENDER/APAGAR MOVEs está delimitado em `QLC Data/calibracao/extensao-fade-moves-800ms.json`. O verificador normaliza esse único comando de intensidade antes de conferir o roteador original; as memórias e transformações de posição permanecem protegidas.
-
-Referência recebida em24/10/2026: o checkpointe7c9add já divergia na main0cb6382 em memórias/saídas. Preserve a referência de software com `verificacao/verificar-preservacao-atual.py`; não a confunda com nova calibração física. A extensão óptica em `calibracao/extensao-optica-2026-10-24.json` normaliza somente os dois comandos ópticos alterados, mantendo o restante do roteador protegido.
-
-04/11/2026: a referência de software vigente é b3c3589; banco adicional39 exclusivamente interno faz a sincronização de intensidade. Verificador normaliza apenas esse banco e sua extensão de saída interna; os80 valores e transformações de posição continuam exatos; a extensão de sincronização de brilho normaliza somente os dois comandos autorizados em extensao-sync-brilho-2026-11-04.json. Slider503 fica em MOVIMENTOS.
-
-Checkpoint de software das dez cenas: `QLC Data/calibracao/2026-11-04-bcb3326/`. Execute `verificacao/verificar-checkpoint-atual.py` para proteger80 valores e roteador completo. Não chamar de checkpoint fisicamente validado sem confirmação do operador. Não sobrescrever referências anteriores.
-
-Confirmação do operador registrada em04/11/2026: as dez cenas do checkpoint2026-11-04-bcb3326 estão validadas fisicamente, incluindo cenas9 e10. Não alterar posições ao atualizar a interface; preservar a referência física anterior. O agente não fez ensaio físico.
-
-## Roteador dos MOVEs
-
-A função 643 usa `QLC Data/marcacao/roteador.js` para comandos de posição, brilho e feedback. Ao editar a fonte, use `marcacao/atualizar-roteador.py`, confira a guarda antes e depois, rode os testes de motor/web em cópia sem saída e regenere o pacote.
-
-## Revisão de15/11/2026
-
-Preservar as80 memórias recebidas na main2a168a4. Referência adicional exclusivamente de software em calibracao/2026-11-15-software-2a168a4, sem substituir checkpoints físicos. Corredor Central acrescenta oito memórias880–887 no banco interno43, copiadas inicialmente do centro editável. Aleatório inclui todas as onze posições por solicitação explícita; exceção à antiga reserva de focos, aguardando calibração de Corredor. Não excluí-lo automaticamente.
-
-Fade padrão fixo700ms, inclusive acender/apagar e transições de foco; preservar zeros discretos, passos próprios de ritmos. Uniforme64 por padrão e MOVEs apagados na abertura. Bancos internos44/45 tratam pedidos/feedback de seleções; Loopback248, sem mudança no patch físico/USB/oito perfis. Seleções: operacao/selecoes.json; atualizar emissores com operacao/atualizar-selecoes.py e roteador com marcacao/atualizar-roteador.py, ambos idempotentes. Validar simulação validar-movimentos-aleatorios.cjs, motor validar-pan-relativo.cjs, web validar-demandas-moves-web.py e auditoria/guarda. Não confundir software/Loopback com teste físico.
-
-16/11/2026: aleatório cerca de60% mais rápido (transição438ms, pausa625ms após chegada). Chamadas manuais continuam700ms; marcação A/B e calibrações preservadas.
+Execute os verificadores aplicáveis à mudança, em especial `validar-pan-relativo.cjs` para posição e `validar-ressonancia.cjs --intensidade` para dimmers. Não confunda simulação Node, motor QLC+, navegador e instalação física. Atualize os guias afetados e registre decisões em CONTEXTO.md. Revise o diff, informe resultados e limitações concretas. Faça commit e push quando solicitados, conferindo a referência remota e a árvore final.

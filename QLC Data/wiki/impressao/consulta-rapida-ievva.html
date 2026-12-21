@@ -1,240 +1,153 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
-<head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Consulta rápida — IEVVA</title>
-  <style>
-code{white-space: pre-wrap;}
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-
-ul.task-list[class]{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-font-size: inherit;
-width: 0.8em;
-margin: 0 0.8em 0.2em -1.6em;
-vertical-align: middle;
-}
-.display.math{display: block; text-align: center; margin: 0.5rem auto;}
-</style>
-  <style type="text/css">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Consulta rápida • IEVVA</title>
+<style>
 @page {
-size: A4; margin: 17mm 16mm 19mm;
-@bottom-left { content: "IEVVA · Iluminação · Revisão de 16/10/2026";
-font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }
-@bottom-right { content: counter(page) " / " counter(pages);
-font: 8pt Arial, "DejaVu Sans", sans-serif; color: #52616b; }
+ size:A4; margin:16mm 16mm 17mm;
+ @bottom-left {content:"IEVVA     /     ILUMINAÇÃO CÊNICA                                     QLC+   5.2.2";
+ font: bold 8pt "Liberation Sans",sans-serif; color:#43606a;}
+ @bottom-right {content:counter(page) "   /   " counter(pages);
+ font:bold 9pt "Liberation Sans",sans-serif;color:#076e6f}
 }
-* { box-sizing: border-box; }
-body { max-width: 178mm; margin: 24px auto; padding: 0 8px; color: #18212a;
-font: 10pt/1.3 Arial, "DejaVu Sans", sans-serif; }
-h1 { font-size: 21pt; line-height: 1.18; margin: 0 0 4mm; color: #142a39; }
-h2 { font-size: 13pt; line-height: 1.25; margin: 4mm 0 2.5mm; }
-h3 { font-size: 11pt; margin: 4mm 0 2mm; }
-h1, h2, h3 { break-after: avoid; }
-p { margin: 0 0 3mm; orphans: 3; widows: 3; }
-a { color: #18212a; text-decoration: underline; text-underline-offset: 2px; }
-img { display: block; width: 100%; height: auto; border: 0.2mm solid #9ba7ae; }
-figure { margin: 0 0 3mm; break-inside: avoid; }
-figcaption { font-size: 8.5pt; color: #52616b; margin-top: 1.5mm; }
-li { margin-bottom: 1.5mm; break-inside: avoid; }
-ul, ol { margin: 2mm 0 4mm; padding-left: 6mm; break-inside: avoid; }
-strong { font-weight: 700; }
-table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.5pt; }
-th, td { border: 0.25mm solid #9ba7ae; padding: 2mm 2.2mm; vertical-align: top;
-overflow-wrap: anywhere; text-align: left; }
-th { background: #eaf0f3; font-weight: 700; }
-tr { break-inside: avoid; }
-thead { display: table-header-group; }
-code { font: 9pt/1.4 "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
-.quick { font-size: 9.5pt; line-height: 1.28; }
-.quick h1 { font-size: 21pt; margin-bottom: 4mm; }
-.quick h2 { font-size: 11.5pt; margin: 4mm 0 2mm; }
-.quick table { font-size: 8.5pt; margin: 2mm 0 3mm; }
-.quick td, .quick th { padding: 0.9mm 1.8mm; }
-@media print {
-body { max-width: none; margin: 0; padding: 0; }
-.chapter { break-before: page; }
-a { text-decoration: none; }
+* {box-sizing:border-box}
+body {margin:0; color:#192f45; font:11pt/1.35 "Liberation Sans",Arial,sans-serif}
+section+section {break-before:page}
+header {display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:1.4px;
+ font-size:9pt;font-weight:bold;color:#086f71;border-top:1.2mm solid #096d73;padding:3mm 0 5mm}
+h1,h2 {line-height:1.1;margin:0 0 3mm;color:#112f49}
+h1 {font-size:23pt;letter-spacing:-.55pt}
+h2 {font-size:14pt;color:#08696f;margin:4mm 0 2mm}
+strong {color:#0b4357}
+p {margin:0 0 2.6mm}
+ol,ul {margin:2mm 0 3mm;padding-left:6mm}
+li {margin:1.7mm 0;padding-left:1.1mm}
+li::marker {color:#027077;font-weight:bold}
+img {width:100%;display:block;border-radius:1.5mm;margin:3mm 0}
+table {border-collapse:collapse;font-size:10pt;line-height:1.23;margin:3mm 0;width:100%}
+th,td {padding:1.7mm 2mm;vertical-align:top;text-align:left}
+th {background:#163951;color:white}
+tr:nth-child(even) {background:#eef4f6}
+td {border-bottom:0.25mm solid #cfdee0}
+td:first-child {font-weight:bold}
+blockquote {background:#e4f5ef;border-left:1mm solid #008478;margin:3mm 0;padding:2.6mm 3mm}
+blockquote p {margin:0}
+a {color:#006863}
+.cover h1 {font-size:34pt;margin:3mm 0 4mm}
+.cover p {font-size:13pt}
+.cover img {margin:7mm 0}
+nav a {display:flex;justify-content:space-between;padding:2.2mm 0;
+ color:#103653; border-bottom:1px solid #b5ccce;text-decoration:none}
+nav b {color:#036d6e}
+.illustrated {font-size:10.5pt;line-height:1.28}
+.illustrated img {max-height:94mm;object-fit:contain}
+.illustrated table,.quick table {font-size:9.6pt}
+.illustrated td,.illustrated th,.quick td,.quick th {padding:1.25mm 2mm}
+.quick {font-size:10.5pt;line-height:1.28}
+@media screen {
+ body {max-width:870px;margin:auto;padding:4vw 4vw 8vw;font-size:1rem}
+ .illustrated,.quick,.cover p {font-size:1rem;line-height:1.45}
+ .illustrated img {max-height:none}
+ section {margin:0 0 3rem}
+ a {overflow-wrap:anywhere}
+ header {letter-spacing:.5px;gap:8px}
 }
-</style>
-</head>
-<body class="quick">
-<h1 id="capitulo-11">Consulta rápida da mesa</h1>
-<p><strong>IEVVA · QLC+ 5.2.2</strong></p>
-<h2 id="antes-do-culto">Antes do culto</h2>
-<p>Abra o arquivo vigente → Virtual Console em modo de operação →
-confira as cinco abas → confira níveis e BLACKOUT → escolha a cena
-combinada.</p>
-<h2 id="quero-fazer">Quero fazer…</h2>
+@media screen and (max-width:570px) {
+ h1,.cover h1 {font-size:1.6rem}
+ h2 {font-size:1.18rem}
+ table,.illustrated table,.quick table {font-size:.82rem;overflow-wrap:anywhere}
+ td,th,.illustrated td,.illustrated th,.quick td,.quick th {padding:6px 4px}
+}
+</style></head><body><section id="p11" class="quick"><header><span>IEVVA &nbsp; / &nbsp; Formação</span><span>Na mesa</span></header><h1 id="consulta-rápida-da-mesa">Consulta rápida da mesa</h1>
+<p><strong>Comece em Culto.</strong> Confira o geral, a cena, o Blackout e quem está no comando. Mude uma coisa por vez e olhe o palco. Se tiver dúvida, escolha uma base contínua.</p>
+<h2 id="acompanhe-a-ordem-da-reunião">Acompanhe a ordem da reunião</h2>
 <table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
 <thead>
 <tr class="header">
-<th>Ação</th>
-<th>Controle</th>
+<th>Momento</th>
+<th>Luz</th>
+<th>Posição dos MOVEs</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Elevar todos os brilhos</td>
-<td>INTENSIDADE / TODOS 100% em CULTO</td>
+<td>Recepção</td>
+<td>Âmbar, frente quente</td>
+<td>Apagados</td>
 </tr>
 <tr class="even">
-<td>Brilho conjunto dos MOVEs</td>
-<td>BRILHO / 4 MOVEs em MOVIMENTOS</td>
+<td>Louvor</td>
+<td>Azul, violeta, magenta</td>
+<td>Ministro</td>
 </tr>
 <tr class="odd">
-<td>Transição entre cenas</td>
-<td>Fade padrão fixo de0,7s; sem seletor</td>
+<td>Pregação</td>
+<td>Fundo discreto, frente neutra</td>
+<td>Púlpito</td>
 </tr>
 <tr class="even">
-<td>Trocar a cena</td>
-<td>Botão do momento em CULTO. A cena também acende os MOVEs</td>
+<td>Oração</td>
+<td>Índigo e lavanda</td>
+<td>Frente do Altar</td>
 </tr>
 <tr class="odd">
-<td>Ajustar todas as luzes</td>
-<td>NIVEL, no quadro GERAL</td>
+<td>Avisos</td>
+<td>Azul-petróleo e ciano</td>
+<td>Púlpito</td>
 </tr>
 <tr class="even">
-<td>Mudar a cor dos 16 PARs</td>
-<td>Cor do grupo em PAR LED</td>
+<td>Encerramento</td>
+<td>Turquesa e jade</td>
+<td>Frente do Altar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="qual-botão-resolve">Qual botão resolve?</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Quero…</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Voltar à cena estática</td>
+<td><strong>Culto → Parar efeitos</strong>. Para outra base, escolha a cena diretamente.</td>
+</tr>
+<tr class="even">
+<td>Segurar os fachos</td>
+<td>Movimentos → <strong>Parar movimento</strong>. Para fechar a luz, <strong>Apagar MOVEs</strong>.</td>
 </tr>
 <tr class="odd">
-<td>Ajustar todos os PARs</td>
-<td>Barra TODOS OS PAR</td>
+<td>Retirar gobo e prisma</td>
+<td>Movimentos → <strong>Padrão</strong>. Para apontar, escolha uma posição.</td>
 </tr>
 <tr class="even">
-<td>Ajustar COBs ou estrobos</td>
-<td>Cor e barras da coluna em OUTRAS LUZES</td>
+<td>Diminuir só o fundo</td>
+<td>PAR LED → brilho do grupo. <strong>Borda OFF</strong> retira a borda.</td>
 </tr>
 <tr class="odd">
-<td>Configurar MOVEs</td>
-<td>Brilho, pads e ajustes em MOVIMENTO AVANÇADO</td>
+<td>Corrigir o rosto</td>
+<td>Outras Luzes → COB → temperatura e níveis.</td>
 </tr>
 <tr class="even">
-<td>Chamar focos e efeitos dos MOVEs</td>
-<td>Aba MOVIMENTOS: ACENDER/APAGAR, onze focos, Movimento Aleatório e
-combinações</td>
+<td>Tirar branco da cor</td>
+<td>Outras Luzes → Estrobos → baixe <strong>Branco</strong>.</td>
 </tr>
 <tr class="odd">
-<td>Ver posição Pan/Tilt</td>
-<td>Leituras abaixo dos pads; posição percentual após os limites em
-graus</td>
+<td>Interromper a emissão</td>
+<td>Outras Luzes → <strong>Parar fumaça</strong>. A ventoinha é independente.</td>
 </tr>
 <tr class="even">
-<td>Centralizar os quatro</td>
-<td>Cena editável CENTRALIZAR OS QUATRO em MOVIMENTOS; comando fixo dos
-joysticks no avançado</td>
+<td>Ajustar o conjunto</td>
+<td>Use <strong>Geral</strong>. <strong>Todos 100%</strong> libera Blackout e acende inclusive os MOVEs.</td>
 </tr>
 <tr class="odd">
-<td>Sincronizar MOVEs</td>
-<td>1/4, 2/3 ou A/B em MOVIMENTO AVANÇADO; INDEPENDENTES libera</td>
-</tr>
-<tr class="even">
-<td>Parar um ritmo</td>
-<td>PARAR EFEITOS; confira a luz contínua</td>
-</tr>
-<tr class="odd">
-<td>Emitir fumaça</td>
-<td>Barra EJECAO DE FUMACA, para as duas máquinas</td>
-</tr>
-<tr class="even">
-<td>Parar fumaça</td>
-<td>PARAR FUMACA; ventoinhas na barra conjunta</td>
-</tr>
-<tr class="odd">
-<td>Apagar no encerramento</td>
-<td>APAGAR CULTO apaga PARs, COBs, estrobos e MOVEs</td>
-</tr>
-<tr class="even">
 <td>Suspender a luz</td>
-<td>BLACKOUT; ela pode voltar ao liberar</td>
+<td><strong>Blackout</strong>. A luz pode voltar ao liberar. Motores e fumaça têm controles próprios.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="algo-não-respondeu">Algo não respondeu…</h2>
-<table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Problema</th>
-<th>Confira / faça</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Aba desapareceu</td>
-<td>Um clique direito pode destacá-la. Use Alt+Tab, localize a janela da
-página e feche somente essa janela para devolver a aba. Se não a
-encontrar, salve o projeto e reinicie o QLC+ abrindo o QXW vigente.</td>
-</tr>
-<tr class="even">
-<td>Tudo apagado</td>
-<td>Cena, GERAL, grupos e BLACKOUT</td>
-</tr>
-<tr class="odd">
-<td>Só uma luz apagada</td>
-<td>Cor, barra do aparelho e barra do grupo</td>
-</tr>
-<tr class="even">
-<td>Barra não arrasta</td>
-<td>Modo de operação da Virtual Console</td>
-</tr>
-<tr class="odd">
-<td>Cor muda ao usar ritmo</td>
-<td>PARAR EFEITOS, escolha novamente a cena e avise o responsável</td>
-</tr>
-<tr class="even">
-<td>Move não responde</td>
-<td>Confira modo 14CH, estrobo CH7 e CONTROLE MANUAL; peça ajuda</td>
-</tr>
-<tr class="odd">
-<td>Foco aponta errado</td>
-<td>Ajuste em POSICOES, teste em MOVIMENTOS e salve no QLC+</td>
-</tr>
-<tr class="even">
-<td>A tela responde, aparelhos não</td>
-<td>Chame o responsável pela interface e pelos equipamentos</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Lembretes:</strong> focos editáveis em POSICOES; chamar em
-MOVIMENTOS; Ctrl+S para salvar. Ritmos aguardam liberação. BLACKOUT não
-para motores. Centralizar não é reset. Não altere a configuração técnica
-durante o culto.</p>
-<p>Responsável: _____________________ · Contato:
-_____________________</p>
-<p><a href="../perfis-e-kiosk.md">Operador, acesso técnico com PIN e
-modo kiosk no Windows</a>. PIN inicial4826. A web abre com quatro abas
-operacionais; a configuração avançada fica atrás da engrenagem. No
-desktop, MOVIMENTO AVANÇADO solicita PIN.</p>
-<h2 id="atualização-15112026">Atualização —15/11/2026</h2>
-<p>CENTRALIZAR OS QUATRO fica no topo das duas páginas. MOVIMENTOS
-aplica a memória editável; o avançado mantém o centro físico fixo dos
-joysticks. CORREDOR CENTRAL ocupa o lugar anterior do botão e tem oito
-campos na página11 de POSICOES; salve com Ctrl+S. Começa como cópia da
-memória Centralizar, sem nova calibração física.</p>
-<p>MOVIMENTO ALEATORIO percorre as onze memórias, incluindo Corredor
-Central, sem repetir imediatamente. Cada transição do aleatório
-dura0,438s e a pausa de0,625s começa após a chegada. Clicar novamente
-interrompe; chamar foco, modo manual, sincronismo ou apagar também
-interrompe. Luz e cor são preservadas.</p>
-<p>Uniforme inicia acionado, com luz apagada. Padrão retorna a
-Uniforme/luz contínua. Os passos de ritmo mantêm seus próprios tempos.
-As capturas anteriores a esta revisão são históricas.</p>
-<p>16/11/2026: acelerado somente MOVIMENTO ALEATORIO em cerca de60%:
-transição0,438s e pausa0,625s após a chegada. Chamadas manuais
-permanecem em0,7s.</p>
-</body>
-</html>
+<h2 id="no-louvor">No louvor</h2>
+<p><strong>Energia alta a baixa</strong> — Rupture, Ignition, Echo, Kaleido, Pendulum, Gravity, Rain, Horizon, Ember e Sanctum. Comece em Original e Normal. Marque quatro batidas em <strong>Tap BPM</strong>. Outra velocidade sai do Tap. <strong>Estático</strong> congela o ciclo e mantém a luz.</p>
+<p><strong>Perdeu o tablet?</strong> Avise quem está no PC e passe o comando. <strong>Fim do culto</strong> — mantenha Encerramento durante a saída. Com luz de serviço e autorização, use Apagar Culto.</p>
+</section></body></html>

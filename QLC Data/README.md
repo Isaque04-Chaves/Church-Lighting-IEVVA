@@ -1,93 +1,40 @@
-# Guia dos operadores da mesa — IEVVA
+# Wiki de iluminação • IEVVA
 
-**QLC+ 5.2.2 · Arquivo: infraestrutura-iluminacao-igreja-univ1.qxw**
+**Para usar agora** — [consulta da mesa](wiki/11-console-nativa.md) · [imprimir uma folha](wiki/impressao/consulta-rapida-ievva.pdf) · [manual ilustrado](wiki/impressao/manual-voluntarios-ievva.pdf) · [material offline](wiki/impressao/README.md)
 
-**MAPAS OFICIAIS VIGENTES:** [PAR 10CH · ESTROBO 10CH · BEAM 14CH · COB 8CH](wiki/canais-oficiais.md). BEAMs: CH6 dimmer confirmado pelo operador; CH7=0/251–255 contínua, 1–250 estrobo.
+## Escolha o material
 
-COBs e estrobos: as cenas usam fontes em intensidade máxima, preservando cor/temperatura; barras manuais, ritmos e BLACKOUT continuam disponíveis.
+| Onde você está | Abra |
+|---|---|
+| Na mesa durante o culto | [Ações para recuperar a luz](wiki/04-validacao-manutencao.md) e [consulta rápida no navegador](wiki/impressao/consulta-rapida-ievva.html) |
+| Em aula com o líder | [Manual em HTML](wiki/impressao/manual-voluntarios-ievva.html), [galeria da mesa e do celular](wiki/imagens/formacao/README.md) e [plano de 45 minutos](wiki/08-console-avancada.md) |
+| Estudando o repertório | [Simulador das vinte composições](ressonancia/simulacao/index.html) e [catálogo de paletas](ressonancia/paletas/catalogo.html). Baixe os arquivos HTML e abra no navegador. |
+| Preparando o computador | [Pacote da mesa](pacote-operacao-ievva.zip), [manutenção e retorno](wiki/tecnico/04-validacao-manutencao.md) e [painel web](controle-web/CONFIGURACAO.md) |
 
-Escolha a cena (brilho em 0,7 s e cor conforme o momento) e ajuste o brilho, acompanhe o culto e apague no encerramento. Este guia mostra os controles com prints reais da Virtual Console.
+## Formação de voluntários
 
-[Endereços DMX dos 16 PARs ativos e dos demais aparelhos](wiki/enderecos-dmx.md).
+Siga esta ordem na primeira aula. Os números nos nomes dos arquivos mantêm os links antigos da wiki. Na mesa, siga os nomes dos controles.
 
-**Referências físicas dos MOVEs:** Pan zero DMX 170, extremos 210 e 130; Tilt zero 127, extremo 17. Pan relativo: 0%=210, 50%=170, 100%=130; Tilt relativo: 0%=17, 50%=72, 100%=127. Os MOVEs iniciam apagados. [Referências e limites](wiki/limites-graus.md).
+| Etapa | Leitura e objetivo |
+|---|---|
+| Abrir | [Preparação](wiki/01-preparacao.md) e [reconhecimento do palco](wiki/03-equipamentos-dmx.md). Identifique quem está no comando e como proteger a luz da fala. |
+| Conduzir | [Culto](wiki/05-operacao-culto.md), [PAR LED](wiki/02-operacao.md) e [Outras Luzes](wiki/12-outras-luzes.md). Separe cor, temperatura, intensidade, branco e borda. |
+| Acompanhar a música | [Ritmos](wiki/06-sincronizacao-efeitos.md), [Ressonância](wiki/15-ressonancias.md) e [paletas e andamento](wiki/16-paletas.md). Escolha uma base e volte a ela. |
+| Dirigir os fachos | [Movimentos](wiki/14-movimentos.md) e [Movimento Avançado](wiki/09-ritmos-focos.md). Chame um foco sem editar a memória. |
+| Operar em equipe | [Celular e tablet](wiki/13-interface-mobile-web.md), [roteiro de culto](wiki/10-operacao-revisada.md), [recuperação](wiki/04-validacao-manutencao.md) e [aula do líder](wiki/08-console-avancada.md). |
 
-**Ordem das abas:** CULTO → PAR LED → OUTRAS LUZES → RESSONÂNCIA → MOVIMENTOS → MOVIMENTO AVANÇADO.
+![Aba Ressonância da operação web](wiki/imagens/formacao/web-ressonancia.png)
 
-**Para acompanhar o louvor**, abra [Ressonância](ressonancia/README.md#tap-bpm) e toque quatro vezes em **TAP BPM**, uma vez por batida. O andamento permanece ao trocar de ressonância. Toque em **Normal 100%** ou em outra velocidade fixa para sair do Tap.
+## Referência para o técnico
 
-**MOVEs manuais e focos editáveis:** ACENDER/APAGAR ficam em MOVIMENTOS e usam fade fixo de0,7s; brilho, posição e ajustes manuais ficam em MOVIMENTO AVANÇADO. Onze focos de posição são editados em MOVIMENTO AVANÇADO e chamados na aba MOVIMENTOS; use Salvar no QLC+ para manter os valores. Em CULTO, Recepção apaga os MOVEs. As demais [cenas acesas](wiki/05-operacao-culto.md) usam 100% e chamam os focos salvos, exceto Luz Branca, que conserva a posição. APAGAR CULTO apaga também os MOVEs. GERAL e BLACKOUT são controles globais de intensidade.
+- [Infraestrutura e caminhos do sinal](wiki/tecnico/README.md) · [disposição física](wiki/07-fontes-infra-real.md) · [universos](wiki/tecnico/03-equipamentos-dmx.md) · [endereços](wiki/enderecos-dmx.md) · [canais](wiki/canais-oficiais.md)
+- [Fumaça](wiki/fumaca.md) · [onze focos](wiki/focos-moves.md) · [escalas dos eixos](wiki/limites-graus.md) · [óptica e cores](wiki/combinacoes-moves.md) · [vista 3D](wiki/simulacao-3d-moves.md)
+- [Instalar a web](controle-web/CONFIGURACAO.md) · [acesso e kiosk](wiki/perfis-e-kiosk.md) · [diagnóstico](wiki/estabilidade-qlc.md) · [manutenção](wiki/tecnico/04-validacao-manutencao.md) · [fontes das informações](wiki/tecnico/07-fontes-infra-real.md)
 
-Abra o [projeto de operação](infraestrutura-iluminacao-igreja-univ1.qxw) mantendo os oito perfis QXF na mesma pasta.
+## Engenharia e agentes de IA
 
-## Para imprimir
+1. [Contexto](../CONTEXTO.md), [instruções](../AGENTS.md) e [contribuição](../CONTRIBUTING.md).
+2. [Mapa de comandos](wiki/revisao-comandos.md), [seleções](operacao/README.md), [roteador](marcacao/README.md), [motor de cena](ressonancia/README.md), [biblioteca cromática](ressonancia/paletas/README.md) e [cliente web](controle-web/README.md).
+3. [Calibrações](calibracao/README.md), [análise dos eixos](ressonancia/ensaio-eixos.md), [verificações](verificacao/README.md) e [acervo histórico](wiki/evidencias/README.md).
 
-- [Guia ilustrado dos operadores — PDF A4](wiki/impressao/manual-voluntarios-ievva.pdf).
-- [Consulta rápida da mesa — uma folha A4](wiki/impressao/consulta-rapida-ievva.pdf).
-- [Guia ilustrado no navegador](wiki/impressao/manual-voluntarios-ievva.html).
-
-
-## Ler por tela
-
-1. [Antes de começar](wiki/01-preparacao.md).
-2. [CULTO: cenas e brilho geral](wiki/05-operacao-culto.md).
-3. [PAR LED: todos juntos](wiki/02-operacao.md).
-4. [OUTRAS LUZES: ajustar por grupo](wiki/12-outras-luzes.md).
-5. [RESSONÂNCIA · ensaio das dez novas coreografias](ressonancia/README.md).
-6. [MOVIMENTO AVANÇADO: direção e ajustes dos moves](wiki/09-ritmos-focos.md).
-7. [Consulta rápida](wiki/11-console-nativa.md).
-
-[Controle pelo celular — preparação e operação](controle-web/README.md).
-
-[Interface mobile web — galeria vertical/horizontal e guia inicial](wiki/13-interface-mobile-web.md).
-
-[Controles de fumaça](wiki/fumaca.md) em OUTRAS LUZES: duas barras conjuntas de ventoinhas e ejeção contínua, com PARAR FUMACA.
-
-[MOVIMENTOS: onze focos, aleatório, quatro coreografias e seis combinações](wiki/14-movimentos.md).
-
-Console nativa preparada para tela Full HD em modo kiosk/tela inteira.
-
-**Novo Corredor Central:** começa como cópia de Centralizar os Quatro e aguarda calibração física. O Movimento Aleatório inclui todas as onze posições, inclusive essa; pausa0,625s após cada chegada e não repete o mesmo destino em sequência. Uniforme inicia ativo, com os MOVEs apagados. As80 memórias anteriores e A/B foram preservadas da main2a168a4.
-
-**Ritmos:** não use até a liberação do responsável. **Focos:** dez destinos validados fisicamente pelo operador, incluindo Centralizar os Quatro e Fundo da Igreja. BEAMs em 14CH; Pan/Tilt CH1–4, dimmer CH6 e estrobo CH7.
-
-Os valores mostrados nos prints são exemplos, não níveis recomendados para o culto. Os prints foram capturados no QLC+ nativo, em uma cópia sem saída para os aparelhos.
-
-[Revisão dos comandos e pendências](wiki/revisao-comandos.md) · [Verificações técnicas atuais](verificacao/README.md)
-
-[Praticar com o responsável](wiki/08-console-avancada.md)
-
----
-
-[Referência do responsável técnico](wiki/tecnico/README.md) · [Histórico](wiki/historico/README.md)
-
-**MOVEs:** mantenha [o perfil oficial 14CH](IEVV---perfil-local-BEAM-230W---oficial-14CH.qxf) na mesma pasta do projeto. Feche e reabra o QLC+ após atualizar os arquivos. Essa identificação evita reutilizar o perfil antigo sem Pan/Tilt.
-
-[MOVEs: sincronização e edição dos oito focos](wiki/focos-moves.md). Atualize também [o perfil interno dos pads](IEVV---perfil-local-PAD-VIRTUAL-PAN-TILT.qxf), mantendo os QXFs fornecidos junto do projeto.
-
-[Calibração atual dos dez focos — checkpoint e tabela](calibracao/2026-11-04-bcb3326/README.md). Referências anteriores preservadas.
-
-**Intensidade máxima:** em CULTO, INTENSIDADE/TODOS100% leva os dimmers ao máximo. Cada ajuste posterior reassume o respectivo nível. Na web, o botão atualiza também as barras das outras abas. No desktop, abas fechadas podem exibir a posição anterior até mover a barra. Libera BLACKOUT e para ritmos de intensidade; preserva cores e posições. Cores apagadas continuam apagadas. Não altera fumaça nem ajustes de efeito. BRILHO/4MOVEs fica em MOVIMENTOS. Cenas de culto usam COBs neutros; QUENTE/FRIO manuais continuam disponíveis.
-
-
-[Operador, acesso técnico com PIN e modo kiosk no Windows](wiki/perfis-e-kiosk.md). PIN inicial4826. A web abre com cinco abas operacionais; a configuração avançada fica atrás da engrenagem. No desktop, MOVIMENTO AVANÇADO solicita PIN.
-
-
-[Orientação dos MOVEs na vista3D — referência física e limites da simulação](wiki/simulacao-3d-moves.md).
-
-## Manutenção e diagnóstico
-
-- [Diagnóstico durante o culto e exportação do histórico](controle-web/CONFIGURACAO.md#diagnóstico-durante-o-culto).
-- Na pasta `QLC Data`, com Python 3 e lxml, rode `python gerar-projeto.py`.
-  O comando usa o QXW atual como base numa cópia temporária, verifica a calibração,
-  incorpora fontes do roteador e do motor, atualiza paletas, texturas web,
-  simulador e pacote e executa a auditoria. Retorna 1 se houver diferenças.
-  Use `python gerar-projeto.py --aplicar` para gravá-las após as verificações.
-  Opcionalmente acrescente `--xsd CAMINHO/fixture.xsd` para validar perfis.
-  Feche o projeto antes de gravar e confira o diff. O comando não instala o painel.
-- Edite tempos, curvas, contrastes e acentos em `ressonancia/config.js`.
-  A ordem dos módulos da função 960 fica em `ressonancia/integracao.py`.
-  O simulador reaproveita as definições incorporadas e as memórias do QXW.
-  Fotos e interface da prévia permanecem no HTML. A geração exige o projeto e
-  os modelos existentes. Não recria a mesa do zero.
-- Teste de telemetria sem saída física com `node verificacao/validar-telemetria.cjs`.
+[Visão geral do projeto](../README.md) · [Planilha de focos](wiki/ficha-focos-moves.csv) · [Arquivo das capturas nativas](wiki/imagens/console/README.md) · [Arquivo das capturas web](wiki/imagens/web/README.md)
