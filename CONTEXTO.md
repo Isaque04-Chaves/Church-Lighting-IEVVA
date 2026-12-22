@@ -9,6 +9,12 @@
 | Técnico | [Infraestrutura](QLC%20Data/wiki/tecnico/README.md) e [endereços](QLC%20Data/wiki/enderecos-dmx.md) | Ligar cada controle ao seu destino e diagnosticar o caminho do sinal |
 | Agente de IA ou desenvolvedor | [AGENTS](AGENTS.md), [mapa dos comandos](QLC%20Data/wiki/revisao-comandos.md) e [verificações](QLC%20Data/verificacao/README.md) | Localizar a fonte, delimitar a mudança e conferir o resultado |
 
+## Preferências no navegador
+
+Abra a engrenagem no modo Operador. Escolha **Pulse** (ciano), **Studio** (âmbar) ou **Orbit** (violeta) e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
+
+Em Ressonância, a barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
+
 ## O que existe na igreja
 
 Visto da plateia, o telão e o púlpito marcam o centro. Uma fileira superior de **16 PARs** cria o fundo. Os quatro MOVEs ficam em dois pares laterais, em ordem 01 a 04 da esquerda para a direita. Os quatro COBs cuidam da frente e os quatro painéis de estrobo dão cor e acentos. Duas máquinas de fumaça têm comando conjunto independente. A referência visual é a foto do culto com Pregação e o foco Ministro escolhido pelo operador. O foco programado de Pregação é **Púlpito**. A foto orienta a composição, sem definir medidas em metros.

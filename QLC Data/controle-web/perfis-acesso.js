@@ -16,8 +16,8 @@
     document.body.dataset.operatorProfile = technician ? 'technician' : 'operator';
     button.textContent = technician ? '🔓' : '⚙';
     button.setAttribute('aria-pressed', String(technician));
-    button.setAttribute('aria-label', technician ? 'Voltar ao modo Operador' : 'Acesso técnico');
-    button.title = technician ? 'Encerrar acesso técnico' : 'Acesso técnico';
+    button.setAttribute('aria-label', technician ? 'Voltar ao modo Operador' : 'Preferências e acesso técnico');
+    button.title = technician ? 'Encerrar acesso técnico' : 'Preferências e acesso técnico';
     button.disabled = !operatorConnected() || !operatorCompatible;
     const index = advanced();
     document.querySelectorAll('.page-tab').forEach((tab,i) => { if(i===index)tab.hidden=!technician; });

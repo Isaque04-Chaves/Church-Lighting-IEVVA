@@ -1,6 +1,39 @@
 /* Apresentação para o projeto IEVVA no QLC+ 5.2.2.
  * Widgets vêm de /vc.json; limites gravados no projeto não são editáveis nesta interface.
  */
+// Guia visual local. A mesa publica BPM, sem posição absoluta no compasso.
+let lastLocalTap = -Infinity;
+let beatIndex = 0;
+function markLocalTap(dots) {
+  const now = performance.now();
+  beatIndex = now - lastLocalTap > 1800 ? 0 : (beatIndex + 1) % 4;
+  lastLocalTap = now;
+  updateBeatGuide(resonanceStatus.bpm, 1);
+  // Reinicia a fase apenas no toque, nunca durante o feedback de canais.
+  for (const dot of dots.children) dot.getAnimations?.().forEach(animation => animation.currentTime = 0);
+}
+function resetBeatGuide() {
+  lastLocalTap = -Infinity;
+  beatIndex = 0;
+  updateBeatGuide(0, 0);
+}
+function updateBeatGuide(bpm, taps) {
+  const dots = document.querySelector('.beat-dots');
+  if (!dots) return;
+  const running = bpm >= 45 && bpm <= 200;
+  dots.classList.toggle('running', running);
+  if (!running && !taps) {
+    lastLocalTap = -Infinity;
+  }
+  const interval = running ? 60000 / bpm : 0;
+  Array.from(dots.children).forEach((dot, i) => {
+    const offset = (i - beatIndex + 4) % 4;
+    dot.classList.toggle('marked', !running && !!taps && offset === 0);
+    dot.style.animationDuration = interval * 4 + 'ms';
+    dot.style.animationDelay = (offset - 4) * interval + 'ms';
+  });
+}
+
 const nativeRenderPages = renderPages;
 const nativeSetStatus = setStatus;
 const nativeSelectPage = setSelectedPage;
@@ -462,12 +495,16 @@ function resonancePanel(page, children) {
     if (!widget) continue;
     const element = operatorEl(widget);
     element.classList.add('resonance-card');
+    element.style.setProperty('--energy', preset.activity + '%');
     element.dataset.resonance = preset.name.toLowerCase();
     const title = document.createElement('strong');
     title.textContent = preset.name;
     const info = document.createElement('span');
     info.textContent = `${preset.family} · ${preset.activity}%`;
-    element.replaceChildren(title, info);
+    const energy = document.createElement('i');
+    energy.className = 'energy-meter';
+    energy.setAttribute('aria-hidden', 'true');
+    element.replaceChildren(title, info, energy);
     // Mantém os códigos antigos e intercala os dois repertórios por energia.
     const original = index >= 10 && operatorEl(resonancePresets[index - 10]);
     if (original) original.after(element);
@@ -502,10 +539,16 @@ function resonancePanel(page, children) {
   const tapWidget = children.find(widget => widget.id === 2700);
   const tap = operatorEl(tapWidget);
   tap.textContent = 'TAP BPM';
+  const beats = document.createElement('span');
+  beats.className = 'beat-dots';
+  beats.setAttribute('aria-hidden','true');
+  for (let i=0; i<4; i++) beats.appendChild(document.createElement('i'));
+  tap.appendChild(beats);
   tap.setAttribute('aria-describedby', 'tapReading');
   const hit = () => {
     if (operatorConnected() && !vcRoot.inert) {
       sendMessage(`QLC+API|setFunctionStatus|${tapWidget.functionId}|1`);
+      markLocalTap(beats);
     }
   };
   // Marque o início do toque. A duração da pressão no tablet não altera o BPM.
@@ -552,6 +595,7 @@ function resonanceBind(element, fn, code) {
 }
 
 function resonanceReset() {
+  resetBeatGuide();
   Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null});
 }
 function resonanceLoad(consoleData) {
@@ -580,6 +624,7 @@ function resonanceTempoRefresh() {
   const output = document.getElementById('tapReading');
   if (!output) return;
   const {bpm, taps} = resonanceStatus;
+  updateBeatGuide(bpm, taps);
   const reading = bpm ? bpm + ' BPM' : '— BPM';
   const tip = taps === 1 ? 'Toque de novo' : !bpm ? 'Toque no ritmo' :
     taps > 1 && taps < 4 ? taps + ' de 4 toques' : 'Sincronizado';
@@ -609,6 +654,7 @@ function resonanceRefresh() {
     const element = operatorEl(preset);
     const selected = target === index + 1;
     if (!element) continue;
+    if (selected) element.style.setProperty('--entry', (code > resonanceStopCode ? progress : 100) + '%');
     element.classList.toggle('resonance-pending', requested === index + 1);
     element.classList.toggle('resonance-transition', selected && code > resonanceStopCode);
     element.classList.toggle('operator-selected', selected);
@@ -649,3 +695,31 @@ function resonanceSelected(id) {
   const index = resonancePresets.findIndex(preset => preset.id === id);
   return index >= 0 && resonanceTarget(resonanceStatus.code) === index + 1;
 }
+
+// Preferências de apresentação locais, sem comandos de rede.
+(() => {
+  const look = document.getElementById('look');
+  const touch = document.getElementById('touchFeedback');
+  if (!look || !touch) return;
+  const supported = typeof navigator.vibrate === 'function';
+  document.getElementById('touchSetting').hidden = !supported;
+  try {
+    const saved = localStorage.getItem('ievva.look');
+    if (Array.from(look.options).some(o => o.value === saved)) look.value = saved;
+    touch.checked = supported && localStorage.getItem('ievva.touch') === '1';
+  } catch { /* Navegação privada permite a preferência só nesta sessão. */ }
+  document.body.dataset.look = look.value;
+  function save() {
+    document.body.dataset.look = look.value;
+    try {
+      localStorage.setItem('ievva.look', look.value);
+      localStorage.setItem('ievva.touch', touch.checked ? '1' : '0');
+    } catch { /* Mantém a seleção na página. */ }
+  }
+  look.addEventListener('change',save);
+  touch.addEventListener('change',save);
+  document.addEventListener('pointerdown', e => {
+    if (touch.checked && e.isPrimary && e.button === 0 && operatorConnected() && !vcRoot.inert &&
+        e.target.closest('.vc-button,.palette-option,.page-tab')) navigator.vibrate(12);
+  }, true);
+})();

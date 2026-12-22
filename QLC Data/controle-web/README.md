@@ -4,6 +4,12 @@
 
 ![Exemplos do painel no celular](../wiki/imagens/formacao/celular.png)
 
+## Preferências no navegador
+
+Abra a engrenagem no modo Operador. Escolha **Pulse** (ciano), **Studio** (âmbar) ou **Orbit** (violeta) e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
+
+Em Ressonância, a barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
+
 ## O que é compartilhado
 
 O PC com QLC+ é a autoridade sobre a iluminação. Cada navegador monta a interface a partir dos dados reais da Virtual Console. As abas são locais. O código filtra mensagens `VC_PAGE` de navegação para evitar reconstruções de página no desktop e nos demais clientes. Comandos de cena, nível, posição, Tap e paleta vão à mesa. Acesso técnico vale só para a sessão que o liberou.

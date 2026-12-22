@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Iluminação IEVVA</title>
   <link rel="stylesheet" href="webaccess-v5.css">
-  <link rel="stylesheet" href="operadores.css?v=repertorio-ensaio">
+  <link rel="stylesheet" href="operadores.css?v=performance-1">
 </head>
 <body>
   <div id="app">
@@ -14,25 +14,29 @@
     <header class="topbar">
       <div class="brand"><div class="brand-title">Iluminação IEVVA</div><div id="appMeta" class="brand-sub"></div></div>
       <div id="pagesWrap" class="pages-wrap"><nav id="pagesBar" class="pages" aria-label="Telas de operação"></nav><select id="pagesSelect" class="pages-select" aria-label="Tela de operação"></select></div>
-      <button id="profileAccess" class="profile-access" type="button" aria-label="Acesso técnico" title="Acesso técnico" disabled>⚙</button>
+      <button id="profileAccess" class="profile-access" type="button" aria-label="Preferências e acesso técnico" title="Preferências e acesso técnico" disabled>⚙</button>
       <div id="wsStatus" class="status disconnected" role="status" aria-live="polite">Conectando…</div>
     </header>
     <div id="connectionNotice" role="status">Conectando à mesa. Os controles serão liberados após a conexão.</div>
     <main id="vcRoot" class="vc-stage" inert></main>
   </div>
   <dialog id="profileDialog" aria-labelledby="profileTitle">
+    <fieldset class="local-look"><legend>Neste dispositivo</legend>
+      <label>Tema <select id="look"><option value="pulse">Pulse · ciano</option><option value="studio">Studio · âmbar</option><option value="orbit">Orbit · violeta</option></select></label>
+      <label hidden id="touchSetting"><input type="checkbox" id="touchFeedback"> Vibração ao tocar</label>
+    </fieldset>
     <form id="profileForm">
       <h2 id="profileTitle">Acesso técnico</h2>
       <p>Informe o PIN para liberar a configuração avançada.</p>
       <label for="profilePIN">PIN de quatro dígitos</label>
       <input id="profilePIN" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
       <p id="profileMessage" role="status" aria-live="polite"></p>
-      <div class="profile-actions"><button id="profileCancel" type="button">Cancelar</button><button type="submit">Entrar</button></div>
+      <div class="profile-actions"><button id="profileCancel" type="button">Fechar</button><button type="submit">Entrar</button></div>
     </form>
   </dialog>
   <script src="webaccess-v5.js"></script>
   <script src="posicoes-moves.js?v=20261205-edicao-posicoes"></script>
-  <script src="operadores.js?v=intensidade-livre"></script>
-  <script src="perfis-acesso.js?v=20261108-perfis"></script>
+  <script src="operadores.js?v=performance-1"></script>
+  <script src="perfis-acesso.js?v=performance-1"></script>
 </body>
 </html>
