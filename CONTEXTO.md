@@ -65,3 +65,7 @@ Na manutenção, preservar o último QXW salvo pelo responsável. Verificar o di
 O [registro cronológico anterior](https://github.com/Isaque04-Chaves/Church-Lighting-IEVVA/blob/752291ad74f3e6494e2113f42471479a35f4812b/CONTEXTO.md) está preservado em Git. Para leitura local, use `git show 752291a:CONTEXTO.md`. Eventos, testes datados e mapas substituídos explicam a origem das decisões. O estado vigente é o descrito acima.
 
 **Como manter este documento.** Ao mudar uma regra ou controle, substitua a descrição correspondente. Registre a razão, os arquivos de referência e como reproduzir a verificação. Mantenha o treinamento e a folha de consulta coerentes com os nomes que aparecem na tela.
+
+## Ensaio artístico • série palco-v1
+
+A referência 00 é c159d55. As referências locais 01–08 permitem comparar [as etapas do ensaio](QLC%20Data/wiki/ensaio-palco.md). O QXW 06–08 é idêntico. O monitor representa 14 × 25 m, sem levantamento de altura. Variações de dimmer dos MOVEs são exclusivas das dez partituras novas. Somente a função 960 foi alterada. As receitas alternativas são compartilhadas. A configuração original continua disponível na referência 00. Execute os testes de impacto e direção separadamente dos testes de tempo real. Não substitua medidas de campo por métricas DMX.
