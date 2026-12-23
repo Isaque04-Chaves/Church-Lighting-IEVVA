@@ -25088,8 +25088,14 @@
    <Command>%20%20%20%20return%20%5Barc%2CresonanceBreath%28q%2A.61%2Br%2A.47%29%2C.77%2B.21%2Aarc%5D%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
+   <Command>%2F%2F%20Ganhos%20de%20frente%2C%20branco%20de%20PAR%20e%20piso%20dos%20pain%C3%A9is%2C%20por%20partitura.</Command>
+   <Command>var%20stageBalance%20%3D%20%5B</Command>
+   <Command>%20%20%20%20%5B.78%2C.76%2C8%5D%2C%20%5B.73%2C.60%2C7%5D%2C%20%5B.80%2C.72%2C9%5D%2C%20%5B.74%2C.62%2C8%5D%2C%20%5B.82%2C.65%2C9%5D%2C</Command>
+   <Command>%20%20%20%20%5B.86%2C.73%2C10%5D%2C%20%5B.82%2C.76%2C9%5D%2C%20%5B.82%2C.68%2C10%5D%2C%20%5B.70%2C.48%2C7%5D%2C%20%5B.96%2C1%2C13%5D</Command>
+   <Command>%5D%3B</Command>
    <Command>function%20scoreLight%28row%2Cstate%2Cindex%2Ccycle%2Cmusical%2Camount%29%20%7B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%2C%20energy%20%3D%20stageContrast%5Bstate%5D%3B</Command>
+   <Command>%20%20%20%20var%20balance%20%3D%20stageBalance%5Bstate-10%5D%3B</Command>
    <Command>%20%20%20%20var%20panel%20%3D%20index%3E%3D20%2C%20par%20%3D%20index%3C16%3B</Command>
    <Command>%20%20%20%20%2F%2F%20A%20frente%20e%20os%20pain%C3%A9is%20respondem%20aos%20centros%20dos%20quatro%20setores%20da%20fileira.</Command>
    <Command>%20%20%20%20var%20lane%20%3D%20index%254%2C%20i%20%3D%20par%20%3F%20index%20%3A%20%5B1%2C5%2C10%2C14%5D%5Blane%5D%3B</Command>
@@ -25106,18 +25112,18 @@
    <Command>%20%20%20%20%20%20%20%20var%20cold%20%3D%20preset.light%3D%3D%3Dember%20%3F%2021%2B20%2Ahue%20%3A%20preset.light%3D%3D%3Drain%20%3F%20125%2B33%2Ahue%20%3A%2058%2B77%2A%281-hue%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20cold%20%3D%20Math.round%28cold%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20levelCOB%20%3D%20layer.base%2B%28103%2B21%2Aenergy%2B34%2Alevel-layer.base%29%2Alayer.depth%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20resonanceOptics%28row%2C0%2C%5BlevelCOB%2C200-cold%2C200-cold%2Ccold%2Ccold%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20resonanceOptics%28row%2C0%2C%5BlevelCOB%2Abalance%5B0%5D%2C200-cold%2C200-cold%2Ccold%2Ccold%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20return%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20rgb%20%3D%20resonanceColor%28preset.colors%5B0%5D%2Cpreset.colors%5B1%5D%2Chue%29%3B</Command>
    <Command>%20%20%20%20if%20%28par%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceOptics%28row%2C0%2C%5B134-50%2Aenergy%2B%2824%2B128%2Aenergy%29%2Alevel%2Crgb%5B0%5D%2Crgb%5B1%5D%2Crgb%5B2%5D%2C</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%28preset.light%3D%3D%3Dsanctum%20%3F%20236%20%3A%20166%2B50%2Aenergy%29%2Awhite%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%28preset.light%3D%3D%3Dsanctum%20%3F%20236%20%3A%20166%2B50%2Aenergy%29%2Awhite%2Abalance%5B1%5D%5D%29%3B</Command>
    <Command>%20%20%20%20%7D%20else%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20O%20vermelho%20das%20brasas%20permanece%20entre%20acentos%20bem%20discretos.</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28preset.light%3D%3D%3Dember%29%20white%20%2A%3D%202.35%3B</Command>
    <Command>%20%20%20%20%20%20%20%20rgb%20%3D%20resonanceColor%28rgb%2CresonanceWhite%2CresonanceSmooth%28white%2F.54%29%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20resonanceOptics%28row%2C0%2C%5B13%2B%2814%2B91%2Aenergy%29%2Alevel%2Crgb%5B0%5D%2Crgb%5B1%5D%2Crgb%5B2%5D%2C155%2AresonanceSmooth%28%28white-.54%29%2F.46%29%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20resonanceOptics%28row%2C0%2C%5Bbalance%5B2%5D%2B%2814%2B91%2Aenergy%29%2Alevel%2Crgb%5B0%5D%2Crgb%5B1%5D%2Crgb%5B2%5D%2C155%2AresonanceSmooth%28%28white-.54%29%2F.46%29%5D%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
    <Command></Command>

@@ -618,8 +618,14 @@ function sanctum(q,x,i,r) {
     return [arc,resonanceBreath(q*.61+r*.47),.77+.21*arc];
 }
 
+// Ganhos de frente, branco de PAR e piso dos painéis, por partitura.
+var stageBalance = [
+    [.78,.76,8], [.73,.60,7], [.80,.72,9], [.74,.62,8], [.82,.65,9],
+    [.86,.73,10], [.82,.76,9], [.82,.68,10], [.70,.48,7], [.96,1,13]
+];
 function scoreLight(row,state,index,cycle,musical,amount) {
     var preset = resonanceStates[state], energy = stageContrast[state];
+    var balance = stageBalance[state-10];
     var panel = index>=20, par = index<16;
     // A frente e os painéis respondem aos centros dos quatro setores da fileira.
     var lane = index%4, i = par ? index : [1,5,10,14][lane];
@@ -636,18 +642,18 @@ function scoreLight(row,state,index,cycle,musical,amount) {
         var cold = preset.light===ember ? 21+20*hue : preset.light===rain ? 125+33*hue : 58+77*(1-hue);
         cold = Math.round(cold);
         var levelCOB = layer.base+(103+21*energy+34*level-layer.base)*layer.depth;
-        resonanceOptics(row,0,[levelCOB,200-cold,200-cold,cold,cold]);
+        resonanceOptics(row,0,[levelCOB*balance[0],200-cold,200-cold,cold,cold]);
         return;
     }
     var rgb = resonanceColor(preset.colors[0],preset.colors[1],hue);
     if (par) {
         resonanceOptics(row,0,[134-50*energy+(24+128*energy)*level,rgb[0],rgb[1],rgb[2],
-            (preset.light===sanctum ? 236 : 166+50*energy)*white]);
+            (preset.light===sanctum ? 236 : 166+50*energy)*white*balance[1]]);
     } else {
         // O vermelho das brasas permanece entre acentos bem discretos.
         if (preset.light===ember) white *= 2.35;
         rgb = resonanceColor(rgb,resonanceWhite,resonanceSmooth(white/.54));
-        resonanceOptics(row,0,[13+(14+91*energy)*level,rgb[0],rgb[1],rgb[2],155*resonanceSmooth((white-.54)/.46)]);
+        resonanceOptics(row,0,[balance[2]+(14+91*energy)*level,rgb[0],rgb[1],rgb[2],155*resonanceSmooth((white-.54)/.46)]);
     }
 }
 
