@@ -47,7 +47,8 @@ function paletteTone(p, index, row, time, state) {
     field = paletteField(p.id, x, cycle, field);
     // Defasagem entre planos e faixas de cor plena, sem diluir todos os tons.
     var wave = resonanceBreath(field + (panel ? .42 : 0));
-    var phase = resonanceSmooth((wave-.5)*1.48+.5+(rgb[2]-rgb[0])/1800);
+    var separation = state >= 10 ? 1.6+.55*energy : 1.48;
+    var phase = resonanceSmooth((wave-.5)*separation+.5+(rgb[2]-rgb[0])/1800);
     var tone = phase < .5 ? paletteMix(recipe[0],recipe[5],phase*2) :
         paletteMix(recipe[5],recipe[1],phase*2-1);
     var contour = resonanceBreath(field*.63 + x*.58 + (panel ? .25 : 0));
@@ -68,6 +69,7 @@ function paletteTone(p, index, row, time, state) {
     var accent = resonanceSmooth((row[0]-profile[3])/38);
     tone = paletteMix(tone,recipe[3],accent*(.32+.47*energy));
     var lift = profile[2]*resonanceSmooth((row[4]-profile[0])/(profile[1]-profile[0]));
+    if (state >= 10 && resonanceStates[state].light !== sanctum) lift *= .76;
     var color = paletteMix(tone,recipe[4],lift*.12);
     color[3] = Math.round(recipe[4][3]*lift);
     return color;

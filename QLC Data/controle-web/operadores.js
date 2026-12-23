@@ -417,7 +417,7 @@ const resonanceStopCode = resonancePresets.length + 1;
 const resonanceStatus = {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null};
 
 // Amostras geradas por ressonancia/paletas/gerar.py a partir dos PARs.
-const paletteSamples = [["violeta real e ouro", "#4c0082", "#8a00f2", "#a600f8", "#c800e2", "#ffc800"], ["azul profundo e lavanda", "#151884", "#1a15e7", "#5e41f2", "#a56fff", "#99baff"], ["champagne e âmbar", "#b54f00", "#ffca43", "#ffa600", "#ff8700", "#ffec9d"], ["rubi, fogo e magenta", "#a3001a", "#ff0029", "#ff0a46", "#ee0094", "#ff6f00"], ["azul elétrico e ciano", "#00368d", "#0082ff", "#00bbff", "#00f0fd", "#66ffff"], ["rosa, coral e lilás", "#b01873", "#ff5ca3", "#f95ec5", "#e57ceb", "#ffa389"], ["jade e turquesa", "#007b56", "#00de57", "#00cd81", "#00d7b4", "#c2f82c"], ["pérola e azul glacial", "#335c7b", "#a2bbe7", "#8dc5d6", "#5d98c2", "#f8d79c"]];
+const paletteSamples = [["violeta real e ouro", "#450085", "#8900f3", "#a500fd", "#ce00e0", "#ffc500"], ["azul profundo e lavanda", "#0e0e6c", "#0a07dc", "#472bf3", "#966dff", "#b4c5ff"], ["champagne e âmbar", "#a74100", "#ffce5a", "#ffac0a", "#ff7b00", "#ffe99a"], ["rubi, fogo e magenta", "#94001a", "#ff0024", "#ff0050", "#ee0096", "#ff5f00"], ["azul elétrico e ciano", "#00377b", "#0081ff", "#00c4ff", "#00fff6", "#7bffff"], ["rosa, coral e lilás", "#a00e70", "#ff4b9b", "#fc50c6", "#de69ff", "#ff8967"], ["jade e turquesa", "#006f4f", "#00d858", "#00e889", "#00ceba", "#adf810"], ["pérola e azul glacial", "#4a6490", "#c5dbff", "#98c7dd", "#78a8cb", "#ffe5be"]];
 
 function palettePicker(toolbar, palettes) {
   const trigger = document.createElement('button');
