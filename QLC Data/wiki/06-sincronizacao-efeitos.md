@@ -7,9 +7,9 @@ Um ritmo varia o brilho de luzes que já têm uma cor. Comece por uma cena cont�
 | Local | Alcance |
 |---|---|
 | Culto | PARs, COBs e painéis juntos |
-| PAR LED | Fileira de fundo |
-| Outras Luzes → COB | Quatro refletores de frente |
-| Outras Luzes → Estrobos | Quatro painéis |
+| Cores → PAR LED | Fileira de fundo |
+| Cores → COB | Quatro refletores de frente |
+| Cores → Estrobos | Quatro painéis |
 
 Os ritmos deste quadro deixam a direção dos MOVEs a cargo de Movimentos. Na web, expanda a área **Ritmos** para ver as opções. O menu recolhido continua permitindo que um ritmo já escolhido seja executado.
 

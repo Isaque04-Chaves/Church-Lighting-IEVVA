@@ -4,8 +4,8 @@ O perfil de operação reduz a exposição a alterações acidentais. O PIN não
 
 ## Tablet e celular
 
-1. O navegador entra como **Operador** em Culto, PAR LED, Outras Luzes, Ressonância e Movimentos.
-2. Com a conexão ativa, toque na **engrenagem**, informe o PIN técnico e toque em **Entrar**. A aba **Avançado** aparece nesta sessão.
+1. O navegador entra como **Operador** em Culto, Cores, Ressonância e Movimentos.
+2. Com a conexão ativa, toque na **engrenagem**, informe o PIN técnico e toque em **Entrar**. A aba **Técnico** aparece nesta sessão.
 3. Ao finalizar, use o comando **Voltar ao modo Operador** do cabeçalho. A recarga ou perda da conexão também encerra o acesso técnico. Um aparelho liberado mantém os demais no perfil em que estavam.
 4. Ajustar uma memória altera os controles do projeto aberto. Para gravar no arquivo, use a abertura normal do QLC+ e Ctrl+S no PC. Bloquear novamente o perfil não desfaz alterações.
 

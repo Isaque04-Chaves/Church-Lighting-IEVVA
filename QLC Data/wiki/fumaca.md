@@ -1,6 +1,6 @@
 # Duas máquinas de fumaça
 
-A emissão é contínua e conjunta em **Outras Luzes**. O operador que inicia uma emissão permanece responsável pela parada. Use apenas com a liderança de acordo, ventilação adequada e rotas de saída livres. Oriente-se pelo manual do aparelho para fluido, aquecimento e resfriamento.
+A emissão é contínua e conjunta em **Cores**. O operador que inicia uma emissão permanece responsável pela parada. Use apenas com a liderança de acordo, ventilação adequada e rotas de saída livres. Oriente-se pelo manual do aparelho para fluido, aquecimento e resfriamento.
 
 | Controle | Máquina 01 | Máquina 02 | Comando |
 |---|---|---|---|

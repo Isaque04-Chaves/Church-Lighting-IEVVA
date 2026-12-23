@@ -13,7 +13,7 @@
 
 ## Siga a banda
 
-1. Comece com **Normal 100%**. Use **Suave 40%**, **Moderada 70%** ou **Intensa 130%** para mudar o andamento. **Estático 0%** congela o ciclo e mantém a luz.
+1. Na web, abra **Velocidade**. Na mesa, use a fileira de botões. Comece com **Normal 100%**. Use **Suave 40%**, **Moderada 70%** ou **Intensa 130%** para mudar o andamento. **Estático 0%** congela o ciclo e mantém a luz.
 2. Para seguir a música, toque **Tap BPM** quatro vezes, uma por batida, começando no primeiro tempo. O segundo toque válido já sincroniza. Os demais refinam a leitura entre 45 e 200 BPM. A 120 BPM, toque a cada meio segundo.
 3. Ao trocar de desenho, o andamento acompanha. Se a banda mudar, marque novamente. Para sair do Tap, escolha uma velocidade fixa. O BPM do topo do QLC+ é independente.
 

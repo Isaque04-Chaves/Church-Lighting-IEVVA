@@ -7,8 +7,8 @@ A fonte da mesa é o QXW. Ele inclui controles, funções e scripts incorporados
 | Página nativa | Frame | Funções ou objetos de referência |
 |---|---|---|
 | Culto | 1 | Momentos 192–197, Luz Branca 198, Apagar 199, Todos 100% 880, geral 968 |
-| PAR LED | 44 | Cores e apagar 200–207, bordas 627–632, seletor 899, cenas internas 892–897 |
-| Outras Luzes | 210 | COB 208–211, painel Branco 212, barra de branco 898, ventoinhas 633, ejeção 635, parada 622 |
+| Cores / PAR LED | 44 | Cores e apagar 200–207, bordas 627–632, seletor 899, cenas internas 892–897 |
+| Cores / COB, Estrobos e fumaça | 44 | COB 208–211, painel Branco 212, barra de branco 898, ventoinhas 633, ejeção 635, parada 622 |
 | Ressonância | 2600 | Motor 960, grade 1060–1069, velocidades 976–980, Tap 981, paletas 983–991, geral 969 |
 | Movimentos | 2100 | Acender/Apagar 216/217, destinos 855–862, 874, 875, 891, Aleatório 890, coreografias 1040–1043, Padrão 873 |
 | Movimento Avançado | 275 | Centro fixo 382, manual 389, sincronismos 638–640, roteador 643, 88 widgets de memória 800–887 |

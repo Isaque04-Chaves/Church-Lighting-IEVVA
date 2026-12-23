@@ -1,8 +1,8 @@
 # PAR LED • pinte o fundo
 
-A barra à direita no desktop controla o brilho da fileira inteira. Os botões de cor preenchem os 16 aparelhos. Para recuperar o desenho das pontas ao centro, chame novamente o momento de Culto.
+Em **Cores → PAR LED**, a barra à direita no desktop controla o brilho da fileira inteira. Os botões de cor preenchem os 16 aparelhos. Para recuperar o desenho das pontas ao centro, chame novamente o momento de Culto.
 
-![Cor, intensidade, bordas e ritmos no QLC+](imagens/formacao/par.png)
+![Cor e intensidade do grupo no QLC+](imagens/formacao/par.png)
 
 ## Escolha uma cor contínua
 
@@ -10,7 +10,7 @@ A barra à direita no desktop controla o brilho da fileira inteira. Os botões d
 2. Selecione **Branco, Âmbar, Azul, Roxo, Vermelho, Verde** ou **Rosa**. Para retirar só o fundo, escolha **Apagar** nesta aba.
 3. Corrija o brilho do grupo. Verifique a leitura da projeção e do rosto. Um fundo muito brilhante reduz a separação entre a pessoa e a parede.
 
-## Use a borda sem perder o controle
+## Abra Bordas no seletor ou Efeitos de borda na web
 
 **Borda 1 a 5** selecionam desenhos próprios dos PARs. A barra de velocidade altera a rapidez do desenho escolhido. Para mudar, selecione diretamente outro número. Para retirar o desenho, pressione **Borda OFF**. Com velocidade zero pode permanecer uma borda parada.
 

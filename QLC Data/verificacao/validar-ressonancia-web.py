@@ -43,6 +43,20 @@ with sync_playwright() as playwright:
         page.on('websocket', lambda socket: socket.on('framesent', track_tap))
         page.goto(url)
         page.wait_for_function('operatorCompatible && !vcRoot.inert')
+        assert page.locator('.page-tab:visible').all_text_contents() == ['CULTO','CORES','RESSONÂNCIA','MOVIMENTOS']
+        for tab, panels in [
+            ('CORES', [('PAR LED', 58), ('Estrobos', 238), ('COBs', 218)]),
+            ('MOVIMENTOS', [('Posições', 900), ('Movimento', 2720), ('Efeitos', 2121)]),
+        ]:
+            page.locator('.page-tab', has_text=tab).click()
+            for label, target in panels:
+                page.locator('.panel-switch:visible').get_by_role('button', name=label, exact=True).click()
+                for _, widget in panels:
+                    assert page.locator(f'[data-id="{widget}"]').is_visible() == (widget == target), (width, label, widget)
+                fixed = [471, 473, 475] if tab == 'CORES' else [503, 2724, 258, 259]
+                for widget in fixed:
+                    assert page.locator(f'[data-id="{widget}"]').is_visible(), (width, label, widget)
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('.page-tab', has_text='RESSONÂNCIA').click()
         cards = page.locator('.resonance-card')
         page.locator('.palette-label').tap()
@@ -61,7 +75,7 @@ with sync_playwright() as playwright:
         assert cards.locator('strong').all_text_contents() == names
         speeds = page.locator('.resonance-speeds .vc-button')
         assert speeds.locator('strong').all_text_contents() == ['0%', '40%', '70%', '100%', '130%']
-        assert speeds.evaluate_all('buttons => buttons.every(b => b.scrollWidth <= b.clientWidth + 1)'), width
+        assert page.locator('#speedSelect').is_visible() and page.locator('#speedSelect option').count() == 6
         assert page.locator('.resonance-sliders input[type="range"]').count() == 1
         tap = page.get_by_role('button', name='TAP BPM', exact=True)
         assert tap.is_visible() and tap.bounding_box()['height'] >= 44, (width, height)
@@ -93,11 +107,11 @@ with sync_playwright() as playwright:
             for client in pages:
                 client.wait_for_function('''i => {
                     const buttons = [...document.querySelectorAll('.resonance-speeds .vc-button')];
-                    return buttons.every((b,j) => b.getAttribute('aria-pressed') === String(i === j));
+                    return document.querySelector('#speedSelect').value === (i < 0 ? 'tap' : String(2680+i)) && buttons.every((b,j) => b.getAttribute('aria-pressed') === String(i === j));
                 }''', arg=index, timeout=4000)
 
         for index in (0, 1, 2, 3, 4):
-            pages[index % 2].locator('.resonance-speeds .vc-button').nth(index).click()
+            pages[index % 2].select_option('#speedSelect', str(2680 + index))
             check_speed(index)
         desktop.get_by_role('button', name='Rupture', exact=False).click()
         for page in pages:
@@ -108,10 +122,10 @@ with sync_playwright() as playwright:
             page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Sanctum · Ativo'")
             assert page.get_by_role('button', name='Sanctum', exact=False).get_attribute('aria-pressed') == 'true'
         check_speed(4)
-        phone.locator('.resonance-speeds .vc-button').nth(0).click()
+        phone.select_option('#speedSelect', str(2680 + 0))
         check_speed(0)
         desktop.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Sanctum · Em pausa'")
-        desktop.locator('.resonance-speeds .vc-button').nth(3).click()
+        desktop.select_option('#speedSelect', str(2680 + 3))
         check_speed(3)
         print('PASS: cinco velocidades nos dois clientes, persistência e pausa.')
         for name, client in [('Pulse' if full else 'Echo', desktop), ('Eden' if full else 'Horizon', phone), ('Rupture', desktop), ('Sanctum', phone)]:
@@ -175,7 +189,7 @@ with sync_playwright() as playwright:
         desktop.keyboard.up('Space')
         check_tap(0, 1)
         assert len(tap_messages) == 2, 'Tecla mantida não pode repetir o toque'
-        desktop.locator('.resonance-speeds .vc-button').nth(3).click()
+        desktop.select_option('#speedSelect', str(2680 + 3))
         check_tap(0, 0)
         beat(phone, 500)
         check_tap(120)
@@ -214,7 +228,7 @@ with sync_playwright() as playwright:
             if index:
                 beat(phone, 500, 4)
                 check_tap(120, tolerance=5)
-            desktop.locator('.resonance-speeds .vc-button').nth(index).click()
+            desktop.select_option('#speedSelect', str(2680 + index))
             check_speed(index)
             check_tap(0, 0)
         print('PASS: toque, teclado, 120 e 150 BPM, troca de estado, reconexão, Parar e cinco saídas manuais.')

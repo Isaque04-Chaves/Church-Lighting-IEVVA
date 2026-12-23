@@ -17,7 +17,7 @@ O instalador verifica os dois recursos nativos e sobrescreve os seis arquivos IE
 
 ## 2. Habilite o servidor
 
-1. Abra uma instância do QLC+ com `infraestrutura-iluminacao-igreja-univ1.qxw`. Confira as seis páginas da Virtual Console e deixe a mesa em operação. Mantenha a saída local da igreja.
+1. Abra uma instância do QLC+ com `infraestrutura-iluminacao-igreja-univ1.qxw`. Confira as cinco páginas da Virtual Console e deixe a mesa em operação. Mantenha a saída local da igreja.
 2. No menu de rede, abra **Server setup / Configuração do servidor**. Verifique **Web server** e o estado **Running / Em execução**. Se estiver parado, use **Start server**. Confira a porta efetiva. O serviço Native server atende outro tipo de cliente.
 3. Abra [operadores no próprio PC](http://127.0.0.1:9999/operadores.html). Aguarde **Conectado** e os controles habilitados. O endereço raiz `/` abre o painel nativo do QLC+. O caminho `/operadores.html` abre a mesa IEVVA.
 

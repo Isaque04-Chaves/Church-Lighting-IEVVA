@@ -29,7 +29,7 @@ Em **Culto**, escolha o ambiente de partida. Ao chamar uma cena, a mesa prepara 
 | Avisos | Azul-petróleo e ciano | Levemente fria | Púlpito |
 | Encerramento | Turquesa e jade | Levemente quente | Frente do Altar |
 
-**Para voltar à luz contínua**, use **Parar efeitos** em Culto ou Ressonância. Para passar diretamente à fala, escolha a cena desejada. **Blackout** suspende a luz. Ao liberar, a iluminação pode voltar. **Parar fumaça** fica em Outras Luzes e mantém a ventilação.
+**Para voltar à luz contínua**, use **Parar efeitos** em Culto ou Ressonância. Para passar diretamente à fala, escolha a cena desejada. **Blackout** suspende a luz. Ao liberar, a iluminação pode voltar. **Parar fumaça** fica em Cores e mantém a ventilação.
 
 [Guia de Culto](QLC%20Data/wiki/05-operacao-culto.md) · [Cor e borda dos PARs](QLC%20Data/wiki/02-operacao.md) · [COBs, painéis e fumaça](QLC%20Data/wiki/12-outras-luzes.md) · [Ritmos](QLC%20Data/wiki/06-sincronizacao-efeitos.md)
 
@@ -74,7 +74,7 @@ O PC Windows executa uma única mesa. Na rede local, cada navegador escolhe a pr
 
 1. Preserve a pasta em uso e os ajustes gravados pelo operador. Siga o [procedimento de atualização e retorno](QLC%20Data/wiki/tecnico/04-validacao-manutencao.md).
 2. Extraia o [pacote de operação](QLC%20Data/pacote-operacao-ievva.zip) completo em uma pasta própria ou use o diretório `QLC Data` do repositório. Mantenha o [QXW de operação](QLC%20Data/infraestrutura-iluminacao-igreja-univ1.qxw) junto aos oito perfis QXF e às texturas.
-3. Abra o projeto no QLC+ 5.2.2. A Virtual Console tem seis páginas. O perfil Operador da web mostra cinco e o acesso técnico libera **Avançado**.
+3. Abra o projeto no QLC+ 5.2.2. A Virtual Console tem cinco páginas. O perfil Operador da web mostra quatro e o acesso técnico libera **Técnico**.
 4. Para celular e tablet, [instale o painel web](QLC%20Data/controle-web/CONFIGURACAO.md) da mesma revisão. O endereço padrão na rede da igreja é `http://IP-DO-PC:9999/operadores.html`. Substitua o marcador pelo IPv4 da mesa.
 
 ## Manutenção e memória do projeto

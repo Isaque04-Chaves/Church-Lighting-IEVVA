@@ -31,11 +31,11 @@ O [instalador](instalar-controle.py) exige os arquivos nativos `webaccess-v5.js`
 
 ## Contrato da interface
 
-- `operatorCompatibility` verifica a versão, ordem e grafia das páginas, escalas, pads, destinos e vínculos. A sequência é CULTO, PAR LED, OUTRAS LUZES, RESSONÂNCIA, MOVIMENTOS, MOVIMENTO AVANÇADO. O perfil Operador oculta a última. O cabeçalho de Movimentos usa Padrão no lugar de Parar efeitos.
+- `operatorCompatibility` verifica a versão, ordem e grafia das páginas, escalas, pads, destinos e vínculos. A sequência é CULTO, CORES, RESSONÂNCIA, MOVIMENTOS, MOVIMENTO AVANÇADO. O perfil Operador oculta a última. Movimentos mantém Parar efeitos no cabeçalho e Padrão óptico em Efeitos.
 - Pads 283/287/291/295, barras de memória 800–887 com máximo 100 e botões 900–910 são verificados em conjunto. Os indicadores 2004–2036 usam faixa interna 255. A apresentação traduz os valores relativos dos eixos.
 - Acender/Apagar usa 258/259 → 216/217. O brilho dos quatro fica em 503. O botão 2290 chama a função 880. O slider de memória 880 é outro objeto. As quatro combinações de cor são verificadas em 2160–2163 → 876–879.
 - O painel confere os estados disponíveis, cinco velocidades, Tap e indicadores. A grade com dez botões usa 2740–2749. A presença de botões originais 2660–2669 permite a grade completa. Preserve `resonancePresets` e a ordem usada pelo motor. Os LEDs distinguem seleção e transição. O andamento continua compartilhado quando o operador muda de aba.
-- Em Outras Luzes, o slider Branco dos painéis atua só em W. O botão Branco usa o painel RGBW. O controle de fumaça permanece separado dos níveis de luz.
+- Em Cores, o slider Branco dos painéis atua só em W. O botão Branco usa o painel RGBW. O controle de fumaça permanece separado dos níveis de luz.
 
 ## Alterações seguras
 
@@ -43,3 +43,7 @@ O [instalador](instalar-controle.py) exige os arquivos nativos `webaccess-v5.js`
 2. Atualize as regras web e os recursos gerados quando aplicável. As texturas vêm de `incorporar-texturas.py` e as amostras de paleta de `../ressonancia/paletas/gerar.py`. Atualize a referência de cache da página que carrega o recurso.
 3. Instale em cópia isolada. Verifique desktop, tablet e celular em retrato e paisagem, legibilidade, rolagem até os controles inferiores e reconexão. Confira se o segundo navegador permanece na sua página e recebe o novo nível uma única vez.
 4. Após Todos 100%, reduza separadamente geral, grupo e individual. Saia da página e retorne. Repita a verificação de branco isolado e do desligamento de borda. Consulte os [scripts de validação](../verificacao/README.md).
+
+## Navegação compacta
+
+Atualize o QXW e os arquivos web juntos. Os quadros nativos 3000 a 3002 organizam Culto, Cores e Movimentos. A web abre as seções localmente, mesmo se a mesa estiver em outra página do quadro. Teste os três grupos de Cores e confira em cada um os controles 471, 473 e 475 das duas máquinas. O seletor de velocidade reutiliza os comandos 2680 a 2684. O botão 3003 chama Parar efeitos em Movimentos.

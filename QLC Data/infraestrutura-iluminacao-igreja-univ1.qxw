@@ -27099,28 +27099,12 @@
    <ShowEnableButton>False</ShowEnableButton>
    <Collapsed>False</Collapsed>
    <Disabled>False</Disabled>
-   <Label Caption="Escolha a cena. Transicao suave por momento. Os faders mantem os niveis do operador." ID="3">
+   <Label Caption="Selecione Momentos ou Ritmos no quadro abaixo. O nível geral permanece disponível." ID="3">
     <WindowState Visible="True" X="16" Y="48" Width="950" Height="26"/>
     <Appearance>
      <ForegroundColor>4289905622</ForegroundColor>
      <BackgroundColor>4278717204</BackgroundColor>
      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-   </Label>
-   <Label Caption="02 RITMOS / PAR, COB E ESTROBOS" ID="32">
-    <WindowState Visible="True" X="16" Y="582" Width="1234" Height="32"/>
-    <Appearance>
-     <ForegroundColor>4288473051</ForegroundColor>
-     <BackgroundColor>4279382858</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-   </Label>
-   <Label Caption="01  MOMENTOS DO CULTO" ID="7">
-    <WindowState Visible="True" X="16" Y="136" Width="1234" Height="24"/>
-    <Appearance>
-     <ForegroundColor>4288473051</ForegroundColor>
-     <BackgroundColor>4279382858</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
    <Label Caption="Culto" ID="2">
@@ -27139,130 +27123,6 @@
      <Font>Segoe UI,9,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Frame Caption="AVISOS" ID="20">
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279375911</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="16" Y="372" Width="298" Height="190"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="Ciano · Púlpito" ID="22">
-     <WindowState Visible="True" X="8" Y="148" Width="282" Height="34"/>
-     <Appearance>
-      <ForegroundColor>4292009194</ForegroundColor>
-      <BackgroundColor>4279375911</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="AVISOS" ID="21">
-     <WindowState Visible="True" X="8" Y="8" Width="282" Height="135"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280833642</BackgroundColor>
-      <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="196"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
-   <Frame Caption="LUZ BRANCA" ID="26">
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279375911</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="640" Y="372" Width="298" Height="190"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="Conferência de toda a luz" ID="28">
-     <WindowState Visible="True" X="8" Y="148" Width="282" Height="34"/>
-     <Appearance>
-      <ForegroundColor>4292009194</ForegroundColor>
-      <BackgroundColor>4279375911</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="LUZ BRANCA" ID="27">
-     <WindowState Visible="True" X="8" Y="8" Width="282" Height="135"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4282997097</BackgroundColor>
-      <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="198"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
-   <Frame Caption="LOUVOR" ID="11">
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279375911</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="328" Y="170" Width="298" Height="190"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="Azul e magenta · Ministro" ID="13">
-     <WindowState Visible="True" X="8" Y="148" Width="282" Height="34"/>
-     <Appearance>
-      <ForegroundColor>4292009194</ForegroundColor>
-      <BackgroundColor>4279375911</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="LOUVOR" ID="12">
-     <WindowState Visible="True" X="8" Y="8" Width="282" Height="135"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4281677691</BackgroundColor>
-      <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="193"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
-   <Frame Caption="RECEPCAO" ID="8">
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279375911</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="16" Y="170" Width="298" Height="190"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="Âmbar · MOVEs apagados" ID="10">
-     <WindowState Visible="True" X="8" Y="148" Width="282" Height="34"/>
-     <Appearance>
-      <ForegroundColor>4292009194</ForegroundColor>
-      <BackgroundColor>4279375911</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="RECEPCAO" ID="9">
-     <WindowState Visible="True" X="8" Y="8" Width="282" Height="135"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4285809961</BackgroundColor>
-      <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="192"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
    <Slider Caption="INTERNO / ESTADO 3" ID="2403" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
     <Appearance>
@@ -27463,26 +27323,6 @@
     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="0"/>
    </Slider>
-   <Button Caption="PULSO SUAVE" ID="35">
-    <WindowState Visible="True" X="640" Y="626" Width="298" Height="86"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="346"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="LUZ CONTINUA" ID="512">
-    <WindowState Visible="True" X="952" Y="724" Width="298" Height="86"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4278216281</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="377"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="INTENSIDADE / TODOS 100%" ID="2290">
     <WindowState Visible="True" X="16" Y="84" Width="1234" Height="42"/>
     <Appearance>
@@ -27491,16 +27331,6 @@
      <Font>Segoe UI,13,-1,5,900,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
     <Function ID="880"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="PISCA LENTO" ID="33">
-    <WindowState Visible="True" X="16" Y="626" Width="298" Height="86"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="335"/>
     <Action>Toggle</Action>
    </Button>
    <Button Caption="PARAR EFEITOS" ID="4">
@@ -27513,16 +27343,6 @@
     <Function ID="377"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="CAUDA" ID="464">
-    <WindowState Visible="True" X="640" Y="724" Width="298" Height="86"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="617"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="BLACKOUT" ID="5">
     <WindowState Visible="True" X="1262" Y="12" Width="262" Height="54"/>
     <Appearance>
@@ -27533,170 +27353,6 @@
     <Function ID="967"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="PISCA RAPIDO" ID="34">
-    <WindowState Visible="True" X="328" Y="626" Width="298" Height="86"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="337"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="ALTERNADO" ID="36">
-    <WindowState Visible="True" X="952" Y="626" Width="298" Height="86"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="350"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="VARREDURA" ID="38">
-    <WindowState Visible="True" X="328" Y="724" Width="298" Height="86"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="376"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="DUPLO FLASH" ID="37">
-    <WindowState Visible="True" X="16" Y="724" Width="298" Height="86"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="352"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Frame Caption="ORACAO" ID="17">
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279375911</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="952" Y="170" Width="298" Height="190"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="Lavanda · Frente do Altar" ID="19">
-     <WindowState Visible="True" X="8" Y="148" Width="282" Height="34"/>
-     <Appearance>
-      <ForegroundColor>4292009194</ForegroundColor>
-      <BackgroundColor>4279375911</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="ORACAO" ID="18">
-     <WindowState Visible="True" X="8" Y="8" Width="282" Height="135"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4284036971</BackgroundColor>
-      <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="195"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
-   <Frame Caption="APAGAR CULTO" ID="29">
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279375911</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="952" Y="372" Width="298" Height="190"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="Apaga também os MOVEs" ID="31">
-     <WindowState Visible="True" X="8" Y="148" Width="282" Height="34"/>
-     <Appearance>
-      <ForegroundColor>4292009194</ForegroundColor>
-      <BackgroundColor>4279375911</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="APAGAR CULTO" ID="30">
-     <WindowState Visible="True" X="8" Y="8" Width="282" Height="135"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4285805127</BackgroundColor>
-      <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="199"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
-   <Frame Caption="PREGACAO" ID="14">
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279375911</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="640" Y="170" Width="298" Height="190"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="Frente clara · Púlpito" ID="16">
-     <WindowState Visible="True" X="8" Y="148" Width="282" Height="34"/>
-     <Appearance>
-      <ForegroundColor>4292009194</ForegroundColor>
-      <BackgroundColor>4279375911</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="PREGACAO" ID="15">
-     <WindowState Visible="True" X="8" Y="8" Width="282" Height="135"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4279981682</BackgroundColor>
-      <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="194"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
-   <Frame Caption="ENCERRAMENTO" ID="23">
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279375911</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="328" Y="372" Width="298" Height="190"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="Jade · Frente do Altar" ID="25">
-     <WindowState Visible="True" X="8" Y="148" Width="282" Height="34"/>
-     <Appearance>
-      <ForegroundColor>4292009194</ForegroundColor>
-      <BackgroundColor>4279375911</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="ENCERRAMENTO" ID="24">
-     <WindowState Visible="True" X="8" Y="8" Width="282" Height="135"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4279981651</BackgroundColor>
-      <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="197"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
    <Frame Caption="MASTER" ID="41">
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
@@ -27752,8 +27408,368 @@
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
     <Level LowLimit="0" HighLimit="132" Value="0"/>
    </Slider>
+   <Frame Caption="CULTO  /  MOMENTOS  ·  RITMOS" ID="3000">
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279375911</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <WindowState Visible="True" X="16" Y="139" Width="1234" Height="676"/>
+    <AllowResize>True</AllowResize>
+    <ShowHeader>True</ShowHeader>
+    <ShowEnableButton>False</ShowEnableButton>
+    <Collapsed>False</Collapsed>
+    <Disabled>False</Disabled>
+    <Multipage PagesNum="2" CurrentPage="0"/>
+    <Shortcut Page="0" Name="Momentos"/>
+    <Shortcut Page="1" Name="Ritmos"/>
+    <Label Caption="01  MOMENTOS DO CULTO" ID="7" Page="0">
+     <WindowState Visible="True" X="10" Y="36" Width="1214" Height="34"/>
+     <Appearance>
+      <ForegroundColor>4288473051</ForegroundColor>
+      <BackgroundColor>4279382858</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+    </Label>
+    <Label Caption="02 RITMOS / PAR, COB E ESTROBOS" ID="32" Page="1">
+     <WindowState Visible="True" X="10" Y="36" Width="1214" Height="34"/>
+     <Appearance>
+      <ForegroundColor>4288473051</ForegroundColor>
+      <BackgroundColor>4279382858</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+    </Label>
+    <Frame Caption="RECEPCAO" ID="8" Page="0">
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279375911</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <WindowState Visible="True" X="10" Y="82" Width="296" Height="284"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>False</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Label Caption="Âmbar · MOVEs apagados" ID="10">
+      <WindowState Visible="True" X="8" Y="240" Width="280" Height="36"/>
+      <Appearance>
+       <ForegroundColor>4292009194</ForegroundColor>
+       <BackgroundColor>4279375911</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Button Caption="RECEPCAO" ID="9">
+      <WindowState Visible="True" X="8" Y="8" Width="280" Height="222"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4285809961</BackgroundColor>
+       <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="192"/>
+      <Action>Toggle</Action>
+     </Button>
+    </Frame>
+    <Frame Caption="LOUVOR" ID="11" Page="0">
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279375911</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <WindowState Visible="True" X="316" Y="82" Width="296" Height="284"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>False</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Label Caption="Azul e magenta · Ministro" ID="13">
+      <WindowState Visible="True" X="8" Y="240" Width="280" Height="36"/>
+      <Appearance>
+       <ForegroundColor>4292009194</ForegroundColor>
+       <BackgroundColor>4279375911</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Button Caption="LOUVOR" ID="12">
+      <WindowState Visible="True" X="8" Y="8" Width="280" Height="222"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4281677691</BackgroundColor>
+       <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="193"/>
+      <Action>Toggle</Action>
+     </Button>
+    </Frame>
+    <Frame Caption="PREGACAO" ID="14" Page="0">
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279375911</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <WindowState Visible="True" X="622" Y="82" Width="296" Height="284"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>False</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Label Caption="Frente clara · Púlpito" ID="16">
+      <WindowState Visible="True" X="8" Y="240" Width="280" Height="36"/>
+      <Appearance>
+       <ForegroundColor>4292009194</ForegroundColor>
+       <BackgroundColor>4279375911</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Button Caption="PREGACAO" ID="15">
+      <WindowState Visible="True" X="8" Y="8" Width="280" Height="222"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4279981682</BackgroundColor>
+       <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="194"/>
+      <Action>Toggle</Action>
+     </Button>
+    </Frame>
+    <Frame Caption="ORACAO" ID="17" Page="0">
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279375911</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <WindowState Visible="True" X="928" Y="82" Width="296" Height="284"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>False</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Label Caption="Lavanda · Frente do Altar" ID="19">
+      <WindowState Visible="True" X="8" Y="240" Width="280" Height="36"/>
+      <Appearance>
+       <ForegroundColor>4292009194</ForegroundColor>
+       <BackgroundColor>4279375911</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Button Caption="ORACAO" ID="18">
+      <WindowState Visible="True" X="8" Y="8" Width="280" Height="222"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4284036971</BackgroundColor>
+       <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="195"/>
+      <Action>Toggle</Action>
+     </Button>
+    </Frame>
+    <Frame Caption="AVISOS" ID="20" Page="0">
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279375911</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <WindowState Visible="True" X="10" Y="376" Width="296" Height="284"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>False</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Label Caption="Ciano · Púlpito" ID="22">
+      <WindowState Visible="True" X="8" Y="240" Width="280" Height="36"/>
+      <Appearance>
+       <ForegroundColor>4292009194</ForegroundColor>
+       <BackgroundColor>4279375911</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Button Caption="AVISOS" ID="21">
+      <WindowState Visible="True" X="8" Y="8" Width="280" Height="222"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280833642</BackgroundColor>
+       <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="196"/>
+      <Action>Toggle</Action>
+     </Button>
+    </Frame>
+    <Frame Caption="ENCERRAMENTO" ID="23" Page="0">
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279375911</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <WindowState Visible="True" X="316" Y="376" Width="296" Height="284"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>False</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Label Caption="Jade · Frente do Altar" ID="25">
+      <WindowState Visible="True" X="8" Y="240" Width="280" Height="36"/>
+      <Appearance>
+       <ForegroundColor>4292009194</ForegroundColor>
+       <BackgroundColor>4279375911</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Button Caption="ENCERRAMENTO" ID="24">
+      <WindowState Visible="True" X="8" Y="8" Width="280" Height="222"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4279981651</BackgroundColor>
+       <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="197"/>
+      <Action>Toggle</Action>
+     </Button>
+    </Frame>
+    <Frame Caption="LUZ BRANCA" ID="26" Page="0">
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279375911</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <WindowState Visible="True" X="622" Y="376" Width="296" Height="284"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>False</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Label Caption="Conferência de toda a luz" ID="28">
+      <WindowState Visible="True" X="8" Y="240" Width="280" Height="36"/>
+      <Appearance>
+       <ForegroundColor>4292009194</ForegroundColor>
+       <BackgroundColor>4279375911</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Button Caption="LUZ BRANCA" ID="27">
+      <WindowState Visible="True" X="8" Y="8" Width="280" Height="222"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4282997097</BackgroundColor>
+       <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="198"/>
+      <Action>Toggle</Action>
+     </Button>
+    </Frame>
+    <Frame Caption="APAGAR CULTO" ID="29" Page="0">
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279375911</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <WindowState Visible="True" X="928" Y="376" Width="296" Height="284"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>False</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Label Caption="Apaga também os MOVEs" ID="31">
+      <WindowState Visible="True" X="8" Y="240" Width="280" Height="36"/>
+      <Appearance>
+       <ForegroundColor>4292009194</ForegroundColor>
+       <BackgroundColor>4279375911</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Button Caption="APAGAR CULTO" ID="30">
+      <WindowState Visible="True" X="8" Y="8" Width="280" Height="222"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4285805127</BackgroundColor>
+       <Font>Segoe UI,17,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="199"/>
+      <Action>Toggle</Action>
+     </Button>
+    </Frame>
+    <Button Caption="PISCA LENTO" ID="33" Page="1">
+     <WindowState Visible="True" X="10" Y="82" Width="296" Height="284"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="335"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="PISCA RAPIDO" ID="34" Page="1">
+     <WindowState Visible="True" X="316" Y="82" Width="296" Height="284"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="337"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="PULSO SUAVE" ID="35" Page="1">
+     <WindowState Visible="True" X="622" Y="82" Width="296" Height="284"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="346"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="ALTERNADO" ID="36" Page="1">
+     <WindowState Visible="True" X="928" Y="82" Width="296" Height="284"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="350"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="DUPLO FLASH" ID="37" Page="1">
+     <WindowState Visible="True" X="10" Y="376" Width="296" Height="284"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="352"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="VARREDURA" ID="38" Page="1">
+     <WindowState Visible="True" X="316" Y="376" Width="296" Height="284"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="376"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="CAUDA" ID="464" Page="1">
+     <WindowState Visible="True" X="622" Y="376" Width="296" Height="284"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="617"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="LUZ CONTINUA" ID="512" Page="1">
+     <WindowState Visible="True" X="928" Y="376" Width="296" Height="284"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4278216281</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="377"/>
+     <Action>Toggle</Action>
+    </Button>
+   </Frame>
   </Frame>
-  <Frame Caption="PAR LED" ID="44">
+  <Frame Caption="CORES" ID="44">
    <Appearance>
     <ForegroundColor>4293916156</ForegroundColor>
     <BackgroundColor>4278717204</BackgroundColor>
@@ -27765,7 +27781,7 @@
    <ShowEnableButton>False</ShowEnableButton>
    <Collapsed>False</Collapsed>
    <Disabled>False</Disabled>
-   <Label Caption="Um único grupo: a cor e a barra TODOS OS PAR controlam os 16 aparelhos juntos." ID="46">
+   <Label Caption="Escolha o grupo no seletor. A fumaça é independente das luzes." ID="46">
     <WindowState Visible="True" X="16" Y="48" Width="950" Height="26"/>
     <Appearance>
      <ForegroundColor>4289905622</ForegroundColor>
@@ -27781,7 +27797,7 @@
      <Font>Segoe UI,9,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Label Caption="PAR LED" ID="45">
+   <Label Caption="Cores e fumaça" ID="45">
     <WindowState Visible="True" X="16" Y="10" Width="950" Height="36"/>
     <Appearance>
      <ForegroundColor>4294178815</ForegroundColor>
@@ -27789,283 +27805,6 @@
      <Font>Segoe UI,19,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <SoloFrame Caption="BORDA DOS PAR" ID="476">
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4279970616</BackgroundColor>
-     <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="16" Y="526" Width="1508" Height="210"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="BORDA / TODOS OS PAR / FUNCOES DO PERFIL" ID="484">
-     <WindowState Visible="True" X="20" Y="6" Width="1124" Height="28"/>
-     <Appearance>
-      <ForegroundColor>4288473051</ForegroundColor>
-      <BackgroundColor>4279382858</BackgroundColor>
-      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="BORDA 5" ID="482">
-     <WindowState Visible="True" X="778" Y="120" Width="356" Height="68"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="632"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="BORDA 4" ID="481">
-     <WindowState Visible="True" X="397" Y="120" Width="356" Height="68"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="631"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="BORDA 1" ID="478">
-     <WindowState Visible="True" X="397" Y="42" Width="356" Height="68"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="628"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="BORDA OFF" ID="477">
-     <WindowState Visible="True" X="16" Y="42" Width="356" Height="68"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="627"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="BORDA 3" ID="480">
-     <WindowState Visible="True" X="16" Y="120" Width="356" Height="68"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="630"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="BORDA 2" ID="479">
-     <WindowState Visible="True" X="778" Y="42" Width="356" Height="68"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="629"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Slider Caption="VELOCIDADE BORDA" ID="483" WidgetStyle="Slider" InvertedAppearance="false">
-     <WindowState Visible="True" X="1150" Y="30" Width="335" Height="168"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4279508532</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="0">
-      <Channel Fixture="500">9</Channel>
-      <Channel Fixture="501">9</Channel>
-      <Channel Fixture="502">9</Channel>
-      <Channel Fixture="503">9</Channel>
-      <Channel Fixture="504">9</Channel>
-      <Channel Fixture="505">9</Channel>
-      <Channel Fixture="506">9</Channel>
-      <Channel Fixture="507">9</Channel>
-      <Channel Fixture="508">9</Channel>
-      <Channel Fixture="509">9</Channel>
-      <Channel Fixture="524">9</Channel>
-      <Channel Fixture="525">9</Channel>
-      <Channel Fixture="526">9</Channel>
-      <Channel Fixture="527">9</Channel>
-      <Channel Fixture="528">9</Channel>
-      <Channel Fixture="529">9</Channel>
-     </Level>
-    </Slider>
-   </SoloFrame>
-   <Frame Caption="TODOS OS PAR" ID="56">
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279375911</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="16" Y="84" Width="1508" Height="432"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="16 PAR LEDs / COR E INTENSIDADE DO GRUPO" ID="57">
-     <WindowState Visible="True" X="16" Y="8" Width="1200" Height="26"/>
-     <Appearance>
-      <ForegroundColor>4288473051</ForegroundColor>
-      <BackgroundColor>4279382858</BackgroundColor>
-      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Button Caption="ROSA" ID="64">
-     <WindowState Visible="True" X="620" Y="214" Width="288" Height="156"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4286993521</BackgroundColor>
-      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="206"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="VERDE" ID="63">
-     <WindowState Visible="True" X="318" Y="214" Width="288" Height="156"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4281037143</BackgroundColor>
-      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="205"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="APAGAR" ID="65">
-     <WindowState Visible="True" X="922" Y="214" Width="288" Height="156"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4285609289</BackgroundColor>
-      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="207"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="VERMELHO" ID="62">
-     <WindowState Visible="True" X="16" Y="214" Width="288" Height="156"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4287709772</BackgroundColor>
-      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="204"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="AZUL" ID="60">
-     <WindowState Visible="True" X="620" Y="42" Width="288" Height="156"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4280834437</BackgroundColor>
-      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="202"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="AMBAR" ID="59">
-     <WindowState Visible="True" X="318" Y="42" Width="288" Height="156"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4286077739</BackgroundColor>
-      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="201"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="BRANCO" ID="58">
-     <WindowState Visible="True" X="16" Y="42" Width="288" Height="156"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4283523954</BackgroundColor>
-      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="200"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="ROXO" ID="61">
-     <WindowState Visible="True" X="922" Y="42" Width="288" Height="156"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4284958595</BackgroundColor>
-      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="203"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Slider Caption="TODOS OS PAR" ID="209" WidgetStyle="Slider" InvertedAppearance="false">
-     <WindowState Visible="True" X="1254" Y="34" Width="232" Height="370"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4279508532</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Input ID="0" Universe="2" Channel="165"/>
-     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-     <Level LowLimit="0" HighLimit="255" Value="255">
-      <Channel Fixture="500">0</Channel>
-      <Channel Fixture="501">0</Channel>
-      <Channel Fixture="502">0</Channel>
-      <Channel Fixture="503">0</Channel>
-      <Channel Fixture="504">0</Channel>
-      <Channel Fixture="505">0</Channel>
-      <Channel Fixture="506">0</Channel>
-      <Channel Fixture="507">0</Channel>
-      <Channel Fixture="508">0</Channel>
-      <Channel Fixture="509">0</Channel>
-      <Channel Fixture="524">0</Channel>
-      <Channel Fixture="525">0</Channel>
-      <Channel Fixture="526">0</Channel>
-      <Channel Fixture="527">0</Channel>
-      <Channel Fixture="528">0</Channel>
-      <Channel Fixture="529">0</Channel>
-     </Level>
-    </Slider>
-   </Frame>
-   <Button Caption="PULSO SUAVE" ID="52">
-    <WindowState Visible="True" X="450" Y="748" Width="206" Height="68"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="232"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="VARREDURA" ID="55">
-    <WindowState Visible="True" X="1101" Y="748" Width="206" Height="68"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="250"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="CAUDA" ID="465">
-    <WindowState Visible="True" X="1318" Y="748" Width="206" Height="68"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="565"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="PISCA LENTO" ID="50">
-    <WindowState Visible="True" X="16" Y="748" Width="206" Height="68"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="221"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="PARAR EFEITOS" ID="47">
     <WindowState Visible="True" X="990" Y="12" Width="262" Height="54"/>
     <Appearance>
@@ -28074,36 +27813,6 @@
      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
     <Function ID="377"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="DUPLO FLASH" ID="54">
-    <WindowState Visible="True" X="884" Y="748" Width="206" Height="68"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="238"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="PISCA RAPIDO" ID="51">
-    <WindowState Visible="True" X="233" Y="748" Width="206" Height="68"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="223"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="ALTERNADO" ID="53">
-    <WindowState Visible="True" X="667" Y="748" Width="206" Height="68"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="236"/>
     <Action>Toggle</Action>
    </Button>
    <Button Caption="BLACKOUT" ID="48">
@@ -28338,597 +28047,894 @@
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
     <Level LowLimit="0" HighLimit="255" Value="121"/>
    </Slider>
-  </Frame>
-  <Frame Caption="OUTRAS LUZES" ID="210">
-   <Appearance>
-    <ForegroundColor>4293916156</ForegroundColor>
-    <BackgroundColor>4278717204</BackgroundColor>
-    <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-   </Appearance>
-   <WindowState Visible="True" X="0" Y="0" Width="1540" Height="850"/>
-   <AllowResize>False</AllowResize>
-   <ShowHeader>False</ShowHeader>
-   <ShowEnableButton>False</ShowEnableButton>
-   <Collapsed>False</Collapsed>
-   <Disabled>False</Disabled>
-   <Label Caption="IEVVA  /  UNIVERSO 1  /  OPERACAO" ID="215">
-    <WindowState Visible="True" X="16" Y="826" Width="1508" Height="18"/>
-    <Appearance>
-     <ForegroundColor>4287604415</ForegroundColor>
-     <BackgroundColor>4278717204</BackgroundColor>
-     <Font>Segoe UI,9,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-   </Label>
-   <Label Caption="Cores e níveis por grupo. Os efeitos alteram somente o dimmer do grupo escolhido." ID="212">
-    <WindowState Visible="True" X="16" Y="48" Width="950" Height="26"/>
-    <Appearance>
-     <ForegroundColor>4289905622</ForegroundColor>
-     <BackgroundColor>4278717204</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-   </Label>
-   <Label Caption="Outras luzes" ID="211">
-    <WindowState Visible="True" X="16" Y="10" Width="950" Height="36"/>
-    <Appearance>
-     <ForegroundColor>4294178815</ForegroundColor>
-     <BackgroundColor>4278717204</BackgroundColor>
-     <Font>Segoe UI,19,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-   </Label>
-   <Frame Caption="COB" ID="216">
+   <Frame Caption="PAR  /  ESTROBOS  /  COB  /  BORDAS  /  RITMOS" ID="3001">
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4279375911</BackgroundColor>
      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
-    <WindowState Visible="True" X="16" Y="84" Width="746" Height="510"/>
+    <WindowState Visible="True" X="16" Y="84" Width="1508" Height="512"/>
     <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
+    <ShowHeader>True</ShowHeader>
     <ShowEnableButton>False</ShowEnableButton>
     <Collapsed>False</Collapsed>
     <Disabled>False</Disabled>
-    <Label Caption="COB" ID="217">
-     <WindowState Visible="True" X="16" Y="8" Width="714" Height="26"/>
-     <Appearance>
-      <ForegroundColor>4288473051</ForegroundColor>
-      <BackgroundColor>4279382858</BackgroundColor>
-      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Label Caption="RITMOS / CORES PRESERVADAS" ID="229">
-     <WindowState Visible="True" X="16" Y="364" Width="714" Height="22"/>
-     <Appearance>
-      <ForegroundColor>4289520090</ForegroundColor>
-      <BackgroundColor>4279375911</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Frame Caption="NIVEIS COB" ID="222">
+    <Multipage PagesNum="5" CurrentPage="0"/>
+    <Shortcut Page="0" Name="PAR LED"/>
+    <Shortcut Page="1" Name="Estrobos"/>
+    <Shortcut Page="2" Name="COB"/>
+    <Shortcut Page="3" Name="Bordas"/>
+    <Shortcut Page="4" Name="Ritmos"/>
+    <Frame Caption="TODOS OS PAR" ID="56" Page="0">
      <Appearance>
       <ForegroundColor>4293916156</ForegroundColor>
       <BackgroundColor>4279375911</BackgroundColor>
       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <WindowState Visible="True" X="12" Y="154" Width="722" Height="200"/>
+     <WindowState Visible="True" X="0" Y="40" Width="1506" Height="432"/>
      <AllowResize>True</AllowResize>
      <ShowHeader>False</ShowHeader>
      <ShowEnableButton>False</ShowEnableButton>
      <Collapsed>False</Collapsed>
      <Disabled>False</Disabled>
-     <Label Caption="APARELHOS" ID="227">
-      <WindowState Visible="True" X="8" Y="4" Width="706" Height="22"/>
+     <Label Caption="16 PAR LEDs / COR E INTENSIDADE DO GRUPO" ID="57">
+      <WindowState Visible="True" X="16" Y="8" Width="1200" Height="26"/>
+      <Appearance>
+       <ForegroundColor>4288473051</ForegroundColor>
+       <BackgroundColor>4279382858</BackgroundColor>
+       <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Button Caption="ROSA" ID="64">
+      <WindowState Visible="True" X="620" Y="214" Width="288" Height="156"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4286993521</BackgroundColor>
+       <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="206"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="VERDE" ID="63">
+      <WindowState Visible="True" X="318" Y="214" Width="288" Height="156"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4281037143</BackgroundColor>
+       <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="205"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="APAGAR" ID="65">
+      <WindowState Visible="True" X="922" Y="214" Width="288" Height="156"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4285609289</BackgroundColor>
+       <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="207"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="VERMELHO" ID="62">
+      <WindowState Visible="True" X="16" Y="214" Width="288" Height="156"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4287709772</BackgroundColor>
+       <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="204"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="AZUL" ID="60">
+      <WindowState Visible="True" X="620" Y="42" Width="288" Height="156"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4280834437</BackgroundColor>
+       <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="202"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="AMBAR" ID="59">
+      <WindowState Visible="True" X="318" Y="42" Width="288" Height="156"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4286077739</BackgroundColor>
+       <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="201"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="BRANCO" ID="58">
+      <WindowState Visible="True" X="16" Y="42" Width="288" Height="156"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4283523954</BackgroundColor>
+       <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="200"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="ROXO" ID="61">
+      <WindowState Visible="True" X="922" Y="42" Width="288" Height="156"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4284958595</BackgroundColor>
+       <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="203"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Slider Caption="TODOS OS PAR" ID="209" WidgetStyle="Slider" InvertedAppearance="false">
+      <WindowState Visible="True" X="1254" Y="34" Width="232" Height="370"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4279508532</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Input ID="0" Universe="2" Channel="165"/>
+      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="255">
+       <Channel Fixture="500">0</Channel>
+       <Channel Fixture="501">0</Channel>
+       <Channel Fixture="502">0</Channel>
+       <Channel Fixture="503">0</Channel>
+       <Channel Fixture="504">0</Channel>
+       <Channel Fixture="505">0</Channel>
+       <Channel Fixture="506">0</Channel>
+       <Channel Fixture="507">0</Channel>
+       <Channel Fixture="508">0</Channel>
+       <Channel Fixture="509">0</Channel>
+       <Channel Fixture="524">0</Channel>
+       <Channel Fixture="525">0</Channel>
+       <Channel Fixture="526">0</Channel>
+       <Channel Fixture="527">0</Channel>
+       <Channel Fixture="528">0</Channel>
+       <Channel Fixture="529">0</Channel>
+      </Level>
+     </Slider>
+    </Frame>
+    <Frame Caption="ESTROBOS" ID="236" Page="1">
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279375911</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <WindowState Visible="True" X="4" Y="34" Width="1498" Height="470"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>False</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Label Caption="ESTROBOS" ID="237">
+      <WindowState Visible="True" X="32" Y="7" Width="1428" Height="24"/>
+      <Appearance>
+       <ForegroundColor>4288473051</ForegroundColor>
+       <BackgroundColor>4279382858</BackgroundColor>
+       <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Label Caption="RITMOS / CORES PRESERVADAS" ID="249">
+      <WindowState Visible="True" X="32" Y="331" Width="1428" Height="20"/>
       <Appearance>
        <ForegroundColor>4289520090</ForegroundColor>
        <BackgroundColor>4279375911</BackgroundColor>
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
      </Label>
-     <Slider Caption="GRUPO" ID="228" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="576" Y="28" Width="136" Height="166"/>
+     <Frame Caption="NIVEIS ESTROBOS" ID="242">
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
+       <BackgroundColor>4279375911</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <WindowState Visible="True" X="24" Y="140" Width="1444" Height="182"/>
+      <AllowResize>True</AllowResize>
+      <ShowHeader>False</ShowHeader>
+      <ShowEnableButton>False</ShowEnableButton>
+      <Collapsed>False</Collapsed>
+      <Disabled>False</Disabled>
+      <Label Caption="APARELHOS" ID="247">
+       <WindowState Visible="True" X="16" Y="4" Width="1412" Height="20"/>
+       <Appearance>
+        <ForegroundColor>4289520090</ForegroundColor>
+        <BackgroundColor>4279375911</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+      </Label>
+      <Slider Caption="BRANCO" ID="2550" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="1204" Y="25" Width="220" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="0"/>
+       <Adjust Attribute="0" Function="898"/>
+      </Slider>
+      <Slider Caption="02" ID="244" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="492" Y="25" Width="220" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <Input ID="0" Universe="2" Channel="166"/>
+       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="255">
+        <Channel Fixture="517">0</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="01" ID="243" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="730" Y="25" Width="220" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <Input ID="0" Universe="2" Channel="166"/>
+       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="255">
+        <Channel Fixture="516">0</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="04" ID="246" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="16" Y="25" Width="220" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <Input ID="0" Universe="2" Channel="166"/>
+       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="255">
+        <Channel Fixture="519">0</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="03" ID="245" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="254" Y="25" Width="220" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <Input ID="0" Universe="2" Channel="166"/>
+       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="255">
+        <Channel Fixture="518">0</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="GRUPO" ID="248" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="968" Y="25" Width="220" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <Input ID="0" Universe="2" Channel="166"/>
+       <SliderMode ValueDisplayStyle="Percentage">Submaster</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="255"/>
+      </Slider>
+     </Frame>
+     <Button Caption="ROSA" ID="526">
+      <WindowState Visible="True" X="744" Y="70" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4289338962</BackgroundColor>
        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <Input ID="0" Universe="2" Channel="166"/>
-      <SliderMode ValueDisplayStyle="Percentage">Submaster</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255"/>
-     </Slider>
-     <Slider Caption="04" ID="226" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="8" Y="28" Width="136" Height="166"/>
+      <Function ID="818"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="AMARELO" ID="530">
+      <WindowState Visible="True" X="744" Y="102" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4288117534</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="838"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="PISCA LENTO" ID="250">
+      <WindowState Visible="True" X="24" Y="359" Width="348" Height="44"/>
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <Input ID="0" Universe="2" Channel="166"/>
-      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255">
-       <Channel Fixture="515">0</Channel>
-      </Level>
-     </Slider>
-     <Slider Caption="03" ID="225" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="150" Y="28" Width="136" Height="166"/>
+      <Function ID="281"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="DUPLO FLASH" ID="254">
+      <WindowState Visible="True" X="24" Y="408" Width="348" Height="44"/>
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <Input ID="0" Universe="2" Channel="166"/>
-      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255">
-       <Channel Fixture="514">0</Channel>
-      </Level>
-     </Slider>
-     <Slider Caption="01" ID="223" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="434" Y="28" Width="136" Height="166"/>
+      <Function ID="298"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="PULSO SUAVE" ID="252">
+      <WindowState Visible="True" X="736" Y="359" Width="348" Height="44"/>
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <Input ID="0" Universe="2" Channel="166"/>
-      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255">
-       <Channel Fixture="512">0</Channel>
-      </Level>
-     </Slider>
-     <Slider Caption="02" ID="224" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="292" Y="28" Width="136" Height="166"/>
+      <Function ID="292"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="CAUDA" ID="467">
+      <WindowState Visible="True" X="736" Y="408" Width="348" Height="44"/>
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <Input ID="0" Universe="2" Channel="166"/>
-      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255">
-       <Channel Fixture="513">0</Channel>
-      </Level>
-     </Slider>
+      <Function ID="577"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="PISCA RAPIDO" ID="251">
+      <WindowState Visible="True" X="380" Y="359" Width="348" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="283"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="ALTERNADO" ID="253">
+      <WindowState Visible="True" X="1092" Y="359" Width="348" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="296"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="CIANO" ID="527">
+      <WindowState Visible="True" X="1100" Y="70" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4280190634</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="823"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="BRANCO" ID="238">
+      <WindowState Visible="True" X="32" Y="38" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4283523954</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="212"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="LAVANDA" ID="529">
+      <WindowState Visible="True" X="388" Y="102" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4284300433</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="833"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="VERDE" ID="525">
+      <WindowState Visible="True" X="388" Y="70" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4280199710</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="813"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="LUZ CONTINUA" ID="514">
+      <WindowState Visible="True" X="1092" Y="408" Width="348" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4278216281</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="377"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="AZUL" ID="239">
+      <WindowState Visible="True" X="744" Y="38" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4280834437</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="213"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="VARREDURA" ID="255">
+      <WindowState Visible="True" X="380" Y="408" Width="348" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="304"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="ROXO" ID="240">
+      <WindowState Visible="True" X="1100" Y="38" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4284958595</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="214"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="VERMELHO" ID="524">
+      <WindowState Visible="True" X="32" Y="70" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4289338910</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="808"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="AMBAR" ID="531">
+      <WindowState Visible="True" X="388" Y="38" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4285546786</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="843"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="APAGAR" ID="241">
+      <WindowState Visible="True" X="1100" Y="102" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4285609289</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="215"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="TURQUESA" ID="528">
+      <WindowState Visible="True" X="32" Y="102" Width="340" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4280193381</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="828"/>
+      <Action>Toggle</Action>
+     </Button>
     </Frame>
-    <Button Caption="PISCA RAPIDO" ID="231">
-     <WindowState Visible="True" X="190" Y="394" Width="174" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="256"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="QUENTE" ID="218">
-     <WindowState Visible="True" X="16" Y="42" Width="348" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4286274873</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="208"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="APAGAR" ID="221">
-     <WindowState Visible="True" X="382" Y="96" Width="348" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4285609289</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="211"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="DUPLO FLASH" ID="234">
-     <WindowState Visible="True" X="12" Y="448" Width="174" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="271"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="NEUTRO" ID="219">
-     <WindowState Visible="True" X="382" Y="42" Width="348" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4283262317</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="209"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="PULSO SUAVE" ID="232">
-     <WindowState Visible="True" X="368" Y="394" Width="174" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="265"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="VARREDURA" ID="235">
-     <WindowState Visible="True" X="190" Y="448" Width="174" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="277"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="LUZ CONTINUA" ID="513">
-     <WindowState Visible="True" X="546" Y="448" Width="174" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4278216281</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="377"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="PISCA LENTO" ID="230">
-     <WindowState Visible="True" X="12" Y="394" Width="174" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="254"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="CAUDA" ID="466">
-     <WindowState Visible="True" X="368" Y="448" Width="174" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="571"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="FRIO" ID="220">
-     <WindowState Visible="True" X="16" Y="96" Width="348" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4282214016</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="210"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="ALTERNADO" ID="233">
-     <WindowState Visible="True" X="546" Y="394" Width="174" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="269"/>
-     <Action>Toggle</Action>
-    </Button>
-   </Frame>
-   <Frame Caption="ESTROBOS" ID="236">
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279375911</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <WindowState Visible="True" X="778" Y="84" Width="746" Height="510"/>
-    <AllowResize>True</AllowResize>
-    <ShowHeader>False</ShowHeader>
-    <ShowEnableButton>False</ShowEnableButton>
-    <Collapsed>False</Collapsed>
-    <Disabled>False</Disabled>
-    <Label Caption="ESTROBOS" ID="237">
-     <WindowState Visible="True" X="16" Y="8" Width="714" Height="26"/>
-     <Appearance>
-      <ForegroundColor>4288473051</ForegroundColor>
-      <BackgroundColor>4279382858</BackgroundColor>
-      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Label Caption="RITMOS / CORES PRESERVADAS" ID="249">
-     <WindowState Visible="True" X="16" Y="364" Width="714" Height="22"/>
-     <Appearance>
-      <ForegroundColor>4289520090</ForegroundColor>
-      <BackgroundColor>4279375911</BackgroundColor>
-      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-    </Label>
-    <Frame Caption="NIVEIS ESTROBOS" ID="242">
+    <Frame Caption="COB" ID="216" Page="2">
      <Appearance>
       <ForegroundColor>4293916156</ForegroundColor>
       <BackgroundColor>4279375911</BackgroundColor>
       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <WindowState Visible="True" X="12" Y="154" Width="722" Height="200"/>
+     <WindowState Visible="True" X="4" Y="34" Width="1498" Height="470"/>
      <AllowResize>True</AllowResize>
      <ShowHeader>False</ShowHeader>
      <ShowEnableButton>False</ShowEnableButton>
      <Collapsed>False</Collapsed>
      <Disabled>False</Disabled>
-     <Label Caption="APARELHOS" ID="247">
-      <WindowState Visible="True" X="8" Y="4" Width="706" Height="22"/>
+     <Label Caption="COB" ID="217">
+      <WindowState Visible="True" X="32" Y="7" Width="1428" Height="24"/>
+      <Appearance>
+       <ForegroundColor>4288473051</ForegroundColor>
+       <BackgroundColor>4279382858</BackgroundColor>
+       <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Label Caption="RITMOS / CORES PRESERVADAS" ID="229">
+      <WindowState Visible="True" X="32" Y="331" Width="1428" Height="20"/>
       <Appearance>
        <ForegroundColor>4289520090</ForegroundColor>
        <BackgroundColor>4279375911</BackgroundColor>
        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
      </Label>
-     <Slider Caption="BRANCO" ID="2550" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="602" Y="28" Width="110" Height="166"/>
+     <Frame Caption="NIVEIS COB" ID="222">
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
-       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       <BackgroundColor>4279375911</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <SliderMode ValueDisplayStyle="Percentage">Adjust</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="0"/>
-      <Adjust Attribute="0" Function="898"/>
-     </Slider>
-     <Slider Caption="02" ID="244" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="246" Y="28" Width="110" Height="166"/>
+      <WindowState Visible="True" X="24" Y="140" Width="1444" Height="182"/>
+      <AllowResize>True</AllowResize>
+      <ShowHeader>False</ShowHeader>
+      <ShowEnableButton>False</ShowEnableButton>
+      <Collapsed>False</Collapsed>
+      <Disabled>False</Disabled>
+      <Label Caption="APARELHOS" ID="227">
+       <WindowState Visible="True" X="16" Y="4" Width="1412" Height="20"/>
+       <Appearance>
+        <ForegroundColor>4289520090</ForegroundColor>
+        <BackgroundColor>4279375911</BackgroundColor>
+        <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+      </Label>
+      <Slider Caption="GRUPO" ID="228" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="1152" Y="25" Width="272" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <Input ID="0" Universe="2" Channel="166"/>
+       <SliderMode ValueDisplayStyle="Percentage">Submaster</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="255"/>
+      </Slider>
+      <Slider Caption="04" ID="226" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="16" Y="25" Width="272" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <Input ID="0" Universe="2" Channel="166"/>
+       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="255">
+        <Channel Fixture="515">0</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="03" ID="225" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="300" Y="25" Width="272" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <Input ID="0" Universe="2" Channel="166"/>
+       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="255">
+        <Channel Fixture="514">0</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="01" ID="223" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="868" Y="25" Width="272" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <Input ID="0" Universe="2" Channel="166"/>
+       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="255">
+        <Channel Fixture="512">0</Channel>
+       </Level>
+      </Slider>
+      <Slider Caption="02" ID="224" WidgetStyle="Slider" InvertedAppearance="false">
+       <WindowState Visible="True" X="584" Y="25" Width="272" Height="149"/>
+       <Appearance>
+        <ForegroundColor>4293916156</ForegroundColor>
+        <BackgroundColor>4279508532</BackgroundColor>
+        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       </Appearance>
+       <Input ID="0" Universe="2" Channel="166"/>
+       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+       <Level LowLimit="0" HighLimit="255" Value="255">
+        <Channel Fixture="513">0</Channel>
+       </Level>
+      </Slider>
+     </Frame>
+     <Button Caption="PISCA RAPIDO" ID="231">
+      <WindowState Visible="True" X="380" Y="359" Width="348" Height="44"/>
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <Input ID="0" Universe="2" Channel="166"/>
-      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255">
-       <Channel Fixture="517">0</Channel>
-      </Level>
-     </Slider>
-     <Slider Caption="01" ID="243" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="365" Y="28" Width="110" Height="166"/>
+      <Function ID="256"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="QUENTE" ID="218">
+      <WindowState Visible="True" X="32" Y="38" Width="696" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4286274873</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="208"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="APAGAR" ID="221">
+      <WindowState Visible="True" X="764" Y="87" Width="696" Height="44"/>
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
-       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+       <BackgroundColor>4285609289</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <Input ID="0" Universe="2" Channel="166"/>
-      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255">
-       <Channel Fixture="516">0</Channel>
-      </Level>
-     </Slider>
-     <Slider Caption="04" ID="246" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="8" Y="28" Width="110" Height="166"/>
+      <Function ID="211"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="DUPLO FLASH" ID="234">
+      <WindowState Visible="True" X="24" Y="408" Width="348" Height="44"/>
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <Input ID="0" Universe="2" Channel="166"/>
-      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255">
-       <Channel Fixture="519">0</Channel>
-      </Level>
-     </Slider>
-     <Slider Caption="03" ID="245" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="127" Y="28" Width="110" Height="166"/>
+      <Function ID="271"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="NEUTRO" ID="219">
+      <WindowState Visible="True" X="764" Y="38" Width="696" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4283262317</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="209"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="PULSO SUAVE" ID="232">
+      <WindowState Visible="True" X="736" Y="359" Width="348" Height="44"/>
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <Input ID="0" Universe="2" Channel="166"/>
-      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255">
-       <Channel Fixture="518">0</Channel>
-      </Level>
-     </Slider>
-     <Slider Caption="GRUPO" ID="248" WidgetStyle="Slider" InvertedAppearance="false">
-      <WindowState Visible="True" X="484" Y="28" Width="110" Height="166"/>
+      <Function ID="265"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="VARREDURA" ID="235">
+      <WindowState Visible="True" X="380" Y="408" Width="348" Height="44"/>
       <Appearance>
        <ForegroundColor>4293916156</ForegroundColor>
-       <BackgroundColor>4279508532</BackgroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
        <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
       </Appearance>
-      <Input ID="0" Universe="2" Channel="166"/>
-      <SliderMode ValueDisplayStyle="Percentage">Submaster</SliderMode>
-      <Level LowLimit="0" HighLimit="255" Value="255"/>
-     </Slider>
+      <Function ID="277"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="LUZ CONTINUA" ID="513">
+      <WindowState Visible="True" X="1092" Y="408" Width="348" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4278216281</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="377"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="PISCA LENTO" ID="230">
+      <WindowState Visible="True" X="24" Y="359" Width="348" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="254"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="CAUDA" ID="466">
+      <WindowState Visible="True" X="736" Y="408" Width="348" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="571"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="FRIO" ID="220">
+      <WindowState Visible="True" X="32" Y="87" Width="696" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293455603</ForegroundColor>
+       <BackgroundColor>4282214016</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="210"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="ALTERNADO" ID="233">
+      <WindowState Visible="True" X="1092" Y="359" Width="348" Height="44"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="269"/>
+      <Action>Toggle</Action>
+     </Button>
     </Frame>
-    <Button Caption="ROSA" ID="526">
-     <WindowState Visible="True" X="372" Y="77" Width="170" Height="31"/>
+    <SoloFrame Caption="BORDA DOS PAR" ID="476" Page="3">
      <Appearance>
       <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4289338962</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      <BackgroundColor>4279970616</BackgroundColor>
+      <Font>Segoe UI,15,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <Function ID="818"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="AMARELO" ID="530">
-     <WindowState Visible="True" X="372" Y="112" Width="170" Height="31"/>
+     <WindowState Visible="True" X="0" Y="120" Width="1506" Height="210"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>False</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Label Caption="BORDA / TODOS OS PAR / FUNCOES DO PERFIL" ID="484">
+      <WindowState Visible="True" X="20" Y="6" Width="1124" Height="28"/>
+      <Appearance>
+       <ForegroundColor>4288473051</ForegroundColor>
+       <BackgroundColor>4279382858</BackgroundColor>
+       <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+     </Label>
+     <Button Caption="BORDA 5" ID="482">
+      <WindowState Visible="True" X="778" Y="120" Width="356" Height="68"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="632"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="BORDA 4" ID="481">
+      <WindowState Visible="True" X="397" Y="120" Width="356" Height="68"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="631"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="BORDA 1" ID="478">
+      <WindowState Visible="True" X="397" Y="42" Width="356" Height="68"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="628"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="BORDA OFF" ID="477">
+      <WindowState Visible="True" X="16" Y="42" Width="356" Height="68"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="627"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="BORDA 3" ID="480">
+      <WindowState Visible="True" X="16" Y="120" Width="356" Height="68"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="630"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Button Caption="BORDA 2" ID="479">
+      <WindowState Visible="True" X="778" Y="42" Width="356" Height="68"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4280824916</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <Function ID="629"/>
+      <Action>Toggle</Action>
+     </Button>
+     <Slider Caption="VELOCIDADE BORDA" ID="483" WidgetStyle="Slider" InvertedAppearance="false">
+      <WindowState Visible="True" X="1150" Y="30" Width="335" Height="168"/>
+      <Appearance>
+       <ForegroundColor>4293916156</ForegroundColor>
+       <BackgroundColor>4279508532</BackgroundColor>
+       <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      </Appearance>
+      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="500">9</Channel>
+       <Channel Fixture="501">9</Channel>
+       <Channel Fixture="502">9</Channel>
+       <Channel Fixture="503">9</Channel>
+       <Channel Fixture="504">9</Channel>
+       <Channel Fixture="505">9</Channel>
+       <Channel Fixture="506">9</Channel>
+       <Channel Fixture="507">9</Channel>
+       <Channel Fixture="508">9</Channel>
+       <Channel Fixture="509">9</Channel>
+       <Channel Fixture="524">9</Channel>
+       <Channel Fixture="525">9</Channel>
+       <Channel Fixture="526">9</Channel>
+       <Channel Fixture="527">9</Channel>
+       <Channel Fixture="528">9</Channel>
+       <Channel Fixture="529">9</Channel>
+      </Level>
+     </Slider>
+    </SoloFrame>
+    <Label Caption="RITMOS DOS 16 PAR LED" ID="211" Page="4">
+     <WindowState Visible="True" X="10" Y="50" Width="1486" Height="48"/>
      <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4288117534</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      <ForegroundColor>4294178815</ForegroundColor>
+      <BackgroundColor>4278717204</BackgroundColor>
+      <Font>Segoe UI,19,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <Function ID="838"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="PISCA LENTO" ID="250">
-     <WindowState Visible="True" X="12" Y="394" Width="174" Height="48"/>
+    </Label>
+    <Button Caption="PISCA LENTO" ID="50" Page="4">
+     <WindowState Visible="True" X="10" Y="110" Width="364" Height="183"/>
      <Appearance>
       <ForegroundColor>4293916156</ForegroundColor>
       <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <Function ID="281"/>
+     <Function ID="221"/>
      <Action>Toggle</Action>
     </Button>
-    <Button Caption="DUPLO FLASH" ID="254">
-     <WindowState Visible="True" X="12" Y="448" Width="174" Height="48"/>
+    <Button Caption="PISCA RAPIDO" ID="51" Page="4">
+     <WindowState Visible="True" X="384" Y="110" Width="364" Height="183"/>
      <Appearance>
       <ForegroundColor>4293916156</ForegroundColor>
       <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <Function ID="298"/>
+     <Function ID="223"/>
      <Action>Toggle</Action>
     </Button>
-    <Button Caption="PULSO SUAVE" ID="252">
-     <WindowState Visible="True" X="368" Y="394" Width="174" Height="48"/>
+    <Button Caption="PULSO SUAVE" ID="52" Page="4">
+     <WindowState Visible="True" X="758" Y="110" Width="364" Height="183"/>
      <Appearance>
       <ForegroundColor>4293916156</ForegroundColor>
       <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <Function ID="292"/>
+     <Function ID="232"/>
      <Action>Toggle</Action>
     </Button>
-    <Button Caption="CAUDA" ID="467">
-     <WindowState Visible="True" X="368" Y="448" Width="174" Height="48"/>
+    <Button Caption="ALTERNADO" ID="53" Page="4">
+     <WindowState Visible="True" X="1132" Y="110" Width="364" Height="183"/>
      <Appearance>
       <ForegroundColor>4293916156</ForegroundColor>
       <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <Function ID="577"/>
+     <Function ID="236"/>
      <Action>Toggle</Action>
     </Button>
-    <Button Caption="PISCA RAPIDO" ID="251">
-     <WindowState Visible="True" X="190" Y="394" Width="174" Height="48"/>
+    <Button Caption="DUPLO FLASH" ID="54" Page="4">
+     <WindowState Visible="True" X="10" Y="303" Width="364" Height="183"/>
      <Appearance>
       <ForegroundColor>4293916156</ForegroundColor>
       <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <Function ID="283"/>
+     <Function ID="238"/>
      <Action>Toggle</Action>
     </Button>
-    <Button Caption="ALTERNADO" ID="253">
-     <WindowState Visible="True" X="546" Y="394" Width="174" Height="48"/>
+    <Button Caption="VARREDURA" ID="55" Page="4">
+     <WindowState Visible="True" X="384" Y="303" Width="364" Height="183"/>
      <Appearance>
       <ForegroundColor>4293916156</ForegroundColor>
       <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <Function ID="296"/>
+     <Function ID="250"/>
      <Action>Toggle</Action>
     </Button>
-    <Button Caption="CIANO" ID="527">
-     <WindowState Visible="True" X="550" Y="77" Width="170" Height="31"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4280190634</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="823"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="BRANCO" ID="238">
-     <WindowState Visible="True" X="16" Y="42" Width="170" Height="31"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4283523954</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="212"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="LAVANDA" ID="529">
-     <WindowState Visible="True" X="194" Y="112" Width="170" Height="31"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4284300433</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="833"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="VERDE" ID="525">
-     <WindowState Visible="True" X="194" Y="77" Width="170" Height="31"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4280199710</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="813"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="LUZ CONTINUA" ID="514">
-     <WindowState Visible="True" X="546" Y="448" Width="174" Height="48"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4278216281</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="377"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="AZUL" ID="239">
-     <WindowState Visible="True" X="372" Y="42" Width="170" Height="31"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4280834437</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="213"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="VARREDURA" ID="255">
-     <WindowState Visible="True" X="190" Y="448" Width="174" Height="48"/>
+    <Button Caption="CAUDA" ID="465" Page="4">
+     <WindowState Visible="True" X="758" Y="303" Width="364" Height="183"/>
      <Appearance>
       <ForegroundColor>4293916156</ForegroundColor>
       <BackgroundColor>4280824916</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
      </Appearance>
-     <Function ID="304"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="ROXO" ID="240">
-     <WindowState Visible="True" X="550" Y="42" Width="170" Height="31"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4284958595</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="214"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="VERMELHO" ID="524">
-     <WindowState Visible="True" X="16" Y="77" Width="170" Height="31"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4289338910</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="808"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="AMBAR" ID="531">
-     <WindowState Visible="True" X="194" Y="42" Width="170" Height="31"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4285546786</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="843"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="APAGAR" ID="241">
-     <WindowState Visible="True" X="550" Y="112" Width="170" Height="31"/>
-     <Appearance>
-      <ForegroundColor>4293916156</ForegroundColor>
-      <BackgroundColor>4285609289</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="215"/>
-     <Action>Toggle</Action>
-    </Button>
-    <Button Caption="TURQUESA" ID="528">
-     <WindowState Visible="True" X="16" Y="112" Width="170" Height="31"/>
-     <Appearance>
-      <ForegroundColor>4293455603</ForegroundColor>
-      <BackgroundColor>4280193381</BackgroundColor>
-      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-     </Appearance>
-     <Function ID="828"/>
+     <Function ID="565"/>
      <Action>Toggle</Action>
     </Button>
    </Frame>
@@ -28993,248 +28999,277 @@
      <Adjust Attribute="0" Function="635"/>
     </Slider>
    </Frame>
-   <Button Caption="PARAR EFEITOS" ID="213">
-    <WindowState Visible="True" X="990" Y="12" Width="262" Height="54"/>
+   <Frame Caption="OUTRAS LUZES" ID="210">
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4278216281</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="377"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="BLACKOUT" ID="214">
-    <WindowState Visible="True" X="1262" Y="12" Width="262" Height="54"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4289994307</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="967"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Slider Caption="INTERNO / ESTADO 0" ID="2412" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="200"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="12"/>
-   </Slider>
-   <Slider Caption="INTERNO / SELECAO 2" ID="2520" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="238"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
-   </Slider>
-   <Slider Caption="INTERNO / SELECAO 1" ID="2519" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="237"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
-   </Slider>
-   <Slider Caption="INTERNO / ESTADO 3" ID="2415" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="203"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="57"/>
-   </Slider>
-   <Slider Caption="INTERNO / SELECAO 7" ID="2525" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="243"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="121"/>
-   </Slider>
-   <Slider Caption="INTERNO / SELECAO 6" ID="2524" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="242"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="121"/>
-   </Slider>
-   <Slider Caption="INTERNO / SELECAO 8" ID="2526" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="244"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="10"/>
-   </Slider>
-   <Slider Caption="INTERNO / SELECAO 3" ID="2521" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="239"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
-   </Slider>
-   <Slider Caption="INTERNO / SELECAO 0" ID="2518" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="236"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="26"/>
-   </Slider>
-   <Slider Caption="INTERNO / SELECAO 5" ID="2523" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="241"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="121"/>
-   </Slider>
-   <Slider Caption="INTERNO / SELECAO 4" ID="2522" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="240"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="121"/>
-   </Slider>
-   <Slider Caption="INTERNO / ESTADO 5" ID="2417" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="205"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="253"/>
-   </Slider>
-   <Slider Caption="INTERNO SINCRONIA" ID="2302" WidgetStyle="Slider" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
+     <BackgroundColor>4278717204</BackgroundColor>
      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
-    <Input ID="0" Universe="2" Channel="166"/>
-    <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="255">
-     <Channel Fixture="39">7</Channel>
-    </Level>
-   </Slider>
-   <Slider Caption="INTERNO / ESTADO 4" ID="2416" WidgetStyle="Knob" InvertedAppearance="false">
     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="204"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
-   </Slider>
-   <Slider Caption="INTERNO / RESSONÂNCIA ESTADO" ID="2626" WidgetStyle="Slider" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="179"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="41" Value="0"/>
-   </Slider>
-   <Slider Caption="INTERNO / RESSONÂNCIA TRANSIÇÃO" ID="2627" WidgetStyle="Slider" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="180"/>
-    <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="0"/>
-   </Slider>
-   <Slider Caption="INTERNO / ESTADO 2" ID="2414" WidgetStyle="Knob" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="202"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="1"/>
-   </Slider>
-   <Slider Caption="INTERNO / RESSONÂNCIA VELOCIDADE ZERADA" ID="2628" WidgetStyle="Slider" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="181"/>
-    <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="255" Value="0"/>
-   </Slider>
-   <Slider Caption="INTERNO / VELOCIDADE" ID="2692" WidgetStyle="Slider" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="177"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="132" Value="0"/>
-   </Slider>
-   <Slider Caption="INTERNO / TOQUES" ID="2704" WidgetStyle="Slider" InvertedAppearance="false">
-    <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
-    <Appearance>
-     <ForegroundColor>4293455603</ForegroundColor>
-     <BackgroundColor>4280299337</BackgroundColor>
-     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Input ID="0" Universe="2" Channel="185"/>
-    <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
-    <Level LowLimit="0" HighLimit="5" Value="3"/>
-   </Slider>
+    <AllowResize>False</AllowResize>
+    <ShowHeader>False</ShowHeader>
+    <ShowEnableButton>False</ShowEnableButton>
+    <Collapsed>False</Collapsed>
+    <Disabled>False</Disabled>
+    <Label Caption="IEVVA  /  UNIVERSO 1  /  OPERACAO" ID="215">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4287604415</ForegroundColor>
+      <BackgroundColor>4278717204</BackgroundColor>
+      <Font>Segoe UI,9,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+    </Label>
+    <Label Caption="Cores e níveis por grupo. Os efeitos alteram somente o dimmer do grupo escolhido." ID="212">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4289905622</ForegroundColor>
+      <BackgroundColor>4278717204</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+    </Label>
+    <Button Caption="PARAR EFEITOS" ID="213">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4278216281</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="377"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="BLACKOUT" ID="214">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4289994307</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="967"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Slider Caption="INTERNO / ESTADO 0" ID="2412" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="200"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="12"/>
+    </Slider>
+    <Slider Caption="INTERNO / SELECAO 2" ID="2520" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="238"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="1"/>
+    </Slider>
+    <Slider Caption="INTERNO / SELECAO 1" ID="2519" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="237"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="1"/>
+    </Slider>
+    <Slider Caption="INTERNO / ESTADO 3" ID="2415" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="203"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="57"/>
+    </Slider>
+    <Slider Caption="INTERNO / SELECAO 7" ID="2525" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="243"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="121"/>
+    </Slider>
+    <Slider Caption="INTERNO / SELECAO 6" ID="2524" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="242"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="121"/>
+    </Slider>
+    <Slider Caption="INTERNO / SELECAO 8" ID="2526" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="244"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="10"/>
+    </Slider>
+    <Slider Caption="INTERNO / SELECAO 3" ID="2521" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="239"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="1"/>
+    </Slider>
+    <Slider Caption="INTERNO / SELECAO 0" ID="2518" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="236"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="26"/>
+    </Slider>
+    <Slider Caption="INTERNO / SELECAO 5" ID="2523" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="241"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="121"/>
+    </Slider>
+    <Slider Caption="INTERNO / SELECAO 4" ID="2522" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="240"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="121"/>
+    </Slider>
+    <Slider Caption="INTERNO / ESTADO 5" ID="2417" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="205"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="253"/>
+    </Slider>
+    <Slider Caption="INTERNO SINCRONIA" ID="2302" WidgetStyle="Slider" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="166"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="255">
+      <Channel Fixture="39">7</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="INTERNO / ESTADO 4" ID="2416" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="204"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="1"/>
+    </Slider>
+    <Slider Caption="INTERNO / RESSONÂNCIA ESTADO" ID="2626" WidgetStyle="Slider" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="179"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="41" Value="0"/>
+    </Slider>
+    <Slider Caption="INTERNO / RESSONÂNCIA TRANSIÇÃO" ID="2627" WidgetStyle="Slider" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="180"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0"/>
+    </Slider>
+    <Slider Caption="INTERNO / ESTADO 2" ID="2414" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="202"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="1"/>
+    </Slider>
+    <Slider Caption="INTERNO / RESSONÂNCIA VELOCIDADE ZERADA" ID="2628" WidgetStyle="Slider" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="181"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0"/>
+    </Slider>
+    <Slider Caption="INTERNO / VELOCIDADE" ID="2692" WidgetStyle="Slider" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="177"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="132" Value="0"/>
+    </Slider>
+    <Slider Caption="INTERNO / TOQUES" ID="2704" WidgetStyle="Slider" InvertedAppearance="false">
+     <WindowState Visible="True" X="-100" Y="-100" Width="1" Height="1"/>
+     <Appearance>
+      <ForegroundColor>4293455603</ForegroundColor>
+      <BackgroundColor>4280299337</BackgroundColor>
+      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Input ID="0" Universe="2" Channel="185"/>
+     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="5" Value="3"/>
+    </Slider>
+   </Frame>
   </Frame>
   <Frame Caption="RESSONÂNCIA" ID="2600">
    <Appearance>
@@ -29519,7 +29554,7 @@
     <Level LowLimit="0" HighLimit="255" Value="0"/>
     <Adjust Attribute="4" Function="992"/>
    </Slider>
-   <Label Caption="VELOCIDADE   ·   Toque no TAP BPM no ritmo ou escolha uma velocidade fixa" ID="2612">
+   <Label Caption="VELOCIDADE   ·   Fixa ou TAP BPM" ID="2612">
     <WindowState Visible="True" X="16" Y="628" Width="1232" Height="38"/>
     <Appearance>
      <ForegroundColor>4289520090</ForegroundColor>
@@ -29899,7 +29934,7 @@
    <Collapsed>False</Collapsed>
    <Disabled>False</Disabled>
    <Button Caption="AMBAR + BRANCO" ID="2171">
-    <WindowState Visible="True" X="869" Y="502" Width="160" Height="58"/>
+    <WindowState Visible="True" X="869" Y="682" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4286667820</BackgroundColor>
@@ -29918,18 +29953,8 @@
     <Function ID="216"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="CORREDOR CENTRAL" ID="910">
-    <WindowState Visible="True" X="835" Y="342" Width="263" Height="107"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="891"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="AZUL + AMBAR" ID="2172">
-    <WindowState Visible="True" X="1040" Y="502" Width="160" Height="58"/>
+    <WindowState Visible="True" X="1040" Y="682" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4283716218</BackgroundColor>
@@ -29939,7 +29964,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="AZUL + BRANCO" ID="2170">
-    <WindowState Visible="True" X="698" Y="502" Width="160" Height="58"/>
+    <WindowState Visible="True" X="698" Y="682" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4281422723</BackgroundColor>
@@ -29949,7 +29974,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="VERM. + AZUL" ID="2173">
-    <WindowState Visible="True" X="1211" Y="502" Width="160" Height="58"/>
+    <WindowState Visible="True" X="1211" Y="682" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4286660452</BackgroundColor>
@@ -29959,7 +29984,7 @@
     <Action>Toggle</Action>
    </Button>
    <Button Caption="BRANCO" ID="2160">
-    <WindowState Visible="True" X="14" Y="502" Width="160" Height="58"/>
+    <WindowState Visible="True" X="14" Y="682" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4283655557</BackgroundColor>
@@ -29977,15 +30002,7 @@
     </Appearance>
    </Label>
    <Label Caption="02 / CORES DOS QUATRO MOVEs" ID="2151">
-    <WindowState Visible="True" X="14" Y="456" Width="1357" Height="36"/>
-    <Appearance>
-     <ForegroundColor>4288473051</ForegroundColor>
-     <BackgroundColor>4279382858</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-   </Label>
-   <Label Caption="03 / COREOGRAFIAS E OPTICA" ID="2152">
-    <WindowState Visible="True" X="14" Y="568" Width="1357" Height="36"/>
+    <WindowState Visible="True" X="14" Y="640" Width="1357" Height="32"/>
     <Appearance>
      <ForegroundColor>4288473051</ForegroundColor>
      <BackgroundColor>4279382858</BackgroundColor>
@@ -29993,7 +30010,7 @@
     </Appearance>
    </Label>
    <Label Caption="Movimentos" ID="2101">
-    <WindowState Visible="True" X="16" Y="10" Width="950" Height="36"/>
+    <WindowState Visible="True" X="16" Y="10" Width="680" Height="36"/>
     <Appearance>
      <ForegroundColor>4294178815</ForegroundColor>
      <BackgroundColor>4278717204</BackgroundColor>
@@ -30008,20 +30025,12 @@
      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
-   <Label Caption="Escolha um foco ou uma coreografia. Toque novamente na coreografia para parar." ID="2102">
-    <WindowState Visible="True" X="16" Y="48" Width="950" Height="26"/>
+   <Label Caption="Escolha posições, movimentos ou efeitos. As cores e o brilho são independentes." ID="2102">
+    <WindowState Visible="True" X="16" Y="48" Width="680" Height="26"/>
     <Appearance>
      <ForegroundColor>4289905622</ForegroundColor>
      <BackgroundColor>4278717204</BackgroundColor>
      <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-   </Label>
-   <Label Caption="01 / CENAS DE POSICAO" ID="2150">
-    <WindowState Visible="True" X="14" Y="164" Width="1357" Height="36"/>
-    <Appearance>
-     <ForegroundColor>4288473051</ForegroundColor>
-     <BackgroundColor>4279382858</BackgroundColor>
-     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
    </Label>
    <Slider Caption="INTERNO / ESTADO 5" ID="2423" WidgetStyle="Knob" InvertedAppearance="false">
@@ -30262,18 +30271,8 @@
     <SliderMode ValueDisplayStyle="Exact">Level</SliderMode>
     <Level LowLimit="0" HighLimit="41" Value="0"/>
    </Slider>
-   <Button Caption="MUSICOS" ID="902">
-    <WindowState Visible="True" X="562" Y="210" Width="263" Height="107"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4281410915</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="857"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="PADRÃO" ID="2103">
-    <WindowState Visible="True" X="990" Y="12" Width="262" Height="54"/>
+   <Button Caption="PADRÃO ÓPTICO" ID="2103">
+    <WindowState Visible="True" X="710" Y="12" Width="262" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4278216281</BackgroundColor>
@@ -30282,34 +30281,14 @@
     <Function ID="873"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="ORBITA" ID="2722">
-    <WindowState Visible="True" X="698" Y="615" Width="331" Height="57"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279719269</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1042"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="AZUL" ID="2161">
-    <WindowState Visible="True" X="185" Y="502" Width="160" Height="58"/>
+    <WindowState Visible="True" X="185" Y="682" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4280299337</BackgroundColor>
      <Font>Segoe UI,13,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
     <Function ID="877"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="LATERAIS" ID="905">
-    <WindowState Visible="True" X="14" Y="342" Width="263" Height="107"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4281024606</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="860"/>
     <Action>Toggle</Action>
    </Button>
    <Button Caption="APAGAR MOVES" ID="259">
@@ -30322,16 +30301,6 @@
     <Function ID="217"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="ONDA" ID="2721">
-    <WindowState Visible="True" X="356" Y="615" Width="331" Height="57"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279719269</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1041"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="BLACKOUT" ID="2104">
     <WindowState Visible="True" X="1262" Y="12" Width="262" Height="54"/>
     <Appearance>
@@ -30342,28 +30311,8 @@
     <Function ID="967"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="LATERAIS CRUZADAS" ID="904">
-    <WindowState Visible="True" X="1109" Y="210" Width="263" Height="107"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4281410915</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="859"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="PRISMA + GOBO / FORA" ID="2725">
-    <WindowState Visible="True" X="698" Y="682" Width="331" Height="57"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4282596201</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1044"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="PARAR MOVIMENTO" ID="2724">
-    <WindowState Visible="True" X="698" Y="748" Width="673" Height="57"/>
+    <WindowState Visible="True" X="14" Y="752" Width="1357" Height="60"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
      <BackgroundColor>4286594131</BackgroundColor>
@@ -30372,18 +30321,8 @@
     <Function ID="389"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="FRENTE DO ALTAR" ID="907">
-    <WindowState Visible="True" X="562" Y="342" Width="263" Height="107"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4281024606</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="862"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="AMBAR" ID="2162">
-    <WindowState Visible="True" X="356" Y="502" Width="160" Height="58"/>
+    <WindowState Visible="True" X="356" Y="682" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4287265561</BackgroundColor>
@@ -30392,28 +30331,8 @@
     <Function ID="878"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="UNIFORME" ID="2124">
-    <WindowState Visible="True" X="14" Y="748" Width="331" Height="57"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="867"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="CRUZADO" ID="2723">
-    <WindowState Visible="True" X="1040" Y="615" Width="331" Height="57"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279719269</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1043"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="VERMELHO" ID="2163">
-    <WindowState Visible="True" X="527" Y="502" Width="160" Height="58"/>
+    <WindowState Visible="True" X="527" Y="682" Width="160" Height="58"/>
     <Appearance>
      <ForegroundColor>4293455603</ForegroundColor>
      <BackgroundColor>4288958015</BackgroundColor>
@@ -30432,96 +30351,6 @@
     <Function ID="890"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="FUNDO DA IGREJA" ID="909">
-    <WindowState Visible="True" X="1109" Y="342" Width="263" Height="107"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4281024606</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="875"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="GOBO + PRISMA" ID="2123">
-    <WindowState Visible="True" X="356" Y="682" Width="331" Height="57"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="866"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="IGREJA" ID="901">
-    <WindowState Visible="True" X="288" Y="210" Width="263" Height="107"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4281410915</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="856"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="PRISMA + GOBO / DENTRO" ID="2726">
-    <WindowState Visible="True" X="1040" Y="682" Width="331" Height="57"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4282596201</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1045"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="TETO" ID="906">
-    <WindowState Visible="True" X="288" Y="342" Width="263" Height="107"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4281024606</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="861"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="PRISMA FIXO" ID="2121">
-    <WindowState Visible="True" X="14" Y="682" Width="331" Height="57"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="864"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="UNIFORME + PRISMA" ID="2125">
-    <WindowState Visible="True" X="356" Y="748" Width="331" Height="57"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4280824916</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="868"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="LEQUE" ID="2720">
-    <WindowState Visible="True" X="14" Y="615" Width="331" Height="57"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4279719269</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="1040"/>
-    <Action>Toggle</Action>
-   </Button>
-   <Button Caption="PULPITO" ID="903">
-    <WindowState Visible="True" X="835" Y="210" Width="263" Height="107"/>
-    <Appearance>
-     <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4281410915</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
-    </Appearance>
-    <Function ID="858"/>
-    <Action>Toggle</Action>
-   </Button>
    <Button Caption="CENTRALIZAR OS QUATRO" ID="908">
     <WindowState Visible="True" X="700" Y="88" Width="328" Height="61"/>
     <Appearance>
@@ -30532,16 +30361,249 @@
     <Function ID="874"/>
     <Action>Toggle</Action>
    </Button>
-   <Button Caption="MINISTRO" ID="900">
-    <WindowState Visible="True" X="14" Y="210" Width="263" Height="107"/>
+   <Button Caption="PARAR EFEITOS" ID="3003">
+    <WindowState Visible="True" X="990" Y="12" Width="262" Height="54"/>
     <Appearance>
      <ForegroundColor>4293916156</ForegroundColor>
-     <BackgroundColor>4281410915</BackgroundColor>
-     <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     <BackgroundColor>4278216281</BackgroundColor>
+     <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
     </Appearance>
-    <Function ID="855"/>
+    <Function ID="377"/>
     <Action>Toggle</Action>
    </Button>
+   <Frame Caption="MOVEs  /  POSIÇÕES  ·  MOVIMENTO  ·  EFEITOS" ID="3002">
+    <Appearance>
+     <ForegroundColor>4293916156</ForegroundColor>
+     <BackgroundColor>4279375911</BackgroundColor>
+     <Font>Segoe UI,11,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+    </Appearance>
+    <WindowState Visible="True" X="14" Y="164" Width="1357" Height="462"/>
+    <AllowResize>True</AllowResize>
+    <ShowHeader>True</ShowHeader>
+    <ShowEnableButton>False</ShowEnableButton>
+    <Collapsed>False</Collapsed>
+    <Disabled>False</Disabled>
+    <Multipage PagesNum="3" CurrentPage="0"/>
+    <Shortcut Page="0" Name="Posições"/>
+    <Shortcut Page="1" Name="Movimento"/>
+    <Shortcut Page="2" Name="Efeitos"/>
+    <Label Caption="01 / CENAS DE POSICAO" ID="2150" Page="0">
+     <WindowState Visible="True" X="10" Y="38" Width="1337" Height="36"/>
+     <Appearance>
+      <ForegroundColor>4288473051</ForegroundColor>
+      <BackgroundColor>4279382858</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+    </Label>
+    <Button Caption="MINISTRO" ID="900" Page="0">
+     <WindowState Visible="True" X="10" Y="86" Width="259" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4281410915</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="855"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="IGREJA" ID="901" Page="0">
+     <WindowState Visible="True" X="279" Y="86" Width="259" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4281410915</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="856"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="MUSICOS" ID="902" Page="0">
+     <WindowState Visible="True" X="548" Y="86" Width="259" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4281410915</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="857"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="PULPITO" ID="903" Page="0">
+     <WindowState Visible="True" X="817" Y="86" Width="259" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4281410915</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="858"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="LATERAIS CRUZADAS" ID="904" Page="0">
+     <WindowState Visible="True" X="1086" Y="86" Width="259" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4281410915</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="859"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="LATERAIS" ID="905" Page="0">
+     <WindowState Visible="True" X="10" Y="273" Width="259" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4281024606</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="860"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="TETO" ID="906" Page="0">
+     <WindowState Visible="True" X="279" Y="273" Width="259" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4281024606</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="861"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="FRENTE DO ALTAR" ID="907" Page="0">
+     <WindowState Visible="True" X="548" Y="273" Width="259" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4281024606</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="862"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="CORREDOR CENTRAL" ID="910" Page="0">
+     <WindowState Visible="True" X="817" Y="273" Width="259" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,16,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="891"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="FUNDO DA IGREJA" ID="909" Page="0">
+     <WindowState Visible="True" X="1086" Y="273" Width="259" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4281024606</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="875"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Label Caption="COREOGRAFIAS" ID="2152" Page="1">
+     <WindowState Visible="True" X="10" Y="38" Width="1337" Height="36"/>
+     <Appearance>
+      <ForegroundColor>4288473051</ForegroundColor>
+      <BackgroundColor>4279382858</BackgroundColor>
+      <Font>Segoe UI,12,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+    </Label>
+    <Button Caption="LEQUE" ID="2720" Page="1">
+     <WindowState Visible="True" X="10" Y="86" Width="663" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279719269</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="1040"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="ONDA" ID="2721" Page="1">
+     <WindowState Visible="True" X="683" Y="86" Width="663" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279719269</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="1041"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="ORBITA" ID="2722" Page="1">
+     <WindowState Visible="True" X="10" Y="273" Width="663" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279719269</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="1042"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="CRUZADO" ID="2723" Page="1">
+     <WindowState Visible="True" X="683" Y="273" Width="663" Height="177"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4279719269</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="1043"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="PRISMA FIXO" ID="2121" Page="2">
+     <WindowState Visible="True" X="10" Y="48" Width="439" Height="194"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="864"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="GOBO + PRISMA" ID="2123" Page="2">
+     <WindowState Visible="True" X="459" Y="48" Width="439" Height="194"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="866"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="UNIFORME" ID="2124" Page="2">
+     <WindowState Visible="True" X="908" Y="48" Width="439" Height="194"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="867"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="UNIFORME + PRISMA" ID="2125" Page="2">
+     <WindowState Visible="True" X="10" Y="252" Width="439" Height="194"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4280824916</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="868"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="PRISMA + GOBO / FORA" ID="2725" Page="2">
+     <WindowState Visible="True" X="459" Y="252" Width="439" Height="194"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4282596201</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="1044"/>
+     <Action>Toggle</Action>
+    </Button>
+    <Button Caption="PRISMA + GOBO / DENTRO" ID="2726" Page="2">
+     <WindowState Visible="True" X="908" Y="252" Width="439" Height="194"/>
+     <Appearance>
+      <ForegroundColor>4293916156</ForegroundColor>
+      <BackgroundColor>4282596201</BackgroundColor>
+      <Font>Segoe UI,14,-1,5,600,0,0,0,0,0,0,0,0,0,0,1</Font>
+     </Appearance>
+     <Function ID="1045"/>
+     <Action>Toggle</Action>
+    </Button>
+   </Frame>
   </Frame>
   <Frame Caption="MOVIMENTO AVANÇADO" ID="275">
    <Appearance>

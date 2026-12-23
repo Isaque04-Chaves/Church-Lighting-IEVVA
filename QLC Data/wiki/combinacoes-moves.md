@@ -1,6 +1,6 @@
 # MOVEs • cor, desenho e brilho
 
-Em **Movimentos**, a posição e a óptica são escolhas distintas. Acender e Apagar trabalham sobre o dimmer CH6 com transição de 0,7 s. A roda de cor usa CH8. Os comandos de óptica preservam a roda. Para limpar uma combinação, pressione **Padrão**. Para iluminar em branco, selecione Branco também.
+Em **Movimentos**, a posição e a óptica são escolhas distintas. Acender e Apagar trabalham sobre o dimmer CH6 com transição de 0,7 s. A roda de cor usa CH8. Os comandos de óptica preservam a roda. Para limpar uma combinação, pressione **Padrão óptico**. Para iluminar em branco, selecione Branco também.
 
 ## Cores disponíveis
 

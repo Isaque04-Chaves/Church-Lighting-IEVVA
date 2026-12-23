@@ -237,7 +237,7 @@ async function measureBeats(mode, interval) {
 
 socket.onopen = async () => {
   try {
-    await openPage(3);
+    await openPage(2);
     await wait(1100);
     const initial = await channels();
     call(979);
@@ -265,7 +265,7 @@ socket.onopen = async () => {
         await levels([low,255,255,255], 'PAR independente');
         for (const id of [243,223,503]) set(id,low);
         await levels([low,low,low,low], 'Redução individual');
-        for (const page of [1,2,4,5,0]) await openPage(page);
+        for (const page of [1,2,3,4,0]) await openPage(page);
         await levels([low,low,low,low], 'Sem retorno ao máximo após navegar');
         set(43,120);
         await levels(Array(4).fill(Math.round(low*120/255)), 'Geral após ajuste');
@@ -478,8 +478,8 @@ socket.onopen = async () => {
     await until(stateIs(stopCode), 'Comando manual interrompe a entrada');
     await until(stateIs(0), 'Comando manual assume o controle');
     await until(async () => (await channels())[4] === 255, 'Azul original voltou', 5000);
-    await openPage(2);
-    call(213); // Estrobos azuis em Outras Luzes.
+    await openPage(1);
+    call(213); // Estrobos azuis em Cores.
     await until(async () => {
       const frame = await channels();
       return strobeAddresses.every(address => frame.slice(address + 1, address + 5).join(',') === '0,0,255,0');
@@ -504,7 +504,7 @@ socket.onopen = async () => {
       const frame = await channels();
       return strobeAddresses.every(address => frame[address + 4] === 255 && fullWhitePanel(frame, address));
     }, 'Botão branco deixa os quatro canais em 255');
-    await openPage(3);
+    await openPage(2);
     call(632); // Borda 5 permanece configurada na base manual.
     await wait(250); // Aguarda a seleção da borda antes da troca.
     await until(async () => (await channels())[9] === 225, 'Borda ativada na saída manual');

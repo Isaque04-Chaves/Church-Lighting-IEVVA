@@ -145,6 +145,94 @@ function operatorFrame(widget, className) {
   return el;
 }
 
+// As páginas internas da mesa são locais a cada operador. Entregamos os
+// widgets originais ao renderizador, sem propagar trocas de painel via DMX.
+function compactConsole(data) {
+  const pages = data.pages.map(page => ({
+    ...page,
+    children:page.children.flatMap(w => [3000,3001,3002].includes(w.id)
+      ? w.children.map(child=>({...child,page:0,visible:true})) : [w])
+  }));
+  return {...data,pages};
+}
+
+function switchPanels(parent, before, labels, groups) {
+  const nav = document.createElement('div');
+  nav.className = 'panel-switch';
+  nav.setAttribute('role','group');
+  nav.setAttribute('aria-label','Seções de '+parent.dataset.console);
+  before.before(nav);
+  const select = index => groups.forEach((group,i)=>{
+    nav.children[i].setAttribute('aria-pressed',String(i===index));
+    group.forEach(el=>el.hidden=i!==index);
+  });
+  labels.forEach((label,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label;
+    button.onclick=()=>select(i);
+    nav.appendChild(button);
+  });
+  select(0);
+}
+
+function compactColors(page, children, effects) {
+  const groups = [];
+  for (const id of [56,236,216]) {
+    const w=children.find(item=>item.id===id);
+    const holder=operatorContainer(page,id===56?'operator-pars operator-pars-unified':'operator-panels');
+    const card=operatorFrame(w,id===56?'operator-par':'operator-panel');
+    holder.appendChild(card);
+    if (id===56) {
+      card.appendChild(operatorEl(w.children.find(item=>item.type==='Slider')));
+      const details=document.createElement('details');
+      details.className='operator-rhythms';
+      const summary=document.createElement('summary');
+      summary.textContent='Efeitos de borda';
+      const border=operatorFrame(children.find(item=>item.id===476),'operator-panel');
+      border.classList.add('operator-border');
+      details.append(summary,border);
+      holder.appendChild(details);
+      effects(holder,children);
+    } else {
+      const content=card.querySelector(':scope > .vc-frame-content');
+      const levels=content.querySelector('.vc-frame');
+      const detail=document.createElement('details');
+      detail.className='operator-rhythms';
+      const title=document.createElement('summary');
+      title.textContent='Intensidades individuais';
+      detail.appendChild(title);
+      const levelsBody=levels.querySelector('.vc-frame-content');
+      const shared=operatorContainer(content,'shared-levels');
+      levelsBody.querySelectorAll('.vc-slider').forEach(slider=>{
+        if(![223,224,225,226,243,244,245,246].includes(+slider.dataset.id)) shared.appendChild(slider);
+      });
+      detail.appendChild(levels);
+      content.appendChild(detail);
+      effects(content,operatorSort(w.children));
+    }
+    groups.push([holder]);
+  }
+  switchPanels(page,groups[0][0],['PAR LED','Estrobos','COBs'],groups);
+  const smoke=operatorFrame(children.find(w=>w.id===469),'operator-panel');
+  smoke.classList.add('operator-smoke');
+  page.appendChild(smoke);
+  smoke.querySelectorAll('.vc-label').forEach(el=>{
+    if (el.textContent.startsWith('BASE EMISSAO')) el.hidden=true;
+  });
+}
+
+function compactMoves(page) {
+  const panels=['.operator-move-scene-buttons','.operator-dances','.operator-move-combinations:not(.operator-dances)'].map(sel=>page.querySelector(sel));
+  panels.forEach(el=>el.previousElementSibling.remove());
+  const optics=panels[2];
+  const reset=page.querySelector('[data-id="2103"]');
+  optics.appendChild(reset);
+  const stop=page.querySelector('[data-id="2724"]');
+  panels[0].before(stop);
+  switchPanels(page,stop,['Posições','Movimento','Efeitos'],panels.map(el=>[el]));
+}
+
 function operatorCompatibility(vcData) {
   const widgets = new Map();
   const collect = source => (source.children || []).forEach(widget => {
@@ -166,8 +254,8 @@ function operatorCompatibility(vcData) {
     widgets.get(2700)?.functionId === 981 && widgets.get(2701)?.sliderMode === 'Adjust' &&
     widgets.get(2616)?.functionId === 377 && widgets.get(2610)?.rangeHigh === 41;
   const compatible = vcData.app?.version === '5.2.2' &&
-    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
-    numericControls && manualControls && brightnessControls && paletteControls;
+    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'CORES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
+    [56,216,236,469,471,473,475,476,3003].every(id=>widgets.has(id)) && numericControls && manualControls && brightnessControls && paletteControls;
   return {compatible, brightnessControls, paletteControls, resonanceControls};
 }
 
@@ -198,7 +286,7 @@ function operatorReflow(vcData) {
   };
   (vcData.pages || []).forEach((page, index) => {
     const pageEl = vcRoot.querySelector(`[data-page-index="${index}"]`);
-    const children = operatorSort(page.children);
+    const children = operatorSort(page.children).filter(w=>w.id!==210);
     sortFrames(page);
     pageEl.classList.add('operator-page');
     pageEl.dataset.console = page.caption;
@@ -240,25 +328,8 @@ function operatorReflow(vcData) {
       const master = children.find(w => w.caption === 'MASTER');
       if (master) body.appendChild(operatorFrame(master, 'operator-master'));
       effects(pageEl, children);
-    } else if (page.caption === 'PAR LED') {
-      header.querySelectorAll('.vc-label')[1].textContent = 'Um único grupo: escolha a cor e ajuste o nível dos 16 PARs juntos.';
-      const cards = operatorContainer(pageEl, 'operator-pars operator-pars-unified', 'Grupo de todos os PARs');
-      const group = children.find(w => w.type === 'Frame' && w.caption === 'TODOS OS PAR');
-      if (group) {
-        const card = operatorFrame(group, 'operator-par'); cards.appendChild(card);
-        const slider = group.children.find(w => w.type === 'Slider');
-        if (slider) card.appendChild(operatorEl(slider));
-      }
-      const border = children.find(w => w.caption === 'BORDA DOS PAR');
-      if (border) { const el = operatorFrame(border, 'operator-panel'); el.classList.add('operator-border'); pageEl.appendChild(el); }
-      effects(pageEl, children);
-    } else if (page.caption === 'OUTRAS LUZES') {
-      const panels = operatorContainer(pageEl, 'operator-panels');
-      children.filter(w => w.type === 'Frame').forEach(w => {
-        const panel = operatorFrame(w, 'operator-panel'); panels.appendChild(panel);
-        if (w.caption === 'FUMACA') { panel.classList.add('operator-smoke'); w.children.filter(c => c.caption.startsWith('BASE EMISSAO')).forEach(c => operatorEl(c)?.remove()); }
-        if (w.caption !== 'FUMACA') effects(panel.querySelector(':scope > .vc-frame-content'), operatorSort(w.children));
-      });
+    } else if (page.caption === 'CORES') {
+      compactColors(pageEl,children,effects);
     } else if (page.caption === 'MOVIMENTO AVANÇADO') {
       const topActions=operatorContainer(pageEl,'operator-move-actions','Comandos de movimento');
       [297,298].forEach(id=>{const w=children.find(w=>w.id===id);if(w)topActions.appendChild(operatorEl(w));});
@@ -324,6 +395,7 @@ function operatorReflow(vcData) {
           el.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();if(operatorConnected()&&!vcRoot.inert)state.socket.send(`QLC+API|setFunctionStatus|${w.functionId}|1`);},true);
         });
       }
+      compactMoves(pageEl);
     }
     // These buttons exist only to preserve SoloFrame exclusivity; never expose them.
     pageEl.querySelectorAll('.vc-widget').forEach(el => {
@@ -363,15 +435,16 @@ function operatorReflow(vcData) {
 }
 
 renderPages = function (vcData) {
+  vcData = compactConsole(vcData);
   const localPage = Number.isInteger(state.selectedPage) && state.selectedPage >= 0 && state.selectedPage < (vcData.pages || []).length ? state.selectedPage : 0;
   nativeRenderPages({ ...vcData, selectedPage: localPage });
   operatorReflow(vcData);
   configureMobileNavigation();
 };
 
-// Keep the five top-level destinations; controls remain together in each page.
+
 function configureMobileNavigation() {
-  const names = ['CULTO', 'PAR LED', 'OUTRAS LUZES', 'RESSONÂNCIA', 'MOVIMENTOS', 'AVANÇADO'];
+  const names = ['CULTO', 'CORES', 'RESSONÂNCIA', 'MOVIMENTOS', 'TÉCNICO'];
   document.querySelectorAll('.page-tab').forEach((tab, i) => {
     tab.title = tab.textContent;
     tab.setAttribute('aria-label', tab.textContent);
@@ -550,6 +623,17 @@ function resonancePanel(page, children) {
   const label = document.createElement('h2');
   label.textContent = 'Velocidade';
   speeds.appendChild(label);
+  const speedSelect = document.createElement('select');
+  speedSelect.id='speedSelect';
+  speedSelect.setAttribute('aria-label','Velocidade');
+  speedSelect.add(new Option('TAP BPM','tap'));
+  speedSelect.options[0].disabled=true;
+  speeds.appendChild(speedSelect);
+  speedSelect.onchange=()=>{
+    if (!operatorConnected() || vcRoot.inert) return;
+    const button=operatorEl(children.find(w=>w.id===Number(speedSelect.value)));
+    if (button) button.click();
+  };
   resonanceSpeeds.forEach((percent, i) => {
     const widget = children.find(entry => entry.id === 2680 + i);
     const element = operatorEl(widget);
@@ -558,6 +642,8 @@ function resonancePanel(page, children) {
     const value = document.createElement('strong');
     value.textContent = percent + '%';
     element.replaceChildren(name, value);
+    speedSelect.add(new Option(name.textContent+' · '+value.textContent,widget.id));
+    element.hidden=true;
     speeds.appendChild(element);
     element.addEventListener('click', event => {
       event.preventDefault();
@@ -636,8 +722,8 @@ function resonanceLoad(consoleData) {
     if (property !== undefined) resonanceStatus[property] = resonanceValue(property, widget.value);
   }
   // O monitor de BPM é único, mesmo quando a mesa está em outra página.
-  const monitor = consoleData.pages[3]?.children?.find(entry => entry.id === 2701);
-  resonanceStatus.palette = Number(consoleData.pages[3]?.children?.find(w => w.id === 2719)?.value) || 0;
+  const monitor = consoleData.pages.find(p=>p.id===2600)?.children?.find(entry => entry.id === 2701);
+  resonanceStatus.palette = Number(consoleData.pages.find(p=>p.id===2600)?.children?.find(w => w.id === 2719)?.value) || 0;
   resonancePaletteRefresh();
   resonanceStatus.bpm = Number(monitor?.value) || 0;
   resonanceTempoRefresh();
@@ -656,6 +742,9 @@ function resonanceTempoRefresh() {
   const output = document.getElementById('tapReading');
   if (!output) return;
   const {bpm, taps} = resonanceStatus;
+  const speed = document.getElementById('speedSelect');
+  const index = resonanceSpeeds.indexOf(resonanceStatus.speed);
+  if (speed) speed.value = bpm ? 'tap' : String(2680+(index<0?3:index));
   updateBeatGuide(bpm, taps);
   const reading = bpm ? bpm + ' BPM' : '— BPM';
   const tip = taps === 1 ? 'Toque de novo' : !bpm ? 'Toque no ritmo' :

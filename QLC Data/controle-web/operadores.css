@@ -648,13 +648,8 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
 @media(min-width:1200px){.operator-move-actions-primary{grid-template-columns:repeat(4,minmax(0,1fr));}}
 
 
-.operator-panel .vc-frame[data-id="242"] > .vc-frame-content {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-@media (max-width: 700px) {
-  .operator-panel .vc-frame[data-id="242"] > .vc-frame-content {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+#vcRoot .operator-panel details .vc-frame > .vc-frame-content {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .resonance-buttons, .resonance-sliders {
@@ -882,7 +877,7 @@ body[data-operator-profile="technician"] #app #pagesBar {grid-template-columns:r
 @media(max-width:600px){
  #app #pagesBar,body[data-operator-profile="technician"] #app #pagesBar {grid-template-columns:repeat(6,minmax(0,1fr))}
  #app #pagesBar .page-tab {grid-column:span 2;font-size:13px !important;min-height:46px}
- body[data-operator-profile="operator"] #app #pagesBar .page-tab:nth-child(n+4) {grid-column:span 3}
+
 }
 
 #vcRoot .operator-move-tabs button {flex:1;border-radius:8px}
@@ -1168,4 +1163,41 @@ body {
 }
 @media(max-width:370px) {
  .operator-dances .scene-symbol {width:15px;height:15px}
+}
+
+/* Orbital 2 • uma seção por vez, com as paradas fora dos seletores. */
+body[data-operator-profile=operator] #app #pagesBar {grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-operator-profile=technician] #app #pagesBar {grid-template-columns:repeat(5,minmax(0,1fr))}
+#app #pagesBar .page-tab[hidden],#app #vcRoot .operator-page [hidden] {display:none!important}
+#app #pagesBar .page-tab:nth-child(n) {grid-column:auto}
+.panel-switch,.shared-levels {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;grid-column:1/-1}
+.panel-switch button,#speedSelect {
+ min-height:48px;font:650 15px Inter,system-ui,sans-serif;background:var(--surface);color:#fff;
+ border:1px solid var(--rim);border-radius:10px;cursor:pointer;min-width:0
+}
+.panel-switch button[aria-pressed=true] {background:var(--accent);color:#090c15}
+#vcRoot [data-console=CORES] :is(.operator-pars,.operator-panels) {grid-template-columns:minmax(0,1fr);flex:none}
+#vcRoot .operator-panel details,#vcRoot .operator-pars details {grid-column:1/-1;min-width:0}
+#vcRoot .operator-panel details .vc-frame {min-height:185px}
+#vcRoot .shared-levels .vc-slider {min-height:150px}
+#vcRoot .operator-smoke {flex:none}
+#vcRoot .operator-smoke .vc-frame-content {grid-template-columns:1fr 1fr 1.4fr}
+#vcRoot .operator-smoke [data-id="470"] {grid-column:1/-1}
+#vcRoot .operator-smoke .vc-slider {grid-row:2/4;min-height:150px}
+#vcRoot .operator-smoke :is([data-id="475"],[data-id="511"]) {grid-column:3;grid-row:auto}
+#vcRoot .operator-page .resonance-speeds {grid-template-columns:1fr}
+#speedSelect {width:100%;padding:0 12px;color-scheme:dark}
+#vcRoot .operator-move-combinations [data-id="2103"] {grid-column:1/-1}
+#vcRoot .operator-page>[data-id="2724"] {min-height:44px}
+@media(min-width:761px){
+ #vcRoot .resonance-sliders {grid-template-columns:1fr 1.25fr 1.3fr}
+}
+@media(max-width:760px){
+ body[data-operator-profile=operator] #app #pagesBar,body[data-operator-profile=technician] #app #pagesBar {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app #pagesBar .page-tab:nth-child(5) {grid-column:1/-1}
+ .panel-switch {gap:4px}
+ .panel-switch button {padding:4px;font-size:13px}
+ #vcRoot .operator-smoke .vc-frame-content {grid-template-columns:1fr 1fr}
+ #vcRoot .operator-smoke .vc-slider {grid-row:2}
+ #vcRoot .operator-smoke :is([data-id="475"],[data-id="511"]) {grid-column:1/-1}
 }

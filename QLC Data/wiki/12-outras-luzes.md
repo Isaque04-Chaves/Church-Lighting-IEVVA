@@ -1,8 +1,8 @@
-# Outras Luzes • frente e painéis
+# Cores • frente e painéis
 
-Localize os COBs à esquerda e os estrobos à direita na mesa. Cada conjunto tem quatro níveis individuais e uma barra de grupo. A fumaça tem controles próprios na parte inferior.
+Selecione COB ou Estrobos em Cores. Na web, abra Intensidades individuais para ajustar um aparelho. Cada conjunto tem quatro níveis individuais e uma barra de grupo. A fumaça tem controles próprios na parte inferior.
 
-![Controles de COB, estrobos e fumaça no QLC+](imagens/formacao/outras.png)
+![Estrobos e fumaça no QLC+](imagens/formacao/outras.png)
 
 Da plateia para o palco, os COBs seguem a ordem **04 (A369), 03 (A361), 02 (A353), 01 (A345)** da esquerda para a direita. A mesa, a vista 3D, os ritmos e as ressonâncias acompanham essa disposição.
 

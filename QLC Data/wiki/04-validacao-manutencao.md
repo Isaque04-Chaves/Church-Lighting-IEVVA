@@ -9,7 +9,7 @@ Se houver risco imediato, avise a liderança e priorize a segurança das pessoas
 | Os fachos apontam para as pessoas | Movimentos → Apagar MOVEs | Parar movimento. Escolha destino seguro antes de reacender. |
 | MOVEs sem luz | Confira Recepção, brilho dos quatro e geral | Escolha foco seguro, Padrão, cor e Acender MOVEs. |
 | Painéis com cor lavada | Confira a barra Branco | Reduza o branco e escolha novamente a cor. |
-| Fumaça se acumulando | Outras Luzes → Parar fumaça | Confira ejeção, avise o responsável e preserve as saídas. |
+| Fumaça se acumulando | Cores → Parar fumaça | Confira ejeção, avise o responsável e preserve as saídas. |
 | Tablet sem resposta | Avise e transfira ao PC | Confira a rede e espere Conectado. |
 | Tudo escuro | Garanta luz de serviço. Confira Blackout e geral com o líder. | Avise o técnico. Evite reiniciar a mesa ou mexer nos cabos durante o culto. |
 

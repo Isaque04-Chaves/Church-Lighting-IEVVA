@@ -6,9 +6,9 @@ Olhe da plateia para o púlpito. Use a tela de projeção como referência centr
 |---|---|---|
 | Uma faixa de 16 pontos de cor junto ao fundo | PAR LEDs, em uma única linha | PAR LED |
 | Quatro fachos que mudam de direção | MOVEs 01/02 à esquerda e 03/04 à direita | Movimentos |
-| Luz que permite ler o rosto e o púlpito | Quatro refletores COB de frente | Outras Luzes → COB |
-| Quatro painéis retangulares com cor e branco | Estrobos, também usados como luz contínua | Outras Luzes → Estrobos |
-| Névoa que evidencia o percurso do facho | Duas máquinas com comando conjunto | Outras Luzes → Fumaça |
+| Luz que permite ler o rosto e o púlpito | Quatro refletores COB de frente | Cores → COB |
+| Quatro painéis retangulares com cor e branco | Estrobos, também usados como luz contínua | Cores → Estrobos |
+| Névoa que evidencia o percurso do facho | Duas máquinas com comando conjunto | Cores → Fumaça |
 
 ## Leia a composição
 
