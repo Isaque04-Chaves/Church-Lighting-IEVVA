@@ -548,13 +548,13 @@ function addScore(light, seconds, beats, offset, energy, colors, optics, profile
     paletteAccents.push(profile);
 }
 addScore(rupture,2,4,.16,1,[[255,8,38],[42,18,238]],{outerColor:20},[58,209,1,180],440);
-addScore(ignition,2.6,4,.07,.90,[[215,9,0],[255,143,5]],{outerColor:110,innerColor:20},[45,200,1,177],460);
+addScore(ignition,2.25,4,.07,.90,[[215,9,0],[255,143,5]],{outerColor:110,innerColor:20},[45,200,1,177],460);
 addScore(echo,2,4,0,.82,[[235,20,127],[37,40,217]],{outerColor:55},[36,165,.94,161],480);
 addScore(kaleido,3.2,8,.5-1.6/15,.76,[[240,155,14],[0,182,209]],{prism:'all',outerColor:110},[62,191,.91,175],520);
 addScore(pendulum,2.7,8,0,.65,[[9,187,118],[20,65,233]],{outerColor:55},[58,186,.84,163],560);
 addScore(gravity,4,8,.5,.50,[[16,22,179],[157,34,241]],{},[45,178,.85,162],620);
-addScore(rain,3,4,0,.40,[[5,63,182],[35,200,249]],{outerColor:55},[36,169,.75,154],660);
-addScore(horizon,6,16,.5,.32,[[14,45,183],[247,120,20]],{outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[41,167,.70,150],710);
+addScore(rain,3,8,0,.40,[[5,63,182],[35,200,249]],{outerColor:55},[36,169,.75,154],660);
+addScore(horizon,6,12,.5,.32,[[14,45,183],[247,120,20]],{outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[41,167,.70,150],710);
 addScore(ember,4,8,0,.25,[[130,6,2],[251,126,12]],{outerColor:110},[18,51,.36,146],780);
 addScore(sanctum,6,16,.5,.10,[[113,138,180],[222,179,119]],{anchor:resonanceRoof},[169,235,.65,152],840);
 var resonanceStop = resonanceStates.length + 1;
@@ -563,53 +563,59 @@ var resonanceStop = resonanceStates.length + 1;
 // Os atrasos são frações da frase, inclusive durante a sincronização por Tap.
 function rupture(q,x,i,r) {
     var fracture = resonanceBreath(q/3), block = Math.floor(i/2);
-    var hit = resonanceAccent(q,.16+fracture*.53*resonanceBreath(block*.37),.09,.22);
+    var hit = resonanceAccent(q,.16+fracture*.46*resonanceBreath(block*.37),.075,.21);
     return [hit,resonanceBreath(q*.5+fracture*block*.38),hit*hit*(.84+.16*resonanceBreath(q*.37+x))];
 }
 function ignition(q,x,i,r) {
     var distance = x+(r-x)*resonanceBreath(q/4);
-    var fire = resonanceAccent(q,.07+.65*distance,.09,.42);
-    return [fire,fire*.75+.25*resonanceBreath(q+x),Math.pow(fire,5)];
+    var fire = resonanceAccent(q,.07+.65*distance,.105,.42);
+    return [fire,fire*.75+.25*resonanceBreath(q+x),Math.pow(fire,4)];
 }
 function echoDelay(q,lane) {
     return (lane+(3-2*lane)*resonanceBreath(q/4))/16;
 }
 function echo(q,x,i) {
     var lag = echoDelay(q,Math.floor(i/4));
-    var hit = (resonanceAccent(q,lag,.055,.19)+.58*resonanceAccent(q,.42+lag,.06,.2))*(1-lag*2.2);
+    var hit = (resonanceAccent(q,lag,.055,.19)+.52*resonanceAccent(q,.42+lag,.06,.2))*(1-lag*2.2);
     return [hit,resonanceBreath(q*.5+x*.7),hit*hit];
 }
 function kaleido(q,x,i,r) {
-    var facet = resonanceBreath(q+r*1.6);
-    return [facet,resonanceSmooth(resonanceBreath(q*.5-r*2)),Math.pow(facet,5)];
+    // Duas aberturas por frase. Pares espelhados trocam ouro e ciano
+    // enquanto o segundo pulso recolhe o desenho em direção ao centro.
+    var fold = resonanceBreath(q/2);
+    var phase = 2*q + .42*(r-.5)*(1-2*fold);
+    var facet = resonanceBreath(phase);
+    var cut = resonanceAccent(phase,.5,.18,.32);
+    var hue = resonanceSmooth(resonanceBreath(q+r*1.85+.22*cut));
+    return [.42*facet+.58*cut,hue,.82*cut*cut];
 }
 function pendulum(q,x,i) {
     var lane = Math.floor(i/4), swing = Math.sin(2*Math.PI*q*(1+lane*.04));
     var distance = swing-((i%4)-1.5)/1.5;
-    var light = Math.exp(-5*distance*distance);
-    return [light,(1+swing)/2,light*light];
+    var light = Math.exp(-2.7*distance*distance);
+    return [light,(1+swing)/2,.68*light*light];
 }
 function gravity(q,x,i,r) {
     var center = Math.pow(resonanceBreath(q),2);
     var delta = r-resonanceSmooth(1-center);
-    var light = Math.exp(-11*delta*delta);
-    return [light,.3*resonanceBreath(q*.23)+.7*light,light*center];
+    var light = Math.exp(-10*delta*delta);
+    return [light,.3*resonanceBreath(q*.23)+.7*light,light*(.24+.63*center)];
 }
 function rain(q,x,i) {
-    var drop = resonanceAccent(q*(.83+.34*resonanceBreath(i*.72)),resonanceBreath(i*.381),.055,.38);
-    return [drop,.5*drop+.5*resonanceBreath(q*.42+x),drop*drop*drop];
+    var drop = resonanceAccent(q*(.83+.34*resonanceBreath(i*.72)),resonanceBreath(i*.381),.13,.38);
+    return [drop,.5*drop+.5*resonanceBreath(q*.42+x),.61*drop*drop*drop];
 }
 function horizon(q,x) {
-    var distance = x-.14-.72*resonanceBreath(q*.23);
-    return [resonanceBreath(q*.74+x*.28),resonanceSmooth(.5+2.7*distance),Math.exp(-37*distance*distance)];
+    var distance = x-.14-.72*resonanceBreath(q*.52);
+    return [resonanceBreath(q*1.5+x*.28),resonanceSmooth(.5+2.7*distance),Math.exp(-54*distance*distance)];
 }
 function ember(q,x,i) {
     var heat = Math.pow(resonanceBreath(q*(.6+.64*resonanceBreath(i*.4))+i*.713),2);
-    return [heat,.8*heat+.2*resonanceBreath(q+x),.29*heat*heat];
+    return [heat,.8*heat+.2*resonanceBreath(q+x),.24*heat*heat];
 }
 function sanctum(q,x,i,r) {
     var arc = resonanceBreath(q-r*.4);
-    return [arc,resonanceBreath(q*.61+r*.47),.72+.28*arc];
+    return [arc,resonanceBreath(q*.61+r*.47),.77+.21*arc];
 }
 
 function scoreLight(row,state,index,cycle,musical,amount) {
@@ -658,10 +664,14 @@ function scoreMotion(kind,z,i,outer,side) {
         var lag = echoDelay(z,i), a = angle-lag*2*Math.PI;
         return [Math.sin(a)*(1-2*lag),Math.cos(a)*(1-2*lag)];
     }
-    if (kind===kaleido) return [side*(outer?1:-1)*swing,depth*(outer?1:-1)];
+    if (kind===kaleido) {
+        // Leque e losango em contraponto, sem ampliar o curso calibrado.
+        var pair = outer ? 1 : -1;
+        return [side*(pair*.72*swing+.28*Math.sin(2*angle)),pair*Math.cos(2*angle)];
+    }
     if (kind===pendulum) {
         var displacement = Math.sin(angle*(1+i*.04));
-        return [displacement,displacement*displacement-.5];
+        return [.86*displacement,.74*(displacement*displacement-.5)];
     }
     if (kind===gravity) {
         var pull = resonanceBreath(z);
