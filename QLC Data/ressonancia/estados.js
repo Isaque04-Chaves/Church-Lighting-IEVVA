@@ -262,7 +262,7 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
         // O Teto pode estar no limite do Tilt. O Pan sustenta a resposta.
         if (!outer) pan = side * 0.45 * Math.sin(angle - Math.PI / 2);
     }
-    var formation = preset.colors ? scoreMotion(kind,time/preset.wave,index,outer,side) :
+    var formation = preset.colors ? stageMotion(preset,time/preset.wave,index,outer,side) :
         resonanceFormation(kind, time / preset.wave, index, pan, tilt);
     if (formation) {
         pan = formation[0];

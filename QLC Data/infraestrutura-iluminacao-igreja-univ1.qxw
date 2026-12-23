@@ -24805,7 +24805,7 @@
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20O%20Teto%20pode%20estar%20no%20limite%20do%20Tilt.%20O%20Pan%20sustenta%20a%20resposta.</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28%21outer%29%20pan%20%3D%20side%20%2A%200.45%20%2A%20Math.sin%28angle%20-%20Math.PI%20%2F%202%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20var%20formation%20%3D%20preset.colors%20%3F%20scoreMotion%28kind%2Ctime%2Fpreset.wave%2Cindex%2Couter%2Cside%29%20%3A</Command>
+   <Command>%20%20%20%20var%20formation%20%3D%20preset.colors%20%3F%20stageMotion%28preset%2Ctime%2Fpreset.wave%2Cindex%2Couter%2Cside%29%20%3A</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceFormation%28kind%2C%20time%20%2F%20preset.wave%2C%20index%2C%20pan%2C%20tilt%29%3B</Command>
    <Command>%20%20%20%20if%20%28formation%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20pan%20%3D%20formation%5B0%5D%3B</Command>
@@ -25017,16 +25017,16 @@
    <Command>%20%20%20%20stageFadeMs.push%28fade%29%3B</Command>
    <Command>%20%20%20%20paletteAccents.push%28profile%29%3B</Command>
    <Command>%7D</Command>
-   <Command>addScore%28rupture%2C2%2C4%2C.16%2C1%2C%5B%5B255%2C0%2C12%5D%2C%5B14%2C0%2C255%5D%5D%2C%7BouterColor%3A20%7D%2C%5B58%2C209%2C1%2C180%5D%2C440%29%3B</Command>
-   <Command>addScore%28ignition%2C2.25%2C4%2C.07%2C.90%2C%5B%5B196%2C0%2C0%5D%2C%5B255%2C100%2C0%5D%5D%2C%7BouterColor%3A110%2CinnerColor%3A20%7D%2C%5B45%2C200%2C1%2C177%5D%2C460%29%3B</Command>
-   <Command>addScore%28echo%2C2%2C4%2C0%2C.82%2C%5B%5B255%2C1%2C124%5D%2C%5B29%2C0%2C228%5D%5D%2C%7BouterColor%3A55%7D%2C%5B36%2C165%2C.94%2C161%5D%2C480%29%3B</Command>
-   <Command>addScore%28kaleido%2C3.2%2C8%2C.5-1.6%2F15%2C.76%2C%5B%5B255%2C135%2C0%5D%2C%5B0%2C222%2C184%5D%5D%2C%7Bprism%3A%27all%27%2CouterColor%3A110%7D%2C%5B62%2C191%2C.91%2C175%5D%2C520%29%3B</Command>
-   <Command>addScore%28pendulum%2C2.7%2C8%2C0%2C.65%2C%5B%5B0%2C206%2C76%5D%2C%5B0%2C44%2C138%5D%5D%2C%7BouterColor%3A55%7D%2C%5B58%2C186%2C.84%2C163%5D%2C560%29%3B</Command>
-   <Command>addScore%28gravity%2C4%2C8%2C.5%2C.50%2C%5B%5B8%2C5%2C148%5D%2C%5B162%2C8%2C250%5D%5D%2C%7B%7D%2C%5B45%2C178%2C.85%2C162%5D%2C620%29%3B</Command>
-   <Command>addScore%28rain%2C3%2C8%2C0%2C.40%2C%5B%5B0%2C24%2C171%5D%2C%5B0%2C201%2C255%5D%5D%2C%7BouterColor%3A55%7D%2C%5B36%2C169%2C.75%2C154%5D%2C660%29%3B</Command>
-   <Command>addScore%28horizon%2C6%2C12%2C.5%2C.32%2C%5B%5B9%2C22%2C210%5D%2C%5B255%2C89%2C0%5D%5D%2C%7BouterAnchor%3AresonanceRoof%2CouterColor%3A55%2CinnerColor%3A110%7D%2C%5B41%2C167%2C.70%2C150%5D%2C710%29%3B</Command>
-   <Command>addScore%28ember%2C4%2C8%2C0%2C.25%2C%5B%5B112%2C0%2C0%5D%2C%5B255%2C68%2C0%5D%5D%2C%7BouterColor%3A110%7D%2C%5B18%2C51%2C.36%2C146%5D%2C780%29%3B</Command>
-   <Command>addScore%28sanctum%2C6%2C16%2C.5%2C.10%2C%5B%5B89%2C128%2C187%5D%2C%5B246%2C171%2C79%5D%5D%2C%7Banchor%3AresonanceRoof%7D%2C%5B169%2C235%2C.65%2C152%5D%2C840%29%3B</Command>
+   <Command>addScore%28rupture%2C2%2C4%2C.16%2C1%2C%5B%5B255%2C0%2C12%5D%2C%5B14%2C0%2C255%5D%5D%2C%7Bfigure%3A%27split%27%2CouterColor%3A20%7D%2C%5B58%2C209%2C1%2C180%5D%2C440%29%3B</Command>
+   <Command>addScore%28ignition%2C2.25%2C4%2C.07%2C.90%2C%5B%5B196%2C0%2C0%5D%2C%5B255%2C100%2C0%5D%5D%2C%7Bfigure%3A%27open%27%2CouterColor%3A110%2CinnerColor%3A20%7D%2C%5B45%2C200%2C1%2C177%5D%2C460%29%3B</Command>
+   <Command>addScore%28echo%2C2%2C4%2C0%2C.82%2C%5B%5B255%2C1%2C124%5D%2C%5B29%2C0%2C228%5D%5D%2C%7Bfigure%3A%27cascade%27%2CouterColor%3A55%7D%2C%5B36%2C165%2C.94%2C161%5D%2C480%29%3B</Command>
+   <Command>addScore%28kaleido%2C3.2%2C8%2C.5-1.6%2F15%2C.76%2C%5B%5B255%2C135%2C0%5D%2C%5B0%2C222%2C184%5D%5D%2C%7Bfigure%3A%27scissors%27%2Cprism%3A%27all%27%2CouterColor%3A110%7D%2C%5B62%2C191%2C.91%2C175%5D%2C520%29%3B</Command>
+   <Command>addScore%28pendulum%2C2.7%2C8%2C0%2C.65%2C%5B%5B0%2C206%2C76%5D%2C%5B0%2C44%2C138%5D%5D%2C%7Bfigure%3A%27counter%27%2CouterColor%3A55%7D%2C%5B58%2C186%2C.84%2C163%5D%2C560%29%3B</Command>
+   <Command>addScore%28gravity%2C4%2C8%2C.5%2C.50%2C%5B%5B8%2C5%2C148%5D%2C%5B162%2C8%2C250%5D%5D%2C%7Bfigure%3A%27close%27%2C%7D%2C%5B45%2C178%2C.85%2C162%5D%2C620%29%3B</Command>
+   <Command>addScore%28rain%2C3%2C8%2C0%2C.40%2C%5B%5B0%2C24%2C171%5D%2C%5B0%2C201%2C255%5D%5D%2C%7Bfigure%3A%27orbit%27%2CouterColor%3A55%7D%2C%5B36%2C169%2C.75%2C154%5D%2C660%29%3B</Command>
+   <Command>addScore%28horizon%2C6%2C12%2C.5%2C.32%2C%5B%5B9%2C22%2C210%5D%2C%5B255%2C89%2C0%5D%5D%2C%7Bfigure%3A%27mirror%27%2CouterAnchor%3AresonanceRoof%2CouterColor%3A55%2CinnerColor%3A110%7D%2C%5B41%2C167%2C.70%2C150%5D%2C710%29%3B</Command>
+   <Command>addScore%28ember%2C4%2C8%2C0%2C.25%2C%5B%5B112%2C0%2C0%5D%2C%5B255%2C68%2C0%5D%5D%2C%7Bfigure%3A%27breath%27%2CouterColor%3A110%7D%2C%5B18%2C51%2C.36%2C146%5D%2C780%29%3B</Command>
+   <Command>addScore%28sanctum%2C6%2C16%2C.5%2C.10%2C%5B%5B89%2C128%2C187%5D%2C%5B246%2C171%2C79%5D%5D%2C%7Bfigure%3A%27crown%27%2Canchor%3AresonanceRoof%7D%2C%5B169%2C235%2C.65%2C152%5D%2C840%29%3B</Command>
    <Command>var%20resonanceStop%20%3D%20resonanceStates.length%20%2B%201%3B</Command>
    <Command></Command>
    <Command>%2F%2F%20Cada%20partitura%20devolve%20energia%2C%20mistura%20crom%C3%A1tica%20e%20branco%20independente.</Command>
@@ -25160,6 +25160,31 @@
    <Command>%20%20%20%20if%20%28kind%3D%3D%3Dhorizon%29%20return%20%5BMath.sin%28angle%2A.6%2Bi%2A.2%29%2C.28%2Aswing%5D%3B</Command>
    <Command>%20%20%20%20if%20%28kind%3D%3D%3Dember%29%20return%20%5B.52%2AMath.sin%28angle%2Bi%2A1.4%29%2C.4%2AMath.cos%28angle%2A.82%2Bi%29%5D%3B</Command>
    <Command>%20%20%20%20return%20%5Bside%2A%28outer%3F1%3A.4%29%2Aswing%2C0%5D%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>%2F%2F%20Forma%C3%A7%C3%B5es%20relativas.%20Cada%20eixo%20continua%20em%20%5B-1%2C1%5D%20antes%20de%20resonanceAim.</Command>
+   <Command>%2F%2F%20A%20mistura%20varia%20continuamente%20e%20nunca%20troca%20a%20mem%C3%B3ria%20durante%20o%20percurso.</Command>
+   <Command>function%20stageFigure%28name%2Cz%2Ci%2Couter%2Cside%29%20%7B</Command>
+   <Command>%20%20%20%20var%20a%20%3D%20z%2A2%2AMath.PI%2C%20s%20%3D%20Math.sin%28a%29%2C%20c%20%3D%20Math.cos%28a%29%3B</Command>
+   <Command>%20%20%20%20var%20pair%20%3D%20outer%20%3F%201%20%3A%20-1%3B</Command>
+   <Command>%20%20%20%20switch%20%28name%29%20%7B</Command>
+   <Command>%20%20%20%20case%20%27close%27%3A%20return%20%5B-side%2AresonanceBreath%28z%29%2C.55%2Ac%5D%3B</Command>
+   <Command>%20%20%20%20case%20%27open%27%3A%20return%20%5Bside%2AresonanceBreath%28z%29%2C-.48%2Ac%5D%3B</Command>
+   <Command>%20%20%20%20case%20%27mirror%27%3A%20return%20%5Bside%2As%2C.65%2Ac%5D%3B</Command>
+   <Command>%20%20%20%20case%20%27counter%27%3A%20return%20%5Bpair%2As%2Cpair%2A.6%2Ac%5D%3B</Command>
+   <Command>%20%20%20%20case%20%27cascade%27%3A%20return%20%5BMath.sin%28a-i%2A.87%29%2CMath.cos%28a-i%2A.87%29%5D%3B</Command>
+   <Command>%20%20%20%20case%20%27scissors%27%3A%20return%20%5Bside%2Apair%2As%2Cpair%2A.8%2Ac%5D%3B</Command>
+   <Command>%20%20%20%20case%20%27orbit%27%3A%20return%20%5Bside%2AMath.sin%28a%2Bpair%2A.74%29%2CMath.cos%28a%2Bpair%2A.74%29%5D%3B</Command>
+   <Command>%20%20%20%20case%20%27crown%27%3A%20return%20%5Bside%2A%28outer%20%3F%20.93%20%3A%20.46%29%2As%2C0%5D%3B</Command>
+   <Command>%20%20%20%20case%20%27breath%27%3A%20return%20%5Bside%2A.52%2As%2C.32%2Ac%5D%3B</Command>
+   <Command>%20%20%20%20case%20%27split%27%3A%20return%20%5BMath.sin%28a%2Bi%2A1.86%29%2CMath.cos%28a%2Bi%2A1.86%29%5D%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%7D</Command>
+   <Command>function%20stageMotion%28preset%2Cz%2Ci%2Couter%2Cside%29%20%7B</Command>
+   <Command>%20%20%20%20var%20base%20%3D%20scoreMotion%28preset.light%2Cz%2Ci%2Couter%2Cside%29%3B</Command>
+   <Command>%20%20%20%20var%20shape%20%3D%20stageFigure%28preset.figure%2Cz%2Ci%2Couter%2Cside%29%3B</Command>
+   <Command>%20%20%20%20var%20t%20%3D%20.18%2B.45%2AresonanceBreath%28z%2F3%29%3B</Command>
+   <Command>%20%20%20%20return%20%5Bbase%5B0%5D%2Bt%2A%28shape%5B0%5D-base%5B0%5D%29%2Cbase%5B1%5D%2Bt%2A%28shape%5B1%5D-base%5B1%5D%29%5D%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>%2F%2F%20Par%C3%A2metros%20iniciais%20de%20ensaio%2C%20n%C3%A3o%20medi%C3%A7%C3%B5es%20fotom%C3%A9tricas.</Command>

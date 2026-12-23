@@ -335,7 +335,7 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
         // O Teto pode estar no limite do Tilt. O Pan sustenta a resposta.
         if (!outer) pan = side * 0.45 * Math.sin(angle - Math.PI / 2);
     }
-    var formation = preset.colors ? scoreMotion(kind,time/preset.wave,index,outer,side) :
+    var formation = preset.colors ? stageMotion(preset,time/preset.wave,index,outer,side) :
         resonanceFormation(kind, time / preset.wave, index, pan, tilt);
     if (formation) {
         pan = formation[0];
@@ -547,16 +547,16 @@ function addScore(light, seconds, beats, offset, energy, colors, optics, profile
     stageFadeMs.push(fade);
     paletteAccents.push(profile);
 }
-addScore(rupture,2,4,.16,1,[[255,0,12],[14,0,255]],{outerColor:20},[58,209,1,180],440);
-addScore(ignition,2.25,4,.07,.90,[[196,0,0],[255,100,0]],{outerColor:110,innerColor:20},[45,200,1,177],460);
-addScore(echo,2,4,0,.82,[[255,1,124],[29,0,228]],{outerColor:55},[36,165,.94,161],480);
-addScore(kaleido,3.2,8,.5-1.6/15,.76,[[255,135,0],[0,222,184]],{prism:'all',outerColor:110},[62,191,.91,175],520);
-addScore(pendulum,2.7,8,0,.65,[[0,206,76],[0,44,138]],{outerColor:55},[58,186,.84,163],560);
-addScore(gravity,4,8,.5,.50,[[8,5,148],[162,8,250]],{},[45,178,.85,162],620);
-addScore(rain,3,8,0,.40,[[0,24,171],[0,201,255]],{outerColor:55},[36,169,.75,154],660);
-addScore(horizon,6,12,.5,.32,[[9,22,210],[255,89,0]],{outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[41,167,.70,150],710);
-addScore(ember,4,8,0,.25,[[112,0,0],[255,68,0]],{outerColor:110},[18,51,.36,146],780);
-addScore(sanctum,6,16,.5,.10,[[89,128,187],[246,171,79]],{anchor:resonanceRoof},[169,235,.65,152],840);
+addScore(rupture,2,4,.16,1,[[255,0,12],[14,0,255]],{figure:'split',outerColor:20},[58,209,1,180],440);
+addScore(ignition,2.25,4,.07,.90,[[196,0,0],[255,100,0]],{figure:'open',outerColor:110,innerColor:20},[45,200,1,177],460);
+addScore(echo,2,4,0,.82,[[255,1,124],[29,0,228]],{figure:'cascade',outerColor:55},[36,165,.94,161],480);
+addScore(kaleido,3.2,8,.5-1.6/15,.76,[[255,135,0],[0,222,184]],{figure:'scissors',prism:'all',outerColor:110},[62,191,.91,175],520);
+addScore(pendulum,2.7,8,0,.65,[[0,206,76],[0,44,138]],{figure:'counter',outerColor:55},[58,186,.84,163],560);
+addScore(gravity,4,8,.5,.50,[[8,5,148],[162,8,250]],{figure:'close',},[45,178,.85,162],620);
+addScore(rain,3,8,0,.40,[[0,24,171],[0,201,255]],{figure:'orbit',outerColor:55},[36,169,.75,154],660);
+addScore(horizon,6,12,.5,.32,[[9,22,210],[255,89,0]],{figure:'mirror',outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[41,167,.70,150],710);
+addScore(ember,4,8,0,.25,[[112,0,0],[255,68,0]],{figure:'breath',outerColor:110},[18,51,.36,146],780);
+addScore(sanctum,6,16,.5,.10,[[89,128,187],[246,171,79]],{figure:'crown',anchor:resonanceRoof},[169,235,.65,152],840);
 var resonanceStop = resonanceStates.length + 1;
 
 // Cada partitura devolve energia, mistura cromática e branco independente.
@@ -690,6 +690,31 @@ function scoreMotion(kind,z,i,outer,side) {
     if (kind===horizon) return [Math.sin(angle*.6+i*.2),.28*swing];
     if (kind===ember) return [.52*Math.sin(angle+i*1.4),.4*Math.cos(angle*.82+i)];
     return [side*(outer?1:.4)*swing,0];
+}
+
+// Formações relativas. Cada eixo continua em [-1,1] antes de resonanceAim.
+// A mistura varia continuamente e nunca troca a memória durante o percurso.
+function stageFigure(name,z,i,outer,side) {
+    var a = z*2*Math.PI, s = Math.sin(a), c = Math.cos(a);
+    var pair = outer ? 1 : -1;
+    switch (name) {
+    case 'close': return [-side*resonanceBreath(z),.55*c];
+    case 'open': return [side*resonanceBreath(z),-.48*c];
+    case 'mirror': return [side*s,.65*c];
+    case 'counter': return [pair*s,pair*.6*c];
+    case 'cascade': return [Math.sin(a-i*.87),Math.cos(a-i*.87)];
+    case 'scissors': return [side*pair*s,pair*.8*c];
+    case 'orbit': return [side*Math.sin(a+pair*.74),Math.cos(a+pair*.74)];
+    case 'crown': return [side*(outer ? .93 : .46)*s,0];
+    case 'breath': return [side*.52*s,.32*c];
+    case 'split': return [Math.sin(a+i*1.86),Math.cos(a+i*1.86)];
+    }
+}
+function stageMotion(preset,z,i,outer,side) {
+    var base = scoreMotion(preset.light,z,i,outer,side);
+    var shape = stageFigure(preset.figure,z,i,outer,side);
+    var t = .18+.45*resonanceBreath(z/3);
+    return [base[0]+t*(shape[0]-base[0]),base[1]+t*(shape[1]-base[1])];
 }
 
 // Parâmetros iniciais de ensaio, não medições fotométricas.
