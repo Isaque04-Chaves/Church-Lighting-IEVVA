@@ -3,7 +3,8 @@ from pathlib import Path
 import json
 
 BASE = Path(__file__).resolve().parent
-LIGHTS = (*range(10), *range(24, 30), *range(12, 20), 10, 11, 22, 23)
+# Ordem espacial vista da plateia. Estrobos 04 a 01, sem trocar IDs ou endereços.
+LIGHTS = (*range(10), *range(24, 30), *range(12, 16), 19, 18, 17, 16, 10, 11, 22, 23)
 MIRROR = {id: id + 500 for id in LIGHTS}
 EXTENSION = json.loads((BASE / 'integracao.json').read_text())
 SIGNAL = EXTENSION['sinal']

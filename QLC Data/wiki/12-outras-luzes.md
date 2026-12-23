@@ -12,6 +12,8 @@ Localize os COBs à esquerda e os estrobos à direita na mesa. Cada conjunto tem
 
 ## Estrobos como luz contínua
 
+Olhando da plateia para o palco, a ordem da esquerda para a direita é **04 (A328), 03 (A313), 02 (A298), 01 (A283)**. Os sliders individuais, a vista 3D, os ritmos e as ressonâncias seguem essa disposição.
+
 Escolha uma cor no bloco dos painéis. **Branco**, entre as cores, liga o painel em RGB e W. A **barra Branco** mistura apenas o emissor branco com a cor atual. Suba aos poucos para suavizar o vermelho. Baixe o branco para recuperar a saturação. O nível do grupo regula o resultado inteiro.
 
 ## Fumaça nas duas máquinas
