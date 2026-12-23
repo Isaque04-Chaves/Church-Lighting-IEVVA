@@ -25136,6 +25136,7 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%28preset.light%3D%3D%3Dsanctum%20%3F%20236%20%3A%20166%2B50%2Aenergy%29%2Awhite%2Abalance%5B1%5D%5D%29%3B</Command>
    <Command>%20%20%20%20%7D%20else%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20O%20vermelho%20das%20brasas%20permanece%20entre%20acentos%20bem%20discretos.</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28preset.light%3D%3D%3Dgravity%29%20white%20%3D%20Math.min%281%2Cwhite%2A1.34%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28preset.light%3D%3D%3Dember%29%20white%20%2A%3D%202.35%3B</Command>
    <Command>%20%20%20%20%20%20%20%20rgb%20%3D%20resonanceColor%28rgb%2CresonanceWhite%2CresonanceSmooth%28white%2F.54%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceOptics%28row%2C0%2C%5Bbalance%5B2%5D%2B%2814%2B91%2Aenergy%29%2Alevel%2Crgb%5B0%5D%2Crgb%5B1%5D%2Crgb%5B2%5D%2C155%2AresonanceSmooth%28%28white-.54%29%2F.46%29%5D%29%3B</Command>
