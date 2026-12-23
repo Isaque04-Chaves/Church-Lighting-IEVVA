@@ -109,6 +109,36 @@ function operatorEl(widget) {
   return vcRoot.querySelector(`[data-id="${widget.id}"]`);
 }
 
+// Arte vetorial estática por cena. Os controles nativos conservam o nome e o alvo.
+const scenePaths = {
+  2720: 'M2 4l10 17L22 4 M7 4l5 17 5-17 M12 4v17',
+  2721: 'M1 12Q6 1 12 12T23 12 M1 17Q6 6 12 17T23 17',
+  2722: 'M3 18a11 5 -32 1 0 18-12 11 5 -32 1 0-18 12 M12 10a2 2 0 1 0 .01 0',
+  2723: 'M3 4C10 4 14 20 21 20 M3 20C10 20 14 4 21 4 M17 4h4v4 M17 20h4v-4',
+  9: 'M3 17h18 M6 20h12 M6 14a6 6 0 0 1 12 0 M12 2v3 M3 6l2 2 M21 6l-2 2',
+  12: 'M2 10v4 M6 6v12 M10 2v20 M14 7v10 M18 4v16 M22 10v4',
+  15: 'M12 7Q7 4 2 5v14q5-1 10 2 5-3 10-2V5Q17 4 12 7v14 M12 2v2',
+  18: 'M12 2Q11 11 4 12q7 1 8 10 1-9 8-10-7-1-8-10 M4 3v4 M2 5h4 M20 17v4 M18 19h4',
+  21: 'M3 10v5h5l10 5V5L8 10H3 M8 10v5 M5 15l2 6h3l-2-6 M21 10v5',
+  24: 'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12 M17 3v6 M14 6h6',
+  27: 'M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+  30: 'M12 2v10 M6 5a9 9 0 1 0 12 0'
+};
+function decorateScene(frame) {
+  const button = frame.matches('.vc-button') ? frame : frame.querySelector('.vc-button');
+  const path = scenePaths[button?.dataset.id];
+  if (!path || button.querySelector('.scene-symbol')) return;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('class','scene-symbol');
+  svg.setAttribute('aria-hidden','true');
+  const line = document.createElementNS(ns,'path');
+  line.setAttribute('d',path);
+  svg.appendChild(line);
+  button.prepend(svg);
+}
+
 function operatorFrame(widget, className) {
   const el = operatorEl(widget);
   el.classList.add(className);
@@ -206,6 +236,7 @@ function operatorReflow(vcData) {
       const body = operatorContainer(pageEl, 'operator-cult-body');
       const scenes = operatorContainer(body, 'operator-scenes', 'Momentos do culto');
       children.filter(w => w.type === 'Frame' && w.caption !== 'MASTER').forEach(w => scenes.appendChild(operatorFrame(w, 'operator-scene')));
+      scenes.querySelectorAll('.operator-scene').forEach(decorateScene);
       const master = children.find(w => w.caption === 'MASTER');
       if (master) body.appendChild(operatorFrame(master, 'operator-master'));
       effects(pageEl, children);
@@ -288,6 +319,7 @@ function operatorReflow(vcData) {
         const grid=operatorContainer(pageEl,classes,title);
         children.filter(w=>ids.includes(w.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id)).forEach(w=>{
           const el=operatorEl(w);grid.appendChild(el);
+          if (isDance(w.id)) decorateScene(el);
           if(w.type!=='Button'||w.id===911||isDance(w.id))return;
           el.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();if(operatorConnected()&&!vcRoot.inert)state.socket.send(`QLC+API|setFunctionStatus|${w.functionId}|1`);},true);
         });

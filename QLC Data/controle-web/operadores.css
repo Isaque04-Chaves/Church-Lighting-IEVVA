@@ -1057,3 +1057,115 @@ body,#app,#vcRoot,#vcRoot .operator-page {background:var(--base) !important;colo
 }
 body[data-look=studio] #vcRoot .operator-page .resonance-buttons .resonance-card {border-radius:4px}
 body[data-look=orbit] #pagesBar .page-tab.active {box-shadow:0 0 14px var(--glow)}
+
+/* Orbital • painel web. As superfícies usam o tema local e preservam as cores DMX. */
+body {
+ --halo:color-mix(in srgb,var(--accent) 14%,transparent);
+ --rim:color-mix(in srgb,var(--accent) 36%,var(--edge));
+ --glass:linear-gradient(125deg,#ffffff08,transparent 55%),var(--surface);
+}
+#app .topbar {
+ background:linear-gradient(110deg,var(--halo),transparent 36%),var(--surface);
+ border-bottom:1px solid var(--rim);box-shadow:0 5px 24px #0005
+}
+.brand-title::before {
+ content:'';display:inline-block;vertical-align:middle;width:21px;height:21px;margin-right:9px;
+ background:var(--accent);clip-path:polygon(50% 0,100% 90%,64% 70%,50% 39%,36% 70%,0 90%)
+}
+#pagesBar .page-tab {border:1px solid var(--edge);letter-spacing:.035em}
+#pagesBar .page-tab.active {
+ background:linear-gradient(120deg,var(--accent),color-mix(in srgb,var(--accent) 70%,white));
+ border-color:#fff8;box-shadow:0 0 16px var(--halo);font-weight:800
+}
+#app #wsStatus.connected::before {
+ content:'';display:inline-block;width:6px;height:6px;margin-right:5px;
+ background:currentColor;border-radius:50%;box-shadow:0 0 7px currentColor
+}
+#app #vcRoot .operator-page {
+ background:
+  radial-gradient(ellipse at 90% 0,var(--halo),transparent 52%),
+  linear-gradient(90deg,#8cadff08 1px,transparent 1px) 50% 0/40px 40px,
+  linear-gradient(#8cadff08 1px,transparent 1px) 50% 0/40px 40px,var(--base)!important
+}
+#vcRoot .operator-heading .vc-label:first-child {font-weight:750!important;letter-spacing:-.025em}
+#vcRoot .operator-heading .vc-label:first-child::before {
+ content:'';display:inline-block;width:4px;height:.8em;margin-right:12px;background:var(--accent);
+ box-shadow:7px 0 var(--rim),0 0 12px var(--accent);transform:skew(-14deg)
+}
+#app #vcRoot .operator-page :is(.vc-frame,.vc-slider),
+#app .resonance-status,#app .palette-label,#app .palette-option,#app .resonance-tempo,#app .operator-rhythms {
+ background:var(--glass)!important;border-color:var(--edge);border-radius:12px;
+ box-shadow:inset 0 1px #ffffff0c,0 4px 10px #0002
+}
+#vcRoot .operator-page .operator-scene .vc-button {
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(5px,1.2vh,14px);
+ background:
+  radial-gradient(ellipse at 50% 136%,var(--tone-light),transparent 65%),
+  repeating-radial-gradient(ellipse 80% 110% at 50% 145%,transparent 0 8%,#ffffff12 8.25%,transparent 8.8%),
+  linear-gradient(140deg,var(--tone),#080c19 115%)!important;
+ border:1px solid var(--tone-light);letter-spacing:.06em;text-shadow:0 2px 4px #000a
+}
+.scene-symbol {
+ pointer-events:none;flex:none;width:clamp(23px,4vh,48px);height:clamp(23px,4vh,48px);
+ fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;
+ filter:drop-shadow(0 0 7px #ffffff88)
+}
+#vcRoot .operator-page .operator-scene .vc-button.operator-selected,
+#vcRoot .operator-page .resonance-buttons .resonance-card.operator-selected {
+ box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 28px var(--halo),0 0 15px var(--halo)
+}
+#vcRoot .operator-page .resonance-buttons .resonance-card {
+ background:
+  linear-gradient(90deg,#050816ea,#080b1766 40%,transparent 76%),
+  repeating-linear-gradient(112deg,#ffffff09 0 1px,transparent 1px 9px),
+  var(--resonance-texture) center / 100% 100% no-repeat!important
+}
+#vcRoot .resonance-card strong {font-weight:750;letter-spacing:.035em;text-transform:uppercase}
+#vcRoot .resonance-card .energy-meter {color:var(--accent);height:5px}
+#vcRoot .resonance-card:not(.resonance-transition) .energy-meter {
+ background:linear-gradient(90deg,currentColor var(--energy),#ffffff35 var(--energy))
+}
+#vcRoot .resonance-card:is(.resonance-transition,.resonance-pending) {
+ outline:2px solid #ffcb75;outline-offset:-3px
+}
+#app :is(.vc-button,.page-tab,.palette-option,.palette-label):focus-visible {
+ outline:3px solid white;outline-offset:-4px
+}
+@media(min-width:1000px) {
+ #vcRoot .resonance-buttons {counter-reset:track}
+ #vcRoot .resonance-buttons .resonance-card {counter-increment:track}
+ #vcRoot .resonance-card strong::before {
+  content:counter(track,decimal-leading-zero);display:inline-block;margin-right:12px;
+  color:var(--accent);font:600 .68em monospace;vertical-align:middle;letter-spacing:.04em
+ }
+}
+@media(max-width:760px),(max-height:600px) {
+ #vcRoot .operator-page .operator-scene .vc-button {gap:4px;letter-spacing:.015em}
+ .scene-symbol {width:21px;height:21px}
+ #vcRoot .resonance-card strong {letter-spacing:0;font-size:clamp(12px,3.6vw,16px)}
+ #app #wsStatus.connected::before {display:none}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ #vcRoot .vc-button:hover,#pagesBar .page-tab:hover {filter:brightness(1.16);transition:filter .12s}
+}
+@media(max-width:1100px) {
+ #app #vcRoot .operator-master .vc-slider {
+  grid-template-columns:minmax(0,1fr) 52px;background:transparent!important;box-shadow:none;border:0
+ }
+ #vcRoot .operator-cult-body {grid-template-rows:auto 1fr}
+ #vcRoot .operator-cult-body .operator-master {min-height:0!important;height:auto!important;align-self:start}
+}
+#vcRoot .operator-page .operator-dances .vc-button {
+ display:flex;justify-content:center;align-items:center;gap:8px
+}
+.operator-dances .scene-symbol {width:20px;height:20px;color:var(--accent)}
+#vcRoot .operator-page .operator-move-scene-buttons .vc-button {
+ background:linear-gradient(110deg,var(--halo),transparent 75%),var(--surface)!important;
+ border:1px solid var(--rim)
+}
+#vcRoot .operator-page .operator-move-scene-buttons .operator-selected {
+ background:linear-gradient(105deg,var(--glow),var(--surface))!important
+}
+@media(max-width:370px) {
+ .operator-dances .scene-symbol {width:15px;height:15px}
+}
