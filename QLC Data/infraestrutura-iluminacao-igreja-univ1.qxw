@@ -26973,79 +26973,79 @@
    <Font>Arial,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1</Font>
    <ChannelStyle>0</ChannelStyle>
    <ValueStyle>0</ValueStyle>
-   <Grid Width="6" Height="3" Depth="5" Units="0" POV="1"/>
+   <Grid Width="14" Height="3" Depth="25" Units="0" POV="1"/>
    <StageItem>0</StageItem>
-   <FxItem ID="0" XPos="525" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="1" XPos="835" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="2" XPos="1145" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="3" XPos="1455" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="4" XPos="1765" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="5" XPos="2075" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="6" XPos="2385" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="7" XPos="2695" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="8" XPos="3005" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="9" XPos="3315" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="10" XPos="4950" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
-   <FxItem ID="11" XPos="3550" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
-   <FxItem ID="12" XPos="4150" YPos="1500" ZPos="2150" XRot="-45"/>
-   <FxItem ID="13" XPos="3250" YPos="1500" ZPos="2150" XRot="-45"/>
-   <FxItem ID="14" XPos="2450" YPos="1500" ZPos="2150" XRot="-45"/>
-   <FxItem ID="15" XPos="1550" YPos="1500" ZPos="2150" XRot="-45"/>
-   <FxItem ID="16" XPos="4110" YPos="1500" ZPos="3016.67" XRot="-90"/>
-   <FxItem ID="17" XPos="3270" YPos="1500" ZPos="3016.67" XRot="-90"/>
-   <FxItem ID="18" XPos="2430" YPos="1500" ZPos="3016.67" XRot="-90"/>
-   <FxItem ID="19" XPos="1590" YPos="1500" ZPos="3016.67" XRot="-90"/>
-   <FxItem ID="20" XPos="750" YPos="1500" ZPos="2216.67"/>
-   <FxItem ID="21" XPos="4950" YPos="1500" ZPos="2216.67"/>
-   <FxItem ID="22" XPos="2150" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
-   <FxItem ID="23" XPos="750" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
-   <FxItem ID="24" XPos="3625" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="25" XPos="3935" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="26" XPos="4245" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="27" XPos="4555" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="28" XPos="4865" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="29" XPos="5175" YPos="2000" ZPos="750" XRot="10"/>
-   <FxItem ID="34" XPos="500" YPos="1000" ZPos="3300"/>
-   <FxItem ID="35" XPos="850" YPos="1000" ZPos="3300"/>
-   <FxItem ID="36" XPos="1200" YPos="1000" ZPos="3300"/>
-   <FxItem ID="37" XPos="1550" YPos="1000" ZPos="3300"/>
-   <FxItem ID="38" XPos="1900" YPos="1000" ZPos="3300"/>
-   <FxItem ID="39" XPos="2250" YPos="1000" ZPos="3300"/>
-   <FxItem ID="41" XPos="2600" YPos="1000" ZPos="3300"/>
-   <FxItem ID="42" XPos="2950" YPos="1000" ZPos="3300"/>
-   <FxItem ID="43" XPos="3300" YPos="1000" ZPos="3300"/>
-   <FxItem ID="44" XPos="3650" YPos="1000" ZPos="3300"/>
-   <FxItem ID="45" XPos="4000" YPos="1000" ZPos="3300"/>
-   <FxItem ID="46" XPos="4350" YPos="1000" ZPos="3300"/>
-   <FxItem ID="47" XPos="4700" YPos="1000" ZPos="3300"/>
-   <FxItem ID="500" XPos="5050" YPos="1000" ZPos="3300"/>
-   <FxItem ID="501" XPos="500" YPos="1000" ZPos="3650"/>
-   <FxItem ID="502" XPos="850" YPos="896.773" ZPos="3650"/>
-   <FxItem ID="503" XPos="1200" YPos="1000" ZPos="3650"/>
-   <FxItem ID="504" XPos="1550" YPos="1000" ZPos="3650"/>
-   <FxItem ID="505" XPos="1900" YPos="1000" ZPos="3650"/>
-   <FxItem ID="506" XPos="2250" YPos="1000" ZPos="3650"/>
-   <FxItem ID="507" XPos="2600" YPos="1000" ZPos="3650"/>
-   <FxItem ID="508" XPos="2950" YPos="1000" ZPos="3650"/>
-   <FxItem ID="509" XPos="3300" YPos="1000" ZPos="3650"/>
-   <FxItem ID="510" XPos="3650" YPos="1000" ZPos="3650"/>
-   <FxItem ID="511" XPos="4000" YPos="1000" ZPos="3650"/>
-   <FxItem ID="512" XPos="4350" YPos="1000" ZPos="3650"/>
-   <FxItem ID="513" XPos="4700" YPos="1000" ZPos="3650"/>
-   <FxItem ID="514" XPos="5050" YPos="1000" ZPos="3650"/>
-   <FxItem ID="515" XPos="500" YPos="1000" ZPos="4000"/>
-   <FxItem ID="516" XPos="850" YPos="1000" ZPos="4000"/>
-   <FxItem ID="517" XPos="1200" YPos="1000" ZPos="4000"/>
-   <FxItem ID="518" XPos="1550" YPos="1000" ZPos="4000"/>
-   <FxItem ID="519" XPos="1900" YPos="1000" ZPos="4000"/>
-   <FxItem ID="522" XPos="2250" YPos="1000" ZPos="4000"/>
-   <FxItem ID="523" XPos="2600" YPos="1000" ZPos="4000"/>
-   <FxItem ID="524" XPos="2950" YPos="1000" ZPos="4000"/>
-   <FxItem ID="525" XPos="3300" YPos="1000" ZPos="4000"/>
-   <FxItem ID="526" XPos="3650" YPos="1000" ZPos="4000"/>
-   <FxItem ID="527" XPos="4000" YPos="1000" ZPos="4000"/>
-   <FxItem ID="528" XPos="4350" YPos="1000" ZPos="4000"/>
-   <FxItem ID="529" XPos="4700" YPos="1000" ZPos="4000"/>
+   <FxItem ID="0" XPos="1225" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="1" XPos="1948" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="2" XPos="2672" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="3" XPos="3395" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="4" XPos="4118" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="5" XPos="4842" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="6" XPos="5565" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="7" XPos="6288" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="8" XPos="7012" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="9" XPos="7735" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="10" XPos="11550" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
+   <FxItem ID="11" XPos="8283" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
+   <FxItem ID="12" XPos="9683" YPos="1500" ZPos="2150" XRot="-45"/>
+   <FxItem ID="13" XPos="7583" YPos="1500" ZPos="2150" XRot="-45"/>
+   <FxItem ID="14" XPos="5717" YPos="1500" ZPos="2150" XRot="-45"/>
+   <FxItem ID="15" XPos="3617" YPos="1500" ZPos="2150" XRot="-45"/>
+   <FxItem ID="16" XPos="9590" YPos="1500" ZPos="3016.67" XRot="-90"/>
+   <FxItem ID="17" XPos="7630" YPos="1500" ZPos="3016.67" XRot="-90"/>
+   <FxItem ID="18" XPos="5670" YPos="1500" ZPos="3016.67" XRot="-90"/>
+   <FxItem ID="19" XPos="3710" YPos="1500" ZPos="3016.67" XRot="-90"/>
+   <FxItem ID="20" XPos="1750" YPos="1500" ZPos="2216.67"/>
+   <FxItem ID="21" XPos="11550" YPos="1500" ZPos="2216.67"/>
+   <FxItem ID="22" XPos="5017" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
+   <FxItem ID="23" XPos="1750" YPos="1500" ZPos="983" XRot="-2.04711" YRot="59.05" ZRot="1.75583"/>
+   <FxItem ID="24" XPos="8458" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="25" XPos="9182" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="26" XPos="9905" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="27" XPos="10628" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="28" XPos="11352" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="29" XPos="12075" YPos="2000" ZPos="750" XRot="10"/>
+   <FxItem ID="34" XPos="1167" YPos="1000" ZPos="3300"/>
+   <FxItem ID="35" XPos="1983" YPos="1000" ZPos="3300"/>
+   <FxItem ID="36" XPos="2800" YPos="1000" ZPos="3300"/>
+   <FxItem ID="37" XPos="3617" YPos="1000" ZPos="3300"/>
+   <FxItem ID="38" XPos="4433" YPos="1000" ZPos="3300"/>
+   <FxItem ID="39" XPos="5250" YPos="1000" ZPos="3300"/>
+   <FxItem ID="41" XPos="6067" YPos="1000" ZPos="3300"/>
+   <FxItem ID="42" XPos="6883" YPos="1000" ZPos="3300"/>
+   <FxItem ID="43" XPos="7700" YPos="1000" ZPos="3300"/>
+   <FxItem ID="44" XPos="8517" YPos="1000" ZPos="3300"/>
+   <FxItem ID="45" XPos="9333" YPos="1000" ZPos="3300"/>
+   <FxItem ID="46" XPos="10150" YPos="1000" ZPos="3300"/>
+   <FxItem ID="47" XPos="10967" YPos="1000" ZPos="3300"/>
+   <FxItem ID="500" XPos="11783" YPos="1000" ZPos="3300"/>
+   <FxItem ID="501" XPos="1167" YPos="1000" ZPos="3650"/>
+   <FxItem ID="502" XPos="1983" YPos="896.773" ZPos="3650"/>
+   <FxItem ID="503" XPos="2800" YPos="1000" ZPos="3650"/>
+   <FxItem ID="504" XPos="3617" YPos="1000" ZPos="3650"/>
+   <FxItem ID="505" XPos="4433" YPos="1000" ZPos="3650"/>
+   <FxItem ID="506" XPos="5250" YPos="1000" ZPos="3650"/>
+   <FxItem ID="507" XPos="6067" YPos="1000" ZPos="3650"/>
+   <FxItem ID="508" XPos="6883" YPos="1000" ZPos="3650"/>
+   <FxItem ID="509" XPos="7700" YPos="1000" ZPos="3650"/>
+   <FxItem ID="510" XPos="8517" YPos="1000" ZPos="3650"/>
+   <FxItem ID="511" XPos="9333" YPos="1000" ZPos="3650"/>
+   <FxItem ID="512" XPos="10150" YPos="1000" ZPos="3650"/>
+   <FxItem ID="513" XPos="10967" YPos="1000" ZPos="3650"/>
+   <FxItem ID="514" XPos="11783" YPos="1000" ZPos="3650"/>
+   <FxItem ID="515" XPos="1167" YPos="1000" ZPos="4000"/>
+   <FxItem ID="516" XPos="1983" YPos="1000" ZPos="4000"/>
+   <FxItem ID="517" XPos="2800" YPos="1000" ZPos="4000"/>
+   <FxItem ID="518" XPos="3617" YPos="1000" ZPos="4000"/>
+   <FxItem ID="519" XPos="4433" YPos="1000" ZPos="4000"/>
+   <FxItem ID="522" XPos="5250" YPos="1000" ZPos="4000"/>
+   <FxItem ID="523" XPos="6067" YPos="1000" ZPos="4000"/>
+   <FxItem ID="524" XPos="6883" YPos="1000" ZPos="4000"/>
+   <FxItem ID="525" XPos="7700" YPos="1000" ZPos="4000"/>
+   <FxItem ID="526" XPos="8517" YPos="1000" ZPos="4000"/>
+   <FxItem ID="527" XPos="9333" YPos="1000" ZPos="4000"/>
+   <FxItem ID="528" XPos="10150" YPos="1000" ZPos="4000"/>
+   <FxItem ID="529" XPos="10967" YPos="1000" ZPos="4000"/>
   </Monitor>
  </Engine>
  <VirtualConsole>
