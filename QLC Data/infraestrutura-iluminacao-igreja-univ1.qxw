@@ -25017,16 +25017,16 @@
    <Command>%20%20%20%20stageFadeMs.push%28fade%29%3B</Command>
    <Command>%20%20%20%20paletteAccents.push%28profile%29%3B</Command>
    <Command>%7D</Command>
-   <Command>addScore%28rupture%2C2%2C4%2C.16%2C1%2C%5B%5B255%2C8%2C38%5D%2C%5B42%2C18%2C238%5D%5D%2C%7BouterColor%3A20%7D%2C%5B58%2C209%2C1%2C180%5D%2C440%29%3B</Command>
-   <Command>addScore%28ignition%2C2.25%2C4%2C.07%2C.90%2C%5B%5B215%2C9%2C0%5D%2C%5B255%2C143%2C5%5D%5D%2C%7BouterColor%3A110%2CinnerColor%3A20%7D%2C%5B45%2C200%2C1%2C177%5D%2C460%29%3B</Command>
-   <Command>addScore%28echo%2C2%2C4%2C0%2C.82%2C%5B%5B235%2C20%2C127%5D%2C%5B37%2C40%2C217%5D%5D%2C%7BouterColor%3A55%7D%2C%5B36%2C165%2C.94%2C161%5D%2C480%29%3B</Command>
-   <Command>addScore%28kaleido%2C3.2%2C8%2C.5-1.6%2F15%2C.76%2C%5B%5B240%2C155%2C14%5D%2C%5B0%2C182%2C209%5D%5D%2C%7Bprism%3A%27all%27%2CouterColor%3A110%7D%2C%5B62%2C191%2C.91%2C175%5D%2C520%29%3B</Command>
-   <Command>addScore%28pendulum%2C2.7%2C8%2C0%2C.65%2C%5B%5B9%2C187%2C118%5D%2C%5B20%2C65%2C233%5D%5D%2C%7BouterColor%3A55%7D%2C%5B58%2C186%2C.84%2C163%5D%2C560%29%3B</Command>
-   <Command>addScore%28gravity%2C4%2C8%2C.5%2C.50%2C%5B%5B16%2C22%2C179%5D%2C%5B157%2C34%2C241%5D%5D%2C%7B%7D%2C%5B45%2C178%2C.85%2C162%5D%2C620%29%3B</Command>
-   <Command>addScore%28rain%2C3%2C8%2C0%2C.40%2C%5B%5B5%2C63%2C182%5D%2C%5B35%2C200%2C249%5D%5D%2C%7BouterColor%3A55%7D%2C%5B36%2C169%2C.75%2C154%5D%2C660%29%3B</Command>
-   <Command>addScore%28horizon%2C6%2C12%2C.5%2C.32%2C%5B%5B14%2C45%2C183%5D%2C%5B247%2C120%2C20%5D%5D%2C%7BouterAnchor%3AresonanceRoof%2CouterColor%3A55%2CinnerColor%3A110%7D%2C%5B41%2C167%2C.70%2C150%5D%2C710%29%3B</Command>
-   <Command>addScore%28ember%2C4%2C8%2C0%2C.25%2C%5B%5B130%2C6%2C2%5D%2C%5B251%2C126%2C12%5D%5D%2C%7BouterColor%3A110%7D%2C%5B18%2C51%2C.36%2C146%5D%2C780%29%3B</Command>
-   <Command>addScore%28sanctum%2C6%2C16%2C.5%2C.10%2C%5B%5B113%2C138%2C180%5D%2C%5B222%2C179%2C119%5D%5D%2C%7Banchor%3AresonanceRoof%7D%2C%5B169%2C235%2C.65%2C152%5D%2C840%29%3B</Command>
+   <Command>addScore%28rupture%2C2%2C4%2C.16%2C1%2C%5B%5B255%2C0%2C12%5D%2C%5B14%2C0%2C255%5D%5D%2C%7BouterColor%3A20%7D%2C%5B58%2C209%2C1%2C180%5D%2C440%29%3B</Command>
+   <Command>addScore%28ignition%2C2.25%2C4%2C.07%2C.90%2C%5B%5B196%2C0%2C0%5D%2C%5B255%2C100%2C0%5D%5D%2C%7BouterColor%3A110%2CinnerColor%3A20%7D%2C%5B45%2C200%2C1%2C177%5D%2C460%29%3B</Command>
+   <Command>addScore%28echo%2C2%2C4%2C0%2C.82%2C%5B%5B255%2C1%2C124%5D%2C%5B29%2C0%2C228%5D%5D%2C%7BouterColor%3A55%7D%2C%5B36%2C165%2C.94%2C161%5D%2C480%29%3B</Command>
+   <Command>addScore%28kaleido%2C3.2%2C8%2C.5-1.6%2F15%2C.76%2C%5B%5B255%2C135%2C0%5D%2C%5B0%2C222%2C184%5D%5D%2C%7Bprism%3A%27all%27%2CouterColor%3A110%7D%2C%5B62%2C191%2C.91%2C175%5D%2C520%29%3B</Command>
+   <Command>addScore%28pendulum%2C2.7%2C8%2C0%2C.65%2C%5B%5B0%2C206%2C76%5D%2C%5B0%2C44%2C138%5D%5D%2C%7BouterColor%3A55%7D%2C%5B58%2C186%2C.84%2C163%5D%2C560%29%3B</Command>
+   <Command>addScore%28gravity%2C4%2C8%2C.5%2C.50%2C%5B%5B8%2C5%2C148%5D%2C%5B162%2C8%2C250%5D%5D%2C%7B%7D%2C%5B45%2C178%2C.85%2C162%5D%2C620%29%3B</Command>
+   <Command>addScore%28rain%2C3%2C8%2C0%2C.40%2C%5B%5B0%2C24%2C171%5D%2C%5B0%2C201%2C255%5D%5D%2C%7BouterColor%3A55%7D%2C%5B36%2C169%2C.75%2C154%5D%2C660%29%3B</Command>
+   <Command>addScore%28horizon%2C6%2C12%2C.5%2C.32%2C%5B%5B9%2C22%2C210%5D%2C%5B255%2C89%2C0%5D%5D%2C%7BouterAnchor%3AresonanceRoof%2CouterColor%3A55%2CinnerColor%3A110%7D%2C%5B41%2C167%2C.70%2C150%5D%2C710%29%3B</Command>
+   <Command>addScore%28ember%2C4%2C8%2C0%2C.25%2C%5B%5B112%2C0%2C0%5D%2C%5B255%2C68%2C0%5D%5D%2C%7BouterColor%3A110%7D%2C%5B18%2C51%2C.36%2C146%5D%2C780%29%3B</Command>
+   <Command>addScore%28sanctum%2C6%2C16%2C.5%2C.10%2C%5B%5B89%2C128%2C187%5D%2C%5B246%2C171%2C79%5D%5D%2C%7Banchor%3AresonanceRoof%7D%2C%5B169%2C235%2C.65%2C152%5D%2C840%29%3B</Command>
    <Command>var%20resonanceStop%20%3D%20resonanceStates.length%20%2B%201%3B</Command>
    <Command></Command>
    <Command>%2F%2F%20Cada%20partitura%20devolve%20energia%2C%20mistura%20crom%C3%A1tica%20e%20branco%20independente.</Command>
@@ -25108,8 +25108,11 @@
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20j%3D0%3Bj%3C3%3Bj%2B%2B%29%20values%5Bj%5D%2B%3Damount%2A%28sync%5Bj%5D-values%5Bj%5D%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20level%20%3D%20values%5B0%5D%2C%20hue%20%3D%20values%5B1%5D%2C%20white%20%3D%20values%5B2%5D%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Reserva%20faixas%20de%20cor%20plena%20nas%20pontas%2C%20sem%20degraus%20no%20meio.</Command>
+   <Command>%20%20%20%20var%20separation%20%3D%20preset.light%3D%3D%3Dkaleido%20%3F%202.8%20%3A%201%2B.58%2Aenergy%3B</Command>
+   <Command>%20%20%20%20hue%20%3D%20resonanceSmooth%28.5%2B%28hue-.5%29%2Aseparation%29%3B</Command>
    <Command>%20%20%20%20if%20%28%21par%20%26%26%20%21panel%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20cold%20%3D%20preset.light%3D%3D%3Dember%20%3F%2021%2B20%2Ahue%20%3A%20preset.light%3D%3D%3Drain%20%3F%20125%2B33%2Ahue%20%3A%2058%2B77%2A%281-hue%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20cold%20%3D%20preset.light%3D%3D%3Dember%20%3F%2014%2B18%2Ahue%20%3A%20preset.light%3D%3D%3Dignition%20%3F%2025%2B24%2Ahue%20%3A%20preset.light%3D%3D%3Drain%20%3F%20125%2B33%2Ahue%20%3A%2058%2B77%2A%281-hue%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20cold%20%3D%20Math.round%28cold%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20levelCOB%20%3D%20layer.base%2B%28103%2B21%2Aenergy%2B34%2Alevel-layer.base%29%2Alayer.depth%3B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceOptics%28row%2C0%2C%5BlevelCOB%2Abalance%5B0%5D%2C200-cold%2C200-cold%2Ccold%2Ccold%5D%29%3B</Command>

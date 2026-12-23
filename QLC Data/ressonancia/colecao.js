@@ -15,16 +15,16 @@ function addScore(light, seconds, beats, offset, energy, colors, optics, profile
     stageFadeMs.push(fade);
     paletteAccents.push(profile);
 }
-addScore(rupture,2,4,.16,1,[[255,8,38],[42,18,238]],{outerColor:20},[58,209,1,180],440);
-addScore(ignition,2.25,4,.07,.90,[[215,9,0],[255,143,5]],{outerColor:110,innerColor:20},[45,200,1,177],460);
-addScore(echo,2,4,0,.82,[[235,20,127],[37,40,217]],{outerColor:55},[36,165,.94,161],480);
-addScore(kaleido,3.2,8,.5-1.6/15,.76,[[240,155,14],[0,182,209]],{prism:'all',outerColor:110},[62,191,.91,175],520);
-addScore(pendulum,2.7,8,0,.65,[[9,187,118],[20,65,233]],{outerColor:55},[58,186,.84,163],560);
-addScore(gravity,4,8,.5,.50,[[16,22,179],[157,34,241]],{},[45,178,.85,162],620);
-addScore(rain,3,8,0,.40,[[5,63,182],[35,200,249]],{outerColor:55},[36,169,.75,154],660);
-addScore(horizon,6,12,.5,.32,[[14,45,183],[247,120,20]],{outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[41,167,.70,150],710);
-addScore(ember,4,8,0,.25,[[130,6,2],[251,126,12]],{outerColor:110},[18,51,.36,146],780);
-addScore(sanctum,6,16,.5,.10,[[113,138,180],[222,179,119]],{anchor:resonanceRoof},[169,235,.65,152],840);
+addScore(rupture,2,4,.16,1,[[255,0,12],[14,0,255]],{outerColor:20},[58,209,1,180],440);
+addScore(ignition,2.25,4,.07,.90,[[196,0,0],[255,100,0]],{outerColor:110,innerColor:20},[45,200,1,177],460);
+addScore(echo,2,4,0,.82,[[255,1,124],[29,0,228]],{outerColor:55},[36,165,.94,161],480);
+addScore(kaleido,3.2,8,.5-1.6/15,.76,[[255,135,0],[0,222,184]],{prism:'all',outerColor:110},[62,191,.91,175],520);
+addScore(pendulum,2.7,8,0,.65,[[0,206,76],[0,44,138]],{outerColor:55},[58,186,.84,163],560);
+addScore(gravity,4,8,.5,.50,[[8,5,148],[162,8,250]],{},[45,178,.85,162],620);
+addScore(rain,3,8,0,.40,[[0,24,171],[0,201,255]],{outerColor:55},[36,169,.75,154],660);
+addScore(horizon,6,12,.5,.32,[[9,22,210],[255,89,0]],{outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[41,167,.70,150],710);
+addScore(ember,4,8,0,.25,[[112,0,0],[255,68,0]],{outerColor:110},[18,51,.36,146],780);
+addScore(sanctum,6,16,.5,.10,[[89,128,187],[246,171,79]],{anchor:resonanceRoof},[169,235,.65,152],840);
 var resonanceStop = resonanceStates.length + 1;
 
 // Cada partitura devolve energia, mistura cromática e branco independente.
@@ -106,8 +106,11 @@ function scoreLight(row,state,index,cycle,musical,amount) {
         for (var j=0;j<3;j++) values[j]+=amount*(sync[j]-values[j]);
     }
     var level = values[0], hue = values[1], white = values[2];
+    // Reserva faixas de cor plena nas pontas, sem degraus no meio.
+    var separation = preset.light===kaleido ? 2.8 : 1+.58*energy;
+    hue = resonanceSmooth(.5+(hue-.5)*separation);
     if (!par && !panel) {
-        var cold = preset.light===ember ? 21+20*hue : preset.light===rain ? 125+33*hue : 58+77*(1-hue);
+        var cold = preset.light===ember ? 14+18*hue : preset.light===ignition ? 25+24*hue : preset.light===rain ? 125+33*hue : 58+77*(1-hue);
         cold = Math.round(cold);
         var levelCOB = layer.base+(103+21*energy+34*level-layer.base)*layer.depth;
         resonanceOptics(row,0,[levelCOB*balance[0],200-cold,200-cold,cold,cold]);
