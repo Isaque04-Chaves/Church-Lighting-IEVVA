@@ -271,6 +271,15 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
     var amplitude = preset.colors ? 1 : exact * (0.68 + 0.32 * phrase);
     var aim = resonanceAim(anchor, pan * preset.pan * amplitude, tilt * preset.tilt * amplitude);
     var dimmer = kind===ignition ? Math.round(255*(.17+.83*resonanceAccent(time/preset.wave,index*.59/3,.14,.48))) : 255;
+    if (preset.colors && kind !== ignition) {
+        // Respirações em pares sem fechar os quatro feixes.
+        var beat = time/preset.wave;
+        var lift = kind===echo ? resonanceBreath(beat-(outer ? 0 : .18)) :
+            kind===kaleido ? resonanceBreath(beat*2) :
+            kind===gravity ? resonanceBreath(beat) : resonanceBreath(beat+index*.21);
+        var floor = kind===ember ? .50 : kind===sanctum ? .86 : .68;
+        dimmer = Math.round(255*(floor+(1-floor)*lift));
+    }
     var secondLook = false, pairedLook = 0;
     if (preset.alternate !== undefined) {
         var alternate = position(preset.alternate, index);

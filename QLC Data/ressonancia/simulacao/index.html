@@ -344,6 +344,15 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
     var amplitude = preset.colors ? 1 : exact * (0.68 + 0.32 * phrase);
     var aim = resonanceAim(anchor, pan * preset.pan * amplitude, tilt * preset.tilt * amplitude);
     var dimmer = kind===ignition ? Math.round(255*(.17+.83*resonanceAccent(time/preset.wave,index*.59/3,.14,.48))) : 255;
+    if (preset.colors && kind !== ignition) {
+        // Respirações em pares sem fechar os quatro feixes.
+        var beat = time/preset.wave;
+        var lift = kind===echo ? resonanceBreath(beat-(outer ? 0 : .18)) :
+            kind===kaleido ? resonanceBreath(beat*2) :
+            kind===gravity ? resonanceBreath(beat) : resonanceBreath(beat+index*.21);
+        var floor = kind===ember ? .50 : kind===sanctum ? .86 : .68;
+        dimmer = Math.round(255*(floor+(1-floor)*lift));
+    }
     var secondLook = false, pairedLook = 0;
     if (preset.alternate !== undefined) {
         var alternate = position(preset.alternate, index);
@@ -564,12 +573,13 @@ var resonanceStop = resonanceStates.length + 1;
 function rupture(q,x,i,r) {
     var fracture = resonanceBreath(q/3), block = Math.floor(i/2);
     var hit = resonanceAccent(q,.16+fracture*.46*resonanceBreath(block*.37),.075,.21);
+    hit += (1-hit)*.52*resonanceAccent(q,.16+.40*r,.09,.18);
     return [hit,resonanceBreath(q*.5+fracture*block*.38),hit*hit*(.84+.16*resonanceBreath(q*.37+x))];
 }
 function ignition(q,x,i,r) {
     var distance = x+(r-x)*resonanceBreath(q/4);
     var fire = resonanceAccent(q,.07+.65*distance,.105,.42);
-    return [fire,fire*.75+.25*resonanceBreath(q+x),Math.pow(fire,4)];
+    return [fire,fire*.62+.38*resonanceBreath(q-x),Math.pow(fire,4)];
 }
 function echoDelay(q,lane) {
     return (lane+(3-2*lane)*resonanceBreath(q/4))/16;
@@ -577,6 +587,7 @@ function echoDelay(q,lane) {
 function echo(q,x,i) {
     var lag = echoDelay(q,Math.floor(i/4));
     var hit = (resonanceAccent(q,lag,.055,.19)+.52*resonanceAccent(q,.42+lag,.06,.2))*(1-lag*2.2);
+    hit += .29*resonanceAccent(q,.72+lag,.06,.16);
     return [hit,resonanceBreath(q*.5+x*.7),hit*hit];
 }
 function kaleido(q,x,i,r) {
@@ -586,42 +597,42 @@ function kaleido(q,x,i,r) {
     var phase = 2*q + .42*(r-.5)*(1-2*fold);
     var facet = resonanceBreath(phase);
     var cut = resonanceAccent(phase,.5,.18,.32);
-    var hue = resonanceSmooth(resonanceBreath(q+r*1.85+.22*cut));
+    var hue = resonanceSmooth(resonanceBreath(q+Math.floor(i<8 ? i/4 : (15-i)/4)*.5+.14*cut));
     return [.42*facet+.58*cut,hue,.82*cut*cut];
 }
 function pendulum(q,x,i) {
     var lane = Math.floor(i/4), swing = Math.sin(2*Math.PI*q*(1+lane*.04));
     var distance = swing-((i%4)-1.5)/1.5;
-    var light = Math.exp(-2.7*distance*distance);
-    return [light,(1+swing)/2,.68*light*light];
+    var light = Math.exp(-4*distance*distance);
+    return [light,(1+swing)/2,(.55+.17*swing*swing)*light*light];
 }
 function gravity(q,x,i,r) {
     var center = Math.pow(resonanceBreath(q),2);
     var delta = r-resonanceSmooth(1-center);
     var light = Math.exp(-10*delta*delta);
-    return [light,.3*resonanceBreath(q*.23)+.7*light,light*(.24+.63*center)];
+    return [light,.3*resonanceBreath(q*.23)+.7*light,light*(.24+.63*center*center)];
 }
 function rain(q,x,i) {
     var drop = resonanceAccent(q*(.83+.34*resonanceBreath(i*.72)),resonanceBreath(i*.381),.13,.38);
-    return [drop,.5*drop+.5*resonanceBreath(q*.42+x),.61*drop*drop*drop];
+    return [drop,.42*drop+.58*resonanceBreath(q*.42+x+i*.17),.61*drop*drop*drop];
 }
 function horizon(q,x) {
     var distance = x-.14-.72*resonanceBreath(q*.52);
-    return [resonanceBreath(q*1.5+x*.28),resonanceSmooth(.5+2.7*distance),Math.exp(-54*distance*distance)];
+    return [resonanceBreath(q*1.5+x*.28),resonanceSmooth(.5+4*distance),Math.exp(-54*distance*distance)];
 }
 function ember(q,x,i) {
     var heat = Math.pow(resonanceBreath(q*(.6+.64*resonanceBreath(i*.4))+i*.713),2);
-    return [heat,.8*heat+.2*resonanceBreath(q+x),.24*heat*heat];
+    return [heat,.72*heat+.28*resonanceBreath(q-x),.24*heat*heat];
 }
 function sanctum(q,x,i,r) {
-    var arc = resonanceBreath(q-r*.4);
+    var arc = resonanceBreath(q-r*.4+.08*resonanceBreath(q*.5+x));
     return [arc,resonanceBreath(q*.61+r*.47),.77+.21*arc];
 }
 
 // Ganhos de frente, branco de PAR e piso dos painéis, por partitura.
 var stageBalance = [
-    [.78,.76,8], [.73,.60,7], [.80,.72,9], [.74,.62,8], [.82,.65,9],
-    [.86,.73,10], [.82,.76,9], [.82,.68,10], [.70,.48,7], [.96,1,13]
+    [.78,.76,8], [.73,.77,7], [.80,.63,9], [.74,.62,8], [.82,.65,9],
+    [.86,.73,10], [.82,.68,9], [.82,.68,10], [.70,.48,7], [.96,1,13]
 ];
 function scoreLight(row,state,index,cycle,musical,amount) {
     var preset = resonanceStates[state], energy = stageContrast[state];
@@ -641,6 +652,7 @@ function scoreLight(row,state,index,cycle,musical,amount) {
     // Reserva faixas de cor plena nas pontas, sem degraus no meio.
     var separation = preset.light===kaleido ? 2.8 : 1+.58*energy;
     hue = resonanceSmooth(.5+(hue-.5)*separation);
+    if (panel && preset.light===echo) level *= .78+.22*hue;
     if (!par && !panel) {
         var cold = preset.light===ember ? 14+18*hue : preset.light===ignition ? 25+24*hue : preset.light===rain ? 125+33*hue : 58+77*(1-hue);
         cold = Math.round(cold);
