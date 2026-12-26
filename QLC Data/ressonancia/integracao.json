@@ -2,6 +2,14 @@
   "prefixo_roteador": "Engine.stopOnExit(false);\nEngine.setFunctionAttribute(982,1,1);\nif(!Engine.isFunctionRunning(960))Engine.startFunction(960);\n",
   "trocas_roteador": [
     [
+      "if (!Engine.waitTime(300)) return;",
+      "// Preserve pedidos recebidos durante as esperas de inicialização.\nvar bootOpticSerial = Engine.getChannelValue(2,145);\nvar bootPositionSerial = Engine.getChannelValue(2,197);\nvar bootPositionCommand = Engine.getChannelValue(2,196);\nif (!Engine.waitTime(300)) return;"
+    ],
+    [
+      "while (true) {",
+      "lastOpticRequest = bootOpticSerial;\npositionSerial = bootPositionSerial;\npositionCommand = bootPositionCommand;\nwhile (true) {"
+    ],
+    [
       "[10,11,22,23]",
       "[510,511,522,523]"
     ],

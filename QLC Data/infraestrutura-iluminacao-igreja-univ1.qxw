@@ -20581,6 +20581,10 @@
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.startFunction%28886%29%3BEngine.startFunction%28887%29%3B</Command>
    <Command>for%28var%20boot%3D0%3Bboot%3C4%3Bboot%2B%2B%29Engine.setFixture%28%5B510%2C511%2C522%2C523%5D%5Bboot%5D%2C5%2C0%29%3B</Command>
+   <Command>%2F%2F%20Preserve%20pedidos%20recebidos%20durante%20as%20esperas%20de%20inicializa%C3%A7%C3%A3o.</Command>
+   <Command>var%20bootOpticSerial%20%3D%20Engine.getChannelValue%282%2C145%29%3B</Command>
+   <Command>var%20bootPositionSerial%20%3D%20Engine.getChannelValue%282%2C197%29%3B</Command>
+   <Command>var%20bootPositionCommand%20%3D%20Engine.getChannelValue%282%2C196%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28300%29%29%20return%3B</Command>
    <Command>var%20fixtures%20%3D%20%5B510%2C%20511%2C%20522%2C%20523%5D%3B</Command>
    <Command>var%20groups%20%3D%20%5B%5B0%2C%203%5D%2C%20%5B1%2C%202%5D%2C%20%5B0%2C%201%2C%202%2C%203%5D%5D%3B</Command>
@@ -20901,6 +20905,9 @@
    <Command>%20%7D</Command>
    <Command>%7D</Command>
    <Command></Command>
+   <Command>lastOpticRequest%20%3D%20bootOpticSerial%3B</Command>
+   <Command>positionSerial%20%3D%20bootPositionSerial%3B</Command>
+   <Command>positionCommand%20%3D%20bootPositionCommand%3B</Command>
    <Command>while%20%28true%29%20%7B</Command>
    <Command>for%28var%20optical%3D0%3Boptical%3C5%3Boptical%2B%2B%29%7Bvar%20level%3DEngine.getChannelValue%282%2CopticControlChannels%5Boptical%5D%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Boptical%5D%2Clevel%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%26%26%28%28opticPhysicalChannels%5Boptical%5D%3D%3D%3D8%26%26level%3E0%29%7C%7C%28opticPhysicalChannels%5Boptical%5D%3D%3D%3D9%26%26level%3E7%29%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3BopticManualInputs%5Boptical%5D%3Dlevel%3B%7D</Command>
    <Command>var%20opticRequest%3DEngine.getChannelValue%282%2C145%29%3Bif%28opticRequest%21%3D%3DlastOpticRequest%29%7Bvar%20command%3DEngine.getChannelValue%282%2C144%29%3Bvar%20power%3Dcommand%3D%3D%3D40%7C%7Ccommand%3D%3D%3D42%3F20%3Acommand%3D%3D%3D41%3F21%3Acommand%3Bif%28power%3D%3D%3D21%29cancelPosition%28%29%3Bif%28command%3D%3D%3D40%7C%7Ccommand%3D%3D%3D41%29command%3D5%3Belse%20if%28command%3D%3D%3D42%29command%3D1%3Bif%28command%3D%3D%3D8%7C%7Ccommand%3D%3D%3D9%29%7BpairedOptics%28command%29%3B%7Delse%20if%28command%3E%3D1%26%26command%3C%3D7%29%7Bvar%20options%3D%5B%5Bnull%2C16%2C0%2C0%2C0%5D%2C%5Bnull%2C0%2C64%2C0%2C0%5D%2C%5Bnull%2C160%2C0%2C0%2C0%5D%2C%5Bnull%2C48%2C128%2C0%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%2C%5Bnull%2C64%2C200%2C96%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%5D%3Bvar%20settings%3Doptions%5Bcommand-1%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20k%3D0%3Bk%3C5%3Bk%2B%2B%29if%28settings%5Bk%5D%21%3D%3Dnull%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Bk%5D%2Csettings%5Bk%5D%29%3Bif%28command%21%3D%3D7%26%26%28settings%5B1%5D%3E0%7C%7Csettings%5B2%5D%3E7%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3Bif%28command%3D%3D%3D7%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2C0%29%3B%7Delse%20if%28command%3E%3D10%26%26command%3C%3D13%29%7Bvar%20strobe%3D%5B0%2C25%2C90%2C180%5D%5Bcommand-10%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2Cstrobe%29%3B%7Dif%28command%3E%3D30%26%26command%3C30%2BmoveWheels.length%29applyMoveWheels%28command-30%29%3Bif%28power%3D%3D%3D20%7C%7Cpower%3D%3D%3D21%29%7BoperationSyncPower%28power%3D%3D%3D20%29%3BpowerTarget%3Dpower%3D%3D%3D20%3F255%3A0%3BpendingPowerSync%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2CpowerTarget%2C700%29%3B%7DlastOpticRequest%3DopticRequest%3B%7D</Command>

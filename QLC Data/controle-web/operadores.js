@@ -136,6 +136,17 @@ const scenePaths = {
   27: 'M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
   30: 'M12 2v10 M6 5a9 9 0 1 0 12 0'
 };
+// Cenas são comandos de disparo. O estado visual do Toggle pode estar atrasado.
+function bindSceneCommand(button, widget) {
+  button.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (operatorConnected() && !vcRoot.inert) {
+      sendMessage(`QLC+API|setFunctionStatus|${widget.functionId}|1`);
+    }
+  }, true);
+}
+
 function decorateScene(frame) {
   const button = frame.matches('.vc-button') ? frame : frame.querySelector('.vc-button');
   const path = scenePaths[button?.dataset.id];
@@ -336,7 +347,12 @@ function operatorReflow(vcData) {
       const body = operatorContainer(pageEl, 'operator-cult-body');
       const scenes = operatorContainer(body, 'operator-scenes', 'Momentos do culto');
       children.filter(w => w.type === 'Frame' && w.caption !== 'MASTER').forEach(w => scenes.appendChild(operatorFrame(w, 'operator-scene')));
-      scenes.querySelectorAll('.operator-scene').forEach(decorateScene);
+      scenes.querySelectorAll('.operator-scene').forEach(frame => {
+        decorateScene(frame);
+        const button = frame.querySelector('.vc-button');
+        const widget = state.widgets[button?.dataset.id]?.data;
+        if (widget?.functionId >= 192 && widget.functionId <= 199) bindSceneCommand(button, widget);
+      });
       const master = children.find(w => w.caption === 'MASTER');
       if (master) body.appendChild(operatorFrame(master, 'operator-master'));
       effects(pageEl, children);
@@ -404,7 +420,7 @@ function operatorReflow(vcData) {
           const el=operatorEl(w);grid.appendChild(el);
           if (isDance(w.id)) decorateScene(el);
           if(w.type!=='Button'||w.id===911||isDance(w.id))return;
-          el.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();if(operatorConnected()&&!vcRoot.inert)state.socket.send(`QLC+API|setFunctionStatus|${w.functionId}|1`);},true);
+          bindSceneCommand(el, w);
         });
       }
       compactMoves(pageEl);
