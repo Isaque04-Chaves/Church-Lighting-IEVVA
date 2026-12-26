@@ -1,6 +1,6 @@
 // Fonte única dos tempos e curvas compartilhados pelo motor e pelo simulador.
 var engineTiming = {
-    tickMs: 40, maxStepMs: 100, speedRampSeconds: 0.7,
+    tickMs: 40, samplesPerPulse: 3, maxStepMs: 100, speedRampSeconds: 0.7,
     armMs: 2300, entryMs: 2800, serviceMs: 1900, returnMs: 2600,
     continuousMs: 1200, protectedMs: 2320, protectedExtraMs: 280,
     paletteMs: 1400, reportMs: 1000, lateMs: 80
