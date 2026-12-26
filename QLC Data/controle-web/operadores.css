@@ -1241,3 +1241,58 @@ body[data-look=piano] #vcRoot .operator-page .operator-scene .vc-button {
 body[data-look=piano] .scene-symbol {
  filter:drop-shadow(0 0 6px var(--tone-light));
 }
+
+/* White Piano — laca clara e metal escovado. */
+body[data-look=white-piano] {
+ color-scheme:light;
+ --base:#edf1f5;
+ --surface:#fff;
+ --accent:#18537e;
+ --edge:#b9c6d2;
+ --glow:#bed9ee;
+ --glass:linear-gradient(173deg,#fff,#f9fbfd 45%,#e4eaf0 65%,#fafcff);
+ --ink:#172636;
+}
+body[data-look=white-piano] #app .topbar {
+ background:linear-gradient(#fff,#f8fafc 48%,#dfe6ec 51%,#fbfdff);
+}
+body[data-look=white-piano] #app #vcRoot .operator-page {
+ background:linear-gradient(124deg,#d6dfe8,transparent 26%,#ffffff65 60%,transparent 60.2%),var(--base)!important;
+}
+body[data-look=white-piano] :is(#pagesBar .page-tab,.panel-switch button,#speedSelect,#pagesSelect,#profileAccess,#profileDialog,#profileDialog select) {
+ background:var(--glass);
+ color:var(--ink);
+ border-color:var(--edge);
+ box-shadow:inset 0 1px white,inset 0 -2px #bcc9d4;
+}
+body[data-look=white-piano] :is(#pagesBar .page-tab.active,.panel-switch button[aria-pressed=true]) {
+ background:linear-gradient(#48596b,#243548 48%,#152433 51%,#32485c);
+ color:white;
+ box-shadow:inset 0 -3px #82ceff;
+}
+body[data-look=white-piano] #app :is(.brand-title,.brand-sub,.vc-label,.slider-caption,.palette-label,.palette-option,.resonance-status,.resonance-tempo) {
+ color:var(--ink)!important;
+}
+body[data-look=white-piano] #vcRoot .operator-page .operator-scene .vc-button {
+ background:
+  radial-gradient(ellipse at 50% 110%,var(--tone-light),transparent 54%),
+  linear-gradient(167deg,#fff,transparent 38%,#ffffff80 49%,#8398aa24 50%),
+  var(--glass)!important;
+ border-color:var(--edge);
+ border-bottom:3px solid var(--tone-light);
+ color:var(--ink)!important;
+ text-shadow:none;
+}
+body[data-look=white-piano] #app #vcRoot .operator-heading .vc-label,
+body[data-look=white-piano] #app #vcRoot .operator-page .vc-button:not(.operator-color):not(.resonance-card):not(.resonance-tempo *, .resonance-speeds .operator-selected, [data-id="258"], [data-id="259"], [data-id="475"], [data-id="65"], [data-id="221"], [data-id="241"]) {
+ color:var(--ink)!important;
+ text-shadow:none;
+}
+body[data-look=white-piano] #vcRoot .resonance-card {
+ --accent:#d9efff;
+}
+body[data-look=white-piano] #profileMessage {color:#982444}
+body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palette-label):focus-visible {
+ outline-color:var(--accent);
+ box-shadow:inset 0 0 0 5px white;
+}
