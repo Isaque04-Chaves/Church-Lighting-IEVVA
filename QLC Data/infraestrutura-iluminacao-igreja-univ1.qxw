@@ -25113,8 +25113,10 @@
    <Command>%20%20%20%20var%20x%20%3D%20i%2F15%2C%20radius%20%3D%20Math.abs%282%2Ax-1%29%3B</Command>
    <Command>%20%20%20%20var%20layer%20%3D%20resonanceLayers%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20lag%20%3D%20par%20%3F%200%20%3A%20panel%20%3F%20layer.panel%5Blane%5D%20%3A%20layer.cob%5Blane%5D%3B</Command>
-   <Command>%20%20%20%20var%20values%20%3D%20preset.light%28%28amount%3D%3D%3D1%20%3F%20musical%20%3A%20cycle%29-lag%2Cx%2Ci%2Cradius%29%3B</Command>
-   <Command>%20%20%20%20if%20%28amount%3E0%20%26%26%20amount%3C1%29%20%7B</Command>
+   <Command>%20%20%20%20%2F%2F%20A%20curva%20livre%20continua%20correndo%20sob%20o%20TAP.%20Misture%20luz%2C%20nunca%20%C3%A2ngulos%20de%20fase.</Command>
+   <Command>%20%20%20%20amount%20%2A%3D%20rhythmWeight%28state%29%3B</Command>
+   <Command>%20%20%20%20var%20values%20%3D%20preset.light%28cycle-lag%2Cx%2Ci%2Cradius%29%3B</Command>
+   <Command>%20%20%20%20if%20%28amount%20%3E%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20sync%20%3D%20preset.light%28musical-lag%2Cx%2Ci%2Cradius%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20j%3D0%3Bj%3C3%3Bj%2B%2B%29%20values%5Bj%5D%2B%3Damount%2A%28sync%5Bj%5D-values%5Bj%5D%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
@@ -25570,7 +25572,10 @@
    <Command>%20%20%20%20var%20rate%20%3D%20clock.speed%20%2F%20beats%3B</Command>
    <Command>%20%20%20%20var%20error%20%3D%20clock.beat%20%2F%20beats%20-%20%28moveTime%20%2F%20wave%20%2B%20dt%20%2A%20rate%29%3B</Command>
    <Command>%20%20%20%20error%20-%3D%20Math.round%28error%29%3B</Command>
-   <Command>%20%20%20%20return%20Math.min%281%2C%20%28rate%20%2B%20Math.max%28-rate%20%2A%200.25%2C%20Math.min%28rate%20%2A%200.25%2C%20error%29%29%29%20%2F%20maxRate%29%3B</Command>
+   <Command>%20%20%20%20var%20correction%20%3D%20Math.max%28-rate%20%2A%200.25%2C%20Math.min%28rate%20%2A%200.25%2C%20error%29%29%3B</Command>
+   <Command>%20%20%20%20var%20synced%20%3D%20Math.min%281%2C%20%28rate%20%2B%20correction%29%20%2F%20maxRate%29%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20A%20velocidade%20natural%20equivale%20a%20Normal.%20O%20limite%20mec%C3%A2nico%20vale%20para%20toda%20a%20mistura.</Command>
+   <Command>%20%20%20%20return%201%20%2B%20rhythmWeight%28state%29%20%2A%20%28synced%20-%201%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>%2F%2F%20Mescla%20os%20par%C3%A2metros%20de%20luz%20antes%20da%20convers%C3%A3o%20para%20RGBW.%20Assim%20os%20pain%C3%A9is</Command>
@@ -25612,6 +25617,12 @@
    <Command>%20%20%20%20%5B%222%2F1%22%2C%20%221%2F1%22%2C%20%221%2F4%22%2C%2016%5D</Command>
    <Command>%5D%3B</Command>
    <Command></Command>
+   <Command>%2F%2F%20Pares%20das%20duas%20cole%C3%A7%C3%B5es%20em%20ordem%20de%20energia%2C%20de%20Supernova%2FRupture%20a%20Glory%2FSanctum.</Command>
+   <Command>var%20rhythmWeights%20%3D%20%5B0.90%2C%200.85%2C%200.80%2C%200.70%2C%200.65%2C%200.50%2C%200.40%2C%200.25%2C%200.15%2C%200.10%5D%3B</Command>
+   <Command>function%20rhythmWeight%28state%29%20%7B</Command>
+   <Command>%20%20%20%20return%20rhythmWeights%5Bstate%20%25%20rhythmWeights.length%5D%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
    <Command>%2F%2F%20Uma%20sem%C3%ADnima%20vale%20um%20tempo.%20Nunca%20acumular%20intervalos%20arredondados%20em%20ms.</Command>
    <Command>var%20rhythmBeats%20%3D%20%7B</Command>
    <Command>%20%20%20%20%222%2F1%22%3A8%2C%20%221%2F1%22%3A4%2C%20%221%2F2%22%3A2%2C%20%221%2F4%22%3A1%2C%20%221%2F4D%22%3A1.5%2C</Command>
@@ -25640,7 +25651,13 @@
    <Command>%20%20%20%20var%20response%20%3D%20rhythmPulse%28beat%2C%20score%5B1%5D%2C%20rate%29%3B</Command>
    <Command>%20%20%20%20var%20detail%20%3D%20rhythmPulse%28beat%2C%20score%5B2%5D%2C%20rate%29%3B</Command>
    <Command>%20%20%20%20var%20quarter%20%3D%20rhythmPulse%28beat%2C%20%221%2F4%22%2C%20rate%29%3B</Command>
-   <Command>%20%20%20%20var%20fill%20%3D%20position%20%3E%3D%20span%20-%201%20%3F%20rhythmPulse%28beat%2C%20%221%2F16%22%2C%20rate%29%20%3A%20null%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Viradas%20espa%C3%A7adas%20em%20frases%20alternadas%20de%20um%20ciclo%20de%20cinco.</Command>
+   <Command>%20%20%20%20%2F%2F%20Nas%20faixas%20contemplativas%20a%20curva%20resolve%20a%20frase%20sem%20rajadas.</Command>
+   <Command>%20%20%20%20var%20phrase%20%3D%20Math.floor%28beat%20%2F%20span%29%3B</Command>
+   <Command>%20%20%20%20var%20turn%20%3D%20%28phrase%20%25%205%20%2B%205%29%20%25%205%3B</Command>
+   <Command>%20%20%20%20var%20weight%20%3D%20rhythmWeight%28state%29%3B</Command>
+   <Command>%20%20%20%20var%20resolve%20%3D%20weight%20%3E%200.5%20%26%26%20%28turn%20%3D%3D%3D%201%20%7C%7C%20%28weight%20%3E%3D%200.8%20%26%26%20turn%20%3D%3D%3D%204%29%29%3B</Command>
+   <Command>%20%20%20%20var%20fill%20%3D%20resolve%20%26%26%20position%20%3E%3D%20span%20-%201%20%3F%20rhythmPulse%28beat%2C%20%221%2F16%22%2C%20rate%29%20%3A%20null%3B</Command>
    <Command>%20%20%20%20var%20kind%20%3D%20resonanceStates%5Bstate%5D.light%3B</Command>
    <Command>%20%20%20%20var%20breath%20%3D%20resonanceBreath%28position%20%2F%20span%29%3B</Command>
    <Command>%20%20%20%20var%20gain%20%3D%200.74%20%2B%200.26%20%2A%20breath%3B</Command>
@@ -25688,7 +25705,7 @@
    <Command>%20%20%20%20var%20sync%20%3D%20blend%20%3E%200%20%3F%20rhythmGrid%28state%2C%20clock.beat%2C%20clock.speed%20%7C%7C%200%29%20%3A%20null%3B</Command>
    <Command>%20%20%20%20%2F%2F%20Na%20troca%20de%20rel%C3%B3gio%2C%20retire%20a%20modula%C3%A7%C3%A3o%20antes%20de%20abrir%20o%20novo%20pulso.</Command>
    <Command>%20%20%20%20var%20strength%20%3D%20Math.abs%281%20-%202%20%2A%20blend%29%3B</Command>
-   <Command>%20%20%20%20var%20energy%20%3D%20stageContrast%5Bstate%5D%20%2A%20strength%3B</Command>
+   <Command>%20%20%20%20var%20energy%20%3D%20rhythmWeight%28state%29%20%2A%20strength%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20rows.length%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20level%20%3D%20free%20%3F%20%281-blend%29%20%2A%20rhythmLevel%28free%2Ci%29%20%3A%200%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28sync%29%20level%20%2B%3D%20blend%20%2A%20rhythmLevel%28sync%2Ci%29%3B</Command>
@@ -25696,7 +25713,7 @@
    <Command>%20%20%20%20%20%20%20%20var%20depth%20%3D%20i%20%3C%2016%20%3F%200.42%20%3A%20i%20%3C%2020%20%3F%200.09%20%3A%20i%20%3C%2024%20%3F%200.28%20%3A%200.16%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Reflexos%20locais%20na%20cole%C3%A7%C3%A3o%20nova%2C%20antes%20da%20aplica%C3%A7%C3%A3o%20das%20paletas.</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3C%2016%20%26%26%20resonanceStates%5Bstate%5D.colors%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20glint%20%3D%20strength%20%2A%20%2814%20%2B%2015%20%2A%20stageContrast%5Bstate%5D%29%20%2A%20level%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20glint%20%3D%20energy%20%2A%20%2814%20%2B%2015%20%2A%20stageContrast%5Bstate%5D%29%20%2A%20level%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20rows%5Bi%5D%5B4%5D%20%3D%20Math.round%28rows%5Bi%5D%5B4%5D%20%2B%20glint%20%2A%20%281%20-%20rows%5Bi%5D%5B4%5D%20%2F%20255%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20S%C3%B3%20atenua%20a%20luz%20j%C3%A1%20autorizada.%20Uma%20troca%20de%20%C3%B3ptica%20fechada%20continua%20em%20zero.</Command>

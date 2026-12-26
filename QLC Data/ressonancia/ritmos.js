@@ -1,3 +1,9 @@
+// Pares das duas coleções em ordem de energia, de Supernova/Rupture a Glory/Sanctum.
+var rhythmWeights = [0.90, 0.85, 0.80, 0.70, 0.65, 0.50, 0.40, 0.25, 0.15, 0.10];
+function rhythmWeight(state) {
+    return rhythmWeights[state % rhythmWeights.length];
+}
+
 // Uma semínima vale um tempo. Nunca acumular intervalos arredondados em ms.
 var rhythmBeats = {
     "2/1":8, "1/1":4, "1/2":2, "1/4":1, "1/4D":1.5,
@@ -26,7 +32,13 @@ function rhythmGrid(state, beat, rate) {
     var response = rhythmPulse(beat, score[1], rate);
     var detail = rhythmPulse(beat, score[2], rate);
     var quarter = rhythmPulse(beat, "1/4", rate);
-    var fill = position >= span - 1 ? rhythmPulse(beat, "1/16", rate) : null;
+    // Viradas espaçadas em frases alternadas de um ciclo de cinco.
+    // Nas faixas contemplativas a curva resolve a frase sem rajadas.
+    var phrase = Math.floor(beat / span);
+    var turn = (phrase % 5 + 5) % 5;
+    var weight = rhythmWeight(state);
+    var resolve = weight > 0.5 && (turn === 1 || (weight >= 0.8 && turn === 4));
+    var fill = resolve && position >= span - 1 ? rhythmPulse(beat, "1/16", rate) : null;
     var kind = resonanceStates[state].light;
     var breath = resonanceBreath(position / span);
     var gain = 0.74 + 0.26 * breath;
@@ -74,7 +86,7 @@ function rhythmApply(rows, state, cycle, clock, blend, speed) {
     var sync = blend > 0 ? rhythmGrid(state, clock.beat, clock.speed || 0) : null;
     // Na troca de relógio, retire a modulação antes de abrir o novo pulso.
     var strength = Math.abs(1 - 2 * blend);
-    var energy = stageContrast[state] * strength;
+    var energy = rhythmWeight(state) * strength;
     for (var i = 0; i < rows.length; i++) {
         var level = free ? (1-blend) * rhythmLevel(free,i) : 0;
         if (sync) level += blend * rhythmLevel(sync,i);
@@ -82,7 +94,7 @@ function rhythmApply(rows, state, cycle, clock, blend, speed) {
         var depth = i < 16 ? 0.42 : i < 20 ? 0.09 : i < 24 ? 0.28 : 0.16;
         // Reflexos locais na coleção nova, antes da aplicação das paletas.
         if (i < 16 && resonanceStates[state].colors) {
-            var glint = strength * (14 + 15 * stageContrast[state]) * level;
+            var glint = energy * (14 + 15 * stageContrast[state]) * level;
             rows[i][4] = Math.round(rows[i][4] + glint * (1 - rows[i][4] / 255));
         }
         // Só atenua a luz já autorizada. Uma troca de óptica fechada continua em zero.

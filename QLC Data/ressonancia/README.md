@@ -31,7 +31,11 @@ A ordem da grade é a mesma no desktop e na web. Rupture e Ignition são explosi
 
 ## Partituras em 4/4
 
-As 20 linhas de [partituras.js](partituras.js) seguem a ordem de `resonanceStates`. Cada linha define pulso, resposta, detalhe e número de compassos. O relógio conta semínimas. Em [ritmos.js](ritmos.js), 1/8D dura 0,75 tempo e atravessa a barra de compasso. Uma tercina 1/8T dura um terço de tempo. A virada ocupa o último tempo da frase. A divisão 2/1 dura dois compassos.
+As 20 linhas de [partituras.js](partituras.js) seguem a ordem de `resonanceStates`. Cada linha define pulso, resposta, detalhe e número de compassos. O relógio conta semínimas. Em [ritmos.js](ritmos.js), 1/8D dura 0,75 tempo e atravessa a barra de compasso. Uma tercina 1/8T dura um terço de tempo. Quando prevista, a virada ocupa o último tempo da frase. A divisão 2/1 dura dois compassos.
+
+**Mistura híbrida.** Sob TAP, a coleção atual mistura os valores da curva sincronizada com os da curva livre antes da conversão em luz. O peso do TAP é de 90% em Rupture, 85% em Ignition, 80% em Echo, 70% em Kaleido, 65% em Pendulum, 50% em Gravity, 40% em Rain, 25% em Horizon, 15% em Ember e 10% em Sanctum. Nas duas coleções, os mesmos pesos por posição na grade dosam a modulação rítmica e a influência do TAP na velocidade dos MOVEs. A primeira coleção conserva seus acentos originais sincronizados.
+
+Em cada ciclo de cinco frases, as três primeiras composições de cada coleção fazem viradas nas frases 2 e 5. A quarta e a quinta fazem uma virada na frase 2. As demais resolvem as frases pelas curvas de luz. Essas variações seguem o relógio e independem da estrutura da canção.
 
 Os PARs alternam ataques e respostas por setor. Os COBs sustentam a frente, os painéis marcam contratempos e os MOVEs acompanham a pulsação pelo dimmer, respeitando o fechamento durante trocas de óptica. Os níveis descritos nas tabelas representam a base anterior à modulação. Durante a troca de relógio, a profundidade cai a zero no ponto médio e volta a subir suavemente.
 

@@ -102,8 +102,10 @@ function scoreLight(row,state,index,cycle,musical,amount) {
     var x = i/15, radius = Math.abs(2*x-1);
     var layer = resonanceLayers[state];
     var lag = par ? 0 : panel ? layer.panel[lane] : layer.cob[lane];
-    var values = preset.light((amount===1 ? musical : cycle)-lag,x,i,radius);
-    if (amount>0 && amount<1) {
+    // A curva livre continua correndo sob o TAP. Misture luz, nunca ângulos de fase.
+    amount *= rhythmWeight(state);
+    var values = preset.light(cycle-lag,x,i,radius);
+    if (amount > 0) {
         var sync = preset.light(musical-lag,x,i,radius);
         for (var j=0;j<3;j++) values[j]+=amount*(sync[j]-values[j]);
     }

@@ -21,6 +21,8 @@ Selecione uma cena em Culto, abra **Ressonância** e escolha um desenho. Ele per
 
 A web mostra as três divisões da partitura. **D** indica nota pontuada e **T** indica tercina. O primeiro ponto maior marca a referência local. Em **Comp. ≈ 2/4**, o painel estima o segundo de quatro compassos da frase. Ao entrar pelo celular com a música em andamento, a contagem pode começar fora da frase. Marque novamente o TAP no início da frase para alinhar o guia.
 
+**Escolha do clima** — Rupture, Ignition e Echo têm ataques mais marcados e viradas ocasionais. Kaleido e Pendulum espaçam as viradas. De Gravity a Sanctum as curvas livres ganham espaço e os acentos acompanham o TAP sem viradas automáticas. Para acompanhar uma ponte ou refrão, escolha a cena no momento musical desejado.
+
 **Ao vivo** — acompanhe a indicação de transição e o botão ativo. Se a música crescer, passe de Gravity a Echo. Volte com **Parar efeitos** à base estática ou chame diretamente a próxima cena em Culto. Os painéis também participam nos ambientes suaves. A fumaça continua independente.
 
 [Voltar ao guia](../README.md)

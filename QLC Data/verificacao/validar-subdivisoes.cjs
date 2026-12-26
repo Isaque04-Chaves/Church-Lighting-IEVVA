@@ -14,7 +14,13 @@ assert.equal(rhythmPulse(1, '1/16', 200/60).step, 2);
 for (const [state, score] of rhythmScores.entries()) {
   const span = score[3] * 4;
   assert.equal(rhythmGrid(state, span - 1, 2).bar, score[3]-1);
-  assert(rhythmGrid(state, span - 1, 2).fill);
+  const turns = [];
+  for (let phrase = 1; phrase <= 5; phrase++) {
+    if (rhythmGrid(state, phrase * span - 1, 2).fill) turns.push(phrase);
+  }
+  const rank = state % 10;
+  assert.deepEqual(turns, rank < 3 ? [2,5] : rank < 5 ? [2] : []);
+  assert.equal(engine.rhythmWeight(state), [0.9,0.85,0.8,0.7,0.65,0.5,0.4,0.25,0.15,0.1][rank]);
   assert.equal(rhythmGrid(state, span, 2).bar, 0);
   assert.equal(rhythmGrid(state, span, 2).fill, null);
   for (let bpm = 45; bpm <= 200; bpm++) {
