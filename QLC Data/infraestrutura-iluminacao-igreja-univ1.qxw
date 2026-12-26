@@ -26118,17 +26118,12 @@
    <Command>%20%20%20%20if%20%28black%20%21%3D%3D%20resonanceBlackout%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20Engine.setBlackout%28black%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceBlackout%20%3D%20black%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28black%20%26%26%20%28resonanceMode%20%3E%3D%200%20%7C%7C%20resonanceFade%20%7C%7C%20resonanceService%29%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceService%20%3D%20resonanceRest%28base%2C%20resonanceComposed%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceBaseline%20%3D%20baseLight%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20%20%20%20%20resonanceMode%20%3D%20-1%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20resonanceFade%20%3D%20null%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20if%20%28request%20%21%3D%3D%20resonanceRequest%20%26%26%20%21black%29%20%7B</Command>
+   <Command>%20%20%20%20%2F%2F%20O%20Blackout%20mant%C3%A9m%20a%20composi%C3%A7%C3%A3o%20em%20curso.%20Parada%20e%20devolu%C3%A7%C3%A3o%20continuam%20dispon%C3%ADveis.</Command>
+   <Command>%20%20%20%20if%20%28request%20%21%3D%3D%20resonanceRequest%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20command%20%3D%20request%20%3E%3D%2032%20%3F%2010%20%2B%20request%20%25%2032%20%3A%20request%20%25%2016%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28request%20%3C%2032%20%26%26%20command%20%3D%3D%3D%2011%29%20command%20%3D%20resonanceStop%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28command%20%3E%3D%201%20%26%26%20command%20%3C%20resonanceStop%20%26%26%20command%20-%201%20%21%3D%3D%20resonanceMode%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28%21black%20%26%26%20command%20%3E%3D%201%20%26%26%20command%20%3C%20resonanceStop%20%26%26%20command%20-%201%20%21%3D%3D%20resonanceMode%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20activateState%28command%2C%20now%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28command%20%3D%3D%3D%20resonanceStop%20%26%26%20resonanceMode%20%3E%3D%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceService%20%3D%20resonanceRest%28base%2C%20resonanceComposed%29%3B</Command>
@@ -26149,7 +26144,7 @@
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20resonanceBaseline%20%3D%20baseLight%3B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceGuard%20%3D%200%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20if%20%28%21black%20%26%26%20bypass%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28bypass%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%20%7C%7C%20resonanceService%20%7C%7C%20resonanceFade%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceFade%20%3D%20%7Bfrom%3AresonanceCopy%28resonanceComposed%29%2C%20start%3Anow%2C%20length%3AengineTiming.returnMs%7D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceMode%20%3D%20-1%3B</Command>
@@ -26207,10 +26202,9 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceFade.live%20%3F%20stageWashProgress%28now-resonanceFade.start%2CresonanceMode%29%20%3A%20progress%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28progress%20%3E%3D%201%29%20resonanceFade%20%3D%20null%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20if%20%28black%20%26%26%20resonanceService%29%20frame%20%3D%20resonanceService%3B</Command>
    <Command>%20%20%20%20resonanceComposed%20%3D%20frame%3B</Command>
    <Command>%20%20%20%20resonanceMaster%20%3D%20resonanceMasterValue%28%29%3B</Command>
-   <Command>%20%20%20%20resonanceWrite%28resonanceApplyMaster%28frame%2C%20Math.max%280%2C%20Math.min%281%2C%20resonanceMaster%20%2F%20255%29%29%29%29%3B</Command>
+   <Command>%20%20%20%20resonanceWrite%28resonanceApplyMaster%28frame%2C%20black%20%3F%200%20%3A%20Math.max%280%2C%20Math.min%281%2C%20resonanceMaster%20%2F%20255%29%29%29%29%3B</Command>
    <Command>%20%20%20%20resonanceFeedback%28resonanceStateCode%28resonanceMode%29%20%2B%20%28resonanceFade%20%3F%20resonanceStop%20%3A%200%29%2C</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceFade%20%3F%20progress%20%3A%200%2C%20resonanceMode%20%3E%3D%200%20%26%26%20resonanceSpeed%20%3D%3D%3D%200%2C%20now%29%3B</Command>
    <Command>%7D</Command>

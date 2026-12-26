@@ -375,17 +375,12 @@ function resolveCommands(base, baseLight, black, now) {
     if (black !== resonanceBlackout) {
         Engine.setBlackout(black);
         resonanceBlackout = black;
-        if (black && (resonanceMode >= 0 || resonanceFade || resonanceService)) {
-            resonanceService = resonanceRest(base, resonanceComposed);
-            resonanceBaseline = baseLight;
-        }
-        resonanceMode = -1;
-        resonanceFade = null;
     }
-    if (request !== resonanceRequest && !black) {
+    // O Blackout mantém a composição em curso. Parada e devolução continuam disponíveis.
+    if (request !== resonanceRequest) {
         var command = request >= 32 ? 10 + request % 32 : request % 16;
         if (request < 32 && command === 11) command = resonanceStop;
-        if (command >= 1 && command < resonanceStop && command - 1 !== resonanceMode) {
+        if (!black && command >= 1 && command < resonanceStop && command - 1 !== resonanceMode) {
             activateState(command, now);
         } else if (command === resonanceStop && resonanceMode >= 0) {
             resonanceService = resonanceRest(base, resonanceComposed);
@@ -406,7 +401,7 @@ function resolveCommands(base, baseLight, black, now) {
         if (resonanceMode >= 0) resonanceBaseline = baseLight;
         resonanceGuard = 0;
     }
-    if (!black && bypass) {
+    if (bypass) {
         if (resonanceMode >= 0 || resonanceService || resonanceFade) {
             resonanceFade = {from:resonanceCopy(resonanceComposed), start:now, length:engineTiming.returnMs};
             resonanceMode = -1;
@@ -464,10 +459,9 @@ function publishStage(frame, black, now) {
             resonanceFade.live ? stageWashProgress(now-resonanceFade.start,resonanceMode) : progress);
         if (progress >= 1) resonanceFade = null;
     }
-    if (black && resonanceService) frame = resonanceService;
     resonanceComposed = frame;
     resonanceMaster = resonanceMasterValue();
-    resonanceWrite(resonanceApplyMaster(frame, Math.max(0, Math.min(1, resonanceMaster / 255))));
+    resonanceWrite(resonanceApplyMaster(frame, black ? 0 : Math.max(0, Math.min(1, resonanceMaster / 255))));
     resonanceFeedback(resonanceStateCode(resonanceMode) + (resonanceFade ? resonanceStop : 0),
         resonanceFade ? progress : 0, resonanceMode >= 0 && resonanceSpeed === 0, now);
 }

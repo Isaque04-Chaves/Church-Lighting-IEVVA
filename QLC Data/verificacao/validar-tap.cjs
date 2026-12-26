@@ -243,7 +243,17 @@ const engine = {
       assert.equal(motor.resonanceMode, 1);
       assert.equal(motor.resonanceFade, null);
     }
-    if (tick === 329 || tick === 401 || tick === 456 || tick === 720) {
+    if (tick >= 399 && tick <= 425) {
+      assert.equal(motor.resonanceMode, 2);
+      assert.equal(motor.resonanceService, null);
+      const output = motor.resonanceOutput;
+      if (blackout) {
+        assert(output.every((row, i) => row[i < 24 ? 0 : 5] === 0));
+      } else {
+        assert(output.slice(0,16).some(row => row[0] && (row[1] || row[2] || row[3])));
+      }
+    }
+    if (tick === 329 || tick === 456 || tick === 720) {
       assert.equal(motor.resonanceMode, -1);
     }
     if (tick === 329 || tick === 720) {

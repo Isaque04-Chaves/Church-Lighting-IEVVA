@@ -35,7 +35,7 @@ São **30 aparelhos físicos, 28 de luz e 2 de fumaça**. Ocupam 292 canais do U
 
    O TAP BPM original segue a revisão `02f0fc9`. Para retomar o experimento de compassos, consulte os commits `944050e` e `706982b` na referência `bfef32b`.
 4. **Movimentos** apresenta 11 memórias, quatro coreografias contínuas e Aleatório, quatro cores simples e quatro pares, combinações ópticas e brilho conjunto. **Movimento Avançado** guarda pads, sincronismos, brilho individual, efeitos e edição das posições. São cinco páginas nativas, quatro abas na web de Operador e uma quinta com acesso técnico.
-5. **Parar efeitos** devolve a base estática, interrompe ritmos e movimentos contínuos. Em Movimentos, **Padrão óptico** recupera a óptica, **Parar movimento** segura a direção e **Apagar MOVEs** fecha o brilho. **Blackout** suspende a luz. A fumaça tem comando próprio. Não há botão Blind, cena Cantata, cenas de formatura, marcação A/B ativa nem botão independente Parar na aba de ressonâncias.
+5. **Parar efeitos** devolve a base estática, interrompe ritmos e movimentos contínuos. Em Movimentos, **Padrão óptico** recupera a óptica, **Parar movimento** segura a direção e **Apagar MOVEs** fecha o brilho. **Blackout** zera os dimmers e mantém a ressonância em andamento. Ao liberar, as cores voltam na fase atual. A fumaça tem comando próprio. Não há botão Blind, cena Cantata, cenas de formatura, marcação A/B ativa nem botão independente Parar na aba de ressonâncias.
 
 ## Decisões que protegem a operação
 

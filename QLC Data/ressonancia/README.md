@@ -70,7 +70,7 @@ O operador escolhe uma base em Culto e pode trocar de ressonância durante a mú
 | Troca de paleta | 1,4 s. A roda física tem sua própria proteção. |
 | Parar efeitos ou retorno à base | Devolução em 2,6 s. A função de serviço 965, interna, tem seu próprio caminho de 1,9 s. O botão de operação é o 377. |
 
-O indicador nativo lê 0 inativo, 1 transição e 2 ativo. A web lê o estado codificado e o progresso. O sinal alterna dois valores equivalentes a cada 400 ms para evidenciar atualização. O estado não muda por essa alternância. Em Blackout, o motor cancela a composição em andamento e guarda uma referência de serviço quando aplicável. Ao liberar, confira a luz e escolha a cena desejada. Não use Blackout como pausa do andamento.
+O indicador nativo lê 0 inativo, 1 transição e 2 ativo. A web lê o estado codificado e o progresso. O sinal alterna dois valores equivalentes a cada 400 ms para evidenciar atualização. O estado não muda por essa alternância. Em Blackout, a ressonância continua no andamento atual com os dimmers zerados. Ao liberar, a luz volta na fase atual. Use Parar efeitos para encerrar a composição.
 
 ## Onde alterar cada parte
 

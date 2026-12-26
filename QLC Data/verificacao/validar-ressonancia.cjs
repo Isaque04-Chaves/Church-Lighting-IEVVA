@@ -469,9 +469,13 @@ socket.onopen = async () => {
     await choose(3);
     await verifyActive(3);
     call(967);
-    await until(stateIs(0), 'Blackout encerra Ressonância');
+    await until(async () => {
+      const frame = await channels();
+      return dimmers.every(address => frame[address] === 0);
+    }, 'Blackout zera os dimmers');
     socket.send('QLC+API|setFunctionStatus|967|0');
     await wait(300);
+    await verifyActive(3);
     await choose(0);
     await wait(250); // Interrompe a transição já iniciada.
     call(202); // PAR Azul, de fora da aba.
