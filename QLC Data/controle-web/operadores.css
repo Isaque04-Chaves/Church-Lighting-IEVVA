@@ -1202,3 +1202,42 @@ body[data-operator-profile=technician] #app #pagesBar {grid-template-columns:rep
  #vcRoot .operator-smoke .vc-slider {grid-row:2}
  #vcRoot .operator-smoke :is([data-id="475"],[data-id="511"]) {grid-column:1/-1}
 }
+
+/* Dark Piano — laca preta, metal polido e luz branca fria. */
+body[data-look=piano] {
+ --accent:#e5f5ff;
+ --base:#030405;
+ --surface:#101215;
+ --edge:#383d43;
+ --glow:#6999be;
+ --glass:linear-gradient(173deg,#202328 0%,#101215 37%,#070809 65%,#141619);
+ --silver:linear-gradient(175deg,#fff,#d4e0ea 48%,#abb9c6 51%,#eff7ff);
+}
+body[data-look=piano] #app .topbar {
+ background:linear-gradient(#22262b,#090a0c 48%,#010203 51%,#121417);
+ border-bottom-color:#69727c;
+}
+body[data-look=piano] #app #vcRoot .operator-page {
+ background:linear-gradient(124deg,#16181b,transparent 26%,#ffffff05 60%,transparent 60.2%),var(--base)!important;
+}
+body[data-look=piano] :is(#pagesBar .page-tab,.panel-switch button,#speedSelect) {
+ background:var(--glass);
+ box-shadow:inset 0 1px #ffffff30,inset 0 -2px #000;
+}
+body[data-look=piano] :is(#pagesBar .page-tab.active,.panel-switch button[aria-pressed=true]) {
+ background:var(--silver);
+ color:#080a0d;
+ box-shadow:inset 0 -3px #82ceff,0 0 12px #80bdff30;
+}
+body[data-look=piano] #vcRoot .operator-page .operator-scene .vc-button {
+ background:
+  radial-gradient(ellipse at 50% 110%,var(--tone-light),transparent 54%),
+  linear-gradient(167deg,#fff2,transparent 38%,#ffffff08 49%,#0004 50%),
+  linear-gradient(#24272d,#060708 75%)!important;
+ border-color:#525961;
+ border-bottom:3px solid var(--tone-light);
+ color:#f6f9ff!important;
+}
+body[data-look=piano] .scene-symbol {
+ filter:drop-shadow(0 0 6px var(--tone-light));
+}
