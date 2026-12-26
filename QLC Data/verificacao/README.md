@@ -77,3 +77,17 @@ python verificacao/validar-reconexao-web.py --workspace COPIA.qxw --porta PORTA 
 Registre revisão, comando, versão das ferramentas, porta isolada quando aplicável, escopo e saída. Relate diferenças em relação à base. Não converta um número de quadros simulados em garantia de transmissão USB.
 
 Há verificadores históricos para oito ou dez destinos, limites antigos e fades de outras revisões. Leia os asserts antes de usá-los. Os 88 widgets atuais incluem Corredor Central. Os arquivos de `wiki/evidencias/` identificam os resultados da época. A [lista histórica de comandos](https://github.com/Isaque04-Chaves/Church-Lighting-IEVVA/blob/752291a/QLC%20Data/verificacao/README.md) pode ajudar a reproduzir uma revisão anterior. Scripts de migração como `aplicar-par16-e-branco.py` escrevem arquivos e não são testes de leitura.
+
+## Dependências das funções da mesa
+
+Na revisão da base `1a983bb`, as referências literais em botões, controles Adjust, passos de chasers e chamadas de função dos scripts apontaram para IDs existentes. A comparação de conteúdo XML, desconsiderando ID, nome e pasta, encontrou 75 grupos de cenas iguais, dois grupos de scripts iguais e um par de EFX iguais. A identidade da função também participa do controle de execução e da memória do QLC+.
+
+| Funções | Dependência operacional |
+|---|---|
+| 881–883 | A função 880 percorre esses IDs em um laço para sincronizar as intensidades. |
+| 884–887 | O roteador 643 escolhe os pares conforme o estado dos MOVEs. |
+| 892–897 | O seletor 899 usa uma lista de seis cenas internas para a borda dos PARs. |
+| 968 e 969 | Os controles gerais de Culto e Ressonância usam IDs distintos. A função 880 atualiza ambos. |
+| 961–964 e 970–975 | São os comandos da coleção anterior de dez ressonâncias, preservada para reativação. |
+
+A revisão preservou os 901 IDs. Antes de consolidar duas cenas de conteúdo igual, confira quem inicia, consulta e interrompe cada ID, incluindo comandos web e intervalos calculados pelos scripts.

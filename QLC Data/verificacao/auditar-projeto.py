@@ -88,7 +88,7 @@ def audit(schema=None, package=None):
                     for field in ('Manufacturer','Model','Mode','Address','Channels')), 'Espelho DMX diverge do aparelho')
     require(not engine.findall('q:InputOutputMap/q:Universe[@ID="4"]/*', ns), 'Espelho deve ficar sem conexões')
     require([page.get('Caption') for page in root.findall('q:VirtualConsole/q:Frame', ns)] ==
-            ['CULTO','PAR LED','OUTRAS LUZES','RESSONÂNCIA','MOVIMENTOS','MOVIMENTO AVANÇADO'],
+            ['CULTO','CORES','RESSONÂNCIA','MOVIMENTOS','MOVIMENTO AVANÇADO'],
             'Ordem de abas divergente')
 
     scripts = {}
@@ -265,8 +265,16 @@ def audit(schema=None, package=None):
         channel = level.find('q:Channel', ns)
         require(channel.get('Fixture') == '38' and int(channel.text) == (47+i if i<64 else 146+i-64), 'Memória sem vínculo correto')
     require(by_id[2100].get('Caption') == 'MOVIMENTOS', 'Falta página exclusiva das cenas')
+    for frame, parent, count in [(3000, 1, 2), (3001, 44, 5), (3002, 2100, 3)]:
+        require(by_id[frame].getparent() == by_id[parent], f'Quadro {frame} fora da aba')
+        require(by_id[frame].find('q:Multipage', ns).get('PagesNum') == str(count),
+                f'Seções incorretas no quadro {frame}')
     for i in range(11):
-        require(by_id[900+i].getparent().get('ID') == '2100', 'Botão de cena fora da nova página')
+        button = by_id[900+i]
+        # Centralizar fica disponível também durante coreografias e efeitos.
+        parent = 2100 if i == 8 else 3002
+        require(button.getparent() == by_id[parent] and button.get('Page', '0') == '0',
+                f'Botão de foco {900+i} fora da seção esperada')
         require(by_id[900+i].find('q:Function', ns).get('ID') == str(([855,856,857,858,859,860,861,862,874,875,891])[i]), 'Botão de foco incorreto')
         require('Engine.setFixture(41,8,' + str(10+i) + ')' in scripts[[855,856,857,858,859,860,861,862,874,875,891][i]], 'Pedido de foco incorreto')
     require('(scene===10?212:scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis' in scripts[643], 'Roteador não lê posições individuais')

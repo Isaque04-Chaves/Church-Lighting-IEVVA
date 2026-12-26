@@ -45,7 +45,17 @@ function check(frame, raw, prior) {
     }
   }
 }
-let pairs=0, combinations=0;
+// Os nove primeiros estados da segunda coleção reduzem o branco em 24%.
+const reducedWhite = new Set([
+  'rupture', 'ignition', 'echo', 'kaleido', 'pendulum',
+  'gravity', 'rain', 'horizon', 'ember'
+]);
+assert.equal(c.resonanceStates.length, 20);
+assert.equal(c.paletteAccents.length, c.resonanceStates.length);
+assert.deepEqual(Array.from(c.resonanceStates.slice(10), state => state.light.name),
+                 [...reducedWhite, 'sanctum']);
+
+let pairs=0, combinations=0, interruptions=0;
 for(let mode=0;mode<20;mode++) {
   const render=t=>c.resonanceRender(mode,t,c.resonanceBlankFrame(),c.resonancePosition);
   const frames=Array.from({length:50},(_,i)=>render(i*0.04*c.resonanceTempo));
@@ -86,7 +96,10 @@ for(let mode=0;mode<20;mode++) {
     const prev=interrupted.last;
     const f=c.paletteApply(interrupted,c.resonanceCopy(frames[i]),i*40,i*.04*c.resonanceTempo,mode);
     check(f,frames[i],prev);
-    if(prev && i%4===0)for(let j=0;j<24;j++)assert.deepEqual(f[j].slice(1,5),prev[j].slice(1,5));
+    if (prev && i % 4 === 0) {
+      for (let j = 0; j < 24; j++) assert.deepEqual(f[j].slice(1,5), prev[j].slice(1,5));
+      interruptions++;
+    }
   }
 }
 let speeds=0;
@@ -113,13 +126,17 @@ for (const rate of [0,0.4,0.7,1,1.3]) {
   }
 }
 console.log('PASS',speeds,'combinações de estado, paleta e velocidade com master a 50%');
-console.log('PASS',combinations,'combinações,',pairs,'trocas, 240 interrupções');
+assert.equal(interruptions, 240);
+console.log('PASS',combinations,'combinações,',pairs,'trocas,',interruptions,'interrupções');
 // Branco em repouso, crista e diversidade de tons sobre uma mesma base.
 for(const p of c.resonancePalettes) {
   for(const [mode,[floor,peak,gain]] of c.paletteAccents.entries()){
     const levels=Array.from({length:256},(_,w)=>c.paletteTone(p,0,[153,30,20,15,w],0,mode)[3]);
     assert.equal(levels[floor],0);
-    assert.equal(levels[peak],Math.round(p.par[4][3]*gain));
+    const stateName = c.resonanceStates[mode].light.name;
+    const whiteScale = reducedWhite.has(stateName) ? 0.76 : 1;
+    const expectedPeak = Math.round(p.par[4][3] * (gain * whiteScale));
+    assert.equal(levels[peak], expectedPeak, `Pico do branco em ${p.nome} / ${stateName}`);
     assert(levels.every((v,i)=>!i || v>=levels[i-1]));
     if(mode===9)assert(levels[230]>levels[220]);
     const tones=Array.from({length:16},(_,i)=>c.paletteTone(p,i,[140,140,20,140,0],0,mode));

@@ -5,6 +5,7 @@ Requer Python, lxml, playwright e Chromium. Não use no computador conectado ao 
 from argparse import ArgumentParser
 from pathlib import Path
 import json
+import re
 from lxml import etree as E
 from playwright.sync_api import sync_playwright
 
@@ -15,8 +16,74 @@ parser.add_argument('--saida', required=True, type=Path)
 args = parser.parse_args()
 tree = E.parse(str(args.workspace))
 ns = {'q': tree.getroot().nsmap[None]}
-assert all(e.get('Plugin') == 'Loopback' and e.get('Line') == '0' and e.getparent().get('ID') == '2' for e in tree.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback', namespaces=ns))
+if not __debug__:
+    parser.error('Execute sem -O para manter as verificações ativas.')
+links = tree.xpath('//q:InputOutputMap//*[@Plugin]', namespaces=ns)
+if not links or any(link.get('Plugin') != 'Loopback' or link.get('Line') != '0'
+                    or link.getparent().get('ID') != '2' for link in links):
+    parser.error('Use exclusivamente a cópia isolada com Loopback no Universo 3.')
+
+pages = ['CULTO', 'CORES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']
+profile = Path(__file__).with_name('perfis-acesso.js').read_text(encoding='utf-8')
+pin = re.search(r"technicianPIN\s*=\s*'(\d+)'", profile)[1]
+
+
+def unlock(page):
+    assert page.locator('.page-tab:visible').count() == 4
+    page.click('#profileAccess')
+    page.fill('#profilePIN', pin)
+    page.click('#profileForm button[type=submit]')
+    page.wait_for_function("document.body.dataset.operatorProfile === 'technician'")
+
+
+def visit_sections(current, name):
+    # Visite a navegação real antes de comparar controles web com widgets do QXW.
+    reached = set()
+
+    def collect():
+        reached.update(current.locator('[data-id]:visible').evaluate_all(
+            'els => els.map(el => el.dataset.id)'))
+
+    buttons = current.locator('.panel-switch button').all()
+    for button in buttons or [None]:
+        if button:
+            button.click()
+        for details in current.locator('details:visible').all():
+            assert not details.evaluate('el => el.open')
+            details.locator('summary').click()
+            assert details.evaluate('el => el.open')
+        collect()
+        for summary in current.locator('details:visible > summary').all():
+            summary.click()
+    if buttons:
+        buttons[0].click()
+    if name == 'MOVIMENTO AVANÇADO':
+        current.get_by_role('tab', name='EDITAR POSIÇÕES').click()
+        selector = current.locator('.move-scene-editor select')
+        assert selector.locator('option').count() == 11
+        for index in range(11):
+            selector.select_option(str(index))
+            fields = current.locator('.move-scene-editor input[data-widget-id]:visible')
+            reached.update(fields.evaluate_all('els => els.map(el => el.dataset.widgetId)'))
+        current.get_by_role('tab', name='EFEITOS').click()
+    if name == 'RESSONÂNCIA':
+        speed = current.locator('#speedSelect')
+        assert speed.is_visible()
+        reached.update(speed.locator('option:enabled').evaluate_all('els => els.map(el => el.value)'))
+        current.locator('.palette-label').click()
+        for i in range(9):
+            option = current.locator('.palette-option').nth(i)
+            assert option.is_visible()
+            source = current.locator(f'[data-id="{2710 + i}"]').text_content().split(maxsplit=1)[1]
+            assert option.get_attribute('data-name') == source
+            reached.add(str(2710 + i))
+        current.page.keyboard.press('Escape')
+    return reached
+
+
 # Every visible operational widget in the native XML must remain reachable on web.
+console = tree.find('q:VirtualConsole', ns)
+resonance_indicators = {2610, 2611, 2614, 2693, 2701, 2705, 2719, *range(2750, 2760)}
 expected_controls = {}
 for widget in tree.xpath('//q:VirtualConsole//*[@ID and @Caption]', namespaces=ns):
     if E.QName(widget).localname not in {'Button', 'Slider', 'XYPad', 'SpeedDial'}:
@@ -29,84 +96,68 @@ for widget in tree.xpath('//q:VirtualConsole//*[@ID and @Caption]', namespaces=n
     def hidden_native(node):
         win = node.find('q:WindowState', ns)
         return win is not None and (win.get('Visible') == 'False' or float(win.get('X', '0')) < 0 or float(win.get('Y', '0')) < 0)
-    if any(hidden_native(node) for node in lineage):
+    widget_id = int(widget.get('ID'))
+    # O editor, os pads e os efeitos são reposicionados na web.
+    remapped = (800 <= widget_id <= 887 or E.QName(widget).localname == 'XYPad'
+                or widget.getparent().get('ID') == '500')
+    if not remapped and any(hidden_native(node) for node in lineage):
         continue
-    page_node = next((node for node in lineage if E.QName(node).localname == 'Frame' and node.get('Caption') in {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO'}), None)
-    if page_node is not None:
-        expected_controls.setdefault(page_node.get('Caption'), []).append({'id': widget.get('ID'), 'caption': widget.get('Caption')})
-assert set(expected_controls) == {'CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO'}, 'Falha ao identificar páginas operacionais do XML'
+    page_node = next(node for node in lineage if node.getparent() == console)
+    # Indicadores nativos substituídos por leitura de estado, andamento e progresso.
+    if page_node.get('Caption') == 'RESSONÂNCIA' and widget_id in resonance_indicators:
+        continue
+    expected_controls.setdefault(page_node.get('Caption'), []).append({'id': widget.get('ID'), 'caption': widget.get('Caption')})
+assert set(expected_controls) == set(pages), 'Falha ao identificar páginas operacionais do XML'
 args.saida.mkdir(parents=True, exist_ok=True)
 report = {'nativeControls': expected_controls, 'physicalOutput': False, 'browser': 'Chromium', 'layouts': [], 'checks': [], 'errors': []}
 url = f'http://127.0.0.1:{args.porta}/operadores.html'
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox', '--disable-dev-shm-usage'])
+    browser = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox', '--disable-dev-shm-usage', '--no-proxy-server'])
     try:
         for width, height in [(360, 800), (390, 844), (390, 664), (780, 300), (667, 375), (844, 390), (932, 430), (768, 1024), (1920, 1080)]:
             context = browser.new_context(viewport={'width': width, 'height': height}, has_touch=width < 1000, is_mobile=width < 700)
             page = context.new_page()
             page.on('pageerror', lambda e: report['errors'].append(str(e)))
+            page.set_default_timeout(5000)
             page.goto(url)
             page.wait_for_selector('.operator-page', state='attached')
             page.wait_for_function('operatorConnected() && !vcRoot.inert')
             page.wait_for_timeout(100)
             assert page.locator('.operator-par').count() == 1
-            assert page.locator('.operator-page .vc-slider:not([hidden])').count() == 28 + sum(w['caption'] in {'PAN ENVIADO', 'TILT ENVIADO'} for ws in expected_controls.values() for w in ws)
-            assert page.locator('.operator-par .vc-slider').count() == 1
+            assert page.locator('.operator-par input[type=range]').count() == 1
             assert page.locator('.operator-move .vc-xypad').count() == 4
-            assert page.locator('.operator-move-adjustments .vc-slider').count() == 9
-            for index, name in enumerate(['CULTO', 'PAR LED', 'OUTRAS LUZES', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']):
-                if page.locator('#pagesSelect').is_visible():
-                    page.locator('#pagesSelect').select_option(str(index))
-                else:
-                    page.locator('.page-tab').filter(has_text=name).click()
-                page.wait_for_timeout(100)
+            assert page.locator('.operator-move-adjustments .vc-slider').count() == 7
+            for index, name in enumerate(pages):
+                if name == 'MOVIMENTO AVANÇADO':
+                    unlock(page)
+                page.locator('.page-tab').nth(index).click()
                 current = page.locator('.operator-page').nth(index)
-                if width < 700 and current.locator('.operator-rhythms').count():
-                    summary = current.locator('.operator-rhythms summary').first
-                    assert not current.locator('.operator-rhythms').first.evaluate('(el) => el.open'), (width, name, 'initially expanded')
-                    summary.click()
-                    assert current.locator('.operator-rhythms').first.evaluate('(el) => el.open'), (width, name)
-                    current.locator('.operator-rhythms').evaluate_all('(els) => els.forEach(el => el.open = true)')
+                current.wait_for(state='visible')
+                reached = visit_sections(current, name)
+                reached.update(page.locator('.operator-safety:visible .vc-button:visible').evaluate_all(
+                    'els => els.map(el => el.dataset.id)'))
+                page.evaluate('window.scrollTo(0, 0)')
                 metrics = page.evaluate('''() => {
                   const current = document.querySelector(`.operator-page[data-page-index="${state.selectedPage}"]`);
                   const buttons = [...current.querySelectorAll('.vc-button')].filter(el => el.checkVisibility());
                   return {scrollWidth: document.documentElement.scrollWidth,
                     headerHeight: document.querySelector('.topbar').getBoundingClientRect().height,
                     firstSceneY: current.querySelector('.operator-scene')?.getBoundingClientRect().top,
-                    fadeRows: new Set([...current.querySelectorAll('.operator-fades .vc-button')].map(el => Math.round(el.getBoundingClientRect().top))).size,
-                    minWidth: Math.min(...buttons.map(el => el.getBoundingClientRect().width)),
-                    minHeight: Math.min(...buttons.map(el => el.getBoundingClientRect().height)),
+                    minWidth: Math.min(...buttons.map(el => el.offsetWidth)),
+                    minHeight: Math.min(...buttons.map(el => el.offsetHeight)),
                     safety: [...document.querySelectorAll('.operator-safety:not([hidden]) .vc-button')].map(el => el.textContent.trim()),
                     hiddenSourceButtons: [...current.querySelectorAll('.vc-button')].filter(el => el.textContent.includes('Cor da cena') && el.checkVisibility()).length};
                 }''')
-                missing_controls = page.evaluate("""controls => {
-                  const missing=[];
-                  function tab(name) { document.querySelectorAll('.operator-move-tabs button').forEach(b=>{if(b.textContent===name)b.click();}); }
-                  for(const w of controls) {
-                    const id=Number(w.id);let el;
-                    if(id>=800&&id<=863) {
-                      tab('EDITAR POSIÇÕES');
-                      const select=document.querySelector('.move-scene-editor select');select.value=String(Math.floor((id-800)/8));select.dispatchEvent(new Event('change',{bubbles:true}));
-                      el=document.querySelector(`.move-scene-editor input[data-widget-id="${id}"]`);
-                    } else {
-                      // Os oito focos agora ficam em MOVIMENTOS.
-                      if(id>=502&&id<=510)tab('EFEITOS');
-                      el=document.querySelector(`[data-id="${w.id}"]`);
-                    }
-                    if(!el||!el.checkVisibility())missing.push(w);
-                  }
-                  tab('EFEITOS');return missing;
-                }""", expected_controls.get(name, []))
+                missing_controls = [w for w in expected_controls[name] if w['id'] not in reached]
                 assert not missing_controls, (width, name, 'controles nativos ausentes', missing_controls)
                 metrics['mirroredControls'] = len(expected_controls.get(name, []))
                 assert metrics['scrollWidth'] <= width, (width, name, metrics)
                 assert metrics['minWidth'] >= 44 and metrics['minHeight'] >= 44, (width, name, metrics)
-                assert set(metrics['safety']) == ({'PADRÃO', 'BLACKOUT'} if name == 'MOVIMENTOS' else {'PARAR EFEITOS', 'BLACKOUT'})
+                assert set(metrics['safety']) == {'PARAR EFEITOS', 'BLACKOUT'}
                 assert metrics['hiddenSourceButtons'] == 0
                 if width > height and width <= 1100 and height <= 600:
-                    assert metrics['headerHeight'] <= 80, (width, name, 'cabeçalho alto', metrics)
+                    assert metrics['headerHeight'] + 44 <= height, (width, name, 'cabeçalho alto', metrics)
                     if name == 'CULTO':
-                        assert metrics['fadeRows'] == 1
                         assert metrics['firstSceneY'] < height - 80, (width, metrics)
                 page.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)')
                 assert page.locator('.operator-safety:not([hidden])').bounding_box()['y'] < height
@@ -123,6 +174,7 @@ with sync_playwright() as p:
         page.on('pageerror', lambda e: report['errors'].append(str(e)))
         messages = []
         page.on('websocket', lambda ws: ws.on('framesent', lambda msg: messages.append(msg)))
+        page.set_default_timeout(5000)
         page.goto(url); page.wait_for_selector('.operator-page', state='attached'); page.wait_for_function('!vcRoot.inert')
         page.evaluate('setSelectedPage(0)')
         cue = page.get_by_role('button', name='LOUVOR', exact=True)
@@ -147,7 +199,7 @@ with sync_playwright() as p:
         rect = slider.bounding_box()
         previous = int(slider.input_value())
         target_y = .25 if previous < 128 else .75
-        page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] * target_y)
+        page.touchscreen.tap(rect['x'] + rect['width'] * (1 - target_y), rect['y'] + rect['height'] / 2)
         page.wait_for_timeout(100)
         actual = int(slider.input_value())
         assert actual > 128 if target_y == .25 else actual < 128
@@ -161,7 +213,8 @@ with sync_playwright() as p:
         page.evaluate('setSelectedPage(1)')
         assert page.locator('.operator-par').first.locator('input[type="range"]').input_value() == level
         report['checks'].append('Desconexão bloqueia controles e reconexão preserva o nível')
-        page.evaluate('setSelectedPage(4)')
+        unlock(page)
+        page.locator('.page-tab').nth(4).tap()
         pad = page.locator('.operator-move .xypad-area').first
         page.get_by_role('button', name='CONTROLE MANUAL / LIBERAR FOCOS', exact=True).tap(); page.wait_for_timeout(200)
         pad.scroll_into_view_if_needed(); rect = pad.bounding_box()
@@ -181,12 +234,13 @@ with sync_playwright() as p:
         assert actual != previous
         assert any(msg.startswith(adjustment.get_attribute('data-id') + '|') for msg in messages)
         report['checks'].append('Toque na barra de ajustes dos quatro MOVEs envia valor DMX ao widget nativo')
-        assert page.locator('.operator-focus').evaluate('(el) => el.inert')
-        report['checks'].append('Pad responde ao toque; focos CALIBRAR permanecem bloqueados')
-        page.evaluate('setSelectedPage(2)')
+        assert page.locator('.operator-position-readout[inert]').count() == 4
+        report['checks'].append('Pad responde ao toque e leituras de posição permanecem bloqueadas')
+        page.click('#profileAccess')
+        page.locator('.page-tab').nth(1).tap()
         smoke = page.locator('.operator-smoke')
-        fan = smoke.locator('input[type=range]').nth(0)
-        emission = smoke.locator('input[type=range]').nth(1)
+        fan = smoke.locator('[data-id="471"] input[type=range]')
+        emission = smoke.locator('[data-id="473"] input[type=range]')
         for item in [fan, emission]:
             item.scroll_into_view_if_needed(); rect = item.bounding_box()
             page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] / 2)

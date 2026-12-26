@@ -1,6 +1,6 @@
 {
   "functions": 901,
-  "widgets": 626,
+  "widgets": 630,
   "sources": {
     "0": [
       0,
@@ -1629,8 +1629,8 @@
   },
   "pages": {
     "CULTO": 1,
-    "PAR LED": 44,
-    "OUTRAS LUZES": 210,
+    "CORES": 44,
+    "RESSONÂNCIA": 2600,
     "MOVIMENTOS": 2100,
     "MOVIMENTO AVANÇADO": 275
   },
