@@ -304,6 +304,8 @@ var resonanceFade = null, resonanceService = null, resonanceBaseline = null;
 // A onda local pode recuperar a fase após atraso. Os deslocamentos entre
 // focos ficam no relógio da óptica para respeitar a janela de feixe fechado.
 var resonanceWaveTime = 0;
+// A sombra dos PARs da primeira coleção usava o relógio anterior à mistura híbrida.
+var parMoveTime = 0, parWaveTime = 0;
 var resonanceLast = Date.now();
 // Use atributos da função sem aparelhos para que a leitura durante a mistura
 // do Loopback não recupere um pedido antigo. Ignore valores salvos no arquivo.
@@ -357,7 +359,7 @@ function activateState(command, now) {
         outgoing.outerAnchor === incoming.outerAnchor &&
         outgoing.alternate === undefined && incoming.alternate === undefined && outgoing.prism === incoming.prism;
     resonanceMode = command - 1;
-    if (previousState < 0) resonanceTime = resonanceMoveTime = resonanceWaveTime = 0;
+    if (previousState < 0) resonanceTime = resonanceMoveTime = resonanceWaveTime = parMoveTime = parWaveTime = 0;
     resonancePositions = {};
     resonanceArmAt = now + engineTiming.armMs;
     resonanceService = null;
@@ -423,10 +425,14 @@ function advanceClocks(dt, elapsed) {
         resonanceTime += dt * resonanceSpeed * resonanceTempo;
         // Preserva a janela de viagem e troca de óptica dos MOVEs em Intensa.
         var moveRate = Math.min(1, resonanceSpeed);
+        var parRate = moveRate;
         if (tap.blend > 0) {
+            parRate += (tapMoveRate(tap, resonanceMode, parMoveTime, dt, true) - parRate) * resonanceSmooth(tap.blend);
             var syncedRate = tapMoveRate(tap, resonanceMode, resonanceMoveTime, dt);
             moveRate += (syncedRate - moveRate) * resonanceSmooth(tap.blend);
         }
+        parMoveTime += dt * parRate * resonanceTempo;
+        parWaveTime += elapsed * parRate * resonanceTempo;
         resonanceMoveTime += dt * moveRate * resonanceTempo;
         resonanceWaveTime += elapsed * moveRate * resonanceTempo;
     }
@@ -440,7 +446,7 @@ function composeStage(base, now) {
     }
     var frame = resonanceService || base;
     if (resonanceMode >= 0) {
-        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime, tap, resonanceWaveTime);
+        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime, tap, resonanceWaveTime, resonanceSpeed, parWaveTime, palette);
         paletteApply(palette, frame, now, resonanceTime, resonanceMode);
         for (var move = 24; move < 28; move++) {
             frame[move][4] = base[move][4];

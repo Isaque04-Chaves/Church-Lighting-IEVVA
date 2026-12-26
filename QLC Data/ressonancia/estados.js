@@ -389,7 +389,7 @@ function stagePhase(state, x, cycle, drift) {
 
 // A tinta original atravessa a linha seguindo a abertura dos fachos.
 // A temperatura frontal responde em contraponto sem mudar o nível de rosto.
-function stageCompose(values,state,x,cycle,drift,beam,index) {
+function stageCompose(values,state,x,cycle,drift,beam,index,colorOffset) {
     var energy = stageContrast[state];
     var phase = stagePhase(state,x,cycle,drift);
     var crest = resonanceBreath(phase + (index>=20 ? .42 : 0));
@@ -397,7 +397,8 @@ function stageCompose(values,state,x,cycle,drift,beam,index) {
         values[4] = lightClamp(values[4] + (.5-crest)*(.08+.14*energy));
         return;
     }
-    var wash = resonanceSmooth(crest)*(state===2 ? .24 : .19+.48*energy);
+    var colorCrest = colorOffset ? resonanceBreath(stagePhase(state,x,cycle+colorOffset,drift)) : crest;
+    var wash = resonanceSmooth(colorCrest)*(state===2 ? .24 : .19+.48*energy);
     var rgb = resonanceColor(values[1],resonanceTints[state],wash);
     var floor = Math.min(rgb[0],rgb[1],rgb[2]);
     var peak = Math.max(rgb[0],rgb[1],rgb[2]);
@@ -417,7 +418,7 @@ function stageCompose(values,state,x,cycle,drift,beam,index) {
     }
 }
 
-function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
+function resonanceRender(state, time, rows, position, moveTime, tap, waveTime, speed, parWaveTime, paletteClockState) {
     if (waveTime === undefined) waveTime = moveTime === undefined ? time : moveTime;
     if (moveTime === undefined) moveTime = time;
     var preset = resonanceStates[state];
@@ -425,7 +426,12 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
     var cycle = time / preset.period;
     var drift = resonanceBreath(time / 137);
     var amount = tap ? resonanceSmooth(tap.blend) : 0;
+    // Períodos originais dos PARs de Rain e Horizon.
+    var parBeats = preset.light === rain ? 8 : preset.light === horizon ? 12 : tapPhrases[state].beats;
+    var parPhase = amount ? tap.beat / parBeats + tapPhrases[state].offset : 0;
     var musical = amount ? tap.beat / tapPhrases[state].beats + tapPhrases[state].offset : 0;
+    var modulation = rhythmPrepare(state, cycle, tap, amount, speed === undefined ? 1 : speed);
+    if (paletteClockState) paletteClockState.modulation = modulation;
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         if (i >= 24) {
@@ -433,15 +439,16 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
             continue;
         }
         if (preset.colors) {
-            scoreLight(row,state,i,cycle,musical,amount);
+            scoreLight(row,state,i,cycle,i < 16 ? parPhase : musical,amount,modulation[i]);
             continue;
         }
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.
         var x = i < 16 ? i / 15 : (i % 4) / 3;
         var delay = i < 16 ? 0 : (i < 20 ? layers.cob[i-16] : layers.panel[i-20]);
         var values = tapLight(state, cycle-delay, musical-delay, x, drift, amount);
-        var beam = resonanceBreath(waveTime/preset.wave - Math.floor(x*3.999)*.25);
-        stageCompose(values,state,x,cycle-delay,drift,beam,i);
+        var wave = i < 16 && parWaveTime !== undefined ? parWaveTime : waveTime;
+        var beam = resonanceBreath(wave/preset.wave - Math.floor(x*3.999)*.25);
+        stageCompose(values,state,x,cycle-delay,drift,beam,i,i < 16 ? modulation[i] : 0);
         if (i < 16) {
             resonanceOptics(row, 0, [values[0], values[1][0], values[1][1], values[1][2], values[2]]);
         } else if (i < 20) {
@@ -463,5 +470,5 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
             // CH6 fica em luz contínua; os acentos são feitos pelo dimmer.
         }
     }
-    return rows;
+    return rhythmApply(rows, modulation);
 }

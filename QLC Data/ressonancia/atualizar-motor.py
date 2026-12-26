@@ -65,8 +65,25 @@ def update(file, check):
         file.write_text(result)
 
 
+def update_web_scores(check):
+    # O instalador web já distribui operadores.js. Inclua só as divisões e durações.
+    path = DATA / 'controle-web/operadores.js'
+    text = path.read_text(encoding='utf-8')
+    source = (BASE / 'partituras.js').read_text(encoding='utf-8')
+    scores = json.loads(source.split('var rhythmScores = ')[1].strip().rstrip(';'))
+    block = 'const rhythmScores = ' + json.dumps(scores, indent=None) + ';'
+    result, count = re.subn(r'^const rhythmScores = .*?;$', block, text, flags=re.M)
+    if count != 1 or len(scores) != 20:
+        raise ValueError('Confira as 20 partituras do painel')
+    if result != text:
+        if check:
+            raise SystemExit('Partituras do painel desatualizadas')
+        path.write_text(result, encoding='utf-8')
+
+
 if __name__ == '__main__':
     cli = ArgumentParser(description=__doc__)
     cli.add_argument('--verificar', action='store_true')
     args = cli.parse_args()
     update(PROJECT, args.verificar)
+    update_web_scores(args.verificar)

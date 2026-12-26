@@ -58,6 +58,7 @@ def linked_emitter(code, function):
 
 
 SOURCES = ('config.js', 'estados.js', 'colecao.js', 'curvas.js', 'musicalidade.js', 'tap.js',
+           'partituras.js', 'ritmos.js',
            'paletas/compor.js', 'telemetria.js', 'motor.js')
 
 
