@@ -463,7 +463,7 @@ function stagePhase(state, x, cycle, drift) {
 
 // A tinta original atravessa a linha seguindo a abertura dos fachos.
 // A temperatura frontal responde em contraponto sem mudar o nível de rosto.
-function stageCompose(values,state,x,cycle,drift,beam,index) {
+function stageCompose(values,state,x,cycle,drift,beam,index,colorOffset) {
     var energy = stageContrast[state];
     var phase = stagePhase(state,x,cycle,drift);
     var crest = resonanceBreath(phase + (index>=20 ? .42 : 0));
@@ -471,7 +471,8 @@ function stageCompose(values,state,x,cycle,drift,beam,index) {
         values[4] = lightClamp(values[4] + (.5-crest)*(.08+.14*energy));
         return;
     }
-    var wash = resonanceSmooth(crest)*(state===2 ? .24 : .19+.48*energy);
+    var colorCrest = colorOffset ? resonanceBreath(stagePhase(state,x,cycle+colorOffset,drift)) : crest;
+    var wash = resonanceSmooth(colorCrest)*(state===2 ? .24 : .19+.48*energy);
     var rgb = resonanceColor(values[1],resonanceTints[state],wash);
     var floor = Math.min(rgb[0],rgb[1],rgb[2]);
     var peak = Math.max(rgb[0],rgb[1],rgb[2]);
@@ -491,7 +492,7 @@ function stageCompose(values,state,x,cycle,drift,beam,index) {
     }
 }
 
-function resonanceRender(state, time, rows, position, moveTime, tap, waveTime, speed) {
+function resonanceRender(state, time, rows, position, moveTime, tap, waveTime, speed, parWaveTime, paletteClockState) {
     if (waveTime === undefined) waveTime = moveTime === undefined ? time : moveTime;
     if (moveTime === undefined) moveTime = time;
     var preset = resonanceStates[state];
@@ -499,7 +500,12 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime, s
     var cycle = time / preset.period;
     var drift = resonanceBreath(time / 137);
     var amount = tap ? resonanceSmooth(tap.blend) : 0;
+    // Períodos originais dos PARs de Rain e Horizon.
+    var parBeats = preset.light === rain ? 8 : preset.light === horizon ? 12 : tapPhrases[state].beats;
+    var parPhase = amount ? tap.beat / parBeats + tapPhrases[state].offset : 0;
     var musical = amount ? tap.beat / tapPhrases[state].beats + tapPhrases[state].offset : 0;
+    var modulation = rhythmPrepare(state, cycle, tap, amount, speed === undefined ? 1 : speed);
+    if (paletteClockState) paletteClockState.modulation = modulation;
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         if (i >= 24) {
@@ -507,15 +513,16 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime, s
             continue;
         }
         if (preset.colors) {
-            scoreLight(row,state,i,cycle,musical,amount);
+            scoreLight(row,state,i,cycle,i < 16 ? parPhase : musical,amount,modulation[i]);
             continue;
         }
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.
         var x = i < 16 ? i / 15 : (i % 4) / 3;
         var delay = i < 16 ? 0 : (i < 20 ? layers.cob[i-16] : layers.panel[i-20]);
         var values = tapLight(state, cycle-delay, musical-delay, x, drift, amount);
-        var beam = resonanceBreath(waveTime/preset.wave - Math.floor(x*3.999)*.25);
-        stageCompose(values,state,x,cycle-delay,drift,beam,i);
+        var wave = i < 16 && parWaveTime !== undefined ? parWaveTime : waveTime;
+        var beam = resonanceBreath(wave/preset.wave - Math.floor(x*3.999)*.25);
+        stageCompose(values,state,x,cycle-delay,drift,beam,i,i < 16 ? modulation[i] : 0);
         if (i < 16) {
             resonanceOptics(row, 0, [values[0], values[1][0], values[1][1], values[1][2], values[2]]);
         } else if (i < 20) {
@@ -537,7 +544,7 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime, s
             // CH6 fica em luz contínua; os acentos são feitos pelo dimmer.
         }
     }
-    return rhythmApply(rows, state, cycle, tap, amount, speed === undefined ? 1 : speed);
+    return rhythmApply(rows, modulation);
 }
 
 // Segunda coleção. Uma linha de 16 PARs, quatro setores de luz e dois pares
@@ -635,7 +642,7 @@ var stageBalance = [
     [.78,.76,8], [.73,.77,7], [.80,.63,9], [.74,.62,8], [.82,.65,9],
     [.86,.73,10], [.82,.68,9], [.82,.68,10], [.70,.48,7], [.96,1,13]
 ];
-function scoreLight(row,state,index,cycle,musical,amount) {
+function scoreLight(row,state,index,cycle,musical,amount,offset) {
     var preset = resonanceStates[state], energy = stageContrast[state];
     var balance = stageBalance[state-10];
     var panel = index>=20, par = index<16;
@@ -645,13 +652,19 @@ function scoreLight(row,state,index,cycle,musical,amount) {
     var layer = resonanceLayers[state];
     var lag = par ? 0 : panel ? layer.panel[lane] : layer.cob[lane];
     // A curva livre continua correndo sob o TAP. Misture luz, nunca ângulos de fase.
-    amount *= rhythmWeight(state);
-    var values = preset.light(cycle-lag,x,i,radius);
-    if (amount > 0) {
+    if (!par) amount *= rhythmWeight(state);
+    var values = preset.light((amount === 1 ? musical : cycle)-lag,x,i,radius);
+    if (amount > 0 && amount < 1) {
         var sync = preset.light(musical-lag,x,i,radius);
         for (var j=0;j<3;j++) values[j]+=amount*(sync[j]-values[j]);
     }
     var level = values[0], hue = values[1], white = values[2];
+    if (par && offset) {
+        hue = preset.light((amount === 1 ? musical : cycle) + offset,x,i,radius)[1];
+        if (amount > 0 && amount < 1) {
+            hue += amount * (preset.light(musical + offset,x,i,radius)[1] - hue);
+        }
+    }
     // Reserva faixas de cor plena nas pontas, sem degraus no meio.
     var separation = preset.light===kaleido ? 2.8 : 1+.58*energy;
     hue = resonanceSmooth(.5+(hue-.5)*separation);
@@ -1089,7 +1102,7 @@ function tapDisplay(clock, now) {
     }
 }
 
-function tapMoveRate(clock, state, moveTime, dt) {
+function tapMoveRate(clock, state, moveTime, dt, original) {
     var wave = resonanceStates[state].wave;
     var beats = tapPhrases[state].move;
     var maxRate = resonanceTempo / wave;
@@ -1106,6 +1119,7 @@ function tapMoveRate(clock, state, moveTime, dt) {
     var correction = Math.max(-rate * 0.25, Math.min(rate * 0.25, error));
     var synced = Math.min(1, (rate + correction) / maxRate);
     // A velocidade natural equivale a Normal. O limite mecânico vale para toda a mistura.
+    if (original) return synced;
     return 1 + rhythmWeight(state) * (synced - 1);
 }
 
@@ -1229,7 +1243,8 @@ function rhythmLevel(grid, index) {
     return Math.max(level, grid.downbeat);
 }
 
-function rhythmApply(rows, state, cycle, clock, blend, speed) {
+function rhythmPrepare( state, cycle, clock, blend, speed) {
+    var modulation = [];
     var beats = tapPhrases[state].beats;
     var manualRate = beats * resonanceTempo / resonanceStates[state].period;
     var free = blend < 1 ? rhythmGrid(state, cycle * beats, manualRate * speed) : null;
@@ -1237,19 +1252,27 @@ function rhythmApply(rows, state, cycle, clock, blend, speed) {
     // Na troca de relógio, retire a modulação antes de abrir o novo pulso.
     var strength = Math.abs(1 - 2 * blend);
     var energy = rhythmWeight(state) * strength;
-    for (var i = 0; i < rows.length; i++) {
+    for (var i = 0; i < 28; i++) {
         var level = free ? (1-blend) * rhythmLevel(free,i) : 0;
         if (sync) level += blend * rhythmLevel(sync,i);
-        var channel = i < 24 ? 0 : 5;
-        var depth = i < 16 ? 0.42 : i < 20 ? 0.09 : i < 24 ? 0.28 : 0.16;
-        // Reflexos locais na coleção nova, antes da aplicação das paletas.
-        if (i < 16 && resonanceStates[state].colors) {
-            var glint = energy * (14 + 15 * stageContrast[state]) * level;
-            rows[i][4] = Math.round(rows[i][4] + glint * (1 - rows[i][4] / 255));
+        if (i < 16) {
+            // Desloca a onda RGB por uma fração do ciclo. O dimmer e o branco
+            // seguem a composição original, inclusive durante a troca de relógio.
+            modulation[i] = 0.16 * energy * level;
+            continue;
         }
+        modulation[i] = energy * (1-level);
+    }
+    return modulation;
+}
+
+function rhythmApply(rows, modulation) {
+    for (var i = 16; i < rows.length; i++) {
+        var channel = i < 24 ? 0 : 5;
+        var depth = i < 20 ? 0.09 : i < 24 ? 0.28 : 0.16;
         // Só atenua a luz já autorizada. Uma troca de óptica fechada continua em zero.
         var value = rows[i][channel];
-        rows[i][channel] = Math.round(value * (1 - depth * energy * (1-level)));
+        rows[i][channel] = Math.round(value * (1 - depth * modulation[i]));
     }
     return rows;
 }
@@ -1289,7 +1312,7 @@ function paletteField(id, x, cycle, field) {
     default: return field*.51 + radius*.43;
     }
 }
-function paletteTone(p, index, row, time, state) {
+function paletteTone(p, index, row, time, state, offset) {
     var panel = index >= 20;
     var recipe = panel ? p.painel : p.par;
     var profile = paletteAccents[state] || paletteAccents[0];
@@ -1297,7 +1320,7 @@ function paletteTone(p, index, row, time, state) {
     // A onda cromática usa o relógio da luz e para junto com Estático.
     var x = panel ? (index-20)/3 : index/15;
     time = time || 0;
-    var cycle = time/resonanceStates[state].period;
+    var cycle = time/resonanceStates[state].period + (offset || 0);
     var field = stagePhase(state,x,cycle,resonanceBreath(time/137));
     var energy = stageContrast[state];
     field = paletteField(p.id, x, cycle, field);
@@ -1366,7 +1389,7 @@ function paletteApply(clock, frame, now, time, state) {
                 cold = resonanceMix(cold,p.cobFrio[3],resonanceSmooth((row[0]-95)/95)*front);
                 cold = resonanceMix(cold,p.cobFrio[2],(1-front)*.44);
                 resonanceOptics(row,1,[200-cold,200-cold,cold,cold]);
-            } else resonanceOptics(row,1,paletteTone(p,i,row,time,state));
+            } else resonanceOptics(row,1,paletteTone(p,i,row,time,state,i < 16 && clock.modulation ? clock.modulation[i] : 0));
         }
         if (!clock.from) continue;
         var source = clock.from[i];
@@ -1763,6 +1786,7 @@ function sequence(active){
  $('tour').textContent=active ? 'Sair da sequência' : '▶ Sequência · 10 s';
 }
 const previewClock=tapClock();
+let parTime=0;
 function render(dt,paint=true){
  elapsed+=dt;
  const sync=$('rate').value==='tap';
@@ -1773,9 +1797,11 @@ function render(dt,paint=true){
  if(sync)previewClock.beat+=seconds*previewClock.speed;
  const moveRate=sync?tapMoveRate(previewClock,mode,mt,seconds):Math.min(1,speed);
  t+=seconds*speed*resonanceTempo;
+ const parRate=sync?tapMoveRate(previewClock,mode,parTime,seconds,true):moveRate;
+ parTime+=seconds*parRate*resonanceTempo;
  mt+=seconds*moveRate*resonanceTempo;
  spin+=dt*speed;
- frame=resonanceRender(mode,t,resonanceBlankFrame(),resonancePosition,mt,previewClock,mt,speed);
+ frame=resonanceRender(mode,t,resonanceBlankFrame(),resonancePosition,mt,previewClock,mt,speed,parTime,palette);
  const score=rhythmScores[mode];
  const beat=sync?previewClock.beat:t*tapPhrases[mode].beats/resonanceStates[mode].period;
  $('division').textContent=score.slice(0,3).join(' · ')+' — Compasso '+(1+Math.floor(beat/4)%score[3])+'/'+score[3];
@@ -1840,7 +1866,7 @@ $('tour').onclick=()=>{
 };
 $('pause').onclick=()=>start(!playing);
 $('step').onclick=()=>{start(false);for(let j=0;j<10;j++)render(50,j===9)};
-$('reset').onclick=()=>{start(false);sequence(false);elapsed=t=mt=spin=0;Object.assign(previewClock,tapClock());choose(mode)};
+$('reset').onclick=()=>{start(false);sequence(false);elapsed=t=mt=parTime=spin=0;Object.assign(previewClock,tapClock());choose(mode)};
 function shot(i){
  document.querySelector('#photo img').src=photos[i];
  $('source').textContent=['Web · 390 px · Tidal com Presença','Web · 1180 px · Tidal com Presença','Console nativo · captura da etapa de paletas'][i];

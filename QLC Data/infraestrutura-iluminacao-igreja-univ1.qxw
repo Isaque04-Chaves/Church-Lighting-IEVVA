@@ -24939,7 +24939,7 @@
    <Command></Command>
    <Command>%2F%2F%20A%20tinta%20original%20atravessa%20a%20linha%20seguindo%20a%20abertura%20dos%20fachos.</Command>
    <Command>%2F%2F%20A%20temperatura%20frontal%20responde%20em%20contraponto%20sem%20mudar%20o%20n%C3%ADvel%20de%20rosto.</Command>
-   <Command>function%20stageCompose%28values%2Cstate%2Cx%2Ccycle%2Cdrift%2Cbeam%2Cindex%29%20%7B</Command>
+   <Command>function%20stageCompose%28values%2Cstate%2Cx%2Ccycle%2Cdrift%2Cbeam%2Cindex%2CcolorOffset%29%20%7B</Command>
    <Command>%20%20%20%20var%20energy%20%3D%20stageContrast%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20phase%20%3D%20stagePhase%28state%2Cx%2Ccycle%2Cdrift%29%3B</Command>
    <Command>%20%20%20%20var%20crest%20%3D%20resonanceBreath%28phase%20%2B%20%28index%3E%3D20%20%3F%20.42%20%3A%200%29%29%3B</Command>
@@ -24947,7 +24947,8 @@
    <Command>%20%20%20%20%20%20%20%20values%5B4%5D%20%3D%20lightClamp%28values%5B4%5D%20%2B%20%28.5-crest%29%2A%28.08%2B.14%2Aenergy%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20return%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20var%20wash%20%3D%20resonanceSmooth%28crest%29%2A%28state%3D%3D%3D2%20%3F%20.24%20%3A%20.19%2B.48%2Aenergy%29%3B</Command>
+   <Command>%20%20%20%20var%20colorCrest%20%3D%20colorOffset%20%3F%20resonanceBreath%28stagePhase%28state%2Cx%2Ccycle%2BcolorOffset%2Cdrift%29%29%20%3A%20crest%3B</Command>
+   <Command>%20%20%20%20var%20wash%20%3D%20resonanceSmooth%28colorCrest%29%2A%28state%3D%3D%3D2%20%3F%20.24%20%3A%20.19%2B.48%2Aenergy%29%3B</Command>
    <Command>%20%20%20%20var%20rgb%20%3D%20resonanceColor%28values%5B1%5D%2CresonanceTints%5Bstate%5D%2Cwash%29%3B</Command>
    <Command>%20%20%20%20var%20floor%20%3D%20Math.min%28rgb%5B0%5D%2Crgb%5B1%5D%2Crgb%5B2%5D%29%3B</Command>
    <Command>%20%20%20%20var%20peak%20%3D%20Math.max%28rgb%5B0%5D%2Crgb%5B1%5D%2Crgb%5B2%5D%29%3B</Command>
@@ -24967,7 +24968,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%2C%20moveTime%2C%20tap%2C%20waveTime%2C%20speed%29%20%7B</Command>
+   <Command>function%20resonanceRender%28state%2C%20time%2C%20rows%2C%20position%2C%20moveTime%2C%20tap%2C%20waveTime%2C%20speed%2C%20parWaveTime%2C%20paletteClockState%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28waveTime%20%3D%3D%3D%20undefined%29%20waveTime%20%3D%20moveTime%20%3D%3D%3D%20undefined%20%3F%20time%20%3A%20moveTime%3B</Command>
    <Command>%20%20%20%20if%20%28moveTime%20%3D%3D%3D%20undefined%29%20moveTime%20%3D%20time%3B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%3B</Command>
@@ -24975,7 +24976,12 @@
    <Command>%20%20%20%20var%20cycle%20%3D%20time%20%2F%20preset.period%3B</Command>
    <Command>%20%20%20%20var%20drift%20%3D%20resonanceBreath%28time%20%2F%20137%29%3B</Command>
    <Command>%20%20%20%20var%20amount%20%3D%20tap%20%3F%20resonanceSmooth%28tap.blend%29%20%3A%200%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Per%C3%ADodos%20originais%20dos%20PARs%20de%20Rain%20e%20Horizon.</Command>
+   <Command>%20%20%20%20var%20parBeats%20%3D%20preset.light%20%3D%3D%3D%20rain%20%3F%208%20%3A%20preset.light%20%3D%3D%3D%20horizon%20%3F%2012%20%3A%20tapPhrases%5Bstate%5D.beats%3B</Command>
+   <Command>%20%20%20%20var%20parPhase%20%3D%20amount%20%3F%20tap.beat%20%2F%20parBeats%20%2B%20tapPhrases%5Bstate%5D.offset%20%3A%200%3B</Command>
    <Command>%20%20%20%20var%20musical%20%3D%20amount%20%3F%20tap.beat%20%2F%20tapPhrases%5Bstate%5D.beats%20%2B%20tapPhrases%5Bstate%5D.offset%20%3A%200%3B</Command>
+   <Command>%20%20%20%20var%20modulation%20%3D%20rhythmPrepare%28state%2C%20cycle%2C%20tap%2C%20amount%2C%20speed%20%3D%3D%3D%20undefined%20%3F%201%20%3A%20speed%29%3B</Command>
+   <Command>%20%20%20%20if%20%28paletteClockState%29%20paletteClockState.modulation%20%3D%20modulation%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20rows.length%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20rows%5Bi%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3E%3D%2024%29%20%7B</Command>
@@ -24983,15 +24989,16 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20continue%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28preset.colors%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20scoreLight%28row%2Cstate%2Ci%2Ccycle%2Cmusical%2Camount%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20scoreLight%28row%2Cstate%2Ci%2Ccycle%2Ci%20%3C%2016%20%3F%20parPhase%20%3A%20musical%2Camount%2Cmodulation%5Bi%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20continue%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Ordem%20l%C3%B3gica%20dos%20aparelhos%3B%20a%20dispers%C3%A3o%20espacial%20depende%20da%20ordem%20f%C3%ADsica.</Command>
    <Command>%20%20%20%20%20%20%20%20var%20x%20%3D%20i%20%3C%2016%20%3F%20i%20%2F%2015%20%3A%20%28i%20%25%204%29%20%2F%203%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20delay%20%3D%20i%20%3C%2016%20%3F%200%20%3A%20%28i%20%3C%2020%20%3F%20layers.cob%5Bi-16%5D%20%3A%20layers.panel%5Bi-20%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20values%20%3D%20tapLight%28state%2C%20cycle-delay%2C%20musical-delay%2C%20x%2C%20drift%2C%20amount%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20beam%20%3D%20resonanceBreath%28waveTime%2Fpreset.wave%20-%20Math.floor%28x%2A3.999%29%2A.25%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20stageCompose%28values%2Cstate%2Cx%2Ccycle-delay%2Cdrift%2Cbeam%2Ci%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20wave%20%3D%20i%20%3C%2016%20%26%26%20parWaveTime%20%21%3D%3D%20undefined%20%3F%20parWaveTime%20%3A%20waveTime%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20beam%20%3D%20resonanceBreath%28wave%2Fpreset.wave%20-%20Math.floor%28x%2A3.999%29%2A.25%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20stageCompose%28values%2Cstate%2Cx%2Ccycle-delay%2Cdrift%2Cbeam%2Ci%2Ci%20%3C%2016%20%3F%20modulation%5Bi%5D%20%3A%200%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3C%2016%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C%200%2C%20%5Bvalues%5B0%5D%2C%20values%5B1%5D%5B0%5D%2C%20values%5B1%5D%5B1%5D%2C%20values%5B1%5D%5B2%5D%2C%20values%5B2%5D%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28i%20%3C%2020%29%20%7B</Command>
@@ -25013,7 +25020,7 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20CH6%20fica%20em%20luz%20cont%C3%ADnua%3B%20os%20acentos%20s%C3%A3o%20feitos%20pelo%20dimmer.</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20return%20rhythmApply%28rows%2C%20state%2C%20cycle%2C%20tap%2C%20amount%2C%20speed%20%3D%3D%3D%20undefined%20%3F%201%20%3A%20speed%29%3B</Command>
+   <Command>%20%20%20%20return%20rhythmApply%28rows%2C%20modulation%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>%2F%2F%20Segunda%20cole%C3%A7%C3%A3o.%20Uma%20linha%20de%2016%20PARs%2C%20quatro%20setores%20de%20luz%20e%20dois%20pares</Command>
@@ -25111,7 +25118,7 @@
    <Command>%20%20%20%20%5B.78%2C.76%2C8%5D%2C%20%5B.73%2C.77%2C7%5D%2C%20%5B.80%2C.63%2C9%5D%2C%20%5B.74%2C.62%2C8%5D%2C%20%5B.82%2C.65%2C9%5D%2C</Command>
    <Command>%20%20%20%20%5B.86%2C.73%2C10%5D%2C%20%5B.82%2C.68%2C9%5D%2C%20%5B.82%2C.68%2C10%5D%2C%20%5B.70%2C.48%2C7%5D%2C%20%5B.96%2C1%2C13%5D</Command>
    <Command>%5D%3B</Command>
-   <Command>function%20scoreLight%28row%2Cstate%2Cindex%2Ccycle%2Cmusical%2Camount%29%20%7B</Command>
+   <Command>function%20scoreLight%28row%2Cstate%2Cindex%2Ccycle%2Cmusical%2Camount%2Coffset%29%20%7B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%2C%20energy%20%3D%20stageContrast%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20balance%20%3D%20stageBalance%5Bstate-10%5D%3B</Command>
    <Command>%20%20%20%20var%20panel%20%3D%20index%3E%3D20%2C%20par%20%3D%20index%3C16%3B</Command>
@@ -25121,13 +25128,19 @@
    <Command>%20%20%20%20var%20layer%20%3D%20resonanceLayers%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20lag%20%3D%20par%20%3F%200%20%3A%20panel%20%3F%20layer.panel%5Blane%5D%20%3A%20layer.cob%5Blane%5D%3B</Command>
    <Command>%20%20%20%20%2F%2F%20A%20curva%20livre%20continua%20correndo%20sob%20o%20TAP.%20Misture%20luz%2C%20nunca%20%C3%A2ngulos%20de%20fase.</Command>
-   <Command>%20%20%20%20amount%20%2A%3D%20rhythmWeight%28state%29%3B</Command>
-   <Command>%20%20%20%20var%20values%20%3D%20preset.light%28cycle-lag%2Cx%2Ci%2Cradius%29%3B</Command>
-   <Command>%20%20%20%20if%20%28amount%20%3E%200%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28%21par%29%20amount%20%2A%3D%20rhythmWeight%28state%29%3B</Command>
+   <Command>%20%20%20%20var%20values%20%3D%20preset.light%28%28amount%20%3D%3D%3D%201%20%3F%20musical%20%3A%20cycle%29-lag%2Cx%2Ci%2Cradius%29%3B</Command>
+   <Command>%20%20%20%20if%20%28amount%20%3E%200%20%26%26%20amount%20%3C%201%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20sync%20%3D%20preset.light%28musical-lag%2Cx%2Ci%2Cradius%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20j%3D0%3Bj%3C3%3Bj%2B%2B%29%20values%5Bj%5D%2B%3Damount%2A%28sync%5Bj%5D-values%5Bj%5D%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20level%20%3D%20values%5B0%5D%2C%20hue%20%3D%20values%5B1%5D%2C%20white%20%3D%20values%5B2%5D%3B</Command>
+   <Command>%20%20%20%20if%20%28par%20%26%26%20offset%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20hue%20%3D%20preset.light%28%28amount%20%3D%3D%3D%201%20%3F%20musical%20%3A%20cycle%29%20%2B%20offset%2Cx%2Ci%2Cradius%29%5B1%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28amount%20%3E%200%20%26%26%20amount%20%3C%201%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20hue%20%2B%3D%20amount%20%2A%20%28preset.light%28musical%20%2B%20offset%2Cx%2Ci%2Cradius%29%5B1%5D%20-%20hue%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%2F%2F%20Reserva%20faixas%20de%20cor%20plena%20nas%20pontas%2C%20sem%20degraus%20no%20meio.</Command>
    <Command>%20%20%20%20var%20separation%20%3D%20preset.light%3D%3D%3Dkaleido%20%3F%202.8%20%3A%201%2B.58%2Aenergy%3B</Command>
    <Command>%20%20%20%20hue%20%3D%20resonanceSmooth%28.5%2B%28hue-.5%29%2Aseparation%29%3B</Command>
@@ -25565,7 +25578,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>function%20tapMoveRate%28clock%2C%20state%2C%20moveTime%2C%20dt%29%20%7B</Command>
+   <Command>function%20tapMoveRate%28clock%2C%20state%2C%20moveTime%2C%20dt%2C%20original%29%20%7B</Command>
    <Command>%20%20%20%20var%20wave%20%3D%20resonanceStates%5Bstate%5D.wave%3B</Command>
    <Command>%20%20%20%20var%20beats%20%3D%20tapPhrases%5Bstate%5D.move%3B</Command>
    <Command>%20%20%20%20var%20maxRate%20%3D%20resonanceTempo%20%2F%20wave%3B</Command>
@@ -25582,6 +25595,7 @@
    <Command>%20%20%20%20var%20correction%20%3D%20Math.max%28-rate%20%2A%200.25%2C%20Math.min%28rate%20%2A%200.25%2C%20error%29%29%3B</Command>
    <Command>%20%20%20%20var%20synced%20%3D%20Math.min%281%2C%20%28rate%20%2B%20correction%29%20%2F%20maxRate%29%3B</Command>
    <Command>%20%20%20%20%2F%2F%20A%20velocidade%20natural%20equivale%20a%20Normal.%20O%20limite%20mec%C3%A2nico%20vale%20para%20toda%20a%20mistura.</Command>
+   <Command>%20%20%20%20if%20%28original%29%20return%20synced%3B</Command>
    <Command>%20%20%20%20return%201%20%2B%20rhythmWeight%28state%29%20%2A%20%28synced%20-%201%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
@@ -25705,7 +25719,8 @@
    <Command>%20%20%20%20return%20Math.max%28level%2C%20grid.downbeat%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>function%20rhythmApply%28rows%2C%20state%2C%20cycle%2C%20clock%2C%20blend%2C%20speed%29%20%7B</Command>
+   <Command>function%20rhythmPrepare%28%20state%2C%20cycle%2C%20clock%2C%20blend%2C%20speed%29%20%7B</Command>
+   <Command>%20%20%20%20var%20modulation%20%3D%20%5B%5D%3B</Command>
    <Command>%20%20%20%20var%20beats%20%3D%20tapPhrases%5Bstate%5D.beats%3B</Command>
    <Command>%20%20%20%20var%20manualRate%20%3D%20beats%20%2A%20resonanceTempo%20%2F%20resonanceStates%5Bstate%5D.period%3B</Command>
    <Command>%20%20%20%20var%20free%20%3D%20blend%20%3C%201%20%3F%20rhythmGrid%28state%2C%20cycle%20%2A%20beats%2C%20manualRate%20%2A%20speed%29%20%3A%20null%3B</Command>
@@ -25713,19 +25728,27 @@
    <Command>%20%20%20%20%2F%2F%20Na%20troca%20de%20rel%C3%B3gio%2C%20retire%20a%20modula%C3%A7%C3%A3o%20antes%20de%20abrir%20o%20novo%20pulso.</Command>
    <Command>%20%20%20%20var%20strength%20%3D%20Math.abs%281%20-%202%20%2A%20blend%29%3B</Command>
    <Command>%20%20%20%20var%20energy%20%3D%20rhythmWeight%28state%29%20%2A%20strength%3B</Command>
-   <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20rows.length%3B%20i%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%2028%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20level%20%3D%20free%20%3F%20%281-blend%29%20%2A%20rhythmLevel%28free%2Ci%29%20%3A%200%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28sync%29%20level%20%2B%3D%20blend%20%2A%20rhythmLevel%28sync%2Ci%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20channel%20%3D%20i%20%3C%2024%20%3F%200%20%3A%205%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20depth%20%3D%20i%20%3C%2016%20%3F%200.42%20%3A%20i%20%3C%2020%20%3F%200.09%20%3A%20i%20%3C%2024%20%3F%200.28%20%3A%200.16%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Reflexos%20locais%20na%20cole%C3%A7%C3%A3o%20nova%2C%20antes%20da%20aplica%C3%A7%C3%A3o%20das%20paletas.</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3C%2016%20%26%26%20resonanceStates%5Bstate%5D.colors%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20glint%20%3D%20energy%20%2A%20%2814%20%2B%2015%20%2A%20stageContrast%5Bstate%5D%29%20%2A%20level%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20rows%5Bi%5D%5B4%5D%20%3D%20Math.round%28rows%5Bi%5D%5B4%5D%20%2B%20glint%20%2A%20%281%20-%20rows%5Bi%5D%5B4%5D%20%2F%20255%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3C%2016%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Desloca%20a%20onda%20RGB%20por%20uma%20fra%C3%A7%C3%A3o%20do%20ciclo.%20O%20dimmer%20e%20o%20branco</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20seguem%20a%20composi%C3%A7%C3%A3o%20original%2C%20inclusive%20durante%20a%20troca%20de%20rel%C3%B3gio.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20modulation%5Bi%5D%20%3D%200.16%20%2A%20energy%20%2A%20level%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20continue%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20modulation%5Bi%5D%20%3D%20energy%20%2A%20%281-level%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20return%20modulation%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>function%20rhythmApply%28rows%2C%20modulation%29%20%7B</Command>
+   <Command>%20%20%20%20for%20%28var%20i%20%3D%2016%3B%20i%20%3C%20rows.length%3B%20i%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20channel%20%3D%20i%20%3C%2024%20%3F%200%20%3A%205%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20depth%20%3D%20i%20%3C%2020%20%3F%200.09%20%3A%20i%20%3C%2024%20%3F%200.28%20%3A%200.16%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20S%C3%B3%20atenua%20a%20luz%20j%C3%A1%20autorizada.%20Uma%20troca%20de%20%C3%B3ptica%20fechada%20continua%20em%20zero.</Command>
    <Command>%20%20%20%20%20%20%20%20var%20value%20%3D%20rows%5Bi%5D%5Bchannel%5D%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20rows%5Bi%5D%5Bchannel%5D%20%3D%20Math.round%28value%20%2A%20%281%20-%20depth%20%2A%20energy%20%2A%20%281-level%29%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20rows%5Bi%5D%5Bchannel%5D%20%3D%20Math.round%28value%20%2A%20%281%20-%20depth%20%2A%20modulation%5Bi%5D%29%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20return%20rows%3B</Command>
    <Command>%7D</Command>
@@ -25765,7 +25788,7 @@
    <Command>%20%20%20%20default%3A%20return%20field%2A.51%20%2B%20radius%2A.43%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
-   <Command>function%20paletteTone%28p%2C%20index%2C%20row%2C%20time%2C%20state%29%20%7B</Command>
+   <Command>function%20paletteTone%28p%2C%20index%2C%20row%2C%20time%2C%20state%2C%20offset%29%20%7B</Command>
    <Command>%20%20%20%20var%20panel%20%3D%20index%20%3E%3D%2020%3B</Command>
    <Command>%20%20%20%20var%20recipe%20%3D%20panel%20%3F%20p.painel%20%3A%20p.par%3B</Command>
    <Command>%20%20%20%20var%20profile%20%3D%20paletteAccents%5Bstate%5D%20%7C%7C%20paletteAccents%5B0%5D%3B</Command>
@@ -25773,7 +25796,7 @@
    <Command>%20%20%20%20%2F%2F%20A%20onda%20crom%C3%A1tica%20usa%20o%20rel%C3%B3gio%20da%20luz%20e%20para%20junto%20com%20Est%C3%A1tico.</Command>
    <Command>%20%20%20%20var%20x%20%3D%20panel%20%3F%20%28index-20%29%2F3%20%3A%20index%2F15%3B</Command>
    <Command>%20%20%20%20time%20%3D%20time%20%7C%7C%200%3B</Command>
-   <Command>%20%20%20%20var%20cycle%20%3D%20time%2FresonanceStates%5Bstate%5D.period%3B</Command>
+   <Command>%20%20%20%20var%20cycle%20%3D%20time%2FresonanceStates%5Bstate%5D.period%20%2B%20%28offset%20%7C%7C%200%29%3B</Command>
    <Command>%20%20%20%20var%20field%20%3D%20stagePhase%28state%2Cx%2Ccycle%2CresonanceBreath%28time%2F137%29%29%3B</Command>
    <Command>%20%20%20%20var%20energy%20%3D%20stageContrast%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20field%20%3D%20paletteField%28p.id%2C%20x%2C%20cycle%2C%20field%29%3B</Command>
@@ -25842,7 +25865,7 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20cold%20%3D%20resonanceMix%28cold%2Cp.cobFrio%5B3%5D%2CresonanceSmooth%28%28row%5B0%5D-95%29%2F95%29%2Afront%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20cold%20%3D%20resonanceMix%28cold%2Cp.cobFrio%5B2%5D%2C%281-front%29%2A.44%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C1%2C%5B200-cold%2C200-cold%2Ccold%2Ccold%5D%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20resonanceOptics%28row%2C1%2CpaletteTone%28p%2Ci%2Crow%2Ctime%2Cstate%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20resonanceOptics%28row%2C1%2CpaletteTone%28p%2Ci%2Crow%2Ctime%2Cstate%2Ci%20%3C%2016%20%26%26%20clock.modulation%20%3F%20clock.modulation%5Bi%5D%20%3A%200%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28%21clock.from%29%20continue%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20source%20%3D%20clock.from%5Bi%5D%3B</Command>
@@ -26183,6 +26206,8 @@
    <Command>%2F%2F%20A%20onda%20local%20pode%20recuperar%20a%20fase%20ap%C3%B3s%20atraso.%20Os%20deslocamentos%20entre</Command>
    <Command>%2F%2F%20focos%20ficam%20no%20rel%C3%B3gio%20da%20%C3%B3ptica%20para%20respeitar%20a%20janela%20de%20feixe%20fechado.</Command>
    <Command>var%20resonanceWaveTime%20%3D%200%3B</Command>
+   <Command>%2F%2F%20A%20sombra%20dos%20PARs%20da%20primeira%20cole%C3%A7%C3%A3o%20usava%20o%20rel%C3%B3gio%20anterior%20%C3%A0%20mistura%20h%C3%ADbrida.</Command>
+   <Command>var%20parMoveTime%20%3D%200%2C%20parWaveTime%20%3D%200%3B</Command>
    <Command>var%20resonanceLast%20%3D%20Date.now%28%29%3B</Command>
    <Command>%2F%2F%20Use%20atributos%20da%20fun%C3%A7%C3%A3o%20sem%20aparelhos%20para%20que%20a%20leitura%20durante%20a%20mistura</Command>
    <Command>%2F%2F%20do%20Loopback%20n%C3%A3o%20recupere%20um%20pedido%20antigo.%20Ignore%20valores%20salvos%20no%20arquivo.</Command>
@@ -26236,7 +26261,7 @@
    <Command>%20%20%20%20%20%20%20%20outgoing.outerAnchor%20%3D%3D%3D%20incoming.outerAnchor%20%26%26</Command>
    <Command>%20%20%20%20%20%20%20%20outgoing.alternate%20%3D%3D%3D%20undefined%20%26%26%20incoming.alternate%20%3D%3D%3D%20undefined%20%26%26%20outgoing.prism%20%3D%3D%3D%20incoming.prism%3B</Command>
    <Command>%20%20%20%20resonanceMode%20%3D%20command%20-%201%3B</Command>
-   <Command>%20%20%20%20if%20%28previousState%20%3C%200%29%20resonanceTime%20%3D%20resonanceMoveTime%20%3D%20resonanceWaveTime%20%3D%200%3B</Command>
+   <Command>%20%20%20%20if%20%28previousState%20%3C%200%29%20resonanceTime%20%3D%20resonanceMoveTime%20%3D%20resonanceWaveTime%20%3D%20parMoveTime%20%3D%20parWaveTime%20%3D%200%3B</Command>
    <Command>%20%20%20%20resonancePositions%20%3D%20%7B%7D%3B</Command>
    <Command>%20%20%20%20resonanceArmAt%20%3D%20now%20%2B%20engineTiming.armMs%3B</Command>
    <Command>%20%20%20%20resonanceService%20%3D%20null%3B</Command>
@@ -26302,10 +26327,14 @@
    <Command>%20%20%20%20%20%20%20%20resonanceTime%20%2B%3D%20dt%20%2A%20resonanceSpeed%20%2A%20resonanceTempo%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Preserva%20a%20janela%20de%20viagem%20e%20troca%20de%20%C3%B3ptica%20dos%20MOVEs%20em%20Intensa.</Command>
    <Command>%20%20%20%20%20%20%20%20var%20moveRate%20%3D%20Math.min%281%2C%20resonanceSpeed%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20parRate%20%3D%20moveRate%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28tap.blend%20%3E%200%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20parRate%20%2B%3D%20%28tapMoveRate%28tap%2C%20resonanceMode%2C%20parMoveTime%2C%20dt%2C%20true%29%20-%20parRate%29%20%2A%20resonanceSmooth%28tap.blend%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20syncedRate%20%3D%20tapMoveRate%28tap%2C%20resonanceMode%2C%20resonanceMoveTime%2C%20dt%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20moveRate%20%2B%3D%20%28syncedRate%20-%20moveRate%29%20%2A%20resonanceSmooth%28tap.blend%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20parMoveTime%20%2B%3D%20dt%20%2A%20parRate%20%2A%20resonanceTempo%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20parWaveTime%20%2B%3D%20elapsed%20%2A%20parRate%20%2A%20resonanceTempo%3B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceMoveTime%20%2B%3D%20dt%20%2A%20moveRate%20%2A%20resonanceTempo%3B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceWaveTime%20%2B%3D%20elapsed%20%2A%20moveRate%20%2A%20resonanceTempo%3B</Command>
    <Command>%20%20%20%20%7D</Command>
@@ -26319,7 +26348,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20frame%20%3D%20resonanceService%20%7C%7C%20base%3B</Command>
    <Command>%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20frame%20%3D%20resonanceRender%28resonanceMode%2C%20resonanceTime%2C%20resonanceBlankFrame%28%29%2C%20resonancePosition%2C%20resonanceMoveTime%2C%20tap%2C%20resonanceWaveTime%2C%20resonanceSpeed%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20frame%20%3D%20resonanceRender%28resonanceMode%2C%20resonanceTime%2C%20resonanceBlankFrame%28%29%2C%20resonancePosition%2C%20resonanceMoveTime%2C%20tap%2C%20resonanceWaveTime%2C%20resonanceSpeed%2C%20parWaveTime%2C%20palette%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20paletteApply%28palette%2C%20frame%2C%20now%2C%20resonanceTime%2C%20resonanceMode%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20move%20%3D%2024%3B%20move%20%3C%2028%3B%20move%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20frame%5Bmove%5D%5B4%5D%20%3D%20base%5Bmove%5D%5B4%5D%3B</Command>

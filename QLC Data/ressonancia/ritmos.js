@@ -79,7 +79,8 @@ function rhythmLevel(grid, index) {
     return Math.max(level, grid.downbeat);
 }
 
-function rhythmApply(rows, state, cycle, clock, blend, speed) {
+function rhythmPrepare( state, cycle, clock, blend, speed) {
+    var modulation = [];
     var beats = tapPhrases[state].beats;
     var manualRate = beats * resonanceTempo / resonanceStates[state].period;
     var free = blend < 1 ? rhythmGrid(state, cycle * beats, manualRate * speed) : null;
@@ -87,19 +88,27 @@ function rhythmApply(rows, state, cycle, clock, blend, speed) {
     // Na troca de relógio, retire a modulação antes de abrir o novo pulso.
     var strength = Math.abs(1 - 2 * blend);
     var energy = rhythmWeight(state) * strength;
-    for (var i = 0; i < rows.length; i++) {
+    for (var i = 0; i < 28; i++) {
         var level = free ? (1-blend) * rhythmLevel(free,i) : 0;
         if (sync) level += blend * rhythmLevel(sync,i);
-        var channel = i < 24 ? 0 : 5;
-        var depth = i < 16 ? 0.42 : i < 20 ? 0.09 : i < 24 ? 0.28 : 0.16;
-        // Reflexos locais na coleção nova, antes da aplicação das paletas.
-        if (i < 16 && resonanceStates[state].colors) {
-            var glint = energy * (14 + 15 * stageContrast[state]) * level;
-            rows[i][4] = Math.round(rows[i][4] + glint * (1 - rows[i][4] / 255));
+        if (i < 16) {
+            // Desloca a onda RGB por uma fração do ciclo. O dimmer e o branco
+            // seguem a composição original, inclusive durante a troca de relógio.
+            modulation[i] = 0.16 * energy * level;
+            continue;
         }
+        modulation[i] = energy * (1-level);
+    }
+    return modulation;
+}
+
+function rhythmApply(rows, modulation) {
+    for (var i = 16; i < rows.length; i++) {
+        var channel = i < 24 ? 0 : 5;
+        var depth = i < 20 ? 0.09 : i < 24 ? 0.28 : 0.16;
         // Só atenua a luz já autorizada. Uma troca de óptica fechada continua em zero.
         var value = rows[i][channel];
-        rows[i][channel] = Math.round(value * (1 - depth * energy * (1-level)));
+        rows[i][channel] = Math.round(value * (1 - depth * modulation[i]));
     }
     return rows;
 }

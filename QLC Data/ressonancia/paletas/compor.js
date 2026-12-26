@@ -33,7 +33,7 @@ function paletteField(id, x, cycle, field) {
     default: return field*.51 + radius*.43;
     }
 }
-function paletteTone(p, index, row, time, state) {
+function paletteTone(p, index, row, time, state, offset) {
     var panel = index >= 20;
     var recipe = panel ? p.painel : p.par;
     var profile = paletteAccents[state] || paletteAccents[0];
@@ -41,7 +41,7 @@ function paletteTone(p, index, row, time, state) {
     // A onda cromática usa o relógio da luz e para junto com Estático.
     var x = panel ? (index-20)/3 : index/15;
     time = time || 0;
-    var cycle = time/resonanceStates[state].period;
+    var cycle = time/resonanceStates[state].period + (offset || 0);
     var field = stagePhase(state,x,cycle,resonanceBreath(time/137));
     var energy = stageContrast[state];
     field = paletteField(p.id, x, cycle, field);
@@ -110,7 +110,7 @@ function paletteApply(clock, frame, now, time, state) {
                 cold = resonanceMix(cold,p.cobFrio[3],resonanceSmooth((row[0]-95)/95)*front);
                 cold = resonanceMix(cold,p.cobFrio[2],(1-front)*.44);
                 resonanceOptics(row,1,[200-cold,200-cold,cold,cold]);
-            } else resonanceOptics(row,1,paletteTone(p,i,row,time,state));
+            } else resonanceOptics(row,1,paletteTone(p,i,row,time,state,i < 16 && clock.modulation ? clock.modulation[i] : 0));
         }
         if (!clock.from) continue;
         var source = clock.from[i];

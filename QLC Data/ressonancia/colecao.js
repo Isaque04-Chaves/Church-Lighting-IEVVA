@@ -93,7 +93,7 @@ var stageBalance = [
     [.78,.76,8], [.73,.77,7], [.80,.63,9], [.74,.62,8], [.82,.65,9],
     [.86,.73,10], [.82,.68,9], [.82,.68,10], [.70,.48,7], [.96,1,13]
 ];
-function scoreLight(row,state,index,cycle,musical,amount) {
+function scoreLight(row,state,index,cycle,musical,amount,offset) {
     var preset = resonanceStates[state], energy = stageContrast[state];
     var balance = stageBalance[state-10];
     var panel = index>=20, par = index<16;
@@ -103,13 +103,19 @@ function scoreLight(row,state,index,cycle,musical,amount) {
     var layer = resonanceLayers[state];
     var lag = par ? 0 : panel ? layer.panel[lane] : layer.cob[lane];
     // A curva livre continua correndo sob o TAP. Misture luz, nunca ângulos de fase.
-    amount *= rhythmWeight(state);
-    var values = preset.light(cycle-lag,x,i,radius);
-    if (amount > 0) {
+    if (!par) amount *= rhythmWeight(state);
+    var values = preset.light((amount === 1 ? musical : cycle)-lag,x,i,radius);
+    if (amount > 0 && amount < 1) {
         var sync = preset.light(musical-lag,x,i,radius);
         for (var j=0;j<3;j++) values[j]+=amount*(sync[j]-values[j]);
     }
     var level = values[0], hue = values[1], white = values[2];
+    if (par && offset) {
+        hue = preset.light((amount === 1 ? musical : cycle) + offset,x,i,radius)[1];
+        if (amount > 0 && amount < 1) {
+            hue += amount * (preset.light(musical + offset,x,i,radius)[1] - hue);
+        }
+    }
     // Reserva faixas de cor plena nas pontas, sem degraus no meio.
     var separation = preset.light===kaleido ? 2.8 : 1+.58*energy;
     hue = resonanceSmooth(.5+(hue-.5)*separation);

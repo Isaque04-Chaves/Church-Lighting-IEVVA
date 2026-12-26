@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const {script} = require('./ler-ressonancia.cjs');
 const engine = vm.createContext({});
 vm.runInContext(script.split('Engine.stopOnExit(false);')[0], engine);
-const {rhythmScores, rhythmPulse, rhythmGrid, rhythmApply, engineTiming} = engine;
+const {rhythmScores, rhythmPulse, rhythmGrid, rhythmPrepare, rhythmApply, engineTiming} = engine;
 assert.equal(rhythmScores.length, 20);
 assert.equal(rhythmPulse(4, '1/8D', 2).step, 5);
 assert.equal(rhythmPulse(4.5, '1/8D', 2).level, 1);
@@ -34,9 +34,14 @@ for (const [state, score] of rhythmScores.entries()) {
     const clock = {beat:tick * 0.08, speed:2};
     const rows = Array.from({length:28}, () => [200,0,0,0,0,200]);
     rows[27][5] = 0;
-    rhythmApply(rows, state, 0, clock, 1, 1);
+    const modulation = rhythmPrepare(state, 0, clock, 1, 1);
+    rhythmApply(rows, modulation);
+    for (const par of rows.slice(0,16)) {
+      assert.equal(par[0],200);
+      assert.equal(par[4],0);
+    }
     assert.equal(rows[27][5], 0);
-    [0,16,20,24].forEach((id,i) => levels[i].add(rows[id][id < 24 ? 0 : 5]));
+    [0,16,20,24].forEach((id,i) => levels[i].add(id === 0 ? modulation[id] : rows[id][id < 24 ? 0 : 5]));
   }
   assert(levels.every(values => values.size > 1), engine.resonanceStates[state].light.name);
 }

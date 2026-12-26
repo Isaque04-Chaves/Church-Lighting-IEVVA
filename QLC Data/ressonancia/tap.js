@@ -211,7 +211,7 @@ function tapDisplay(clock, now) {
     }
 }
 
-function tapMoveRate(clock, state, moveTime, dt) {
+function tapMoveRate(clock, state, moveTime, dt, original) {
     var wave = resonanceStates[state].wave;
     var beats = tapPhrases[state].move;
     var maxRate = resonanceTempo / wave;
@@ -228,6 +228,7 @@ function tapMoveRate(clock, state, moveTime, dt) {
     var correction = Math.max(-rate * 0.25, Math.min(rate * 0.25, error));
     var synced = Math.min(1, (rate + correction) / maxRate);
     // A velocidade natural equivale a Normal. O limite mecânico vale para toda a mistura.
+    if (original) return synced;
     return 1 + rhythmWeight(state) * (synced - 1);
 }
 
