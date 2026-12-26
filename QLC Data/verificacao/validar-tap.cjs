@@ -179,8 +179,7 @@ for (const [state, preset] of ctx.resonanceStates.entries()) {
           }
         }
       }
-      // O compasso movimenta RGB. O branco segue a curva de cada cena.
-      if (tick > 20) range.add(frame.slice(0,16).map(row => row.slice(1,4).join(",")).join("|"));
+      if (tick > 20) range.add(frame[0][4]);
       prev = frame;
     }
     assert(range.size > 10, preset.light.name + ' mantém atividade');
