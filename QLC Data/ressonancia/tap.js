@@ -225,10 +225,7 @@ function tapMoveRate(clock, state, moveTime, dt) {
     var rate = clock.speed / beats;
     var error = clock.beat / beats - (moveTime / wave + dt * rate);
     error -= Math.round(error);
-    var correction = Math.max(-rate * 0.25, Math.min(rate * 0.25, error));
-    var synced = Math.min(1, (rate + correction) / maxRate);
-    // A velocidade natural equivale a Normal. O limite mecânico vale para toda a mistura.
-    return 1 + rhythmWeight(state) * (synced - 1);
+    return Math.min(1, (rate + Math.max(-rate * 0.25, Math.min(rate * 0.25, error))) / maxRate);
 }
 
 // Mescla os parâmetros de luz antes da conversão para RGBW. Assim os painéis

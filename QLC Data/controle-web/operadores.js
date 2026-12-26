@@ -4,12 +4,9 @@
 // Guia visual local. A mesa publica BPM, sem posição absoluta no compasso.
 let lastLocalTap = -Infinity;
 let beatIndex = 0;
-let guideOrigin = null;
-let phraseTimer = null;
 function markLocalTap(dots) {
   const now = performance.now();
-  beatIndex = now - lastLocalTap > 1800 ? 0 : beatIndex + 1;
-  guideOrigin = now;
+  beatIndex = now - lastLocalTap > 1800 ? 0 : (beatIndex + 1) % 4;
   lastLocalTap = now;
   updateBeatGuide(resonanceStatus.bpm, 1);
   // Reinicia a fase apenas no toque, nunca durante o feedback de canais.
@@ -17,29 +14,20 @@ function markLocalTap(dots) {
 }
 function resetBeatGuide() {
   lastLocalTap = -Infinity;
-  guideOrigin = null;
   beatIndex = 0;
   updateBeatGuide(0, 0);
 }
 function updateBeatGuide(bpm, taps) {
-  const running = bpm >= 45 && bpm <= 200;
-  if (!running && !taps) {
-    lastLocalTap = -Infinity;
-    guideOrigin = null;
-    beatIndex = 0;
-  }
-  if (running && phraseTimer === null) phraseTimer = setInterval(refreshPhrase, 100);
-  if (!running && phraseTimer !== null) {
-    clearInterval(phraseTimer);
-    phraseTimer = null;
-  }
-  if (running && guideOrigin === null) guideOrigin = performance.now();
   const dots = document.querySelector('.beat-dots');
   if (!dots) return;
+  const running = bpm >= 45 && bpm <= 200;
   dots.classList.toggle('running', running);
+  if (!running && !taps) {
+    lastLocalTap = -Infinity;
+  }
   const interval = running ? 60000 / bpm : 0;
   Array.from(dots.children).forEach((dot, i) => {
-    const offset = (i - beatIndex % 4 + 4) % 4;
+    const offset = (i - beatIndex + 4) % 4;
     dot.classList.toggle('marked', !running && !!taps && offset === 0);
     dot.style.animationDuration = interval * 4 + 'ms';
     dot.style.animationDelay = (offset - 4) * interval + 'ms';
@@ -545,27 +533,6 @@ const resonancePresets = [
   {id:2748, fn:1068, name:'Ember', family:'Fluida', activity:25},
   {id:2749, fn:1069, name:'Sanctum', family:'Atmosférica', activity:10}
 ];
-// Gerado por atualizar-motor.py a partir de partituras.js.
-const rhythmScores = [["1/4", "1/8", "1/16", 4], ["1/8", "1/16", "1/8T", 2], ["1/4", "1/8D", "1/8", 4], ["1/8T", "1/4", "1/16", 4], ["1/8", "1/8D", "1/4", 4], ["1/2", "1/4D", "1/8", 8], ["1/1", "1/2", "1/8D", 8], ["1/1", "1/2", "1/4D", 8], ["1/2", "1/8D", "1/16", 8], ["2/1", "1/1", "1/4", 16], ["1/8", "1/16", "1/8T", 4], ["1/4", "1/8", "1/16", 4], ["1/8D", "1/4", "1/16", 4], ["1/8T", "1/8D", "1/4", 4], ["1/4", "1/8", "1/4D", 2], ["1/2", "1/4D", "1/8", 8], ["1/8D", "1/16", "1/8T", 4], ["1/1", "1/2", "1/8D", 8], ["1/2", "1/8D", "1/16", 8], ["2/1", "1/1", "1/4", 16]];
-
-function refreshPhrase() {
-  const guide = document.getElementById('phraseGuide');
-  if (!guide) return;
-  const {code, bpm, paused} = resonanceStatus;
-  const score = rhythmScores[resonanceTarget(code) - 1];
-  let text = '';
-  if (score) {
-    const bars = score[3];
-    text = score.slice(0, 3).join(' · ');
-    if (bpm && !paused && guideOrigin !== null) {
-      const beat = beatIndex + (performance.now() - guideOrigin) * bpm / 60000;
-      text += '  ·  Comp. ≈ ' + (1 + Math.floor(beat / 4) % bars) + '/' + bars;
-    }
-  }
-  if (guide.textContent !== text) guide.textContent = text;
-  guide.hidden = !text;
-}
-
 const resonanceSpeeds = [0, 40, 70, 100, 130];
 const resonanceStopCode = resonancePresets.length + 1;
 const resonanceStatus = {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null};
@@ -636,11 +603,7 @@ function resonancePanel(page, children) {
   const progressText = document.createElement('span');
   progressText.className = 'resonance-progress';
   progressText.setAttribute('aria-hidden', 'true');
-  const guide = document.createElement('small');
-  guide.id = 'phraseGuide';
-  guide.title = 'Divisões da partitura e compasso estimado pelo TAP local';
-  guide.setAttribute('aria-live', 'off');
-  status.append(statusName, guide, progressText);
+  status.append(statusName, progressText);
   toolbar.appendChild(status);
 
   const palettes = children.filter(w => w.id >= 2710 && w.id <= 2718).sort((a,b) => a.id-b.id);
@@ -815,7 +778,6 @@ function resonanceRefresh() {
   if (pending && target === pending.code) resonanceStatus.pending = null;
   const node = document.querySelector('.resonance-toolbar .resonance-status');
   if (!node) return;
-  refreshPhrase();
   const requested = resonanceStatus.pending?.code;
   const name = resonancePresets[target - 1]?.name;
   const text = requested ?

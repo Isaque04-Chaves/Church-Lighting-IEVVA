@@ -440,7 +440,7 @@ function composeStage(base, now) {
     }
     var frame = resonanceService || base;
     if (resonanceMode >= 0) {
-        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime, tap, resonanceWaveTime, resonanceSpeed);
+        frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime, tap, resonanceWaveTime);
         paletteApply(palette, frame, now, resonanceTime, resonanceMode);
         for (var move = 24; move < 28; move++) {
             frame[move][4] = base[move][4];

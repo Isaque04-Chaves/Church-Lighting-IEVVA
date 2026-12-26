@@ -21,8 +21,8 @@ addScore(echo,2,4,0,.82,[[255,1,124],[29,0,228]],{figure:'cascade',outerColor:55
 addScore(kaleido,3.2,8,.5-1.6/15,.76,[[255,135,0],[0,222,184]],{figure:'scissors',prism:'all',outerColor:110},[62,191,.91,175],520);
 addScore(pendulum,2.7,8,0,.65,[[0,206,76],[0,44,138]],{figure:'counter',outerColor:55},[58,186,.84,163],560);
 addScore(gravity,4,8,.5,.50,[[8,5,148],[162,8,250]],{figure:'close',},[45,178,.85,162],620);
-addScore(rain,3,4,0,.40,[[0,24,171],[0,201,255]],{figure:'orbit',outerColor:55},[36,169,.75,154],660);
-addScore(horizon,6,16,.5,.32,[[9,22,210],[255,89,0]],{figure:'mirror',outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[41,167,.70,150],710);
+addScore(rain,3,8,0,.40,[[0,24,171],[0,201,255]],{figure:'orbit',outerColor:55},[36,169,.75,154],660);
+addScore(horizon,6,12,.5,.32,[[9,22,210],[255,89,0]],{figure:'mirror',outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[41,167,.70,150],710);
 addScore(ember,4,8,0,.25,[[112,0,0],[255,68,0]],{figure:'breath',outerColor:110},[18,51,.36,146],780);
 addScore(sanctum,6,16,.5,.10,[[89,128,187],[246,171,79]],{figure:'crown',anchor:resonanceRoof},[169,235,.65,152],840);
 var resonanceStop = resonanceStates.length + 1;
@@ -102,10 +102,8 @@ function scoreLight(row,state,index,cycle,musical,amount) {
     var x = i/15, radius = Math.abs(2*x-1);
     var layer = resonanceLayers[state];
     var lag = par ? 0 : panel ? layer.panel[lane] : layer.cob[lane];
-    // A curva livre continua correndo sob o TAP. Misture luz, nunca ângulos de fase.
-    amount *= rhythmWeight(state);
-    var values = preset.light(cycle-lag,x,i,radius);
-    if (amount > 0) {
+    var values = preset.light((amount===1 ? musical : cycle)-lag,x,i,radius);
+    if (amount>0 && amount<1) {
         var sync = preset.light(musical-lag,x,i,radius);
         for (var j=0;j<3;j++) values[j]+=amount*(sync[j]-values[j]);
     }
