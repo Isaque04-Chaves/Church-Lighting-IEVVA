@@ -9,7 +9,7 @@ Selecione uma cena em Culto, abra **Ressonância** e escolha um desenho. Ele per
 | 100% | Rupture | Fragmentos rubi e azul, leque que se desfaz | Ápice |
 | 90% | Ignition | Fachos em sequência, vermelho abrindo em âmbar | Refrão forte |
 | 82% | Echo | Ataque e resposta em quatro setores | Repetições cantadas |
-| 76% | Kaleido | Espelhos dourados e turquesa, prismas | Ritmo marcado |
+| 76% | Kaleido | Transições suaves entre ouro e turquesa em pares espelhados, prismas | Ritmo marcado |
 | 65% | Pendulum | Quatro pêndulos em verde e azul | Pulsação constante |
 | 50% | Gravity | Duas faixas se encontram no centro | Ponte |
 | 40% | Rain | Gotas azuis com rastros em ciano | Trecho fluido |

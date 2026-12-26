@@ -590,14 +590,18 @@ function echo(q,x,i) {
     hit += .29*resonanceAccent(q,.72+lag,.06,.16);
     return [hit,resonanceBreath(q*.5+x*.7),hit*hit];
 }
-function kaleido(q,x,i,r) {
+function kaleido(q,x,i,r,par) {
     // Duas aberturas por frase. Pares espelhados trocam ouro e ciano
     // enquanto o segundo pulso recolhe o desenho em direção ao centro.
     var fold = resonanceBreath(q/2);
     var phase = 2*q + .42*(r-.5)*(1-2*fold);
     var facet = resonanceBreath(phase);
     var cut = resonanceAccent(phase,.5,.18,.32);
-    var hue = resonanceSmooth(resonanceBreath(q+Math.floor(i<8 ? i/4 : (15-i)/4)*.5+.14*cut));
+    // Nos PARs a cor avança continuamente em pares espelhados. O ataque
+    // mais rápido do branco e do dimmer fazia a fase cromática recuar.
+    var sector = Math.floor(Math.min(i,15-i)/4);
+    var offset = par ? .06*(1-r) : .14*cut;
+    var hue = resonanceSmooth(resonanceBreath(q + sector*.5 + offset));
     return [.42*facet+.58*cut,hue,.82*cut*cut];
 }
 function pendulum(q,x,i) {
@@ -643,14 +647,15 @@ function scoreLight(row,state,index,cycle,musical,amount) {
     var x = i/15, radius = Math.abs(2*x-1);
     var layer = resonanceLayers[state];
     var lag = par ? 0 : panel ? layer.panel[lane] : layer.cob[lane];
-    var values = preset.light((amount===1 ? musical : cycle)-lag,x,i,radius);
+    var values = preset.light((amount===1 ? musical : cycle)-lag,x,i,radius,par);
     if (amount>0 && amount<1) {
-        var sync = preset.light(musical-lag,x,i,radius);
+        var sync = preset.light(musical-lag,x,i,radius,par);
         for (var j=0;j<3;j++) values[j]+=amount*(sync[j]-values[j]);
     }
     var level = values[0], hue = values[1], white = values[2];
     // Reserva faixas de cor plena nas pontas, sem degraus no meio.
-    var separation = preset.light===kaleido ? 2.8 : 1+.58*energy;
+    var separation = 1 + .58*energy;
+    if (preset.light === kaleido) separation = par ? 1.2 : 2.8;
     hue = resonanceSmooth(.5+(hue-.5)*separation);
     if (panel && preset.light===echo) level *= .78+.22*hue;
     if (!par && !panel) {

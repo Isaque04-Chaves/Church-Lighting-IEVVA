@@ -66,7 +66,10 @@ function operatorConnected() {
 
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
-  if (!connected) { resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
+  if (!connected) {
+    clearCultNotice();
+    cultFeedbackAt = 0;
+    resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
   nativeSetStatus(connected);
   wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
   wsStatus.setAttribute('aria-label', wsStatus.textContent);
@@ -124,13 +127,44 @@ const scenePaths = {
   27: 'M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
   30: 'M12 2v10 M6 5a9 9 0 1 0 12 0'
 };
-// Cenas são comandos de disparo. O estado visual do Toggle pode estar atrasado.
+let cultFeedbackAt = 0;
+let cultNotice = null;
+
+function clearCultNotice() {
+  if (!cultNotice) return;
+  clearTimeout(cultNotice.timer);
+  cultNotice.label.textContent = '';
+  cultNotice = null;
+}
+
+function showCultResult(selected) {
+  clearTimeout(cultNotice.timer);
+  cultNotice.selected = selected;
+  cultNotice.label.textContent = selected ? 'Selecionada' : 'Sem confirmação';
+  cultNotice.timer = setTimeout(clearCultNotice, 2200);
+}
+
+// O estado visual do Toggle pode estar atrasado. Dispare a função diretamente.
 function bindSceneCommand(button, widget) {
+  const scene = operatorGroupByWidget.get(widget.id);
+  let label;
+  if (scene?.group === 0) {
+    label = document.createElement('span');
+    label.className = 'cult-notice';
+    label.setAttribute('role', 'status');
+    button.appendChild(label);
+  }
   button.addEventListener('click', event => {
     event.preventDefault();
     event.stopImmediatePropagation();
     if (operatorConnected() && !vcRoot.inert) {
       sendMessage(`QLC+API|setFunctionStatus|${widget.functionId}|1`);
+      if (label) {
+        clearCultNotice();
+        label.textContent = 'Enviado';
+        const timer = setTimeout(() => showCultResult(false), 3500);
+        cultNotice = {label, timer, value: scene.value, selected: false};
+      }
     }
   }, true);
 }
@@ -333,6 +367,7 @@ function operatorReflow(vcData) {
         }, true);
       });
       const body = operatorContainer(pageEl, 'operator-cult-body');
+      clearCultNotice();
       const scenes = operatorContainer(body, 'operator-scenes', 'Momentos do culto');
       children.filter(w => w.type === 'Frame' && w.caption !== 'MASTER').forEach(w => scenes.appendChild(operatorFrame(w, 'operator-scene')));
       scenes.querySelectorAll('.operator-scene').forEach(frame => {
@@ -482,7 +517,17 @@ function operatorStatusMessage(message){
   operatorOutputAt=Date.now();operatorMoveState.set(channel,value);
   if(channel===0)operatorObservedFocus=value;
  }
- if((id>=2500&&id<=2544)||(id>=2640&&id<=2648)){operatorOutputAt=Date.now();operatorSelectedGroups.set(id>=2640?id-2640:(id-2500)%9,Math.round(Number(parts[2])*16/255));}
+ if ((id >= 2500 && id <= 2544) || (id >= 2640 && id <= 2648)) {
+   const group = id >= 2640 ? id-2640 : (id-2500)%9;
+   const value = Math.round(Number(parts[2])*16/255);
+   operatorOutputAt = Date.now();
+   operatorSelectedGroups.set(group, value);
+   if (group === 0) {
+     cultFeedbackAt = operatorOutputAt;
+     if (cultNotice && !cultNotice.selected && value === cultNotice.value) showCultResult(true);
+     else if (cultNotice?.selected && value !== cultNotice.value) clearCultNotice();
+   }
+ }
 }
 function isDance(id){return id>=2720 && id<=2723;}
 function operatorRenderFeedback(){
@@ -493,7 +538,8 @@ function operatorRenderFeedback(){
   if(w.type!=='button')continue;
   const id=w.data.id,fn=w.data.functionId,native=[2,255].includes(Number(w.data.state));let selected=false;
   const group=operatorGroupByWidget.get(id);
-  if(group)selected=fresh&&operatorSelectedGroups.get(group.group)===group.value;
+  if (group) selected = fresh && (group.group !== 0 || Date.now()-cultFeedbackAt <= 3500) &&
+      operatorSelectedGroups.get(group.group) === group.value;
   else if(id>=900&&id<=910)selected=mode===(id===910?12:id-899);
   else if((id>=2160&&id<=2163)||(id>=2170&&id<=2173))selected=fresh&&operatorMoveState.get(2)===(id>=2170?id-2170+4:id-2160);
   else if([2121,2123,2124,2125,2725,2726].includes(id)){

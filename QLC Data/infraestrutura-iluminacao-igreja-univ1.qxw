@@ -25067,14 +25067,18 @@
    <Command>%20%20%20%20hit%20%2B%3D%20.29%2AresonanceAccent%28q%2C.72%2Blag%2C.06%2C.16%29%3B</Command>
    <Command>%20%20%20%20return%20%5Bhit%2CresonanceBreath%28q%2A.5%2Bx%2A.7%29%2Chit%2Ahit%5D%3B</Command>
    <Command>%7D</Command>
-   <Command>function%20kaleido%28q%2Cx%2Ci%2Cr%29%20%7B</Command>
+   <Command>function%20kaleido%28q%2Cx%2Ci%2Cr%2Cpar%29%20%7B</Command>
    <Command>%20%20%20%20%2F%2F%20Duas%20aberturas%20por%20frase.%20Pares%20espelhados%20trocam%20ouro%20e%20ciano</Command>
    <Command>%20%20%20%20%2F%2F%20enquanto%20o%20segundo%20pulso%20recolhe%20o%20desenho%20em%20dire%C3%A7%C3%A3o%20ao%20centro.</Command>
    <Command>%20%20%20%20var%20fold%20%3D%20resonanceBreath%28q%2F2%29%3B</Command>
    <Command>%20%20%20%20var%20phase%20%3D%202%2Aq%20%2B%20.42%2A%28r-.5%29%2A%281-2%2Afold%29%3B</Command>
    <Command>%20%20%20%20var%20facet%20%3D%20resonanceBreath%28phase%29%3B</Command>
    <Command>%20%20%20%20var%20cut%20%3D%20resonanceAccent%28phase%2C.5%2C.18%2C.32%29%3B</Command>
-   <Command>%20%20%20%20var%20hue%20%3D%20resonanceSmooth%28resonanceBreath%28q%2BMath.floor%28i%3C8%20%3F%20i%2F4%20%3A%20%2815-i%29%2F4%29%2A.5%2B.14%2Acut%29%29%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Nos%20PARs%20a%20cor%20avan%C3%A7a%20continuamente%20em%20pares%20espelhados.%20O%20ataque</Command>
+   <Command>%20%20%20%20%2F%2F%20mais%20r%C3%A1pido%20do%20branco%20e%20do%20dimmer%20fazia%20a%20fase%20crom%C3%A1tica%20recuar.</Command>
+   <Command>%20%20%20%20var%20sector%20%3D%20Math.floor%28Math.min%28i%2C15-i%29%2F4%29%3B</Command>
+   <Command>%20%20%20%20var%20offset%20%3D%20par%20%3F%20.06%2A%281-r%29%20%3A%20.14%2Acut%3B</Command>
+   <Command>%20%20%20%20var%20hue%20%3D%20resonanceSmooth%28resonanceBreath%28q%20%2B%20sector%2A.5%20%2B%20offset%29%29%3B</Command>
    <Command>%20%20%20%20return%20%5B.42%2Afacet%2B.58%2Acut%2Chue%2C.82%2Acut%2Acut%5D%3B</Command>
    <Command>%7D</Command>
    <Command>function%20pendulum%28q%2Cx%2Ci%29%20%7B</Command>
@@ -25120,14 +25124,15 @@
    <Command>%20%20%20%20var%20x%20%3D%20i%2F15%2C%20radius%20%3D%20Math.abs%282%2Ax-1%29%3B</Command>
    <Command>%20%20%20%20var%20layer%20%3D%20resonanceLayers%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20lag%20%3D%20par%20%3F%200%20%3A%20panel%20%3F%20layer.panel%5Blane%5D%20%3A%20layer.cob%5Blane%5D%3B</Command>
-   <Command>%20%20%20%20var%20values%20%3D%20preset.light%28%28amount%3D%3D%3D1%20%3F%20musical%20%3A%20cycle%29-lag%2Cx%2Ci%2Cradius%29%3B</Command>
+   <Command>%20%20%20%20var%20values%20%3D%20preset.light%28%28amount%3D%3D%3D1%20%3F%20musical%20%3A%20cycle%29-lag%2Cx%2Ci%2Cradius%2Cpar%29%3B</Command>
    <Command>%20%20%20%20if%20%28amount%3E0%20%26%26%20amount%3C1%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20sync%20%3D%20preset.light%28musical-lag%2Cx%2Ci%2Cradius%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20sync%20%3D%20preset.light%28musical-lag%2Cx%2Ci%2Cradius%2Cpar%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20j%3D0%3Bj%3C3%3Bj%2B%2B%29%20values%5Bj%5D%2B%3Damount%2A%28sync%5Bj%5D-values%5Bj%5D%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20level%20%3D%20values%5B0%5D%2C%20hue%20%3D%20values%5B1%5D%2C%20white%20%3D%20values%5B2%5D%3B</Command>
    <Command>%20%20%20%20%2F%2F%20Reserva%20faixas%20de%20cor%20plena%20nas%20pontas%2C%20sem%20degraus%20no%20meio.</Command>
-   <Command>%20%20%20%20var%20separation%20%3D%20preset.light%3D%3D%3Dkaleido%20%3F%202.8%20%3A%201%2B.58%2Aenergy%3B</Command>
+   <Command>%20%20%20%20var%20separation%20%3D%201%20%2B%20.58%2Aenergy%3B</Command>
+   <Command>%20%20%20%20if%20%28preset.light%20%3D%3D%3D%20kaleido%29%20separation%20%3D%20par%20%3F%201.2%20%3A%202.8%3B</Command>
    <Command>%20%20%20%20hue%20%3D%20resonanceSmooth%28.5%2B%28hue-.5%29%2Aseparation%29%3B</Command>
    <Command>%20%20%20%20if%20%28panel%20%26%26%20preset.light%3D%3D%3Decho%29%20level%20%2A%3D%20.78%2B.22%2Ahue%3B</Command>
    <Command>%20%20%20%20if%20%28%21par%20%26%26%20%21panel%29%20%7B</Command>

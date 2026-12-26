@@ -8,6 +8,8 @@
 
 Abra a engrenagem no modo Operador. Escolha **Pulse** (ciano), **Studio** (âmbar) ou **Orbit** (violeta) e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
 
+Em **Culto**, **Enviado** indica que o navegador enviou o pedido. **Selecionada** e a marca ✓ mostram a seleção informada pela mesa. Se a cena já estava selecionada, esse retorno pode ser a atualização periódica da mesma seleção. Confira o resultado no palco. **Sem confirmação** aparece após 3,5 segundos sem retorno da seleção pedida.
+
 Em Ressonância, a barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
 
 ## O que é compartilhado
