@@ -29,6 +29,16 @@ A ordem da grade é a mesma no desktop e na web. Rupture e Ignition são explosi
 
 **Normal 100%** preserva a cadência. **Suave 40%** e **Moderada 70%** reduzem o andamento. **Intensa 130%** acelera as camadas de luz, com teto de velocidade para os MOVEs. **Estático 0%** desacelera até congelar os ciclos. Uma transição em curso pode terminar. Retome com uma velocidade positiva. A mudança de velocidade usa 0,7 s. Diminuir o geral altera a saída de luz, mantendo o relógio.
 
+## Partituras em 4/4
+
+As 20 linhas de [partituras.js](partituras.js) seguem a ordem de `resonanceStates`. Cada linha define pulso, resposta, detalhe e número de compassos. O relógio conta semínimas. Em [ritmos.js](ritmos.js), 1/8D dura 0,75 tempo e atravessa a barra de compasso. Uma tercina 1/8T dura um terço de tempo. A virada ocupa o último tempo da frase. A divisão 2/1 dura dois compassos.
+
+Os PARs alternam ataques e respostas por setor. Os COBs sustentam a frente, os painéis marcam contratempos e os MOVEs acompanham a pulsação pelo dimmer, respeitando o fechamento durante trocas de óptica. Os níveis descritos nas tabelas representam a base anterior à modulação. Durante a troca de relógio, a profundidade cai a zero no ponto médio e volta a subir suavemente.
+
+O andamento manual deriva dos tempos do motivo divididos pela duração em segundos, com o multiplicador de velocidade escolhido. No TAP, a referência é a batida compartilhada. A grade usa a fase absoluta e dobra a duração de uma subdivisão até caberem três ciclos nominais de 40 ms. A 120 BPM, 1/16 dura 125 ms. A 200 BPM, o motor usa 1/8 de 150 ms nesse lugar. A web exibe a partitura nominal. A fusa está definida para estudo e fica fora das vinte receitas.
+
+Para comparar as coleções no simulador, escolha **BPM fixo**, ajuste de 45 a 200 e use **Iniciar** ou **+0,5 s**. Reiniciar volta ao primeiro tempo. Após editar as partituras, execute `python atualizar-motor.py`, `python gerar-simulador.py`, `node ../verificacao/validar-subdivisoes.cjs` e `python ../gerar-pacote-operacao.py`. O primeiro comando sincroniza também os dados de `operadores.js`.
+
 ## Tap BPM
 
 1. Em **Ressonância**, toque quatro vezes em **TAP BPM** no ritmo da música. Comece no primeiro tempo do compasso. Pode marcar antes de escolher uma coreografia ou enquanto ela toca.

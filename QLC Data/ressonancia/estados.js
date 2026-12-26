@@ -417,7 +417,7 @@ function stageCompose(values,state,x,cycle,drift,beam,index) {
     }
 }
 
-function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
+function resonanceRender(state, time, rows, position, moveTime, tap, waveTime, speed) {
     if (waveTime === undefined) waveTime = moveTime === undefined ? time : moveTime;
     if (moveTime === undefined) moveTime = time;
     var preset = resonanceStates[state];
@@ -463,5 +463,5 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
             // CH6 fica em luz contínua; os acentos são feitos pelo dimmer.
         }
     }
-    return rows;
+    return rhythmApply(rows, state, cycle, tap, amount, speed === undefined ? 1 : speed);
 }
