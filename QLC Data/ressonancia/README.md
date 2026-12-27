@@ -11,13 +11,13 @@
 | Referência | Nova opção | Energia | Motivo em Normal | Tap | O que observar |
 |---|---|---|---|---|---|
 | Supernova | Rupture | 100% | 2 s | 4 tempos | A linha se divide em oito fragmentos rubi e violeta. O leque dos MOVEs se desfaz em trajetórias independentes e volta ao eixo. |
-| Voltage | Ignition | 90% | 2,6 s | 4 | O vermelho se abre em âmbar. Cada facho ganha brilho após o anterior, com pico de 100% e base de 17% antes do geral. |
-| Pulse | Echo | 82% | 2 s | 4 | Um ataque rosa e azul atravessa quatro setores. A resposta perde força e a direção muda com a frase. |
+| Voltage | Ignition | 90% | 2,25 s | 4 | O vermelho se abre em âmbar. Cada facho ganha brilho após o anterior, com pico de 100% e base de 17% antes do geral. |
+| Pulse | Echo | 82% | 2 s | 4 | Um ataque rosa e azul percorre os PARs em sequência. A resposta perde força e a direção muda com a frase. |
 | Prisma | Kaleido | 76% | 3,2 s | 8 | Ouro e turquesa em reflexos espelhados. Os externos em âmbar se opõem aos internos brancos. Prisma giratório em 128 e foco em 127, sem troca de gobo. |
-| Vortex | Pendulum | 65% | 2,7 s | 8 | Quatro pêndulos percorrem grupos de quatro PARs em verde e azul. A diferença de 4% entre frequências vizinhas desfaz e recompõe o alinhamento. |
+| Vortex | Pendulum | 65% | 2,7 s | 8 | Uma faixa lateral atravessa a fileira enquanto quatro pêndulos percorrem grupos de quatro PARs em verde e azul. A diferença de 4% entre frequências vizinhas desfaz e recompõe o alinhamento. |
 | Tidal | Gravity | 50% | 4 s | 8 | Duas faixas índigo e violeta convergem. O branco marca a suspensão central e os fachos voltam às laterais. |
-| Aurora | Rain | 40% | 3 s | 4 | Gotas azuis com caudas ciano, reflexos brancos nos painéis e pequenas quedas em Tilt. |
-| Eden | Horizon | 32% | 6 s | 16 | Uma borda clara viaja entre azul e âmbar. Externos azuis no Teto, internos âmbar na Frente do Altar. |
+| Aurora | Rain | 40% | 3 s | 8 | Gotas azuis com caudas ciano, reflexos brancos nos painéis e pequenas quedas em Tilt. |
+| Eden | Horizon | 32% | 6 s | 12 | Uma borda clara viaja entre azul e âmbar. Externos azuis no Teto, internos âmbar na Frente do Altar. |
 | Nebula | Ember | 25% | 4 s | 8 | Brasas em ritmos independentes. COBs quentes, fachos externos âmbar e acentos pequenos nos painéis. |
 | Glory | Sanctum | 10% | 6 s | 16 | Branco perolado sobre um fundo de tons frios e quentes. Os quatro fachos brancos abrem arcos em Pan no Teto. |
 
