@@ -11,7 +11,7 @@
 | Referência | Nova opção | Energia | Motivo em Normal | Tap | O que observar |
 |---|---|---|---|---|---|
 | Supernova | Rupture | 100% | 2 s | 4 tempos | A linha se divide em oito fragmentos rubi e violeta. O leque dos MOVEs se desfaz em trajetórias independentes e volta ao eixo. |
-| Voltage | Ignition | 90% | 2,25 s | 4 | O vermelho se abre em âmbar. Cada facho ganha brilho após o anterior, com pico de 100% e base de 17% antes do geral. |
+| Voltage | Ignition | 90% | 2,25 s | 4 | Um ataque curto abre o vermelho em âmbar. Meia frase depois, uma segunda onda âmbar percorre os PARs sem repetir o branco. Cada facho ganha brilho após o anterior, com pico de 100% e base de 17% antes do geral. |
 | Pulse | Echo | 82% | 2 s | 4 | Um ataque rosa e azul percorre os PARs em sequência. A resposta perde força e a direção muda com a frase. |
 | Prisma | Kaleido | 76% | 3,2 s | 8 | Ouro e turquesa em reflexos espelhados. Os externos em âmbar se opõem aos internos brancos. Prisma giratório em 128 e foco em 127, sem troca de gobo. |
 | Vortex | Pendulum | 65% | 2,7 s | 8 | Uma faixa lateral atravessa a fileira enquanto quatro pêndulos percorrem grupos de quatro PARs em verde e azul. A diferença de 4% entre frequências vizinhas desfaz e recompõe o alinhamento. |

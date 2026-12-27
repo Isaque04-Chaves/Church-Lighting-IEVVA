@@ -37,8 +37,11 @@ function rupture(q,x,i,r) {
 }
 function ignition(q,x,i,r) {
     var distance = x+(r-x)*resonanceBreath(q/4);
-    var fire = resonanceAccent(q,.07+.65*distance,.105,.42);
-    return [fire,fire*.78+.22*resonanceBreath(q-x),Math.pow(fire,6)];
+    // A segunda onda reforça o âmbar sem repetir o pico de branco.
+    var phase = q-.07-.65*distance;
+    var fire = resonanceAccent(phase,0,.08,.29);
+    var flame = fire+.76*resonanceAccent(phase,.5,.09,.24);
+    return [flame,flame*.78+.22*resonanceBreath(q-x),Math.pow(fire,6)];
 }
 function echoDelay(q,lane) {
     return (lane+(3-2*lane)*resonanceBreath(q/4))/16;

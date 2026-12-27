@@ -25055,8 +25055,11 @@
    <Command>%7D</Command>
    <Command>function%20ignition%28q%2Cx%2Ci%2Cr%29%20%7B</Command>
    <Command>%20%20%20%20var%20distance%20%3D%20x%2B%28r-x%29%2AresonanceBreath%28q%2F4%29%3B</Command>
-   <Command>%20%20%20%20var%20fire%20%3D%20resonanceAccent%28q%2C.07%2B.65%2Adistance%2C.105%2C.42%29%3B</Command>
-   <Command>%20%20%20%20return%20%5Bfire%2Cfire%2A.78%2B.22%2AresonanceBreath%28q-x%29%2CMath.pow%28fire%2C6%29%5D%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20A%20segunda%20onda%20refor%C3%A7a%20o%20%C3%A2mbar%20sem%20repetir%20o%20pico%20de%20branco.</Command>
+   <Command>%20%20%20%20var%20phase%20%3D%20q-.07-.65%2Adistance%3B</Command>
+   <Command>%20%20%20%20var%20fire%20%3D%20resonanceAccent%28phase%2C0%2C.08%2C.29%29%3B</Command>
+   <Command>%20%20%20%20var%20flame%20%3D%20fire%2B.76%2AresonanceAccent%28phase%2C.5%2C.09%2C.24%29%3B</Command>
+   <Command>%20%20%20%20return%20%5Bflame%2Cflame%2A.78%2B.22%2AresonanceBreath%28q-x%29%2CMath.pow%28fire%2C6%29%5D%3B</Command>
    <Command>%7D</Command>
    <Command>function%20echoDelay%28q%2Clane%29%20%7B</Command>
    <Command>%20%20%20%20return%20%28lane%2B%283-2%2Alane%29%2AresonanceBreath%28q%2F4%29%29%2F16%3B</Command>
