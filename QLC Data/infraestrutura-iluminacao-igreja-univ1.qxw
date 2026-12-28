@@ -26112,10 +26112,12 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20gesture.until%3Dnow%2B1100%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28command%3D%3D%3D0%20%26%26%20gesture.held%20%26%26%20%21gesture.release%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20gesture.until%3Dnow%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28%21gesture.kind%20%26%26%20command%3C16%20%26%26%20command%258%3E%3D1%20%26%26%20command%258%3C%3D4%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28command%3C16%20%26%26%20command%258%3E%3D1%20%26%26%20command%258%3C%3D4%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20O%20toque%20completa%20o%20pulso%20desde%20o%20primeiro%20contato%2C%20sem%20repetir%20o%20ataque.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28%21gesture.held%20%7C%7C%20gesture.kind%21%3D%3Dcommand%258%20%7C%7C%20gesture.release%29%20gesture.start%3Dnow%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20gesture.kind%3Dcommand%258%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20gesture.start%3Dnow%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20gesture.held%3Dfalse%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20gesture.release%3D0%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20k%3Dgesture.kind%2C%20t%3Dnow-gesture.start%3B</Command>
@@ -26126,12 +26128,21 @@
    <Command>%20%20%20%20%20%20%20%20if%20%28%21gesture.release%20%26%26%20now%3E%3Dgesture.until%29%20gesture.release%3Dnow%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20age%3D%28gesture.release%20%7C%7C%20now%29-gesture.start%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20tail%3Dgesture.release%20%3F%20%28now-gesture.release%29%2F%5B1%2C850%2C1450%2C1650%2C1800%5D%5Bk%5D%20%3A%200%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20gesture.phase%3DMath.min%28age%2Fend%2C%5B0%2C1%2C.62%2C1%2C.78%5D%5Bk%5D%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Ap%C3%B3s%20a%20primeira%20abertura%2C%20o%20leque%20respira%20e%20a%20varredura%20volta%20a%20crescer.</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20A%20soltura%20congela%20a%20fase%20e%20deixa%20o%20ganho%20devolver%20os%20focos%20%C3%A0%20composi%C3%A7%C3%A3o.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20peak%3Dk%3D%3D%3D2%20%3F%20.62%20%3A%20k%3D%3D%3D4%20%3F%20.78%20%3A%201%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20after%3Dage-peak%2Aend%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20gesture.phase%3DMath.min%28age%2Fend%2Cpeak%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28after%3E0%20%26%26%20%28k%3D%3D%3D2%20%7C%7C%20k%3D%3D%3D4%29%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20cycle%3Dafter%2F%28k%3D%3D%3D2%20%3F%203200%20%3A%204400%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20wave%3D.5-.5%2AMath.cos%282%2AMath.PI%2Acycle%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20gesture.phase%3Dpeak-%28k%3D%3D%3D2%20%3F%20.48%20%3A%20.44%29%2Awave%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20gesture.fade%3D1-resonanceSmooth%28tail%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20gesture.strength%3DresonanceSmooth%28age%2Fattack%29%2Agesture.fade%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28tail%3E%3D1%29%20gesture.kind%3D0%3B</Command>
    <Command>%20%20%20%20%7D%20else%20if%20%28gesture.kind%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Pulsos%20das%20vers%C3%B5es%20anteriores%20do%20painel.</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Dura%C3%A7%C3%A3o%20original%20do%20toque%20curto.</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28t%3E%3Dend%29%20gesture.kind%3D0%3B</Command>
    <Command>%20%20%20%20%20%20%20%20gesture.phase%3DlightClamp%28t%2Fend%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20gesture.strength%3DresonanceSmooth%28t%2Fattack%29%2AresonanceSmooth%28%28end-t%29%2F%5B1%2C420%2C600%2C680%2C850%5D%5Bk%5D%29%3B</Command>

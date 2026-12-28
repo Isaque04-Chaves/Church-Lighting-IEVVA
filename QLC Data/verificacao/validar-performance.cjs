@@ -128,15 +128,30 @@ console.log('PASS RGB original e oito paletas com branco nos dois acentos');
 run(1121);c.liveUpdate(0,1,false);
 for(let state=10;state<20;state++)for(let k=1;k<=4;k++){
   c.resonanceMode=state;
+  // Toque de 100 ms completa o pulso a partir do contato inicial.
+  const duration=[0,620,2200,2600,4200][k];
+  run(1130+k);c.liveUpdate(0,.04,false);
+  run(1121+k);c.liveUpdate(100,.04,false);
+  assert.equal(c.gesture.held,false);
+  assert.equal(c.gesture.start,0);
+  c.liveUpdate(duration-40,.04,false);assert.equal(c.gesture.kind,k);
+  c.liveUpdate(duration,.04,false);assert.equal(c.gesture.kind,0);
+  const pan=new Set(),white=new Set();
   run(1130+k);c.liveUpdate(0,.04,false);
   for(let ms=300;ms<=30000;ms+=300){
     run(1136);c.liveUpdate(ms,.04,false);
     assert.equal(c.gesture.kind,k);
     if(ms>500)assert.equal(c.gesture.strength,1);
+    if(ms>=24000 && (k===2 || k===4)){
+      const rows=sample();c.liveFrame(rows);
+      pan.add(rows[24][0]*256+rows[24][1]);
+      white.add(rows[0][4]);
+    }
   }
-  const phase=c.gesture.phase;
+  if(k===2 || k===4)assert(pan.size>4 && white.size>4, state+" / "+k);
   const end=[0,850,1450,1650,1800][k];
   run(1135);c.liveUpdate(30040,.04,false);
+  const phase=c.gesture.phase;
   c.liveUpdate(30040+end/2,.04,false);
   assert.equal(c.gesture.phase,phase);
   assert.equal(c.gesture.strength,.5);

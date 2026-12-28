@@ -81,4 +81,4 @@ Impacto sustenta o branco RGBW enquanto pressionado nos PARs e painéis antes do
 
 Expansão e Crescendo modulam intensidade e movimento sobre as cores da composição ou paleta ativa. O branco desenha a frente da Expansão e cresce até o clímax do Crescendo. Os PARs preservam RGB e os painéis chegam a RGB pleno antes de ativar W.
 
-Os acentos do painel e do simulador usam pressão contínua. Funções 1131–1134 iniciam, 1135 solta e 1136 renova a cada 300 ms. Sem renovação por 1,1 s o motor inicia o retorno. Atualize juntos o QXW e a web. Em tablets deitados, TAP fica à esquerda e os acentos à direita.
+Os acentos do painel e do simulador iniciam no contato. Soltar antes de 200 ms completa o pulso original via 1122–1125. Segurar mantém o efeito, com movimento cíclico em Expansão e Crescendo. Funções 1131–1134 iniciam, 1135 solta e 1136 renova a cada 300 ms. Sem renovação por 1,1 s o motor inicia o retorno. Atualize juntos o QXW e a web. Em tablets deitados, TAP fica à esquerda e os acentos à direita.

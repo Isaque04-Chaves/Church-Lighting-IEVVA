@@ -313,10 +313,12 @@ function liveUpdate(now, dt, black) {
             gesture.until=now+1100;
         } else if (command===0 && gesture.held && !gesture.release) {
             gesture.until=now;
-        } else if (!gesture.kind && command<16 && command%8>=1 && command%8<=4) {
+        } else if (command<16 && command%8>=1 && command%8<=4) {
+            // O toque completa o pulso desde o primeiro contato, sem repetir o ataque.
+            if (!gesture.held || gesture.kind!==command%8 || gesture.release) gesture.start=now;
             gesture.kind=command%8;
-            gesture.start=now;
             gesture.held=false;
+            gesture.release=0;
         }
     }
     var k=gesture.kind, t=now-gesture.start;
@@ -327,12 +329,21 @@ function liveUpdate(now, dt, black) {
         if (!gesture.release && now>=gesture.until) gesture.release=now;
         var age=(gesture.release || now)-gesture.start;
         var tail=gesture.release ? (now-gesture.release)/[1,850,1450,1650,1800][k] : 0;
-        gesture.phase=Math.min(age/end,[0,1,.62,1,.78][k]);
+        // Após a primeira abertura, o leque respira e a varredura volta a crescer.
+        // A soltura congela a fase e deixa o ganho devolver os focos à composição.
+        var peak=k===2 ? .62 : k===4 ? .78 : 1;
+        var after=age-peak*end;
+        gesture.phase=Math.min(age/end,peak);
+        if (after>0 && (k===2 || k===4)) {
+            var cycle=after/(k===2 ? 3200 : 4400);
+            var wave=.5-.5*Math.cos(2*Math.PI*cycle);
+            gesture.phase=peak-(k===2 ? .48 : .44)*wave;
+        }
         gesture.fade=1-resonanceSmooth(tail);
         gesture.strength=resonanceSmooth(age/attack)*gesture.fade;
         if (tail>=1) gesture.kind=0;
     } else if (gesture.kind) {
-        // Pulsos das versões anteriores do painel.
+        // Duração original do toque curto.
         if (t>=end) gesture.kind=0;
         gesture.phase=lightClamp(t/end);
         gesture.strength=resonanceSmooth(t/attack)*resonanceSmooth((end-t)/[1,420,600,680,850][k]);

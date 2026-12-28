@@ -62,14 +62,16 @@ const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNA
 
 // Início dos controles compartilhados com o simulador
 let heldAccent=null;
-function releaseAccent() {
+function releaseAccent(completed=false) {
   if (!heldAccent) return;
-  const {button,timer,send}=heldAccent;
+  const {button,timer,send,index,started}=heldAccent;
   heldAccent=null;
   clearInterval(timer);
   button.classList.remove('live-active');
   button.setAttribute('aria-pressed','false');
-  send(1135);
+  // Só a soltura voluntária pode completar um toque curto.
+  const tap=completed===true && performance.now()-started<200;
+  send(tap ? 1122+index : 1135);
 }
 function bindAccent(button,index,send) {
   function press(token) {
@@ -79,10 +81,10 @@ function bindAccent(button,index,send) {
     const timer=setInterval(()=>{
       if (!button.isConnected || !button.getClientRects().length || !send(1136)) releaseAccent();
     },300);
-    heldAccent={button,token,timer,send};
+    heldAccent={button,token,timer,send,index,started:performance.now()};
   }
-  function end(token) {
-    if (heldAccent?.button===button && heldAccent.token===token) releaseAccent();
+  function end(token,completed=false) {
+    if (heldAccent?.button===button && heldAccent.token===token) releaseAccent(completed);
   }
   button.setAttribute('aria-pressed','false');
   button.oncontextmenu=e=>e.preventDefault();
@@ -92,14 +94,15 @@ function bindAccent(button,index,send) {
     button.setPointerCapture(e.pointerId);
     press(e.pointerId);
   };
-  button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>end(e.pointerId);
+  button.onpointerup=e=>end(e.pointerId,true);
+  button.onpointercancel=button.onlostpointercapture=e=>end(e.pointerId);
   button.onkeydown=e=>{
     if (e.key===' ' || e.key==='Enter') {
       e.preventDefault();
       if (!e.repeat) press(e.key);
     }
   };
-  button.onkeyup=e=>end(e.key);
+  button.onkeyup=e=>end(e.key,true);
   button.onblur=()=>{if (typeof heldAccent?.token==='string') releaseAccent()};
 }
 window.addEventListener('blur',releaseAccent);
@@ -839,7 +842,7 @@ function performancePanel(page) {
   styleLabel.append('Transição',transition);
   bar.append(styleLabel);
   const accents = ['Impacto','Expansão','Suspensão','Crescendo'];
-  const group = operatorContainer(bar,'live-accents','Acentos · mantenha pressionado');
+  const group = operatorContainer(bar,'live-accents','Acentos · toque ou segure');
   accents.forEach((name,i) => {
     const button = document.createElement('button');
     button.type = 'button';

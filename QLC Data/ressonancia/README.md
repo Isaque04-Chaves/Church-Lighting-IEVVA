@@ -109,6 +109,6 @@ Para restabelecer a grade de dez, use `python ressonancia/botoes.py novas`. Conf
 
 [Simulador Performance offline](simulacao/performance.html) · Teste Impacto com o geral baixo. As oito bases são capturas estáticas do QLC+ 5.2.2 em Loopback. O gerador atualiza o motor e as texturas das duas prévias.
 
-[Operação e tempos dos controles](../controle-web/README.md#performance). O EFX 1100 sem aparelhos guarda Expressão (atributo 2), comando de acento (3) e estilo de transição (5). Os scripts 1101–1121, 1122–1125 (pulsos legados), 1126–1130 e 1131–1136 (pressão, soltura e renovação) são gerados com a função 960. O tempo de expressão de 0 a 100% é de aproximadamente 625 ms. A evolução espacial segue o relógio de luz com período de 96 s em Normal. Ignition, Echo e Rain usam Teto nos extremos e Frente do Altar no centro. Confira essas memórias antes do uso ao vivo.
+[Operação e tempos dos controles](../controle-web/README.md#performance). O EFX 1100 sem aparelhos guarda Expressão (atributo 2), comando de acento (3) e estilo de transição (5). Os scripts 1101–1121, 1122–1125 (toques curtos), 1126–1130 e 1131–1136 (pressão, soltura e renovação) são gerados com a função 960. O tempo de expressão de 0 a 100% é de aproximadamente 625 ms. A evolução espacial segue o relógio de luz com período de 96 s em Normal. Ignition, Echo e Rain usam Teto nos extremos e Frente do Altar no centro. Confira essas memórias antes do uso ao vivo.
 
 Teste local sem saída com `node verificacao/validar-performance.cjs` a partir de QLC Data.

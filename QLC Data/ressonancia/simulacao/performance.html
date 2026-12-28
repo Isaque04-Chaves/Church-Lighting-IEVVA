@@ -1684,10 +1684,12 @@ function liveUpdate(now, dt, black) {
             gesture.until=now+1100;
         } else if (command===0 && gesture.held && !gesture.release) {
             gesture.until=now;
-        } else if (!gesture.kind && command<16 && command%8>=1 && command%8<=4) {
+        } else if (command<16 && command%8>=1 && command%8<=4) {
+            // O toque completa o pulso desde o primeiro contato, sem repetir o ataque.
+            if (!gesture.held || gesture.kind!==command%8 || gesture.release) gesture.start=now;
             gesture.kind=command%8;
-            gesture.start=now;
             gesture.held=false;
+            gesture.release=0;
         }
     }
     var k=gesture.kind, t=now-gesture.start;
@@ -1698,12 +1700,21 @@ function liveUpdate(now, dt, black) {
         if (!gesture.release && now>=gesture.until) gesture.release=now;
         var age=(gesture.release || now)-gesture.start;
         var tail=gesture.release ? (now-gesture.release)/[1,850,1450,1650,1800][k] : 0;
-        gesture.phase=Math.min(age/end,[0,1,.62,1,.78][k]);
+        // Após a primeira abertura, o leque respira e a varredura volta a crescer.
+        // A soltura congela a fase e deixa o ganho devolver os focos à composição.
+        var peak=k===2 ? .62 : k===4 ? .78 : 1;
+        var after=age-peak*end;
+        gesture.phase=Math.min(age/end,peak);
+        if (after>0 && (k===2 || k===4)) {
+            var cycle=after/(k===2 ? 3200 : 4400);
+            var wave=.5-.5*Math.cos(2*Math.PI*cycle);
+            gesture.phase=peak-(k===2 ? .48 : .44)*wave;
+        }
         gesture.fade=1-resonanceSmooth(tail);
         gesture.strength=resonanceSmooth(age/attack)*gesture.fade;
         if (tail>=1) gesture.kind=0;
     } else if (gesture.kind) {
-        // Pulsos das versões anteriores do painel.
+        // Duração original do toque curto.
         if (t>=end) gesture.kind=0;
         gesture.phase=lightClamp(t/end);
         gesture.strength=resonanceSmooth(t/attack)*resonanceSmooth((end-t)/[1,420,600,680,850][k]);
@@ -1898,7 +1909,7 @@ function render(dt){
  $('status').textContent=black?'BLACKOUT':!playing?'Pausado':fade?'Transição · '+Math.round(progress*100)+'%':gesture.kind?accents[gesture.kind-1]:mode<0?'Culto':speed?'Em reprodução':'Estático';
  $('tap').textContent=clock.period?'TAP · '+Math.round(60000/clock.period)+' BPM':clock.times.length?'Toque de novo':'TAP BPM';
  $('progress').firstChild.style.width=100*(gesture.kind?gesture.strength:fade?progress:0)+'%';
- $('hint').textContent=black?'Desative o Blackout para voltar.':mode<0?'Escolha uma ressonância para começar.':mode<10?'Expressão e acentos disponíveis na coleção Novas.':gesture.kind?accents[gesture.kind-1]+(gesture.release?' · voltando':' · solte para voltar'):playing?'Mantenha pressionado e solte para voltar.':'Inicie ou selecione uma ressonância para ver o efeito.';
+ $('hint').textContent=black?'Desative o Blackout para voltar.':mode<0?'Escolha uma ressonância para começar.':mode<10?'Expressão e acentos disponíveis na coleção Novas.':gesture.kind?accents[gesture.kind-1]+(!gesture.held?' · pulso':gesture.release?' · voltando':' · solte para voltar'):playing?'Toque para pulsar ou segure para sustentar.':'Inicie ou selecione uma ressonância para ver o efeito.';
  Array.from($('accents').children).forEach((el,i)=>{
   el.disabled=black||mode<10;
 
@@ -1952,14 +1963,16 @@ names.forEach((name,i)=>{
 });
 // Início dos controles compartilhados com o simulador
 let heldAccent=null;
-function releaseAccent() {
+function releaseAccent(completed=false) {
   if (!heldAccent) return;
-  const {button,timer,send}=heldAccent;
+  const {button,timer,send,index,started}=heldAccent;
   heldAccent=null;
   clearInterval(timer);
   button.classList.remove('live-active');
   button.setAttribute('aria-pressed','false');
-  send(1135);
+  // Só a soltura voluntária pode completar um toque curto.
+  const tap=completed===true && performance.now()-started<200;
+  send(tap ? 1122+index : 1135);
 }
 function bindAccent(button,index,send) {
   function press(token) {
@@ -1969,10 +1982,10 @@ function bindAccent(button,index,send) {
     const timer=setInterval(()=>{
       if (!button.isConnected || !button.getClientRects().length || !send(1136)) releaseAccent();
     },300);
-    heldAccent={button,token,timer,send};
+    heldAccent={button,token,timer,send,index,started:performance.now()};
   }
-  function end(token) {
-    if (heldAccent?.button===button && heldAccent.token===token) releaseAccent();
+  function end(token,completed=false) {
+    if (heldAccent?.button===button && heldAccent.token===token) releaseAccent(completed);
   }
   button.setAttribute('aria-pressed','false');
   button.oncontextmenu=e=>e.preventDefault();
@@ -1982,14 +1995,15 @@ function bindAccent(button,index,send) {
     button.setPointerCapture(e.pointerId);
     press(e.pointerId);
   };
-  button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>end(e.pointerId);
+  button.onpointerup=e=>end(e.pointerId,true);
+  button.onpointercancel=button.onlostpointercapture=e=>end(e.pointerId);
   button.onkeydown=e=>{
     if (e.key===' ' || e.key==='Enter') {
       e.preventDefault();
       if (!e.repeat) press(e.key);
     }
   };
-  button.onkeyup=e=>end(e.key);
+  button.onkeyup=e=>end(e.key,true);
   button.onblur=()=>{if (typeof heldAccent?.token==='string') releaseAccent()};
 }
 window.addEventListener('blur',releaseAccent);
@@ -1999,7 +2013,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden) releaseAcc
 accents.forEach((name,i)=>{
  const button=document.createElement('button');button.textContent=name;
  bindAccent(button,i,id=>{
-  command=id===1135?0:id===1136?(command===32?40:32):id-1130+16;
+  command=id<=1125?id-1121+(command<8?8:0):id===1135?0:id===1136?(command===32?40:32):id-1130+16;
   if(id<1135)start(true);
   else render(0);
   return true;

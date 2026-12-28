@@ -1367,7 +1367,7 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
 #vcRoot .operator-page>.live-tools label:first-child {grid-template-columns:minmax(0,1fr) auto}
 #vcRoot .operator-page>.live-tools input[type=range] {width:100%!important;min-width:0;max-width:none;grid-column:1 / 3}
 #vcRoot .operator-page>.live-tools :is(select,button:not(:hover,:active,.live-active)) {background:var(--base)}
-#vcRoot .live-accents::before {content:'Acentos · mantenha pressionado';grid-column:1/-1;font-size:14px;font-weight:600}
+#vcRoot .live-accents::before {content:'Acentos · toque ou segure';grid-column:1/-1;font-size:14px;font-weight:600}
 #vcRoot .live-accents {row-gap:8px}
 @media(min-width:1101px){
  #vcRoot [data-console="RESSONÂNCIA"] .live-scenes button {min-height:clamp(80px,9.5vh,105px)}
