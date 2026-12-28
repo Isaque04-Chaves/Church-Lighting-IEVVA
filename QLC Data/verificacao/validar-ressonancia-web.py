@@ -96,6 +96,10 @@ with sync_playwright() as playwright:
             page.screenshot(path=args.capturas / f'ressonancia-{width}.png', full_page=True)
         switch = page.locator('.performance-switch')
         switch.click()
+        picker = page.locator('.cult-picker')
+        assert page.locator('.live-scenes').is_hidden()
+        assert page.locator('.palette-label').bounding_box()['y'] >= cards.last.bounding_box()['y'] + cards.last.bounding_box()['height']
+        picker.click()
         shortcuts = page.locator('.live-scenes button:visible')
         assert shortcuts.all_text_contents() == ['Recepção','Louvor','Pregação','Oração','Avisos','Encerramento','Luz branca','Apagar Culto']
         page.locator('.cue-preview summary').click()
@@ -103,8 +107,10 @@ with sync_playwright() as playwright:
         assert page.locator('.live-scenes button,.live-tools select,.live-tools button').evaluate_all(
             'items=>items.every(el=>el.scrollWidth<=el.clientWidth+2)'), width
         page.locator('.cue-preview summary').click()
-        switch.click()
+        page.keyboard.press('Escape')
         assert shortcuts.count()==0
+        switch.click()
+        assert picker.is_hidden()
         if width in (390, 1280):
             pages.append(page)
         else:

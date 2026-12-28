@@ -512,6 +512,11 @@ function operatorRenderFeedback(){
    const pressed=state.widgets[button.dataset.cultScene]?.el.getAttribute('aria-pressed') || 'false';
    if (button.getAttribute('aria-pressed')!==pressed) button.setAttribute('aria-pressed',pressed);
  }
+ const current=vcRoot.querySelector('.performance-mode .cult-picker strong');
+ if (current) {
+   const label=vcRoot.querySelector('.performance-mode [data-cult-scene][aria-pressed=true]')?.textContent || 'Selecionar';
+   if (current.textContent!==label) current.textContent=label;
+ }
 }
 setInterval(operatorRenderFeedback,250);
 
@@ -611,9 +616,6 @@ function resonancePanel(page, children) {
   toolbar.appendChild(status);
 
   const palettes = children.filter(w => w.id >= 2710 && w.id <= 2718).sort((a,b) => a.id-b.id);
-  if (palettes.length === 9 && palettes.every((w,i) => w.functionId === 983+i)) {
-    palettePicker(toolbar, palettes);
-  }
   const buttons = operatorContainer(page, 'resonance-buttons', 'Estados de ressonância por ordem de agitação');
   for (const [index, preset] of resonancePresets.entries()) {
     const widget = children.find(entry => entry.id === preset.id);
@@ -639,6 +641,9 @@ function resonancePanel(page, children) {
 
   buttons.classList.toggle('resonance-single', buttons.childElementCount === 10);
   const sliders = operatorContainer(page, 'resonance-sliders', 'Ajustes');
+  if (palettes.length === 9 && palettes.every((w,i) => w.functionId === 983+i)) {
+    palettePicker(sliders, palettes);
+  }
   const speeds = operatorContainer(sliders, 'resonance-speeds', 'Velocidade');
   const label = document.createElement('h2');
   label.textContent = 'Velocidade';
@@ -722,8 +727,34 @@ function liveCommand(id) {
   return true;
 }
 function worshipShortcuts(page) {
-  const row = operatorContainer(page,'live-scenes','Cenas de Culto');
-  page.querySelector('.resonance-buttons').before(row);
+  const toolbar = page.querySelector('.resonance-toolbar');
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'cult-picker';
+  trigger.innerHTML = 'Culto<strong>Selecionar</strong>';
+  toolbar.append(trigger);
+  const row = operatorContainer(toolbar,'live-scenes','Cenas de Culto');
+  row.id = 'cultOptions';
+  trigger.setAttribute('aria-controls',row.id);
+  function expand(open) {
+    row.hidden = !open;
+    trigger.setAttribute('aria-expanded',String(open));
+  }
+  expand(false);
+  trigger.onclick = () => expand(row.hidden);
+  toolbar.addEventListener('keydown',event=>{
+    if (event.key==='Escape' && !row.hidden) {
+      expand(false);
+      trigger.focus();
+    }
+  });
+  toolbar.addEventListener('focusout',event=>{
+    if (event.relatedTarget && !toolbar.contains(event.relatedTarget)) expand(false);
+  });
+  row.addEventListener('click',()=>{
+    expand(false);
+    trigger.focus({preventScroll:true});
+  },true);
   const titles = ['Recepção','Louvor','Pregação','Oração','Avisos','Encerramento','Luz branca','Apagar Culto'];
   for (const scene of operatorSelectionGroups.find(group=>group.name==='culto').buttons) {
     const widget = state.widgets[scene.widget]?.data;
@@ -747,6 +778,7 @@ function performancePanel(page) {
   compact.setAttribute('aria-pressed','false');
   compact.onclick=()=>{
     const on=page.classList.toggle('performance-mode');
+    if (!on && !page.querySelector('.live-scenes').hidden) page.querySelector('.cult-picker').click();
     compact.setAttribute('aria-pressed',String(on));
     compact.textContent=on?'Grade normal':'Performance';
   };
@@ -893,7 +925,7 @@ function resonanceLoad(consoleData) {
   resonanceRefresh();
 }
 function resonancePaletteRefresh() {
-  const label = document.querySelector('.palette-label strong');
+  const label = document.querySelector('.resonance-sliders .palette-label strong');
   if (!label) return;
   document.querySelectorAll('#paletteOptions .palette-option').forEach((option,i) => {
     const active = i === resonanceStatus.palette;

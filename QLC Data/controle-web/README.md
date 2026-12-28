@@ -50,7 +50,7 @@ Atualize o QXW e os arquivos web juntos. Os quadros nativos 3000 a 3002 organiza
 
 ## Performance e preparação de cenas
 
-Instale juntos o QXW atualizado e os arquivos web. Em Ressonância, **Performance** compacta os dez botões sem alterar a iluminação. Os oito atalhos de Culto aparecem acima das ressonâncias e usam os mesmos comandos e indicadores da aba Culto. Eles atuam imediatamente, inclusive com o preparo aberto. **Grade normal** restaura a disposição original. TAP, velocidade, intensidade geral, Parar efeitos e Blackout continuam independentes.
+Instale juntos o QXW atualizado e os arquivos web. Em Ressonância, **Performance** compacta os dez botões sem alterar a iluminação. Os oito atalhos ficam no seletor **Culto** acima das ressonâncias e usam os mesmos comandos e indicadores da aba Culto. A **Paleta** fica abaixo da grade. Os atalhos atuam imediatamente, inclusive com o preparo aberto. **Grade normal** restaura a disposição original. TAP, velocidade, intensidade geral, Parar efeitos e Blackout continuam independentes.
 
 - **Expressão** ajusta a variação de luz e a amplitude de movimento em passos de 5%. Em 0% a composição estabiliza, em 100% usa o desenho completo. O relógio continua. O controle mostra a solicitação local. Após reconectar ou trocar de tablet, reaplique o valor desejado.
 - **Impacto** dura 0,62 s, **Expansão** 2,2 s, **Suspensão** 2,6 s e **Crescendo** 4,2 s. Toque uma vez com a ressonância ativa. Acentos não se acumulam. O motor encerra o acento mesmo com a página fechada.
