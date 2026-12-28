@@ -53,10 +53,12 @@ Atualize o QXW e os arquivos web juntos. Os quadros nativos 3000 a 3002 organiza
 Instale juntos o QXW atualizado e os arquivos web. Ressonância abre sempre na grade Performance. Os oito atalhos ficam no seletor **Culto** acima das ressonâncias e usam os mesmos comandos e indicadores da aba Culto. A **Paleta** fica abaixo da grade. TAP, velocidade, intensidade geral, Parar efeitos e Blackout continuam independentes.
 
 - **Expressão** ajusta a variação de luz e a amplitude de movimento em passos de 5%. Em 0% a composição estabiliza, em 100% usa o desenho completo. O relógio continua. O controle mostra a solicitação local. Após reconectar ou trocar de tablet, reaplique o valor desejado.
-- **Impacto** gera um pulso branco nos PARs e painéis com 100 ms de subida, 100 ms no máximo permitido pelo geral e 420 ms de retorno. **Suspensão** dura 2,6 s. Toque uma vez com a ressonância ativa. Acentos não se acumulam. O motor encerra o acento mesmo com a página fechada.
+- Com uma ressonância ativa, **mantenha pressionado** um acento e solte para voltar à composição. Também funciona com Espaço ou Enter. Em tablets na horizontal, marque o TAP à esquerda com o outro polegar. Os quatro acentos ficam à direita.
+- **Impacto** sustenta o branco nos PARs e painéis após 100 ms de subida. Retorna em 0,85 s. Teste com o geral baixo. **Suspensão** reduz a expressão em 420 ms e retorna em 1,65 s.
+- Ao mudar de aba ou perder o toque, o painel solta o acento. Se perder a conexão, o motor inicia o retorno após 1,1 s sem renovação. Blackout cancela o acento.
 - **Suave** mantém a curva original. **Direta** troca a luz em 260 ms. **Imersiva** leva 3,6 s. **Suspensa** reduz a luz no meio da troca de 2,1 s. **Expansiva** se abre do centro em 1,75 s. A viagem dos MOVEs respeita seu tempo protegido. A seleção vale até a próxima alteração.
-- **Expansão** abre um leque de MOVEs e uma onda branca azulada do centro às pontas, com rastro ciano em 2,2 s.
-- **Crescendo** acelera uma onda de vermelho e âmbar até um pico de branco quente em 4,2 s. Os MOVEs fazem uma varredura crescente. Ambos preservam o andamento e respeitam o geral.
+- **Expansão** abre um leque de MOVEs e uma onda de intensidade com crista branca do centro às pontas em cerca de 1,36 s. Sustenta o leque aberto e retorna em 1,45 s ao soltar.
+- **Crescendo** acelera pulsos de intensidade até um pico com reforço de branco em cerca de 3,28 s. Sustenta o pico e retorna em 1,8 s ao soltar. Os MOVEs fazem uma varredura crescente. Ambos usam as cores originais ou da paleta ativa, preservam o andamento e respeitam o geral.
 - **Fumaça** abre os mesmos controles de Cores. Ajuste Ventoinhas e Ejeção separadamente. Recolher o painel ou mudar de aba mantém a emissão. Para interromper, zere a ejeção ou use **Parar fumaça**.
 
 Em **diagnostico.html**, acompanhe a conexão, a atividade do motor, a ressonância publicada e as reconexões. Para acompanhar o último pedido de ressonância da web, abra o diagnóstico antes, no mesmo navegador e origem. O histórico é local à sessão. Exporte antes de fechar. A confirmação compara o alvo com a leitura do motor e não verifica a saída física ou a paleta.

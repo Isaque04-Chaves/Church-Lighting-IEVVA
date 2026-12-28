@@ -1367,7 +1367,7 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
 #vcRoot .operator-page>.live-tools label:first-child {grid-template-columns:minmax(0,1fr) auto}
 #vcRoot .operator-page>.live-tools input[type=range] {width:100%!important;min-width:0;max-width:none;grid-column:1 / 3}
 #vcRoot .operator-page>.live-tools :is(select,button:not(:hover,:active,.live-active)) {background:var(--base)}
-#vcRoot .live-accents::before {content:'Acentos momentâneos';grid-column:1/-1;font-size:14px;font-weight:600}
+#vcRoot .live-accents::before {content:'Acentos · mantenha pressionado';grid-column:1/-1;font-size:14px;font-weight:600}
 #vcRoot .live-accents {row-gap:8px}
 @media(min-width:1101px){
  #vcRoot [data-console="RESSONÂNCIA"] .live-scenes button {min-height:clamp(80px,9.5vh,105px)}
@@ -1396,4 +1396,20 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
  #vcRoot .smoke-drawer .operator-smoke .vc-frame-content {grid-template-columns:minmax(0,1fr)}
  #app #vcRoot .smoke-drawer .operator-smoke [data-id="511"] {grid-row:4}
  #app #vcRoot .smoke-drawer .operator-smoke [data-id="475"] {min-height:48px}
+}
+
+#vcRoot .live-accents button {touch-action:none;user-select:none;-webkit-touch-callout:none;min-height:54px}
+#app #vcRoot .live-accents button.live-active {background:var(--accent);color:#081323;box-shadow:inset 0 0 0 3px currentColor}
+@media (orientation:landscape) and (min-width:740px) {
+ #vcRoot .resonance-sliders .resonance-tempo {order:-1;min-width:0}
+ #vcRoot .operator-page .resonance-tempo .vc-button {min-height:72px!important}
+ #app #vcRoot .live-tools {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(310px,1.35fr);align-items:center}
+ #app #vcRoot .live-accents {grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+@media (orientation:landscape) and (min-width:961px) {
+ #vcRoot .resonance-sliders:has(.palette-label) {grid-template-columns:1.4fr 1fr 1fr 1.1fr}
+}
+@media (orientation:landscape) and (min-width:740px) and (max-width:960px) {
+ #app #vcRoot [data-console="RESSONÂNCIA"] .resonance-buttons {grid-template-columns:repeat(5,minmax(0,1fr))}
+ #app #vcRoot [data-console="RESSONÂNCIA"] .resonance-card {min-height:66px}
 }

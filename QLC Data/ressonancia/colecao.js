@@ -103,7 +103,7 @@ var stageBalance = [
     [.78,.76,8], [.73,.77,7], [.80,.63,9], [.74,.41,8], [.82,.65,9],
     [.86,.73,10], [.82,.68,9], [.82,.68,10], [.70,.28,7], [.88,.88,11]
 ];
-var expression = 1, stageExpression = 1;
+var expression = 1, stageExpression = 1, motionExpression = 1;
 function scoreLight(row,state,index,cycle,musical,amount) {
     var preset = resonanceStates[state], energy = stageContrast[state];
     var balance = stageBalance[state-10];

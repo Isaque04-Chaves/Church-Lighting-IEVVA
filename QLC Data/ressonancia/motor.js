@@ -300,49 +300,81 @@ function liveUpdate(now, dt, black) {
     if (target >= 0 && target <= 100)
         expression += Math.max(-dt*1.6, Math.min(dt*1.6,target/100-expression));
     var command = Engine.getFunctionAttribute(1100,3);
+    // Só o início arma o acento. Renovações atrasadas nunca o reativam.
     if (command !== gesture.last) {
         gesture.last = command;
-        if (!gesture.kind && command%8 >= 1 && command%8 <= 4) {
-            gesture.kind = command%8;
-            gesture.start = now;
+        if (command>=17 && command<=20) {
+            gesture.kind=command-16;
+            gesture.start=now;
+            gesture.held=true;
+            gesture.until=now+1100;
+            gesture.release=0;
+        } else if (gesture.held && !gesture.release && (command===32 || command===40)) {
+            gesture.until=now+1100;
+        } else if (command===0 && gesture.held && !gesture.release) {
+            gesture.until=now;
+        } else if (!gesture.kind && command<16 && command%8>=1 && command%8<=4) {
+            gesture.kind=command%8;
+            gesture.start=now;
+            gesture.held=false;
         }
     }
-    var k = gesture.kind, t = now-gesture.start;
-    var end = [0,620,2200,2600,4200][k];
-    if (black || resonanceMode < 10 || t >= end) gesture.kind = 0;
-    gesture.phase = gesture.kind ? lightClamp(t/end) : 0;
-    gesture.strength = gesture.kind ? resonanceSmooth(t/[1,100,180,420,180][k]) *
-        resonanceSmooth((end-t)/[1,420,600,680,850][k]) : 0;
-    stageExpression = k===3 ? expression*(1-.95*gesture.strength) :
-        expression+(1-expression)*(k===2 || k===4 ? gesture.strength : 0);
+    var k=gesture.kind, t=now-gesture.start;
+    var end=[0,620,2200,2600,4200][k];
+    var attack=[1,100,180,420,180][k];
+    if (black || resonanceMode<10) gesture.kind=0;
+    if (gesture.kind && gesture.held) {
+        if (!gesture.release && now>=gesture.until) gesture.release=now;
+        var age=(gesture.release || now)-gesture.start;
+        var tail=gesture.release ? (now-gesture.release)/[1,850,1450,1650,1800][k] : 0;
+        gesture.phase=Math.min(age/end,[0,1,.62,1,.78][k]);
+        gesture.fade=1-resonanceSmooth(tail);
+        gesture.strength=resonanceSmooth(age/attack)*gesture.fade;
+        if (tail>=1) gesture.kind=0;
+    } else if (gesture.kind) {
+        // Pulsos das versões anteriores do painel.
+        if (t>=end) gesture.kind=0;
+        gesture.phase=lightClamp(t/end);
+        gesture.strength=resonanceSmooth(t/attack)*resonanceSmooth((end-t)/[1,420,600,680,850][k]);
+    }
+    if (!gesture.kind) {
+        gesture.held=false;
+        gesture.phase=gesture.strength=0;
+    }
+    stageExpression = k===3 ? expression*(1-.95*gesture.strength) : expression;
+    // Ampliar os MOVEs sem alterar a mistura cromática da composição.
+    motionExpression = k===2 || k===4 ? expression+(1-expression)*gesture.strength : stageExpression;
 }
 // Relógio local do acento. O TAP e a fase da composição continuam livres.
 function accentLight(row,index,level,k,gain) {
     var x=index<16 ? index/15 : (index%4)/3;
     var radius=Math.abs(2*x-1), p=gesture.phase;
-    var peak, tone, target;
+    var peak, white, target;
     if (k===2) {
-        // Frente fria do centro às pontas, com rastro ciano.
+        // Crista branca estreita do centro às pontas.
         var front=1.6*p;
         var delta=radius-front;
         peak=Math.exp(-12*delta*delta);
         var trail=resonanceSmooth((front-radius+.18)/.42);
-        tone=[30+195*peak,165+90*peak,255,155*peak];
+        white=peak*peak;
         target=28+108*trail+180*peak;
     } else {
-        // Onda quente acelerada. Os setores se unem no clímax.
+        // Onda acelerada. Os setores se unem no clímax.
         var rise=resonanceSmooth(p/.78);
         var pulse=resonanceBreath(.5+1.25*p+3*p*p-x*.42);
         peak=rise+(1-rise)*pulse;
-        tone=[255,28+150*rise+77*peak,12+215*rise*rise,220*rise*rise];
+        white=.32*peak*peak+.68*rise*rise;
         target=45+210*peak;
     }
+    var amount=lightClamp(white*gain);
     if(index<16) {
-        for(var j=1;j<=4;j++) row[j]=resonanceMix(row[j],tone[j-1],gain);
+        // Somar somente W, mantendo o RGB e o branco já presente.
+        row[4]=resonanceMix(row[4],255,amount*.8);
     } else {
-        var panel=[0,tone[0],tone[1],tone[2],0];
-        if(peak>.8) resonanceMorphStrobeWhite(panel,panel,[0,255,255,255,145],(peak-.8)*5);
-        resonanceMorphStrobeWhite(row,row,panel,gain);
+        // Painéis exigem RGB pleno antes de W. Clarear sem trocar o matiz.
+        var blend=Math.min(1,amount/.75);
+        for(var j=1;j<=3;j++) row[j]=resonanceMix(row[j],255,blend);
+        if(amount>.75) row[4]=resonanceMix(row[4],190,(amount-.75)*4);
     }
     return resonanceMix(level,Math.min(255,target),gain);
 }
@@ -526,8 +558,8 @@ function composeStage(base, now) {
     if (resonanceMode >= 0) {
         frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime, tap, resonanceWaveTime);
         // Atenuar antes das proteções da roda, sem reabrir fachos em deslocamento.
-        if (resonanceMode>=10 && stageExpression<1)
-            for (var m=24;m<28;m++) frame[m][5] = resonanceMix(154,frame[m][5],stageExpression);
+        if (resonanceMode>=10 && motionExpression<1)
+            for (var m=24;m<28;m++) frame[m][5] = resonanceMix(154,frame[m][5],motionExpression);
         paletteApply(palette, frame, now, resonanceTime, resonanceMode);
         if (resonanceMode>=10) liveFrame(frame);
         for (var move = 24; move < 28; move++) {

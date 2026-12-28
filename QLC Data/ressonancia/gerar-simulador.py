@@ -42,4 +42,8 @@ performance = BASE / 'simulacao/performance.html'
 page = performance.read_text(encoding='utf-8')
 begin = page.index('var resonancePalettes = ')
 finish = page.index(';\nconst $=id=>', begin)
-performance.write_text(page[:begin] + body + page[finish:], encoding='utf-8')
+page = page[:begin] + body + page[finish:]
+web = (BASE.parent / 'controle-web/operadores.js').read_text(encoding='utf-8')
+first, last = '// Início dos controles compartilhados', '// Fim dos controles compartilhados'
+controls = web[web.index(first):web.index(last)]
+performance.write_text(page[:page.index(first)] + controls + page[page.index(last):], encoding='utf-8')

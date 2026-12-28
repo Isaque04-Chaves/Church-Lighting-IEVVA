@@ -41,6 +41,9 @@ def performance(text):
     fields = {1101+i: (f'Expressão {5*i}%', 2, str(5*i)) for i in range(21)}
     for i, name in enumerate(['Impacto', 'Expansão', 'Suspensão', 'Crescendo'], 1):
         fields[1121+i] = (name, 3, f'{i} + (Engine.getFunctionAttribute(1100,3)<8 ? 8 : 0)')
+        fields[1130+i] = ('Segurar ' + name, 3, str(16+i))
+    fields[1135] = ('Soltar acento', 3, '0')
+    fields[1136] = ('Manter acento', 3, 'Engine.getFunctionAttribute(1100,3)==32 ? 40 : 32')
     for i, name in enumerate(['Suave','Direta','Imersiva','Suspensa','Expansiva']):
         fields[1126+i] = ('Transição ' + name, 5, str(i))
     template = re.search(r'  <Function ID="982" .*?</Function>', text, re.S)[0]

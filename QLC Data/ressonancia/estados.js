@@ -268,13 +268,14 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
         pan = formation[0];
         tilt = formation[1];
     }
-    var amplitude = preset.colors ? stageExpression : exact * (0.68 + 0.32 * phrase);
+    var amplitude = preset.colors ? motionExpression : exact * (0.68 + 0.32 * phrase);
     // Desenhos relativos ao mesmo foco. Não alterar roda, prisma ou trajetória protegida.
     var panOffset=pan*preset.pan*amplitude, tiltOffset=tilt*preset.tilt*amplitude;
     var accentGain=0, accentLevel=0;
     if (preset.colors && typeof gesture!=='undefined' && (gesture.kind===2 || gesture.kind===4)) {
         var p=gesture.phase;
         accentGain=resonanceSmooth(p/.28)*resonanceSmooth((1-p)/.28);
+        if (gesture.held) accentGain*=gesture.fade;
         var opening=gesture.kind===2;
         var width=opening ? resonanceSmooth(p/.65) : resonanceSmooth(p/.8);
         var arc=opening ? 1 : Math.sin(Math.PI*2*(p*.48+p*p*.46));

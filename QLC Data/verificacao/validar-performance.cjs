@@ -46,15 +46,15 @@ for(let state=10;state<20;state++){
     } else {
       const frame=sample();c.liveFrame(frame);assert.notDeepEqual(frame,original);
       if(k===2 || k===4){
-        if(k===2) assert(frame[7][0]>frame[0][0]+100 && frame[7][3]===255);
-        else assert(frame[0][1]===255 && frame[0][3]<50);
+        if(k===2) assert(frame[7][0]>frame[0][0]+100 && frame[6][4]>=190);
+        assert.deepEqual(frame[0].slice(1,4),original[0].slice(1,4));
         for(let ms=340;ms<=(k===2?2200:4200);ms+=40){
           c.liveUpdate(ms,.04,false);
           const rows=sample();c.liveFrame(rows);
           assert(rows.flat().every(n=>Number.isInteger(n)&&n>=0&&n<=255));
           assert(c.resonanceApplyMaster(rows,0).every((r,j)=>!r[j<24?0:5]));
           if(ms===1340 && k===2) assert(rows[0][0]>rows[7][0]+80);
-          if(ms===3300 && k===4) assert(rows.slice(0,16).every(r=>r[0]===255 && r[4]>=215));
+          if(ms===3300 && k===4) assert(rows.slice(0,16).every(r=>r[0]===255 && r[4]>=200));
         }
       }
     }
@@ -99,3 +99,58 @@ for(let state=10;state<20;state++)for(let id=0;id<=8;id++){
   assert.deepEqual(still(0),still(93));
 }
 console.log('PASS expressão zero nas 90 combinações de composição e paleta');
+
+for(const k of [2,4]) for(const percent of [0,50,100]){
+  run(1101+percent/5);c.liveUpdate(0,1,false);
+  run(1121+k);c.liveUpdate(0,.04,false);
+  for(const ms of [300,1300,k===2?1600:3300]){
+    c.liveUpdate(ms,.04,false);
+    assert.equal(c.stageExpression,percent/100);
+    for(let state=10;state<20;state++)for(let id=0;id<=8;id++){
+      c.resonanceMode=state;
+      const rows=sample(), palette=c.paletteClock();palette.id=id;
+      c.paletteApply(palette,rows,1000,8,state);
+      const before=rows.map(r=>r.slice());
+      c.liveFrame(rows);
+      for(let i=0;i<16;i++)assert.deepEqual(rows[i].slice(1,4),before[i].slice(1,4));
+      for(let i=20;i<24;i++){
+        const r=rows[i];
+        if(r[4])assert(r.slice(1,4).every(v=>v===255));
+        for(let j=1;j<=3;j++)assert(r[j]>=before[i][j]);
+      }
+    }
+  }
+  c.liveUpdate(5000,.04,false);
+}
+console.log('PASS RGB original e oito paletas com branco nos dois acentos');
+
+// As renovações preservam o instante inicial. A soltura congela a frente e dissolve o ganho.
+run(1121);c.liveUpdate(0,1,false);
+for(let state=10;state<20;state++)for(let k=1;k<=4;k++){
+  c.resonanceMode=state;
+  run(1130+k);c.liveUpdate(0,.04,false);
+  for(let ms=300;ms<=30000;ms+=300){
+    run(1136);c.liveUpdate(ms,.04,false);
+    assert.equal(c.gesture.kind,k);
+    if(ms>500)assert.equal(c.gesture.strength,1);
+  }
+  const phase=c.gesture.phase;
+  const end=[0,850,1450,1650,1800][k];
+  run(1135);c.liveUpdate(30040,.04,false);
+  c.liveUpdate(30040+end/2,.04,false);
+  assert.equal(c.gesture.phase,phase);
+  assert.equal(c.gesture.strength,.5);
+  c.liveUpdate(30040+end,.04,false);
+  assert.equal(c.gesture.kind,0);
+  run(1130+k);c.liveUpdate(33000,.04,false);
+  c.liveUpdate(34100,.04,false);
+  c.liveUpdate(36000,.04,false);
+  assert.equal(c.gesture.kind,0);
+  run(1136);c.liveUpdate(36200,.04,false);
+  assert.equal(c.gesture.kind,0);
+  run(1130+k);c.liveUpdate(37000,.04,false);
+  c.liveUpdate(37400,.04,true);
+  run(1136);c.liveUpdate(37500,.04,false);
+  assert.equal(c.gesture.kind,0);
+}
+console.log('PASS 30 s de pressão, soltura, perda de conexão e blackout nos quatro acentos');

@@ -60,13 +60,60 @@ let operatorCompatible = false;
 const operatorRhythmsOpen = new Map();
 const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNADO', 'DUPLO FLASH', 'VARREDURA', 'CAUDA', 'LUZ CONTINUA'];
 
+// Início dos controles compartilhados com o simulador
+let heldAccent=null;
+function releaseAccent() {
+  if (!heldAccent) return;
+  const {button,timer,send}=heldAccent;
+  heldAccent=null;
+  clearInterval(timer);
+  button.classList.remove('live-active');
+  button.setAttribute('aria-pressed','false');
+  send(1135);
+}
+function bindAccent(button,index,send) {
+  function press(token) {
+    if (heldAccent || !send(1131+index)) return;
+    button.classList.add('live-active');
+    button.setAttribute('aria-pressed','true');
+    const timer=setInterval(()=>{
+      if (!button.isConnected || !button.getClientRects().length || !send(1136)) releaseAccent();
+    },300);
+    heldAccent={button,token,timer,send};
+  }
+  function end(token) {
+    if (heldAccent?.button===button && heldAccent.token===token) releaseAccent();
+  }
+  button.setAttribute('aria-pressed','false');
+  button.oncontextmenu=e=>e.preventDefault();
+  button.onpointerdown=e=>{
+    if (e.button!==0 || heldAccent) return;
+    e.preventDefault();
+    button.setPointerCapture(e.pointerId);
+    press(e.pointerId);
+  };
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>end(e.pointerId);
+  button.onkeydown=e=>{
+    if (e.key===' ' || e.key==='Enter') {
+      e.preventDefault();
+      if (!e.repeat) press(e.key);
+    }
+  };
+  button.onkeyup=e=>end(e.key);
+  button.onblur=()=>{if (typeof heldAccent?.token==='string') releaseAccent()};
+}
+window.addEventListener('blur',releaseAccent);
+window.addEventListener('pagehide',releaseAccent);
+document.addEventListener('visibilitychange',()=>{if(document.hidden) releaseAccent()});
+// Fim dos controles compartilhados
+
 function operatorConnected() {
   return state.socket?.readyState === WebSocket.OPEN;
 }
 
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
-  if (!connected) { resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
+  if (!connected) { releaseAccent(); resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
   nativeSetStatus(connected);
   wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
   wsStatus.setAttribute('aria-label', wsStatus.textContent);
@@ -87,6 +134,7 @@ function operatorUpdateSafety() {
 
 setSelectedPage = function (index) {
   const previousPage = state.selectedPage;
+  if (previousPage!==index) releaseAccent();
   nativeSelectPage(index);
   placeSmoke(index);
   operatorUpdateSafety();
@@ -701,7 +749,7 @@ function resonancePanel(page, children) {
   };
   // Marque o início do toque. A duração da pressão no tablet não altera o BPM.
   tap.addEventListener('pointerdown', event => {
-    if (event.isPrimary && event.button === 0) hit();
+    if (event.button === 0) hit();
   });
   tap.addEventListener('click', event => {
     event.preventDefault();
@@ -791,20 +839,12 @@ function performancePanel(page) {
   styleLabel.append('Transição',transition);
   bar.append(styleLabel);
   const accents = ['Impacto','Expansão','Suspensão','Crescendo'];
-  const group = operatorContainer(bar,'live-accents','Acentos momentâneos');
+  const group = operatorContainer(bar,'live-accents','Acentos · mantenha pressionado');
   accents.forEach((name,i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = name;
-    button.onclick = () => {
-      if (!liveCommand(1122+i)) return;
-      button.classList.add('live-active');
-      bar.querySelectorAll('button').forEach(b=>b.disabled=true);
-      setTimeout(()=>{
-        button.classList.remove('live-active');
-        bar.querySelectorAll('button').forEach(b=>b.disabled=false);
-      },[620,2200,2600,4200][i]);
-    };
+    bindAccent(button,i,liveCommand);
     group.append(button);
   });
   const drawer=document.createElement('details');
@@ -844,6 +884,7 @@ function resonanceBind(element, fn, code) {
 // O diagnóstico só observa pedidos da mesma origem, nunca aceita comandos.
 let cueMonitor;
 function requestResonance(fn,code) {
+  releaseAccent();
   if (!liveCommand(fn)) return;
   try {
     if (window.BroadcastChannel) {
