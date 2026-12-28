@@ -1,7 +1,68 @@
+// Curva de Hermite monotônica. Não ultrapassa os pontos de referência.
+function pitchAt(points,t){
+ const slopes=points.slice(1).map(([x,y],i)=>(y-points[i][1])/(x-points[i][0]));
+ function tangent(i){
+  if(i===0)return slopes[0];
+  if(i===slopes.length)return slopes[i-1];
+  const a=slopes[i-1],b=slopes[i];
+  return a*b<=0?0:2*a*b/(a+b);
+ }
+ for(let i=0;i<slopes.length;i++){
+  const [x,y]=points[i],[next,to]=points[i+1];
+  if(t>next)continue;
+  const h=next-x,u=Math.max(0,(t-x)/h);
+  return y+(to-y)*u*u*(3-2*u)+h*u*(1-u)*((1-u)*tangent(i)-u*tangent(i+1));
+ }
+ return points[points.length-1][1];
+}
+// Semiabertura estimada. Na seção circular, (acos(k)-k*sqrt(1-k²))/π = 0,15.
+const beamSlope=.085, segmentCut=.58513742;
+function moveAxes(index,src,depth){
+ const roof=resonancePosition(resonanceRoof,index);
+ const front=resonancePosition(resonanceAltar,index);
+ const church=resonancePosition(1,index);
+ const yaw=pan=>(43520-pan)*2*Math.PI/65536;
+ // Ângulos inferidos pela altura e pela distância horizontal até cada alvo.
+ const elevation=(pose,y,z)=>Math.atan2((y-src.y)*Math.cos(yaw(pose.pan)),z-src.z);
+ const floor=z=>elevation(front,.02,z);
+ const points=[
+  [roof.tilt,elevation(roof,4.6,25)+Math.atan(segmentCut*beamSlope)],
+  [church.tilt,elevation(church,.02,14)],
+  [front.tilt-2816,floor(depth+1.32)],
+  [front.tilt,floor(depth)],
+  [front.tilt+2816,floor(depth-1.32)],
+  [32512,-Math.PI/2]
+ ];
+ // Os pares de palco têm Pan e Tilt próximos mas destinos distintos.
+ // Correções locais, contínuas e sem sobreposição na trajetória entre as memórias.
+ const targets=[{pose:resonancePosition(0,index),z:3.52},{pose:resonancePosition(3,index),z:2.65}];
+ const separation=Math.hypot(targets[0].pose.pan-targets[1].pose.pan,
+  targets[0].pose.tilt-targets[1].pose.tilt);
+ for(const target of targets){
+  const dz=target.z-src.z;
+  target.yaw=Math.atan2(-src.x,dz);
+  target.pitch=Math.atan2(.615-src.y,Math.hypot(src.x,dz));
+ }
+ return {roof,front,direction(pan,tilt,theta,prism){
+  let a=yaw(pan),b=pitchAt(points,tilt);
+  if(mode<0 && (baseIndex===1 || baseIndex===2 || baseIndex===4))for(const target of targets){
+   const {pose}=target;
+   const d=Math.hypot(pan-pose.pan,tilt-pose.tilt);
+   const weight=1-resonanceSmooth(d/Math.max(1,Math.min(separation,1200)));
+   a+=weight*(target.yaw-yaw(pose.pan));
+   b+=weight*(target.pitch-pitchAt(points,pose.tilt));
+  }
+  const sa=Math.sin(a),ca=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b);
+  // Deslocamentos ortogonais ao eixo óptico, inclusive perto da vertical.
+  const radius=prism?Math.tan(.045):0;
+  const dx=radius*Math.cos(theta),dy=radius*Math.sin(theta);
+  return [sa*cb+ca*dx-sa*sb*dy,sb+cb*dy,ca*cb-sa*dx-ca*sb*dy];
+ }};
+}
 // Metros. Origem no centro da parede do palco. +Z aponta para os assentos.
 function buildHall(T){
  const stageDepth=4, clearance=5, firstSeat=stageDepth+clearance;
- const sideDepth=stageDepth-.9;
+ const sideDepth=stageDepth-.9,cobZ=7.45,smokeZ=cobZ+1;
  const canvas=document.querySelector('canvas'),V=T.Vector3;
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(47,1,.045,100);
@@ -85,7 +146,7 @@ function buildHall(T){
  const screenMap=new T.CanvasTexture(tex);screenMap.colorSpace=T.SRGBColorSpace;
  const screen=mesh(new T.PlaneGeometry(4.45,2),new T.MeshBasicMaterial({map:screenMap}),0,3.2,.04);
  block(0,3.2,.01,4.51,2.06,.035,dark);
- for(let z of [.63,4.75,7.45,12,17,22]){
+ for(let z of [.63,4.75,cobZ,12,17,22]){
   block(0,4.51,z,14,.064,.067,iron);
   for(let x of [-5,-2,2,5])block(x,4.54,z,.24,.08,.24,0xdadbe5);
  }
@@ -95,6 +156,13 @@ function buildHall(T){
  for(const [t,a] of [[0,1],[.15,.76],[.42,.32],[.76,.066],[1,0]])grad.addColorStop(t,'rgba(255,255,255,'+a+')');
  gc.fillStyle=grad;gc.fillRect(0,0,128,128);
  const map=new T.CanvasTexture(glowMap),plane=new T.PlaneGeometry();
+ // Núcleo cheio e borda difusa na superfície, sem alargar o cone no ar.
+ const disc=glowMap.cloneNode();
+ const dc=disc.getContext('2d'),falloff=dc.createRadialGradient(64,64,0,64,64,64);
+ for(const [t,a] of [[0,1],[.43,.94],[.65,.66],[.82,.18],[1,0]])
+  falloff.addColorStop(t,'rgba(255,255,255,'+a+')');
+ dc.fillStyle=falloff;dc.fillRect(0,0,128,128);
+ const discMap=new T.CanvasTexture(disc);
  const blend={transparent:true,depthWrite:false,blending:T.AdditiveBlending};
  function spot(x,y,z,w,h,angle=0){
   const m=mesh(plane,new T.MeshBasicMaterial({...blend,map}),x,y,z);
@@ -105,15 +173,16 @@ function buildHall(T){
   const mat=new T.MeshBasicMaterial({...blend,side:T.FrontSide});
   // Atenuar nas bordas e ao longo do cone para sugerir dispersão.
   mat.onBeforeCompile=shader=>{
-   const vars='varying float density;\n';
+   const vars='varying vec3 worldBeam; varying float density;\n';
    shader.vertexShader=vars+shader.vertexShader.replace('#include <project_vertex>',`
     #include <project_vertex>
+    worldBeam=(modelMatrix*vec4(position,1.)).xyz;
     vec3 n = normalize(normalMatrix * normal);
     float edge = max(0., dot(n,normalize(-mvPosition.xyz)));
     density = (0.18+0.82*sqrt(edge))*(0.35+0.65*uv.y);
    `);
    shader.fragmentShader=vars+shader.fragmentShader.replace('#include <opaque_fragment>',
-    'diffuseColor.a *= density;\n#include <opaque_fragment>');
+    'if(worldBeam.y>4.6 || worldBeam.z>25. || abs(worldBeam.x)>7.)discard; diffuseColor.a *= density;\n#include <opaque_fragment>');
   };
   return mesh(haze,mat,0,0,0);
  }
@@ -123,33 +192,95 @@ function buildHall(T){
   m.scale.set(radius,axis.length(),radius);
   m.quaternion.setFromUnitVectors(up,axis.normalize());
  }
+ // Duas máquinas suspensas junto às laterais. Os bocais apontam para o centro.
+ const mist=[];
+ for(const side of [-1,1]){
+  block(side*6.48,4.44,smokeZ,.06,.3,.05,iron);
+  block(side*6.48,4.21,smokeZ,.54,.29,.35,dark);
+  block(side*6.18,4.18,smokeZ,.09,.10,.10,iron);
+  for(let n=0;n<9;n++){
+   const cloud=new T.Sprite(new T.SpriteMaterial({...blend,map,color:0xcad7ee}));
+   scene.add(cloud);
+   mist.push({side,n,cloud});
+  }
+ }
+ // Projeta a seção do cone nas duas faces da quina. Um único passe por face.
+ const rays=Array.from({length:20},()=>new T.Vector4());
+ const sources=rays.map(()=>new V()),colors=rays.map(()=>new T.Color());
+ const uniforms={rays:{value:rays},sources:{value:sources},colors:{value:colors},count:{value:0}};
+ const stains=new T.ShaderMaterial({...blend,uniforms,
+  vertexShader:`varying vec3 world;
+   void main(){
+    world=(modelMatrix*vec4(position,1.)).xyz;
+    gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+   }`,
+  fragmentShader:`varying vec3 world;
+   uniform vec4 rays[20];
+   uniform vec3 sources[20], colors[20];
+   uniform int count;
+   void main(){
+    vec3 sum=vec3(0.);
+    for(int i=0;i<20;i++){
+     if(i>=count)break;
+     vec3 v=world-sources[i];
+     float t=dot(v,rays[i].xyz);
+     if(t<=0.)continue;
+     vec3 radial=v-t*rays[i].xyz;
+     float r=t*rays[i].w;
+     float u=dot(radial,radial)/(r*r);
+     // No teto a incidência é rasante. A luz se espalha por uma área maior.
+     float incidence=world.y>4.59 ? abs(rays[i].y) : abs(rays[i].z);
+     float falloff=(.16+.84*incidence)/(1.+.002*t*t);
+     sum+=colors[i]*falloff*(1.-smoothstep(.04,1.,u));
+    }
+    gl_FragColor=vec4(sum,1.);
+    #include <colorspace_fragment>
+   }`});
+ const ceilingSpot=mesh(plane,stains,0,4.594,12.5);
+ ceilingSpot.scale.set(14,25,1);ceilingSpot.rotation.x=Math.PI/2;
+ const rearSpot=mesh(plane,stains,0,2.3,24.994);
+ rearSpot.scale.set(14,4.6,1);rearSpot.rotation.y=Math.PI;
  const lights=[];
  for(let i=0;i<28;i++){
   const par=i<16,cob=i>=16&&i<20,panel=i>=20&&i<24,move=i>=24;
   const x=par?(i-7.5)*.46:move?[-4.17,-3.18,3.18,4.17][i-24]:(i%4-1.5)*(panel?2.12:1.43);
-  const y=move?3.75:cob?4.1:4.35,z=move?.87:cob?7.45:panel?4.75:.63;
+  const y=move?3.75:cob?4.1:4.35,z=move?.87:cob?cobZ:panel?4.75:.63;
   const src=new V(x,y,z);
-  block(x,(y+4.52)/2,z,.055,4.52-y,.055,iron);
-  block(x,y+.075,z,panel?.51:move?.34:.24,panel?.18:move?.36:.2,.23,dark);
-  const lens=mesh(cube,new T.MeshBasicMaterial(),x,y,z+.117);
-  lens.scale.set(panel?.44:.168,panel?.11:.085,.03);
+  const mount=move?y+.32:y;
+  block(x,(mount+4.52)/2,z,.055,4.52-mount,.055,iron);
+  let head,yoke;
+  if(move){
+   const shell=new T.MeshPhongMaterial({color:iron,shininess:35});
+   block(x,y+.32,z,.45,.14,.29,dark);
+   yoke=new T.Group();
+   yoke.position.copy(src);
+   scene.add(yoke);
+   for(const side of [-1,1]){
+    const arm=new T.Mesh(cube,shell);
+    arm.position.set(side*.174,.10,0);
+    arm.scale.set(.052,.35,.108);
+    yoke.add(arm);
+   }
+   head=mesh(round,shell,x,y,z);
+   head.scale.set(.128,.345,.128);
+  }else block(x,y+.075,z,panel?.51:.24,panel?.18:.2,.23,dark);
+  const lens=mesh(move?round:cube,new T.MeshBasicMaterial(),x,y,z+.117);
+  if(move)lens.scale.set(.098,.012,.098);
+  else lens.scale.set(panel?.44:.168,panel?.11:.085,.03);
   const halo=new T.Sprite(new T.SpriteMaterial({...blend,map}));
   halo.position.copy(src);halo.position.z+=.16;scene.add(halo);
   halo.scale.setScalar(move?1.35:.82);
   const wash=par?spot(x,2.38,.024,1.68,4.52):
    panel?spot(x,2.85,.026,4.65,5.5):null;
   const beams=Array.from({length:move?5:1},()=>({cone:shaft(),pool:spot(0,0,0,1,1,-Math.PI/2)}));
-  lights.push({src,lens,halo,wash,beams});
+  if(move)for(const {pool} of beams)pool.material.map=discMap;
+  const axes=move?moveAxes(i-24,src,stageDepth+clearance/2):null;
+  lights.push({src,lens,halo,wash,beams,axes,head,yoke});
  }
  for(const {geo,color,matrices} of groups.values()){
   const batch=new T.InstancedMesh(geo,new T.MeshLambertMaterial({color}),matrices.length);
   matrices.forEach((a,i)=>batch.setMatrixAt(i,a));scene.add(batch);
  }
- // Contornos das cadeiras e luminárias continuam legíveis na vista de maquete.
- const mist=[-1,1].map(s=>{
-  const cloud=new T.Sprite(new T.SpriteMaterial({...blend,map,color:0xb4d4ff}));
-  cloud.position.set(s*4,1.55,3);scene.add(cloud);return cloud;
- });
  const color=new T.Color();
  function tint(m,f){m.material.color.copy(color).multiplyScalar(f)}
  function outsideView(){return $('view').selectedIndex>=4}
@@ -157,40 +288,61 @@ function buildHall(T){
   const lit=$('roomLight').checked,jet=+$('jet').value/100,fan=+$('fan').value/100;
   hemi.intensity=lit?2.2:black?.06:outsideView()?1.38:.55;sun.intensity=lit?1.35:black?.02:.22;
   screen.material.color.setScalar(black?.08:.73);
-  mist.forEach(m=>{m.scale.set(4+fan*5,3+fan*2,1);m.material.opacity=black?0:jet*.37});
-  lights.forEach(({src,lens,halo,wash,beams},i)=>{
-   const r=rows[i],move=i>=24,cob=i>=16&&i<20,par=i<16;
+  uniforms.count.value=0;
+  const density=jet*(.65+.35*fan);
+  mist.forEach(({cloud,n,side})=>{
+   cloud.visible=!black && jet>0;
+   if(!cloud.visible)return;
+   const f=(elapsed*(1+fan)/5600+n/9)%1;
+   cloud.position.set(side*(6.1-f*(2.7+fan*3.4)),4.12-f*1.65,smokeZ+Math.sin(f*5)*.46);
+   cloud.scale.set(.45+f*4,.23+f*2.8,1);
+   cloud.material.opacity=jet*.28*(1-f)*Math.min(1,f*14);
+  });
+  lights.forEach(({src,lens,halo,wash,beams,axes,head,yoke},i)=>{
+   const test=axes && $('compare').checked;
+   const r=test?rows[i].slice():rows[i];
+   if(test){
+    const u=Number($('travel').value)/100;
+    const {front,roof}=axes;
+    const pair=resonancePack(front.pan+(roof.pan-front.pan)*u,front.tilt+(roof.tilt-front.tilt)*u);
+    r.splice(0,4,...pair);
+    r[5]=black?0:Math.round(255*Number($('level').value)/100);
+    r[7]=r[9]=r[11]=0;
+   }
+   const move=i>=24,cob=i>=16&&i<20,par=i<16;
    const level=(move?r[5]:r[0])/255;
    const rgb=move?({20:[255,38,29],55:[40,100,255],110:[255,159,45]})[r[7]]||[220,235,255]:
     cob?[255,172+65*r[3]/200,103+152*r[3]/200]:[r[1]+r[4],r[2]+r[4],r[3]+r[4]];
    color.setRGB(...rgb.map(v=>Math.min(v/255,1)),T.SRGBColorSpace);
-   tint(lens,level*3);tint(halo,level*.82);
+   tint(lens,level*3);tint(halo,level*.82*density);
    if(wash)tint(wash,level*(par?.75:.38));
    const prism=move&&r[9]>=8;
-   // Cada MOVE usa sua própria memória de Tilt para o centro da faixa livre.
-   const preset=move && resonanceStates[mode];
-   const anchor=preset && ((i===24 || i===27) ? preset.outerAnchor ?? preset.anchor : preset.anchor);
-   const altar=anchor===resonanceAltar && resonancePosition(resonanceAltar,i-24);
-   const delta=altar ? (r[2]*256+r[3]-altar.tilt)/28160 : 0;
-   const front=altar && (preset.alternate===undefined || Math.abs(delta)<=.105);
+   // Sempre os bytes do quadro final, inclusive nas transições.
+   const pan=r[0]*256+r[1],tilt=r[2]*256+r[3];
+   if(move){
+    const axis=new V(...axes.direction(pan,tilt,0,false));
+    lens.position.copy(src).addScaledVector(axis,.18);
+    yoke.rotation.y=Math.atan2(axis.x,axis.z);
+    head.quaternion.setFromUnitVectors(up,axis);
+    lens.quaternion.copy(head.quaternion);
+    halo.position.copy(src).addScaledVector(axis,.21);
+    if($('inspect').open){
+     const value=pan+' / '+tilt;
+     const field=$('axis'+i);
+     if(field.textContent!==value)field.textContent=value;
+    }
+   }
    beams.forEach(({cone,pool},j)=>{
-    cone.visible=pool.visible=!!level&&(j===0||prism);
-    if(!cone.visible)return;
+    pool.visible=!!level&&(j===0||prism);
+    cone.visible=pool.visible && density>0;
+    if(!pool.visible)return;
+    const slope=prism?.041:beamSlope;
+    let reach=0;
     const end=new V(src.x,.613,par?1:cob?2.85:2.25);
     pool.rotation.set(-Math.PI/2,0,0);
     if(move){
-     // Pan central em 170 e Tilt vertical em 127. Curso relativo de 108° × 110°.
      const theta=j*2*Math.PI/5+(r[9]>=128?spin*.00085:0);
-     const pan=(43520-r[0]*256-r[1])/10240*Math.PI*.3+(prism?.084*Math.cos(theta):0);
-     const tilt=(r[2]*256+r[3]-4352)/28160;
-     const angle=(20-110*tilt)*Math.PI/180+(prism?.084*Math.sin(theta):0);
-     const dir=new V(Math.sin(pan)*Math.cos(angle),Math.sin(angle),Math.cos(pan)*Math.cos(angle));
-     if(front){
-      // Reserva espaço para a abertura do feixe e as cinco pontas do prisma.
-      const depth=stageDepth+clearance/2-1.46*Math.tanh(delta/.082)
-       +(prism?.58*Math.sin(theta):0);
-      dir.set(Math.tan(pan)*(depth-src.z),.02-src.y,depth-src.z).normalize();
-     }
+     const dir=new V(...axes.direction(pan,tilt,theta,prism)).normalize();
      // Encontro com a primeira superfície da sala.
      let distance=Infinity;
      function hit(t,rx,ry){
@@ -203,17 +355,34 @@ function buildHall(T){
      const sx=Math.abs(src.x+dir.x*stage),sz=src.z+dir.z*stage;
      if(sx<6.7 && sz<(sx<2.75?stageDepth:sideDepth))hit(stage,-Math.PI/2,0);
      end.copy(src).addScaledVector(dir,distance);
+     reach=distance;
+     if(dir.y+slope>0 || end.z>24.98){
+      const k=uniforms.count.value++;
+      sources[k].copy(src);
+      rays[k].set(dir.x,dir.y,dir.z,slope);
+      colors[k].copy(color).multiplyScalar(level*(prism?.48:1.2));
+      if(end.y>4.58 || end.z>24.98)pool.visible=false;
+     }
+     // O corpo do feixe continua até a borda mais distante, recortado pelo salão.
+     if(dir.y>0 && end.y>4.58)reach=Math.min(30,(25-src.z)/Math.max(.01,dir.z));
     }
-    const radius=move?(prism?.105:r[11]?.48:.19):par?.54:cob?1.42:1.75;
+    const radius=move?reach*slope:par?.54:cob?1.42:1.75;
     const tip=end.clone();
-    tip.addScaledVector(end.clone().sub(src).normalize(),radius*.74);
-    aim(cone,src,tip,radius);
-    pool.position.copy(end);pool.scale.set(radius*3,radius*4,1);
+    if(move)tip.sub(src).setLength(reach).add(src);
+    else tip.addScaledVector(end.clone().sub(src).normalize(),radius*.74);
+    if(cone.visible)aim(cone,src,tip,radius);
+    pool.position.copy(end);
+    if(move){
+     const size=radius*(prism?1.42:1.32);
+     pool.scale.set(2*size,2*size,1);
+    }else pool.scale.set(radius*3,radius*4,1);
     tint(pool,level*(move?1.5:par?.94:.48));
-    const a=level*(move?(prism?.17:.37):par?.083:.035)*(1+jet*1.4);
+    cone.material.opacity=density;
+    const a=level*(move?(prism?.19:.46):par?.11:.055);
     tint(cone,a);
    });
   });
+  ceilingSpot.visible=rearSpot.visible=uniforms.count.value>0;
   renderer.render(scene,camera);
  }
  // Vistas internas giram no ponto do observador. Vistas externas orbitam o centro.
@@ -268,3 +437,14 @@ function buildHall(T){
  return update;
 }
 const draw=buildHall(THREE);
+function compareFocus(on){
+ $('compare').checked=on;
+ $('travel').disabled=!on;
+ $('focusFlag').hidden=!on;
+}
+$('compare').onchange=()=>{compareFocus($('compare').checked);render(0)};
+$('travel').oninput=()=>render(0);
+$('inspect').ontoggle=()=>{
+ if(!$('inspect').open)compareFocus(false);
+ render(0);
+};

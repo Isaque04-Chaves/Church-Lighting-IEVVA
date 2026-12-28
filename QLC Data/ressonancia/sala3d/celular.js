@@ -22,6 +22,7 @@ function phoneLayout(){
   button.setAttribute('aria-controls',pane.id);
   button.onclick=()=>{
    releaseAccent();
+   if(index!==2 && $('compare').checked){compareFocus(false);render(0)}
    tabs.forEach(tab=>{
     tab.pane.hidden=tab.button!==button;
     tab.button.setAttribute('aria-pressed',String(tab.button===button));
@@ -59,7 +60,7 @@ function phoneLayout(){
   place(tabs[0].pane,document.querySelector('.actions'),$('grid'));
   place(tabs[1].pane,$('tap').closest('.settings'),$('accents'),$('progress'),$('hint'),levelsRow,
    $('pal').closest('.settings'),$('style').closest('.settings'),$('fog'));
-  place(tabs[2].pane,$('views'),document.querySelector('.tools'),$('caption'),$('warning'),document.querySelector('.stage details'));
+  place(tabs[2].pane,$('views'),$('inspect'),document.querySelector('.tools'),$('caption'),$('warning'),document.querySelector('.stage details:last-of-type'));
  }
  compact.addEventListener('change',layout);
  wide.addEventListener('change',layout);

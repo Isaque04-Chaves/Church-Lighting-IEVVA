@@ -11,11 +11,25 @@ canvas:active{cursor:grabbing}
 .stage:fullscreen canvas{flex:1;min-height:0}
 .stage details{padding:6px 14px;font-size:13px;line-height:1.5;color:#afc5df}
 @media(max-width:880px){#play{display:block} .viewer{position:static}}
+#inspect{background:#101d2e;font-size:13px;padding:9px 12px}
+#inspect label,#inspect .ends{display:flex;align-items:center;gap:8px;margin:9px 0}
+#compare{width:18px;height:18px}
+#travel{width:100%;accent-color:#87eddb}
+#inspect .ends{justify-content:space-between}
+#axisValues{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
+#axisValues output{display:block;color:#86e9fa}
+#focusFlag{position:absolute;top:48px;left:12px;background:#f9d497;color:#171b23;padding:4px 9px;border-radius:6px;font-size:12px;pointer-events:none}
 </style>
-<div id="views">
+<b id="focusFlag" hidden>Teste de focos</b><div id="views">
 <select id="view" aria-label="Vista do salão"><option>Plateia</option><option>Fileira lateral</option><option>Fundo do salão</option><option>Do palco</option><option>Maquete</option><option>Planta</option></select>
 <button id="less" aria-label="Afastar">−</button><button id="more" aria-label="Aproximar">+</button>
 <button id="home3">Recentrar</button><label><input type="checkbox" id="roomLight">Luz geral</label>
 <button id="full3">Tela cheia</button></div>
+<details id="inspect"><summary>MOVEs · Pan e Tilt</summary>
+<label><input id="compare" type="checkbox">Testar os quatro MOVEs em branco</label>
+<div class="ends"><span>Frente do Altar</span><span>Teto</span></div>
+<input type="range" id="travel" aria-label="Da frente do altar ao teto" min="0" max="100" value="0" disabled>
+<div class="ends">Pan / Tilt · DMX de 16 bits</div>
+<div id="axisValues"><div>MOVE 01<output id="axis24"></output></div><div>MOVE 02<output id="axis25"></output></div><div>MOVE 03<output id="axis26"></output></div><div>MOVE 04<output id="axis27"></output></div></div></details>
 <details><summary>Arraste para olhar · Medidas e limites da simulação</summary>
-Largura de 14 m, palco de 4 m de profundidade e 5 m livres até as cadeiras. Estimativas em metros para profundidade (25), teto (4,60), altura do palco (0,60) e projeção (4,45 × 2). Alturas dos PARs e painéis (4,35), MOVEs (3,75) e COBs (4,10). A posição das cadeiras, os fachos e o brilho são ilustrativos. A maquete remove o teto e as paredes da frente da câmera. Use a roda do mouse para ampliar.</details>
+Largura de 14 m, palco de 4 m de profundidade e 5 m livres até as cadeiras. Estimativas em metros para profundidade (25), teto (4,60), altura do palco (0,60) e projeção (4,45 × 2). Alturas dos PARs e painéis (4,35), MOVEs (3,75) e COBs (4,10). A fumaça controla a visibilidade dos fachos no ar. Sem fumaça, observe as projeções nas superfícies. A posição das cadeiras, os fachos e o brilho são ilustrativos. A maquete remove o teto e as paredes da frente da câmera. Use a roda do mouse para ampliar.</details>

@@ -29,4 +29,5 @@ html = html.replace('<script>',f'<script>/*{license_text}*/\n{lib}</script><scri
 html = html.replace(",ctx=document.querySelector('canvas').getContext('2d')","")
 html = html[:html.index('const rgb=(c,a)')] + (base/'sala.js').read_text(encoding='utf8') + html[html.index('const scenes=[['):]
 html = html.replace('Performance · Palco virtual','Salão 3D · Performance').replace('Performance · Simulador','Salão 3D').replace('choose(mode);\n</script>', 'choose(mode);start(true);\n</script>')
+html = html.replace('function choose(i,force=false){', 'function choose(i,force=false){\n compareFocus(false);')
 Path(sys.argv[1]).write_text(html,encoding='utf8')
