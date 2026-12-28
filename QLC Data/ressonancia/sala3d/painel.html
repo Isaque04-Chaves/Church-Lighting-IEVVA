@@ -1,0 +1,21 @@
+#play{grid-template-columns:minmax(0,1.9fr) minmax(345px,1fr)}
+main{max-width:1740px;padding:18px 2vw}
+.stage{position:relative}
+canvas{touch-action:none;cursor:grab;aspect-ratio:1200/670}
+canvas:active{cursor:grabbing}
+#views{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#121f30;align-items:center}
+#views button,#views select{height:38px;min-height:38px;width:auto;flex:auto;font-size:13px;padding:0 9px}
+#views label{display:flex;align-items:center;gap:4px;font-size:13px}
+#views input{width:17px;height:17px}
+.stage:fullscreen{display:flex;flex-direction:column}
+.stage:fullscreen canvas{flex:1;min-height:0}
+.stage details{padding:6px 14px;font-size:13px;line-height:1.5;color:#afc5df}
+@media(max-width:880px){#play{display:block} .viewer{position:static}}
+</style>
+<div id="views">
+<select id="view" aria-label="Vista do salão"><option>Plateia</option><option>Fileira lateral</option><option>Fundo do salão</option><option>Do palco</option><option>Maquete</option><option>Planta</option></select>
+<button id="less" aria-label="Afastar">−</button><button id="more" aria-label="Aproximar">+</button>
+<button id="home3">Recentrar</button><label><input type="checkbox" id="roomLight">Luz geral</label>
+<button id="full3">Tela cheia</button></div>
+<details><summary>Arraste para olhar · Medidas e limites da simulação</summary>
+Largura de 14 m, palco de 4 m de profundidade e 5 m livres até as cadeiras. Estimativas em metros para profundidade (25), teto (4,60), altura do palco (0,60) e projeção (4,45 × 2). Alturas dos PARs e painéis (4,35), MOVEs (3,75) e COBs (4,10). A posição das cadeiras, os fachos e o brilho são ilustrativos. A maquete remove o teto e as paredes da frente da câmera. Use a roda do mouse para ampliar.</details>

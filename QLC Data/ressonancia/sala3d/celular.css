@@ -1,0 +1,68 @@
+#dock,#sceneBar{display:none}
+main.phone{
+ height:100vh;height:100dvh;max-width:none;
+ padding:max(5px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));
+ display:grid;gap:6px;grid-template-rows:40px minmax(0,1fr);overflow:hidden
+}
+.phone header{margin:0}
+.phone header small,.phone footer,.phone #play>section:last-of-type,.phone #play>section>.panel{display:none}
+.phone header button{min-height:38px;height:38px;padding:0 11px;font-size:13px}
+.phone #play{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;grid-template-rows:minmax(0,1fr) clamp(294px,44dvh,425px);min-height:0}
+.phone #play>section:first-child{display:contents}
+.phone .viewer{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:14px}
+.phone .stage,.phone canvas{height:100%;width:100%;aspect-ratio:auto}
+.phone .viewer>.line{position:absolute;inset:0 0 auto;padding:9px 12px 26px;pointer-events:none;background:linear-gradient(#020711dc,transparent);z-index:2}
+.phone #name{margin:0;font-size:18px}
+.phone #status{font-size:12px;text-shadow:0 1px 3px black}
+.phone #sceneBar{display:flex;position:absolute;bottom:8px;left:8px;right:8px;justify-content:space-between;flex-direction:row-reverse;pointer-events:none}
+.phone #sceneBar button{pointer-events:auto;background:#081224df;border:1px solid #8196af87;color:white;height:40px;font-size:13px}
+.phone #sceneBar #enlarge{font-size:24px;width:44px;padding:0}
+.phone #dock{display:grid;grid-template-rows:42px minmax(0,1fr);min-width:0;gap:6px}
+#dock nav{display:grid;grid-template-columns:1.14fr 1.08fr .78fr;gap:3px;background:#101c2e;padding:3px;border-radius:12px}
+#dock nav button{min-height:36px;height:36px;border:0;padding:0 2px;background:none;color:#b1c4db;font-size:clamp(11px,3.25vw,14px)}
+#dock nav button[aria-pressed=true]{background:#86e9fa;color:#061522;border-radius:9px}
+.drawer{overflow:auto;overscroll-behavior:contain;min-width:0;scrollbar-width:thin;container-type:size}
+.drawer[hidden]{display:none}
+#dock .actions{margin:0 0 6px}
+#dock .actions>*{min-height:40px;height:40px;font-size:12px;padding:0 6px}
+#dock #grid{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#dock #grid button{padding:0 9px;font-size:14px;min-height:0;height:clamp(34px,calc((100cqh - 70px)/5),72px)}
+#dock #grid small{display:none}
+@container (min-height:335px){#dock #grid small{display:block;font-size:11px}}
+#dock .settings{margin:8px 0;gap:9px}
+#dock .settings:first-child{margin-top:0}
+#dock #accents{grid-template-columns:1fr 1fr;margin-top:6px;gap:6px}
+#dock #accents button{min-height:44px}
+#dock #tap{min-height:42px}
+#dock .tools{margin:8px 0;border-radius:10px}
+#dock #views{border-radius:10px;padding:6px}
+#dock #views>*{min-height:42px}
+#dock #full3{display:none}
+#dock #caption{display:block;min-height:0;margin:12px 2px}
+#dock details{line-height:1.5;color:#b4c8dd;font-size:13px;margin-top:10px}
+#dock summary{padding:8px 0}
+@media(orientation:landscape){
+ main.phone{grid-template-columns:minmax(0,1fr) clamp(250px,36vw,355px);grid-template-rows:40px minmax(0,1fr)}
+ .phone #play{display:contents}
+ .phone header{grid-column:2;grid-row:1}
+ .phone header .logo{display:none}
+ .phone header nav{width:100%}
+ .phone header nav button{flex:1}
+ .phone .viewer{grid-area:1/1/3/2}
+ .phone #dock{grid-area:2/2/3/3}
+ #dock nav button{font-size:12px}
+ #dock #grid button{font-size:13px}
+}
+.phone.expanded header,.phone.expanded #dock{display:none}
+.phone.expanded #play{display:contents}
+.phone.expanded .viewer{grid-area:1/1/-1/-1}
+@media(orientation:landscape) and (max-height:355px){
+ .phone #dock{gap:3px;grid-template-rows:37px minmax(0,1fr)}
+ #dock nav button{min-height:31px;height:31px}
+ #dock .actions>*{min-height:33px;height:33px}
+ #dock #grid{gap:3px}
+ #dock #grid button{height:calc((100cqh - 53px)/5)}
+}
+.phone.expanded #sceneBar{justify-content:center;gap:6px}
+#sceneBar .zoomKey{display:none}
+.phone.expanded #sceneBar .zoomKey{display:block;width:42px;padding:0;font-size:20px}
