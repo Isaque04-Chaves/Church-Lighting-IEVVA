@@ -268,7 +268,7 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
         pan = formation[0];
         tilt = formation[1];
     }
-    var amplitude = preset.colors ? 1 : exact * (0.68 + 0.32 * phrase);
+    var amplitude = preset.colors ? stageExpression : exact * (0.68 + 0.32 * phrase);
     var aim = resonanceAim(anchor, pan * preset.pan * amplitude, tilt * preset.tilt * amplitude);
     var dimmer = kind===ignition ? Math.round(255*(.17+.83*resonanceAccent(time/preset.wave,index*.59/3,.14,.48))) : 255;
     if (preset.colors && kind !== ignition) {

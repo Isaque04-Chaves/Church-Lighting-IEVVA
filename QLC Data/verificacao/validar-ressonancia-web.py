@@ -94,6 +94,17 @@ with sync_playwright() as playwright:
         if args.capturas and width in (390, 1280):
             args.capturas.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=args.capturas / f'ressonancia-{width}.png', full_page=True)
+        switch = page.locator('.performance-switch')
+        switch.click()
+        shortcuts = page.locator('.live-scenes button:visible')
+        assert shortcuts.all_text_contents() == ['Recepção','Louvor','Pregação','Oração','Avisos','Encerramento','Luz branca','Apagar Culto']
+        page.locator('.cue-preview summary').click()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+        assert page.locator('.live-scenes button,.live-tools select,.live-tools button').evaluate_all(
+            'items=>items.every(el=>el.scrollWidth<=el.clientWidth+2)'), width
+        page.locator('.cue-preview summary').click()
+        switch.click()
+        assert shortcuts.count()==0
         if width in (390, 1280):
             pages.append(page)
         else:

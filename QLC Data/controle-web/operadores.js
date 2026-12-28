@@ -136,8 +136,8 @@ function bindSceneCommand(button, widget) {
 }
 
 function decorateScene(frame) {
-  const button = frame.matches('.vc-button') ? frame : frame.querySelector('.vc-button');
-  const path = scenePaths[button?.dataset.id];
+  const button = frame.matches('.vc-button,[data-cult-scene]') ? frame : frame.querySelector('.vc-button');
+  const path = scenePaths[button?.dataset.cultScene ?? button?.dataset.id];
   if (!path || button.querySelector('.scene-symbol')) return;
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns,'svg');
@@ -508,6 +508,10 @@ function operatorRenderFeedback(){
   w.el.classList.toggle('operator-selected',selected);
   const value=String(selected);if(w.el.getAttribute('aria-pressed')!==value)w.el.setAttribute('aria-pressed',value);
  }
+ for (const button of vcRoot.querySelectorAll('.performance-mode [data-cult-scene]')) {
+   const pressed=state.widgets[button.dataset.cultScene]?.el.getAttribute('aria-pressed') || 'false';
+   if (button.getAttribute('aria-pressed')!==pressed) button.setAttribute('aria-pressed',pressed);
+ }
 }
 setInterval(operatorRenderFeedback,250);
 
@@ -704,6 +708,7 @@ function resonancePanel(page, children) {
   const intensity = operatorEl(master);
   intensity.querySelector('input[type=range]').setAttribute('aria-label', master.caption);
   sliders.appendChild(intensity);
+  performancePanel(page);
 
   for (const id of [2719, 2610, 2611, 2614, 2693, 2701, 2705, ...resonancePresets.map(preset => preset.id + 10)]) {
     const entry = children.find(widget => widget.id === id);
@@ -711,24 +716,166 @@ function resonancePanel(page, children) {
   }
 }
 
+function liveCommand(id) {
+  if (!operatorConnected() || vcRoot.inert) return false;
+  sendMessage('QLC+API|setFunctionStatus|' + id + '|1');
+  return true;
+}
+function worshipShortcuts(page) {
+  const row = operatorContainer(page,'live-scenes','Cenas de Culto');
+  page.querySelector('.resonance-buttons').before(row);
+  const titles = ['Recepção','Louvor','Pregação','Oração','Avisos','Encerramento','Luz branca','Apagar Culto'];
+  for (const scene of operatorSelectionGroups.find(group=>group.name==='culto').buttons) {
+    const widget = state.widgets[scene.widget]?.data;
+    if (widget?.functionId !== scene.function) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.cultScene = scene.widget;
+    button.textContent = titles[scene.value-1];
+    decorateScene(button);
+    bindSceneCommand(button,widget);
+    row.append(button);
+  }
+}
+
+function performancePanel(page) {
+  worshipShortcuts(page);
+  const compact = document.createElement('button');
+  compact.type='button';
+  compact.className='performance-switch';
+  compact.textContent='Performance';
+  compact.setAttribute('aria-pressed','false');
+  compact.onclick=()=>{
+    const on=page.classList.toggle('performance-mode');
+    compact.setAttribute('aria-pressed',String(on));
+    compact.textContent=on?'Grade normal':'Performance';
+  };
+  page.querySelector('.resonance-toolbar').append(compact);
+  const bar = operatorContainer(page,'live-tools','Expressão e acentos');
+  bar.innerHTML = '<label>Expressão <output>100%</output><input type="range" min="0" max="100" step="5" value="100" aria-label="Expressão"></label>';
+  const slider = bar.querySelector('input');
+  slider.oninput = () => {
+    bar.querySelector('output').textContent = slider.value+'%';
+    liveCommand(1101+Number(slider.value)/5);
+  };
+  const transition = document.createElement('select');
+  transition.setAttribute('aria-label','Transição da próxima troca');
+  ['Suave','Direta','Imersiva','Suspensa','Expansiva'].forEach(name=>transition.add(new Option(name)));
+  transition.onchange = () => liveCommand(1126+transition.selectedIndex);
+  const styleLabel = document.createElement('label');
+  styleLabel.append('Transição',transition);
+  bar.append(styleLabel);
+  const accents = ['Impacto','Expansão','Suspensão','Crescendo'];
+  const group = operatorContainer(bar,'live-accents','Acentos momentâneos');
+  accents.forEach((name,i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = name;
+    button.onclick = () => {
+      if (!liveCommand(1122+i)) return;
+      button.classList.add('live-active');
+      bar.querySelectorAll('button').forEach(b=>b.disabled=true);
+      setTimeout(()=>{
+        button.classList.remove('live-active');
+        bar.querySelectorAll('button').forEach(b=>b.disabled=false);
+      },[620,2200,2600,4200][i]);
+    };
+    group.append(button);
+  });
+  prepareCue(page,slider,transition);
+}
+
+// A preparação é exclusivamente local. Nenhum evento de edição escreve no QLC+.
+function prepareCue(page,slider,transition) {
+  const box = document.createElement('details');
+  box.className='cue-preview';
+  box.innerHTML='<summary>Preparar próxima composição</summary><div class="live-tools"></div>';
+  page.append(box);
+  const form = box.querySelector('div');
+  function field(title,names){
+    const label=document.createElement('label');
+    label.textContent=title;
+    const select=document.createElement('select');
+    names.forEach(name=>select.add(new Option(name)));
+    label.append(select);
+    form.append(label);
+    return select;
+  }
+  const presets=resonancePresets.slice(10);
+  const next=field('Próxima',['Escolher…',...presets.map(p=>p.name)]);
+  const colors=field('Paleta',['Manter',...Array.from(page.querySelectorAll('.palette-option'),b=>b.dataset.name)]);
+  const expression=field('Expressão',['Manter',...Array.from({length:21},(_,i)=>i*5+'%')]);
+  const fade=field('Transição',['Manter',...Array.from(transition.options,o=>o.text)]);
+  const master=field('Intensidade',['Manter',...Array.from({length:21},(_,i)=>i*5+'%')]);
+  const go=document.createElement('button'), cancel=document.createElement('button');
+  go.textContent='GO';
+  cancel.textContent='Cancelar';
+  go.type=cancel.type='button';
+  form.append(go,cancel);
+  function reset(){
+    form.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+    go.disabled=true;
+    box.open=false;
+  }
+  reset();
+  next.onchange=()=>go.disabled=!next.selectedIndex;
+  cancel.onclick=reset;
+  box.addEventListener('discard',reset);
+  go.onclick=()=>{
+    const preset=presets[next.selectedIndex-1];
+    if (!preset || !operatorConnected() || vcRoot.inert) return;
+    if (document.querySelector('.operator-safety .operator-danger.state-active')) {
+      box.querySelector('summary').textContent='Blackout ativo · GO bloqueado';
+      return;
+    }
+    go.disabled=true;
+    if (fade.selectedIndex) {
+      transition.selectedIndex=fade.selectedIndex-1;
+      transition.onchange();
+    }
+    if (expression.selectedIndex) {
+      slider.value=(expression.selectedIndex-1)*5;
+      slider.oninput();
+    }
+    if (colors.selectedIndex) liveCommand(982+colors.selectedIndex);
+    if (master.selectedIndex) sendWidgetValue(2609,Math.round((master.selectedIndex-1)*255/20));
+    requestResonance(preset.fn,next.selectedIndex+10);
+    reset();
+  };
+  box.ontoggle=()=>{if (!box.open) box.querySelector('summary').textContent='Preparar próxima composição';};
+}
+
 function resonanceBind(element, fn, code) {
   element.addEventListener('click', event => {
     event.preventDefault();
     event.stopImmediatePropagation();
     if (!operatorConnected() || vcRoot.inert) return;
-    sendMessage(`QLC+API|setFunctionStatus|${fn}|1`);
-    const pending = {code};
-    resonanceStatus.pending = pending;
-    resonanceRefresh();
-    setTimeout(() => {
-      if (resonanceStatus.pending !== pending) return;
-      resonanceStatus.pending = null;
-      resonanceRefresh();
-    }, 1000);
+    requestResonance(fn,code);
   }, true);
 }
 
+// O diagnóstico só observa pedidos da mesma origem, nunca aceita comandos.
+let cueMonitor;
+function requestResonance(fn,code) {
+  if (!liveCommand(fn)) return;
+  try {
+    if (window.BroadcastChannel) {
+      cueMonitor ??= new BroadcastChannel('ievva-cues');
+      cueMonitor.postMessage({code,at:Date.now()});
+    }
+  } catch { /* O monitor opcional nunca interrompe a operação. */ }
+  const pending = {code};
+  resonanceStatus.pending = pending;
+  resonanceRefresh();
+  setTimeout(() => {
+    if (resonanceStatus.pending !== pending) return;
+    resonanceStatus.pending = null;
+    resonanceRefresh();
+  }, 1000);
+}
+
 function resonanceReset() {
+  document.querySelector('.cue-preview')?.dispatchEvent(new Event('discard'));
   resetBeatGuide();
   Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null});
 }

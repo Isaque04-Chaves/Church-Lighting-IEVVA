@@ -104,3 +104,9 @@ python ressonancia/botoes.py todas
 Para restabelecer a grade de dez, use `python ressonancia/botoes.py novas`. Confira o diff de `botoes-originais.xml`, da página 2600 e dos metadados. Siga a [geração e auditoria](../verificacao/README.md) antes de distribuir a revisão. Recarregue o painel web com o QXW correspondente.
 
 **Registro histórico** — o [relatório artístico em PDF](resultados.pdf) cobre uma etapa da primeira coleção. Para estudar as vinte composições da revisão vigente, abra a prévia local. O [histórico da direção artística](https://github.com/Isaque04-Chaves/Church-Lighting-IEVVA/blob/752291a/QLC%20Data/ressonancia/README.md) conserva a evolução por etapas e as comparações daquela revisão.
+
+## Performance na segunda coleção
+
+[Operação e tempos dos controles](../controle-web/README.md#performance-e-preparação-de-cenas). O EFX 1100 sem aparelhos guarda Expressão (atributo 2), pulso de acento (3) e estilo de transição (5). Os scripts 1101–1121, 1122–1125 e 1126–1130 são gerados com a função 960. O tempo de expressão de 0 a 100% é de aproximadamente 625 ms. A evolução espacial segue o relógio de luz com período de 96 s em Normal. Ignition, Echo e Rain usam Teto nos extremos e Frente do Altar no centro. Confira essas memórias antes do uso ao vivo.
+
+Teste local sem saída com `node verificacao/validar-performance.cjs` a partir de QLC Data.

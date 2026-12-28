@@ -20,6 +20,15 @@ time {margin-right:14px}
 </style>
 <header><h1>IEVVA · Diagnóstico</h1><span id="status" role="status">Conectando…</span></header>
 <p>Motor de iluminação · QLC+ 5.2.2</p>
+<section aria-label="Saúde do sistema">
+<article>Geral<strong id="health">Aguardando</strong></article>
+<article>WebSocket<strong id="link">Conectando</strong></article>
+<article>Motor 960<strong id="engine">Aguardando</strong></article>
+<article>Ressonância no motor<strong id="scene">—</strong></article>
+<article>Último pedido local<strong id="ack">—</strong></article>
+<article>Reconexões<strong id="retries">0</strong></article>
+</section>
+<p>Pedidos de ressonância são acompanhados enquanto as duas páginas estão abertas no mesmo navegador e endereço. A confirmação indica o estado publicado pelo motor.</p>
 <section>
 <article>Ciclos por segundo<strong>—</strong></article>
 <article>Maior intervalo<strong>—</strong></article>
@@ -34,7 +43,40 @@ time {margin-right:14px}
 <script>
 'use strict';
 const statusEl = document.querySelector('#status');
-const metrics = document.querySelectorAll('strong');
+const metrics = document.querySelectorAll('strong:not([id])');
+const field = id=>document.getElementById(id);
+const names=['Inativo','Supernova','Voltage','Pulse','Prisma','Vortex','Tidal','Aurora','Eden','Nebula','Glory',
+    'Rupture','Ignition','Echo','Kaleido','Pendulum','Gravity','Rain','Horizon','Ember','Sanctum','Parando'];
+let pending=null, reconnects=0, opened=false, monitor, current=null, healthy=false, lost=false;
+function health(){
+    const el=field('health');
+    const offline=field('link').textContent!=='Conectado';
+    const bad=offline || current===null;
+    el.textContent=offline?'Sem conexão':bad?'Sem dados':!healthy || lost || pending?'Degradado':'Normal';
+    el.style.color=bad?'#ff9292':!healthy || lost || pending?'#ffca7a':'#64e2c2';
+}
+function commandStatus(label){
+    field('ack').textContent=label;
+    addEvent(label,new Date());
+    historyRows.push({time:new Date().toISOString(),command:label});
+    if(historyRows.length>3600) historyRows.shift();
+    health();
+}
+try {
+    monitor=new BroadcastChannel('ievva-cues');
+    monitor.onmessage=({data})=>{
+        if(!Number.isInteger(data?.code)||data.code<1||data.code>20) return;
+        if(pending) commandStatus('Substituído · '+names[pending.code]);
+        const request=pending={code:data.code};
+        commandStatus('Pendente · '+names[data.code]);
+        setTimeout(()=>{
+            if(pending!==request)return;
+            pending=null;
+            lost=true;
+            commandStatus('Sem confirmação · '+names[request.code]);
+        },3500);
+    };
+} catch { field('ack').textContent='Monitor local indisponível'; }
 const events = document.querySelector('#events');
 const historyRows = [];
 let previous = '', sequence = 0, updated = 0;
@@ -48,6 +90,9 @@ function record(label, sample) {
     previous = label;
     statusEl.textContent = label;
     statusEl.dataset.ok = label === 'Motor ativo';
+    addEvent(label,date);
+}
+function addEvent(label,date){
     const item = document.createElement('li');
     const stamp = document.createElement('time');
     stamp.textContent = date.toLocaleTimeString('pt-BR');
@@ -56,10 +101,14 @@ function record(label, sample) {
     if (events.children.length > 80) events.lastChild.remove();
 }
 function unavailable(message) {
+    current=null;
+    field('engine').textContent='Sem dados';
+    field('scene').textContent='—';
+    health();
     metrics.forEach(field => field.textContent='—');
     record(message);
 }
-function receive(values,rtt) {
+function receive(values,rtt,code) {
     const [hz,gapMs,workMs,late,rejected,flag] = values;
     const now = performance.now();
     if (!flag || flag === sequence) {
@@ -71,12 +120,22 @@ function receive(values,rtt) {
     updated = now;
     if (first) return; // Confirma avanço antes de exibir uma amostra.
     const blackout = flag > 127;
-    const label = blackout ? 'Blackout ativo' : late ? 'Atraso no motor' :
+    current=code>21 ? code-21 : code;
+    field('engine').textContent=blackout?'Blackout':hz<20 || late || workMs>=40?'Atrasado':'Ativo';
+    field('scene').textContent=(code>21?'Entrando · ':'')+names[current];
+    healthy=hz>=20 && !late && !rejected && workMs<40 && rtt<=300;
+    if(pending && current===pending.code){
+        pending=null;
+        lost=false;
+        commandStatus('Confirmado · '+names[current]);
+    }
+    health();
+    const label = blackout ? 'Blackout ativo' : late || hz<20 || workMs>=40 ? 'Atraso no motor' :
         rejected ? 'Leitura instável do espelho interno' : rtt > 300 ? 'Resposta web lenta' : 'Motor ativo';
     [hz,gapMs,workMs,late,rejected,rtt].forEach((v,i)=>{
         metrics[i].textContent = v + (i<5 && v===255 ? '+' : '') + ([1,2,5].includes(i)?' ms':'');
     });
-    record(label,{hz,gapMs,workMs,late,rejected,blackout,rttMs:rtt,sequence:flag&127});
+    record(label,{code,hz,gapMs,workMs,late,rejected,blackout,rttMs:rtt,sequence:flag&127});
 }
 function connect() {
     const socket = new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/qlcplusWS');
@@ -92,10 +151,14 @@ function connect() {
         }
         if (socket.readyState !== WebSocket.OPEN) return;
         sent = performance.now();
-        socket.send('QLC+API|getChannelsValues|3|207|6');
+        socket.send('QLC+API|getChannelsValues|3|180|33');
     }
     socket.onopen = ()=>{
         clearTimeout(timeout);
+        field('link').textContent='Conectado';
+        if(opened) field('retries').textContent=String(++reconnects);
+        opened=true;
+        health();
         sequence=0;
         updated=performance.now();
         record('Aguardando dados do motor');
@@ -106,16 +169,19 @@ function connect() {
         if (sent===null || typeof event.data!=='string' || !event.data.startsWith('QLC+API|getChannelsValues|')) return;
         const fields=event.data.split('|').slice(2);
         const values=[];
-        for(let i=0;i<6;i++){
-            if (+fields[i*4]!==207+i || !/^\d+$/.test(fields[i*4+1]) || +fields[i*4+1]>255) return;
+        if (+fields[0]!==180 || !/^\d+$/.test(fields[1]) || +fields[1]>255) return;
+        const code=Math.floor(+fields[1]*41/255);
+        for(let i=27;i<33;i++){
+            if (+fields[i*4]!==180+i || !/^\d+$/.test(fields[i*4+1]) || +fields[i*4+1]>255) return;
             values.push(+fields[i*4+1]);
         }
-        receive(values,Math.round(performance.now()-sent));
+        receive(values,Math.round(performance.now()-sent),code);
         sent=null;
     };
     socket.onclose=()=>{
         clearTimeout(timeout);
         clearInterval(timer);
+        field('link').textContent='Desconectado';
         unavailable('Conexão perdida · reconectando');
         setTimeout(connect,3000);
     };

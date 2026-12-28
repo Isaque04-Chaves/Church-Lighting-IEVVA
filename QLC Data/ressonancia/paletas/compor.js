@@ -112,6 +112,18 @@ function paletteApply(clock, frame, now, time, state) {
                 resonanceOptics(row,1,[200-cold,200-cold,cold,cold]);
             } else resonanceOptics(row,1,paletteTone(p,i,row,time,state));
         }
+        // Misture antes da troca de paleta, mantendo RGBW válido nos painéis.
+        if (p && state>=10 && stageExpression<1) {
+            if (i>=16 && i<20) {
+                var fixedCold = resonanceMix(p.cobFrio[0],p.cobFrio[1],.5);
+                cold = resonanceMix(fixedCold,row[3],stageExpression);
+                resonanceOptics(row,1,[200-cold,200-cold,cold,cold]);
+            } else if (i>=20) {
+                resonanceMorphStrobeWhite(row,[0].concat(p.painel[0]),row.slice(),stageExpression);
+            } else {
+                for (var j=1;j<=3;j++) row[j]=resonanceMix(p.par[0][j-1],row[j],stageExpression);
+            }
+        }
         if (!clock.from) continue;
         var source = clock.from[i];
         if (i >= 20) resonanceMorphStrobeWhite(row,source,row.slice(),t);

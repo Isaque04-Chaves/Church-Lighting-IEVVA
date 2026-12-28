@@ -36,6 +36,35 @@ def context(workspace):
     }
 
 
+def performance(text):
+    # EFX sem aparelhos, como 982. Cada atributo tem um único propósito.
+    fields = {1101+i: (f'Expressão {5*i}%', 2, str(5*i)) for i in range(21)}
+    for i, name in enumerate(['Impacto', 'Expansão', 'Suspensão', 'Crescendo'], 1):
+        fields[1121+i] = (name, 3, f'{i} + (Engine.getFunctionAttribute(1100,3)<8 ? 8 : 0)')
+    for i, name in enumerate(['Suave','Direta','Imersiva','Suspensa','Expansiva']):
+        fields[1126+i] = ('Transição ' + name, 5, str(i))
+    template = re.search(r'  <Function ID="982" .*?</Function>', text, re.S)[0]
+    bank = template.replace('ID="982"', 'ID="1100"').replace('Comandos e BPM / Ressonância','Performance IEVVA')
+    for tag, value in [('Height',100), ('Rotation',0), ('StartOffset',0)]:
+        bank = re.sub(fr'<{tag}>.*?</{tag}>', f'<{tag}>{value}</{tag}>', bank)
+    # O atributo 5 é o deslocamento Y. O valor 4 de 982 ativaria Expansiva na abertura.
+    bank = re.sub(r"<Offset>.*?</Offset>", "<Offset>0</Offset>", bank)
+    entries = {1100: bank}
+    for key, (name, attr, value) in fields.items():
+        code = quote(f'Engine.setFunctionAttribute(1100,{attr},{value});', safe='')
+        entries[key] = f'  <Function ID="{key}" Type="Script" Name="{name}" Path="Ressonancia/Performance" Version="2">\n   <Speed FadeIn="0" FadeOut="0" Duration="0"/>\n   <Direction>Forward</Direction>\n   <RunOrder>Loop</RunOrder>\n   <Command>{code}</Command>\n  </Function>'
+    for key, entry in entries.items():
+        pattern = fr'  <Function ID="{key}" .*?</Function>'
+        current = re.search(pattern, text, re.S)
+        if current:
+            if ('Path="Ressonancia/Performance"' if key != 1100 else 'Name="Performance IEVVA"') not in current[0]:
+                raise ValueError(f'ID ocupado {key}')
+            text = text[:current.start()] + entry + text[current.end():]
+        else:
+            text = text.replace(' </Engine>', entry + '\n </Engine>')
+    return text
+
+
 def update(file, check):
     text = file.read_text()
     root = E.fromstring(text.encode())
@@ -59,6 +88,7 @@ def update(file, check):
     result, count = re.subn(pattern, replace, text, flags=re.S)
     if count != 1:
         raise ValueError('Função 960 não identificada de forma única')
+    result = performance(result)
     if check and result != text:
         raise SystemExit('Fonte do motor diverge da função 960')
     if not check and result != text:

@@ -72,3 +72,7 @@ O [registro cronológico anterior](https://github.com/Isaque04-Chaves/Church-Lig
 ## Ensaio artístico • série palco-v1
 
 A referência 00 é c159d55. As referências locais 01–08 permitem comparar [as etapas do ensaio](QLC%20Data/wiki/ensaio-palco.md). O QXW 06–08 é idêntico. O monitor representa 14 × 25 m, sem levantamento de altura. Variações de dimmer dos MOVEs são exclusivas das dez partituras novas. Somente a função 960 foi alterada. As receitas alternativas são compartilhadas. A configuração original continua disponível na referência 00. Execute os testes de impacto e direção separadamente dos testes de tempo real. Não substitua medidas de campo por métricas DMX.
+
+## Performance na web
+
+A aba Ressonância mantém a operação direta e permite uma grade compacta, Expressão, quatro acentos temporários, cinco transições e preparação local com GO. Consulte o [guia](QLC%20Data/controle-web/README.md#performance-e-preparação-de-cenas). A evolução orgânica usa 96 s em Normal. Ignition, Echo e Rain passam a usar Teto nos MOVEs externos. Conferir presencialmente. As funções internas 1100–1130 não ampliam o Loopback. O diagnóstico lê U3 180 e 207–212, compara o estado do motor com pedidos de ressonância do mesmo navegador e registra eventos locais. Integração testada no QLC+ 5.2.2 em Linux com Loopback interno, sem saída física. Verificados os dez estados, Expressão, acentos, GO, transições, Blackout, intensidade, TAP e reconexão. O atributo 5 do EFX 1100 é o deslocamento Y e deve iniciar em zero para a transição Suave. A validação presencial segue pendente.

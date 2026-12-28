@@ -155,13 +155,17 @@ function stageWashProgress(elapsed, mode) {
 function stageTravelMs(continuous, mode) {
     return continuous ? engineTiming.continuousMs : engineTiming.protectedMs + engineTiming.protectedExtraMs*(1-stageContrast[mode]);
 }
-function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windows, washProgress) {
-    var wash = washProgress === undefined ? fraction : washProgress;
-    var amount = resonanceSmooth(wash);
-    var color = lightColor(wash);
+function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windows, washProgress, style) {
+    var overall = washProgress === undefined ? fraction : washProgress;
     var motion = lightTravel(fraction);
     return from.map(function(source, index) {
         var target = to[index];
+        var wash = overall;
+        if (style===4 && index<24) {
+            var radius = index<16 ? Math.abs(2*index/15-1) : Math.abs(2*(index%4)/3-1);
+            wash = lightClamp((overall-.4*radius)/.6);
+        }
+        var amount = resonanceSmooth(wash), color = lightColor(wash);
         if (index < 24 && wash >= 1) return target;
         var progress = index < 24 ? wash : fraction;
         var level = index < 24 ? amount : resonanceSmooth(fraction);
@@ -202,6 +206,8 @@ function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windo
             mixed[0] = wash < 0.25 ? lightLevel(source[0], 0, resonanceSmooth(wash / 0.25), lightFamily(index)) :
                 wash < 0.52 ? 0 : lightLevel(0, target[0], resonanceSmooth((wash - 0.52) / 0.48), lightFamily(index));
         }
+        if (style===3 && (index<16 || index>=20 && index<24))
+            mixed[0] = Math.round(mixed[0]*(1-.48*resonanceBreath(wash)));
         return mixed;
     });
 }
@@ -287,6 +293,43 @@ function worshipBlend(base, fade, now) {
     return t>=1;
 }
 
+// Acentos temporizados pelo motor, independentes de pointerup ou conexão.
+var gesture = {last:0, kind:0, start:0, strength:0};
+function liveUpdate(now, dt, black) {
+    var target = Engine.getFunctionAttribute(1100,2);
+    if (target >= 0 && target <= 100)
+        expression += Math.max(-dt*1.6, Math.min(dt*1.6,target/100-expression));
+    var command = Engine.getFunctionAttribute(1100,3);
+    if (command !== gesture.last) {
+        gesture.last = command;
+        if (!gesture.kind && command%8 >= 1 && command%8 <= 4) {
+            gesture.kind = command%8;
+            gesture.start = now;
+        }
+    }
+    var k = gesture.kind, t = now-gesture.start;
+    var end = [0,620,2200,2600,4200][k];
+    if (black || resonanceMode < 10 || t >= end) gesture.kind = 0;
+    gesture.strength = gesture.kind ? resonanceSmooth(t/[1,140,1150,420,3150][k]) *
+        resonanceSmooth((end-t)/[1,480,800,680,1050][k]) : 0;
+    stageExpression = k===3 ? expression*(1-.95*gesture.strength) :
+        expression+(1-expression)*(k===2 || k===4 ? gesture.strength : 0);
+}
+function liveFrame(frame) {
+    var k = gesture.kind, gain = gesture.strength;
+    if (stageExpression===1 && !gain) return;
+    for (var i=0;i<24;i++) {
+        var row = frame[i];
+        var floor = i<16 ? 126 : i<20 ? 108 : 12;
+        var level = resonanceMix(floor,row[0],stageExpression);
+        var edge = i<16 ? Math.abs(2*i/15-1) : i%4===0 || i%4===3 ? 1 : .33;
+        var boost = k===1 ? .38 : k===2 ? .32*edge : k===4 ? .44 : 0;
+        if (i<16 || i>=20) level = resonanceMix(level,i<16 ? 255 : 120,boost*gain);
+        if (i<16) row[4] = resonanceMix(0,row[4],stageExpression);
+        row[0] = level;
+    }
+}
+
 Engine.stopOnExit(false);
 var resonanceOutput = resonanceBlankFrame();
 var resonancePositions = {};
@@ -305,6 +348,7 @@ var resonanceFade = null, resonanceService = null, resonanceBaseline = null;
 // focos ficam no relógio da óptica para respeitar a janela de feixe fechado.
 var resonanceWaveTime = 0;
 var resonanceLast = Date.now();
+gesture.last = Engine.getFunctionAttribute(1100,3);
 // Use atributos da função sem aparelhos para que a leitura durante a mistura
 // do Loopback não recupere um pedido antigo. Ignore valores salvos no arquivo.
 var resonanceRequest = 0;
@@ -351,7 +395,11 @@ function activateState(command, now) {
             if (Engine.isFunctionRunning(functionId)) Engine.stopFunction(functionId);
         }
     }
+    gesture.kind = 0;
     var incoming = resonanceStates[command - 1];
+    var style = incoming.colors ? Engine.getFunctionAttribute(1100,5) : 0;
+    if (!(style>=0 && style<=4)) style=0;
+    var washMs = [0,260,3600,2100,1750][style];
     var outgoing = resonanceStates[previousState];
     var continuousMoves = !resonanceFade && outgoing && outgoing.anchor === incoming.anchor &&
         outgoing.outerAnchor === incoming.outerAnchor &&
@@ -362,7 +410,8 @@ function activateState(command, now) {
     resonanceArmAt = now + engineTiming.armMs;
     resonanceService = null;
     resonanceFade = {from:resonanceCopy(resonanceComposed), start:now,
-        length:previousState < 0 ? engineTiming.entryMs : stageTravelMs(continuousMoves,resonanceMode),
+        style:style, washMs:washMs,
+        length:Math.max(washMs,previousState < 0 ? engineTiming.entryMs : stageTravelMs(continuousMoves,resonanceMode)),
         live:previousState >= 0,
         continuousMoves:continuousMoves, protectMoves:!continuousMoves};
 }
@@ -436,7 +485,11 @@ function composeStage(base, now) {
     var frame = resonanceService || base;
     if (resonanceMode >= 0) {
         frame = resonanceRender(resonanceMode, resonanceTime, resonanceBlankFrame(), resonancePosition, resonanceMoveTime, tap, resonanceWaveTime);
+        // Atenuar antes das proteções da roda, sem reabrir fachos em deslocamento.
+        if (resonanceMode>=10 && stageExpression<1)
+            for (var m=24;m<28;m++) frame[m][5] = resonanceMix(154,frame[m][5],stageExpression);
         paletteApply(palette, frame, now, resonanceTime, resonanceMode);
+        if (resonanceMode>=10) liveFrame(frame);
         for (var move = 24; move < 28; move++) {
             frame[move][4] = base[move][4];
             if (!frame[move].slice(0, 4).some(function(value) { return value !== 0; })) {
@@ -456,7 +509,9 @@ function publishStage(frame, black, now) {
         }
         frame = resonanceMorph(resonanceFade.from, frame, progress, resonanceFade.continuousMoves,
             resonanceFade.protectMoves, resonanceFade.windows,
-            resonanceFade.live ? stageWashProgress(now-resonanceFade.start,resonanceMode) : progress);
+            resonanceFade.washMs ? lightClamp((now-resonanceFade.start)/resonanceFade.washMs) :
+            resonanceFade.live ? stageWashProgress(now-resonanceFade.start,resonanceMode) : progress,
+            resonanceFade.style);
         if (progress >= 1) resonanceFade = null;
     }
     resonanceComposed = frame;
@@ -497,6 +552,7 @@ while (true) {
     readTempo(now, dt);
     blendWorshipCue(base, black, now);
     resolveCommands(base, baseLight, black, now);
+    liveUpdate(now,dt,black);
     advanceClocks(dt, interval / 1000);
     publishStage(composeStage(base, now), black, now);
     recordPerformance(now, interval, mirrorUnstable, black);
