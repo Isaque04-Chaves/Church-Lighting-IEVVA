@@ -36,3 +36,10 @@ end = html.index(',photos=[',start)
 body = (definitions + 'var resonancePositions={}, Engine={getChannelValue:(u,c)=>('
         + json.dumps(levels) + ')[c]}, textures=' + json.dumps(textures))
 target.write_text(html[:start] + body + html[end:], encoding='utf-8')
+
+# A versão Performance usa o mesmo motor e texturas, sem o arquivo de fotos.
+performance = BASE / 'simulacao/performance.html'
+page = performance.read_text(encoding='utf-8')
+begin = page.index('var resonancePalettes = ')
+finish = page.index(';\nconst $=id=>', begin)
+performance.write_text(page[:begin] + body + page[finish:], encoding='utf-8')

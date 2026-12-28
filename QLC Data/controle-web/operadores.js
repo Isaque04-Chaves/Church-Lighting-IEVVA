@@ -88,6 +88,7 @@ function operatorUpdateSafety() {
 setSelectedPage = function (index) {
   const previousPage = state.selectedPage;
   nativeSelectPage(index);
+  placeSmoke(index);
   operatorUpdateSafety();
   document.querySelectorAll('.page-tab').forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'page' : 'false'));
   if (previousPage !== index) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -423,6 +424,7 @@ function operatorReflow(vcData) {
       if (el.classList.contains('vc-label')) el.hidden = true;
     });
   });
+  placeSmoke(vcData.selectedPage);
   resonanceLoad(vcData);
   const colorNames = new Set(['AMARELO', 'AMBAR', 'AZUL', 'BRANCO', 'CIANO', 'FRIO', 'LAVANDA', 'NEUTRO', 'QUENTE', 'ROSA', 'ROXO', 'TURQUESA', 'VERDE', 'VERMELHO']);
   document.querySelectorAll('.vc-button').forEach(el => {
@@ -440,7 +442,10 @@ function operatorReflow(vcData) {
     const w = state.widgets[el.dataset.id];
     if (el.closest('.operator-par,.operator-border')) el.classList.add('operator-horizontal');
     const input = el.querySelector('input[type="range"]');
-    if (input) input.setAttribute('aria-label', w?.data?.caption || 'Nível');
+    if (input) {
+      const caption = {'471':'Ventoinhas','473':'Ejeção de fumaça'}[el.dataset.id];
+      input.setAttribute('aria-label', caption || w?.data?.caption || 'Nível');
+    }
   });
   vcRoot.inert = !operatorConnected();
   safetyHost.inert = vcRoot.inert;
@@ -508,13 +513,13 @@ function operatorRenderFeedback(){
   w.el.classList.toggle('operator-selected',selected);
   const value=String(selected);if(w.el.getAttribute('aria-pressed')!==value)w.el.setAttribute('aria-pressed',value);
  }
- for (const button of vcRoot.querySelectorAll('.performance-mode [data-cult-scene]')) {
+ for (const button of vcRoot.querySelectorAll('.operator-page[data-console="RESSONÂNCIA"] [data-cult-scene]')) {
    const pressed=state.widgets[button.dataset.cultScene]?.el.getAttribute('aria-pressed') || 'false';
    if (button.getAttribute('aria-pressed')!==pressed) button.setAttribute('aria-pressed',pressed);
  }
- const current=vcRoot.querySelector('.performance-mode .cult-picker strong');
+ const current=vcRoot.querySelector('.operator-page[data-console="RESSONÂNCIA"] .cult-picker strong');
  if (current) {
-   const label=vcRoot.querySelector('.performance-mode [data-cult-scene][aria-pressed=true]')?.textContent || 'Selecionar';
+   const label=vcRoot.querySelector('.operator-page[data-console="RESSONÂNCIA"] [data-cult-scene][aria-pressed=true]')?.textContent || 'Selecionar';
    if (current.textContent!==label) current.textContent=label;
  }
 }
@@ -771,18 +776,6 @@ function worshipShortcuts(page) {
 
 function performancePanel(page) {
   worshipShortcuts(page);
-  const compact = document.createElement('button');
-  compact.type='button';
-  compact.className='performance-switch';
-  compact.textContent='Performance';
-  compact.setAttribute('aria-pressed','false');
-  compact.onclick=()=>{
-    const on=page.classList.toggle('performance-mode');
-    if (!on && !page.querySelector('.live-scenes').hidden) page.querySelector('.cult-picker').click();
-    compact.setAttribute('aria-pressed',String(on));
-    compact.textContent=on?'Grade normal':'Performance';
-  };
-  page.querySelector('.resonance-toolbar').append(compact);
   const bar = operatorContainer(page,'live-tools','Expressão e acentos');
   bar.innerHTML = '<label>Expressão <output>100%</output><input type="range" min="0" max="100" step="5" value="100" aria-label="Expressão"></label>';
   const slider = bar.querySelector('input');
@@ -814,67 +807,29 @@ function performancePanel(page) {
     };
     group.append(button);
   });
-  prepareCue(page,slider,transition);
+  const drawer=document.createElement('details');
+  drawer.className='smoke-drawer';
+  drawer.innerHTML='<summary>Fumaça · duas máquinas <span></span></summary>';
+  page.append(drawer);
 }
 
-// A preparação é exclusivamente local. Nenhum evento de edição escreve no QLC+.
-function prepareCue(page,slider,transition) {
-  const box = document.createElement('details');
-  box.className='cue-preview';
-  box.innerHTML='<summary>Preparar próxima composição</summary><div class="live-tools"></div>';
-  page.append(box);
-  const form = box.querySelector('div');
-  function field(title,names){
-    const label=document.createElement('label');
-    label.textContent=title;
-    const select=document.createElement('select');
-    names.forEach(name=>select.add(new Option(name)));
-    label.append(select);
-    form.append(label);
-    return select;
+// Um único conjunto de widgets preserva os valores e vínculos nativos.
+function placeSmoke(index) {
+  const drawer=vcRoot.querySelector('.smoke-drawer');
+  const frame=vcRoot.querySelector('.operator-smoke');
+  const colors=vcRoot.querySelector('[data-console="CORES"]');
+  if (!drawer || !frame || !colors) return;
+  const active=Number(drawer.closest('.operator-page').dataset.pageIndex)===Number(index);
+  const host=active ? drawer : colors;
+  if (frame.parentElement!==host) host.append(frame);
+  if (!active) drawer.open=false;
+  const value=frame.querySelector('[data-id="473"] .slider-value');
+  if (value && !drawer.observer) {
+    const update=()=>{drawer.querySelector('summary span').textContent='· Ejeção '+value.textContent};
+    drawer.observer=new MutationObserver(update);
+    drawer.observer.observe(value,{childList:true,characterData:true,subtree:true});
+    update();
   }
-  const presets=resonancePresets.slice(10);
-  const next=field('Próxima',['Escolher…',...presets.map(p=>p.name)]);
-  const colors=field('Paleta',['Manter',...Array.from(page.querySelectorAll('.palette-option'),b=>b.dataset.name)]);
-  const expression=field('Expressão',['Manter',...Array.from({length:21},(_,i)=>i*5+'%')]);
-  const fade=field('Transição',['Manter',...Array.from(transition.options,o=>o.text)]);
-  const master=field('Intensidade',['Manter',...Array.from({length:21},(_,i)=>i*5+'%')]);
-  const go=document.createElement('button'), cancel=document.createElement('button');
-  go.textContent='GO';
-  cancel.textContent='Cancelar';
-  go.type=cancel.type='button';
-  form.append(go,cancel);
-  function reset(){
-    form.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
-    go.disabled=true;
-    box.open=false;
-  }
-  reset();
-  next.onchange=()=>go.disabled=!next.selectedIndex;
-  cancel.onclick=reset;
-  box.addEventListener('discard',reset);
-  go.onclick=()=>{
-    const preset=presets[next.selectedIndex-1];
-    if (!preset || !operatorConnected() || vcRoot.inert) return;
-    if (document.querySelector('.operator-safety .operator-danger.state-active')) {
-      box.querySelector('summary').textContent='Blackout ativo · GO bloqueado';
-      return;
-    }
-    go.disabled=true;
-    if (fade.selectedIndex) {
-      transition.selectedIndex=fade.selectedIndex-1;
-      transition.onchange();
-    }
-    if (expression.selectedIndex) {
-      slider.value=(expression.selectedIndex-1)*5;
-      slider.oninput();
-    }
-    if (colors.selectedIndex) liveCommand(982+colors.selectedIndex);
-    if (master.selectedIndex) sendWidgetValue(2609,Math.round((master.selectedIndex-1)*255/20));
-    requestResonance(preset.fn,next.selectedIndex+10);
-    reset();
-  };
-  box.ontoggle=()=>{if (!box.open) box.querySelector('summary').textContent='Preparar próxima composição';};
 }
 
 function resonanceBind(element, fn, code) {
@@ -907,7 +862,6 @@ function requestResonance(fn,code) {
 }
 
 function resonanceReset() {
-  document.querySelector('.cue-preview')?.dispatchEvent(new Event('discard'));
   resetBeatGuide();
   Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null});
 }

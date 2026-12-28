@@ -23,9 +23,41 @@ for(let state=10;state<20;state++){
     assert(c.resonanceApplyMaster(frame,0).every((r,j)=>!r[j<24?0:5]));
   }
   for(let k=1;k<=4;k++){
-    run(1121+k);c.liveUpdate(0,.04,false);c.liveUpdate(300,.04,false);
+    run(1121+k);c.liveUpdate(0,.04,false);c.liveUpdate(k===1?80:300,.04,false);
     assert.equal(c.gesture.kind,k);
-    const frame=sample();c.liveFrame(frame);assert.notDeepEqual(frame,original);
+    if(k===1){
+      for(const ms of [100,160,200,420,620]){
+        c.liveUpdate(ms,.04,false);
+        const hit=sample();c.liveFrame(hit);
+        const half=c.resonanceApplyMaster(hit,.5);
+        for(let i=0;i<28;i++){
+          if(i>=16 && i<20 || i>=24) assert.deepEqual(hit[i],original[i]);
+          else {
+            if(ms<=200){
+              assert(hit[i].slice(0,5).every(v=>v===255));
+              assert.equal(half[i][0],128);
+            }
+            assert.equal(hit[i][5],0);
+            if(i>=20 && hit[i][4]) assert(hit[i].slice(1,4).every(v=>v===255));
+          }
+        }
+        if(ms===620) assert.deepEqual(hit,original);
+      }
+    } else {
+      const frame=sample();c.liveFrame(frame);assert.notDeepEqual(frame,original);
+      if(k===2 || k===4){
+        if(k===2) assert(frame[7][0]>frame[0][0]+100 && frame[7][3]===255);
+        else assert(frame[0][1]===255 && frame[0][3]<50);
+        for(let ms=340;ms<=(k===2?2200:4200);ms+=40){
+          c.liveUpdate(ms,.04,false);
+          const rows=sample();c.liveFrame(rows);
+          assert(rows.flat().every(n=>Number.isInteger(n)&&n>=0&&n<=255));
+          assert(c.resonanceApplyMaster(rows,0).every((r,j)=>!r[j<24?0:5]));
+          if(ms===1340 && k===2) assert(rows[0][0]>rows[7][0]+80);
+          if(ms===3300 && k===4) assert(rows.slice(0,16).every(r=>r[0]===255 && r[4]>=215));
+        }
+      }
+    }
     c.liveUpdate(5000,.04,false);assert.equal(c.gesture.kind,0);
     const returned=sample();c.liveFrame(returned);assert.deepEqual(returned,original);
     run(1121+k);c.liveUpdate(6000,.04,true);assert.equal(c.gesture.kind,0);

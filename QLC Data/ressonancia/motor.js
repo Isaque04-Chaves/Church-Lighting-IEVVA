@@ -294,7 +294,7 @@ function worshipBlend(base, fade, now) {
 }
 
 // Acentos temporizados pelo motor, independentes de pointerup ou conexão.
-var gesture = {last:0, kind:0, start:0, strength:0};
+var gesture = {phase:0, last:0, kind:0, start:0, strength:0};
 function liveUpdate(now, dt, black) {
     var target = Engine.getFunctionAttribute(1100,2);
     if (target >= 0 && target <= 100)
@@ -310,10 +310,41 @@ function liveUpdate(now, dt, black) {
     var k = gesture.kind, t = now-gesture.start;
     var end = [0,620,2200,2600,4200][k];
     if (black || resonanceMode < 10 || t >= end) gesture.kind = 0;
-    gesture.strength = gesture.kind ? resonanceSmooth(t/[1,140,1150,420,3150][k]) *
-        resonanceSmooth((end-t)/[1,480,800,680,1050][k]) : 0;
+    gesture.phase = gesture.kind ? lightClamp(t/end) : 0;
+    gesture.strength = gesture.kind ? resonanceSmooth(t/[1,100,180,420,180][k]) *
+        resonanceSmooth((end-t)/[1,420,600,680,850][k]) : 0;
     stageExpression = k===3 ? expression*(1-.95*gesture.strength) :
         expression+(1-expression)*(k===2 || k===4 ? gesture.strength : 0);
+}
+// Relógio local do acento. O TAP e a fase da composição continuam livres.
+function accentLight(row,index,level,k,gain) {
+    var x=index<16 ? index/15 : (index%4)/3;
+    var radius=Math.abs(2*x-1), p=gesture.phase;
+    var peak, tone, target;
+    if (k===2) {
+        // Frente fria do centro às pontas, com rastro ciano.
+        var front=1.6*p;
+        var delta=radius-front;
+        peak=Math.exp(-12*delta*delta);
+        var trail=resonanceSmooth((front-radius+.18)/.42);
+        tone=[30+195*peak,165+90*peak,255,155*peak];
+        target=28+108*trail+180*peak;
+    } else {
+        // Onda quente acelerada. Os setores se unem no clímax.
+        var rise=resonanceSmooth(p/.78);
+        var pulse=resonanceBreath(.5+1.25*p+3*p*p-x*.42);
+        peak=rise+(1-rise)*pulse;
+        tone=[255,28+150*rise+77*peak,12+215*rise*rise,220*rise*rise];
+        target=45+210*peak;
+    }
+    if(index<16) {
+        for(var j=1;j<=4;j++) row[j]=resonanceMix(row[j],tone[j-1],gain);
+    } else {
+        var panel=[0,tone[0],tone[1],tone[2],0];
+        if(peak>.8) resonanceMorphStrobeWhite(panel,panel,[0,255,255,255,145],(peak-.8)*5);
+        resonanceMorphStrobeWhite(row,row,panel,gain);
+    }
+    return resonanceMix(level,Math.min(255,target),gain);
 }
 function liveFrame(frame) {
     var k = gesture.kind, gain = gesture.strength;
@@ -322,10 +353,19 @@ function liveFrame(frame) {
         var row = frame[i];
         var floor = i<16 ? 126 : i<20 ? 108 : 12;
         var level = resonanceMix(floor,row[0],stageExpression);
-        var edge = i<16 ? Math.abs(2*i/15-1) : i%4===0 || i%4===3 ? 1 : .33;
-        var boost = k===1 ? .38 : k===2 ? .32*edge : k===4 ? .44 : 0;
-        if (i<16 || i>=20) level = resonanceMix(level,i<16 ? 255 : 120,boost*gain);
         if (i<16) row[4] = resonanceMix(0,row[4],stageExpression);
+        if ((k===2 || k===4) && gain>0 && (i<16 || i>=20))
+            level=accentLight(row,i,level,k,gain);
+        // Um pulso RGBW antes do master. Preserva frente, óptica e shutter.
+        if (k===1 && gain>0 && (i<16 || i>=20)) {
+            level = resonanceMix(level,255,gain);
+            if (i<16) {
+                for (var ch=1;ch<=4;ch++) row[ch]=resonanceMix(row[ch],255,gain);
+            } else {
+                // O branco dedicado dos painéis só entra após saturar o RGB.
+                resonanceMorphStrobeWhite(row,row,[255,255,255,255,255],gain);
+            }
+        }
         row[0] = level;
     }
 }

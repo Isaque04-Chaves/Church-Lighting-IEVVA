@@ -94,23 +94,27 @@ with sync_playwright() as playwright:
         if args.capturas and width in (390, 1280):
             args.capturas.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=args.capturas / f'ressonancia-{width}.png', full_page=True)
-        switch = page.locator('.performance-switch')
-        switch.click()
+        drawer = page.locator('.smoke-drawer')
+        assert not drawer.evaluate('el=>el.open')
         picker = page.locator('.cult-picker')
         assert page.locator('.live-scenes').is_hidden()
         assert page.locator('.palette-label').bounding_box()['y'] >= cards.last.bounding_box()['y'] + cards.last.bounding_box()['height']
         picker.click()
         shortcuts = page.locator('.live-scenes button:visible')
         assert shortcuts.all_text_contents() == ['Recepção','Louvor','Pregação','Oração','Avisos','Encerramento','Luz branca','Apagar Culto']
-        page.locator('.cue-preview summary').click()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
         assert page.locator('.live-scenes button,.live-tools select,.live-tools button').evaluate_all(
             'items=>items.every(el=>el.scrollWidth<=el.clientWidth+2)'), width
-        page.locator('.cue-preview summary').click()
         page.keyboard.press('Escape')
         assert shortcuts.count()==0
-        switch.click()
-        assert picker.is_hidden()
+        drawer.locator('summary').click()
+        for widget in [471,473]:
+            control = drawer.locator(f'[data-id="{widget}"] input[type=range]')
+            assert control.is_visible() and control.evaluate("e=>getComputedStyle(e).writingMode==='horizontal-tb' && e.clientWidth>e.clientHeight")
+            assert page.locator(f'[data-id="{widget}"]').count()==1
+        assert drawer.locator('[data-id="475"]').is_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
+        drawer.locator('summary').click()
         if width in (390, 1280):
             pages.append(page)
         else:

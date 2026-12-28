@@ -269,7 +269,21 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
         tilt = formation[1];
     }
     var amplitude = preset.colors ? stageExpression : exact * (0.68 + 0.32 * phrase);
-    var aim = resonanceAim(anchor, pan * preset.pan * amplitude, tilt * preset.tilt * amplitude);
+    // Desenhos relativos ao mesmo foco. Não alterar roda, prisma ou trajetória protegida.
+    var panOffset=pan*preset.pan*amplitude, tiltOffset=tilt*preset.tilt*amplitude;
+    var accentGain=0, accentLevel=0;
+    if (preset.colors && typeof gesture!=='undefined' && (gesture.kind===2 || gesture.kind===4)) {
+        var p=gesture.phase;
+        accentGain=resonanceSmooth(p/.28)*resonanceSmooth((1-p)/.28);
+        var opening=gesture.kind===2;
+        var width=opening ? resonanceSmooth(p/.65) : resonanceSmooth(p/.8);
+        var arc=opening ? 1 : Math.sin(Math.PI*2*(p*.48+p*p*.46));
+        var reach=side*(outer?1:.48)*width;
+        panOffset+=(reach*arc*.1-panOffset)*accentGain;
+        tiltOffset+=((kind===sanctum?0:-.06*width)-tiltOffset)*accentGain;
+        accentLevel=opening ? (outer?255:145) : 64+191*width;
+    }
+    var aim = resonanceAim(anchor,panOffset,tiltOffset);
     var dimmer = kind===ignition ? Math.round(255*(.17+.83*resonanceAccent(time/preset.wave,index*.59/3,.14,.48))) : 255;
     if (preset.colors && kind !== ignition) {
         // Respirações em pares sem fechar os quatro feixes.
@@ -280,6 +294,7 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
         var floor = kind===ember ? .50 : kind===sanctum ? .86 : .68;
         dimmer = Math.round(255*(floor+(1-floor)*lift));
     }
+    if (accentGain) dimmer=resonanceMix(dimmer,accentLevel,accentGain);
     var secondLook = false, pairedLook = 0;
     if (preset.alternate !== undefined) {
         var alternate = position(preset.alternate, index);

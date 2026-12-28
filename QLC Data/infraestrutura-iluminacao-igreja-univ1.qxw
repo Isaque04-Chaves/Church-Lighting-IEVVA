@@ -24819,7 +24819,21 @@
    <Command>%20%20%20%20%20%20%20%20tilt%20%3D%20formation%5B1%5D%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20amplitude%20%3D%20preset.colors%20%3F%20stageExpression%20%3A%20exact%20%2A%20%280.68%20%2B%200.32%20%2A%20phrase%29%3B</Command>
-   <Command>%20%20%20%20var%20aim%20%3D%20resonanceAim%28anchor%2C%20pan%20%2A%20preset.pan%20%2A%20amplitude%2C%20tilt%20%2A%20preset.tilt%20%2A%20amplitude%29%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Desenhos%20relativos%20ao%20mesmo%20foco.%20N%C3%A3o%20alterar%20roda%2C%20prisma%20ou%20trajet%C3%B3ria%20protegida.</Command>
+   <Command>%20%20%20%20var%20panOffset%3Dpan%2Apreset.pan%2Aamplitude%2C%20tiltOffset%3Dtilt%2Apreset.tilt%2Aamplitude%3B</Command>
+   <Command>%20%20%20%20var%20accentGain%3D0%2C%20accentLevel%3D0%3B</Command>
+   <Command>%20%20%20%20if%20%28preset.colors%20%26%26%20typeof%20gesture%21%3D%3D%27undefined%27%20%26%26%20%28gesture.kind%3D%3D%3D2%20%7C%7C%20gesture.kind%3D%3D%3D4%29%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20p%3Dgesture.phase%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20accentGain%3DresonanceSmooth%28p%2F.28%29%2AresonanceSmooth%28%281-p%29%2F.28%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20opening%3Dgesture.kind%3D%3D%3D2%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20width%3Dopening%20%3F%20resonanceSmooth%28p%2F.65%29%20%3A%20resonanceSmooth%28p%2F.8%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20arc%3Dopening%20%3F%201%20%3A%20Math.sin%28Math.PI%2A2%2A%28p%2A.48%2Bp%2Ap%2A.46%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20reach%3Dside%2A%28outer%3F1%3A.48%29%2Awidth%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20panOffset%2B%3D%28reach%2Aarc%2A.1-panOffset%29%2AaccentGain%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20tiltOffset%2B%3D%28%28kind%3D%3D%3Dsanctum%3F0%3A-.06%2Awidth%29-tiltOffset%29%2AaccentGain%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20accentLevel%3Dopening%20%3F%20%28outer%3F255%3A145%29%20%3A%2064%2B191%2Awidth%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20var%20aim%20%3D%20resonanceAim%28anchor%2CpanOffset%2CtiltOffset%29%3B</Command>
    <Command>%20%20%20%20var%20dimmer%20%3D%20kind%3D%3D%3Dignition%20%3F%20Math.round%28255%2A%28.17%2B.83%2AresonanceAccent%28time%2Fpreset.wave%2Cindex%2A.59%2F3%2C.14%2C.48%29%29%29%20%3A%20255%3B</Command>
    <Command>%20%20%20%20if%20%28preset.colors%20%26%26%20kind%20%21%3D%3D%20ignition%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Respira%C3%A7%C3%B5es%20em%20pares%20sem%20fechar%20os%20quatro%20feixes.</Command>
@@ -24830,6 +24844,7 @@
    <Command>%20%20%20%20%20%20%20%20var%20floor%20%3D%20kind%3D%3D%3Dember%20%3F%20.50%20%3A%20kind%3D%3D%3Dsanctum%20%3F%20.86%20%3A%20.68%3B</Command>
    <Command>%20%20%20%20%20%20%20%20dimmer%20%3D%20Math.round%28255%2A%28floor%2B%281-floor%29%2Alift%29%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20if%20%28accentGain%29%20dimmer%3DresonanceMix%28dimmer%2CaccentLevel%2CaccentGain%29%3B</Command>
    <Command>%20%20%20%20var%20secondLook%20%3D%20false%2C%20pairedLook%20%3D%200%3B</Command>
    <Command>%20%20%20%20if%20%28preset.alternate%20%21%3D%3D%20undefined%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20alternate%20%3D%20position%28preset.alternate%2C%20index%29%3B</Command>
@@ -26077,7 +26092,7 @@
    <Command>%7D</Command>
    <Command></Command>
    <Command>%2F%2F%20Acentos%20temporizados%20pelo%20motor%2C%20independentes%20de%20pointerup%20ou%20conex%C3%A3o.</Command>
-   <Command>var%20gesture%20%3D%20%7Blast%3A0%2C%20kind%3A0%2C%20start%3A0%2C%20strength%3A0%7D%3B</Command>
+   <Command>var%20gesture%20%3D%20%7Bphase%3A0%2C%20last%3A0%2C%20kind%3A0%2C%20start%3A0%2C%20strength%3A0%7D%3B</Command>
    <Command>function%20liveUpdate%28now%2C%20dt%2C%20black%29%20%7B</Command>
    <Command>%20%20%20%20var%20target%20%3D%20Engine.getFunctionAttribute%281100%2C2%29%3B</Command>
    <Command>%20%20%20%20if%20%28target%20%3E%3D%200%20%26%26%20target%20%3C%3D%20100%29</Command>
@@ -26093,10 +26108,41 @@
    <Command>%20%20%20%20var%20k%20%3D%20gesture.kind%2C%20t%20%3D%20now-gesture.start%3B</Command>
    <Command>%20%20%20%20var%20end%20%3D%20%5B0%2C620%2C2200%2C2600%2C4200%5D%5Bk%5D%3B</Command>
    <Command>%20%20%20%20if%20%28black%20%7C%7C%20resonanceMode%20%3C%2010%20%7C%7C%20t%20%3E%3D%20end%29%20gesture.kind%20%3D%200%3B</Command>
-   <Command>%20%20%20%20gesture.strength%20%3D%20gesture.kind%20%3F%20resonanceSmooth%28t%2F%5B1%2C140%2C1150%2C420%2C3150%5D%5Bk%5D%29%20%2A</Command>
-   <Command>%20%20%20%20%20%20%20%20resonanceSmooth%28%28end-t%29%2F%5B1%2C480%2C800%2C680%2C1050%5D%5Bk%5D%29%20%3A%200%3B</Command>
+   <Command>%20%20%20%20gesture.phase%20%3D%20gesture.kind%20%3F%20lightClamp%28t%2Fend%29%20%3A%200%3B</Command>
+   <Command>%20%20%20%20gesture.strength%20%3D%20gesture.kind%20%3F%20resonanceSmooth%28t%2F%5B1%2C100%2C180%2C420%2C180%5D%5Bk%5D%29%20%2A</Command>
+   <Command>%20%20%20%20%20%20%20%20resonanceSmooth%28%28end-t%29%2F%5B1%2C420%2C600%2C680%2C850%5D%5Bk%5D%29%20%3A%200%3B</Command>
    <Command>%20%20%20%20stageExpression%20%3D%20k%3D%3D%3D3%20%3F%20expression%2A%281-.95%2Agesture.strength%29%20%3A</Command>
    <Command>%20%20%20%20%20%20%20%20expression%2B%281-expression%29%2A%28k%3D%3D%3D2%20%7C%7C%20k%3D%3D%3D4%20%3F%20gesture.strength%20%3A%200%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>%2F%2F%20Rel%C3%B3gio%20local%20do%20acento.%20O%20TAP%20e%20a%20fase%20da%20composi%C3%A7%C3%A3o%20continuam%20livres.</Command>
+   <Command>function%20accentLight%28row%2Cindex%2Clevel%2Ck%2Cgain%29%20%7B</Command>
+   <Command>%20%20%20%20var%20x%3Dindex%3C16%20%3F%20index%2F15%20%3A%20%28index%254%29%2F3%3B</Command>
+   <Command>%20%20%20%20var%20radius%3DMath.abs%282%2Ax-1%29%2C%20p%3Dgesture.phase%3B</Command>
+   <Command>%20%20%20%20var%20peak%2C%20tone%2C%20target%3B</Command>
+   <Command>%20%20%20%20if%20%28k%3D%3D%3D2%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Frente%20fria%20do%20centro%20%C3%A0s%20pontas%2C%20com%20rastro%20ciano.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20front%3D1.6%2Ap%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20delta%3Dradius-front%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20peak%3DMath.exp%28-12%2Adelta%2Adelta%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20trail%3DresonanceSmooth%28%28front-radius%2B.18%29%2F.42%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20tone%3D%5B30%2B195%2Apeak%2C165%2B90%2Apeak%2C255%2C155%2Apeak%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3D28%2B108%2Atrail%2B180%2Apeak%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Onda%20quente%20acelerada.%20Os%20setores%20se%20unem%20no%20cl%C3%ADmax.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20rise%3DresonanceSmooth%28p%2F.78%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20pulse%3DresonanceBreath%28.5%2B1.25%2Ap%2B3%2Ap%2Ap-x%2A.42%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20peak%3Drise%2B%281-rise%29%2Apulse%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20tone%3D%5B255%2C28%2B150%2Arise%2B77%2Apeak%2C12%2B215%2Arise%2Arise%2C220%2Arise%2Arise%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3D45%2B210%2Apeak%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20if%28index%3C16%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20for%28var%20j%3D1%3Bj%3C%3D4%3Bj%2B%2B%29%20row%5Bj%5D%3DresonanceMix%28row%5Bj%5D%2Ctone%5Bj-1%5D%2Cgain%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20panel%3D%5B0%2Ctone%5B0%5D%2Ctone%5B1%5D%2Ctone%5B2%5D%2C0%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%28peak%3E.8%29%20resonanceMorphStrobeWhite%28panel%2Cpanel%2C%5B0%2C255%2C255%2C255%2C145%5D%2C%28peak-.8%29%2A5%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20resonanceMorphStrobeWhite%28row%2Crow%2Cpanel%2Cgain%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20return%20resonanceMix%28level%2CMath.min%28255%2Ctarget%29%2Cgain%29%3B</Command>
    <Command>%7D</Command>
    <Command>function%20liveFrame%28frame%29%20%7B</Command>
    <Command>%20%20%20%20var%20k%20%3D%20gesture.kind%2C%20gain%20%3D%20gesture.strength%3B</Command>
@@ -26105,10 +26151,19 @@
    <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20frame%5Bi%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20floor%20%3D%20i%3C16%20%3F%20126%20%3A%20i%3C20%20%3F%20108%20%3A%2012%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20level%20%3D%20resonanceMix%28floor%2Crow%5B0%5D%2CstageExpression%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20edge%20%3D%20i%3C16%20%3F%20Math.abs%282%2Ai%2F15-1%29%20%3A%20i%254%3D%3D%3D0%20%7C%7C%20i%254%3D%3D%3D3%20%3F%201%20%3A%20.33%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20boost%20%3D%20k%3D%3D%3D1%20%3F%20.38%20%3A%20k%3D%3D%3D2%20%3F%20.32%2Aedge%20%3A%20k%3D%3D%3D4%20%3F%20.44%20%3A%200%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28i%3C16%20%7C%7C%20i%3E%3D20%29%20level%20%3D%20resonanceMix%28level%2Ci%3C16%20%3F%20255%20%3A%20120%2Cboost%2Again%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%3C16%29%20row%5B4%5D%20%3D%20resonanceMix%280%2Crow%5B4%5D%2CstageExpression%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28%28k%3D%3D%3D2%20%7C%7C%20k%3D%3D%3D4%29%20%26%26%20gain%3E0%20%26%26%20%28i%3C16%20%7C%7C%20i%3E%3D20%29%29</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20level%3DaccentLight%28row%2Ci%2Clevel%2Ck%2Cgain%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Um%20pulso%20RGBW%20antes%20do%20master.%20Preserva%20frente%2C%20%C3%B3ptica%20e%20shutter.</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28k%3D%3D%3D1%20%26%26%20gain%3E0%20%26%26%20%28i%3C16%20%7C%7C%20i%3E%3D20%29%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20level%20%3D%20resonanceMix%28level%2C255%2Cgain%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28i%3C16%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20for%20%28var%20ch%3D1%3Bch%3C%3D4%3Bch%2B%2B%29%20row%5Bch%5D%3DresonanceMix%28row%5Bch%5D%2C255%2Cgain%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20O%20branco%20dedicado%20dos%20pain%C3%A9is%20s%C3%B3%20entra%20ap%C3%B3s%20saturar%20o%20RGB.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMorphStrobeWhite%28row%2Crow%2C%5B255%2C255%2C255%2C255%2C255%5D%2Cgain%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20row%5B0%5D%20%3D%20level%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>

@@ -48,13 +48,15 @@ O [instalador](instalar-controle.py) exige os arquivos nativos `webaccess-v5.js`
 
 Atualize o QXW e os arquivos web juntos. Os quadros nativos 3000 a 3002 organizam Culto, Cores e Movimentos. A web abre as seções localmente, mesmo se a mesa estiver em outra página do quadro. Teste os três grupos de Cores e confira em cada um os controles 471, 473 e 475 das duas máquinas. O seletor de velocidade reutiliza os comandos 2680 a 2684. O botão 3003 chama Parar efeitos em Movimentos.
 
-## Performance e preparação de cenas
+## Performance
 
-Instale juntos o QXW atualizado e os arquivos web. Em Ressonância, **Performance** compacta os dez botões sem alterar a iluminação. Os oito atalhos ficam no seletor **Culto** acima das ressonâncias e usam os mesmos comandos e indicadores da aba Culto. A **Paleta** fica abaixo da grade. Os atalhos atuam imediatamente, inclusive com o preparo aberto. **Grade normal** restaura a disposição original. TAP, velocidade, intensidade geral, Parar efeitos e Blackout continuam independentes.
+Instale juntos o QXW atualizado e os arquivos web. Ressonância abre sempre na grade Performance. Os oito atalhos ficam no seletor **Culto** acima das ressonâncias e usam os mesmos comandos e indicadores da aba Culto. A **Paleta** fica abaixo da grade. TAP, velocidade, intensidade geral, Parar efeitos e Blackout continuam independentes.
 
 - **Expressão** ajusta a variação de luz e a amplitude de movimento em passos de 5%. Em 0% a composição estabiliza, em 100% usa o desenho completo. O relógio continua. O controle mostra a solicitação local. Após reconectar ou trocar de tablet, reaplique o valor desejado.
-- **Impacto** dura 0,62 s, **Expansão** 2,2 s, **Suspensão** 2,6 s e **Crescendo** 4,2 s. Toque uma vez com a ressonância ativa. Acentos não se acumulam. O motor encerra o acento mesmo com a página fechada.
+- **Impacto** gera um pulso branco nos PARs e painéis com 100 ms de subida, 100 ms no máximo permitido pelo geral e 420 ms de retorno. **Suspensão** dura 2,6 s. Toque uma vez com a ressonância ativa. Acentos não se acumulam. O motor encerra o acento mesmo com a página fechada.
 - **Suave** mantém a curva original. **Direta** troca a luz em 260 ms. **Imersiva** leva 3,6 s. **Suspensa** reduz a luz no meio da troca de 2,1 s. **Expansiva** se abre do centro em 1,75 s. A viagem dos MOVEs respeita seu tempo protegido. A seleção vale até a próxima alteração.
-- Abra **Preparar próxima composição**. Só os campos dentro dessa área são de preparação. Selecione a próxima ressonância e ajuste os campos desejados. **Manter** preserva os demais parâmetros. **Cancelar** descarta o preparo. **GO** envia os ajustes em sequência e chama a composição. Confira a confirmação no painel. A intensidade geral também afeta a base. Não use GO durante Blackout. Em caso de perda de conexão, confira os ajustes antes de repetir.
+- **Expansão** abre um leque de MOVEs e uma onda branca azulada do centro às pontas, com rastro ciano em 2,2 s.
+- **Crescendo** acelera uma onda de vermelho e âmbar até um pico de branco quente em 4,2 s. Os MOVEs fazem uma varredura crescente. Ambos preservam o andamento e respeitam o geral.
+- **Fumaça** abre os mesmos controles de Cores. Ajuste Ventoinhas e Ejeção separadamente. Recolher o painel ou mudar de aba mantém a emissão. Para interromper, zere a ejeção ou use **Parar fumaça**.
 
-Em **diagnostico.html**, acompanhe a conexão, a atividade do motor, a ressonância publicada e as reconexões. Para acompanhar o último pedido de ressonância da web, abra o diagnóstico antes, no mesmo navegador e origem. O histórico é local à sessão. Exporte antes de fechar. A confirmação compara o alvo com a leitura do motor e não verifica a saída física, a paleta ou cada ajuste do GO.
+Em **diagnostico.html**, acompanhe a conexão, a atividade do motor, a ressonância publicada e as reconexões. Para acompanhar o último pedido de ressonância da web, abra o diagnóstico antes, no mesmo navegador e origem. O histórico é local à sessão. Exporte antes de fechar. A confirmação compara o alvo com a leitura do motor e não verifica a saída física ou a paleta.
