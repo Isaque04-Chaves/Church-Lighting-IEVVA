@@ -1,9 +1,10 @@
+@layer relevo, instrumento, palco;
 /* Hierarquia de operação. Camada prioritária para o CSS nativo do QLC+. */
 @layer instrumento, palco;
 @layer instrumento {
 body {
- --base:#0c1018!important;--surface:#141a25!important;--raised:#202837;--accent:#64e4ce!important;
- --edge:#283140!important;--curve:14px;--lift:none;--gold:#ffc58a;--ink:#f3f6fc;--muted:#adb9ce;
+ --base:#141e2d!important;--surface:#202d3e!important;--raised:#304157;--accent:#67deea!important;
+ --edge:#283140!important;--curve:14px;--lift:none;--gold:#ffc58a;--ink:#f3f6fc;--muted:#c4cede;
  --unit:clamp(8px,1vw,16px);--danger:#ff526f;--speed:160ms;--track:color-mix(in srgb,var(--ink) 16%,transparent);
  font-variant-numeric:tabular-nums;
 }
@@ -391,20 +392,20 @@ body {color:var(--ink)!important;background:var(--base)!important}
 #vcRoot .resonance-sliders .resonance-tempo{padding:0!important;min-width:0!important}
 #vcRoot .resonance-tempo .vc-button{
  display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr;
- align-items:end!important;justify-items:center;gap:5px!important;box-sizing:border-box;
+ align-items:center!important;justify-items:center;gap:5px!important;box-sizing:border-box;
  width:100%!important;height:100%!important;min-height:78px!important;padding:6px!important;
  background:color-mix(in srgb,var(--gold) 9%,var(--surface))!important;
  border-radius:var(--curve)!important;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)!important;
  color:var(--gold)!important;font-size:clamp(13px,1.2vw,20px)!important;text-shadow:none!important;
  touch-action:manipulation!important;
 }
-#vcRoot .tap-pad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:68px;aspect-ratio:1;border-radius:10px;background:color-mix(in srgb,var(--gold) 14%,transparent);pointer-events:none}
+#vcRoot .tap-pad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:68px;aspect-ratio:1;background:none;pointer-events:none}
 #vcRoot .beat-dots{margin:0}
-#vcRoot .resonance-tempo .vc-button:active .tap-pad{background:var(--gold);color:var(--base)}
+#vcRoot .resonance-tempo .vc-button:active .tap-pad{color:var(--ink)}
 #vcRoot #tapReading{grid-area:1/2;display:flex!important;flex-direction:column;justify-content:center;gap:4px;align-self:stretch;align-items:center;justify-self:stretch;border:0;white-space:normal;pointer-events:none}
 #vcRoot #tapReading strong{color:var(--ink)!important}
 #vcRoot .resonance-tempo .pulsing::before{display:block!important;content:"";pointer-events:none;position:absolute;inset:0;animation:beat-edge var(--beat) ease-out infinite}
-@keyframes beat-edge{from{box-shadow:inset 0 0 0 2px var(--gold)}to{box-shadow:inset 0 0 0 1px transparent}}
+@keyframes beat-edge{from{opacity:.8}70%,to{opacity:0}}
 #vcRoot .operator-scenes .operator-scene .vc-button{
  position:relative;isolation:isolate;overflow:hidden;
  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
@@ -470,4 +471,126 @@ body {color:var(--ink)!important;background:var(--base)!important}
  #vcRoot .operator-move-scene-buttons{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #vcRoot .operator-page:is([data-console=CORES],[data-console=MOVIMENTOS]) .vc-button{min-height:80px!important;font-size:16px!important}
 }
+}
+
+/* Luz superior esquerda. As teclas pressionadas invertem o relevo. */
+@layer relevo {
+body{
+ --key-top:color-mix(in srgb,var(--raised) 90%,white);
+ --key-face:linear-gradient(155deg,var(--key-top),var(--raised) 60%,var(--surface));
+ --lift-key:inset 1px 1px 1px #ffffff38,inset -1px -1px 1px #0003,-3px -3px 8px #ffffff06,4px 5px 10px #0005;
+ --well:inset 3px 4px 8px #0006,inset -1px -1px 2px #ffffff19;
+ --warning:#ff9896;--ready:#6de5bb;
+}
+body[data-look=white-piano]{
+ --key-top:#fff;
+ --lift-key:inset 1px 1px 1px #fff,inset -1px -1px 1px #15182118,-3px -3px 7px #fff,4px 5px 9px #38353028;
+ --well:inset 3px 3px 7px #48433830,inset -2px -2px 4px #fff;
+ --warning:#9b222b;--ready:#116943;
+}
+#app :is(.operator-safety .vc-button,.live-accents button,.resonance-tempo .vc-button,.palette-label,.cult-picker,.operator-general-actions .vc-button,.operator-move-actions-primary .vc-button,.operator-move-combinations .vc-button,.operator-move-colors .vc-button,.move-strip>.vc-button,.operator-scene .vc-button,.operator-color){
+ box-shadow:var(--lift-key)!important;
+ transition:box-shadow .15s,transform .12s,background-color .16s!important
+}
+#app :is(.live-accents button:not(.live-active),.operator-general-actions .vc-button,.cult-picker,.palette-label,.operator-move-actions-primary .vc-button,.operator-move-combinations .vc-button){
+ background:var(--key-face)!important
+}
+#app :is(.panel-switch,select){box-shadow:var(--well)!important}
+#app .operator-page :is(.vc-button:not(.resonance-card):active,button:active,.live-active,.operator-selected:not(.resonance-card),button[aria-expanded=true]){
+ box-shadow:var(--well),inset 0 0 0 2px var(--accent)!important
+}
+/* O TAP é o único pad de cor plena. O andamento vem do guia do motor. */
+body{
+ --tempo-light:#8adfff;--tempo-dark:#399cff;--tempo-ink:#051b34;
+ --rim:inset 0 1px 1px #ffffff32,inset 0 -1px 1px #0004;
+ --deck:linear-gradient(140deg,color-mix(in srgb,var(--surface) 92%,white),var(--surface) 55%,color-mix(in srgb,var(--surface) 93%,black));
+}
+body[data-look=piano]{--tempo-light:#fff7de;--tempo-dark:#ccb58e;--tempo-ink:#241e18}
+body[data-look=white-piano]{--tempo-light:#126c75;--tempo-dark:#083946;--tempo-ink:#fff;--rim:inset 0 1px 2px white,inset 0 -1px 2px #918a7d42}
+body[data-look=studio]{--tempo-light:#ffda92;--tempo-dark:#ff9246;--tempo-ink:#321804}
+body[data-look=orbit]{--tempo-light:#ead1ff;--tempo-dark:#b298ff;--tempo-ink:#1d1039}
+#app #vcRoot .resonance-tempo .vc-button{
+ isolation:isolate;position:relative!important;overflow:hidden!important;border:0!important;
+ background:linear-gradient(135deg,var(--tempo-light),var(--tempo-dark))!important;
+ color:var(--tempo-ink)!important;
+ box-shadow:inset 0 1px 2px #ffffff96,inset 0 -2px 3px #04101f48,0 4px 9px #0003,0 0 16px color-mix(in srgb,var(--tempo-dark) 20%,transparent)!important;
+}
+#app .resonance-tempo :is(#tapReading strong,#tapReading span,.tap-pad){color:var(--tempo-ink)!important;text-shadow:none!important}
+#app #tapReading{border-left:1px solid color-mix(in srgb,var(--tempo-ink) 24%,transparent)!important;align-self:center!important;padding-block:3px}
+#app .tap-pad{font-weight:800!important;letter-spacing:.025em}
+#app #tapReading strong{font-size:clamp(19px,1.65vw,26px)!important;font-weight:800!important;line-height:1.08}
+#app #tapReading span{font-weight:550!important}
+#app .beat-dots i{width:10px;height:5px;border-radius:5px}
+#app #vcRoot .resonance-tempo .vc-button:active{box-shadow:inset 0 4px 10px #03122566,inset 0 -1px 1px #fff5!important}
+#app .resonance-tempo .pulsing::before{z-index:-1;background:radial-gradient(ellipse at 18% 50%,#fff7,transparent 68%);border-radius:inherit}
+#app :is(.resonance-sliders,.live-tools,.operator-master,.operator-par,.operator-panel,.operator-smoke,.operator-move){
+ background:var(--deck)!important;
+ box-shadow:var(--rim),0 5px 12px #0002!important;
+}
+#app #pagesBar{border-radius:var(--curve);background:color-mix(in srgb,var(--base) 92%,black);box-shadow:var(--well)!important}
+#app #pagesBar .page-tab.active,#app .panel-switch button[aria-pressed=true]{
+ background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 22%,var(--raised)),var(--raised))!important;
+ box-shadow:var(--rim),0 3px 8px #0003!important;color:var(--ink)!important;
+}
+#app #pagesBar .page-tab.active{border-radius:var(--curve)!important}
+#app #stageStrip{box-shadow:var(--well);background:var(--base)}
+#app #vcRoot .palette-label{padding-inline:clamp(10px,1.1vw,20px)!important}
+#app .live-accents button svg{
+ background:color-mix(in srgb,currentColor 13%,transparent);
+ border-radius:50%;padding:5px;width:20px;height:20px;box-sizing:content-box;
+}
+#app .live-accents button:first-child:not(.live-active) svg{color:var(--gold)}
+#app :is(.resonance-sliders,.operator-master,.smoke-drawer,.operator-move-brightness) input.range-vertical::-webkit-slider-thumb{
+ background:linear-gradient(140deg,color-mix(in srgb,white 38%,var(--accent)),var(--accent) 70%)!important;
+ box-shadow:0 1px 5px #0007,inset 0 1px 1px #fff8!important;
+}
+@media(max-width:739px){
+ #app #tapReading strong{font-size:14px!important}
+ #app .beat-dots i{width:7px}
+ #app .live-accents button svg{width:15px;height:15px;padding:3px}
+ #app .tap-pad{letter-spacing:0}
+}
+@media(max-height:540px){
+ #app .live-accents button svg{width:17px;height:17px;padding:3px}
+}
+#app :is(.operator-scene [data-id="30"],[data-cult-scene="30"]){
+ background:radial-gradient(ellipse at 50% 38%,#b13b4b77,transparent 75%),linear-gradient(145deg,#722333,#370f1b)!important;color:#fff!important;--tone:#ff9b9e!important
+}
+#app [data-console=MOVIMENTOS] .vc-button{display:flex;align-items:center;justify-content:center;gap:9px;line-height:1.2!important}
+#app [data-console=MOVIMENTOS] .vc-button svg{flex:none;pointer-events:none;color:var(--accent)}
+#app [data-console=MOVIMENTOS] .vc-button:is([data-id="258"],[data-id="259"],[data-id="2724"]){
+ color:var(--tint)!important;background:linear-gradient(150deg,color-mix(in srgb,var(--tint) 17%,var(--surface)),color-mix(in srgb,var(--tint) 6%,var(--surface)))!important
+}
+#app [data-id="258"]{--tint:var(--ready)}
+#app :is([data-id="259"],[data-id="2724"]){--tint:var(--warning)}
+#app [data-console=MOVIMENTOS] .vc-button[style] svg{color:var(--tint,var(--accent))}
+.move-strip{display:grid;grid-template-columns:3fr 1fr;align-items:stretch;gap:var(--unit)}
+.move-strip>.panel-switch{grid-column:1!important;min-width:0}
+.move-strip>[data-id="2724"]{min-width:0!important;height:100%!important}
+@media(min-width:740px){#app .resonance-tempo .vc-button{grid-template-columns:40% minmax(0,1fr)!important}}
+#app .panel-switch{background:var(--base);border-radius:var(--curve);padding:5px;box-sizing:border-box}
+#app .panel-switch button:not([aria-pressed=true]){background:none!important;color:var(--muted)!important}
+#app .panel-switch button[aria-pressed=true]{box-shadow:var(--lift-key)!important;background:var(--raised)!important;color:var(--accent)!important}
+#app .operator-move-scene-buttons .vc-button{
+ flex-direction:column!important;gap:7px!important;background:var(--surface)!important;
+ min-height:clamp(82px,10vh,122px)!important;color:var(--ink)!important;
+ box-shadow:inset 0 1px 0 #ffffff0f,0 3px 5px #0002!important;
+}
+#app .operator-move-scene-buttons .vc-button.operator-selected{background:color-mix(in srgb,var(--accent) 17%,var(--surface))!important}
+#app .operator-move-scene-buttons svg{width:26px;height:26px}
+#app .operator-move-colors .vc-button{
+ background:linear-gradient(110deg,color-mix(in srgb,var(--left) 17%,var(--surface)),color-mix(in srgb,var(--right) 9%,var(--surface)))!important;
+ color:var(--ink)!important;font-weight:600!important
+}
+#app .operator-move-colors .vc-button::before{
+ content:"";display:block!important;position:static!important;width:27px!important;height:15px!important;flex:none;
+ border-radius:6px!important;background:linear-gradient(110deg,var(--left) 49%,var(--right) 51%)!important;
+ box-shadow:inset 0 0 0 1px #80808040,0 0 10px color-mix(in srgb,var(--left) 25%,transparent)!important
+}
+@media(max-width:739px){
+ .move-strip{grid-template-columns:1fr}
+ #app [data-console=MOVIMENTOS] .vc-button{gap:6px!important;padding:6px!important;font-size:12px!important}
+ #app .operator-move-colors .vc-button::before{width:20px!important}
+}
+@media(prefers-reduced-motion:reduce){#app .operator-page *{transition:none!important}}
 }
