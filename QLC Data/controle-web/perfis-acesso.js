@@ -14,7 +14,9 @@
 
   function refresh() {
     document.body.dataset.operatorProfile = technician ? 'technician' : 'operator';
-    button.textContent = technician ? '🔓' : '⚙';
+    const path=technician ? 'M17 9V7a5 5 0 0 0-10 0v4M5 11h14v10H5zM12 15v2' :
+      'M3 7h4m4 0h10M3 17h10m4 0h4M7 4v6h4V4zM13 14v6h4v-6z';
+    button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+path+'"/></svg>';
     button.setAttribute('aria-pressed', String(technician));
     button.setAttribute('aria-label', technician ? 'Voltar ao modo Operador' : 'Preferências e acesso técnico');
     button.title = technician ? 'Encerrar acesso técnico' : 'Preferências e acesso técnico';

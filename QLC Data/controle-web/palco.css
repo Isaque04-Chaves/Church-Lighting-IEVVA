@@ -1,16 +1,106 @@
+/* Hierarquia de operação. Camada prioritária para o CSS nativo do QLC+. */
+@layer instrumento, palco;
+@layer instrumento {
+body {
+ --base:#0c1018!important;--surface:#141a25!important;--raised:#202837;--accent:#64e4ce!important;
+ --edge:#283140!important;--curve:14px;--lift:none;--gold:#ffc58a;--ink:#f3f6fc;--muted:#adb9ce;
+ --unit:clamp(8px,1vw,16px);--danger:#ff526f;--speed:160ms;--track:color-mix(in srgb,var(--ink) 16%,transparent);
+ font-variant-numeric:tabular-nums;
+}
+body[data-look=piano]{--base:#0b0b0d!important;--surface:#17171a!important;--raised:#242428;--accent:#f9f4e9!important;--gold:#deb994;--ink:#fcfbf8;--muted:#b7b5bd;--curve:10px}
+body[data-look=white-piano]{--edge:#d7d5d0!important;--base:#efeeeb!important;--surface:#fffefa!important;--raised:#e7e6e2;--accent:#08655e!important;--gold:#924606;--ink:#202128;--muted:#585963;--curve:10px;--danger:#a61838}
+body[data-look=orbit]{--accent:#c6aaff!important}
+body[data-look=studio]{--accent:#ffca74!important}
+#app .topbar{background:var(--base)!important;border:0!important;box-shadow:none!important;align-items:center}
+#pagesBar .page-tab:not([hidden]){font-weight:650!important;border:0!important;letter-spacing:.045em!important;font-size:clamp(12px,1.12vw,16px)!important;height:56px!important}
+#pagesBar .page-tab.active{color:var(--ink)!important;background:var(--raised)!important;box-shadow:none!important}
+.page-tab.active svg{color:var(--accent)}
+#profileAccess{background:transparent!important;border:0!important;color:var(--muted)!important;display:grid;place-items:center}
+#profileAccess svg{width:24px;height:24px}
+#app .operator-safety .vc-button{font-weight:700!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;font-size:clamp(12px,1vw,16px)!important}
+#app .operator-safety .operator-danger{color:var(--danger)!important;background:color-mix(in srgb,var(--danger) 13%,var(--base))!important}
+.in-black #app .operator-safety .operator-danger{color:white!important;background:#ba2148!important}
+#stageStrip{border:0;background:var(--surface);border-radius:10px;padding:0 16px;height:44px;font-size:clamp(14px,1.1vw,17px);gap:var(--unit)}
+#stageLook,#stageTempo,#stageLevel{color:var(--ink)}
+#stageStrip.performing :is(#stageLook,#stageTempo,#stageColor){display:none}
+#parLine{display:flex;align-items:center;gap:clamp(2px,.26vw,6px);height:60%;flex:1;max-width:35%;min-width:15%;overflow:hidden}
+#parLine i{height:100%;flex:1;display:grid;align-items:center;background:linear-gradient(transparent 42%,var(--track) 42% 58%,transparent 58%)}
+#parLine i::before{content:"";height:100%;border-radius:4px;background:currentColor;opacity:var(--signal,0);transform:scaleY(calc(.16 + .84 * var(--signal,0)));transition:opacity .23s,transform .23s,color .23s}
+#parLine[data-stale] i::before{opacity:0}
+#vcRoot :is(.operator-panel,.operator-par,.operator-master,.operator-scene,.operator-move,.operator-smoke,details,.vc-slider,.vc-frame,.vc-button,.panel-switch button,.live-accents button,.palette-option,select,.mix-actions button){box-shadow:none!important;border:0!important}
+#vcRoot :is(.operator-panel,.operator-par,.operator-master,.operator-smoke,.operator-move,details){background:var(--surface)!important}
+#vcRoot .vc-button:not(.operator-color,.resonance-card,.operator-scene *,.resonance-tempo *),#vcRoot .panel-switch button:not([aria-pressed=true]),#vcRoot select{background:var(--raised)!important;color:var(--ink)!important;text-shadow:none!important}
+#vcRoot :is(.operator-selected:not(.resonance-card),.panel-switch button[aria-pressed=true],.palette-option[aria-pressed=true],.live-scenes button[aria-pressed=true]){box-shadow:inset 0 0 0 2px var(--accent)!important}
+#vcRoot .vc-button.operator-selected:not(.operator-color,.resonance-card,.operator-scene *){background:color-mix(in srgb,var(--accent) 16%,var(--surface))!important}
+#vcRoot details>summary{color:var(--muted)!important;font-weight:550!important;font-size:clamp(14px,1.15vw,18px)!important}
+#vcRoot details[open]>summary{color:var(--ink)!important}
+#vcRoot .operator-color{background:linear-gradient(105deg,color-mix(in srgb,var(--chip) 18%,var(--surface)),var(--surface))!important;color:var(--ink)!important;text-shadow:none!important;gap:9px!important;flex-direction:row!important}
+#vcRoot .operator-color::before{content:"";display:block!important;position:static!important;width:17px!important;height:17px!important;border-radius:50%!important;background:var(--chip)!important;box-shadow:0 0 0 1px #8885,0 0 14px color-mix(in srgb,var(--chip) 30%,transparent)!important;flex:none;border:0!important}
+#vcRoot .operator-color.operator-selected{outline:none!important;box-shadow:inset 0 0 0 2px var(--accent)!important}
+#vcRoot .operator-scene{background:none!important}
+#vcRoot .resonance-toolbar .resonance-status{background:none!important;border:0!important;box-shadow:none!important;padding:0 6px!important;color:var(--ink)!important;font-size:clamp(18px,1.8vw,30px)!important;letter-spacing:-.035em;font-weight:650!important}
+#vcRoot .resonance-status span:first-child{display:flex;gap:10px;align-items:center}
+#vcRoot .resonance-status span:first-child::before{content:"";height:20px;width:24px;flex:none;background:currentColor;clip-path:polygon(0 41%,14% 41%,14% 64%,0 64%,0 41%,28% 41%,28% 10%,42% 10%,42% 90%,28% 90%,28% 41%,57% 41%,57% 0,71% 0,71% 100%,57% 100%,57% 41%,86% 41%,86% 28%,100% 28%,100% 76%,86% 76%,86% 41%);color:var(--muted)}
+#vcRoot .operator-page:has(.flow) .resonance-status span:first-child::before{color:var(--accent)}
+#vcRoot .cult-picker{box-shadow:none!important;border:0!important;background:var(--surface)!important}
+#vcRoot .resonance-buttons .resonance-card{
+ background:linear-gradient(90deg,#0a0c16fa,#0a0c1690 43%,#0a0c1622 84%),var(--resonance-texture) center/100% 100%!important;
+ align-items:flex-start!important;justify-content:flex-end!important;flex-direction:column!important;
+ padding:clamp(14px,1.6vw,30px)!important;gap:10px!important;min-height:clamp(116px,17vh,220px)!important;
+}
+#vcRoot .resonance-buttons .resonance-card strong{font-size:clamp(20px,1.72vw,32px)!important;letter-spacing:-.035em!important;font-weight:680!important;text-transform:capitalize!important}
+#vcRoot .resonance-card .energy-meter{border-radius:4px}
+#vcRoot .resonance-card.resonance-transition .energy-meter{width:100%;opacity:1}
+#vcRoot .resonance-buttons .resonance-card.operator-selected{outline:none!important;box-shadow:inset 0 0 0 3px var(--accent)!important}
+#vcRoot .resonance-sliders,#vcRoot .live-tools{padding:var(--unit)!important;box-sizing:border-box;background:var(--surface)!important;border-radius:var(--curve);align-items:stretch!important}
+#vcRoot :is(.resonance-sliders>:not(.palette-options),.live-tools>label,.live-tools>.live-accents){border:0!important;box-shadow:none!important;background:none!important;padding:6px!important;min-width:0}
+#vcRoot .palette-label{display:grid!important;grid-template-columns:1fr auto!important;gap:6px!important;align-content:center!important;text-align:left!important;font-weight:500!important;color:var(--muted)!important}
+#vcRoot .palette-label strong{margin:0!important;grid-column:1;grid-row:2;color:var(--ink)!important;font-size:clamp(16px,1.35vw,22px)!important;justify-self:start}
+#vcRoot .palette-label::after{grid-column:2;grid-row:2}
+.current-samples{grid-area:1/2;display:flex;overflow:hidden;border-radius:4px}
+.current-samples i{width:6px;height:12px}
+#vcRoot .resonance-sliders .vc-slider{display:grid!important;grid-template-columns:1fr auto!important;grid-template-rows:20px 56px!important;align-content:center;gap:6px!important}
+#vcRoot .resonance-sliders .slider-caption{grid-area:1/1;justify-self:start;text-align:left!important}
+#vcRoot .resonance-sliders .slider-value{grid-area:1/2;font-weight:650!important}
+#vcRoot .resonance-sliders .slider-track{grid-area:2/1/3/3}
+#vcRoot :is(.live-tools label,.live-accents::before,.resonance-speeds h2,.palette-label,.resonance-sliders .slider-caption){font-size:clamp(14px,1.1vw,18px)!important;color:var(--muted)!important;font-weight:550!important;text-transform:none!important}
+#vcRoot .live-accents button{font-size:clamp(15px,1.25vw,19px)!important;font-weight:600!important}
+#vcRoot #tapReading strong{font-size:clamp(18px,1.55vw,25px)!important;letter-spacing:-.03em}
+#vcRoot :is(.resonance-sliders,.operator-horizontal,.operator-master,.smoke-drawer,.operator-move-brightness) input.range-vertical::-webkit-slider-thumb{background:var(--accent)!important;border-radius:50%!important;width:22px!important;height:22px!important;margin-top:-8px!important;border:0!important;box-shadow:none!important}
+@media(min-width:740px){
+ #vcRoot .resonance-sliders:has(.palette-label){grid-template-columns:1.2fr 1fr 1fr 1.3fr!important}
+ #vcRoot .live-tools{grid-template-columns:1.2fr 1fr calc((100% - 3 * var(--unit)) * 2.3 / 4.5 + var(--unit))!important}
+ #vcRoot .live-accents{grid-column:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #vcRoot .resonance-tempo{order:-1!important}
+}
+@media(max-width:960px){
+ #pagesBar .page-tab:not([hidden]){font-size:11px!important;letter-spacing:0!important}
+ #vcRoot .resonance-buttons .resonance-card{min-height:92px!important;padding:12px!important;gap:7px!important}
+ #vcRoot .resonance-buttons .resonance-card strong{font-size:18px!important}
+ #stageStrip{font-size:12px;padding:0 9px}
+}
+@media(max-width:739px){
+ #stageStrip{gap:6px}
+ #vcRoot .resonance-toolbar .resonance-status{font-size:15px!important}
+ #vcRoot .resonance-status span:first-child::before{display:none}
+ #vcRoot .resonance-buttons .resonance-card{min-height:clamp(72px,10vh,104px)!important}
+ #vcRoot .live-accents button{font-size:13px!important}
+ #vcRoot .resonance-sliders,#vcRoot .live-tools{padding:6px!important}
+ #vcRoot .palette-label strong{font-size:14px!important}
+ #vcRoot .operator-color{gap:6px!important}
+ #vcRoot .operator-scene .vc-button{padding:10px!important}
+}
+@media(min-width:740px) and (max-height:540px){
+ body{--unit:8px}
+ #vcRoot .resonance-buttons .resonance-card{min-height:59px!important;gap:5px!important;padding:10px!important}
+ #stageStrip{height:26px}
+ #vcRoot .resonance-sliders,#vcRoot .live-tools{padding:3px!important}
+}
+@media(prefers-reduced-motion:reduce){#parLine i::before{transition:none}}
+}
 /* Prioridade sobre estilos embutidos dos widgets QLC+. */
 @layer palco {
-body {
- --base:#070a10!important;--surface:#101722!important;--raised:#192333;--edge:#29394d!important;
- --accent:#45e6dd!important;--ink:#f1f5f9;--muted:#a0b2c7;--danger:#ff4266;
- --unit:clamp(8px,1vw,16px);--curve:12px;--speed:160ms;--gold:#ffb454;
- --lift:0 8px 20px #0002;
- color:var(--ink)!important;background:var(--base)!important;
-}
-body[data-look=piano]{--base:#090909!important;--surface:#181818!important;--raised:#242424;--edge:#383838!important;--ink:#fafafa;--accent:#eee!important;--muted:#aaa;--gold:#e6c694}
-body[data-look=white-piano]{--base:#eae8e3!important;--surface:#fffefa!important;--raised:#f5f3ee;--edge:#c9c7c2!important;--ink:#171b20;--accent:#155f64!important;--muted:#536265;--gold:#974b06;--danger:#aa1936}
-body[data-look=studio]{--accent:#ffca74!important}
-body[data-look=orbit]{--accent:#c6aaff!important}
+body {color:var(--ink)!important;background:var(--base)!important}
 #app,.operator-page{background:var(--base)!important;color:var(--ink)!important}
 #app .topbar {
  display:grid!important;grid-template-columns:auto minmax(0,1fr) minmax(250px,27%) 48px!important;
@@ -65,11 +155,7 @@ body[data-look=orbit]{--accent:#c6aaff!important}
 }
 #vcRoot .sent,#vcRoot .resonance-pending{outline:2px dashed var(--gold)!important;outline-offset:-4px}
 .operator-scene .scene-symbol{display:none!important}
-#vcRoot .operator-scenes .operator-scene .vc-button{
- background:linear-gradient(0deg,#030711ed,transparent 77%),var(--photo) center/cover!important;
- color:#fff!important;align-items:center!important;justify-content:flex-end!important;
- padding:14px!important;font-size:clamp(14px,1.35vw,23px)!important;text-shadow:0 1px 6px black!important;position:relative;overflow:hidden;
-}
+
 .operator-scene .vc-button.operator-selected::before{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--accent);animation:enter var(--duration) both;transform-origin:left}
 @keyframes enter{from{transform:scaleX(0)}}
 @media(min-width:961px){
@@ -77,26 +163,7 @@ body[data-look=orbit]{--accent:#c6aaff!important}
 }
 #vcRoot .resonance-card{position:relative!important;overflow:hidden!important;min-height:clamp(88px,14vh,170px)!important;isolation:isolate;color:white!important}
 .resonance-card strong,.energy-meter{z-index:2}
-.resonance-card.flow::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--art);mix-blend-mode:screen;animation:var(--motion) var(--period,2s) linear infinite;transform-origin:75% 50%;opacity:.65}
-[data-resonance=rupture]{--motion:burst;--period:1s;--art:repeating-conic-gradient(from 30deg at 75% 50%,transparent 0deg 20deg,#ff454977 21deg 23deg)}
-[data-resonance=ignition]{--motion:lift;--period:.8s;--art:repeating-radial-gradient(ellipse at 75% 130%,#ffbc4177 0 3px,transparent 7px 20px)}
-[data-resonance=echo]{--motion:burst;--art:repeating-radial-gradient(circle at 75% 50%,transparent 0 12px,#f992ff 13px,transparent 15px)}
-[data-resonance=kaleido]{--motion:orbit;--period:6s;--art:repeating-conic-gradient(at 75% 50%,#4ff8 0deg 13deg,transparent 14deg 28deg,#fc86 29deg 44deg)}
-[data-resonance=pendulum]{--motion:swing;--art:linear-gradient(80deg,transparent 66%,#acffde 75%,transparent 77%)}
-[data-resonance=gravity]{--motion:orbit;--period:4s;--art:radial-gradient(ellipse at 75% 50%,transparent 23%,#ab8cff 25%,transparent 29%)}
-[data-resonance=rain]{--motion:lift;--period:1.4s;--art:repeating-linear-gradient(105deg,transparent 0 15px,#74dfff99 16px,transparent 18px 23px)}
-.resonance-card.flow[data-resonance=rain]::before{animation-direction:reverse}
-[data-resonance=horizon]{--motion:tide;--period:5s;--art:linear-gradient(transparent 43%,#ffac6877 49%,#fff 50%,transparent 53%)}
-[data-resonance=ember]{--motion:lift;--period:3s;--art:radial-gradient(circle,#ffc170 1px,transparent 2px) 0 0/27px 29px}
-[data-resonance=sanctum]{--motion:tide;--period:6s;--art:repeating-conic-gradient(at 75% -10%,transparent 0deg 6deg,#fff5 7deg 9deg)}
-@keyframes burst{from{transform:scale(.25);opacity:1}to{transform:scale(2);opacity:0}}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes swing{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
-@keyframes lift{from{transform:translateY(45%);opacity:0}50%{opacity:1}to{transform:translateY(-45%);opacity:0}}
-@keyframes tide{0%,100%{opacity:.2}50%{opacity:.95;transform:scale(1.25)}}
 #vcRoot .resonance-tempo{display:flex!important;align-items:center!important;justify-content:space-evenly!important;gap:4px!important;padding:6px!important}
-#vcRoot .resonance-tempo .vc-button{border-radius:50%!important;min-height:0!important;width:clamp(74px,10vh,104px)!important;aspect-ratio:1;height:auto!important;flex:none!important;padding:0!important;background:color-mix(in srgb,var(--gold) 12%,var(--surface))!important;border:2px solid var(--gold)!important;color:var(--gold)!important;font-size:13px!important;line-height:1.25!important}
-.pulsing{animation:pulse var(--beat) infinite}
 @keyframes pulse{from{box-shadow:0 0 0 0 #ffb454bf}60%,to{box-shadow:0 0 0 7px #ffb45400}}
 #tapReading{min-width:0;flex:none!important}
 .live-accents button{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;touch-action:none!important;transition:box-shadow .65s,background-color .65s!important}
@@ -113,29 +180,21 @@ body[data-look=orbit]{--accent:#c6aaff!important}
 #vcRoot .operator-color{box-shadow:inset 0 1px #fff5,inset 0 -20px 35px #0005!important;text-shadow:0 1px 5px #000;color:white!important}
 .panel-switch button{display:flex;gap:6px;align-items:center;justify-content:center}
 .panel-switch i{padding:4px 6px;border-radius:7px;font-size:11px;font-style:normal;color:#fff;text-shadow:0 1px 4px black;-webkit-text-stroke:.2px #555}
-.paint,.paint *,.floor,.floor *{box-sizing:border-box}
-.paint summary output{color:var(--gold);margin-left:10px}
-.mix,.mix-actions,.components,.machines,.floor,.beam-readout{display:grid;gap:8px;min-width:0}
+.paint,.paint *{box-sizing:border-box}
+.paint summary output{pointer-events:none;color:var(--gold);margin-left:10px}
+.mix,.mix-actions,.components,.machines{display:grid;gap:8px;min-width:0}
 .mix{grid-template-columns:160px 1fr 180px;padding:12px;align-items:center}
 .wheel{width:144px;height:144px;border-radius:50%;background:radial-gradient(white,transparent 71%),conic-gradient(red,yellow,lime,cyan,blue,magenta,red);display:grid;place-items:center;touch-action:none}
 .wheel i{border:3px solid white;box-shadow:0 0 4px #000;width:16px;height:16px;border-radius:50%}
 .components label{display:grid;grid-template-columns:86px 1fr 34px;align-items:center;min-width:0;font-size:14px}
 .components input{width:100%;min-width:0;height:40px}
-.mix-actions button,.favorites button,.hall button{font:inherit;font-weight:600;cursor:pointer}
+.mix-actions button,.favorites button{font:inherit;font-weight:600;cursor:pointer}
 .mix-actions button:first-child:before{display:inline-block;content:"";vertical-align:middle;width:18px;height:18px;border-radius:50%;background:var(--sample);margin-right:8px;border:1px solid #888}
 .mix button:disabled{opacity:.55}
 .favorites{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 .favorites button{width:48px;border:1px solid var(--edge)}
 .machines{grid-template-columns:1fr 1fr;padding:10px;font-size:13px;color:var(--muted);text-align:center}
-.floor{grid-template-columns:minmax(0,1.7fr) minmax(180px,1fr);background:var(--surface);border:1px solid var(--edge);border-radius:var(--curve);padding:10px}
-.hall{height:clamp(310px,38vh,480px);position:relative;background:var(--base);border-radius:10px}
-.hall svg{width:100%;height:100%;position:absolute;inset:0}
-.hall line{transition:x2 250ms linear,y2 250ms linear}
-#vcRoot .hall button{position:absolute;transform:translate(-50%,-50%);font-size:12px;background:color-mix(in srgb,var(--base) 80%,transparent);border:1px solid var(--edge);color:var(--ink);min-width:68px;min-height:44px!important;padding:4px}
-#vcRoot .hall button[aria-pressed=true]{background:var(--accent);color:var(--base)}
-.beam-readout{grid-template-columns:1fr 1fr;align-content:center;padding:4px}
-.beam-readout output,.axis-limits{font-size:12px;line-height:1.6;white-space:pre-line;grid-column:1/-1;background:var(--raised);padding:6px 12px;border-left:3px solid var(--accent);border-radius:6px}
-.beam-readout small{color:var(--muted)}
+.axis-limits{font-size:12px;line-height:1.6;white-space:pre-line;grid-column:1/-1;background:var(--raised);padding:6px 12px;border-left:3px solid var(--accent);border-radius:6px}
 .operator-dances:not([hidden]) .scene-symbol path{stroke-dasharray:8 4;animation:trail 2s linear infinite}
 @keyframes trail{to{stroke-dashoffset:-48}}
 @media(max-width:1100px){
@@ -165,11 +224,8 @@ body[data-look=orbit]{--accent:#c6aaff!important}
  .panel-switch{grid-template-columns:1fr 1fr!important}
  .panel-switch button{font-size:12px!important}
  .panel-switch:not(:has(button:nth-child(4))){grid-template-columns:repeat(3,1fr)!important}
- .mix,.floor{grid-template-columns:minmax(0,1fr)}
+ .mix{grid-template-columns:minmax(0,1fr)}
  .wheel{justify-self:center}
- .beam-readout output{grid-column:auto;padding:5px}
- .hall{height:450px}
- #vcRoot .hall button{font-size:10px;min-width:60px}
  .machines{grid-template-columns:1fr}
  #tapReading{font-size:12px}
  .live-accents svg{width:15px}
@@ -185,8 +241,6 @@ body[data-look=orbit]{--accent:#c6aaff!important}
 #vcRoot .operator-scene{padding:0!important;overflow:hidden}
 #vcRoot .operator-scene .vc-frame-content{gap:0!important}
 #vcRoot .operator-scenes .operator-scene .vc-button{justify-content:flex-end!important;align-items:flex-start!important;flex-direction:column!important}
-#vcRoot .hall button{min-height:56px!important}
-.hall{min-height:330px}
 @media(max-width:739px){
  #vcRoot [data-console=CORES] .panel-switch{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #vcRoot .operator-scenes .operator-scene .vc-button{min-height:98px!important;font-size:12px!important;padding:8px!important}
@@ -203,12 +257,10 @@ body[data-look=orbit]{--accent:#c6aaff!important}
  #stageStrip{height:28px}
  #vcRoot .resonance-card{min-height:54px!important}
  #vcRoot .resonance-sliders:has(.palette-label){grid-template-columns:1.3fr 1fr 1fr 1fr!important}
- #vcRoot .resonance-tempo .vc-button{width:62px!important;font-size:11px!important}
  #vcRoot #tapReading strong{font-size:13px!important}
 }
 }
 @layer palco {
-#vcRoot .resonance-card.flow::before{display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important}
 #vcRoot .resonance-card strong{position:relative;z-index:2;text-shadow:0 2px 5px #000}
 #app .operator-page .operator-color{border:1px solid #ffffff30!important}
 #vcRoot .operator-color.operator-selected{outline:2px solid var(--accent);outline-offset:1px}
@@ -226,7 +278,6 @@ body[data-look=orbit]{--accent:#c6aaff!important}
 #vcRoot .operator-page .operator-danger,#vcRoot .operator-page .operator-move-actions .operator-selected{border-color:var(--accent)!important}
 #app .topbar .operator-danger::after{display:none!important}
 #app .operator-page .resonance-card.flow{outline:2px solid var(--accent);outline-offset:-2px}
-#vcRoot .hall button:active{transform:translate(-50%,-50%) scale(.97)}
 #app .live-accents button.live-active svg{color:white}
 #app .live-accents button:nth-child(2).live-active:before{position:absolute;content:"";border:2px solid #fff9;width:80px;height:40px;border-radius:50%;animation:burst 1.1s infinite}
 #app .live-accents button:nth-child(3).live-active{box-shadow:inset 0 0 0 3px #fff}
@@ -250,12 +301,173 @@ body[data-look=orbit]{--accent:#c6aaff!important}
  #vcRoot .live-accents{gap:8px!important}
  #vcRoot .resonance-speeds h2{display:none}
  #vcRoot .live-accents button{min-height:56px!important;font-size:12px!important}
- #app .resonance-sliders .resonance-tempo .vc-button{width:59px!important}
  #vcRoot .resonance-card{min-height:56px!important}
 }
 @media(min-width:1101px){
- #vcRoot .operator-page[data-console="MOVIMENTOS"] .floor{grid-template-columns:2fr 1fr}
- #vcRoot .operator-page[data-console="MOVIMENTOS"] .hall{height:360px}
  #vcRoot .operator-scenes .operator-scene .vc-button{min-height:clamp(150px,25vh,320px)!important}
+}
+}
+
+/* As medidas são em pixels CSS antes da escala de operação. */
+@layer instrumento {
+#stageStrip{padding-inline:var(--unit)!important;height:42px!important;border:0!important;font-size:clamp(13px,1.1vw,17px)!important}
+#stageStrip #stageTempo::before{content:"Vel. ";font-weight:400}
+#stageStrip #stageTempo[data-bpm]::before{content:none}
+#vcRoot .resonance-card strong::before{display:none!important}
+#vcRoot .resonance-card .energy-meter:not(.resonance-transition *){mask:none!important;color:white!important;height:3px!important;opacity:.68!important;margin:0!important;width:42%!important}
+#vcRoot .cult-picker strong{color:var(--ink)!important}
+#vcRoot #tapReading span{color:var(--muted)!important}
+#vcRoot .beat-dots i{background:currentColor!important}
+#vcRoot .resonance-speeds h2{display:block!important}
+#vcRoot .resonance-speeds select{height:56px!important}
+#pagesBar .page-tab:not(.active),#profileAccess{box-shadow:none!important}
+#vcRoot .operator-color .scene-symbol{display:none!important}
+#vcRoot .resonance-card:is(.resonance-pending,.resonance-transition){outline:2px dashed var(--gold)!important;outline-offset:-3px!important}
+#vcRoot .resonance-status .resonance-progress{color:var(--accent)!important}
+#vcRoot .resonance-buttons .resonance-card.flow .energy-meter{opacity:1!important;color:#fff!important}
+#vcRoot .palette-strip{color:var(--muted)!important}
+#vcRoot .live-accents button:not(.live-active){background:var(--raised)!important;color:var(--ink)!important}
+#vcRoot .live-accents button.live-active svg{color:var(--base)!important}
+#vcRoot .operator-page .slider-value{font-variant-numeric:tabular-nums}
+#vcRoot .resonance-status .resonance-progress:empty{display:none}
+#vcRoot .resonance-status .resonance-progress{font-variant-numeric:tabular-nums}
+#profileAccess[aria-pressed=true]{color:var(--gold)!important}
+#vcRoot .palette-label{grid-template-rows:20px 56px!important}
+#vcRoot .resonance-sliders .resonance-speeds,#vcRoot .live-tools>label{grid-template-rows:20px 56px!important;gap:6px!important}
+#vcRoot .live-tools select{height:56px!important}
+#vcRoot .resonance-sliders .vc-slider{height:auto!important}
+#vcRoot .resonance-sliders .slider-value,#vcRoot .live-tools output{font-size:16px!important}
+#vcRoot .live-accents button.live-active{background:var(--accent)!important;color:var(--base)!important}
+#vcRoot .live-accents .live-active svg{color:inherit}
+#vcRoot [data-id="475"]{background:color-mix(in srgb,var(--danger) 13%,var(--surface))!important;color:var(--danger)!important}
+#vcRoot .operator-smoke .vc-slider,#vcRoot .operator-master .vc-slider{background:transparent!important}
+#vcRoot .operator-scene .vc-button.operator-selected::before{display:block!important}
+#vcRoot .operator-cult-body{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important}
+#vcRoot .operator-general-actions{grid-row:1}
+#vcRoot .operator-cult-body .operator-master{grid-row:2}
+#vcRoot .operator-scenes{grid-row:3}
+@media(min-width:740px){
+ #vcRoot .operator-cult-body{grid-template-columns:minmax(0,1fr) minmax(230px,23%)!important;grid-template-rows:auto auto!important}
+ #vcRoot .operator-general-actions{grid-column:2}
+ #vcRoot .operator-general-actions .vc-button{height:100%!important}
+ #vcRoot .operator-cult-body .operator-master{grid-area:1/1}
+ #vcRoot .operator-scenes{grid-area:2/1/3/-1}
+ #vcRoot .operator-scene .vc-button{min-height:clamp(130px,29vh,375px)!important}
+}
+@media(max-width:739px){
+ #stageStrip{height:34px!important;font-size:12px!important}
+ #vcRoot .resonance-sliders .resonance-tempo{grid-area:1/1!important}
+ #vcRoot .resonance-sliders .vc-slider{grid-area:1/2!important}
+ #vcRoot .resonance-sliders .slider-caption{font-size:11px!important}
+ #vcRoot .live-accents button{min-height:56px!important}
+ #vcRoot .resonance-sliders .slider-value{font-size:13px!important}
+ #vcRoot #tapReading{flex:1!important}
+ #vcRoot #tapReading strong{font-size:14px!important}
+ #vcRoot #tapReading span{font-size:11px!important}
+ #vcRoot .live-accents{grid-row:1;grid-column:1/-1!important}
+ #vcRoot .resonance-buttons .resonance-card{min-height:clamp(62px,8.25vh,92px)!important;gap:6px!important}
+ #vcRoot .live-accents::before{display:none!important}
+ #vcRoot .resonance-sliders>:not(.palette-options),#vcRoot .live-tools>:is(label,.live-accents){padding:3px!important}
+}
+@media(min-width:740px) and (max-height:540px){
+ #stageStrip{height:26px!important}
+ #vcRoot .live-accents{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center;gap:5px!important}
+ #vcRoot .live-accents button{flex-direction:column;gap:3px;font-size:12px!important;padding:0!important;height:100%!important}
+ #vcRoot .live-accents svg{height:17px}
+ #vcRoot .resonance-sliders>:not(.palette-options),#vcRoot .live-tools>:is(label,.live-accents){padding:0 5px!important}
+ #vcRoot .resonance-sliders .vc-slider{min-height:0!important}
+ #vcRoot .resonance-buttons .resonance-card{min-height:56px!important;padding:7px 12px!important}
+}
+}
+@layer instrumento {
+ @media(max-width:389px){
+  body[data-operator-profile=technician] #pagesBar .page-tab:is(:nth-child(3),:nth-child(4)){flex:1.25!important}
+ }
+}
+
+@layer instrumento {
+.light-field{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent 4%,#000 66%)}
+#vcRoot .resonance-card.flow{background:linear-gradient(90deg,#090c15fa,#090c1599),var(--resonance-texture) center/100% 100%!important}
+#vcRoot .resonance-sliders .resonance-tempo{padding:0!important;min-width:0!important}
+#vcRoot .resonance-tempo .vc-button{
+ display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr;
+ align-items:end!important;justify-items:center;gap:5px!important;box-sizing:border-box;
+ width:100%!important;height:100%!important;min-height:78px!important;padding:6px!important;
+ background:color-mix(in srgb,var(--gold) 9%,var(--surface))!important;
+ border-radius:var(--curve)!important;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent)!important;
+ color:var(--gold)!important;font-size:clamp(13px,1.2vw,20px)!important;text-shadow:none!important;
+ touch-action:manipulation!important;
+}
+#vcRoot .tap-pad{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:68px;aspect-ratio:1;border-radius:10px;background:color-mix(in srgb,var(--gold) 14%,transparent);pointer-events:none}
+#vcRoot .beat-dots{margin:0}
+#vcRoot .resonance-tempo .vc-button:active .tap-pad{background:var(--gold);color:var(--base)}
+#vcRoot #tapReading{grid-area:1/2;display:flex!important;flex-direction:column;justify-content:center;gap:4px;align-self:stretch;align-items:center;justify-self:stretch;border:0;white-space:normal;pointer-events:none}
+#vcRoot #tapReading strong{color:var(--ink)!important}
+#vcRoot .resonance-tempo .pulsing::before{display:block!important;content:"";pointer-events:none;position:absolute;inset:0;animation:beat-edge var(--beat) ease-out infinite}
+@keyframes beat-edge{from{box-shadow:inset 0 0 0 2px var(--gold)}to{box-shadow:inset 0 0 0 1px transparent}}
+#vcRoot .operator-scenes .operator-scene .vc-button{
+ position:relative;isolation:isolate;overflow:hidden;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:4px!important;padding:12px!important;border-radius:var(--curve)!important;
+ background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--tone) 21%,#0e1422),transparent 70%),linear-gradient(150deg,#1c2230,#0d121c)!important;
+ color:#fafaff!important;font-size:clamp(14px,1.35vw,21px)!important;font-weight:650!important;letter-spacing:.065em!important;text-shadow:none!important;
+}
+.emblem{width:min(70%,20vh);height:clamp(94px,20vh,265px);color:var(--tone);pointer-events:none;flex:none}
+.emblem>path{filter:drop-shadow(0 0 5px var(--tone))}
+.operator-selected .emblem g{transform-origin:0 0;animation:unfold .8s cubic-bezier(.2,.8,.3,1)}
+@keyframes unfold{from{opacity:.25;transform:rotate(-23deg) scale(.68)}to{opacity:1;transform:rotate(0deg)}}
+@media(max-width:739px){
+ #vcRoot .operator-scenes .operator-scene .vc-button{padding:8px!important;font-size:13px!important;min-height:126px!important}
+ .emblem{width:80%;height:clamp(84px,12.5vh,128px)}
+ #vcRoot .resonance-tempo .vc-button{font-size:11px!important;gap:2px!important;padding:4px!important}
+ #vcRoot .beat-dots{gap:3px}
+ #vcRoot .tap-pad{width:clamp(55px,16vw,68px)}
+ #vcRoot #tapReading span{font-size:11px!important}
+}
+@media(min-width:740px) and (max-height:540px){
+ #vcRoot .tap-pad{width:60px}
+ #vcRoot .operator-scenes .operator-scene .vc-button{flex-direction:row!important;padding:6px!important;min-height:100px!important;font-size:12px!important;letter-spacing:.02em!important}
+ .emblem{height:87px;width:40%}
+}
+@media(min-width:740px) and (orientation:portrait){
+ #vcRoot .operator-scenes{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #vcRoot .operator-scenes .operator-scene .vc-button{min-height:clamp(140px,21vh,258px)!important}
+ .emblem{height:clamp(105px,16vh,188px)}
+}
+@media(prefers-reduced-motion:reduce){.emblem g,#vcRoot .resonance-tempo .pulsing::before{animation:none!important}}
+}
+
+@layer instrumento {
+#vcRoot .operator-page:not([data-console="MOVIMENTO AVANÇADO"]) .operator-heading{display:none!important}
+#vcRoot .operator-master{display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;align-items:center;padding:0 8px!important;min-height:0!important}
+#vcRoot .operator-master>.vc-frame-content{display:contents!important}
+#vcRoot .operator-master .vc-slider{display:grid!important;grid-template-columns:minmax(0,1fr) 56px!important;align-items:center;height:62px!important;min-height:0!important;gap:8px;margin:0!important}
+#vcRoot .operator-master .slider-caption{display:none!important}
+#vcRoot .operator-master .slider-value{grid-area:1/2;font-size:16px!important}
+#vcRoot .operator-master .slider-track{grid-area:1/1;min-height:44px!important;width:100%!important}
+#vcRoot .operator-master input.range-vertical{writing-mode:horizontal-tb!important;direction:ltr!important;width:100%!important;height:56px!important;touch-action:pan-y}
+#vcRoot .operator-master input.range-vertical::-webkit-slider-runnable-track{width:100%!important;height:6px!important;border:0!important;background:linear-gradient(to right,var(--accent) var(--slider-fill,0%),var(--track) var(--slider-fill,0%))!important}
+#vcRoot .operator-master input.range-vertical::-moz-range-track{height:6px;background:var(--track)}
+#vcRoot .operator-master input.range-vertical::-moz-range-progress{height:6px;background:var(--accent)}
+#app .topbar,#vcRoot{padding-inline:max(var(--unit),env(safe-area-inset-left),env(safe-area-inset-right))!important}
+#app .topbar{padding-top:max(6px,env(safe-area-inset-top))!important}
+#vcRoot{padding-bottom:max(var(--unit),env(safe-area-inset-bottom))!important}
+@media(max-width:739px){
+ #vcRoot{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:740px) and (max-height:540px){
+ #app .topbar{padding-top:2px!important}
+}
+@media(min-width:740px) and (orientation:portrait){
+ #app #vcRoot .resonance-buttons{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #vcRoot .resonance-buttons .resonance-card{min-height:clamp(95px,12.1vh,168px)!important;padding:22px!important;gap:12px!important}
+ #vcRoot .resonance-buttons .resonance-card strong{font-size:25px!important}
+ #vcRoot .resonance-sliders:has(.palette-label){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #vcRoot .resonance-sliders .vc-slider{grid-area:1/2}
+ #vcRoot .resonance-sliders .palette-options{grid-row:3!important}
+ #vcRoot .live-tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #vcRoot .live-accents{grid-column:1/-1!important}
+ #vcRoot .operator-move-scene-buttons{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #vcRoot .operator-page:is([data-console=CORES],[data-console=MOVIMENTOS]) .vc-button{min-height:80px!important;font-size:16px!important}
 }
 }

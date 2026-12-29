@@ -15,7 +15,7 @@ const palco = (() => {
   function icon(path) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>';
   }
-  let paint, plan, lastSample=0, lastQuery=0, pendingAt=0, black=false;
+  let paint, readTechnical, lastSample=0, lastQuery=0, pendingAt=0, black=false;
   let request, visibleCard, observer;
   const fixtureGroups = [Array.from({length:16},(_,i)=>10*i),[282,297,312,327]];
   const overrides = new Set();
@@ -29,15 +29,62 @@ const palco = (() => {
   }
   const ready = () => operatorConnected() && operatorCompatible && !vcRoot.inert;
   const query = (universe,start,count) => sendMessage(['QLC+API','getChannelsValues',universe,start,count].join('|'));
+  // Mesma amostra do monitor de saída. Nenhum relógio ou pedido extra.
+  const line = el('parLine');
+  const lenses = Array.from({length:16}, () => line.appendChild(document.createElement('i')));
+  const levels = [];
+  function renderLine(frame) {
+    line.removeAttribute('data-stale');
+    lenses.forEach((lens,i) => {
+      const a = 10*i;
+      const white = frame[a+4];
+      const dim = frame[a] * Math.min(1,(white+Math.max(frame[a+1],frame[a+2],frame[a+3]))/255);
+      const color = [1,2,3].map(j => Math.min(255,frame[a+j]+white)).join(' ');
+      const value = dim+' '+color;
+      if(levels[i]===value)return;
+      levels[i]=value;
+      lens.style.setProperty('--signal',dim/255);
+      lens.style.color='rgb('+color+')';
+    });
+  }
+  function stageControls() {
+    const cult=vcRoot.querySelector('.operator-cult-body');
+    const all=vcRoot.querySelector('.operator-general-actions');
+    if(cult && all)cult.prepend(all);
+    const swatches={BRANCO:'#fff',AMBAR:'#ffb046',AZUL:'#448dff',ROXO:'#b16aff',
+      VERMELHO:'#ff484f',VERDE:'#44df95',ROSA:'#ff76bf',CIANO:'#3bf0fb',
+      AMARELO:'#ffdc54',LAVANDA:'#b2acff',TURQUESA:'#38ead4',
+      QUENTE:'#ffbf81',NEUTRO:'#ffefda',FRIO:'#c8e5ff'};
+    vcRoot.querySelectorAll('.operator-color').forEach(btn=>{
+      btn.style.setProperty('--chip',swatches[widget(btn.dataset.id)?.caption] || 'var(--accent)');
+    });
+    const palette=vcRoot.querySelector('.palette-label');
+    if(palette) {
+      const samples=document.createElement('span');
+      samples.className='current-samples';
+      samples.setAttribute('aria-hidden','true');
+      palette.append(samples);
+    }
+  }
+  function showPalette() {
+    const samples=vcRoot.querySelector('.current-samples');
+    if(!samples || samples.dataset.index===String(resonanceStatus.palette))return;
+    const option=el('paletteOptions')?.children[resonanceStatus.palette];
+    if(!option)return;
+    samples.replaceChildren(...Array.from(option.querySelectorAll('i'),chip=>chip.cloneNode(false)));
+    samples.dataset.index=resonanceStatus.palette;
+  }
   function disconnect() {
+    line.dataset.stale='';
     lastSample=lastQuery=pendingAt=0;
     mirrorAt=0;
     black=false;
     overrides.clear();
     request=null;
+    artePalco.play(null);
     observer?.disconnect();
     document.body.classList.remove('in-black');
-    for(const item of el('stageStrip').children) put(item,'');
+    for(const item of el('stageStrip').querySelectorAll('span')) put(item,'');
     put(el('stageCue'),'Reconectando…');
   }
   function receive(message) {
@@ -67,7 +114,8 @@ const palco = (() => {
       if(count===376) {
 
         lastSample=performance.now();
-        plan?.draw(values);
+        renderLine(values);
+        if(state.selectedPage===4)readTechnical?.(values);
         paint?.monitor(values);
       }
       pendingAt=0;
@@ -95,6 +143,7 @@ const palco = (() => {
     }
     put(el('stageCue'),activeBlack?'BLACKOUT':request?'Enviado · '+request.name:current || 'Culto · —');
     put(el('stageLook'),live==='Inativo'?'Cena estática':live || '—');
+    el('stageTempo').toggleAttribute('data-bpm',!!resonanceStatus.bpm);
     put(el('stageTempo'),resonanceStatus.bpm ? resonanceStatus.bpm+' BPM':resonanceStatus.speed+'%');
     put(el('stageColor'),!resonanceStatus.code && (hasManualChannels(0)||hasManualChannels(1))?'RGBW manual':document.querySelector('.palette-label strong')?.textContent || 'Original');
     put(el('stageLevel'),'Master '+Math.round((widget(page===2?2609:43)?.value??0)*100/255)+'%');
@@ -110,11 +159,18 @@ const palco = (() => {
       visibleCard=card || null;
       if(card)observer.observe(card);
     }
-    if(now-lastSample>2500)plan?.stale();
+    const playing=visibleCard?.classList.contains('flow') && !black;
+    const pace=resonanceStatus.bpm ? resonanceStatus.bpm/120 : resonanceStatus.speed/100;
+    artePalco.play(playing ? visibleCard : null,resonanceStatus.paused ? 0 : pace);
+    if(!lastSample || now-lastSample>2500) {
+      line.dataset.stale='';
+    }
+    showPalette();
+    el('stageStrip').classList.toggle('performing',page===2);
     paint.status();
     if(now-pendingAt<1200 && pendingAt)return;
-    const map=page===3 || page===4;
-    if(now-lastQuery<(map?200:page===1?480:1500))return;
+    const technical=page===4;
+    if(now-lastQuery<(technical?200:page===1?480:1500))return;
     lastQuery=pendingAt=now;
     query(1,1,376);
     if(page===1 || now-lastMirrorQuery>1500 || !mirrorAt) {
@@ -276,79 +332,7 @@ const palco = (() => {
   function beamColor(value) {
     return ({20:'#ff4747',55:'#527aff',110:'#ffb537'})[value]||'#e7f4ff';
   }
-  function spatial() {
-    const grid=document.querySelector('.operator-move-scene-buttons');
-    const map=document.createElement('div');
-    map.className='floor';
-    grid.before(map);
-    const svgNS='http://www.w3.org/2000/svg';
-    const points=[[50,26],[50,65],[20,12],[50,9],[72,46],[15,47],[83,14],[50,43],[50,87],[82,84],[20,84]];
-    map.innerHTML=`<div class="hall"><svg viewBox="0 0 140 180" preserveAspectRatio="none" aria-hidden="true">
-      <defs><pattern id="seats" width="9" height="10" patternUnits="userSpaceOnUse"><rect width="6" height="6" rx="1" fill="#91aecb" opacity=".22"/></pattern></defs>
-      <rect width="140" height="40" fill="#4ce0db" opacity=".11"/>
-      <path d="M0 40H140M0 90H140" stroke="#8eacc1" stroke-width=".5"/>
-      <path d="M6 90H59V180H6Z M81 90H134V180H81Z" fill="url(#seats)"/>
-      </svg></div><div class="beam-readout"><b>Projeção estimada</b><small>Saída QLC+ · aguardando</small></div>`;
-    const hall=map.firstChild, svg=hall.firstChild, info=map.lastChild;
-    points.forEach(([x,y],i)=>{
-      const button=document.createElement('button');
-      button.style.left=x+'%';button.style.top=y+'%';
-      button.textContent=['Ministro','Igreja','Músicos','Púlpito','Cruzados','Laterais','Teto','Altar','Centro','Fundo','Corredor'][i];
-      button.onclick=()=>{if(ready())operatorEl({id:900+i}).click()};
-      hall.append(button);
-    });
-    const beams=[-4.17,-3.18,3.18,4.17].map((x,i)=>{
-      const source={x,y:3.75,z:.87};
-      const group=document.createElementNS(svgNS,'g');
-      const report=document.createElement('output');
-      info.append(report);
-      svg.append(group);
-      const rays=Array.from({length:5},()=>{
-        const line=document.createElementNS(svgNS,'line');
-        line.setAttribute('x1',70+x*10);line.setAttribute('y1',8.7);
-        line.setAttribute('stroke-width','1.5');
-        group.append(line);
-        return line;
-      });
-      return frame=>{
-        const a=200+i*20;
-        const pan=256*frame[a]+frame[a+1],tilt=256*frame[a+2]+frame[a+3];
-        const dim=frame[a+5],color=frame[a+7],prism=frame[a+9]>=8;
-        const rgb=beamColor(color);
-        const axis=hallProjection(i,source,operatorObservedFocus);
-        const effects=[prism?'Prisma':'',frame[a+8]?'Gobo '+frame[a+8]:'',frame[a+11]?'Uniforme':''].filter(Boolean);
-        put(report,'M'+(i+1)+'   '+Math.round(dim/2.55)+'%   ·   Cor '+color+'\nP '+((43520-pan)*90/10240).toFixed(1)+'°   T '+((tilt-32512)*100/28160).toFixed(1)+'°  '+effects.join(' '));
-        report.style.borderLeftColor=rgb;
-        group.style.opacity=dim/255;
-        rays.forEach((line,j)=>{
-          line.style.display=j && !prism?'none':'';
-          if(j&&!prism)return;
-          const [dx,dy,dz]=axis.direction(pan,tilt,j*Math.PI/2,j>0);
-          const reach=Math.min(dy>0?.85/dy:-3.75/dy,dz>0?24.13/dz:-.87/dz,dx>0?(7-x)/dx:(-7-x)/dx);
-          const endX=70+10*(x+reach*dx),endY=Math.min(179,8.7+reach*dz*10);
-          line.setAttribute('stroke',rgb);
-          const point=[endX,endY];
-          if (!point.every(Number.isFinite)) { line.style.display='none'; return; }
-          const previous=line.targetPoint || point;
-          if(previous[0]===point[0] && previous[1]===point[1] && line.targetPoint)return;
-          line.targetPoint=point;
-          line.setAttribute('x2',endX);
-          line.setAttribute('y2',endY);
-          if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            for(const [axis,k] of [['x2',0],['y2',1]]){
-              const anim=line.querySelector('[attributeName="'+axis+'"]') || document.createElementNS(svgNS,'animate');
-              anim.setAttribute('attributeName',axis);
-              anim.setAttribute('from',previous[k]);
-              anim.setAttribute('to',point[k]);
-              anim.setAttribute('dur','.24s');
-              if(!anim.parentNode)line.append(anim);
-              anim.beginElement();
-            }
-          }
-        });
-      };
-    });
-    const status=info.querySelector('small');
+  function technicalReadouts() {
     const technical=[...document.querySelectorAll('.move-numbers')].map((box,i)=>{
       const limits=document.createElement('small');
       limits.className='axis-limits';
@@ -372,19 +356,11 @@ const palco = (() => {
       editor.addEventListener('change',label);
       label();
     }
-    return {
-      draw(frame) {
-        if(state.selectedPage===4)technical.forEach(update=>update(frame));
-        if(state.selectedPage!==3 || !map.offsetWidth)return;
-        put(status,'DMX da mesa · Pan / Tilt');
-        beams.forEach(update=>update(frame));
-        [...hall.querySelectorAll('button')].forEach((btn,i)=>btn.setAttribute('aria-pressed',operatorEl({id:900+i}).getAttribute('aria-pressed')||'false'));
-      },
-      stale(){put(status,'Aguardando dados da mesa')}
-    };
+    return frame=>technical.forEach(update=>update(frame));
   }
   function mount(){
     request=null;
+    artePalco.play(null);
     observer?.disconnect();
     observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('flow',e.isIntersecting)));
     visibleCard=null;
@@ -393,13 +369,15 @@ const palco = (() => {
     document.querySelectorAll('.page-tab').forEach((tab,i)=>tab.insertAdjacentHTML('afterbegin',icon(icons[i])));
     document.querySelectorAll('.operator-scene .vc-button').forEach(btn=>{
       const index=widget(btn.dataset.id).functionId-192;
+      artePalco.emblem(btn,index);
       btn.style.setProperty('--duration',([1250,880,1080,1650,920,1450][index]||500)+'ms');
     });
     document.querySelectorAll('.live-accents button').forEach((button,i)=>{
       button.insertAdjacentHTML('afterbegin',icon([scenePaths[18],icons[3],'M8 4v16M16 4v16','M3 18v-3m6 3V9m6 9V6m6 12V2'][i]));
     });
+    stageControls();
     paint=colors();
-    plan=spatial();
+    readTechnical=technicalReadouts();
     refresh();
   }
   document.addEventListener('click',event=>{
@@ -420,84 +398,5 @@ const palco = (() => {
       btn.classList.add('sent');
     }
   },true);
-  // Geometria do simulador sala3d e referências calibradas da função 960.
-// Curva de Hermite monotônica. Não ultrapassa os pontos de referência.
-function pitchAt(points,t){
- const slopes=points.slice(1).map(([x,y],i)=>(y-points[i][1])/(x-points[i][0]));
- function tangent(i){
-  if(i===0)return slopes[0];
-  if(i===slopes.length)return slopes[i-1];
-  const a=slopes[i-1],b=slopes[i];
-  return a*b<=0?0:2*a*b/(a+b);
- }
- for(let i=0;i<slopes.length;i++){
-  const [x,y]=points[i],[next,to]=points[i+1];
-  if(t>next)continue;
-  const h=next-x,u=Math.max(0,(t-x)/h);
-  return y+(to-y)*u*u*(3-2*u)+h*u*(1-u)*((1-u)*tangent(i)-u*tangent(i+1));
- }
- return points[points.length-1][1];
-}
-// Semiabertura estimada. Na seção circular, (acos(k)-k*sqrt(1-k²))/π = 0,15.
-const beamSlope=.085, segmentCut=.58513742;
-function hallProjection(index,src,focus){
- const depth=6.5, resonanceRoof=6, resonanceAltar=7;
- const roof=resonancePosition(resonanceRoof,index);
- const front=resonancePosition(resonanceAltar,index);
- const church=resonancePosition(1,index);
- const yaw=pan=>(43520-pan)*2*Math.PI/65536;
- // Ângulos inferidos pela altura e pela distância horizontal até cada alvo.
- const elevation=(pose,y,z)=>Math.atan2((y-src.y)*Math.cos(yaw(pose.pan)),z-src.z);
- const floor=z=>elevation(front,.02,z);
- const points=[
-  [roof.tilt,elevation(roof,4.6,25)+Math.atan(segmentCut*beamSlope)],
-  [church.tilt,elevation(church,.02,14)],
-  [front.tilt-2816,floor(depth+1.32)],
-  [front.tilt,floor(depth)],
-  [front.tilt+2816,floor(depth-1.32)],
-  [32512,-Math.PI/2]
- ];
- // Os pares de palco têm Pan e Tilt próximos mas destinos distintos.
- // Correções locais, contínuas e sem sobreposição na trajetória entre as memórias.
- const targets=[{pose:resonancePosition(0,index),z:3.52},{pose:resonancePosition(3,index),z:2.65}];
- const separation=Math.hypot(targets[0].pose.pan-targets[1].pose.pan,
-  targets[0].pose.tilt-targets[1].pose.tilt);
- for(const target of targets){
-  const dz=target.z-src.z;
-  target.yaw=Math.atan2(-src.x,dz);
-  target.pitch=Math.atan2(.615-src.y,Math.hypot(src.x,dz));
- }
- return {roof,front,direction(pan,tilt,theta,prism){
-  let a=yaw(pan),b=pitchAt(points,tilt);
-  if(focus===1 || focus===4)for(const target of targets){
-   const {pose}=target;
-   const d=Math.hypot(pan-pose.pan,tilt-pose.tilt);
-   const weight=1-resonanceSmooth(d/Math.max(1,Math.min(separation,1200)));
-   a+=weight*(target.yaw-yaw(pose.pan));
-   b+=weight*(target.pitch-pitchAt(points,pose.tilt));
-  }
-  const sa=Math.sin(a),ca=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b);
-  // Deslocamentos ortogonais ao eixo óptico, inclusive perto da vertical.
-  const radius=prism?Math.tan(.045):0;
-  const dx=radius*Math.cos(theta),dy=radius*Math.sin(theta);
-  return [sa*cb+ca*dx-sa*sb*dy,sb+cb*dy,ca*cb-sa*dx-ca*sb*dy];
- }};
-}
-
-var resonancePanSnapshots = [[[39, 45696], [68, 39821], [100, 33280], [100, 33280]], [[100, 33280], [100, 33280], [100, 33280], [100, 33280]], [[100, 33280], [100, 33280], [100, 33280], [100, 33280]], [[55, 42432], [81, 37210], [100, 33280], [100, 33280]], [[71, 39168], [52, 43085], [100, 33280], [100, 33280]], [[100, 33280], [100, 33280], [52, 43085], [74, 38515]], [[100, 33280], [97, 33946], [100, 33280], [97, 33946]], [[100, 33280], [100, 33280], [100, 33280], [100, 33280]]];
-var resonanceTiltSnapshots = [[[47, 17626], [61, 21542], [61, 21542], [47, 17626]], [[31, 13056], [31, 13056], [31, 13056], [31, 13056]], [[96, 31334], [96, 31334], [96, 31334], [96, 31334]], [[43, 16320], [54, 19584], [54, 19584], [43, 16320]], [[22, 10445], [22, 10445], [22, 10445], [22, 10445]], [[19, 9792], [22, 10445], [22, 10445], [22, 10445]], [[12, 7834], [12, 7834], [12, 7834], [12, 7834]], [[70, 24154], [70, 24154], [70, 24154], [70, 24154]]];
-function resonanceSmooth(value) {
-  const t=Math.min(1,Math.max(0,value));
-  return t*t*(3-2*t);
-}
-function resonancePosition(scene,index) {
-  const id=800+8*scene+2*index;
-  const pan=state.widgets[id].data.value, tilt=state.widgets[id+1].data.value;
-  const x=resonancePanSnapshots[scene][index],y=resonanceTiltSnapshots[scene][index];
-  return {
-    pan:pan===50?43520:pan===x[0]?x[1]:Math.round(53760-pan*204.8),
-    tilt:tilt===y[0]?y[1]:Math.round(4352+tilt*281.6)
-  };
-}
   return {mount,refresh,receive,disconnect};
 })();

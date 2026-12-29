@@ -485,7 +485,7 @@ function operatorReflow(vcData) {
     el.classList.toggle('operator-color', colorNames.has(caption));
     el.classList.toggle('operator-danger', caption === 'BLACKOUT');
     el.setAttribute('role', 'button'); el.tabIndex = 0;
-    el.setAttribute('aria-label', el.textContent.trim());
+    el.setAttribute('aria-label', el.dataset.id==='2700' ? 'TAP BPM' : el.textContent.trim());
     el.addEventListener('keydown', ev => {
       if (ev.repeat && el.dataset.id === '2700' && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); return; }
       if ((ev.key === 'Enter' || ev.key === ' ') && operatorConnected()) { ev.preventDefault(); el.click(); }
@@ -740,12 +740,15 @@ function resonancePanel(page, children) {
   const tempo = operatorContainer(sliders, 'resonance-tempo', 'Sincronizar com a música');
   const tapWidget = children.find(widget => widget.id === 2700);
   const tap = operatorEl(tapWidget);
-  tap.textContent = 'TAP BPM';
+  const pad = document.createElement('span');
+  pad.className = 'tap-pad';
+  pad.textContent = 'TAP BPM';
   const beats = document.createElement('span');
   beats.className = 'beat-dots';
   beats.setAttribute('aria-hidden','true');
   for (let i=0; i<4; i++) beats.appendChild(document.createElement('i'));
-  tap.appendChild(beats);
+  pad.appendChild(beats);
+  tap.replaceChildren(pad);
   tap.setAttribute('aria-describedby', 'tapReading');
   const hit = () => {
     if (operatorConnected() && !vcRoot.inert) {
@@ -767,7 +770,9 @@ function resonancePanel(page, children) {
   reading.id = 'tapReading';
   reading.setAttribute('aria-live', 'polite');
   reading.replaceChildren(document.createElement('strong'), document.createElement('span'));
-  tempo.append(tap, reading);
+  // A leitura faz parte do alvo. O mesmo pointerdown cobre toda a superfície.
+  tap.appendChild(reading);
+  tempo.appendChild(tap);
   const master = children.find(entry => entry.id === 2609);
   const intensity = operatorEl(master);
   intensity.querySelector('input[type=range]').setAttribute('aria-label', master.caption);

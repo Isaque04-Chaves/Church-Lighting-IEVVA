@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     m=p.evaluate('''()=>{const root=document.querySelector(`.operator-page[data-page-index="${state.selectedPage}"]`);const buttons=[...root.querySelectorAll('.vc-button')].filter(x=>x.checkVisibility());return {page:root.dataset.console,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,buttons:buttons.length,minWidth:Math.min(...buttons.map(x=>x.getBoundingClientRect().width)),minHeight:Math.min(...buttons.map(x=>x.getBoundingClientRect().height)),lastButton:Math.max(...buttons.map(x=>x.getBoundingClientRect().bottom))}}''')
     assert m['scrollWidth']<=w,(w,h,m)
     assert m['minWidth']>=44 and m['minHeight']>=44,(w,h,m)
-    if i==3:assert p.locator('.floor').is_visible() and p.locator('.hall button').count()==11
+    if i==3:assert p.locator('.operator-move-scene-buttons .vc-button:visible').count()==10 and p.locator('[data-id="908"]:visible').count()==1
     # Scrolling reaches every enabled button rather than clipping off-screen content.
     root=p.locator('.operator-page').nth(i)
     for button in root.locator('.vc-button').all():

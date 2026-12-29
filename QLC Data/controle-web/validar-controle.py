@@ -50,8 +50,10 @@ def visit_sections(current, name):
             button.click()
         for details in current.locator('details:visible').all():
             assert not details.evaluate('el => el.open')
-            details.locator('summary').first.click()
-            assert details.evaluate('el => el.open')
+            summary=details.locator(':scope > summary')
+            summary.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+            summary.click()
+            assert details.evaluate('el => el.open'), (name,summary.inner_text(),summary.bounding_box())
         collect()
         for summary in current.locator('details:visible > summary').all():
             summary.click()
