@@ -9,7 +9,7 @@ import sys
 r=E.parse(sys.argv[1]);n={'q':r.getroot().nsmap[None]}
 for x in r.xpath('//q:InputOutputMap//*[@Plugin]',namespaces=n):
  assert x.get('Plugin')=='Loopback' or (x.get('Plugin')=='ArtNet' and x.get('UID')=='127.0.0.1' and x.find('q:PluginParameters',n).get('outputIP')=='127.0.0.2')`,workspace]);
-const report={physicalOutput:false,engine:'QLC+ 5.2.2',checks:[],positions:[]};
+const report={physicalOutput:false,engine:null,checks:[],positions:[]};
 const ws=new WebSocket(`ws://127.0.0.1:${port}/qlcplusWS`),sleep=ms=>new Promise(r=>setTimeout(r,ms));let pending;
 ws.onmessage=e=>{const s=String(e.data);if(pending&&s.startsWith(pending.prefix)){const p=pending;pending=null;clearTimeout(p.timer);p.resolve(s);}};
 function query(q){return new Promise((resolve,reject)=>{assert(!pending);pending={prefix:q.split('|').slice(0,2).join('|')+'|',resolve,timer:setTimeout(()=>{pending=null;reject(Error(q));},5000)};ws.send(q);});}
@@ -19,6 +19,7 @@ const read=async()=>(await fetch(`http://127.0.0.1:${port}/vc.json`)).json(),add
 function limited(scene,move,axis){const requested=Math.round(65280*report.positions[scene*8+move*2+axis]/100),raw=requested;return axis===0?Math.max(33280,Math.min(53760,raw)):Math.max(4352,Math.min(32512,raw));}
 const ok=s=>{console.log('PASS '+s);report.checks.push(s);};
 ws.onopen=async()=>{try{
+ report.engine=await require('./versao-qlc.cjs')(port);
  const consoleData=await read();for(const id of [504,2130,2131,2132,2133])assert(!find(consoleData,id),`Controle de pisca disponível: ${id}`);
  const beforeStart=await values();ws.send('VC_PAGE|3');await sleep(200);
  const mem=[25,35,40,45,55,25,75,30];for(let i=0;i<8;i++)ws.send(`${800+i}|${mem[i]}`);await sleep(250);ws.send('900|255');await sleep(900);let v=await values();for(let m=0;m<4;m++)for(let axis=0;axis<2;axis++){const raw=Math.round(65280*mem[m*2+axis]/100),expected=Math.max(axis?4352:33280,Math.min(axis?32512:53760,raw)),a=addr[m]+axis*2;assert.equal(v[a]*256+v[a+1],expected);}ok('Chamar cena na nova página antes de visitar Avançado aplica os quatro focos');

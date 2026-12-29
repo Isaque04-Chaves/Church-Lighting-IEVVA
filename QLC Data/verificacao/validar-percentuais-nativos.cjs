@@ -7,7 +7,7 @@ r=E.parse(sys.argv[1]);n={'q':r.getroot().nsmap[None]}
 assert all(x.get('Plugin')=='Loopback' and x.get('Line')=='0' and x.getparent().get('ID')=='2' for x in r.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback',namespaces=n))
 for i in range(847,855):
  f=r.find('q:Engine/q:Function[@ID="%s"]'%i,n);assert f is not None and f.get('Type')=='Script';assert not any('setFixture' in (c.text or '') for c in f.findall('q:Command',n))`,workspace]);
-const report={at:new Date().toISOString(),engine:'QLC+ 5.2.2',physicalOutput:false,testSHA256:createHash('sha256').update(fs.readFileSync(workspace)).digest('hex'),checks:[]};
+const report={at:new Date().toISOString(),engine:null,physicalOutput:false,testSHA256:createHash('sha256').update(fs.readFileSync(workspace)).digest('hex'),checks:[]};
 const ws=new WebSocket(`ws://127.0.0.1:${port}/qlcplusWS`),sleep=ms=>new Promise(r=>setTimeout(r,ms));let pending;
 ws.onmessage=e=>{const s=String(e.data);if(pending&&s.startsWith(pending.prefix)){const p=pending;pending=null;clearTimeout(p.timer);p.resolve(s);}};
 function query(q){assert(!pending);return new Promise((resolve,reject)=>{pending={prefix:q.split('|').slice(0,2).join('|')+'|',resolve,timer:setTimeout(()=>{pending=null;reject(Error(q));},5000)};ws.send(q);});}
@@ -17,6 +17,7 @@ async function read(){return(await fetch(`http://127.0.0.1:${port}/vc.json`)).js
 const addr=[200,220,240,260],pads=[283,287,291,295];const ok=s=>{report.checks.push(s);console.log('PASS '+s);};
 async function readings(){const v=await values(),data=await read();for(let i=0;i<4;i++)for(let axis=0;axis<2;axis++){const widget=find(data,701+i*3+axis);assert.equal(widget.valueDisplay,'Percentage');assert.equal(widget.sliderMode,'Adjust');const p=addr[i]+axis*2,expected=Math.min(100,(v[p]*256+v[p+1])*100/65280);assert(Math.round(widget.value*100/255)===Math.round(expected),`MOVE ${i+1} ${axis}: leitura ${widget.value}, esperado ${expected}%`);}return v;}
 ws.onopen=async()=>{try{
+ report.engine=await require('./versao-qlc.cjs')(port);
 
  ws.send('VC_PAGE|4');ws.send('QLC+API|setFunctionStatus|389|1');await sleep(350);
  for(let i=0;i<4;i++){

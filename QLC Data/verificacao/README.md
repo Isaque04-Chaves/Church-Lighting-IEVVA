@@ -45,7 +45,7 @@ python wiki/preparar-teste-loopback.py --somente-interno --entrada infraestrutur
 ```
 
 1. Inspecione todos os Input, Output e Feedback do XML da cópia. Com a opção acima, só pode haver Loopback 1 na linha 0 do universo de índice 2. Confira a ausência de saída USB e de rede externa.
-2. Abra a cópia em QLC+ 5.2.2 isolado da produção, no modo de operação. Para testes web, instale a [interface da mesma revisão](../controle-web/CONFIGURACAO.md) nessa instância. Verifique o processo que possui a porta e o endereço real antes de abrir clientes.
+2. Abra a cópia em QLC+ 5.2.2 ou 5.3.1 isolado da produção, no modo de operação. Para testes web, instale a [interface da mesma revisão](../controle-web/CONFIGURACAO.md) nessa instância. Verifique o processo que possui a porta e o endereço real antes de abrir clientes.
 3. Nos exemplos seguintes, substitua `PORTA` pelo número de porta do processo isolado e `COPIA.qxw` pelo caminho completo da cópia. O arquivo e o processo precisam corresponder. A validação pode mudar a memória da sessão de teste. Reabra a cópia entre cenários que exigem abertura limpa.
 
 ```sh
@@ -91,3 +91,5 @@ Na revisão da base `1a983bb`, as referências literais em botões, controles Ad
 | 961–964 e 970–975 | São os comandos da coleção anterior de dez ressonâncias, preservada para reativação. |
 
 A revisão preservou os 901 IDs. Antes de consolidar duas cenas de conteúdo igual, confira quem inicia, consulta e interrompe cada ID, incluindo comandos web e intervalos calculados pelos scripts.
+
+Veja o [ensaio de compatibilidade](compatibilidade-531.md). Os verificadores de motor e MOVEs que emitem relatórios consultam a versão real em `/vc.json` antes dos comandos e rejeitam versões fora desse par.

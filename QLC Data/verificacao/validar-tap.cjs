@@ -129,7 +129,7 @@ const long = run(series(120, 8), 3600000);
 assert(Math.abs(long.beat - 7200) < 0.001);
 console.log('PASS 45–200 BPM, jitter, duplicados, toque extra, lacuna, retomada, 180 pares e 1 h de relógio');
 
-const expected = [4, 2, 4, 4, 8, 4, 8, 8, 8, 16, 4, 4, 4, 8, 8, 8, 4, 16, 8, 16];
+const expected = [4, 2, 4, 4, 8, 4, 8, 8, 8, 16, 4, 4, 4, 8, 8, 8, 8, 12, 8, 16];
 assert.deepEqual(Array.from(ctx.tapPhrases, p => p.beats), expected);
 function frameAt(state, beat, amount = 1) {
   return ctx.resonanceRender(state, 0, ctx.resonanceBlankFrame(), ctx.resonancePosition, 0, {beat, blend: amount});
@@ -209,6 +209,7 @@ const engine = {
   },
   getFunctionAttribute(id, index) {
     if (id === 992) return 0;
+    if (id === 1100) return index === 2 ? 100 : 0;
     if (id === 982) return attr[index];
     assert([968,969].includes(id));
     return 255;
@@ -290,3 +291,26 @@ const button = vm.createContext({
 });
 vm.runInContext(script, motor, {timeout: 8000});
 console.log('PASS abertura, Estático, Tap, trocas interrompidas, parada, Blackout, manual e retomada');
+
+// O retorno de Pan/Tilt não pode simular uma intervenção de luz.
+const base = motor.resonanceBlankFrame();
+motor.resonanceMode = 0;
+motor.resonanceService = null;
+motor.resonanceArmAt = date.now() + 1;
+motor.resolveCommands(base, false, date.now());
+const probe = () => motor.resolveCommands(base, false, date.now() + 40);
+base[24][0] = 170;
+for (let i = 0; i < 8; i++) probe();
+assert.equal(motor.resonanceGuard, 0);
+base[23][0] = 128;
+for (let i = 0; i < 5; i++) probe();
+assert.equal(motor.resonanceGuard, 5);
+base[23][0] = 0;
+probe();
+assert.equal(motor.resonanceGuard, 0);
+base[0][0] = 255;
+for (let i = 0; i < 5; i++) probe();
+assert.equal(motor.resonanceMode, 0);
+probe();
+assert.equal(motor.resonanceMode, -1);
+console.log('PASS pads ignorados, cancelamento transitório e devolução no sexto ciclo');

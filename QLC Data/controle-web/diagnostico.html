@@ -19,7 +19,7 @@ li {border-top:1px solid #31445b;padding:10px 0}
 time {margin-right:14px}
 </style>
 <header><h1>IEVVA · Diagnóstico</h1><span id="status" role="status">Conectando…</span></header>
-<p>Motor de iluminação · QLC+ 5.2.2</p>
+<p>Motor de iluminação · <span id="qlcVersion">Consultando QLC+…</span></p>
 <section aria-label="Saúde do sistema">
 <article>Geral<strong id="health">Aguardando</strong></article>
 <article>WebSocket<strong id="link">Conectando</strong></article>
@@ -58,7 +58,7 @@ function health(){
 function commandStatus(label){
     field('ack').textContent=label;
     addEvent(label,new Date());
-    historyRows.push({time:new Date().toISOString(),command:label});
+    historyRows.push({engineVersion,time:new Date().toISOString(),command:label});
     if(historyRows.length>3600) historyRows.shift();
     health();
 }
@@ -83,7 +83,7 @@ let previous = '', sequence = 0, updated = 0;
 function record(label, sample) {
     const date = new Date();
     if (sample || previous !== label) {
-        historyRows.push({time:date.toISOString(), status:label, ...sample});
+        historyRows.push({engineVersion,time:date.toISOString(), status:label, ...sample});
         if (historyRows.length > 3600) historyRows.shift();
     }
     if (previous === label) return;
@@ -137,6 +137,24 @@ function receive(values,rtt,code) {
     });
     record(label,{code,hz,gapMs,workMs,late,rejected,blackout,rttMs:rtt,sequence:flag&127});
 }
+let engineVersion = null;
+async function identifyEngine(socket) {
+    engineVersion = null;
+    field('qlcVersion').textContent = 'Consultando QLC+…';
+    try {
+        const response = await fetch('/vc.json', {cache:'no-store', signal:AbortSignal.timeout(4000)});
+        if (!response.ok) throw Error();
+        const {app} = await response.json();
+        if (!app?.version) throw Error();
+        if (socket.readyState !== WebSocket.OPEN) return;
+        engineVersion = app.version;
+        const supported = ['5.2.2','5.3.1'].includes(engineVersion);
+        field('qlcVersion').textContent = 'QLC+ ' + engineVersion +
+            (supported ? ' · Versão compatível' : ' · Versão não homologada para o painel');
+    } catch {
+        if (socket.readyState === WebSocket.OPEN) field('qlcVersion').textContent = 'QLC+ · Versão indisponível';
+    }
+}
 function connect() {
     const socket = new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/qlcplusWS');
     let sent = null, timer;
@@ -156,6 +174,7 @@ function connect() {
     socket.onopen = ()=>{
         clearTimeout(timeout);
         field('link').textContent='Conectado';
+        identifyEngine(socket);
         if(opened) field('retries').textContent=String(++reconnects);
         opened=true;
         health();
@@ -179,6 +198,8 @@ function connect() {
         sent=null;
     };
     socket.onclose=()=>{
+        engineVersion = null;
+        field('qlcVersion').textContent = 'QLC+ · Desconectado';
         clearTimeout(timeout);
         clearInterval(timer);
         field('link').textContent='Desconectado';

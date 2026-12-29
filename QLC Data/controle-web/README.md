@@ -31,6 +31,10 @@ O [instalador](instalar-controle.py) exige os arquivos nativos `webaccess-v5.js`
 
 ## Contrato da interface
 
+O painel aceita QLC+ 5.2.2 e 5.3.1. A página Ressonância é localizada pelo título porque os IDs de página em `/vc.json` mudam entre versões. O TAP e a paleta continuam usando os controles 2701 e 2719, inclusive ao reconectar com outra aba aberta.
+
+O diagnóstico consulta a versão ao conectar e reconectar. A indicação de compatibilidade refere-se à versão do QLC+. A conferência do projeto cabe ao painel. O campo `engineVersion` do histórico fica nulo enquanto a versão é desconhecida.
+
 - `operatorCompatibility` verifica a versão, ordem e grafia das páginas, escalas, pads, destinos e vínculos. A sequência é CULTO, CORES, RESSONÂNCIA, MOVIMENTOS, MOVIMENTO AVANÇADO. O perfil Operador oculta a última. Movimentos mantém Parar efeitos no cabeçalho e Padrão óptico em Efeitos.
 - Pads 283/287/291/295, barras de memória 800–887 com máximo 100 e botões 900–910 são verificados em conjunto. Os indicadores 2004–2036 usam faixa interna 255. A apresentação traduz os valores relativos dos eixos.
 - Acender/Apagar usa 258/259 → 216/217. O brilho dos quatro fica em 503. O botão 2290 chama a função 880. O slider de memória 880 é outro objeto. As quatro combinações de cor são verificadas em 2160–2163 → 876–879.

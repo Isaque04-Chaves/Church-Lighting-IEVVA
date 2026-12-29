@@ -9,7 +9,7 @@ import sys
 r=E.parse(sys.argv[1]);n={'q':r.getroot().nsmap[None]}
 for x in r.xpath('//q:InputOutputMap//*[@Plugin]',namespaces=n):
  assert x.get('Plugin')=='Loopback' or (x.get('Plugin')=='ArtNet' and x.get('UID')=='127.0.0.1' and x.find('q:PluginParameters',n).get('outputIP')=='127.0.0.2')`,workspace]);
-const report={physicalOutput:false,engine:'QLC+ 5.2.2',checks:[],positions:[]};
+const report={physicalOutput:false,engine:null,checks:[],positions:[]};
 const ws=new WebSocket(`ws://127.0.0.1:${port}/qlcplusWS`),sleep=ms=>new Promise(r=>setTimeout(r,ms));let pending;
 ws.onmessage=e=>{const s=String(e.data);if(pending&&s.startsWith(pending.prefix)){const p=pending;pending=null;clearTimeout(p.timer);p.resolve(s);}};
 function query(q){return new Promise((resolve,reject)=>{assert(!pending);pending={prefix:q.split('|').slice(0,2).join('|')+'|',resolve,timer:setTimeout(()=>{pending=null;reject(Error(q));},5000)};ws.send(q);});}
@@ -18,6 +18,7 @@ function find(o,id){if(!o||typeof o!=='object')return;if(o.id===id)return o;for(
 const read=async()=>(await fetch(`http://127.0.0.1:${port}/vc.json`)).json(),addr=[200,220,240,260],pads=[283,287,291,295];
 const ok=s=>{console.log('PASS '+s);report.checks.push(s);};
 ws.onopen=async()=>{try{
+ report.engine=await require('./versao-qlc.cjs')(port);
  const pan=v=>(43520-v)*90/10240,tilt=v=>(v-32512)*100/28160;
  const positions=async()=>{const v=await values();return addr.map(a=>[pan(v[a]*256+v[a+1]),tilt(v[a+2]*256+v[a+3])]);};
  function near(a,b){assert(Math.abs(a-b)<.01,`${a} != ${b}`);}

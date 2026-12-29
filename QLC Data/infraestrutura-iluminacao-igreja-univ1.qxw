@@ -25842,9 +25842,9 @@
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20quedas%20para%20zero%20tamb%C3%A9m%20no%20tick%20seguinte%20%2840%20ms%29%3B%20demais%20valores%20passam</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20imediatamente.%20Estrobo%2Fmodos%20discretos%20e%20PAN%2FTILT%20n%C3%A3o%20s%C3%A3o%20filtrados.</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20fixtureIndex%20%3D%200%3B%20fixtureIndex%20%3C%20accepted.length%3B%20fixtureIndex%2B%2B%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20channels%20%3D%20fixtureIndex%20%3C%2024%20%3F%20%5B0%2C%201%2C%202%2C%203%2C%204%5D%20%3A%20%5B5%5D%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20for%20%28var%20c%20%3D%200%3B%20c%20%3C%20channels.length%3B%20c%2B%2B%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20channelIndex%20%3D%20channels%5Bc%5D%2C%20key%20%3D%20fixtureIndex%20%2B%20%27%3A%27%20%2B%20channelIndex%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20first%20%3D%20fixtureIndex%20%3C%2024%20%3F%200%20%3A%205%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20for%20%28var%20channelIndex%20%3D%20first%3B%20channelIndex%20%3C%3D%20%28first%20%3D%3D%3D%200%20%3F%204%20%3A%205%29%3B%20channelIndex%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20key%20%3D%20fixtureIndex%20%2A%206%20%2B%20channelIndex%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20previous%20%3D%20resonanceStableBase%20%26%26%20resonanceStableBase%5BfixtureIndex%5D%5BchannelIndex%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20%28accepted%5BfixtureIndex%5D%5BchannelIndex%5D%20%3D%3D%3D%200%20%26%26%20previous%20%3E%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20%28%21resonanceZeroPending%5Bkey%5D%29%20%7B</Command>
@@ -26298,7 +26298,13 @@
    <Command>%20%20%20%20%20%20%20%20continuousMoves%3AcontinuousMoves%2C%20protectMoves%3A%21continuousMoves%7D%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>function%20resolveCommands%28base%2C%20baseLight%2C%20black%2C%20now%29%20%7B</Command>
+   <Command>%2F%2F%20S%C3%B3%20os%2024%20aparelhos%20de%20luz%20participam%20da%20detec%C3%A7%C3%A3o%20manual.%20O%20espelho</Command>
+   <Command>%2F%2F%20pode%20mudar%20ap%C3%B3s%20a%20leitura%2C%20por%20isso%20a%20refer%C3%AAncia%20%C3%A9%20uma%20c%C3%B3pia%20independente.</Command>
+   <Command>function%20captureLightBase%28base%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28resonanceBaseline%20%26%26%20sameMirror%28resonanceBaseline%2C%20base%29%29%20return%20resonanceBaseline%3B</Command>
+   <Command>%20%20%20%20return%20resonanceCopy%28base.slice%280%2C%2024%29%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20resolveCommands%28base%2C%20black%2C%20now%29%20%7B</Command>
    <Command>%20%20%20%20var%20request%20%3D%20Engine.getFunctionAttribute%28982%2C%203%29%3B</Command>
    <Command>%20%20%20%20%2F%2F%20Preserva%200%2F16%20%28devolu%C3%A7%C3%A3o%29%2C%201..10%20e%2011%20%28parada%20interna%29.</Command>
    <Command>%20%20%20%20%2F%2F%20A%20segunda%20s%C3%A9rie%20usa%2033..42%20e%2065..74%20sem%20colis%C3%A3o%20com%20os%20pulsos%20antigos.</Command>
@@ -26315,7 +26321,7 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20activateState%28command%2C%20now%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28command%20%3D%3D%3D%20resonanceStop%20%26%26%20resonanceMode%20%3E%3D%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceService%20%3D%20resonanceRest%28base%2C%20resonanceComposed%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceBaseline%20%3D%20baseLight%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceBaseline%20%3D%20captureLightBase%28base%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceGuard%20%3D%200%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceFade%20%3D%20%7Bfrom%3AresonanceCopy%28resonanceComposed%29%2Cstart%3Anow%2Clength%3AengineTiming.serviceMs%7D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceMode%20%3D%20-1%3B</Command>
@@ -26325,11 +26331,11 @@
    <Command></Command>
    <Command>%20%20%20%20var%20watchBase%20%3D%20resonanceMode%20%3E%3D%200%20%3F%20now%20%3E%3D%20resonanceArmAt%20%3A%20resonanceService%20%26%26%20%21resonanceFade%3B</Command>
    <Command>%20%20%20%20if%20%28%21black%20%26%26%20watchBase%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28resonanceBaseline%20%21%3D%3D%20baseLight%29%20resonanceGuard%2B%2B%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28%21resonanceBaseline%20%7C%7C%20%21sameMirror%28resonanceBaseline%2C%20base%29%29%20resonanceGuard%2B%2B%3B</Command>
    <Command>%20%20%20%20%20%20%20%20else%20resonanceGuard%20%3D%200%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceGuard%20%3E%205%29%20bypass%20%3D%20true%3B</Command>
    <Command>%20%20%20%20%7D%20else%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20resonanceBaseline%20%3D%20baseLight%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%29%20resonanceBaseline%20%3D%20captureLightBase%28base%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceGuard%20%3D%200%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20if%20%28bypass%29%20%7B</Command>
@@ -26428,12 +26434,10 @@
    <Command>%20%20%20%20resonanceLast%20%3D%20now%3B</Command>
    <Command>%20%20%20%20var%20base%20%3D%20resonanceReadBase%28%29%3B</Command>
    <Command>%20%20%20%20applyFullLevels%28base%29%3B</Command>
-   <Command>%20%20%20%20%2F%2F%20Ignora%20o%20retorno%20dos%20pads%20no%20detector%20de%20interven%C3%A7%C3%A3o%20manual.</Command>
-   <Command>%20%20%20%20var%20baseLight%20%3D%20JSON.stringify%28base.slice%280%2C%2024%29%29%3B</Command>
    <Command>%20%20%20%20var%20black%20%3D%20Engine.isFunctionRunning%28967%29%3B</Command>
    <Command>%20%20%20%20readTempo%28now%2C%20dt%29%3B</Command>
    <Command>%20%20%20%20blendWorshipCue%28base%2C%20black%2C%20now%29%3B</Command>
-   <Command>%20%20%20%20resolveCommands%28base%2C%20baseLight%2C%20black%2C%20now%29%3B</Command>
+   <Command>%20%20%20%20resolveCommands%28base%2C%20black%2C%20now%29%3B</Command>
    <Command>%20%20%20%20liveUpdate%28now%2Cdt%2Cblack%29%3B</Command>
    <Command>%20%20%20%20advanceClocks%28dt%2C%20interval%20%2F%201000%29%3B</Command>
    <Command>%20%20%20%20publishStage%28composeStage%28base%2C%20now%29%2C%20black%2C%20now%29%3B</Command>

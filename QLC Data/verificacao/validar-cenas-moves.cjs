@@ -9,7 +9,7 @@ import sys
 r=E.parse(sys.argv[1]);n={'q':r.getroot().nsmap[None]}
 for x in r.xpath('//q:InputOutputMap//*[@Plugin]',namespaces=n):
  assert x.get('Plugin')=='Loopback' or (x.get('Plugin')=='ArtNet' and x.get('UID')=='127.0.0.1' and x.find('q:PluginParameters',n).get('outputIP')=='127.0.0.2')`,workspace]);
-const report={physicalOutput:false,engine:'QLC+ 5.2.2',checks:[],positions:[]};
+const report={physicalOutput:false,engine:null,checks:[],positions:[]};
 const ws=new WebSocket(`ws://127.0.0.1:${port}/qlcplusWS`),sleep=ms=>new Promise(r=>setTimeout(r,ms));let pending;
 ws.onmessage=e=>{const s=String(e.data);if(pending&&s.startsWith(pending.prefix)){const p=pending;pending=null;clearTimeout(p.timer);p.resolve(s);}};
 function query(q){return new Promise((resolve,reject)=>{assert(!pending);pending={prefix:q.split('|').slice(0,2).join('|')+'|',resolve,timer:setTimeout(()=>{pending=null;reject(Error(q));},5000)};ws.send(q);});}
@@ -19,6 +19,7 @@ const read=async()=>(await fetch(`http://127.0.0.1:${port}/vc.json`)).json(),add
 function limited(scene,move,axis){const requested=Math.round(65280*report.positions[scene*8+move*2+axis]/100),raw=requested;return axis===0?Math.max(33280,Math.min(53760,raw)):Math.max(4352,Math.min(32512,raw));}
 const ok=s=>{console.log('PASS '+s);report.checks.push(s);};
 ws.onopen=async()=>{try{
+ report.engine=await require('./versao-qlc.cjs')(port);
  ws.send('VC_PAGE|4');ws.send('QLC+API|setFunctionStatus|389|1');await sleep(250);
  // Percurso sem os limites antigos.
  for(const pos of [0,255]){for(const id of pads)ws.send(`${id}|XYPAD|${pos}|${pos}`);await sleep(350);const v=await values();for(const a of addr)assert.deepEqual(v.slice(a,a+4),pos===0?[210,0,17,0]:[130,0,127,0]);}

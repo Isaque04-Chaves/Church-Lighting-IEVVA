@@ -1,4 +1,4 @@
-/* Regressão do projeto vigente no QLC+ 5.2.2. Exclusivamente cópia ArtNet em loopback.
+/* Regressão do projeto vigente no QLC+ 5.2.2 ou 5.3.1. Exclusivamente cópia ArtNet em loopback.
  * node validar-motor.cjs COPIA.qxw PORTA RELATORIO.json
  * Requer Node 22+, Python/lxml e a instância indicada já aberta com a cópia.
  */
@@ -34,7 +34,7 @@ const m = JSON.parse(fs.readFileSync(path.join(base,'wiki/console-nativa-audit.j
 const lights = Object.values(m.groups).flat();
 const moves = [10,11,22,23], moveAddresses = [200,220,240,260];
 const dimmers = new Set(lights.map(fx=>m.addresses[fx]));
-const report = {at:new Date().toISOString(),engine:'QLC+ 5.2.2',physicalOutput:false,
+const report = {at:new Date().toISOString(),engine:null,physicalOutput:false,
  measurement:'complete ArtDMX frames; 127.0.0.1 → 127.0.0.2 only',
  sourceSHA256:createHash('sha256').update(fs.readFileSync(source)).digest('hex'),
  testSHA256:createHash('sha256').update(fs.readFileSync(workspace)).digest('hex'),checks:[],frames:0,checkedFrames:0};
@@ -106,7 +106,7 @@ async function rhythms(){
  }
 }
 ws.onopen=async()=>{try{
- const data=await(await fetch(`http://127.0.0.1:${port}/vc.json`)).json();assert.equal(data.app.version,'5.2.2');
+ report.engine=await require('./versao-qlc.cjs')(port);
  assert.equal((await query('QLC+API|getFunctionsNumber')).split('|').at(-1),String(m.functions));
  if(mode==='--niveis'){await levels();report.success=true;return;}
  if(mode==='--ritmos'){await rhythms();report.success=true;return;}

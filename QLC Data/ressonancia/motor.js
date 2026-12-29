@@ -43,9 +43,9 @@ function resonanceReadBase() {
         // quedas para zero também no tick seguinte (40 ms); demais valores passam
         // imediatamente. Estrobo/modos discretos e PAN/TILT não são filtrados.
         for (var fixtureIndex = 0; fixtureIndex < accepted.length; fixtureIndex++) {
-            var channels = fixtureIndex < 24 ? [0, 1, 2, 3, 4] : [5];
-            for (var c = 0; c < channels.length; c++) {
-                var channelIndex = channels[c], key = fixtureIndex + ':' + channelIndex;
+            var first = fixtureIndex < 24 ? 0 : 5;
+            for (var channelIndex = first; channelIndex <= (first === 0 ? 4 : 5); channelIndex++) {
+                var key = fixtureIndex * 6 + channelIndex;
                 var previous = resonanceStableBase && resonanceStableBase[fixtureIndex][channelIndex];
                 if (accepted[fixtureIndex][channelIndex] === 0 && previous > 0) {
                     if (!resonanceZeroPending[key]) {
@@ -499,7 +499,13 @@ function activateState(command, now) {
         continuousMoves:continuousMoves, protectMoves:!continuousMoves};
 }
 
-function resolveCommands(base, baseLight, black, now) {
+// Só os 24 aparelhos de luz participam da detecção manual. O espelho
+// pode mudar após a leitura, por isso a referência é uma cópia independente.
+function captureLightBase(base) {
+    if (resonanceBaseline && sameMirror(resonanceBaseline, base)) return resonanceBaseline;
+    return resonanceCopy(base.slice(0, 24));
+}
+function resolveCommands(base, black, now) {
     var request = Engine.getFunctionAttribute(982, 3);
     // Preserva 0/16 (devolução), 1..10 e 11 (parada interna).
     // A segunda série usa 33..42 e 65..74 sem colisão com os pulsos antigos.
@@ -516,7 +522,7 @@ function resolveCommands(base, baseLight, black, now) {
             activateState(command, now);
         } else if (command === resonanceStop && resonanceMode >= 0) {
             resonanceService = resonanceRest(base, resonanceComposed);
-            resonanceBaseline = baseLight;
+            resonanceBaseline = captureLightBase(base);
             resonanceGuard = 0;
             resonanceFade = {from:resonanceCopy(resonanceComposed),start:now,length:engineTiming.serviceMs};
             resonanceMode = -1;
@@ -526,11 +532,11 @@ function resolveCommands(base, baseLight, black, now) {
 
     var watchBase = resonanceMode >= 0 ? now >= resonanceArmAt : resonanceService && !resonanceFade;
     if (!black && watchBase) {
-        if (resonanceBaseline !== baseLight) resonanceGuard++;
+        if (!resonanceBaseline || !sameMirror(resonanceBaseline, base)) resonanceGuard++;
         else resonanceGuard = 0;
         if (resonanceGuard > 5) bypass = true;
     } else {
-        if (resonanceMode >= 0) resonanceBaseline = baseLight;
+        if (resonanceMode >= 0) resonanceBaseline = captureLightBase(base);
         resonanceGuard = 0;
     }
     if (bypass) {
@@ -629,12 +635,10 @@ while (true) {
     resonanceLast = now;
     var base = resonanceReadBase();
     applyFullLevels(base);
-    // Ignora o retorno dos pads no detector de intervenção manual.
-    var baseLight = JSON.stringify(base.slice(0, 24));
     var black = Engine.isFunctionRunning(967);
     readTempo(now, dt);
     blendWorshipCue(base, black, now);
-    resolveCommands(base, baseLight, black, now);
+    resolveCommands(base, black, now);
     liveUpdate(now,dt,black);
     advanceClocks(dt, interval / 1000);
     publishStage(composeStage(base, now), black, now);

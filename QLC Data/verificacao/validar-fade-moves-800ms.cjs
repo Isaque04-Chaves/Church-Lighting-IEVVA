@@ -7,7 +7,7 @@ execFileSync('python3',['-c',`from lxml import etree as E
 import sys
 r=E.parse(sys.argv[1]);n={'q':r.getroot().nsmap[None]}
 assert all(x.get('Plugin')=='Loopback' and x.get('Line')=='0' and x.getparent().get('ID')=='2' for x in r.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback',namespaces=n))`,workspace]);
-const report={at:new Date().toISOString(),physicalOutput:false,engine:'QLC+ 5.2.2',testSHA256:createHash('sha256').update(fs.readFileSync(workspace)).digest('hex'),checks:[],fades:[]};
+const report={at:new Date().toISOString(),physicalOutput:false,engine:null,testSHA256:createHash('sha256').update(fs.readFileSync(workspace)).digest('hex'),checks:[],fades:[]};
 const ws=new WebSocket(`ws://127.0.0.1:${port}/qlcplusWS`),sleep=ms=>new Promise(r=>setTimeout(r,ms));let pending;
 ws.onmessage=e=>{const s=String(e.data);if(pending&&s.startsWith(pending.prefix)){const p=pending;pending=null;clearTimeout(p.timer);p.resolve(s);}};
 function query(q){assert(!pending);return new Promise((resolve,reject)=>{pending={prefix:q.split('|').slice(0,2).join('|')+'|',resolve,timer:setTimeout(()=>{pending=null;reject(Error(q));},5000)};ws.send(q);});}
@@ -18,6 +18,7 @@ const vc=async()=> (await fetch(`http://127.0.0.1:${port}/vc.json`)).json();
 const addr=[200,220,240,260],pads=[283,287,291,295];
 const ok=label=>{report.checks.push(label);console.log('PASS '+label);};
 ws.onopen=async()=>{try{
+ report.engine=await require('./versao-qlc.cjs')(port);
  await sleep(1200);ws.send('VC_PAGE|3');await sleep(300);const base=await values();const dim=addr.map(a=>a+5);
  for(const culto of [844,845,846]){
   await fn(culto,300);

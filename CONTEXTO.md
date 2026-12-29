@@ -22,6 +22,7 @@ Visto da plateia, o telão e o púlpito marcam o centro. Uma fileira superior de
 São **30 aparelhos físicos, 28 de luz e 2 de fumaça**. Ocupam 292 canais do Universo 1, com lacunas até o último endereço em uso, 376. O nome antigo “24 aparelhos” no XML é apenas uma legenda. O operador mantém uma só barra de cor e nível para os 16 PARs. Cada um tem endereço próprio para que as cenas e ondas possam distribuir a luz.
 
 - Mesa Windows com QLC+ **5.2.2**, Virtual Console em Full HD e interface **SL1000 via USB, Open TX, 30 Hz** conforme informado pelo operador. O arquivo versionado indica DMX USB com dispositivo `None`. A associação da interface pertence ao computador da igreja. Preservar a configuração local.
+- **Compatibilidade web.** QLC+ 5.2.2 e 5.3.1 validados com Chromium e Loopback. A versão 5.3.1 ainda requer ensaio físico. Consulte o [relatório](QLC%20Data/verificacao/compatibilidade-531.md).
 - **Tema web.** Pulse é o tema padrão. Em Preferências, White Piano oferece a versão clara do Dark Piano. A escolha fica salva por navegador em `ievva.look`. Para conferir, selecione o tema e recarregue `operadores.html`.
 - Celular e tablet acessam o servidor web do mesmo QLC+ pela rede local. A troca de aba é independente. Luz, comandos, intensidade geral, paleta e andamento são compartilhados. A engrenagem existe para evitar edição acidental.
 - Universo 2 de reserva, 3 para Loopback interno de 268 canais, 4 para pads e 5 para a base de luz. Somente o 1 vai à linha física. A [ficha técnica](QLC%20Data/wiki/tecnico/03-equipamentos-dmx.md) separa índices XML, endereços de visor e canais internos.
@@ -50,7 +51,7 @@ São **30 aparelhos físicos, 28 de luz e 2 de fumaça**. Ocupam 292 canais do U
 
 O [QXW de operação](QLC%20Data/infraestrutura-iluminacao-igreja-univ1.qxw) é autônomo. Mantê-lo com os oito QXF e as texturas nas pastas corretas. O [pacote de operação](QLC%20Data/pacote-operacao-ievva.zip) leva esse conjunto. A [interface web](QLC%20Data/controle-web/CONFIGURACAO.md) tem instalação separada. Atualizar ambos pela mesma revisão. Salvar no QLC+ persiste o arquivo local, sem enviar nada ao GitHub.
 
-Na manutenção, preservar o último QXW salvo pelo responsável. Verificar o diff por ID antes de regenerar. A guarda histórica espera 248 canais de Loopback e o arquivo usa 268 para incluir os indicadores. O detalhe técnico fica no [guia de verificação](QLC%20Data/verificacao/README.md). Não encolher o universo nem regravar referências para silenciar a guarda.
+Na manutenção, preservar o último QXW salvo pelo responsável. Verificar o diff por ID antes de regenerar. A guarda histórica espera 248 canais de Loopback e o arquivo usa 268 para incluir os indicadores. O operador confirmou o funcionamento físico com 268 canais. Não tratar essa diferença como pendência nos relatórios de rotina. O detalhe técnico fica no [guia de verificação](QLC%20Data/verificacao/README.md). Não encolher o universo nem regravar referências para silenciar a guarda.
 
 ## Memória de decisões e retorno
 
