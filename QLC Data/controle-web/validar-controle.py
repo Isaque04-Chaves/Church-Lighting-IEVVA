@@ -44,13 +44,13 @@ def visit_sections(current, name):
         reached.update(current.locator('[data-id]:visible').evaluate_all(
             'els => els.map(el => el.dataset.id)'))
 
-    buttons = current.locator('.panel-switch button').all()
+    buttons = current.locator('.panel-switch button[aria-pressed]').all()
     for button in buttons or [None]:
         if button:
             button.click()
         for details in current.locator('details:visible').all():
             assert not details.evaluate('el => el.open')
-            details.locator('summary').click()
+            details.locator('summary').first.click()
             assert details.evaluate('el => el.open')
         collect()
         for summary in current.locator('details:visible > summary').all():
@@ -183,7 +183,7 @@ with sync_playwright() as p:
         sent_before = len(messages)
         cue.tap()
         page.wait_for_timeout(700)
-        cue_message = cue_id + '|255'
+        cue_message = 'QLC+API|setFunctionStatus|193|1'
         assert cue_message in messages[sent_before:], messages[sent_before:]
         page.evaluate('setSelectedPage(1)')
         card = page.locator('.operator-par').first
@@ -253,10 +253,12 @@ with sync_playwright() as p:
         fan.evaluate('(el) => { el.value = 0; el.dispatchEvent(new Event("input", {bubbles:true})); }')
         report['checks'].append('Toque nas duas barras de fumaça; PARAR zera ejeção e preserva ventoinhas')
         safety = page.locator('.operator-safety:not([hidden])')
-        safety.get_by_role('button', name='BLACKOUT', exact=True).tap(); page.wait_for_timeout(100)
-        assert safety.get_by_role('button', name='BLACKOUT', exact=True).evaluate('(el) => el.classList.contains("state-active")')
-        safety.get_by_role('button', name='BLACKOUT', exact=True).tap(); page.wait_for_timeout(100)
-        assert not safety.get_by_role('button', name='BLACKOUT', exact=True).evaluate('(el) => el.classList.contains("state-active")')
+        safety.get_by_role('button', name='BLACKOUT', exact=True).tap()
+        safety.get_by_role('button', name='RETOMAR', exact=True).wait_for()
+        assert page.locator('body.in-black').count()==1
+        safety.get_by_role('button', name='RETOMAR', exact=True).tap()
+        safety.get_by_role('button', name='BLACKOUT', exact=True).wait_for()
+        assert page.locator('body.in-black').count()==0
         safety.get_by_role('button', name='PARAR EFEITOS', exact=True).tap()
         page.evaluate('setSelectedPage(0)')
         page.get_by_role('button', name='APAGAR CULTO', exact=True).tap()

@@ -43,7 +43,7 @@ with sync_playwright() as pw:
     # Uma mesa anterior à inclusão do Tap ainda oferece as demais páginas.
     page.evaluate('''async () => {
       const data = await (await fetch('/vc.json')).json();
-      data.pages[3].children = data.pages[3].children.filter(w => w.id !== 2700);
+      const resonance=data.pages.find(p=>p.caption==='RESSONÂNCIA'); resonance.children = resonance.children.filter(w => w.id !== 2700);
       renderPages(data);
     }''')
     page.locator('.page-tab', has_text='RESSONÂNCIA').click()
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
     assert page.evaluate('operatorCompatible && !vcRoot.inert')
     assert page.locator('.operator-scenes').is_visible()
     report['checks'].append('Sem o botão de Tap, a aba indica a atualização e Culto permanece disponível')
-    # Usa uma cópia do JSON recebido: seis páginas por si só não garantem compatibilidade.
+    # Usa uma cópia do JSON recebido: cinco páginas por si só não garantem compatibilidade.
     page.evaluate('''async () => {
       const data = await (await fetch('/vc.json')).json();
       function removeControls(o) {
@@ -63,11 +63,11 @@ with sync_playwright() as pw:
     }''')
     assert page.evaluate('vcRoot.inert && !operatorCompatible')
     assert 'atualizado' in page.locator('#connectionNotice').inner_text()
-    report['checks'].append('Projeto antigo com as mesmas seis páginas é rejeitado se falta controle interno')
+    report['checks'].append('Projeto antigo com as mesmas cinco páginas é rejeitado se falta controle interno')
     page.evaluate("async () => renderPages(await (await fetch('/vc.json')).json())")
     page.wait_for_function('operatorCompatible && !vcRoot.inert')
-    page.get_by_role('button',name='Acesso técnico',exact=True).click();page.get_by_label('PIN de quatro dígitos').fill('4826');page.get_by_role('button',name='Entrar',exact=True).click()
-    page.locator('.page-tab', has_text='AVANÇADO').click()
+    page.get_by_role('button',name='Preferências e acesso técnico',exact=True).click();page.get_by_label('PIN de quatro dígitos').fill('4826');page.get_by_role('button',name='Entrar',exact=True).click()
+    page.locator('.page-tab', has_text='TÉCNICO').click()
     page.wait_for_timeout(200)
     assert page.locator('.move-numbers').count() == 4
     box = page.locator('.move-numbers').first

@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from pathlib import Path
 import json
+import re
 from lxml import etree as E
 from playwright.sync_api import sync_playwright
 parser=ArgumentParser(description=__doc__)
@@ -25,6 +26,11 @@ with sync_playwright() as pw:
   p=browser.new_page(viewport={'width':390,'height':664},has_touch=True,is_mobile=True)
   p.on('pageerror',lambda e:report['errors'].append(str(e)))
   p.goto(f'http://127.0.0.1:{a.porta}/operadores.html');p.wait_for_function('operatorCompatible&&!vcRoot.inert');p.evaluate('document.fonts.ready')
+  pin=re.search(r"technicianPIN\s*=\s*'(\d+)'",Path(__file__).with_name('perfis-acesso.js').read_text())[1]
+  p.locator('#profileAccess').click()
+  p.locator('#profilePIN').fill(pin)
+  p.locator('#profilePIN').press('Enter')
+  p.wait_for_function('document.body.dataset.operatorProfile === "technician"')
   for w,h in [(360,600),(390,664),(390,844),(667,300),(780,300),(844,390),(768,1024),(1024,768),(1920,1080)]:
    p.set_viewport_size({'width':w,'height':h})
    for i in range(5):

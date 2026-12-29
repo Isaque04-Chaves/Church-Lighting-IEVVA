@@ -49,6 +49,7 @@ sendMessage = function (message) {
 handleSocketMessage = function (event) {
   if (String(event.data).split('|', 1)[0] === 'VC_PAGE') return;
   resonanceMessage(event.data);
+  if (palco.receive(event.data)) return;
   operatorStatusMessage(event.data);
   return nativeHandleSocketMessage(event);
 };
@@ -117,6 +118,7 @@ function operatorConnected() {
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
   if (!connected) { releaseAccent(); resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
+  if (!connected) palco.disconnect();
   nativeSetStatus(connected);
   wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
   wsStatus.setAttribute('aria-label', wsStatus.textContent);
@@ -512,6 +514,7 @@ renderPages = function (vcData) {
   nativeRenderPages({ ...vcData, selectedPage: localPage });
   operatorReflow(vcData);
   configureMobileNavigation();
+  if (operatorCompatible) palco.mount();
 };
 
 
@@ -574,7 +577,7 @@ function operatorRenderFeedback(){
    if (current.textContent!==label) current.textContent=label;
  }
 }
-setInterval(operatorRenderFeedback,250);
+setInterval(() => { operatorRenderFeedback(); palco.refresh(); },250);
 
 const resonancePresets = [
   {id:2660, fn:961, name:'Supernova', family:'Explosiva', activity:100},

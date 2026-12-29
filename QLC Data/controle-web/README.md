@@ -16,6 +16,14 @@ O PC com QLC+ é a autoridade sobre a iluminação. Cada navegador monta a inter
 
 O cliente aguarda conexão e verificação da estrutura antes de liberar os controles. Ao reconectar, recupere o estado da mesa. Não reaplique automaticamente a última interação do usuário. Durante o culto, passe explicitamente o comando de um dispositivo para outro.
 
+## IEVVA Web 2.0
+
+A barra mostra o contexto da operação. **Enviado** indica uma solicitação local. A seleção depende da resposta da mesa. Em Blackout use **Retomar**. As imagens de Culto são referências fixas. A planta estima os fachos a partir do Pan/Tilt da saída da mesa e das medidas do simulador. Não existe sensor de posição física.
+
+Em **Cores**, pare a ressonância e escolha PAR ou Estrobos para aplicar RGBW. Os favoritos ficam neste navegador. **Aplicar RGBW** grava os quatro canais de cor de cada equipamento do grupo na base interna U5 pelo Simple Desk. A intensidade continua no fader. **Usar cena** libera essa mistura. Disparar outra cena de Culto ou uma cor do grupo neste painel também libera a mistura reconhecida. Fechar o navegador não libera o Simple Desk. Evite editar os mesmos canais em outro cliente e confira a liberação antes de passar o controle ao desktop.
+
+O painel lê os universos 1 e 5 pelo WebSocket existente. A animação dos cartões é local. As leituras aceleram em Movimentos, Técnico e Cores e param com a página oculta. O PIN local evita acesso acidental. Use rede privada de operação.
+
 ## Arquivos instalados
 
 | Arquivo | Papel |
@@ -23,6 +31,9 @@ O cliente aguarda conexão e verificação da estrutura antes de liberar os cont
 | [operadores.html](operadores.html) | Estrutura, bibliotecas nativas, painel, status, diálogo de acesso e referências de cache |
 | [operadores.css](operadores.css) | Estilos responsivos, cores, indicadores, texturas incorporadas |
 | [operadores.js](operadores.js) | Compatibilidade, adaptação da Virtual Console, seleções, níveis, velocidade, Tap, paletas e estados |
+| [palco.js](palco.js) | Estado do palco, edição RGBW e projeção dos quatro MOVEs |
+| [palco.css](palco.css) | Temas, geometria e animações da superfície de operação |
+| [culto.css](culto.css) | Oito vistas do modelo do salão incorporadas para uso sem internet |
 | [posicoes-moves.js](posicoes-moves.js) | Campos numéricos das onze memórias e sincronização de edição |
 | [perfis-acesso.js](perfis-acesso.js) | Operador, acesso técnico local e retorno ao perfil inicial |
 | [diagnostico.html](diagnostico.html) | Cliente de leitura e exportação local de eventos, separado da operação |
@@ -66,3 +77,13 @@ Instale juntos o QXW atualizado e os arquivos web. Ressonância abre sempre na g
 - **Fumaça** abre os mesmos controles de Cores. Ajuste Ventoinhas e Ejeção separadamente. Recolher o painel ou mudar de aba mantém a emissão. Para interromper, zere a ejeção ou use **Parar fumaça**.
 
 Em **diagnostico.html**, acompanhe a conexão, a atividade do motor, a ressonância publicada e as reconexões. Para acompanhar o último pedido de ressonância da web, abra o diagnóstico antes, no mesmo navegador e origem. O histórico é local à sessão. Exporte antes de fechar. A confirmação compara o alvo com a leitura do motor e não verifica a saída física ou a paleta.
+
+## Auditoria visual reproduzível
+
+Com o cliente instalado em uma instância isolada, inicie uma cópia do projeto somente com Loopback interno. Execute no diretório deste guia, ajustando os caminhos e a porta.
+
+```sh
+python validar-palco.py --workspace /caminho/loopback.qxw --porta 9999 --saida /tmp/ievva-gui
+```
+
+O ensaio abre o Chromium, testa três temas em seis tamanhos e salva 162 capturas e `geometria.json`. Cada linha contém o identificador da vista, a largura excedente e a lista de colisões ou cortes encontrados. Use também `validar-controle.py` para testar comandos em uma instância isolada.
