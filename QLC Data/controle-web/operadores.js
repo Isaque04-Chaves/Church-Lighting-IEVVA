@@ -155,7 +155,10 @@ setSelectedPage = function (index) {
   placeSmoke(index);
   operatorUpdateSafety();
   document.querySelectorAll('.page-tab').forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'page' : 'false'));
-  if (previousPage !== index) window.scrollTo({ top: 0, behavior: 'instant' });
+  if (previousPage !== index) {
+    vcRoot.scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 };
 
 function operatorContainer(parent, className, label) {

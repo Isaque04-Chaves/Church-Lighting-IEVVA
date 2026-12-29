@@ -595,19 +595,27 @@ body[data-look=orbit]{--tempo-light:#ead1ff;--tempo-dark:#b298ff;--tempo-ink:#1d
 @media(prefers-reduced-motion:reduce){#app .operator-page *{transition:none!important}}
 }
 
-/* No iOS, mantenha a grade inteira na mesma camada durante a rolagem
-   e a mudança de altura da barra do Safari. */
+/* iOS: só o painel central rola. A navegação e a telemetria ficam
+   fora da superfície rolável, inclusive durante mudanças de orientação. */
 @supports (-webkit-touch-callout: none) {
  @layer relevo {
-  #vcRoot .operator-page[data-console=MOVIMENTOS] {transform:translateZ(0)}
-  #app #vcRoot [data-console=MOVIMENTOS] :is(button,.vc-button) {
-   transition:none!important;
-   transform:none!important;
-   filter:none!important;
+  html,body{overflow:hidden!important}
+  #app{
+   position:fixed;inset:0;min-height:0!important;height:auto!important;
+   display:flex!important;flex-direction:column;overflow:hidden!important;
   }
-  #app #vcRoot [data-console=MOVIMENTOS] :is(button,.vc-button):active {
-   outline:2px solid var(--accent)!important;
-   outline-offset:-3px;
+  #app .topbar,#connectionNotice{position:relative!important;flex:none}
+  #app #vcRoot{
+   flex:1 1 0;min-height:0!important;height:auto!important;
+   overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;
+   transition:none!important;
+  }
+  #app #vcRoot .operator-page{min-height:0!important}
+  @media(max-width:739px){
+   #app #vcRoot{
+    margin-bottom:calc(68px + max(6px,env(safe-area-inset-bottom)));
+    padding-bottom:var(--unit)!important;
+   }
   }
  }
 }
