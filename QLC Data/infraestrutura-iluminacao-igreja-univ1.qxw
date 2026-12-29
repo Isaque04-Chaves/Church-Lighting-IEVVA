@@ -26094,11 +26094,19 @@
    <Command></Command>
    <Command>%2F%2F%20Acentos%20temporizados%20pelo%20motor%2C%20independentes%20de%20pointerup%20ou%20conex%C3%A3o.</Command>
    <Command>var%20gesture%20%3D%20%7Bphase%3A0%2C%20last%3A0%2C%20kind%3A0%2C%20start%3A0%2C%20strength%3A0%7D%3B</Command>
+   <Command>var%20impact%20%3D%20%7Bphase%3A0%2C%20last%3A0%2C%20kind%3A0%2C%20start%3A0%2C%20strength%3A0%7D%3B</Command>
    <Command>function%20liveUpdate%28now%2C%20dt%2C%20black%29%20%7B</Command>
    <Command>%20%20%20%20var%20target%20%3D%20Engine.getFunctionAttribute%281100%2C2%29%3B</Command>
    <Command>%20%20%20%20if%20%28target%20%3E%3D%200%20%26%26%20target%20%3C%3D%20100%29</Command>
    <Command>%20%20%20%20%20%20%20%20expression%20%2B%3D%20Math.max%28-dt%2A1.6%2C%20Math.min%28dt%2A1.6%2Ctarget%2F100-expression%29%29%3B</Command>
-   <Command>%20%20%20%20var%20command%20%3D%20Engine.getFunctionAttribute%281100%2C3%29%3B</Command>
+   <Command>%20%20%20%20updateAccent%28gesture%2CEngine.getFunctionAttribute%281100%2C3%29%2Cnow%2Cblack%29%3B</Command>
+   <Command>%20%20%20%20updateAccent%28impact%2CEngine.getFunctionAttribute%281100%2C4%29%2Cnow%2Cblack%29%3B</Command>
+   <Command>%20%20%20%20var%20k%3Dgesture.kind%3B</Command>
+   <Command>%20%20%20%20stageExpression%20%3D%20k%3D%3D%3D3%20%3F%20expression%2A%281-.95%2Agesture.strength%29%20%3A%20expression%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Ampliar%20os%20MOVEs%20sem%20alterar%20a%20mistura%20crom%C3%A1tica%20da%20composi%C3%A7%C3%A3o.</Command>
+   <Command>%20%20%20%20motionExpression%20%3D%20k%3D%3D%3D2%20%7C%7C%20k%3D%3D%3D4%20%3F%20expression%2B%281-expression%29%2Agesture.strength%20%3A%20stageExpression%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20updateAccent%28gesture%2Ccommand%2Cnow%2Cblack%29%20%7B</Command>
    <Command>%20%20%20%20%2F%2F%20S%C3%B3%20o%20in%C3%ADcio%20arma%20o%20acento.%20Renova%C3%A7%C3%B5es%20atrasadas%20nunca%20o%20reativam.</Command>
    <Command>%20%20%20%20if%20%28command%20%21%3D%3D%20gesture.last%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20gesture.last%20%3D%20command%3B</Command>
@@ -26151,9 +26159,6 @@
    <Command>%20%20%20%20%20%20%20%20gesture.held%3Dfalse%3B</Command>
    <Command>%20%20%20%20%20%20%20%20gesture.phase%3Dgesture.strength%3D0%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20stageExpression%20%3D%20k%3D%3D%3D3%20%3F%20expression%2A%281-.95%2Agesture.strength%29%20%3A%20expression%3B</Command>
-   <Command>%20%20%20%20%2F%2F%20Ampliar%20os%20MOVEs%20sem%20alterar%20a%20mistura%20crom%C3%A1tica%20da%20composi%C3%A7%C3%A3o.</Command>
-   <Command>%20%20%20%20motionExpression%20%3D%20k%3D%3D%3D2%20%7C%7C%20k%3D%3D%3D4%20%3F%20expression%2B%281-expression%29%2Agesture.strength%20%3A%20stageExpression%3B</Command>
    <Command>%7D</Command>
    <Command>%2F%2F%20Rel%C3%B3gio%20local%20do%20acento.%20O%20TAP%20e%20a%20fase%20da%20composi%C3%A7%C3%A3o%20continuam%20livres.</Command>
    <Command>function%20accentLight%28row%2Cindex%2Clevel%2Ck%2Cgain%29%20%7B</Command>
@@ -26190,7 +26195,8 @@
    <Command>%7D</Command>
    <Command>function%20liveFrame%28frame%29%20%7B</Command>
    <Command>%20%20%20%20var%20k%20%3D%20gesture.kind%2C%20gain%20%3D%20gesture.strength%3B</Command>
-   <Command>%20%20%20%20if%20%28stageExpression%3D%3D%3D1%20%26%26%20%21gain%29%20return%3B</Command>
+   <Command>%20%20%20%20var%20flash%20%3D%20Math.max%28k%3D%3D%3D1%20%3F%20gain%20%3A%200%2C%20impact.strength%29%3B</Command>
+   <Command>%20%20%20%20if%20%28stageExpression%3D%3D%3D1%20%26%26%20%21gain%20%26%26%20%21flash%29%20return%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%3D0%3Bi%3C24%3Bi%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20frame%5Bi%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20floor%20%3D%20i%3C16%20%3F%20126%20%3A%20i%3C20%20%3F%20108%20%3A%2012%3B</Command>
@@ -26199,13 +26205,13 @@
    <Command>%20%20%20%20%20%20%20%20if%20%28%28k%3D%3D%3D2%20%7C%7C%20k%3D%3D%3D4%29%20%26%26%20gain%3E0%20%26%26%20%28i%3C16%20%7C%7C%20i%3E%3D20%29%29</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20level%3DaccentLight%28row%2Ci%2Clevel%2Ck%2Cgain%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Um%20pulso%20RGBW%20antes%20do%20master.%20Preserva%20frente%2C%20%C3%B3ptica%20e%20shutter.</Command>
-   <Command>%20%20%20%20%20%20%20%20if%20%28k%3D%3D%3D1%20%26%26%20gain%3E0%20%26%26%20%28i%3C16%20%7C%7C%20i%3E%3D20%29%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20level%20%3D%20resonanceMix%28level%2C255%2Cgain%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28flash%3E0%20%26%26%20%28i%3C16%20%7C%7C%20i%3E%3D20%29%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20level%20%3D%20resonanceMix%28level%2C255%2Cflash%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28i%3C16%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20for%20%28var%20ch%3D1%3Bch%3C%3D4%3Bch%2B%2B%29%20row%5Bch%5D%3DresonanceMix%28row%5Bch%5D%2C255%2Cgain%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20for%20%28var%20ch%3D1%3Bch%3C%3D4%3Bch%2B%2B%29%20row%5Bch%5D%3DresonanceMix%28row%5Bch%5D%2C255%2Cflash%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20O%20branco%20dedicado%20dos%20pain%C3%A9is%20s%C3%B3%20entra%20ap%C3%B3s%20saturar%20o%20RGB.</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMorphStrobeWhite%28row%2Crow%2C%5B255%2C255%2C255%2C255%2C255%5D%2Cgain%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceMorphStrobeWhite%28row%2Crow%2C%5B255%2C255%2C255%2C255%2C255%5D%2Cflash%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20row%5B0%5D%20%3D%20level%3B</Command>
@@ -26231,6 +26237,7 @@
    <Command>var%20resonanceWaveTime%20%3D%200%3B</Command>
    <Command>var%20resonanceLast%20%3D%20Date.now%28%29%3B</Command>
    <Command>gesture.last%20%3D%20Engine.getFunctionAttribute%281100%2C3%29%3B</Command>
+   <Command>impact.last%20%3D%20Engine.getFunctionAttribute%281100%2C4%29%3B</Command>
    <Command>%2F%2F%20Use%20atributos%20da%20fun%C3%A7%C3%A3o%20sem%20aparelhos%20para%20que%20a%20leitura%20durante%20a%20mistura</Command>
    <Command>%2F%2F%20do%20Loopback%20n%C3%A3o%20recupere%20um%20pedido%20antigo.%20Ignore%20valores%20salvos%20no%20arquivo.</Command>
    <Command>var%20resonanceRequest%20%3D%200%3B</Command>
@@ -26277,7 +26284,7 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28Engine.isFunctionRunning%28functionId%29%29%20Engine.stopFunction%28functionId%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20gesture.kind%20%3D%200%3B</Command>
+   <Command>%20%20%20%20gesture.kind%20%3D%20impact.kind%20%3D%200%3B</Command>
    <Command>%20%20%20%20var%20incoming%20%3D%20resonanceStates%5Bcommand%20-%201%5D%3B</Command>
    <Command>%20%20%20%20var%20style%20%3D%20incoming.colors%20%3F%20Engine.getFunctionAttribute%281100%2C5%29%20%3A%200%3B</Command>
    <Command>%20%20%20%20if%20%28%21%28style%3E%3D0%20%26%26%20style%3C%3D4%29%29%20style%3D0%3B</Command>
@@ -27522,6 +27529,30 @@
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
    <Command>Engine.setFunctionAttribute%281100%2C3%2CEngine.getFunctionAttribute%281100%2C3%29%3D%3D32%20%3F%2040%20%3A%2032%29%3B</Command>
+  </Function>
+  <Function ID="1137" Type="Script" Name="Segurar Impacto paralelo" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C4%2C17%29%3B</Command>
+  </Function>
+  <Function ID="1138" Type="Script" Name="Pulso de Impacto paralelo" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C4%2CEngine.getFunctionAttribute%281100%2C4%29%3D%3D1%20%3F%209%20%3A%201%29%3B</Command>
+  </Function>
+  <Function ID="1139" Type="Script" Name="Soltar Impacto paralelo" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C4%2C0%29%3B</Command>
+  </Function>
+  <Function ID="1140" Type="Script" Name="Manter Impacto paralelo" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C4%2CEngine.getFunctionAttribute%281100%2C4%29%3D%3D32%20%3F%2040%20%3A%2032%29%3B</Command>
   </Function>
  </Engine>
  <VirtualConsole>

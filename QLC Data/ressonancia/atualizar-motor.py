@@ -42,6 +42,11 @@ def performance(text):
     for i, name in enumerate(['Impacto', 'Expansão', 'Suspensão', 'Crescendo'], 1):
         fields[1121+i] = (name, 3, f'{i} + (Engine.getFunctionAttribute(1100,3)<8 ? 8 : 0)')
         fields[1130+i] = ('Segurar ' + name, 3, str(16+i))
+    # Offset X independente do acento principal (rotação).
+    fields[1137] = ('Segurar Impacto paralelo', 4, '17')
+    fields[1138] = ('Pulso de Impacto paralelo', 4, 'Engine.getFunctionAttribute(1100,4)==1 ? 9 : 1')
+    fields[1139] = ('Soltar Impacto paralelo', 4, '0')
+    fields[1140] = ('Manter Impacto paralelo', 4, 'Engine.getFunctionAttribute(1100,4)==32 ? 40 : 32')
     fields[1135] = ('Soltar acento', 3, '0')
     fields[1136] = ('Manter acento', 3, 'Engine.getFunctionAttribute(1100,3)==32 ? 40 : 32')
     for i, name in enumerate(['Suave','Direta','Imersiva','Suspensa','Expansiva']):

@@ -295,11 +295,19 @@ function worshipBlend(base, fade, now) {
 
 // Acentos temporizados pelo motor, independentes de pointerup ou conexão.
 var gesture = {phase:0, last:0, kind:0, start:0, strength:0};
+var impact = {phase:0, last:0, kind:0, start:0, strength:0};
 function liveUpdate(now, dt, black) {
     var target = Engine.getFunctionAttribute(1100,2);
     if (target >= 0 && target <= 100)
         expression += Math.max(-dt*1.6, Math.min(dt*1.6,target/100-expression));
-    var command = Engine.getFunctionAttribute(1100,3);
+    updateAccent(gesture,Engine.getFunctionAttribute(1100,3),now,black);
+    updateAccent(impact,Engine.getFunctionAttribute(1100,4),now,black);
+    var k=gesture.kind;
+    stageExpression = k===3 ? expression*(1-.95*gesture.strength) : expression;
+    // Ampliar os MOVEs sem alterar a mistura cromática da composição.
+    motionExpression = k===2 || k===4 ? expression+(1-expression)*gesture.strength : stageExpression;
+}
+function updateAccent(gesture,command,now,black) {
     // Só o início arma o acento. Renovações atrasadas nunca o reativam.
     if (command !== gesture.last) {
         gesture.last = command;
@@ -352,9 +360,6 @@ function liveUpdate(now, dt, black) {
         gesture.held=false;
         gesture.phase=gesture.strength=0;
     }
-    stageExpression = k===3 ? expression*(1-.95*gesture.strength) : expression;
-    // Ampliar os MOVEs sem alterar a mistura cromática da composição.
-    motionExpression = k===2 || k===4 ? expression+(1-expression)*gesture.strength : stageExpression;
 }
 // Relógio local do acento. O TAP e a fase da composição continuam livres.
 function accentLight(row,index,level,k,gain) {
@@ -391,7 +396,8 @@ function accentLight(row,index,level,k,gain) {
 }
 function liveFrame(frame) {
     var k = gesture.kind, gain = gesture.strength;
-    if (stageExpression===1 && !gain) return;
+    var flash = Math.max(k===1 ? gain : 0, impact.strength);
+    if (stageExpression===1 && !gain && !flash) return;
     for (var i=0;i<24;i++) {
         var row = frame[i];
         var floor = i<16 ? 126 : i<20 ? 108 : 12;
@@ -400,13 +406,13 @@ function liveFrame(frame) {
         if ((k===2 || k===4) && gain>0 && (i<16 || i>=20))
             level=accentLight(row,i,level,k,gain);
         // Um pulso RGBW antes do master. Preserva frente, óptica e shutter.
-        if (k===1 && gain>0 && (i<16 || i>=20)) {
-            level = resonanceMix(level,255,gain);
+        if (flash>0 && (i<16 || i>=20)) {
+            level = resonanceMix(level,255,flash);
             if (i<16) {
-                for (var ch=1;ch<=4;ch++) row[ch]=resonanceMix(row[ch],255,gain);
+                for (var ch=1;ch<=4;ch++) row[ch]=resonanceMix(row[ch],255,flash);
             } else {
                 // O branco dedicado dos painéis só entra após saturar o RGB.
-                resonanceMorphStrobeWhite(row,row,[255,255,255,255,255],gain);
+                resonanceMorphStrobeWhite(row,row,[255,255,255,255,255],flash);
             }
         }
         row[0] = level;
@@ -432,6 +438,7 @@ var resonanceFade = null, resonanceService = null, resonanceBaseline = null;
 var resonanceWaveTime = 0;
 var resonanceLast = Date.now();
 gesture.last = Engine.getFunctionAttribute(1100,3);
+impact.last = Engine.getFunctionAttribute(1100,4);
 // Use atributos da função sem aparelhos para que a leitura durante a mistura
 // do Loopback não recupere um pedido antigo. Ignore valores salvos no arquivo.
 var resonanceRequest = 0;
@@ -478,7 +485,7 @@ function activateState(command, now) {
             if (Engine.isFunctionRunning(functionId)) Engine.stopFunction(functionId);
         }
     }
-    gesture.kind = 0;
+    gesture.kind = impact.kind = 0;
     var incoming = resonanceStates[command - 1];
     var style = incoming.colors ? Engine.getFunctionAttribute(1100,5) : 0;
     if (!(style>=0 && style<=4)) style=0;

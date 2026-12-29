@@ -62,38 +62,49 @@ const operatorRhythmsOpen = new Map();
 const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNADO', 'DUPLO FLASH', 'VARREDURA', 'CAUDA', 'LUZ CONTINUA'];
 
 // Início dos controles compartilhados com o simulador
-let heldAccent=null;
-function releaseAccent(completed=false) {
-  if (!heldAccent) return;
-  const {button,timer,send,index,started}=heldAccent;
-  heldAccent=null;
+let heldAccent=null, heldImpact=null;
+function finishAccent(hold,completed=false) {
+  const parallel=hold===heldImpact;
+  if (parallel) heldImpact=null;
+  else heldAccent=null;
+  const {button,timer,send,index,started}=hold;
   clearInterval(timer);
   button.classList.remove('live-active');
   button.setAttribute('aria-pressed','false');
-  // Só a soltura voluntária pode completar um toque curto.
-  const tap=completed===true && performance.now()-started<200;
-  send(tap ? 1122+index : 1135);
+  const tap=completed && performance.now()-started<200;
+  if (parallel) send(tap ? 1138 : 1139);
+  else send(tap ? 1122+index : 1135);
+}
+function releaseAccent() {
+  if (heldImpact) finishAccent(heldImpact);
+  if (heldAccent) finishAccent(heldAccent);
 }
 function bindAccent(button,index,send) {
   function press(token) {
-    if (heldAccent || !send(1131+index)) return;
+    // Só Impacto pode entrar como segunda voz. Cada dedo mantém seu próprio prazo.
+    if (heldImpact || (heldAccent && (index!==0 || heldAccent.index===0))) return;
+    const parallel=!!heldAccent;
+    if (!send(parallel ? 1137 : 1131+index)) return;
     button.classList.add('live-active');
     button.setAttribute('aria-pressed','true');
-    const timer=setInterval(()=>{
-      if (!button.isConnected || !button.getClientRects().length || !send(1136)) releaseAccent();
+    const hold={button,token,send,index,started:performance.now()};
+    if (parallel) heldImpact=hold;
+    else heldAccent=hold;
+    hold.timer=setInterval(()=>{
+      if (!button.isConnected || !button.getClientRects().length || !send(parallel ? 1140 : 1136)) finishAccent(hold);
     },300);
-    heldAccent={button,token,timer,send,index,started:performance.now()};
+    return true;
   }
   function end(token,completed=false) {
-    if (heldAccent?.button===button && heldAccent.token===token) releaseAccent(completed);
+    const hold=index===0 && heldImpact ? heldImpact : heldAccent;
+    if (hold?.button===button && hold.token===token) finishAccent(hold,completed);
   }
   button.setAttribute('aria-pressed','false');
   button.oncontextmenu=e=>e.preventDefault();
   button.onpointerdown=e=>{
-    if (e.button!==0 || heldAccent) return;
+    if (e.button!==0 || !press(e.pointerId)) return;
     e.preventDefault();
     button.setPointerCapture(e.pointerId);
-    press(e.pointerId);
   };
   button.onpointerup=e=>end(e.pointerId,true);
   button.onpointercancel=button.onlostpointercapture=e=>end(e.pointerId);
@@ -104,7 +115,7 @@ function bindAccent(button,index,send) {
     }
   };
   button.onkeyup=e=>end(e.key,true);
-  button.onblur=()=>{if (typeof heldAccent?.token==='string') releaseAccent()};
+  button.onblur=()=>{end(' ');end('Enter')};
 }
 window.addEventListener('blur',releaseAccent);
 window.addEventListener('pagehide',releaseAccent);

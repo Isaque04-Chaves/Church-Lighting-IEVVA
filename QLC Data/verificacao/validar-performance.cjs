@@ -169,3 +169,31 @@ for(let state=10;state<20;state++)for(let k=1;k<=4;k++){
   assert.equal(c.gesture.kind,0);
 }
 console.log('PASS 30 s de pressão, soltura, perda de conexão e blackout nos quatro acentos');
+
+// O Impacto sobreposto não pode reiniciar a fase nem soltar o primeiro dedo.
+for (const k of [2,3,4]) {
+  c.resonanceMode=10;
+  run(1130+k);c.liveUpdate(100,.04,false);
+  run(1137);c.liveUpdate(400,.04,false);
+  run(1138);c.liveUpdate(520,.04,false);
+  assert.equal(c.impact.strength,1);
+  const frame=sample();c.liveFrame(frame);
+  assert(frame.slice(0,16).every(row=>row.slice(0,5).every(v=>v===255)));
+  run(1136);c.liveUpdate(1050,.04,false);
+  assert.equal(c.impact.kind,0);
+  assert.equal(c.gesture.start,100);
+  assert.equal(c.gesture.kind,k);
+  assert.equal(c.gesture.strength,1);
+  run(1137);c.liveUpdate(1100,.04,false);
+  run(1135);run(1140);c.liveUpdate(1450,.04,false);
+  assert.equal(c.gesture.release,1450);
+  assert.equal(c.impact.strength,1);
+  run(1139);c.liveUpdate(1500,.04,false);
+  c.liveUpdate(2350,.04,false);
+  assert.equal(c.impact.kind,0);
+  run(1137);c.liveUpdate(2400,.04,false);
+  c.liveUpdate(2600,.04,true);
+  run(1140);c.liveUpdate(2700,.04,false);
+  assert.equal(c.impact.kind,0);
+}
+console.log('PASS Impacto simultâneo com Expansão, Suspensão e Crescendo');

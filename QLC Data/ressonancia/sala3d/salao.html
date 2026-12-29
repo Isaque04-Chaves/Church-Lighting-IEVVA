@@ -1546,9 +1546,9 @@ function resonanceReadBase() {
         // quedas para zero também no tick seguinte (40 ms); demais valores passam
         // imediatamente. Estrobo/modos discretos e PAN/TILT não são filtrados.
         for (var fixtureIndex = 0; fixtureIndex < accepted.length; fixtureIndex++) {
-            var channels = fixtureIndex < 24 ? [0, 1, 2, 3, 4] : [5];
-            for (var c = 0; c < channels.length; c++) {
-                var channelIndex = channels[c], key = fixtureIndex + ':' + channelIndex;
+            var first = fixtureIndex < 24 ? 0 : 5;
+            for (var channelIndex = first; channelIndex <= (first === 0 ? 4 : 5); channelIndex++) {
+                var key = fixtureIndex * 6 + channelIndex;
                 var previous = resonanceStableBase && resonanceStableBase[fixtureIndex][channelIndex];
                 if (accepted[fixtureIndex][channelIndex] === 0 && previous > 0) {
                     if (!resonanceZeroPending[key]) {
@@ -1798,11 +1798,19 @@ function worshipBlend(base, fade, now) {
 
 // Acentos temporizados pelo motor, independentes de pointerup ou conexão.
 var gesture = {phase:0, last:0, kind:0, start:0, strength:0};
+var impact = {phase:0, last:0, kind:0, start:0, strength:0};
 function liveUpdate(now, dt, black) {
     var target = Engine.getFunctionAttribute(1100,2);
     if (target >= 0 && target <= 100)
         expression += Math.max(-dt*1.6, Math.min(dt*1.6,target/100-expression));
-    var command = Engine.getFunctionAttribute(1100,3);
+    updateAccent(gesture,Engine.getFunctionAttribute(1100,3),now,black);
+    updateAccent(impact,Engine.getFunctionAttribute(1100,4),now,black);
+    var k=gesture.kind;
+    stageExpression = k===3 ? expression*(1-.95*gesture.strength) : expression;
+    // Ampliar os MOVEs sem alterar a mistura cromática da composição.
+    motionExpression = k===2 || k===4 ? expression+(1-expression)*gesture.strength : stageExpression;
+}
+function updateAccent(gesture,command,now,black) {
     // Só o início arma o acento. Renovações atrasadas nunca o reativam.
     if (command !== gesture.last) {
         gesture.last = command;
@@ -1855,9 +1863,6 @@ function liveUpdate(now, dt, black) {
         gesture.held=false;
         gesture.phase=gesture.strength=0;
     }
-    stageExpression = k===3 ? expression*(1-.95*gesture.strength) : expression;
-    // Ampliar os MOVEs sem alterar a mistura cromática da composição.
-    motionExpression = k===2 || k===4 ? expression+(1-expression)*gesture.strength : stageExpression;
 }
 // Relógio local do acento. O TAP e a fase da composição continuam livres.
 function accentLight(row,index,level,k,gain) {
@@ -1894,7 +1899,8 @@ function accentLight(row,index,level,k,gain) {
 }
 function liveFrame(frame) {
     var k = gesture.kind, gain = gesture.strength;
-    if (stageExpression===1 && !gain) return;
+    var flash = Math.max(k===1 ? gain : 0, impact.strength);
+    if (stageExpression===1 && !gain && !flash) return;
     for (var i=0;i<24;i++) {
         var row = frame[i];
         var floor = i<16 ? 126 : i<20 ? 108 : 12;
@@ -1903,13 +1909,13 @@ function liveFrame(frame) {
         if ((k===2 || k===4) && gain>0 && (i<16 || i>=20))
             level=accentLight(row,i,level,k,gain);
         // Um pulso RGBW antes do master. Preserva frente, óptica e shutter.
-        if (k===1 && gain>0 && (i<16 || i>=20)) {
-            level = resonanceMix(level,255,gain);
+        if (flash>0 && (i<16 || i>=20)) {
+            level = resonanceMix(level,255,flash);
             if (i<16) {
-                for (var ch=1;ch<=4;ch++) row[ch]=resonanceMix(row[ch],255,gain);
+                for (var ch=1;ch<=4;ch++) row[ch]=resonanceMix(row[ch],255,flash);
             } else {
                 // O branco dedicado dos painéis só entra após saturar o RGB.
-                resonanceMorphStrobeWhite(row,row,[255,255,255,255,255],gain);
+                resonanceMorphStrobeWhite(row,row,[255,255,255,255,255],flash);
             }
         }
         row[0] = level;
@@ -2373,7 +2379,7 @@ $('inspect').ontoggle=()=>{
  render(0);
 };
 const scenes=[[255,109,28,9,5,0,0,0,0,0,255,122,34,10,6,0,0,0,0,0,255,148,46,11,8,0,0,0,0,0,255,170,56,13,10,0,0,0,0,0,255,176,61,14,11,0,0,0,0,0,255,190,82,23,16,0,0,0,0,0,255,207,107,34,21,0,0,0,0,0,255,215,119,39,24,0,0,0,0,0,255,215,119,39,24,0,0,0,0,0,255,207,107,34,21,0,0,0,0,0,255,190,82,23,16,0,0,0,0,0,255,176,61,14,11,0,0,0,0,0,255,170,56,13,10,0,0,0,0,0,255,148,46,11,8,0,0,0,0,0,255,122,34,10,6,0,0,0,0,0,255,109,28,9,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,170,0,127,0,0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,170,0,127,0,0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,170,0,127,0,0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,170,0,127,0,0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,170,170,0,0,0,255,255,255,182,182,0,0,0,255,255,255,182,182,0,0,0,255,255,255,170,170,0,0,0],[255,12,62,234,0,0,0,0,0,0,255,28,54,230,0,0,0,0,0,0,255,61,38,223,0,0,0,0,0,0,255,88,24,217,0,0,0,0,0,0,255,99,22,210,0,0,0,0,0,0,255,142,20,173,1,0,0,0,0,0,255,193,19,129,2,0,0,0,0,0,255,218,18,107,3,0,0,0,0,0,255,218,18,107,3,0,0,0,0,0,255,193,19,129,2,0,0,0,0,0,255,142,20,173,1,0,0,0,0,0,255,99,22,210,0,0,0,0,0,0,255,88,24,217,0,0,0,0,0,0,255,61,38,223,0,0,0,0,0,0,255,28,54,230,0,0,0,0,0,0,255,12,62,234,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,145,51,44,128,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,146,0,51,26,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,194,0,50,0,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,198,205,52,51,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,255,47,17,160,0,0,0,0,0,0,0,0,0,0,0,255,15,70,200,0,0,0,0,0,0,0,0,0,0,0,255,15,70,200,0,0,0,0,0,0,0,0,0,0,0,255,47,17,160,0,0,0,0,0,0,0,0,0,0,0,0,0,255,202,202,255,255,0,0,0,255,214,214,255,255,0,0,0,255,214,214,255,255,0,0,0,255,202,202,255,255,0,0,0],[255,19,29,49,7,0,0,0,0,0,255,25,32,49,8,0,0,0,0,0,255,36,39,49,11,0,0,0,0,0,255,45,45,49,14,0,0,0,0,0,255,50,47,47,14,0,0,0,0,0,255,68,51,38,17,0,0,0,0,0,255,89,56,26,20,0,0,0,0,0,255,100,58,20,21,0,0,0,0,0,255,100,58,20,21,0,0,0,0,0,255,89,56,26,20,0,0,0,0,0,255,68,51,38,17,0,0,0,0,0,255,50,47,47,14,0,0,0,0,0,255,45,45,49,14,0,0,0,0,0,255,36,39,49,11,0,0,0,0,0,255,25,32,49,8,0,0,0,0,0,255,19,29,49,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,150,0,45,154,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,156,102,52,51,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,185,51,50,0,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,193,51,50,0,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,255,0,0,0,255,255,255,255,255,0,0,0,255,255,255,255,255,0,0,0,255,255,255,255,255,0,0,0],[255,8,11,54,0,0,0,0,0,0,255,11,12,60,0,0,0,0,0,0,255,18,14,71,1,0,0,0,0,0,255,23,16,80,2,0,0,0,0,0,255,26,17,83,2,0,0,0,0,0,255,42,24,86,4,0,0,0,0,0,255,60,32,91,7,0,0,0,0,0,255,69,36,93,8,0,0,0,0,0,255,69,36,93,8,0,0,0,0,0,255,60,32,91,7,0,0,0,0,0,255,42,24,86,4,0,0,0,0,0,255,26,17,83,2,0,0,0,0,0,255,23,16,80,2,0,0,0,0,0,255,18,14,71,1,0,0,0,0,0,255,11,12,60,0,0,0,0,0,0,255,8,11,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,169,51,54,102,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,162,205,50,0,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,172,102,51,26,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,168,102,55,128,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,184,184,0,0,0,255,255,255,196,196,0,0,0,255,255,255,196,196,0,0,0,255,255,255,184,184,0,0,0],[255,7,54,86,4,0,0,0,0,0,255,8,61,92,5,0,0,0,0,0,255,9,76,105,8,0,0,0,0,0,255,10,88,116,10,0,0,0,0,0,255,13,92,119,11,0,0,0,0,0,255,31,108,127,16,0,0,0,0,0,255,52,126,137,23,0,0,0,0,0,255,63,135,142,26,0,0,0,0,0,255,63,135,142,26,0,0,0,0,0,255,52,126,137,23,0,0,0,0,0,255,31,108,127,16,0,0,0,0,0,255,13,92,119,11,0,0,0,0,0,255,10,88,116,10,0,0,0,0,0,255,9,76,105,8,0,0,0,0,0,255,8,61,92,5,0,0,0,0,0,255,7,54,86,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,150,0,45,154,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,156,102,52,51,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,185,51,50,0,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,193,51,50,0,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,234,234,255,255,0,0,0,255,246,246,255,255,0,0,0,255,246,246,255,255,0,0,0,255,234,234,255,255,0,0,0],[255,4,68,86,3,0,0,0,0,0,255,6,79,89,4,0,0,0,0,0,255,9,103,96,6,0,0,0,0,0,255,12,123,102,8,0,0,0,0,0,255,18,128,102,9,0,0,0,0,0,255,56,141,94,12,0,0,0,0,0,255,102,156,85,16,0,0,0,0,0,255,124,163,81,18,0,0,0,0,0,255,124,163,81,18,0,0,0,0,0,255,102,156,85,16,0,0,0,0,0,255,56,141,94,12,0,0,0,0,0,255,18,128,102,9,0,0,0,0,0,255,12,123,102,8,0,0,0,0,0,255,9,103,96,6,0,0,0,0,0,255,6,79,89,4,0,0,0,0,0,255,4,68,86,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,169,51,54,102,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,162,205,50,0,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,172,102,51,26,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,168,102,55,128,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,202,202,0,0,0,255,255,255,214,214,0,0,0,255,255,255,214,214,0,0,0,255,255,255,202,202,0,0,0],[255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,255,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,169,51,54,102,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,162,205,50,0,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,172,102,51,26,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,168,102,55,128,0,255,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,255,0,0,0,255,255,255,255,255,0,0,0,255,255,255,255,255,0,0,0,255,255,255,255,255,0,0,0],[255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,169,51,54,102,0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,162,205,50,0,0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,172,102,51,26,0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,168,102,55,128,0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0,255,0,0,0,0,0,0,0]];
-let spin=0,tourStart=null,raf,black=false,resonanceMode=mode,command=0,clock=tapClock(),speed=1;
+let spin=0,tourStart=null,raf,black=false,resonanceMode=mode,command=0,impactCommand=0,clock=tapClock(),speed=1;
 const styles=['Suave','Direta','Imersiva','Suspensa','Expansiva'], durations=[0,260,3600,2100,1750];
 const worship=['Recepção','Louvor','Pregação','Oração','Avisos','Encerramento','Luz branca','Apagar Culto'];
 const bases=scenes.map(scene=>resonanceFixtures.map(([,address,len])=>scene.slice(address,address+len)));
@@ -2385,14 +2391,14 @@ $('base').options[0].text='Base · Louvor';
 options('style',styles);
 const colors=resonancePalettes.map(p=>p.nome);
 colors.forEach(n=>$('pal').add(new Option(n)));
-Engine.getFunctionAttribute=(_,key)=>key===2?+$('expr').value:command;
+Engine.getFunctionAttribute=(_,key)=>key===2?+$('expr').value:key===4?impactCommand:command;
 function sequence(on){
  tourStart=on?elapsed:null;
  $('tour').setAttribute('aria-pressed',on);
  $('tour').textContent=on?'Sair da sequência':'▶ Sequência · 10 s';
 }
 function render(dt){
- if(black && heldAccent)releaseAccent();
+ if(black && (heldAccent || heldImpact))releaseAccent();
  elapsed+=dt;
  const sec=dt/1000;
  liveUpdate(elapsed,sec,black);
@@ -2420,9 +2426,9 @@ function render(dt){
  }
  draw(resonanceApplyMaster(frame,black?0:+$('level').value/100));
  $('time').textContent=(elapsed/1000).toFixed(1).replace('.',',')+' s';
- $('status').textContent=black?'BLACKOUT':!playing?'Pausado':fade?'Transição · '+Math.round(progress*100)+'%':gesture.kind?accents[gesture.kind-1]:mode<0?'Culto':speed?'Em reprodução':'Estático';
+ $('status').textContent=black?'BLACKOUT':!playing?'Pausado':fade?'Transição · '+Math.round(progress*100)+'%':impact.kind?(gesture.kind?accents[gesture.kind-1]+' + ':'')+'Impacto':gesture.kind?accents[gesture.kind-1]:mode<0?'Culto':speed?'Em reprodução':'Estático';
  $('tap').textContent=clock.period?'TAP · '+Math.round(60000/clock.period)+' BPM':clock.times.length?'Toque de novo':'TAP BPM';
- $('progress').firstChild.style.width=100*(gesture.kind?gesture.strength:fade?progress:0)+'%';
+ $('progress').firstChild.style.width=100*(impact.kind?impact.strength:gesture.kind?gesture.strength:fade?progress:0)+'%';
  $('hint').textContent=black?'Desative o Blackout para voltar.':mode<0?'Escolha uma ressonância para começar.':mode<10?'Expressão e acentos disponíveis na coleção Novas.':gesture.kind?accents[gesture.kind-1]+(!gesture.held?' · pulso':gesture.release?' · voltando':' · solte para voltar'):playing?'Toque para pulsar ou segure para sustentar.':'Inicie ou selecione uma ressonância para ver o efeito.';
  Array.from($('accents').children).forEach((el,i)=>{
   el.disabled=black||mode<10;
@@ -2456,7 +2462,7 @@ function choose(i,force=false){
   const continuous=!!(a&&b&&!fade&&a.anchor===b.anchor&&a.outerAnchor===b.outerAnchor&&a.alternate===undefined&&b.alternate===undefined&&a.prism===b.prism);
   fade={from:resonanceCopy(frame),start:elapsed,style,wash,continuous,live:!!(a&&b),len:Math.max(wash,!b?2600:!a?2800:stageTravelMs(continuous,i))};
   if(!a)t=mt=0;
-  releaseAccent();gesture.kind=0;
+  releaseAccent();gesture.kind=impact.kind=0;
  }
  mode=resonanceMode=i;
  $('name').textContent=i<0?worship[baseIndex]:names[i];
@@ -2477,38 +2483,49 @@ names.forEach((name,i)=>{
  button.onclick=()=>trigger(i);$('grid').append(button)
 });
 // Início dos controles compartilhados com o simulador
-let heldAccent=null;
-function releaseAccent(completed=false) {
-  if (!heldAccent) return;
-  const {button,timer,send,index,started}=heldAccent;
-  heldAccent=null;
+let heldAccent=null, heldImpact=null;
+function finishAccent(hold,completed=false) {
+  const parallel=hold===heldImpact;
+  if (parallel) heldImpact=null;
+  else heldAccent=null;
+  const {button,timer,send,index,started}=hold;
   clearInterval(timer);
   button.classList.remove('live-active');
   button.setAttribute('aria-pressed','false');
-  // Só a soltura voluntária pode completar um toque curto.
-  const tap=completed===true && performance.now()-started<200;
-  send(tap ? 1122+index : 1135);
+  const tap=completed && performance.now()-started<200;
+  if (parallel) send(tap ? 1138 : 1139);
+  else send(tap ? 1122+index : 1135);
+}
+function releaseAccent() {
+  if (heldImpact) finishAccent(heldImpact);
+  if (heldAccent) finishAccent(heldAccent);
 }
 function bindAccent(button,index,send) {
   function press(token) {
-    if (heldAccent || !send(1131+index)) return;
+    // Só Impacto pode entrar como segunda voz. Cada dedo mantém seu próprio prazo.
+    if (heldImpact || (heldAccent && (index!==0 || heldAccent.index===0))) return;
+    const parallel=!!heldAccent;
+    if (!send(parallel ? 1137 : 1131+index)) return;
     button.classList.add('live-active');
     button.setAttribute('aria-pressed','true');
-    const timer=setInterval(()=>{
-      if (!button.isConnected || !button.getClientRects().length || !send(1136)) releaseAccent();
+    const hold={button,token,send,index,started:performance.now()};
+    if (parallel) heldImpact=hold;
+    else heldAccent=hold;
+    hold.timer=setInterval(()=>{
+      if (!button.isConnected || !button.getClientRects().length || !send(parallel ? 1140 : 1136)) finishAccent(hold);
     },300);
-    heldAccent={button,token,timer,send,index,started:performance.now()};
+    return true;
   }
   function end(token,completed=false) {
-    if (heldAccent?.button===button && heldAccent.token===token) releaseAccent(completed);
+    const hold=index===0 && heldImpact ? heldImpact : heldAccent;
+    if (hold?.button===button && hold.token===token) finishAccent(hold,completed);
   }
   button.setAttribute('aria-pressed','false');
   button.oncontextmenu=e=>e.preventDefault();
   button.onpointerdown=e=>{
-    if (e.button!==0 || heldAccent) return;
+    if (e.button!==0 || !press(e.pointerId)) return;
     e.preventDefault();
     button.setPointerCapture(e.pointerId);
-    press(e.pointerId);
   };
   button.onpointerup=e=>end(e.pointerId,true);
   button.onpointercancel=button.onlostpointercapture=e=>end(e.pointerId);
@@ -2519,7 +2536,7 @@ function bindAccent(button,index,send) {
     }
   };
   button.onkeyup=e=>end(e.key,true);
-  button.onblur=()=>{if (typeof heldAccent?.token==='string') releaseAccent()};
+  button.onblur=()=>{end(' ');end('Enter')};
 }
 window.addEventListener('blur',releaseAccent);
 window.addEventListener('pagehide',releaseAccent);
@@ -2528,7 +2545,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden) releaseAcc
 accents.forEach((name,i)=>{
  const button=document.createElement('button');button.textContent=name;
  bindAccent(button,i,id=>{
-  command=id<=1125?id-1121+(command<8?8:0):id===1135?0:id===1136?(command===32?40:32):id-1130+16;
+  if(id>=1137) impactCommand=id===1137?17:id===1138?(impactCommand===1?9:1):id===1139?0:(impactCommand===32?40:32);
+  else command=id<=1125?id-1121+(command<8?8:0):id===1135?0:id===1136?(command===32?40:32):id-1130+16;
   if(id<1135)start(true);
   else render(0);
   return true;
@@ -2570,7 +2588,7 @@ $('collection').onchange=()=>{sequence(false);choose(+$('collection').value+Math
 $('tour').onclick=()=>{sequence(tourStart===null);if(tourStart!==null){if(mode<0)choose(+$('collection').value);start(true)}};
 $('pause').onclick=()=>start(!playing);
 $('step').onclick=()=>{start(false);for(let i=0;i<10;i++)render(50)};
-$('reset').onclick=()=>{start(false);sequence(false);clock=tapClock();$('bpm').value='';gesture.kind=0;fade=null;elapsed=t=mt=spin=0;palette=paletteClock();palette.id=$('pal').selectedIndex;speed=+$('rate').value;levels();choose(mode)};
+$('reset').onclick=()=>{start(false);sequence(false);clock=tapClock();$('bpm').value='';gesture.kind=impact.kind=0;fade=null;elapsed=t=mt=spin=0;palette=paletteClock();palette.id=$('pal').selectedIndex;speed=+$('rate').value;levels();choose(mode)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)start(false)});
 const panel=document.querySelector('.panel');
 $('tap').closest('.settings').prepend($('tap').parentElement);
