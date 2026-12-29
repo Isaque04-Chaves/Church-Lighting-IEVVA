@@ -600,6 +600,16 @@ body[data-look=orbit]{--tempo-light:#ead1ff;--tempo-dark:#b298ff;--tempo-ink:#1d
 @supports (-webkit-touch-callout: none) {
  @layer relevo {
   html,body{overflow:hidden!important}
+  /* Uma única escala para as coordenadas de toque e a pintura do WebKit. */
+  @media(max-width:739px){#app{zoom:1!important}}
+  #app #vcRoot :is(button,.vc-button,summary,select){
+   transition:none!important;
+   transform:none!important;
+   filter:none!important;
+  }
+  #app #vcRoot :is(button,.vc-button,summary,select):active{
+   outline:2px solid var(--accent)!important;outline-offset:-3px;
+  }
   #app{
    position:fixed;inset:0;min-height:0!important;height:auto!important;
    display:flex!important;flex-direction:column;overflow:hidden!important;

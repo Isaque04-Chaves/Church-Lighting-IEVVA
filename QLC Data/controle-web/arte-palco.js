@@ -137,9 +137,22 @@ const artePalco = (() => {
     paint();
     frame=requestAnimationFrame(draw);
   }
+  // Mantém o último quadro durante a rolagem inercial, sem remover o canvas.
+  let scrollTimer=0;
+  if(CSS.supports('-webkit-touch-callout','none')){
+    document.getElementById('vcRoot').addEventListener('scroll',()=>{
+      if(!active && !scrollTimer)return;
+      cancelAnimationFrame(frame);
+      clearTimeout(scrollTimer);
+      scrollTimer=setTimeout(()=>{
+        scrollTimer=0;
+        resume();
+      },140);
+    },{passive:true});
+  }
   function resume(){
     cancelAnimationFrame(frame);
-    if(!active || document.hidden)return;
+    if(!active || document.hidden || scrollTimer)return;
     paint();
     if(rate && !reduced.matches){
       last=performance.now();
