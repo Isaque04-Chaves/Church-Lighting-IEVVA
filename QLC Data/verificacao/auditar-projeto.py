@@ -18,6 +18,7 @@ from lxml import etree as E
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
+from marcacao.pedidos import position_request
 from ressonancia.integracao import EXTENSION, MIRROR, SIGNAL, original_emitter, original_router, motor_source
 
 PROJECT = BASE / 'infraestrutura-iluminacao-igreja-univ1.qxw'
@@ -269,14 +270,25 @@ def audit(schema=None, package=None):
         require(by_id[frame].getparent() == by_id[parent], f'Quadro {frame} fora da aba')
         require(by_id[frame].find('q:Multipage', ns).get('PagesNum') == str(count),
                 f'Seções incorretas no quadro {frame}')
+    require(functions[1100].get('Type') == 'EFX' and not functions[1100].findall('.//q:Fixture', ns)
+            and not root.findall('.//q:Adjust[@Function="1100"][@Attribute="6"]', ns),
+            'Atributo de posição reservado ao roteador interno')
+    require('Engine.getFunctionAttribute(1100,6)' in scripts[643] and
+            not any('Engine.setFixture(41,8,' in code or 'Engine.setFixture(41,9,' in code
+                    for code in scripts.values()), 'Barramento antigo de posição ainda ativo')
+    position_buttons = [855,856,857,858,859,860,861,862,874,875,891]
+    requests = {192:0, 193:10, 194:13, 195:17, 196:13, 197:17, 199:0, 217:0, 389:3, 890:4,
+                **{1040+i:30+i for i in range(4)}}
+    for function, command in requests.items():
+        require(position_request(command) in scripts[function], f'Pedido de movimento incorreto em {function}')
     for i in range(11):
         button = by_id[900+i]
         # Centralizar fica disponível também durante coreografias e efeitos.
         parent = 2100 if i == 8 else 3002
         require(button.getparent() == by_id[parent] and button.get('Page', '0') == '0',
                 f'Botão de foco {900+i} fora da seção esperada')
-        require(by_id[900+i].find('q:Function', ns).get('ID') == str(([855,856,857,858,859,860,861,862,874,875,891])[i]), 'Botão de foco incorreto')
-        require('Engine.setFixture(41,8,' + str(10+i) + ')' in scripts[[855,856,857,858,859,860,861,862,874,875,891][i]], 'Pedido de foco incorreto')
+        require(button.find('q:Function', ns).get('ID') == str(position_buttons[i]), 'Botão de foco incorreto')
+        require(position_request(10+i) in scripts[position_buttons[i]], 'Pedido de foco incorreto')
     require('(scene===10?212:scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis' in scripts[643], 'Roteador não lê posições individuais')
     require(by_id[720].find('q:Multipage',ns).get('PagesNum')=='11', 'Editor deve ter onze posições')
     for i in range(8):

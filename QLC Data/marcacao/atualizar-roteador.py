@@ -8,6 +8,7 @@ from urllib.parse import quote,unquote
 import json,sys
 B=Path(__file__).resolve().parents[1];p=B/'infraestrutura-iluminacao-igreja-univ1.qxw';t=E.parse(str(p));n={'q':t.getroot().nsmap[None]};f=t.find('.//q:Function[@ID="643"]',n);manifest=B/'calibracao/extensao-marcacao-ab.json';m=json.loads(manifest.read_text())
 sys.path.insert(0,str(B))
+from marcacao.pedidos import position_request
 from ressonancia.integracao import linked_emitter, linked_router, original_emitter, original_router
 resonance=t.find('.//q:Engine/q:Function[@ID="960"]',n) is not None
 # Restore only known command extensions before generating their next version.
@@ -32,6 +33,7 @@ def change(before,after):
 change('while (true) {',(B/'marcacao/roteador.js').read_text()+'\n'+(B/'operacao/selecoes-roteador.js').read_text()+'\nwhile (true) {')
 # Capture o estado antes das esperas de partida, sem executar o último botão salvo.
 change('if (!Engine.waitTime(300)) return;',
+       'var positionRequest=Engine.getFunctionAttribute(1100,6);\n'
        'var moveRequests={2:Engine.getFunctionAttribute(992,2),5:Engine.getFunctionAttribute(992,5),6:Engine.getFunctionAttribute(992,6)};\nif (!Engine.waitTime(300)) return;')
 change('var lastOpticRequest=Engine.getChannelValue(2,145);var pendingPowerSync=true;', 'var pendingPowerSync=true;')
 change(next(line for line in code.splitlines() if line.startswith('var opticRequest=')), 'operationButtons();')
@@ -66,8 +68,7 @@ command_edits=[]
 for id,command in [(389,3)]+[(855+i,10+i)for i in range(8)]+[(874,18),(875,19),(891,20)]:
  function=t.find('.//q:Function[@ID="%d"]'%id,n)
  before_xml=E.tostring(function,encoding='unicode')
- # Publica antes de aguardar80ms para o motor consumir as escritas.
- after_code='Engine.stopOnExit(false);\nEngine.setFixture(41,8,%d);\nEngine.setFixture(41,9,(Engine.getChannelValue(2,197)+1)%%255);\nif(!Engine.waitTime(80))return;'%command
+ after_code='Engine.stopOnExit(false);\n'+position_request(command)+'\nif(!Engine.waitTime(80))return;'
  if id==389:
   # Mantém a recuperação manual após um STOP global, sem emissor atrasado.
   after_code=after_code.replace('Engine.stopOnExit(false);','Engine.stopOnExit(false);\nif(!Engine.isFunctionRunning(643)){Engine.startFunction(643);if(!Engine.waitTime(80))return;return;}',1)

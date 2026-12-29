@@ -43,14 +43,10 @@ function operationSyncPower(on) {
 function moveDimmerValue(index) {
  return Math.min(255,Math.round(Engine.getChannelValue(2,42+index)*255/254));
 }
-// O banco de posições recebe somente pedidos de focos, controle manual e aleatório.
-var positionSerial = Engine.getChannelValue(2,197);
 var positionMode = 0;
-var positionCommand = Engine.getChannelValue(2,196);
-var positionCandidate = null;
 var positionFade = null;
 var randomMotion = null;
-// O banco 41 recebe um pedido por toque. O roteador é o único escritor dos eixos.
+// O roteador é o único escritor dos eixos.
 var choreography=null;
 function stopDance() {
  if(!choreography)return;
@@ -175,7 +171,7 @@ function cancelPosition() {
  stopDance();randomCancel();positionFade=null;positionMode=0;
 }
 function positionDispatch(command) {
- // Dois toques podem chegar antes da leitura do serial. Libera inclusive
+ // Dois toques podem chegar antes da leitura do pedido. Libera inclusive
  // os botões que ligaram sem chegar a ser a coreografia em execução.
  for(var i=0;i<4;i++){
   if(command!==30+i&&Engine.isFunctionRunning(1040+i))Engine.stopFunction(1040+i);
@@ -207,11 +203,11 @@ function interpolatePosition(from,to,fraction,smooth) {
  }
 }
 function positionTick() {
- var serial=Engine.getChannelValue(2,197),command=Engine.getChannelValue(2,196);
- // Aguarda o par comando/serial estabilizar antes de aplicar o último pedido.
- if(serial!==positionSerial||command!==positionCommand){
-  positionSerial=serial;positionCommand=command;positionCandidate=command;
- }else if(positionCandidate!==null){positionDispatch(positionCandidate);positionCandidate=null;}
+ // Uma leitura contém o destino e a repetição. Zero descarta o pedido ao apagar.
+ var request=Engine.getFunctionAttribute(1100,6);
+ if(request===positionRequest)return;
+ positionRequest=request;
+ if(request!==0)positionDispatch(request%64);
 }
 function watchPendingPosition() {
  if((!positionFade&&!randomMotion&&!choreography)||!pendingPadSync)return;

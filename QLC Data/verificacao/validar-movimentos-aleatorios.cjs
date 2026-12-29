@@ -32,6 +32,29 @@ const available=new Set();for(let bucket=0;bucket<11;bucket++){running.add(890);
 for(let last=0;last<11;last++)for(let bucket=0;bucket<10;bucket++){running.add(890);run(`positionFade=null;randomMotion={last:${last},nextAt:0};`);random=(bucket+.2)/10;run('movementTick()');assert.notEqual(run('randomMotion.last'),last);}checks.push('Sem repetição imediata em110 combinações determinísticas');
 running.add(890);run('positionMode=0;randomStart()');random=.02;run('movementTick()');const first=run('randomMotion.last');assert.equal(run('positionFade.duration'),438);now+=437;run('movementTick()');assert.notEqual(run('positionFade'),null);now++;run('movementTick()');assert.equal(run('positionFade'),null);const held=coords();now+=624;run('movementTick()');assert.deepEqual(coords(),held);assert.equal(run('randomMotion.last'),first);now++;random=.7;run('movementTick()');assert.notEqual(run('randomMotion.last'),first);checks.push('Transição aleatória438ms e pausa completa625ms após chegada; ciclo cerca de60% mais rápido');
 run('positionDispatch(3)');assert.equal(run('randomMotion'),null);assert(!running.has(890));assert.equal(run('positionFade'),null);checks.push('Controle manual cancela aleatório e transição em andamento');
+// Dois comandos no mesmo intervalo. O último prevalece sem aguardar outro ciclo.
+attributes.set(key(1100,6),12);
+attributes.set(key(1100,6),64+13);
+run('positionTick()');
+assert.equal(run('positionMode'),4);
+now+=700;
+run('movementTick()');
+assert.deepEqual(coords(),endpoint[3]);
+for(const command of [10,17,12,3,0]){
+ set(41,8,command);set(41,9,command+1);
+ run('positionTick();positionTick()');
+ assert.equal(run('positionFade'),null);
+ assert.equal(run('positionMode'),4);
+}
+attributes.set(key(1100,6),13);
+run('positionTick()');
+assert.equal(run('positionFade.duration'),700);
+attributes.set(key(1100,6),0);
+attributes.set(key(992,2),21);
+run('operationButtons();positionTick()');
+assert.equal(run('positionFade'),null);
+assert.equal(run('positionMode'),0);
+checks.push('Púlpito prevalece sobre Músicos, ignora o canal antigo, aceita repetição e cede ao apagamento');
 run('selectionTick()');set(44,0,65);run('selectionTick()');assert.equal(run('selectionValues[0]'),1);set(44,0,0);run('selectionTick()');assert.equal(run('selectionValues[0]'),0);checks.push('Seleção64→0 limpa estado anterior sem confundir com inicialização');
 for (const edge of [1, 6, 2, 4, 3, 5, 1]) {
  attributes.set(key(982,1),edge);

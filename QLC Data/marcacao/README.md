@@ -5,7 +5,7 @@ O nome desta pasta é histórico. A operação usa o roteador dos quatro BEAMs. 
 ## Caminho dos pedidos
 
 1. O autostart do projeto chama 643. O prefixo da integração inicializa a seleção da borda e inicia 960 se necessário. Abertura dos MOVEs com feixe apagado, Uniforme e eixos em 170/0/127/0.
-2. Os pads vivem no U4, os comandos e memórias no U3. Banco 38 para controles internos e as primeiras dez memórias, 41 para pedidos de destino, 42 para retorno, 43 para Corredor Central. Os bancos 44 e 45 cuidam de seleções.
+2. Os pads vivem no U4, os comandos e memórias no U3. Banco 38 para controles internos e as primeiras dez memórias, 41 reservado para compatibilidade, 42 para retorno, 43 para Corredor Central. Os bancos 44 e 45 cuidam de seleções.
 3. Cada memória tem pares de Pan e Tilt para 01, 02, 03 e 04. O roteador lê seus percentuais e as referências de precisão. O espelhamento inverte só Pan. O Tilt mantém o mesmo sentido nos pares.
 4. A versão integrada escreve nos fixtures 510, 511, 522 e 523 de U5. O motor 960 mistura a base e dirige os aparelhos 10, 11, 22 e 23 de U1. O feedback atualiza a representação do pad e da seleção. Evite realimentar a saída final como se fosse um pedido manual.
 
@@ -19,6 +19,8 @@ O nome desta pasta é histórico. A operação usa o roteador dos quatro BEAMs. 
 | 216 / 217 | Rampa de CH6 para acender ou apagar em 700 ms |
 | 890 | Aleatório, 438 ms de movimento mais 625 ms de espera |
 | 1040–1043 | Leque 6,4 s, Onda 5,6 s, Órbita 7,2 s e Cruzado 8 s. Aproximação de 1,55 s e amplitude gradual. |
+
+Cada foco, o controle manual, o Aleatório e as quatro coreografias publicam o último pedido no atributo 6 do EFX interno 1100. Os valores 10–20 selecionam as onze memórias. O bit 64 permite repetir o mesmo pedido. O roteador só inicia o deslocamento depois da leitura estável dos oito percentuais. O apagamento cancela pedidos pendentes. As cenas publicam o foco junto com o brilho, sem uma segunda chamada atrasada.
 
 Os botões usam três atributos do EFX 992, sem aparelhos vinculados. O atributo 2 pede acender ou apagar (20/21), o 5 pede óptica ou estrobo (1–13) e o 6 pede roda de cor (30–37). O bit 64 alterna a cada toque para permitir repetir o preset. O roteador registra esses três valores antes da espera inicial. As cenas de Culto pedem brilho e Uniforme de forma independente.
 

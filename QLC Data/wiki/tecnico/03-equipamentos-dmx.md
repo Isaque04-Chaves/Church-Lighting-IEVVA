@@ -31,7 +31,7 @@ Exemplo de rastreamento do branco do estrobo 03. O fixture 18 começa em A313. S
 | 001–164 | 38 | Escala, centro, pads, memórias, barras manuais de óptica e brilho |
 | 165–176 | 39 | Sincronismo de intensidades |
 | 177–188 | 46 | Controles e sinalização de ressonâncias, incluindo Tap |
-| 189–200 | 41 | Pedidos de posição |
+| 189–200 | 41 | Reserva do antigo banco de posição. Pedidos atuais no atributo 6 do EFX 1100 |
 | 201–212 | 42 | Estado dos MOVEs em 201–206 e telemetria em 207–212 |
 | 213–224 | 43 | Corredor Central |
 | 225–236 | 44 | Pedidos de seleção |

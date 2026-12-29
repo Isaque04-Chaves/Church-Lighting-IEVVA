@@ -5,6 +5,7 @@ from urllib.parse import quote,unquote
 import json,sys
 B=Path(__file__).resolve().parents[1];p=B/'infraestrutura-iluminacao-igreja-univ1.qxw';t=E.parse(str(p));n={'q':t.getroot().nsmap[None]};manifest=B/'calibracao/extensao-selecoes.json'
 sys.path.insert(0,str(B))
+from marcacao.pedidos import position_request
 from ressonancia.integracao import linked_emitter, original_emitter
 resonance=t.find('.//q:Engine/q:Function[@ID="960"]',n) is not None
 old=json.loads(manifest.read_text())if manifest.exists()else{'edits':[]}
@@ -21,7 +22,7 @@ culto = next(group for group in settings['groups'] if group['name'] == 'culto')
 move_power = {button['function']: 217 if button['function'] in (192, 199) else 216
               for button in culto['buttons']}
 # Memórias do painel Movimentos (Ministro, Púlpito, Frente do Altar).
-focus = {193:855, 194:858, 195:862, 196:858, 197:862}
+focus = {193:10, 194:13, 195:17, 196:13, 197:17}
 for fn,updates in settings['updates'].items():
  f=t.find('.//q:Function[@ID="'+fn+'"]',n);before=code(f);lines=[]
  for g,value in updates.items():
@@ -50,10 +51,11 @@ for fn,updates in settings['updates'].items():
   commands = [marker,
               'if (!Engine.isFunctionRunning(643)) { Engine.startFunction(643); if (!Engine.waitTime(600)) return; }',
               f'Engine.setFunctionAttribute(992,2,{power}+(Engine.getFunctionAttribute(992,2)<64?64:0));',
-              'Engine.setFunctionAttribute(992,5,5+(Engine.getFunctionAttribute(992,5)<64?64:0));',
-              'if (!Engine.waitTime(40)) return;']
-  if cue in focus:
-   commands.append(f'Engine.startFunction({focus[cue]});')
+              'Engine.setFunctionAttribute(992,5,5+(Engine.getFunctionAttribute(992,5)<64?64:0));']
+  # O foco faz parte do mesmo toque. Não crie uma segunda função atrasada.
+  if cue in focus or power == 21:
+   commands.append(position_request(focus.get(cue, 0)))
+  commands.append('if (!Engine.waitTime(40)) return;')
   body = body.replace(marker, '\n'.join(commands), 1)
  after='\n'.join(lines)+'\n'+body;write(f,linked_emitter(after,int(fn)) if resonance else after);edits.append({'id':int(fn),'before':before,'after':after})
 p.write_bytes(E.tostring(t,encoding='UTF-8',xml_declaration=True));manifest.write_text(json.dumps({'description':'Feedback de seleção e acionamento do brilho dos MOVEs pelas cenas de CULTO','edits':edits},ensure_ascii=False,indent=2)+'\n')
