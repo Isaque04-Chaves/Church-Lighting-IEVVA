@@ -33,18 +33,20 @@ const palco = (() => {
   const line = el('parLine');
   const lenses = Array.from({length:16}, () => line.appendChild(document.createElement('i')));
   const levels = [];
-  function renderLine(frame) {
+  let pendingLine=null;
+  function renderLine() {
+    if(!pendingLine || document.hidden || artePalco.scrolling())return;
+    const frame=pendingLine;
+    pendingLine=null;
     line.removeAttribute('data-stale');
-    lenses.forEach((lens,i) => {
-      const a = 10*i;
-      const white = frame[a+4];
-      const dim = frame[a] * Math.min(1,(white+Math.max(frame[a+1],frame[a+2],frame[a+3]))/255);
-      const color = [1,2,3].map(j => Math.min(255,frame[a+j]+white)).join(' ');
-      const value = dim+' '+color;
-      if(levels[i]===value)return;
-      levels[i]=value;
-      lens.style.setProperty('--signal',dim/255);
-      lens.style.color='rgb('+color+')';
+    lenses.forEach((lens,i)=>{
+      const a=10*i, white=frame[a+4];
+      const rgb=[1,2,3].map(j=>Math.min(255,frame[a+j]+white));
+      // Um único estilo por PAR. A intensidade modula o brilho sem mover a grade.
+      const color=frame[a] && Math.max(...rgb) ? 'rgba('+rgb.join(',')+','+frame[a]/255+')' : '';
+      if(levels[i]===color)return;
+      levels[i]=color;
+      lens.style.backgroundColor=color;
     });
   }
   // Símbolos distinguem comandos imediatos, destinos e óptica sem trocar os widgets.
@@ -121,6 +123,7 @@ const palco = (() => {
     samples.dataset.index=resonanceStatus.palette;
   }
   function disconnect() {
+    pendingLine=null;
     line.dataset.stale='';
     lastSample=lastQuery=pendingAt=0;
     mirrorAt=0;
@@ -160,7 +163,8 @@ const palco = (() => {
       if(count===376) {
 
         lastSample=performance.now();
-        renderLine(values);
+        pendingLine=values;
+        renderLine();
         if(state.selectedPage===4)readTechnical?.(values);
         paint?.monitor(values);
       }
@@ -209,8 +213,9 @@ const palco = (() => {
     const pace=resonanceStatus.bpm ? resonanceStatus.bpm/120 : resonanceStatus.speed/100;
     artePalco.play(playing ? visibleCard : null,resonanceStatus.paused ? 0 : pace);
     if(!lastSample || now-lastSample>2500) {
-      line.dataset.stale='';
-    }
+      pendingLine=null;
+      if(!line.hasAttribute('data-stale'))line.dataset.stale='';
+    } else renderLine();
     showPalette();
     el('stageStrip').classList.toggle('performing',page===2);
     paint.status();

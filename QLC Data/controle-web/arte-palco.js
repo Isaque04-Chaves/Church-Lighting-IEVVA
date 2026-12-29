@@ -138,9 +138,10 @@ const artePalco = (() => {
     frame=requestAnimationFrame(draw);
   }
   // Mantém o último quadro durante a rolagem inercial, sem remover o canvas.
-  let scrollTimer=0;
+  let scrollTimer=0, lastScroll=-Infinity;
   if(CSS.supports('-webkit-touch-callout','none')){
     document.getElementById('vcRoot').addEventListener('scroll',()=>{
+      lastScroll=performance.now();
       if(!active && !scrollTimer)return;
       cancelAnimationFrame(frame);
       clearTimeout(scrollTimer);
@@ -180,5 +181,5 @@ const artePalco = (() => {
   }
   document.addEventListener('visibilitychange',resume);
   reduced.addEventListener('change',resume);
-  return {emblem,play};
+  return {emblem,play,scrolling:()=>performance.now()-lastScroll<140};
 })();
