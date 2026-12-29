@@ -611,3 +611,25 @@ body[data-look=orbit]{--tempo-light:#ead1ff;--tempo-dark:#b298ff;--tempo-ink:#1d
   }
  }
 }
+
+@layer relevo {
+ #app #vcRoot .live-accents button:not(.live-active):not(:active){
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 19%,var(--raised)),color-mix(in srgb,var(--accent) 9%,var(--surface)))!important;
+ }
+ @media(max-width:739px) and (orientation:portrait){
+  #app {--key-height:56px}
+  #app #vcRoot :is(.resonance-sliders,.live-tools){padding-inline:8px!important;column-gap:8px!important}
+  #app #vcRoot .live-tools .live-accents{padding-inline:0!important;column-gap:8px!important}
+  #app #vcRoot :is(.resonance-sliders > :not(.palette-options),.resonance-tempo .vc-button,.live-accents button,.resonance-speeds select){
+   height:var(--key-height)!important;min-height:var(--key-height)!important;padding-block:0!important;
+  }
+  #app #vcRoot .tap-pad{aspect-ratio:auto;height:44px}
+  #app #vcRoot .resonance-sliders .vc-slider{grid-template-rows:12px 44px!important;gap:0!important}
+  #app #vcRoot .resonance-sliders .slider-track{height:44px!important;min-height:0!important}
+  #app #vcRoot .resonance-sliders .resonance-speeds{grid-template-rows:1fr!important;gap:0!important;padding:0!important}
+  #app #vcRoot .resonance-speeds :is(h2,select){grid-area:1/1}
+  #app #vcRoot .resonance-speeds h2{align-self:start!important;height:auto!important;line-height:16px!important;z-index:1;pointer-events:none;margin:6px 10px 0!important}
+  #app #vcRoot .resonance-sliders .resonance-speeds select{padding:22px 8px 0!important}
+  #app #vcRoot .palette-label{grid-template-rows:1fr 1fr!important;gap:0!important}
+ }
+}
