@@ -776,8 +776,7 @@ function resonancePanel(page, children) {
   const master = children.find(entry => entry.id === 2609);
   const intensity = operatorEl(master);
   intensity.querySelector('input[type=range]').setAttribute('aria-label', master.caption);
-  sliders.appendChild(intensity);
-  performancePanel(page);
+  performancePanel(page, sliders, intensity);
 
   for (const id of [2719, 2610, 2611, 2614, 2693, 2701, 2705, ...resonancePresets.map(preset => preset.id + 10)]) {
     const entry = children.find(widget => widget.id === id);
@@ -833,13 +832,17 @@ function worshipShortcuts(page) {
   }
 }
 
-function performancePanel(page) {
+function performancePanel(page, sliders, intensity) {
   worshipShortcuts(page);
-  const bar = operatorContainer(page,'live-tools','Expressão e acentos');
-  bar.innerHTML = '<label>Expressão <output>100%</output><input type="range" min="0" max="100" step="5" value="100" aria-label="Expressão"></label>';
-  const slider = bar.querySelector('input');
+  const bar = operatorContainer(page,'live-tools','Intensidade, transição e acentos');
+  const expression = document.createElement('label');
+  expression.className = 'live-expression';
+  expression.innerHTML = 'Expressão <output>100%</output><input type="range" min="0" max="100" step="5" value="100" aria-label="Expressão">';
+  sliders.append(expression);
+  bar.append(intensity);
+  const slider = expression.querySelector('input');
   slider.oninput = () => {
-    bar.querySelector('output').textContent = slider.value+'%';
+    expression.querySelector('output').textContent = slider.value+'%';
     liveCommand(1101+Number(slider.value)/5);
   };
   const transition = document.createElement('select');

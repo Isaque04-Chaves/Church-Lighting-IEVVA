@@ -709,34 +709,34 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
     padding-inline: clamp(14px, 1.6vw, 28px) !important;
   }
 }
-.operator-page .resonance-sliders > .vc-slider {
+.operator-page .live-tools > .vc-slider {
   min-height: 104px;
   height: auto !important;
   padding: 12px;
 }
-.operator-page .resonance-sliders .slider-track {
+.operator-page .live-tools .slider-track {
   min-height: 44px !important;
   width: 100%;
 }
-.operator-page .resonance-sliders input.range-vertical {
+.operator-page .live-tools input.range-vertical {
   writing-mode: horizontal-tb;
   direction: ltr;
   width: 100%;
   height: 44px;
 }
-:is(.resonance-sliders,.smoke-drawer) input.range-vertical::-webkit-slider-runnable-track {
+:is(.live-tools,.smoke-drawer) input.range-vertical::-webkit-slider-runnable-track {
   width: 100%;
   height: 6px;
   background: linear-gradient(to right, var(--accent) var(--slider-fill, 0%), #385477 var(--slider-fill, 0%));
 }
-:is(.resonance-sliders,.smoke-drawer) input.range-vertical::-webkit-slider-thumb {
+:is(.live-tools,.smoke-drawer) input.range-vertical::-webkit-slider-thumb {
   margin: -9px 0 0;
   width: 30px;
   height: 24px;
 }
-:is(.resonance-sliders,.smoke-drawer) input.range-vertical::-moz-range-track { height: 6px; background: #385477; }
-:is(.resonance-sliders,.smoke-drawer) input.range-vertical::-moz-range-progress { height: 6px; background: #78b8ff; }
-:is(.resonance-sliders,.smoke-drawer) input.range-vertical::-moz-range-thumb { width: 30px; height: 24px; }
+:is(.live-tools,.smoke-drawer) input.range-vertical::-moz-range-track { height: 6px; background: #385477; }
+:is(.live-tools,.smoke-drawer) input.range-vertical::-moz-range-progress { height: 6px; background: #78b8ff; }
+:is(.live-tools,.smoke-drawer) input.range-vertical::-moz-range-thumb { width: 30px; height: 24px; }
 .resonance-sliders { grid-template-columns: minmax(0, 2.4fr) minmax(248px, 1.05fr) minmax(190px, 1fr); }
 .resonance-tempo {
   display: grid;
@@ -1335,8 +1335,8 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
 }
 #vcRoot .live-tools {grid-template-columns:1.35fr 1fr 3fr;align-items:end}
 #vcRoot .live-tools label {display:grid;min-width:0;gap:8px;font-size:14px;font-weight:600}
-#vcRoot .live-tools output {grid-column:2;text-align:right;color:var(--accent);font-variant-numeric:tabular-nums}
-#vcRoot .live-tools input {grid-column:1/-1;width:100%;height:46px;box-sizing:border-box;margin:0;accent-color:var(--accent)}
+#vcRoot .live-expression output {grid-column:2;text-align:right;color:var(--accent);font-variant-numeric:tabular-nums}
+#vcRoot .live-expression input {grid-column:1/-1;width:100%;height:46px;box-sizing:border-box;margin:0;accent-color:var(--accent)}
 #vcRoot .live-tools select {width:100%}
 #vcRoot .live-accents {grid-template-columns:repeat(4,minmax(0,1fr))}
 #vcRoot .live-tools button:disabled:not(.live-active) {opacity:.6;cursor:default}
@@ -1364,8 +1364,8 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
  #vcRoot .live-scenes .scene-symbol {width:17px;height:17px}
 }
 #vcRoot .operator-page>.live-tools {padding:14px 16px;border:1px solid var(--edge);border-radius:12px;background:var(--surface)}
-#vcRoot .operator-page>.live-tools label:first-child {grid-template-columns:minmax(0,1fr) auto}
-#vcRoot .operator-page>.live-tools input[type=range] {width:100%!important;min-width:0;max-width:none;grid-column:1 / 3}
+#vcRoot .operator-page>.resonance-sliders .live-expression {grid-template-columns:minmax(0,1fr) auto}
+#vcRoot .operator-page>.resonance-sliders .live-expression input[type=range] {width:100%!important;min-width:0;max-width:none;grid-column:1 / 3}
 #vcRoot .operator-page>.live-tools :is(select,button:not(:hover,:active,.live-active)) {background:var(--base)}
 #vcRoot .live-accents::before {content:'Acentos · toque ou segure';grid-column:1/-1;font-size:14px;font-weight:600}
 #vcRoot .live-accents {row-gap:8px}
@@ -1379,7 +1379,7 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
 
 #app #vcRoot .operator-page {--gap:clamp(10px,1vw,16px);gap:var(--gap)}
 #vcRoot [data-console="RESSONÂNCIA"] :is(.resonance-toolbar,.resonance-buttons,.resonance-sliders,.live-tools,.live-accents,.live-scenes) {gap:var(--gap)}
-#vcRoot .resonance-sliders>.vc-slider {margin:0!important}
+#vcRoot .live-tools>.vc-slider {margin:0!important}
 #vcRoot .resonance-sliders .resonance-speeds {align-content:center}
 #vcRoot .smoke-drawer {border:1px solid var(--edge);border-radius:12px;background:var(--surface);padding:0 14px}
 .smoke-drawer summary span {color:var(--accent);white-space:nowrap}
