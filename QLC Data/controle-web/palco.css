@@ -594,3 +594,20 @@ body[data-look=orbit]{--tempo-light:#ead1ff;--tempo-dark:#b298ff;--tempo-ink:#1d
 }
 @media(prefers-reduced-motion:reduce){#app .operator-page *{transition:none!important}}
 }
+
+/* No iOS, mantenha a grade inteira na mesma camada durante a rolagem
+   e a mudança de altura da barra do Safari. */
+@supports (-webkit-touch-callout: none) {
+ @layer relevo {
+  #vcRoot .operator-page[data-console=MOVIMENTOS] {transform:translateZ(0)}
+  #app #vcRoot [data-console=MOVIMENTOS] :is(button,.vc-button) {
+   transition:none!important;
+   transform:none!important;
+   filter:none!important;
+  }
+  #app #vcRoot [data-console=MOVIMENTOS] :is(button,.vc-button):active {
+   outline:2px solid var(--accent)!important;
+   outline-offset:-3px;
+  }
+ }
+}
