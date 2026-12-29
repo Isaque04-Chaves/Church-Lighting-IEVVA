@@ -3,11 +3,11 @@
   "trocas_roteador": [
     [
       "if (!Engine.waitTime(300)) return;",
-      "// Preserve pedidos recebidos durante as esperas de inicialização.\nvar bootOpticSerial = Engine.getChannelValue(2,145);\nvar bootPositionSerial = Engine.getChannelValue(2,197);\nvar bootPositionCommand = Engine.getChannelValue(2,196);\nif (!Engine.waitTime(300)) return;"
+      "// Preserve pedidos recebidos durante as esperas de inicialização.\nvar bootPositionSerial = Engine.getChannelValue(2,197);\nvar bootPositionCommand = Engine.getChannelValue(2,196);\nif (!Engine.waitTime(300)) return;"
     ],
     [
       "while (true) {",
-      "lastOpticRequest = bootOpticSerial;\npositionSerial = bootPositionSerial;\npositionCommand = bootPositionCommand;\nwhile (true) {"
+      "positionSerial = bootPositionSerial;\npositionCommand = bootPositionCommand;\nwhile (true) {"
     ],
     [
       "[10,11,22,23]",
@@ -40,14 +40,6 @@
     [
       "function selectPosition(scene,fromRandom) {\n if(!fromRandom)randomCancel();\n positionRelease();\n var targets=[];\n for(var move=0;move<4;move++)for(var axis=0;axis<2;axis++){\n  var percent=Math.max(0,Math.min(100,Engine.getChannelValue(2,(scene===10?212:scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis)));",
       "function readFocus(scene){\n var base=scene===10?212:scene<8?47+scene*8:146+(scene-8)*8;\n var levels=[];\n for(var i=0;i<8;i++)levels.push(Math.max(0,Math.min(100,Engine.getChannelValue(2,base+i))));\n return levels;\n}\nfunction selectPosition(scene,fromRandom) {\n // O Loopback pode estar zerado no meio da mistura HTP. Confirme o conjunto inteiro, inclusive zeros reais.\n var levels=readFocus(scene);\n for(var sample=0;sample<4;sample++){\n  if(!Engine.waitTime(40))return;\n  var next=readFocus(scene);\n  if(JSON.stringify(levels)===JSON.stringify(next))break;\n  levels=next;\n }\n if(sample===4)return;\n if(!fromRandom)randomCancel();\n positionRelease();\n var targets=[];\n for(var move=0;move<4;move++)for(var axis=0;axis<2;axis++){\n  var percent=levels[move*2+axis];"
-    ],
-    [
-      "if(command===21)cancelPosition();",
-      "var power=command===40||command===42?20:command===41?21:command;if(power===21)cancelPosition();if(command===40||command===41)command=5;else if(command===42)command=1;"
-    ],
-    [
-      "if(command===20||command===21){operationSyncPower(command===20);powerTarget=command===20?255:0;",
-      "if(power===20||power===21){operationSyncPower(power===20);powerTarget=power===20?255:0;"
     ],
     [
       "positionMode=scene===10?12:scene+1;previous=inputPositions();",

@@ -45,14 +45,13 @@ for fn,updates in settings['updates'].items():
     body=body.replace(f'Engine.stopFunction({source+i});',f'Engine.stopFunction({neutral});')
   if cue<=197:
    lines.insert(0,f'Engine.setFunctionAttribute(992,3,{cue-191}+(Engine.getFunctionAttribute(992,3)<16?16:0));')
-  # Um único pedido no Loopback evita que a óptica sobrescreva o brilho.
-  # 40 = Uniforme aceso, 41 = Uniforme apagado.
-  command = 41 if move_power[cue] == 217 else 40
+  # Pedidos independentes, sem competição entre os faders LTP de scripts.
+  power = 21 if move_power[cue] == 217 else 20
   commands = [marker,
               'if (!Engine.isFunctionRunning(643)) { Engine.startFunction(643); if (!Engine.waitTime(600)) return; }',
-              f'Engine.setFixture(38,144,{command});',
-              'if (!Engine.waitTime(40)) return;',
-              'Engine.setFixture(38,145,(Engine.getChannelValue(2,145)+1)%255);']
+              f'Engine.setFunctionAttribute(992,2,{power}+(Engine.getFunctionAttribute(992,2)<64?64:0));',
+              'Engine.setFunctionAttribute(992,5,5+(Engine.getFunctionAttribute(992,5)<64?64:0));',
+              'if (!Engine.waitTime(40)) return;']
   if cue in focus:
    commands.append(f'Engine.startFunction({focus[cue]});')
   body = body.replace(marker, '\n'.join(commands), 1)

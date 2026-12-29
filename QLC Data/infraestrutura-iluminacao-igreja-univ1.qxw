@@ -1583,9 +1583,9 @@
    <Command>Engine.stopFunction%28808%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C41%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C2%2C21%2B%28Engine.getFunctionAttribute%28992%2C2%29%3C64%3F64%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C5%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>Engine.stopFunction%28193%29%3B</Command>
    <Command>Engine.stopFunction%28194%29%3B</Command>
    <Command>Engine.stopFunction%28195%29%3B</Command>
@@ -1970,9 +1970,9 @@
    <Command>Engine.stopFunction%28808%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C40%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C2%2C20%2B%28Engine.getFunctionAttribute%28992%2C2%29%3C64%3F64%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C5%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>Engine.startFunction%28855%29%3B</Command>
    <Command>Engine.stopFunction%28192%29%3B</Command>
    <Command>Engine.stopFunction%28194%29%3B</Command>
@@ -2358,9 +2358,9 @@
    <Command>Engine.stopFunction%28808%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C40%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C2%2C20%2B%28Engine.getFunctionAttribute%28992%2C2%29%3C64%3F64%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C5%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>Engine.startFunction%28858%29%3B</Command>
    <Command>Engine.stopFunction%28192%29%3B</Command>
    <Command>Engine.stopFunction%28193%29%3B</Command>
@@ -2746,9 +2746,9 @@
    <Command>Engine.stopFunction%28808%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C40%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C2%2C20%2B%28Engine.getFunctionAttribute%28992%2C2%29%3C64%3F64%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C5%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>Engine.startFunction%28862%29%3B</Command>
    <Command>Engine.stopFunction%28192%29%3B</Command>
    <Command>Engine.stopFunction%28193%29%3B</Command>
@@ -3134,9 +3134,9 @@
    <Command>Engine.stopFunction%28808%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C40%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C2%2C20%2B%28Engine.getFunctionAttribute%28992%2C2%29%3C64%3F64%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C5%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>Engine.startFunction%28858%29%3B</Command>
    <Command>Engine.stopFunction%28192%29%3B</Command>
    <Command>Engine.stopFunction%28193%29%3B</Command>
@@ -3522,9 +3522,9 @@
    <Command>Engine.stopFunction%28808%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C40%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C2%2C20%2B%28Engine.getFunctionAttribute%28992%2C2%29%3C64%3F64%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C5%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>Engine.startFunction%28862%29%3B</Command>
    <Command>Engine.stopFunction%28192%29%3B</Command>
    <Command>Engine.stopFunction%28193%29%3B</Command>
@@ -3909,9 +3909,9 @@
    <Command>Engine.stopFunction%28808%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C40%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C2%2C20%2B%28Engine.getFunctionAttribute%28992%2C2%29%3C64%3F64%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C5%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>Engine.stopFunction%28192%29%3B</Command>
    <Command>Engine.stopFunction%28193%29%3B</Command>
    <Command>Engine.stopFunction%28194%29%3B</Command>
@@ -4295,9 +4295,9 @@
    <Command>Engine.stopFunction%28808%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C41%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C2%2C21%2B%28Engine.getFunctionAttribute%28992%2C2%29%3C64%3F64%3A0%29%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C5%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>Engine.stopFunction%28627%29%3B</Command>
    <Command>Engine.stopFunction%28628%29%3B</Command>
    <Command>Engine.stopFunction%28629%29%3B</Command>
@@ -7689,9 +7689,8 @@
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C20%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C2%2C20%2B%28Engine.getFunctionAttribute%28992%2C2%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="217" Type="Script" Name="MOVES / APAGAR" Path="Grupos/MOVES" Version="2">
@@ -7701,9 +7700,8 @@
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>if%20%28%21Engine.isFunctionRunning%28643%29%29%20%7B%20Engine.startFunction%28643%29%3B%20if%20%28%21Engine.waitTime%28600%29%29%20return%3B%20%7D</Command>
-   <Command>Engine.setFixture%2838%2C144%2C21%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C2%2C21%2B%28Engine.getFunctionAttribute%28992%2C2%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="218" Type="Chaser" Name="PAR / PISCA LENTO" Hidden="True" Path="Interno/Ritmos">
@@ -20581,8 +20579,8 @@
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>Engine.startFunction%28886%29%3BEngine.startFunction%28887%29%3B</Command>
    <Command>for%28var%20boot%3D0%3Bboot%3C4%3Bboot%2B%2B%29Engine.setFixture%28%5B510%2C511%2C522%2C523%5D%5Bboot%5D%2C5%2C0%29%3B</Command>
+   <Command>var%20moveRequests%3D%7B2%3AEngine.getFunctionAttribute%28992%2C2%29%2C5%3AEngine.getFunctionAttribute%28992%2C5%29%2C6%3AEngine.getFunctionAttribute%28992%2C6%29%7D%3B</Command>
    <Command>%2F%2F%20Preserve%20pedidos%20recebidos%20durante%20as%20esperas%20de%20inicializa%C3%A7%C3%A3o.</Command>
-   <Command>var%20bootOpticSerial%20%3D%20Engine.getChannelValue%282%2C145%29%3B</Command>
    <Command>var%20bootPositionSerial%20%3D%20Engine.getChannelValue%282%2C197%29%3B</Command>
    <Command>var%20bootPositionCommand%20%3D%20Engine.getChannelValue%282%2C196%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28300%29%29%20return%3B</Command>
@@ -20612,8 +20610,43 @@
    <Command>var%20padTargets%3D%5BinitialInput.slice%28%29%2CinitialInput.slice%28%29%2CinitialInput.slice%28%29%2CinitialInput.slice%28%29%5D%3Bvar%20pendingPadSync%3Dtrue%3B</Command>
    <Command>var%20requests%20%3D%20%5BinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%2CinitialPosition.slice%28%29%5D%3B%20var%20previous%20%3D%20inputPositions%28%29%3B%20var%20mode%20%3D%20-1%3B%20var%20centers%20%3D%20%5B0%2C0%2C0%2C0%2C0%5D%3B%20var%20shutterInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20offSeen%20%3D%200%3B%20var%20dimmerInputs%20%3D%20%5B0%2C0%2C0%2C0%5D%3B%20var%20sceneTriggers%20%3D%20%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%3B</Command>
    <Command>var%20readoutOverrideIds%3D%5B129%2C129%2C129%2C129%2C129%2C129%2C129%2C129%5D%3B</Command>
-   <Command>var%20opticManualInputs%3D%5B0%2C0%2C0%2C0%2C0%5D%3Bvar%20opticControlChannels%3D%5B30%2C31%2C32%2C34%2C35%5D%3Bvar%20opticPhysicalChannels%3D%5B7%2C8%2C9%2C11%2C12%5D%3Bvar%20lastOpticRequest%3DEngine.getChannelValue%282%2C145%29%3Bvar%20pendingPowerSync%3Dtrue%3Bvar%20powerTarget%3D0%3B</Command>
+   <Command>var%20opticManualInputs%3D%5B0%2C0%2C0%2C0%2C0%5D%3Bvar%20opticControlChannels%3D%5B30%2C31%2C32%2C34%2C35%5D%3Bvar%20opticPhysicalChannels%3D%5B7%2C8%2C9%2C11%2C12%5D%3Bvar%20pendingPowerSync%3Dtrue%3Bvar%20powerTarget%3D0%3B</Command>
    <Command>var%20limitsTrigger%3D0%3BloadDegreeLimits%28%29%3B%20for%28var%20init%3D0%3Binit%3C4%3Binit%2B%2B%29writePosition%28init%2CinitialPosition%29%3B</Command>
+   <Command>%2F%2F%20EFX%20992%20sem%20aparelhos.%20O%20bit%2064%20diferencia%20repeti%C3%A7%C3%B5es%20do%20mesmo%20bot%C3%A3o.</Command>
+   <Command>%2F%2F%20O%20brilho%2C%20a%20%C3%B3ptica%20e%20a%20roda%20n%C3%A3o%20dependem%20da%20ordem%20dos%20faders%20de%20scripts.</Command>
+   <Command>var%20opticPresets%3D%5B</Command>
+   <Command>%20%5B16%2C0%2C0%2C0%5D%2C%5B0%2C64%2C0%2C0%5D%2C%5B160%2C0%2C0%2C0%5D%2C%5B48%2C128%2C0%2C0%5D%2C</Command>
+   <Command>%20%5B0%2C0%2C64%2C0%5D%2C%5B64%2C200%2C96%2C0%5D%2C%5B0%2C0%2C64%2C0%5D</Command>
+   <Command>%5D%3B</Command>
+   <Command>function%20moveRequest%28attribute%29%20%7B</Command>
+   <Command>%20var%20value%3DEngine.getFunctionAttribute%28992%2Cattribute%29%3B</Command>
+   <Command>%20if%28moveRequests%5Battribute%5D%3D%3D%3Dvalue%29return%20-1%3B</Command>
+   <Command>%20moveRequests%5Battribute%5D%3Dvalue%3B</Command>
+   <Command>%20return%20value%2564%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20operationButtons%28%29%20%7B</Command>
+   <Command>%20var%20power%3DmoveRequest%282%29%2Coptic%3DmoveRequest%285%29%2Cwheel%3DmoveRequest%286%29%3B</Command>
+   <Command>%20if%28power%3D%3D%3D21%29cancelPosition%28%29%3B</Command>
+   <Command>%20if%28optic%3D%3D%3D8%7C%7Coptic%3D%3D%3D9%29pairedOptics%28optic%29%3B</Command>
+   <Command>%20else%20if%28optic%3E%3D1%26%26optic%3C%3D7%29%7B</Command>
+   <Command>%20%20var%20settings%3DopticPresets%5Boptic-1%5D%3B</Command>
+   <Command>%20%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7B</Command>
+   <Command>%20%20%20for%28var%20k%3D0%3Bk%3C4%3Bk%2B%2B%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Bk%2B1%5D%2Csettings%5Bk%5D%29%3B</Command>
+   <Command>%20%20%20if%28settings%5B0%5D%3E0%7C%7Csettings%5B1%5D%3E7%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3B</Command>
+   <Command>%20%20%20if%28optic%3D%3D%3D7%29operationWrite%28fixtures%5Bm%5D%2C6%2C0%29%3B</Command>
+   <Command>%20%20%7D</Command>
+   <Command>%20%7Delse%20if%28optic%3E%3D10%26%26optic%3C%3D13%29%7B</Command>
+   <Command>%20%20var%20strobe%3D%5B0%2C25%2C90%2C180%5D%5Boptic-10%5D%3B</Command>
+   <Command>%20%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2Cstrobe%29%3B</Command>
+   <Command>%20%7D</Command>
+   <Command>%20if%28wheel%3E%3D30%26%26wheel%3C30%2BmoveWheels.length%29applyMoveWheels%28wheel-30%29%3B</Command>
+   <Command>%20if%28power%3D%3D%3D20%7C%7Cpower%3D%3D%3D21%29%7B</Command>
+   <Command>%20%20operationSyncPower%28power%3D%3D%3D20%29%3B</Command>
+   <Command>%20%20powerTarget%3Dpower%3D%3D%3D20%3F255%3A0%3B</Command>
+   <Command>%20%20pendingPowerSync%3Dtrue%3B</Command>
+   <Command>%20%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2CpowerTarget%2C700%29%3B</Command>
+   <Command>%20%7D</Command>
+   <Command>%7D</Command>
    <Command>function%20operationSyncPower%28on%29%20%7B</Command>
    <Command>%20var%20wanted%3Don%3F%5B884%2C885%5D%3A%5B886%2C887%5D%2Cother%3Don%3F%5B886%2C887%5D%3A%5B884%2C885%5D%3B</Command>
    <Command>%20for%28var%20i%3D0%3Bi%3Cother.length%3Bi%2B%2B%29if%28Engine.isFunctionRunning%28other%5Bi%5D%29%29Engine.stopFunction%28other%5Bi%5D%29%3B</Command>
@@ -20765,7 +20798,7 @@
    <Command>%20%20if%28randomMotion.last%3E%3D0%26%26next%3E%3DrandomMotion.last%29next%2B%2B%3B</Command>
    <Command>%20%20randomMotion.last%3Dnext%3BselectPosition%28next%2Ctrue%29%3B</Command>
    <Command>%20%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%7D</Command>
    <Command>function%20cancelPosition%28%29%20%7B</Command>
    <Command>%20stopDance%28%29%3BrandomCancel%28%29%3BpositionFade%3Dnull%3BpositionMode%3D0%3B</Command>
@@ -20781,7 +20814,7 @@
    <Command>%20else%20if%28command%3D%3D%3D3%29%7BcancelPosition%28%29%3BpositionRelease%28%29%3BsyncPositionPads%28%29%3B%7D</Command>
    <Command>%20else%20if%28command%3E%3D10%26%26command%3C%3D20%29selectPosition%28command-10%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>function%20syncPositionPads%28%29%20%7B</Command>
    <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29padTargets%5Bm%5D%3DmanualInput%28requests%5Bm%5D%29%3B</Command>
    <Command>%20pendingPadSync%3Dtrue%3B</Command>
@@ -20864,7 +20897,7 @@
    <Command>function%20positionFeedback%28%29%20%7B</Command>
    <Command>%20movementTick%28%29%3BoperationStatus%28%29%3BselectionTick%28%29%3BupdateStrobeWhite%28%29%3B</Command>
    <Command>%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2F%20O%20potenci%C3%B4metro%20nativo%20acompanha%20o%20atributo%20de%20intensidade%20da%20fun%C3%A7%C3%A3o%20898.</Command>
    <Command>var%20strobeWhiteCultRequest%20%3D%200%2C%20strobeWhiteColorRequest%20%3D%200%3B</Command>
    <Command>function%20updateStrobeWhite%28%29%20%7B</Command>
@@ -20889,7 +20922,7 @@
    <Command>%2F%2F%20Padr%C3%A3o%20%C3%B3ptico%20na%20abertura%3B%20n%C3%A3o%20acende%20os%20feixes.</Command>
    <Command>for%28var%20initial%3D0%3Binitial%3C4%3Binitial%2B%2B%29operationWrite%28fixtures%5Binitial%5D%2C11%2C64%29%3B</Command>
    <Command>Engine.setFixture%2838%2C34%2C64%29%3B</Command>
-   <Command></Command>
+   <Command/>
    <Command>%2F%2A%20Nove%20fam%C3%ADlias%20de%20sele%C3%A7%C3%A3o%3A%20pedidos%20separados%20da%20sa%C3%ADda%20de%20feedback%2C%20sem%20API%20de%20polling.%20%2A%2F</Command>
    <Command>var%20selectionRequests%3D%5B%5D%2CselectionValues%3D%5B0%2C0%2C0%2C0%2C8%2C8%2C8%2C8%2C1%5D%2CselectionBytes%3D%5B%5D%3B</Command>
    <Command>function%20selectionTick%28%29%7B</Command>
@@ -20904,20 +20937,19 @@
    <Command>%20%20if%28selectionBytes%5Bg%5D%21%3D%3Dvalue%29%7BEngine.setFixture%2845%2Cg%2Cvalue%29%3BselectionBytes%5Bg%5D%3Dvalue%3B%7D</Command>
    <Command>%20%7D</Command>
    <Command>%7D</Command>
-   <Command></Command>
-   <Command>lastOpticRequest%20%3D%20bootOpticSerial%3B</Command>
+   <Command/>
    <Command>positionSerial%20%3D%20bootPositionSerial%3B</Command>
    <Command>positionCommand%20%3D%20bootPositionCommand%3B</Command>
    <Command>while%20%28true%29%20%7B</Command>
    <Command>for%28var%20optical%3D0%3Boptical%3C5%3Boptical%2B%2B%29%7Bvar%20level%3DEngine.getChannelValue%282%2CopticControlChannels%5Boptical%5D%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Boptical%5D%2Clevel%29%3Bif%28level%21%3D%3DopticManualInputs%5Boptical%5D%26%26%28%28opticPhysicalChannels%5Boptical%5D%3D%3D%3D8%26%26level%3E0%29%7C%7C%28opticPhysicalChannels%5Boptical%5D%3D%3D%3D9%26%26level%3E7%29%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3BopticManualInputs%5Boptical%5D%3Dlevel%3B%7D</Command>
-   <Command>var%20opticRequest%3DEngine.getChannelValue%282%2C145%29%3Bif%28opticRequest%21%3D%3DlastOpticRequest%29%7Bvar%20command%3DEngine.getChannelValue%282%2C144%29%3Bvar%20power%3Dcommand%3D%3D%3D40%7C%7Ccommand%3D%3D%3D42%3F20%3Acommand%3D%3D%3D41%3F21%3Acommand%3Bif%28power%3D%3D%3D21%29cancelPosition%28%29%3Bif%28command%3D%3D%3D40%7C%7Ccommand%3D%3D%3D41%29command%3D5%3Belse%20if%28command%3D%3D%3D42%29command%3D1%3Bif%28command%3D%3D%3D8%7C%7Ccommand%3D%3D%3D9%29%7BpairedOptics%28command%29%3B%7Delse%20if%28command%3E%3D1%26%26command%3C%3D7%29%7Bvar%20options%3D%5B%5Bnull%2C16%2C0%2C0%2C0%5D%2C%5Bnull%2C0%2C64%2C0%2C0%5D%2C%5Bnull%2C160%2C0%2C0%2C0%5D%2C%5Bnull%2C48%2C128%2C0%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%2C%5Bnull%2C64%2C200%2C96%2C0%5D%2C%5Bnull%2C0%2C0%2C64%2C0%5D%5D%3Bvar%20settings%3Doptions%5Bcommand-1%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20k%3D0%3Bk%3C5%3Bk%2B%2B%29if%28settings%5Bk%5D%21%3D%3Dnull%29operationWrite%28fixtures%5Bm%5D%2CopticPhysicalChannels%5Bk%5D%2Csettings%5Bk%5D%29%3Bif%28command%21%3D%3D7%26%26%28settings%5B1%5D%3E0%7C%7Csettings%5B2%5D%3E7%29%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29Engine.setFixture%28fixtures%5Bm%5D%2C10%2C127%29%3Bif%28command%3D%3D%3D7%29for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2C0%29%3B%7Delse%20if%28command%3E%3D10%26%26command%3C%3D13%29%7Bvar%20strobe%3D%5B0%2C25%2C90%2C180%5D%5Bcommand-10%5D%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C6%2Cstrobe%29%3B%7Dif%28command%3E%3D30%26%26command%3C30%2BmoveWheels.length%29applyMoveWheels%28command-30%29%3Bif%28power%3D%3D%3D20%7C%7Cpower%3D%3D%3D21%29%7BoperationSyncPower%28power%3D%3D%3D20%29%3BpowerTarget%3Dpower%3D%3D%3D20%3F255%3A0%3BpendingPowerSync%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29operationWrite%28fixtures%5Bm%5D%2C5%2CpowerTarget%2C700%29%3B%7DlastOpticRequest%3DopticRequest%3B%7D</Command>
-   <Command></Command>
+   <Command>operationButtons%28%29%3B</Command>
+   <Command/>
    <Command>var%20applyLimits%3DEngine.getChannelValue%282%2C143%29%3Bif%28applyLimits%3D%3D%3D255%26%26limitsTrigger%21%3D%3D255%26%26loadDegreeLimits%28%29%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29writePosition%28m%2Crequests%5Bm%5D%29%3B%7DlimitsTrigger%3DapplyLimits%3B</Command>
    <Command>var%20nextMode%20%3D%20-1%3B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%203%3B%20j%2B%2B%29%20if%20%28Engine.isFunctionRunning%28638%20%2B%20j%29%29%20nextMode%20%3D%20j%3B</Command>
    <Command>if%20%28nextMode%20%21%3D%3D%20mode%29%20%7B%20cancelPosition%28%29%3B%20if%20%28nextMode%20%3E%3D%200%29%20%7B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5BnextMode%5D.length%3B%20g%2B%2B%29%20if%20%28%21center%28groups%5BnextMode%5D%5Bg%5D%29%29%20return%3B%20mode%20%3D%20nextMode%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20for%20%28var%20g%20%3D%200%3B%20g%20%3C%20groups%5Bmode%5D.length%3B%20g%2B%2B%29%20route%28groups%5Bmode%5D%5Bg%5D%2C%20initialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20else%20mode%20%3D%20-1%3B%20%7D</Command>
    <Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%205%3B%20i%2B%2B%29%20%7B%20var%20v%20%3D%20Engine.getChannelValue%282%2C%2016%2Bi%29%3B%20if%20%28v%20%3D%3D%3D%20255%20%26%26%20centers%5Bi%5D%20%21%3D%3D%20255%29%20%7B%20cancelPosition%28%29%3Bif%20%28%21center%28i%29%29%20return%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20if%20%28i%20%3D%3D%3D%204%29%20%7B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20route%28j%2CinitialInput%29%3B%20%7D%20else%20route%28i%2CinitialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20centers%5Bi%5D%20%3D%20v%3B%20%7D</Command>
    <Command>for%20%28var%20scene%20%3D%200%3B%20scene%20%3C%2010%3B%20scene%2B%2B%29%20%7B%20var%20trigger%20%3D%20Engine.getChannelValue%282%2Cscene%3C8%3F21%2Bscene%3A162%2Bscene-8%29%3B%20if%20%28trigger%20%3D%3D%3D%20255%20%26%26%20sceneTriggers%5Bscene%5D%20%21%3D%3D%20255%29%20%7B%20selectPosition%28scene%29%3B%20%7D%20sceneTriggers%5Bscene%5D%20%3D%20trigger%3B%20%7D</Command>
-   <Command></Command>
+   <Command/>
    <Command>watchPendingPosition%28%29%3B</Command>
    <Command>if%28pendingPadSync%26%26JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D</Command>
    <Command>if%28pendingPadSync%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%3D%3D%3D255%3F254%3ApadTargets%5Bm%5D%5Bc%5D%2B1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bif%28JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D%7D</Command>
@@ -24016,9 +24048,8 @@
    <Command>Engine.stopFunction%28867%29%3B</Command>
    <Command>Engine.stopFunction%28868%29%3B</Command>
    <Command>Engine.stopFunction%28873%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C1%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C1%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="864" Type="Script" Name="MOVEs / PRISMA FIXO" Path="MOVEs/Combinacoes" Version="2">
@@ -24033,9 +24064,8 @@
    <Command>Engine.stopFunction%28867%29%3B</Command>
    <Command>Engine.stopFunction%28868%29%3B</Command>
    <Command>Engine.stopFunction%28873%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C2%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C2%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="865" Type="Script" Name="MOVEs / GOBO EM GIRO" Path="MOVEs/Combinacoes" Version="2">
@@ -24049,9 +24079,8 @@
    <Command>Engine.stopFunction%28867%29%3B</Command>
    <Command>Engine.stopFunction%28868%29%3B</Command>
    <Command>Engine.stopFunction%28873%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C3%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C3%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="866" Type="Script" Name="MOVEs / GOBO + PRISMA" Path="MOVEs/Combinacoes" Version="2">
@@ -24066,9 +24095,8 @@
    <Command>Engine.stopFunction%28867%29%3B</Command>
    <Command>Engine.stopFunction%28868%29%3B</Command>
    <Command>Engine.stopFunction%28873%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C4%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C4%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="867" Type="Script" Name="MOVEs / UNIFORME" Path="MOVEs/Combinacoes" Version="2">
@@ -24083,9 +24111,8 @@
    <Command>Engine.stopFunction%28866%29%3B</Command>
    <Command>Engine.stopFunction%28868%29%3B</Command>
    <Command>Engine.stopFunction%28873%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C5%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C5%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="868" Type="Script" Name="MOVEs / UNIFORME + PRISMA" Path="MOVEs/Combinacoes" Version="2">
@@ -24100,9 +24127,8 @@
    <Command>Engine.stopFunction%28866%29%3B</Command>
    <Command>Engine.stopFunction%28867%29%3B</Command>
    <Command>Engine.stopFunction%28873%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C6%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C6%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="869" Type="Script" Name="MOVEs / LUZ CONTINUA" Path="MOVEs/Estrobo" Version="2">
@@ -24120,9 +24146,8 @@
    <Command>Engine.stopFunction%28871%29%3B</Command>
    <Command>Engine.stopFunction%28872%29%3B</Command>
    <Command>Engine.stopFunction%28873%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C10%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C10%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="870" Type="Script" Name="MOVEs / PISCA LENTO" Path="MOVEs/Estrobo" Version="2">
@@ -24140,9 +24165,8 @@
    <Command>Engine.stopFunction%28871%29%3B</Command>
    <Command>Engine.stopFunction%28872%29%3B</Command>
    <Command>Engine.stopFunction%28873%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C11%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C11%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="871" Type="Script" Name="MOVEs / PISCA MEDIO" Path="MOVEs/Estrobo" Version="2">
@@ -24160,9 +24184,8 @@
    <Command>Engine.stopFunction%28870%29%3B</Command>
    <Command>Engine.stopFunction%28872%29%3B</Command>
    <Command>Engine.stopFunction%28873%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C12%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C12%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="872" Type="Script" Name="MOVEs / PISCA RAPIDO" Path="MOVEs/Estrobo" Version="2">
@@ -24180,9 +24203,8 @@
    <Command>Engine.stopFunction%28870%29%3B</Command>
    <Command>Engine.stopFunction%28871%29%3B</Command>
    <Command>Engine.stopFunction%28873%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C13%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C13%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="873" Type="Script" Name="MOVEs / PADRÃO" Path="MOVEs/Combinacoes" Version="2">
@@ -24201,9 +24223,8 @@
    <Command>Engine.stopFunction%28870%29%3B</Command>
    <Command>Engine.stopFunction%28871%29%3B</Command>
    <Command>Engine.stopFunction%28872%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C7%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C7%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="874" Type="Script" Name="FOCO / CENTRALIZAR OS QUATRO" Path="MOVEs/Cenas" Version="2">
@@ -24232,9 +24253,8 @@
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C30%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C6%2C30%2B%28Engine.getFunctionAttribute%28992%2C6%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="877" Type="Script" Name="MOVEs / COR / AZUL" Path="Grupos/MOVES" Version="2">
@@ -24243,9 +24263,8 @@
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C31%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C6%2C31%2B%28Engine.getFunctionAttribute%28992%2C6%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="878" Type="Script" Name="MOVEs / COR / AMBAR" Path="Grupos/MOVES" Version="2">
@@ -24254,9 +24273,8 @@
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C32%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C6%2C32%2B%28Engine.getFunctionAttribute%28992%2C6%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="879" Type="Script" Name="MOVEs / COR / VERMELHO" Path="Grupos/MOVES" Version="2">
@@ -24265,9 +24283,8 @@
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C33%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C6%2C33%2B%28Engine.getFunctionAttribute%28992%2C6%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="880" Type="Script" Name="INTENSIDADE / TODOS 100%" Path="Interno/Intensidades" Version="2">
@@ -27154,9 +27171,8 @@
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C8%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C8%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2840%29%29return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>Engine.waitTime%28100%29%3B</Command>
   </Function>
   <Function ID="1045" Type="Script" Name="MOVEs / PRISMA + GOBO / DENTRO" Path="MOVEs/Combinacoes" Version="2">
@@ -27165,9 +27181,8 @@
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C9%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C5%2C9%2B%28Engine.getFunctionAttribute%28992%2C5%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%28%21Engine.waitTime%2840%29%29return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>Engine.waitTime%28100%29%3B</Command>
   </Function>
   <Function ID="1046" Type="Script" Name="MOVEs / COR / AZUL + BRANCO" Path="Grupos/MOVES" Version="2">
@@ -27176,9 +27191,8 @@
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C34%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C6%2C34%2B%28Engine.getFunctionAttribute%28992%2C6%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="1047" Type="Script" Name="MOVEs / COR / AMBAR + BRANCO" Path="Grupos/MOVES" Version="2">
@@ -27187,9 +27201,8 @@
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C35%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C6%2C35%2B%28Engine.getFunctionAttribute%28992%2C6%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="1048" Type="Script" Name="MOVEs / COR / AZUL + AMBAR" Path="Grupos/MOVES" Version="2">
@@ -27198,9 +27211,8 @@
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C36%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C6%2C36%2B%28Engine.getFunctionAttribute%28992%2C6%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Function ID="1049" Type="Script" Name="MOVEs / COR / VERM. + AZUL" Path="Grupos/MOVES" Version="2">
@@ -27209,9 +27221,8 @@
    <RunOrder>SingleShot</RunOrder>
    <Command>Engine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3B</Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
-   <Command>Engine.setFixture%2838%2C144%2C37%29%3B</Command>
+   <Command>Engine.setFunctionAttribute%28992%2C6%2C37%2B%28Engine.getFunctionAttribute%28992%2C6%29%3C64%3F64%3A0%29%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%2840%29%29%20return%3B</Command>
-   <Command>Engine.setFixture%2838%2C145%2C%28Engine.getChannelValue%282%2C145%29%2B1%29%25255%29%3B</Command>
    <Command>if%20%28%21Engine.waitTime%28100%29%29%20return%3B</Command>
   </Function>
   <Monitor DisplayMode="0" ShowLabels="1">

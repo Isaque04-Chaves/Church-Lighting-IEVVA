@@ -28,7 +28,7 @@ Exemplo de rastreamento do branco do estrobo 03. O fixture 18 começa em A313. S
 
 | Endereços | Fixture | Responsabilidade |
 |---|---|---|
-| 001–164 | 38 | Escala, centro, pads, memórias, pedidos de óptica e brilho |
+| 001–164 | 38 | Escala, centro, pads, memórias, barras manuais de óptica e brilho |
 | 165–176 | 39 | Sincronismo de intensidades |
 | 177–188 | 46 | Controles e sinalização de ressonâncias, incluindo Tap |
 | 189–200 | 41 | Pedidos de posição |

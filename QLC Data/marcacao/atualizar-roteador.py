@@ -30,7 +30,11 @@ def change(before,after):
  assert code.count(before)==1,before
  code=code.replace(before,after,1);edits.append({'before':before,'after':after})
 change('while (true) {',(B/'marcacao/roteador.js').read_text()+'\n'+(B/'operacao/selecoes-roteador.js').read_text()+'\nwhile (true) {')
-change('var command=Engine.getChannelValue(2,144);','var command=Engine.getChannelValue(2,144);if(command===21)cancelPosition();')
+# Capture o estado antes das esperas de partida, sem executar o último botão salvo.
+change('if (!Engine.waitTime(300)) return;',
+       'var moveRequests={2:Engine.getFunctionAttribute(992,2),5:Engine.getFunctionAttribute(992,5),6:Engine.getFunctionAttribute(992,6)};\nif (!Engine.waitTime(300)) return;')
+change('var lastOpticRequest=Engine.getChannelValue(2,145);var pendingPowerSync=true;', 'var pendingPowerSync=true;')
+change(next(line for line in code.splitlines() if line.startswith('var opticRequest=')), 'operationButtons();')
 change('if (nextMode !== mode) {','if (nextMode !== mode) { cancelPosition();')
 change('if (!center(i)) return;','cancelPosition();if (!center(i)) return;')
 change('padTargets[source]=p.slice();','cancelPosition();padTargets[source]=p.slice();')
@@ -43,21 +47,8 @@ change('if(pendingPadSync&&JSON.stringify(inputPositions())', 'watchPendingPosit
 # Aproveita a segunda metade do intervalo de leitura dos pads sem criar outro timer.
 change('var current = inputPositions();','var current = inputPositions();if(positionFade||choreography)movementTick();')
 change('var readoutAddresses = [200,220,240,260];','positionTick();positionFeedback();\nvar readoutAddresses = [200,220,240,260];')
-change('for(var sync=884;sync<=887;sync++)Engine.stopFunction(sync);Engine.startFunction(command===20?884:886);Engine.startFunction(command===20?885:887);','operationSyncPower(command===20);')
-# Track only the values this router requests, without extra channel reads.
-for before in [
- 'Engine.setFixture(fixtures[m],opticPhysicalChannels[optical],level)',
- 'Engine.setFixture(fixtures[m],opticPhysicalChannels[k],settings[k])',
- 'if(command===7)for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],6,0)',
- 'Engine.setFixture(fixtures[m],6,strobe)',
-
- 'Engine.setFixture(fixtures[m],5,powerTarget,800)'
-]:change(before,before.replace('Engine.setFixture','operationWrite'))
-change('if(command>=30&&command<=33){var color=[0,55,110,20][command-30];for(var m=0;m<4;m++)Engine.setFixture(fixtures[m],7,color);}',
-       'if(command>=30&&command<30+moveWheels.length)applyMoveWheels(command-30);')
-change('operationWrite(fixtures[m],5,powerTarget,800)','operationWrite(fixtures[m],5,powerTarget,700)')
-change('[null,0,0,0,0]];var settings','[null,0,0,64,0]];var settings')
-change('[null,48,180,0,0]','[null,48,128,0,0]')
+change('Engine.setFixture(fixtures[m],opticPhysicalChannels[optical],level)',
+       'operationWrite(fixtures[m],opticPhysicalChannels[optical],level)')
 change('Engine.getChannelValue(2,42+j)','moveDimmerValue(j)')
 sync_check='var matched=true;for(var m=0;m<4;m++)if(Engine.getChannelValue(2,42+m)!==powerTarget)matched=false;'
 sync_retry='matched=true;for(var m=0;m<4;m++)if(Engine.getChannelValue(2,42+m)!==powerTarget)matched=false;}'
@@ -66,7 +57,6 @@ for before in [sync_check,sync_retry]:
 # Uma aba oculta não confirma o pulso de brilho. Nunca prender o controle manual.
 change('if(matched){for(var m=0;m<4;m++)dimmerInputs[m]=powerTarget;pendingPowerSync=false;}',
        'for(var m=0;m<4;m++)dimmerInputs[m]=moveDimmerValue(m);pendingPowerSync=false;')
-change('if(command>=1&&command<=7){','if(command===8||command===9){pairedOptics(command);}else if(command>=1&&command<=7){')
 if resonance:code=linked_router(code)
 index=list(f).index(commands[0])
 for command in commands:f.remove(command)

@@ -1,3 +1,38 @@
+// EFX 992 sem aparelhos. O bit 64 diferencia repetições do mesmo botão.
+// O brilho, a óptica e a roda não dependem da ordem dos faders de scripts.
+var opticPresets=[
+ [16,0,0,0],[0,64,0,0],[160,0,0,0],[48,128,0,0],
+ [0,0,64,0],[64,200,96,0],[0,0,64,0]
+];
+function moveRequest(attribute) {
+ var value=Engine.getFunctionAttribute(992,attribute);
+ if(moveRequests[attribute]===value)return -1;
+ moveRequests[attribute]=value;
+ return value%64;
+}
+function operationButtons() {
+ var power=moveRequest(2),optic=moveRequest(5),wheel=moveRequest(6);
+ if(power===21)cancelPosition();
+ if(optic===8||optic===9)pairedOptics(optic);
+ else if(optic>=1&&optic<=7){
+  var settings=opticPresets[optic-1];
+  for(var m=0;m<4;m++){
+   for(var k=0;k<4;k++)operationWrite(fixtures[m],opticPhysicalChannels[k+1],settings[k]);
+   if(settings[0]>0||settings[1]>7)Engine.setFixture(fixtures[m],10,127);
+   if(optic===7)operationWrite(fixtures[m],6,0);
+  }
+ }else if(optic>=10&&optic<=13){
+  var strobe=[0,25,90,180][optic-10];
+  for(var m=0;m<4;m++)operationWrite(fixtures[m],6,strobe);
+ }
+ if(wheel>=30&&wheel<30+moveWheels.length)applyMoveWheels(wheel-30);
+ if(power===20||power===21){
+  operationSyncPower(power===20);
+  powerTarget=power===20?255:0;
+  pendingPowerSync=true;
+  for(var m=0;m<4;m++)operationWrite(fixtures[m],5,powerTarget,700);
+ }
+}
 function operationSyncPower(on) {
  var wanted=on?[884,885]:[886,887],other=on?[886,887]:[884,885];
  for(var i=0;i<other.length;i++)if(Engine.isFunctionRunning(other[i]))Engine.stopFunction(other[i]);
