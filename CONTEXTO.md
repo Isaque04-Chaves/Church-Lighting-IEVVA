@@ -54,7 +54,7 @@ São **30 aparelhos físicos, 28 de luz e 2 de fumaça**. Ocupam 292 canais do U
 
 O [QXW de operação](QLC%20Data/infraestrutura-iluminacao-igreja-univ1.qxw) é autônomo. Mantê-lo com os oito QXF e as texturas nas pastas corretas. O [pacote de operação](QLC%20Data/pacote-operacao-ievva.zip) leva esse conjunto. A [interface web](QLC%20Data/controle-web/CONFIGURACAO.md) tem instalação separada. Atualizar ambos pela mesma revisão. Salvar no QLC+ persiste o arquivo local, sem enviar nada ao GitHub.
 
-Na manutenção, preservar o último QXW salvo pelo responsável. Verificar o diff por ID antes de regenerar. O operador confirmou os 268 canais de Loopback no salão. A guarda confere o banco 47, o mapa portátil de `59d8600` e o backup histórico separadamente. Consulte o [guia de verificação](QLC%20Data/verificacao/README.md).
+Na manutenção, preservar o último QXW salvo pelo responsável. Verificar o diff por ID antes de regenerar. O operador confirmou os 268 canais de Loopback no salão. A guarda confere o banco 47, o mapa portátil de `59d8600` e o backup histórico separadamente. O ensaio `--loopback` verifica os 20 indicadores no QLC+ 5.3.1, inclusive Rupture em U3/267 e Ignition em U3/268. Consulte o [guia de verificação](QLC%20Data/verificacao/README.md).
 
 ## Memória de decisões e retorno
 

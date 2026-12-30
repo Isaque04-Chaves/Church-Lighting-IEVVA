@@ -5,8 +5,9 @@ const [workspace, port = '9999', ...options] = process.argv.slice(2);
 const artnet = options.includes('--artnet');
 const [scope, extra] = options.filter(option => option !== '--artnet');
 assert(!extra && /^\d+$/.test(port));
-assert(!scope || ['--intensidade', '--colecao', '--trocas', '--controles', '--tap', '--batidas', '--prioridade', '--borda'].includes(scope));
+assert(!scope || ['--intensidade', '--colecao', '--trocas', '--controles', '--tap', '--batidas', '--prioridade', '--borda', '--loopback'].includes(scope));
 assert(scope !== '--borda' || artnet, 'O teste de borda exige --artnet');
+assert(scope !== '--loopback' || !artnet, 'O teste de U3 exige --somente-interno');
 assert(workspace, 'Informe o caminho do QXW de teste');
 let latest, lastPacket, handoff, pageChange, edgeCheck;
 const udp = artnet && require('./artnet-local.cjs')(workspace, levels => {
@@ -31,9 +32,11 @@ const udp = artnet && require('./artnet-local.cjs')(workspace, levels => {
 if (!artnet) execFileSync('python3', ['-c', `
 from lxml import etree as E
 import sys
-r=E.parse(sys.argv[1]); n={'q':r.getroot().nsmap[None]}
-links=r.xpath('//q:InputOutputMap//q:Output',namespaces=n)
-assert all(x.get('Plugin')=='Loopback' for x in links), 'Teste exige cópia sem saída física'
+r=E.parse(sys.argv[1])
+links=r.xpath("//*[local-name()='InputOutputMap']//*[@Plugin]")
+if (sorted(E.QName(x).localname for x in links) != ['Input','Output'] or
+    any(x.get('Plugin')!='Loopback' or x.get('Line')!='0' or x.getparent().get('ID')!='2' for x in links)):
+    sys.exit('Teste exige cópia com apenas entrada e saída do Loopback interno de U3')
 `, workspace]);
 
 const origin = `http://127.0.0.1:${port}`;
@@ -48,18 +51,34 @@ function channels() {
     assert(latest && performance.now() - lastPacket < 200, 'Sem quadros ArtDMX recentes no loopback');
     return Promise.resolve(latest);
   }
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('Sem resposta DMX')), 4000);
+  return readChannels(1, 1, 376);
+}
+async function readChannels(universe, first, count) {
+  assert(!pending, 'Consulta de canais simultânea');
+  const data = await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      pending = null;
+      reject(new Error('Sem resposta de U' + universe));
+    }, 4000);
     pending = data => {
       pending = null;
       clearTimeout(timer);
-      const raw = data.split('|').slice(2);
-      const levels = [];
-      for (let i = 0; i < raw.length; i += 4) levels[Number(raw[i])] = Number(raw[i + 1]);
-      resolve(levels);
+      resolve(data);
     };
-    socket.send('QLC+API|getChannelsValues|1|1|376');
+    socket.send(['QLC+API','getChannelsValues',universe,first,count].join('|'));
   });
+  const raw = data.split('|').slice(2);
+  assert.equal(raw.length, count * 4, 'Resposta incompleta de U' + universe);
+  const levels = [];
+  for (let i = 0; i < count; i++) {
+    const address = first + i;
+    const value = raw[4 * i + 1];
+    if (raw[4 * i] !== String(address) || !/^\d{1,3}$/.test(value) || Number(value) > 255) {
+      throw Error('Resposta inválida de U' + universe + ' no canal ' + address);
+    }
+    levels[address] = Number(value);
+  }
+  return levels;
 }
 async function snapshot() {
   const data = await (await fetch(origin + '/vc.json', {signal: AbortSignal.timeout(4000)})).json();
@@ -165,6 +184,30 @@ async function choose(mode) {
   call(functions[mode]);
   await until(stateIs(mode + 1 + stopCode), `Entrada no estado ${mode + 1}`);
 }
+// Endereços de visor em ordem de composição. Confira a saída de U3
+// independentemente dos valores já convertidos pela console nativa.
+async function verifyLoopback() {
+  const addresses = [257,258,259,260,261,262,263,264,265,266,267,268,177,179,183,184,185,187,188,246];
+  assert.equal(addresses.length, functions.length);
+  async function check(selected = -1, value = 0) {
+    const frame = await readChannels(3, 177, 92);
+    for (let a = 249; a <= 256; a++) assert.equal(frame[a], 0, 'Canal livre de U3 ocupado em ' + a);
+    for (const [index, address] of addresses.entries()) {
+      assert.equal(frame[address], index === selected ? value : 0, 'Indicador incorreto em U3/' + address);
+    }
+  }
+  await check();
+  for (const mode of functions.keys()) {
+    await choose(mode);
+    await check(mode, 128);
+    await verifyActive(mode);
+    await check(mode, 255);
+  }
+  call(377);
+  await until(stateIs(0), 'Parar efeitos não liberou a Ressonância');
+  await check();
+  console.log('PASS: 20 indicadores de U3 em entrada, ativação e parada, canais 249–256 livres e 268 ativo em Ignition.');
+}
 let tapBpm;
 async function verifyActive(mode) {
   const widgets = await until(async () => {
@@ -237,8 +280,13 @@ async function measureBeats(mode, interval) {
 
 socket.onopen = async () => {
   try {
+    await require('./versao-qlc.cjs')(port);
     await openPage(2);
     await wait(1100);
+    if (scope === '--loopback') {
+      await verifyLoopback();
+      return;
+    }
     const initial = await channels();
     call(979);
     socket.send('2609|255');
