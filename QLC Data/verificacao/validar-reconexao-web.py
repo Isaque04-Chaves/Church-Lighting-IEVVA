@@ -18,6 +18,12 @@ with sync_playwright() as pw:
     context = browser.new_context(viewport={'width': 1680, 'height': 1050})
     page = context.new_page()
     errors = []
+    outgoing = []
+    sockets = []
+    def track(socket):
+        sockets.append(socket)
+        socket.on('framesent', lambda data: outgoing.append(data))
+    page.on('websocket', track)
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(f'http://127.0.0.1:{a.porta}/operadores.html')
     page.wait_for_function('operatorConnected() && operatorCompatible && !vcRoot.inert')
@@ -126,6 +132,32 @@ with sync_playwright() as pw:
     assert box.locator('[name="pan"]').input_value() == '50.0'
     assert box.locator('[name="tilt"]').input_value() == '100.0'
     report['checks'].append('CENTRALIZAR atualiza joystick e campos para 50%/100%')
+    # Simula uma conexão sem respostas, mas com transporte ainda aberto.
+    # A suspensão do navegador não deve entrar na conta do tempo sem rede.
+    count = len(sockets)
+    outgoing.clear()
+    page.evaluate("""() => {
+      window.silentSocket=state.socket;
+      silentSocket.onmessage=null;
+      Object.defineProperty(document,'hidden',{value:true,configurable:true});
+      document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    page.wait_for_timeout(6500)
+    assert page.evaluate('operatorConnected() && !vcRoot.inert && state.socket===silentSocket')
+    page.evaluate("""() => {
+      delete document.hidden;
+      document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    page.wait_for_timeout(1200)
+    assert page.evaluate('!document.hidden && state.socket===silentSocket && operatorConnected()')
+    page.wait_for_function('vcRoot.inert && !operatorCompatible && !operatorConnected()', timeout=6500)
+    assert page.locator('.operator-safety-host').evaluate('(el) => el.inert')
+    assert 'Sem resposta' in page.locator('#connectionNotice').inner_text()
+    page.wait_for_function('state.socket!==silentSocket && operatorCompatible && !vcRoot.inert && operatorOutputAt>0', timeout=6000)
+    assert page.evaluate("state.selectedPage===0 && document.body.dataset.operatorProfile==='operator'")
+    assert len(sockets) == count+1
+    assert all(data.startswith(('QLC+API|get', 'QLC+API|isProjectLoaded')) for data in outgoing)
+    report['checks'].append('Aba oculta preservada e conexão sem resposta recuperada uma vez, sem repetir comandos nem manter acesso técnico')
     assert not errors, errors
     browser.close()
 report['success'] = True

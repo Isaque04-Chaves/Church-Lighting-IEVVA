@@ -40,6 +40,7 @@ const nativeSelectPage = setSelectedPage;
 const nativeApplyFramePage = applyFramePage;
 const nativeSendMessage = sendMessage;
 const nativeHandleSocketMessage = handleSocketMessage;
+let lastResponseAt = 0;
 // VC_PAGE altera a página nativa e reconstrói seus itens QML. Cada navegador
 // navega localmente; valores/comandos dos equipamentos continuam compartilhados.
 sendMessage = function (message) {
@@ -48,7 +49,10 @@ sendMessage = function (message) {
   return nativeSendMessage(message);
 };
 handleSocketMessage = function (event) {
+  if (event.currentTarget && event.currentTarget !== state.socket) return;
   const data = event.data;
+  if (typeof data !== 'string') return;
+  lastResponseAt = performance.now();
   // O monitor recebe quadros grandes. Decodifique-os uma única vez, no palco.
   if (data.startsWith('VC_PAGE|') || palco.receive(data)) return;
   const [source, command, raw] = data.split('|', 3);
@@ -129,6 +133,24 @@ function operatorConnected() {
   return state.socket?.readyState === WebSocket.OPEN;
 }
 
+// O palco já consulta a mesa a cada 1,5 s ou menos. Quatro períodos sem
+// nenhuma resposta indicam um socket travado, mesmo que ainda conste OPEN.
+function checkOperatorLink() {
+  if (document.hidden || !operatorCompatible || !operatorConnected()) return;
+  if (performance.now() - lastResponseAt < 6000) return;
+  const socket = state.socket;
+  const reconnect = socket.onclose;
+  // Não espere a confirmação de fechamento de uma rede sem resposta.
+  // Preserve o único caminho de reconexão do WebAccess 5.3.1.
+  socket.onmessage = socket.onerror = socket.onclose = null;
+  socket.close();
+  reconnect.call(socket);
+  document.getElementById('connectionNotice').textContent = 'Sem resposta da mesa. Reconectando…';
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) lastResponseAt = performance.now();
+});
+
 // O JSON pode chegar depois de uma queda, quando outro socket já está aberto.
 // Somente a leitura mais recente da conexão atual pode liberar os comandos.
 let consoleRequest, consoleRetry, retryDelay = 1000;
@@ -167,11 +189,13 @@ fetchVC = async function () {
 
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
+  lastResponseAt = performance.now();
   if (!connected) { cancelConsoleRequest(); retryDelay = 1000; closePicker(); }
   if (!connected) { releaseAccent(); resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
   if (!connected) { feedbackDirty = true; palco.disconnect(); }
   nativeSetStatus(connected);
   wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
+  wsStatus.title = wsStatus.textContent;
   wsStatus.setAttribute('aria-label', wsStatus.textContent);
   document.getElementById('connectionNotice').hidden = connected && operatorCompatible;
   document.getElementById('connectionNotice').textContent = connected
@@ -698,7 +722,12 @@ function operatorRenderFeedback(){
    if (current.textContent!==label) current.textContent=label;
  }
 }
-setInterval(() => { operatorRenderFeedback(); refreshMoveEditors(); palco.refresh(); },250);
+setInterval(() => {
+  checkOperatorLink();
+  operatorRenderFeedback();
+  refreshMoveEditors();
+  palco.refresh();
+},250);
 
 const resonancePresets = [
   {id:2660, fn:961, name:'Supernova', family:'Explosiva', activity:100},
