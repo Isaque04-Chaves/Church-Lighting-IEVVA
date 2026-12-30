@@ -19,16 +19,17 @@ const palco = (() => {
   let request, visibleCard, observer, lastRange=0;
   // Último canal em U1 necessário à faixa de PARs, ao editor de eixos e à mesa de cores.
   const parsEnd=155, axesEnd=264, stageEnd=376, mirrorEnd=332;
-  const fixtureGroups = [Array.from({length:16},(_,i)=>10*i),[282,297,312,327]];
-  const overrides = new Set();
   const rgbw = ['0.#FF0000','0.#00FF00','0.#0000FF','0.#FFFFFF'];
-  let compatibleGroups=[], mirrorAt=0, lastMirrorQuery=0;
-  function hasManualChannels(group) {
-    return fixtureGroups[group].some(a=>rgbw.some((_,i)=>overrides.has(a+i+1)));
-  }
-  function manualActive(group) {
-    return fixtureGroups[group].every(a=>rgbw.every((_,i)=>overrides.has(a+i+1)));
-  }
+  // Canais de visor em U5. Os recortes começam no primeiro R de cada grupo,
+  // distinguíveis da leitura periódica e das respostas do Simple Desk.
+  const mixes = [Array.from({length:16},(_,i)=>2+10*i),[284,299,314,329]].map(reds=>{
+    const channels=reds.flatMap(r=>rgbw.map((_,i)=>r+i));
+    return {channels,first:channels[0],size:channels.at(-1)-channels[0]+1,
+      compatible:false,active:0,pending:0,release:null};
+  });
+  let mirrorAt=0, lastMirrorQuery=0;
+  const hasManualChannels = group => mixes[group].active>0;
+  const manualActive = group => mixes[group].active===mixes[group].channels.length;
   const ready = () => operatorConnected() && operatorCompatible && !vcRoot.inert;
   const query = (universe,start,count) => sendMessage(['QLC+API','getChannelsValues',universe,start,count].join('|'));
   // Mesma amostra do monitor de saída. Nenhum relógio ou pedido extra.
@@ -130,7 +131,11 @@ const palco = (() => {
     lastSample=lastQuery=pendingAt=lastRange=lastMirrorQuery=0;
     mirrorAt=0;
     black=false;
-    overrides.clear();
+    for(const mix of mixes) {
+      mix.active=mix.pending=0;
+      mix.compatible=false;
+      mix.release=null;
+    }
     request=null;
     artePalco.play(null);
     observer?.disconnect();
@@ -148,28 +153,23 @@ const palco = (() => {
     if (!message.startsWith('QLC+API|getChannelsValues|')) return false;
     const fields=message.split('|');
     const count=(fields.length-2)/4;
-    // Respostas do Simple Desk ao liberar um canal têm comprimentos próprios.
-    if (fields[2]==='1' && [parsEnd,axesEnd,stageEnd,mirrorEnd].includes(count)) {
+    const mix=mixes.find(item=>item.first===Number(fields[2]));
+    if(mix) {
+      finishRelease(mix,fields,count);
+    } else if(fields[2]==='1' && count===mirrorEnd) {
+      mirrorAt=performance.now();
+      for(const group of mixes) readMix(group,fields,1);
+    } else if(fields[2]==='1' && [parsEnd,axesEnd,stageEnd].includes(count)) {
       const values=[];
-      if(count===mirrorEnd) {
-        overrides.clear();
-        mirrorAt=performance.now();
-        compatibleGroups=fixtureGroups.map(addresses=>addresses.every(a=>
-          rgbw.every((type,i)=>fields[4*(a+i+1)+4]===type)));
-      }
       for(let i=2;i<fields.length;i+=4) {
-        const channel=Number(fields[i])-1;
-        values[channel]=Number(fields[i+1]);
-        if(count===mirrorEnd && fields[i+3]==='1') overrides.add(channel);
+        values[Number(fields[i])-1]=Number(fields[i+1]);
       }
-      if(count!==mirrorEnd) {
-        pendingAt=0;
-        lastSample=performance.now();
-        pendingLine=values;
-        renderLine();
-        if(state.selectedPage===4 && count>=axesEnd)readTechnical?.(values);
-        if(count===stageEnd)paint?.monitor(values);
-      }
+      pendingAt=0;
+      lastSample=performance.now();
+      pendingLine=values;
+      renderLine();
+      if(state.selectedPage===4 && count>=axesEnd)readTechnical?.(values);
+      if(count===stageEnd)paint?.monitor(values);
     }
     return true;
   }
@@ -235,22 +235,51 @@ const palco = (() => {
     }
   }
 
-  // U5 é a base interna lida pelo motor. Os índices começam em zero.
-  function manual(group,rgba,explicitRelease=false) {
-    if(!ready() || !compatibleGroups[group] || !mirrorAt) return;
-    if(rgba && (resonanceStatus.code || performance.now()-mirrorAt>2500))return;
-    // Uma seleção automática não deve apagar edições parciais externas.
-    if(!rgba && !explicitRelease && !manualActive(group))return;
-    for(const address of fixtureGroups[group]) {
-      for(let i=0;i<4;i++){
-        const channel=address+1+i;
-        const absolute=2049+channel;
-        if(rgba){
-          sendMessage('CH|'+absolute+'|'+rgba[i]);
-          overrides.add(channel);
-        } else if(overrides.delete(channel))sendMessage('QLC+API|sdResetChannel|'+absolute);
+  function readMix(mix,fields,first) {
+    const active=[];
+    for(const [i,channel] of mix.channels.entries()) {
+      const offset=2+4*(channel-first);
+      const override=fields[offset+3];
+      if(Number(fields[offset])!==channel || fields[offset+2]!==rgbw[i%4] ||
+         (override!=='0' && override!=='1')) {
+        mix.compatible=false;
+        mix.active=0;
+        return null;
       }
+      if(override==='1')active.push(channel);
     }
+    mix.compatible=true;
+    mix.active=active.length;
+    return active;
+  }
+  function applyMix(group,rgba) {
+    const mix=mixes[group];
+    if(!ready() || !mix.compatible || !mirrorAt || resonanceStatus.code || performance.now()-mirrorAt>2500)return;
+    mix.release=null;
+    mix.channels.forEach((channel,i)=>sendMessage('CH|'+(2048+channel)+'|'+rgba[i%4]));
+    mix.active=mix.channels.length;
+    lastQuery=0;
+  }
+  // Outro operador pode ter aplicado ou liberado RGBW desde a última leitura.
+  // Consulte só o grupo afetado, sem atrasar o disparo da cena.
+  function releaseMix(group,explicit=false) {
+    if(!ready())return;
+    const mix=mixes[group];
+    mix.pending++;
+    mix.release={at:performance.now(),explicit};
+    query(5,mix.first,mix.size);
+  }
+  function finishRelease(mix,fields,count) {
+    // O WebSocket entrega as respostas em ordem. Só o último pedido vale.
+    if(!mix.pending || --mix.pending)return;
+    const release=mix.release;
+    mix.release=null;
+    if(!release || !ready() || count!==mix.size || performance.now()-release.at>1200)return;
+    const active=readMix(mix,fields,mix.first);
+    // Somente o comando explícito Usar cena libera uma edição parcial.
+    if(!active?.length || (!release.explicit && active.length!==mix.channels.length))return;
+    for(const channel of active)sendMessage('QLC+API|sdResetChannel|'+(2048+channel));
+    mix.active=0;
     lastQuery=0;
   }
   function colors() {
@@ -344,8 +373,8 @@ const palco = (() => {
       drawSaved();
     };
     drawSaved();mix();
-    apply.onclick=()=>manual(group,read());
-    reset.onclick=()=>manual(group,null,true);
+    apply.onclick=()=>applyMix(group,read());
+    reset.onclick=()=>releaseMix(group,true);
     function choose(index){
       group=index;
       editor.hidden=index>1;
@@ -364,7 +393,7 @@ const palco = (() => {
       status(){
         if(group>1)return;
         const active=hasManualChannels(group);
-        const valid=mirrorAt && performance.now()-mirrorAt<2500 && compatibleGroups[group];
+        const valid=mirrorAt && performance.now()-mirrorAt<2500 && mixes[group].compatible;
         put(output,!valid?'Aguardando RGBW compatível':active?(manualActive(group)?'Manual · Usar cena para liberar':'RGBW parcial · Usar cena para liberar'):
           resonanceStatus.code?'Pare a ressonância para aplicar':'');
         const disableReset=!valid || !active, disableApply=!valid || !!resonanceStatus.code;
@@ -445,10 +474,10 @@ const palco = (() => {
     const id=Number(btn.dataset.cultScene||btn.dataset.id);
     const scene=widget(id)?.functionId;
     if(scene>=192 && scene<=199){
-      for(const group of [0,1])manual(group);
+      for(const group of [0,1])releaseMix(group);
     } else {
       const group=operatorGroupByWidget.get(id)?.group;
-      if(group===1 || group===3)manual(group===1?0:1);
+      if(group===1 || group===3)releaseMix(group===1?0:1);
     }
     if((scene>=192 && scene<=199) || (id>=900 && id<=910)){
       request?.button.classList.remove('sent');

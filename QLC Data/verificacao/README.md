@@ -60,9 +60,12 @@ node verificacao/validar-recepcao.cjs COPIA.qxw PORTA
 node verificacao/validar-pan-relativo.cjs COPIA.qxw PORTA /tmp/ievva-sessao/pan.json
 python verificacao/validar-ressonancia-web.py COPIA.qxw PORTA --somente-layout
 python verificacao/validar-reconexao-web.py --workspace COPIA.qxw --porta PORTA --saida /tmp/ievva-sessao/reconexao.json
+python verificacao/validar-rgbw-web.py --workspace COPIA.qxw --porta PORTA
 ```
 
 **Indicadores de U3.** Abra uma cópia nova com `--somente-interno` e use `--loopback`. O ensaio percorre as 20 composições, compara os valores brutos com a seleção da console e confere a liberação por Parar efeitos. Cada indicador deve passar de 128 na entrada para 255 quando ativo e voltar a zero ao sair. Os canais 249–256 ficam livres. Rupture usa o 267 e Ignition usa o 268. Essa leitura cobre o retorno interno do QLC+, sem medir a saída USB.
+
+**RGBW em dois clientes.** Use outra cópia nova com `--somente-interno`. O ensaio `validar-rgbw-web.py` usa Chromium e confere os canais manuais de U5 antes e depois de disparar uma cena entre duas leituras do tablet. Verifica também PARs e estrobos separadamente, a prioridade da última aplicação e a preservação de edição parcial.
 
 **Captura local de quadros** — sem `--somente-interno`, o preparador gera outro tipo de cópia. Mantém o Loopback interno e acrescenta Art-Net local em 127.0.0.1 para 127.0.0.2, universo Art-Net 0, modo Full. Use outro caminho de saída em diretório isolado com os perfis e texturas correspondentes. Confira o XML e o vínculo real no processo. Só use esse modo nos cenários que leem ArtDMX local, como `validar-ressonancia.cjs COPIA.qxw PORTA --borda --artnet`. A instalação da igreja utiliza DMX USB.
 
