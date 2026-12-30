@@ -47,14 +47,121 @@ def confirm(active):
         const socket=state.socket;
         function received({data}) {
             if (!data.startsWith('QLC+API|getFunctionStatus|')) return;
+            clearTimeout(timeout);
             socket.removeEventListener('message',received);
             done(data.split('|')[2]);
         }
+        const timeout=setTimeout(()=>{socket.removeEventListener('message',received); done('timeout')},2000);
         socket.addEventListener('message',received);
         socket.send('QLC+API|getFunctionStatus|967');
-        setTimeout(()=>{socket.removeEventListener('message',received); done('timeout')},2000);
     })""")
     assert status == ('Running' if active else 'Stopped'), status
+
+
+def multitouch():
+    # Eventos do Chromium para verificar captura, toque não primário e click real.
+    cdp = tablet.context.new_cdp_session(tablet)
+    pads = tablet.locator('.live-accents button')
+    stop = tablet.get_by_role('button', name='PARAR EFEITOS', exact=True)
+
+    def point(button, finger):
+        r = button.bounding_box()
+        return dict(x=round(r['x']+r['width']/2), y=round(r['y']+r['height']/2), id=finger)
+
+    def touch(kind, *points):
+        cdp.send('Input.dispatchTouchEvent', dict(type='touch'+kind, touchPoints=list(points)))
+
+    def functions():
+        return [int(f.split('|')[2]) for f in commands() if f.startswith('QLC+API|setFunctionStatus|')]
+
+    def start(index=1):
+        frames.clear()
+        first = point(pads.nth(index), 1)
+        touch('Start', first)
+        tablet.wait_for_timeout(340)
+        assert functions()[:2] == [1131+index, 1136], commands()
+        return first
+
+    def ended():
+        tablet.wait_for_function("!document.querySelector('.live-accents .live-active')")
+        sent = commands()
+        touch('End')
+        tablet.wait_for_timeout(370)
+        assert commands() == sent, commands()
+
+    tabs.nth(2).tap()
+    tablet.locator('.resonance-card:visible').nth(1).tap()
+    tablet.wait_for_function('resonanceStatus.code === 12')
+    for index in (1, 2, 3):
+        first = start(index)
+        second = point(pads.first, 2)
+        touch('Start', first, second)
+        touch('End', second)
+        tablet.wait_for_timeout(95)
+        assert pads.nth(index).get_attribute('aria-pressed') == 'true'
+        touch('End')
+        tablet.wait_for_timeout(60)
+        assert [f for f in functions() if f != 1136] == [1131+index, 1137, 1138, 1135], commands()
+    print('PASS: Impacto em paralelo com Expansão, Suspensão e Crescendo')
+
+    first = start()
+    touch('Start', first, point(pads.first, 2))
+    tablet.wait_for_timeout(345)
+    touch('Cancel')
+    tablet.wait_for_timeout(365)
+    assert 1140 in functions() and sorted(functions()[-2:]) == [1135, 1139], commands()
+    assert not tablet.locator('.live-accents .live-active').count()
+    print('PASS: cancelar os dois toques encerra as duas renovações')
+
+    first = start()
+    second = point(trigger, 2)
+    touch('Start', first, second)
+    touch('Cancel')
+    tablet.wait_for_timeout(385)
+    assert 967 not in functions() and functions()[-1] == 1135, commands()
+    print('PASS: cancelar o segundo toque não aciona o Blackout')
+
+    # Não inverta o Blackout recém-confirmado se o segundo operador foi mais rápido.
+    touch('Start', point(trigger, 1))
+    other.tap()
+    confirm(True)
+    frames.clear()
+    touch('End')
+    tablet.wait_for_timeout(220)
+    assert not commands(), commands()
+    confirm(True)
+    other.tap()
+    confirm(False)
+    print('PASS: a confirmação remota durante o toque impede uma retomada acidental')
+
+    for button in [trigger, stop]:
+        first = start()
+        second = point(button, 2)
+        touch('Start', first, second)
+        touch('End', second)
+        ended()
+        assert functions().count(1135) == 1
+        if button is trigger:
+            confirm(True)
+            assert commands().count(blackout+'1') == 1 and pads.first.is_disabled()
+            other.tap()
+            confirm(False)
+        else:
+            assert commands().count('2616|255') == 1
+            tablet.wait_for_function('resonanceStatus.code === 0')
+    print('PASS: segundo dedo aciona Blackout ou Parar uma vez e encerra o acento')
+
+    tablet.locator('.resonance-card:visible').first.tap()
+    tablet.wait_for_function('resonanceStatus.code === 11')
+    start(3)
+    other.tap()
+    confirm(True)
+    ended()
+    assert functions().count(1135) == 1
+    other.tap()
+    confirm(False)
+    cdp.detach()
+    print('PASS: Blackout de outro aparelho interrompe o acento sem retomá-lo ao soltar')
 
 
 with sync_playwright() as pw:
@@ -120,6 +227,7 @@ with sync_playwright() as pw:
         confirm(False)
         assert commands() == [blackout+'0']
         print('PASS: Retomar em Culto após fechar o perfil Técnico')
+        multitouch()
         assert not errors, errors
     finally:
         browser.close()

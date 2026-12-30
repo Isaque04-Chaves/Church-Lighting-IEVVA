@@ -145,6 +145,8 @@ const palco = (() => {
   }
   function showBlackout(active) {
     black=active;
+    if (active) releaseAccent();
+    for (const button of document.querySelectorAll('.live-accents button')) button.disabled=active;
     document.body.classList.toggle('in-black',active);
     const title=active?'RETOMAR':'BLACKOUT';
     for(const button of document.querySelectorAll('.operator-danger')) {
@@ -161,6 +163,7 @@ const palco = (() => {
       return true;
     }
     if (message.startsWith('FUNCTION|967|')) showBlackout(message.split('|')[2]==='Running');
+    if (message==='FUNCTION|377|Running') releaseAccent();
     if (!message.startsWith('QLC+API|getChannelsValues|')) return false;
     const fields=message.split('|');
     const count=(fields.length-2)/4;
@@ -444,6 +447,26 @@ const palco = (() => {
     }
     return frame=>technical.forEach(update=>update(frame));
   }
+  // Durante um acento, o dedo secundário pode receber pointerup sem click.
+  // Aceite o comando somente se o toque terminar dentro do mesmo botão.
+  const safetyPress=new WeakMap();
+  function bindSafety(button) {
+    button.onpointerdown=event=>{
+      safetyPress.delete(button);
+      if (event.button!==0 || !ready()) return;
+      const secondary=event.pointerType==='touch' && !event.isPrimary;
+      if (secondary && !(heldAccent || heldImpact)) return;
+      if (secondary) event.preventDefault();
+      safetyPress.set(button,{id:event.pointerId,secondary,black});
+    };
+    button.onpointercancel=()=>safetyPress.delete(button);
+    button.onpointerup=event=>{
+      const press=safetyPress.get(button);
+      if (!press?.secondary || press.id!==event.pointerId) return;
+      if (ready() && press.black===black && (heldAccent || heldImpact) &&
+          button.contains(document.elementFromPoint(event.clientX,event.clientY))) button.click();
+    };
+  }
   function mount(){
     request=null;
     artePalco.play(null);
@@ -451,6 +474,7 @@ const palco = (() => {
     observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('flow',e.isIntersecting)));
     visibleCard=null;
     showBlackout([1,2,127,255].includes(Number(widget(5)?.state)));
+    document.querySelectorAll('.operator-safety .vc-button').forEach(bindSafety);
     if(ready())sendMessage('QLC+API|getFunctionStatus|967');
     document.querySelectorAll('.page-tab').forEach((tab,i)=>tab.insertAdjacentHTML('afterbegin',icon(icons[i])));
     document.querySelectorAll('.operator-scene .vc-button').forEach(btn=>{
@@ -472,6 +496,17 @@ const palco = (() => {
     if(!btn)return;
     const id=Number(btn.dataset.cultScene||btn.dataset.id);
     const scene=widget(id)?.functionId;
+    if (scene===967 || scene===377) {
+      const press=safetyPress.get(btn);
+      // Não duplique o toque secundário nem inverta uma decisão de outro
+      // operador que chegou enquanto o primeiro dedo ainda estava na tela.
+      if (event.detail && press && (press.secondary || (scene===967 && press.black!==black))) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      releaseAccent();
+    }
     if (scene===967) {
       // Um botão de outra aba pode estar apenas monitorando (127).
       // O Toggle nativo o ligaria outra vez mesmo ao tocar em RETOMAR.
