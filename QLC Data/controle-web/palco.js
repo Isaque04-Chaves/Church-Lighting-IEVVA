@@ -25,7 +25,7 @@ const palco = (() => {
   const mixes = [Array.from({length:16},(_,i)=>2+10*i),[284,299,314,329]].map(reds=>{
     const channels=reds.flatMap(r=>rgbw.map((_,i)=>r+i));
     return {channels,first:channels[0],size:channels.at(-1)-channels[0]+1,
-      compatible:false,active:0,pending:0,release:null};
+      compatible:false,active:0,readSize:0,release:null};
   });
   let mirrorAt=0, lastMirrorQuery=0;
   const hasManualChannels = group => mixes[group].active>0;
@@ -132,7 +132,7 @@ const palco = (() => {
     mirrorAt=0;
     black=false;
     for(const mix of mixes) {
-      mix.active=mix.pending=0;
+      mix.active=mix.readSize=0;
       mix.compatible=false;
       mix.release=null;
     }
@@ -267,16 +267,21 @@ const palco = (() => {
   function releaseMix(group,explicit=false) {
     if(!ready())return;
     const mix=mixes[group];
-    mix.pending++;
+    // O WebAccess não ecoa um ID de pedido. Se ainda falta uma resposta,
+    // varie o fim da leitura dentro de U5 para distinguir o novo recorte.
+    // Os canais extras são somente leitura e nunca entram em readMix.
+    const next=mix.readSize+1;
+    mix.readSize=mix.readSize && mix.first+next-1<=512 ? next : mix.size;
     mix.release={at:performance.now(),explicit};
-    query(5,mix.first,mix.size);
+    query(5,mix.first,mix.readSize);
   }
   function finishRelease(mix,fields,count) {
-    // O WebSocket entrega as respostas em ordem. Só o último pedido vale.
-    if(!mix.pending || --mix.pending)return;
+    // Uma resposta perdida ou atrasada não deve bloquear o próximo pedido.
+    if(!mix.readSize || count!==mix.readSize)return;
+    mix.readSize=0;
     const release=mix.release;
     mix.release=null;
-    if(!release || !ready() || count!==mix.size || performance.now()-release.at>1200)return;
+    if(!release || !ready() || performance.now()-release.at>1200)return;
     const active=readMix(mix,fields,mix.first);
     // Somente o comando explícito Usar cena libera uma edição parcial.
     if(!active?.length || (!release.explicit && active.length!==mix.channels.length))return;

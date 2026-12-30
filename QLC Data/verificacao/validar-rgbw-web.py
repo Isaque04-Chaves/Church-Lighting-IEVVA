@@ -116,6 +116,30 @@ with sync_playwright() as pw:
     assert mixer.evaluate('u5') == [284] and not resets
     reset.tap()
     check_release([284], [])
-    assert not errors, errors
     print('PASS: edição parcial preservada até Usar cena')
+
+    # Guarda respostas reais de U5 para reproduzir uma perda seguida de atraso.
+    # O primeiro quadro se perde, o segundo chega após o terceiro toque.
+    apply.tap()
+    expect(mixer, panels)
+    mixer.evaluate("""() => {
+      const socket = state.socket, original = socket.onmessage;
+      window.heldReads = [];
+      socket.onmessage = event => {
+        if (event.data.startsWith('QLC+API|getChannelsValues|284|')) heldReads.push(event);
+        else original.call(socket, event);
+      };
+      window.deliver = index => original.call(socket, heldReads[index]);
+      window.restore = () => { socket.onmessage = original; };
+    }""")
+    for count in (1, 2, 3):
+        reset.tap()
+        mixer.wait_for_function('n => heldReads.length === n', arg=count)
+    mixer.evaluate('deliver(1)')
+    mixer.wait_for_function('before => sample > before', arg=mixer.evaluate('sample'))
+    assert not resets and mixer.evaluate('u5') == panels
+    mixer.evaluate('restore(); deliver(2)')
+    check_release(panels, [])
+    print('PASS: resposta perdida ou atrasada não impede devolver o RGBW no próximo pedido')
+    assert not errors, errors
     browser.close()
