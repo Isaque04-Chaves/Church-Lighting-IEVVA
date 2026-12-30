@@ -55,7 +55,39 @@ run('operationButtons();positionTick()');
 assert.equal(run('positionFade'),null);
 assert.equal(run('positionMode'),0);
 checks.push('Púlpito prevalece sobre Músicos, ignora o canal antigo, aceita repetição e cede ao apagamento');
-run('selectionTick()');set(44,0,65);run('selectionTick()');assert.equal(run('selectionValues[0]'),1);set(44,0,0);run('selectionTick()');assert.equal(run('selectionValues[0]'),0);checks.push('Seleção64→0 limpa estado anterior sem confundir com inicialização');
+const selections=JSON.parse(fs.readFileSync(path.join(base,'operacao/selecoes.json'),'utf8'));
+const expectedChoices=[0,0,0,0,8,8,8,8,1];
+for(const [fn,updates] of Object.entries(selections.updates)){
+ for(const [idx,val] of Object.entries(updates)){
+  const [bank,attr]=selections.signals[idx];
+  attributes.set(key(bank,attr),val);
+  expectedChoices[idx]=val;
+ }
+ for(const stale of [0,64,1,70]){
+  for(let g=0;g<8;g++)set(44,g,stale);
+  run('selectionTick();updateStrobeWhite()');
+  for(let g=0;g<9;g++){
+   assert.equal(run('selectionValues['+g+']'),expectedChoices[g],fn);
+   assert.equal(Math.round(value(45,g)*16/255),expectedChoices[g],fn);
+  }
+ }
+}
+checks.push('As nove famílias mantêm o estado dos 67 comandos, inclusive zero, com pedidos antigos no Loopback');
+// O indicador permanece Branco enquanto o fader pode dosar o nível livremente.
+const syncWhite=()=>run('selectionTick();updateStrobeWhite()');
+attributes.set(key(...selections.signals[0]),0);
+attributes.set(key(...selections.signals[3]),0);syncWhite();
+attributes.set(key(...selections.signals[3]),1);syncWhite();
+assert.equal(attributes.get(key(898,0)),1);
+running.add(898);
+attributes.set(key(898,0),0.4);syncWhite();
+assert.equal(attributes.get(key(898,0)),0.4);
+attributes.set(key(...selections.signals[3]),65);syncWhite();
+assert.equal(attributes.get(key(898,0)),1);
+attributes.set(key(...selections.signals[3]),0);
+attributes.set(key(...selections.signals[0]),1);syncWhite();
+assert(!running.has(898));
+checks.push('O fader branco aceita ajuste, nova pressão em Branco e apagamento por uma cena de Culto');
 for (const edge of [1, 6, 2, 4, 3, 5, 1]) {
  attributes.set(key(982,1),edge);
  for (const stale of [70, 65, 0, 4]) {

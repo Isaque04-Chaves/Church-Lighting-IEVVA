@@ -25,9 +25,16 @@ move_power = {button['function']: 217 if button['function'] in (192, 199) else 2
 focus = {193:10, 194:13, 195:17, 196:13, 197:17}
 for fn,updates in settings['updates'].items():
  f=t.find('.//q:Function[@ID="'+fn+'"]',n);before=code(f);lines=[]
+ signals=[]
  for g,value in updates.items():
-  g=int(g);value=int(value)
-  lines.append('Engine.setFixture(44,%d,%d+64*(Math.floor(Engine.getChannelValue(2,%d)/64)%%2===0?1:0));'%(g,value,224+g))
+  bank,attribute=settings['signals'][int(g)]
+  request=str(int(value))
+  # A barra branca dos estrobos precisa distinguir dois toques na mesma cena/cor.
+  if int(g) in (0,3) and int(value):
+   request+=f'+(Engine.getFunctionAttribute({bank},{attribute})<64?64:0)'
+  signals.append(f'Engine.setFunctionAttribute({bank},{attribute},{request});')
+ if int(fn) not in move_power:
+  lines.extend(signals)
  if fn=='377':lines.insert(0,'Engine.stopFunction(890);')
  if fn=='377' or int(fn) in move_power:
   lines.extend(f'if(Engine.isFunctionRunning({i}))Engine.stopFunction({i});' for i in range(1040,1044))
@@ -50,6 +57,7 @@ for fn,updates in settings['updates'].items():
   power = 21 if move_power[cue] == 217 else 20
   commands = [marker,
               'if (!Engine.isFunctionRunning(643)) { Engine.startFunction(643); if (!Engine.waitTime(600)) return; }',
+              *signals,
               f'Engine.setFunctionAttribute(992,2,{power}+(Engine.getFunctionAttribute(992,2)<64?64:0));',
               'Engine.setFunctionAttribute(992,5,5+(Engine.getFunctionAttribute(992,5)<64?64:0));']
   # O foco faz parte do mesmo toque. Não crie uma segunda função atrasada.

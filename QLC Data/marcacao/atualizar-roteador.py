@@ -30,10 +30,12 @@ def change(before,after):
  global code
  assert code.count(before)==1,before
  code=code.replace(before,after,1);edits.append({'before':before,'after':after})
-change('while (true) {',(B/'marcacao/roteador.js').read_text()+'\n'+(B/'operacao/selecoes-roteador.js').read_text()+'\nwhile (true) {')
+change('while (true) {',(B/'marcacao/roteador.js').read_text()+'\nwhile (true) {')
+signals=json.loads((B/'operacao/selecoes.json').read_text())['signals']
+selection_start='var selectionSignals='+json.dumps(signals,separators=(',',':'))+';\n'+(B/'operacao/selecoes-roteador.js').read_text()
 # Capture o estado antes das esperas de partida, sem executar o último botão salvo.
 change('if (!Engine.waitTime(300)) return;',
-       'var positionRequest=Engine.getFunctionAttribute(1100,6);\n'
+       selection_start+'var positionRequest=Engine.getFunctionAttribute(1100,6);\n'
        'var moveRequests={2:Engine.getFunctionAttribute(992,2),5:Engine.getFunctionAttribute(992,5),6:Engine.getFunctionAttribute(992,6)};\nif (!Engine.waitTime(300)) return;')
 change('var lastOpticRequest=Engine.getChannelValue(2,145);var pendingPowerSync=true;', 'var pendingPowerSync=true;')
 change(next(line for line in code.splitlines() if line.startswith('var opticRequest=')), 'operationButtons();')

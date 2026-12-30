@@ -30,31 +30,18 @@ def linked_router(code):
     return EXTENSION['prefixo_roteador'] + code
 
 
-def border_command(function, code, *, restore):
-    """A borda e seu indicador leem a mesma seleção, fora da mistura DMX."""
-    if function not in range(627, 633):
-        return code
-    choice = function - 626
-    legacy = f'Engine.setFixture(44,8,{choice}+64*(Math.floor(Engine.getChannelValue(2,232)/64)%2===0?1:0));'
-    current = f'Engine.setFunctionAttribute(982,1,{choice});'
-    before, after = (current, legacy) if restore else (legacy, current)
-    if not code.startswith(before + '\n'):
-        raise ValueError(f'Comando de borda divergente na função {function}')
-    return after + code[len(before):]
-
-
 def original_emitter(code, function):
     if function not in EXTENSION['emissores']:
         return code
     if not code.startswith(SIGNAL):
         raise ValueError(f'Função {function} sem sinal de devolução da Ressonância')
-    return border_command(function, code[len(SIGNAL):], restore=True)
+    return code[len(SIGNAL):]
 
 
 def linked_emitter(code, function):
     if function not in EXTENSION['emissores']:
         return code
-    return SIGNAL + border_command(function, code, restore=False)
+    return SIGNAL + code
 
 
 SOURCES = ('config.js', 'estados.js', 'colecao.js', 'curvas.js', 'musicalidade.js', 'tap.js',

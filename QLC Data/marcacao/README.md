@@ -5,7 +5,7 @@ O nome desta pasta é histórico. A operação usa o roteador dos quatro BEAMs. 
 ## Caminho dos pedidos
 
 1. O autostart do projeto chama 643. O prefixo da integração inicializa a seleção da borda e inicia 960 se necessário. Abertura dos MOVEs com feixe apagado, Uniforme e eixos em 170/0/127/0.
-2. Os pads vivem no U4, os comandos e memórias no U3. Banco 38 para controles internos e as primeiras dez memórias, 41 reservado para compatibilidade, 42 para retorno, 43 para Corredor Central. Os bancos 44 e 45 cuidam de seleções.
+2. Os pads vivem no U4, os comandos e memórias no U3. Banco 38 para controles internos e as primeiras dez memórias, 41 reservado para compatibilidade, 42 para retorno, 43 para Corredor Central. O banco 45 publica as [seleções](../operacao/README.md) e o 44 fica reservado.
 3. Cada memória tem pares de Pan e Tilt para 01, 02, 03 e 04. O roteador lê seus percentuais e as referências de precisão. O espelhamento inverte só Pan. O Tilt mantém o mesmo sentido nos pares.
 4. A versão integrada escreve nos fixtures 510, 511, 522 e 523 de U5. O motor 960 mistura a base e dirige os aparelhos 10, 11, 22 e 23 de U1. O feedback atualiza a representação do pad e da seleção. Evite realimentar a saída final como se fosse um pedido manual.
 

@@ -320,6 +320,24 @@ def audit(schema=None, package=None):
     web=(BASE/'controle-web/operadores.js').read_text()
     require(json.dumps(selections['groups'],ensure_ascii=False,separators=(',',':')) in web,'Web diverge do mapa de seleções')
     require((BASE/'operacao/selecoes-roteador.js').read_text() in scripts[643],'Fonte de seleção diverge do roteador')
+    signals = selections['signals']
+    require(len(signals) == 9 and len(set(map(tuple, signals))) == 9 and signals[8] == [982,1],
+            'As nove seleções precisam de atributos distintos e borda ligada a 982')
+    require('var selectionSignals=' + json.dumps(signals,separators=(',',':')) + ';' in scripts[643],
+            'Fontes de seleção divergentes no roteador')
+    for bank, attribute in signals[:8]:
+        require(bank in (968,969) and attribute in (1,2,5,6)
+                and not functions[bank].findall('.//q:Fixture', ns)
+                and not root.findall(f'.//q:Adjust[@Function="{bank}"][@Attribute="{attribute}"]', ns),
+                'Pedido de seleção interfere no controle geral')
+    for function, updates in selections['updates'].items():
+        for group, value in updates.items():
+            bank, attr = signals[int(group)]
+            suffix = f'+(Engine.getFunctionAttribute({bank},{attr})<64?64:0)' if int(group) in (0,3) and value else ''
+            require(f'Engine.setFunctionAttribute({bank},{attr},{value}{suffix});' in scripts[int(function)],
+                    f'Seleção {group} divergente na função {function}')
+    require(not any('Engine.setFixture(44,' in code for code in scripts.values()),
+            'Emissor ainda usa banco antigo de seleções')
     for edit in json.loads((BASE/'calibracao/extensao-selecoes.json').read_text())['edits']:
         require(original_emitter(scripts[edit['id']], edit['id'])==edit['after'],'Emissor de seleção diverge do manifesto')
     for group in selections['groups']:

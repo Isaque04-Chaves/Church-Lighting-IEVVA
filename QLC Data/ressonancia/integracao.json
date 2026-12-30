@@ -14,10 +14,6 @@
       "Engine.getChannelValue(4,base"
     ],
     [
-      "var request=Engine.getChannelValue(2,224+g);",
-      "var request=g===8?Engine.getFunctionAttribute(982,1):Engine.getChannelValue(2,224+g);"
-    ],
-    [
       "route(i, current[i]);",
       "{Engine.setFunctionAttribute(982,3,Engine.getFunctionAttribute(982,3)===0?16:0);route(i, current[i]);}"
     ],

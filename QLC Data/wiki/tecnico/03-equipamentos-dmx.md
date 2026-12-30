@@ -34,7 +34,7 @@ Exemplo de rastreamento do branco do estrobo 03. O fixture 18 começa em A313. S
 | 189–200 | 41 | Reserva do antigo banco de posição. Pedidos atuais no atributo 6 do EFX 1100 |
 | 201–212 | 42 | Estado dos MOVEs em 201–206 e telemetria em 207–212 |
 | 213–224 | 43 | Corredor Central |
-| 225–236 | 44 | Pedidos de seleção |
+| 225–236 | 44 | Reserva. Seleções atuais nos EFX internos 968, 969 e 982 |
 | 237–248 | 45 | Retorno das seleções |
 | 249–256 | — | Intervalo sem fixture |
 | 257–268 | 47 | Indicadores dos estados de Ressonância |
