@@ -186,17 +186,20 @@ def faders():
             phone.wait_for_timeout(180)
             r = control.bounding_box()
             x, y = r['x']+r['width']*.36, r['y']+r['height']*.5
+            scroll = phone.evaluate('scrollY + vcRoot.scrollTop')
             before = control.input_value()
             frames.clear()
             touch('Start', point())
             if action=='scroll':
                 for i in range(1,9):
-                    touch('Move',point(2,-10*i))
+                    touch('Move',point(2,(10 if scroll > 60 else -10)*i))
             elif action=='drag':
                 for i in range(1,7):
                     touch('Move',point(10*i,1))
             touch('Cancel' if action=='cancel' else 'End')
             phone.wait_for_timeout(285)
+            if action=='scroll':
+                assert abs(phone.evaluate('scrollY + vcRoot.scrollTop') - scroll) > 20, selector
             if action in ('scroll','cancel'):
                 assert before == control.input_value() and not commands(), (selector, action, commands())
             elif action=='tap':
@@ -270,7 +273,19 @@ with sync_playwright() as pw:
         tablet.locator('#profileAccess').tap()
         tablet.locator('#profilePIN').fill(pin)
         tablet.locator('#profilePIN').press('Enter')
+        frames.clear()
         tabs.nth(4).tap()
+        # O QXW guarda posições de pad diferentes do centro publicado na abertura.
+        # O controle de um eixo usa também o valor do outro no mesmo XYPAD.
+        tablet.wait_for_function("""() => [0,1,2,3].every(i=>{
+          const pad=state.widgets[283+4*i];
+          const [pan,tilt]=[701,702].map(id=>state.widgets[id+3*i].data.value);
+          const x=Number(pad.el.querySelector('.xypad-slider-bottom input').value);
+          const y=255-Number(pad.el.querySelector('.xypad-slider-right input').value);
+          return Math.abs(pan-x)<=1 && Math.abs(tilt-y)<=1;
+        })""")
+        assert not commands(), commands()
+        print('PASS: os quatro pads abrem na posição publicada sem movimentar os MOVEs')
         trigger.tap()
         confirm(True)
         tablet.locator('#profileAccess').tap()

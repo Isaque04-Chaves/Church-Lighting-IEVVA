@@ -98,12 +98,14 @@ function installMoveNumbers(widget, card, index) {
     homeWasRunning = homeRunning;
     const output = feedbackIds.map(id => state.widgets[id]?.data.value);
     let pos = native?.data.position || {x:127.5,y:127.5};
-    // O QLC+ pode atualizar os indicadores físicos sem emitir XYPAD com a aba desktop oculta.
-    if (!lastOutput && output.every(Number.isFinite)) lastOutput = output;
-    if (lastOutput && output.every(Number.isFinite) && (homeCompleted || output.some((value, axis) => value !== lastOutput[axis]))) {
+    // O pad salvo no projeto pode divergir da posição publicada já na
+    // abertura. Cada fader envia os dois eixos, então sincronize o par antes
+    // do primeiro toque. Depois, aguarde uma nova leitura ou a centralização.
+    const first = !lastOutput;
+    if (output.every(Number.isFinite) && (first || homeCompleted || output.some((value, axis) => value !== lastOutput[axis]))) {
       lastOutput = output;
       const applied = output.map(value => value === 128 ? 127.5 : value);
-      if (Math.abs(applied[0] - pos.x) > 1 || Math.abs(applied[1] - pos.y) > 1) {
+      if (first || homeCompleted || Math.abs(applied[0] - pos.x) > 1 || Math.abs(applied[1] - pos.y) > 1) {
         native?.setHandle(...applied);
         pos = {x:applied[0],y:applied[1]};
       }

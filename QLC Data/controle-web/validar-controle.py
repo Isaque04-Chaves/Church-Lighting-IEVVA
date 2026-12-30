@@ -200,11 +200,11 @@ with sync_playwright() as p:
         slider.scroll_into_view_if_needed()
         rect = slider.bounding_box()
         previous = int(slider.input_value())
-        target_y = .25 if previous < 128 else .75
-        page.touchscreen.tap(rect['x'] + rect['width'] * (1 - target_y), rect['y'] + rect['height'] / 2)
+        target_x = .75 if previous < 128 else .25
+        page.touchscreen.tap(rect['x'] + rect['width'] * target_x, rect['y'] + rect['height'] / 2)
         page.wait_for_timeout(100)
         actual = int(slider.input_value())
-        assert actual > 128 if target_y == .25 else actual < 128
+        assert actual > 128 if target_x == .75 else actual < 128
         assert actual != previous
         report['checks'].append('Toque real em cena, cor do grupo PAR e fader; comandos enviados aos widgets existentes')
         # Reconnection must refresh state, without replaying clicks or resetting levels.
@@ -223,16 +223,32 @@ with sync_playwright() as p:
         page.touchscreen.tap(rect['x'] + rect['width'] * .3, rect['y'] + rect['height'] * .7)
         page.wait_for_timeout(100)
         assert any('|XYPAD|' in msg for msg in messages)
+        # Teste a área útil com o dedo fora da trilha de 6 px.
+        for axis, field in [('Pan', 2), ('Tilt', 3)]:
+            rail = page.get_by_role('slider', name=f'MOVE 1 {axis}', exact=True)
+            rail.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+            bounds = rail.bounding_box()
+            assert min(bounds['width'], bounds['height']) >= 44, (axis, bounds)
+            for point in (.2, .8):
+                messages.clear()
+                x = bounds['x'] + bounds['width'] * (point if axis == 'Pan' else .5)
+                y = bounds['y'] + bounds['height'] * (point if axis == 'Tilt' else .5)
+                page.touchscreen.tap(x + (14 if axis=='Tilt' else 0), y + (14 if axis=='Pan' else 0))
+                page.wait_for_timeout(120)
+                moves = [msg for msg in messages if '|XYPAD|' in msg]
+                assert len(moves)==1 and moves[0].startswith('283|XYPAD|'), (axis, moves)
+                assert abs(float(moves[0].split('|')[field]) / 255 - point)<.1, (axis, point, moves)
+        report['checks'].append('Pan e Tilt mantêm sentido e alvo de toque de pelo menos 44 px')
         adjustment = page.locator('.operator-move-adjustments .vc-slider').first
         adjustment.scroll_into_view_if_needed()
         control = adjustment.locator('input[type=range]').first
         rect = control.bounding_box()
         previous = int(control.input_value())
-        target_y = .25 if previous < 128 else .75
-        page.touchscreen.tap(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] * target_y)
+        target_x = .75 if previous < 128 else .25
+        page.touchscreen.tap(rect['x'] + rect['width'] * target_x, rect['y'] + rect['height'] / 2)
         page.wait_for_timeout(200)
         actual = int(control.input_value())
-        assert actual > 128 if target_y == .25 else actual < 128
+        assert actual > 128 if target_x == .75 else actual < 128
         assert actual != previous
         assert any(msg.startswith(adjustment.get_attribute('data-id') + '|') for msg in messages)
         report['checks'].append('Toque na barra de ajustes dos quatro MOVEs envia valor DMX ao widget nativo')

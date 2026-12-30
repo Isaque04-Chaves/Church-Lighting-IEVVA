@@ -563,7 +563,12 @@ function operatorReflow(vcData) {
         const viewport = w.children.find(child => child.id === 2000 + i);
         const pad = (viewport?.children || w.children).find(child => (child.type === 'XY Pad' || child.type === 'XYPad'));
         if (viewport && pad) operatorEl(viewport).replaceWith(operatorEl(pad));
-        if (pad) moveEditors.push(installMoveNumbers(pad, card, i));
+        if (pad) {
+          const xy=operatorEl(pad);
+          xy.querySelector('.xypad-slider-bottom input')?.setAttribute('aria-label',`MOVE ${i+1} Pan`);
+          xy.querySelector('.xypad-slider-right input')?.setAttribute('aria-label',`MOVE ${i+1} Tilt`);
+          moveEditors.push(installMoveNumbers(pad, card, i));
+        }
 
         const home = children.find(c => c.caption === `CENTRALIZAR ${String(i + 1).padStart(2, '0')}`);
         if (home) card.appendChild(operatorEl(home));
@@ -637,7 +642,7 @@ function operatorReflow(vcData) {
   });
   vcRoot.querySelectorAll('.vc-slider').forEach(el => {
     const w = state.widgets[el.dataset.id];
-    if (el.closest('.operator-par,.operator-border')) el.classList.add('operator-horizontal');
+    if (!el.closest('.operator-position-readout,.operator-master,.live-tools')) el.classList.add('operator-horizontal');
     const input = el.querySelector('input[type="range"]');
     if (input) {
       const caption = {'471':'Ventoinhas','473':'Ejeção de fumaça'}[el.dataset.id];
