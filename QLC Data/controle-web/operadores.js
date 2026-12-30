@@ -184,8 +184,16 @@ setStatus = function (connected) {
 
 function operatorUpdateSafety() {
   document.querySelectorAll('.operator-safety-host > .operator-safety').forEach(el => {
-    el.hidden = Number(el.dataset.pageIndex) !== state.selectedPage;
+    const hidden = Number(el.dataset.pageIndex) !== state.selectedPage;
+    if (el.hidden !== hidden) el.hidden = hidden;
   });
+}
+
+// Os editores compartilham o ciclo de feedback e pertencem à montagem atual.
+const moveEditors = [];
+function refreshMoveEditors() {
+  if (state.selectedPage !== 4 || document.hidden || !operatorConnected() || vcRoot.inert) return;
+  for (const refresh of moveEditors) refresh();
 }
 
 setSelectedPage = function (index) {
@@ -194,8 +202,12 @@ setSelectedPage = function (index) {
   nativeSelectPage(index);
   placeSmoke(index);
   operatorUpdateSafety();
-  document.querySelectorAll('.page-tab').forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'page' : 'false'));
+  document.querySelectorAll('.page-tab').forEach((tab, i) => {
+    const current = i === index ? 'page' : 'false';
+    if (tab.getAttribute('aria-current') !== current) tab.setAttribute('aria-current', current);
+  });
   if (previousPage !== index) {
+    refreshMoveEditors();
     vcRoot.scrollTop = 0;
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -470,7 +482,7 @@ function operatorReflow(vcData) {
         const viewport = w.children.find(child => child.id === 2000 + i);
         const pad = (viewport?.children || w.children).find(child => (child.type === 'XY Pad' || child.type === 'XYPad'));
         if (viewport && pad) operatorEl(viewport).replaceWith(operatorEl(pad));
-        if (pad) { installMoveNumbers(pad, card, i); }
+        if (pad) moveEditors.push(installMoveNumbers(pad, card, i));
 
         const home = children.find(c => c.caption === `CENTRALIZAR ${String(i + 1).padStart(2, '0')}`);
         if (home) card.appendChild(operatorEl(home));
@@ -482,7 +494,7 @@ function operatorReflow(vcData) {
       if (adjustments) {
         const el = operatorFrame(adjustments, 'operator-panel');
         el.classList.add('operator-move-adjustments');
-        installMoveSceneEditor(adjustments, el);
+        moveEditors.push(installMoveSceneEditor(adjustments, el));
         pageEl.appendChild(el);
       }
       const focus = children.find(w => w.caption === 'FOCOS - CALIBRAR');
@@ -565,6 +577,7 @@ function operatorReflow(vcData) {
 
 renderPages = function (vcData) {
   closePicker();
+  moveEditors.length = 0;
   feedbackDirty = true;
   vcData = compactConsole(vcData);
   const localPage = Number.isInteger(state.selectedPage) && state.selectedPage >= 0 && state.selectedPage < (vcData.pages || []).length ? state.selectedPage : 0;
@@ -664,7 +677,7 @@ function operatorRenderFeedback(){
    if (current.textContent!==label) current.textContent=label;
  }
 }
-setInterval(() => { operatorRenderFeedback(); palco.refresh(); },250);
+setInterval(() => { operatorRenderFeedback(); refreshMoveEditors(); palco.refresh(); },250);
 
 const resonancePresets = [
   {id:2660, fn:961, name:'Supernova', family:'Explosiva', activity:100},
@@ -1036,6 +1049,11 @@ function resonanceTempoRefresh() {
   const output = document.getElementById('tapReading');
   if (!output) return;
   const {bpm, taps} = resonanceStatus;
+  const tap = document.querySelector('.resonance-tempo .vc-button');
+  if (tap) {
+    tap.classList.toggle('pulsing',!!bpm);
+    tap.style.setProperty('--beat',60000/(bpm||100)+'ms');
+  }
   const speed = document.getElementById('speedSelect');
   const index = resonanceSpeeds.indexOf(resonanceStatus.speed);
   if (speed) speed.value = bpm ? 'tap' : String(2680+(index<0?3:index));

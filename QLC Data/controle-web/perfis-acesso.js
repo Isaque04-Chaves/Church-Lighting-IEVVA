@@ -30,19 +30,15 @@
     if(page){page.hidden=!technician;page.inert=!technician;}
   }
 
-  function lock(sendSelection=false) {
+  function lock() {
     technician=false;
-    if(state.selectedPage===advanced()){
-      originalSelect(0);
-      if(sendSelection&&operatorConnected())sendMessage('VC_PAGE|0');
-    }
+    if(state.selectedPage===advanced())originalSelect(0);
     if(dialog.open)dialog.close();
     input.value='';message.textContent='';refresh();
   }
 
   setSelectedPage = function(index) {
     originalSelect(!technician && Number(index)===advanced() ? 0 : index);
-    refresh();
   };
   renderPages = function(data) {originalRender(data);refresh();};
   setStatus = function(connected) {
@@ -51,7 +47,7 @@
   };
 
   button.addEventListener('click', () => {
-    if(technician){lock(true);return;}
+    if(technician){lock();return;}
     input.value='';message.textContent='';dialog.showModal();input.focus();
   });
   document.getElementById('profileCancel').addEventListener('click', () => dialog.close());

@@ -9,32 +9,41 @@ function installSharedEditor(form, inputs, status) {
   const discard = document.createElement('button');
   discard.type = 'button'; discard.textContent = 'DESCARTAR E RECARREGAR';
   discard.className = 'editor-discard'; form.appendChild(discard);
+  function notify(message) {
+    if (status.textContent !== message) status.textContent = message;
+  }
   function load() {
     discard.disabled=false; edits.clear();
     inputs.forEach(input => { const value = read(input); input.value = String(value); edits.set(input, {base:value, dirty:false, pending:null}); input.removeAttribute('aria-invalid'); input.disabled=false; });
   }
   function sync() {
     if (!operatorConnected()) return;
-    const wasPending=[...edits.values()].some(edit=>edit.pending!==null);
+    const wasPending=discard.disabled;
     let conflicts = 0, pending = 0;
     inputs.forEach(input => {
       const edit = edits.get(input), value = read(input);
       if (!edit) return;
       if (edit.pending !== null) {
         if (value === edit.pending) { edit.base=value; edit.dirty=false; edit.pending=null; input.disabled=false; }
-        else { pending++; if (Date.now()-edit.sentAt > 5000) { edit.pending=null; edit.conflict=true; input.disabled=false; } }
+        else if (Date.now()-edit.sentAt > 5000) { edit.pending=null; edit.conflict=true; input.disabled=false; }
+        else pending++;
       }
       if (edit.pending === null) {
         if (edit.dirty) edit.conflict = edit.conflict || (value !== edit.base && value !== Number(input.value));
-        else { edit.base=value; input.value=String(value); edit.conflict=false; }
+        else {
+          if (edit.base !== value) input.value=String(value);
+          edit.base=value;
+          edit.conflict=false;
+        }
       }
-      input.setAttribute('aria-invalid', String(!!edit.conflict));
+      const invalid=String(!!edit.conflict);
+      if (input.getAttribute('aria-invalid') !== invalid) input.setAttribute('aria-invalid', invalid);
       if (edit.conflict) conflicts++;
     });
-    discard.disabled=[...edits.values()].some(edit=>edit.pending!==null);
-    if(wasPending&&!discard.disabled&&!conflicts&&!busy())status.textContent='Valores confirmados pela mesa. Use Salvar no QLC+ para manter após fechar.';
-    if (conflicts) status.textContent='Conflito: houve outra alteração ou a mesa não confirmou o envio. Descarte e recarregue antes de editar novamente.';
-    else if (pending) status.textContent='Aguardando confirmação da mesa…';
+    if (wasPending !== !!pending) discard.disabled=!!pending;
+    if (conflicts) notify('Conflito: houve outra alteração ou a mesa não confirmou o envio. Descarte e recarregue antes de editar novamente.');
+    else if (pending) notify('Aguardando confirmação da mesa…');
+    else if (wasPending && !busy()) notify('Valores confirmados pela mesa. Use Salvar no QLC+ para manter após fechar.');
     return conflicts;
   }
   function busy() { return [...edits.values()].some(edit => edit.dirty || edit.pending !== null); }
@@ -84,7 +93,6 @@ function installMoveNumbers(widget, card, index) {
   let homeWasRunning = false;
   const feedbackIds = [701 + index * 3, 702 + index * 3];
   function refresh() {
-    if (!operatorConnected() || vcRoot.inert || !box.getClientRects().length) return;
     const homeRunning = [284 + index * 4, 297].some(id => Number(state.widgets[id]?.data.state) === 255);
     const homeCompleted = homeWasRunning && !homeRunning;
     homeWasRunning = homeRunning;
@@ -101,14 +109,17 @@ function installMoveNumbers(widget, card, index) {
       }
     }
     if (dirty || box.contains(document.activeElement)) return;
-    fields.pan.value = (pos.x * 100 / 255).toFixed(1);
-    fields.tilt.value = (pos.y * 100 / 255).toFixed(1);
+    const pan = (pos.x * 100 / 255).toFixed(1);
+    const tilt = (pos.y * 100 / 255).toFixed(1);
+    if (fields.pan.value !== pan) fields.pan.value = pan;
+    if (fields.tilt.value !== tilt) fields.tilt.value = tilt;
   }
   box.addEventListener('submit',event=>{event.preventDefault();if(!operatorConnected()||vcRoot.inert){status.textContent='Sem conexão com a mesa.';return;}
     const p=Number(fields.pan.value),t=Number(fields.tilt.value);if(!box.reportValidity()||![p,t].every(v=>Number.isFinite(v)&&v>=0&&v<=100)){status.textContent='Use posições de 0 a 100%.';return;}
     sendWidgetCommand(widget.id,'XYPAD',(p*2.55).toFixed(3),(t*2.55).toFixed(3));status.textContent='Posição enviada.';dirty=false;
   });
-  card.appendChild(box);refresh();const timer=setInterval(()=>{if(!box.isConnected)clearInterval(timer);else refresh();},250);
+  card.appendChild(box);
+  return refresh;
 }
 
 function installMoveSceneEditor(frame, panel) {
@@ -132,7 +143,7 @@ function installMoveSceneEditor(frame, panel) {
   let selected=0;
   function bind(){inputs.forEach((input,i)=>input.dataset.widgetId=String(800+selected*8+i));}
   bind(); const shared=installSharedEditor(form,inputs,status);
-  function refresh(){if(form.getClientRects().length)shared.sync();}
+  function refresh(){if(!form.hidden)shared.sync();}
   select.addEventListener('change',()=>{
     if(shared.busy()){select.value=String(selected);status.textContent='Atualize ou descarte as alterações antes de trocar de cena.';return;}
     selected=Number(select.value);bind();shared.load();
@@ -141,5 +152,6 @@ function installMoveSceneEditor(frame, panel) {
   const panes=[effects,form];
   const buttons=['EFEITOS','EDITAR POSIÇÕES'].map((title,index)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.setAttribute('role','tab');b.addEventListener('click',()=>show(index));tabs.appendChild(b);return b;});
   function show(index){panes.forEach((pane,i)=>{pane.hidden=i!==index;});buttons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));});if(index===1)refresh();}
-  content.append(tabs,...panes);show(0);refresh();const timer=setInterval(()=>{if(!form.isConnected)clearInterval(timer);else refresh();},250);
+  content.append(tabs,...panes);show(0);
+  return refresh;
 }

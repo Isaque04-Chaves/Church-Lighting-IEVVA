@@ -26,6 +26,8 @@ Ao escolher uma cena de Culto no painel, a web consulta os dois grupos na mesa e
 
 O painel lê os universos 1 e 5 pelo WebSocket existente. A faixa dos 16 PARs usa U1 até o canal 155. Técnico lê até 264 para incluir os quatro pares de Pan e Tilt. Cores e o painel de fumaça aberto leem até 376. O espelho U5 continua disponível em todas as abas para detectar e liberar o RGBW manual. As consultas aceleram em Técnico e Cores e param quando o navegador oculta a página.
 
+Os campos de posição e as memórias dos MOVEs são atualizados no mesmo ciclo de feedback do painel, somente com a aba Técnica visível. A edição local é preservada até a confirmação ou o descarte.
+
 Os indicadores internos de foco e seleção continuam recebendo o pulso da mesa. O painel conserva o valor bruto e a hora de recepção sem redesenhar os controles ocultos. Só recalcula os destaques quando o estado muda, uma indicação temporária termina ou a leitura perde ou recupera a validade. O PIN local evita acesso acidental. Use rede privada de operação.
 
 Toda a moldura de TAP BPM recebe o toque, inclusive a leitura. Apenas o cartão ativo visível usa a animação local. A velocidade acompanha o andamento recebido. A opção de movimento reduzido do sistema mantém o desenho estático. As animações não enviam comandos.

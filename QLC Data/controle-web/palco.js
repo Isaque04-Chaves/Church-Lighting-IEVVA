@@ -198,11 +198,6 @@ const palco = (() => {
     put(el('stageTempo'),resonanceStatus.bpm ? resonanceStatus.bpm+' BPM':resonanceStatus.speed+'%');
     put(el('stageColor'),!resonanceStatus.code && (hasManualChannels(0)||hasManualChannels(1))?'RGBW manual':document.querySelector('.palette-label strong')?.textContent || 'Original');
     put(el('stageLevel'),'Master '+Math.round((widget(page===2?2609:43)?.value??0)*100/255)+'%');
-    const tap=document.querySelector('.resonance-tempo .vc-button');
-    if(tap) {
-      tap.classList.toggle('pulsing',!!resonanceStatus.bpm);
-      tap.style.setProperty('--beat',60000/(resonanceStatus.bpm||100)+'ms');
-    }
     const card=page===2 && document.querySelector('.resonance-card.operator-selected');
     if((card || null)!==visibleCard){
       observer.disconnect();
