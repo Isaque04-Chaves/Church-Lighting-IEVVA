@@ -8,10 +8,10 @@
 body {margin:0 auto;padding:clamp(16px,4vw,48px);max-width:1000px;background:#0b1522;color:#eff6ff;font:16px/1.5 system-ui}
 header,footer {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 h1,h2,p {margin:0} h1 {font-size:1.55rem} h2 {font-size:1.1rem}
-section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin:24px 0}
+section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(216px,100%),1fr));gap:12px;margin:24px 0}
 article,button {background:#16293e;border:1px solid #38526b;border-radius:10px;padding:16px}
 article,p,time {color:#b3c6dc}
-strong {display:block;color:white;font-size:1.7rem;font-variant-numeric:tabular-nums}
+strong {display:block;color:white;font-size:1.4rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 button {font:inherit;color:#92f1dc;cursor:pointer;padding:10px 16px}
 #status {color:#ffca7a} #status[data-ok=true] {color:#64e2c2}
 ol {list-style:none;padding:0;max-height:36vh;overflow:auto}
@@ -28,7 +28,7 @@ time {margin-right:14px}
 <article>Último pedido local<strong id="ack">—</strong></article>
 <article>Reconexões<strong id="retries">0</strong></article>
 </section>
-<p>Pedidos de ressonância são acompanhados enquanto as duas páginas estão abertas no mesmo navegador e endereço. A confirmação indica o estado publicado pelo motor.</p>
+<p>Pedidos de ressonância são acompanhados enquanto as duas páginas estão abertas no mesmo navegador e endereço. Uma confirmação exige uma consulta iniciada após o pedido e indica o estado publicado pelo motor.</p>
 <section>
 <article>Ciclos por segundo<strong>—</strong></article>
 <article>Maior intervalo<strong>—</strong></article>
@@ -48,12 +48,19 @@ const field = id=>document.getElementById(id);
 const names=['Inativo','Supernova','Voltage','Pulse','Prisma','Vortex','Tidal','Aurora','Eden','Nebula','Glory',
     'Rupture','Ignition','Echo','Kaleido','Pendulum','Gravity','Rain','Horizon','Ember','Sanctum','Parando'];
 let pending=null, reconnects=0, opened=false, monitor, current=null, healthy=false, lost=false;
+const confirmationMs=3500;
+let connectedAt=0, lastRequestAt=0, pollNumber=0;
+function put(element,value) {
+    if (element.textContent!==value) element.textContent=value;
+}
 function health(){
     const el=field('health');
-    const offline=field('link').textContent!=='Conectado';
-    const bad=offline || current===null;
-    el.textContent=offline?'Sem conexão':bad?'Sem dados':!healthy || lost || pending?'Degradado':'Normal';
-    el.style.color=bad?'#ff9292':!healthy || lost || pending?'#ffca7a':'#64e2c2';
+    const bad=!connectedAt || current===null;
+    const degraded=!healthy || lost || pending;
+    const label=!connectedAt?'Sem conexão':bad?'Sem dados':degraded?'Degradado':'Normal';
+    if (el.textContent===label) return;
+    el.textContent=label;
+    el.style.color=bad?'#ff9292':degraded?'#ffca7a':'#64e2c2';
 }
 function commandStatus(label){
     field('ack').textContent=label;
@@ -62,24 +69,36 @@ function commandStatus(label){
     if(historyRows.length>3600) historyRows.shift();
     health();
 }
+function endRequest(label) {
+    if (!pending) return;
+    const {code,timer}=pending;
+    clearTimeout(timer);
+    pending=null;
+    lost=label==='Sem confirmação';
+    commandStatus(label+' · '+names[code]);
+}
 try {
     monitor=new BroadcastChannel('ievva-cues');
     monitor.onmessage=({data})=>{
-        if(!Number.isInteger(data?.code)||data.code<1||data.code>20) return;
-        if(pending) commandStatus('Substituído · '+names[pending.code]);
-        const request=pending={code:data.code};
+        if (!Number.isInteger(data?.code) || data.code<1 || data.code>20 || !Number.isFinite(data.at)) return;
+        const age=Date.now()-data.at;
+        if (age<0 || age>=confirmationMs || data.at<lastRequestAt || data.at<connectedAt) return;
+        lastRequestAt=data.at;
+        if (!connectedAt) {
+            commandStatus('Sem conexão · '+names[data.code]);
+            return;
+        }
+        endRequest('Substituído');
+        // Uma resposta em trânsito pode refletir o mesmo alvo de um pedido anterior.
+        const remaining=confirmationMs-age;
+        pending={code:data.code,after:pollNumber,expires:performance.now()+remaining,
+            timer:setTimeout(()=>endRequest('Sem confirmação'),remaining)};
         commandStatus('Pendente · '+names[data.code]);
-        setTimeout(()=>{
-            if(pending!==request)return;
-            pending=null;
-            lost=true;
-            commandStatus('Sem confirmação · '+names[request.code]);
-        },3500);
     };
 } catch { field('ack').textContent='Monitor local indisponível'; }
 const events = document.querySelector('#events');
 const historyRows = [];
-let previous = '', sequence = 0, updated = 0;
+let previous = '', sequence = 0, updated = 0, primed=false;
 function record(label, sample) {
     const date = new Date();
     if (sample || previous !== label) {
@@ -101,43 +120,46 @@ function addEvent(label,date){
     if (events.children.length > 80) events.lastChild.remove();
 }
 function unavailable(message) {
+    primed=false;
+    if (current===null && previous===message) return;
     current=null;
-    field('engine').textContent='Sem dados';
-    field('scene').textContent='—';
+    put(field('engine'),'Sem dados');
+    put(field('scene'),'—');
     health();
-    metrics.forEach(field => field.textContent='—');
+    metrics.forEach(el=>put(el,'—'));
     record(message);
 }
 function receive(values,rtt,code) {
     const [hz,gapMs,workMs,late,rejected,flag] = values;
     const now = performance.now();
-    if (!flag || flag === sequence) {
+    const sample=flag&127;
+    if (!sample || sample===sequence) {
         if (now-updated > 3500) unavailable('Sem atualização do motor · confira a função 960 e o projeto');
         return;
     }
-    const first = sequence === 0;
-    sequence = flag;
-    updated = now;
-    if (first) return; // Confirma avanço antes de exibir uma amostra.
+    sequence=sample;
+    updated=now;
+    // Exija avanço também depois de uma interrupção do motor.
+    if (!primed) {
+        primed=true;
+        return;
+    }
     const blackout = flag > 127;
     current=code>21 ? code-21 : code;
-    field('engine').textContent=blackout?'Blackout':hz<20 || late || workMs>=40?'Atrasado':'Ativo';
-    field('scene').textContent=(code>21?'Entrando · ':'')+names[current];
+    put(field('engine'),blackout?'Blackout':hz<20 || late || workMs>=40?'Atrasado':'Ativo');
+    put(field('scene'),(code>21?'Entrando · ':'')+names[current]);
     healthy=hz>=20 && !late && !rejected && workMs<40 && rtt<=300;
-    if(pending && current===pending.code){
-        pending=null;
-        lost=false;
-        commandStatus('Confirmado · '+names[current]);
-    }
+    if (pending && now>=pending.expires) endRequest('Sem confirmação');
+    if (pending && pollNumber>pending.after && current===pending.code) endRequest('Confirmado');
     health();
     const label = blackout ? 'Blackout ativo' : late || hz<20 || workMs>=40 ? 'Atraso no motor' :
         rejected ? 'Leitura instável do espelho interno' : rtt > 300 ? 'Resposta web lenta' : 'Motor ativo';
     [hz,gapMs,workMs,late,rejected,rtt].forEach((v,i)=>{
-        metrics[i].textContent = v + (i<5 && v===255 ? '+' : '') + ([1,2,5].includes(i)?' ms':'');
+        put(metrics[i],v + (i<5 && v===255 ? '+' : '') + ([1,2,5].includes(i)?' ms':''));
     });
-    record(label,{code,hz,gapMs,workMs,late,rejected,blackout,rttMs:rtt,sequence:flag&127});
+    record(label,{code,hz,gapMs,workMs,late,rejected,blackout,rttMs:rtt,sequence:sample});
 }
-let engineVersion = null;
+let engineVersion=null, activeSocket=null;
 async function identifyEngine(socket) {
     engineVersion = null;
     field('qlcVersion').textContent = 'Consultando QLC+…';
@@ -146,39 +168,56 @@ async function identifyEngine(socket) {
         if (!response.ok) throw Error();
         const {app} = await response.json();
         if (!app?.version) throw Error();
-        if (socket.readyState !== WebSocket.OPEN) return;
+        if (socket!==activeSocket || socket.readyState!==WebSocket.OPEN) return;
         engineVersion = app.version;
         const supported = engineVersion === '5.3.1';
         field('qlcVersion').textContent = 'QLC+ ' + engineVersion +
             (supported ? ' · Versão compatível' : ' · Versão não homologada para o painel');
     } catch {
-        if (socket.readyState === WebSocket.OPEN) field('qlcVersion').textContent = 'QLC+ · Versão indisponível';
+        if (socket===activeSocket && socket.readyState===WebSocket.OPEN) field('qlcVersion').textContent = 'QLC+ · Versão indisponível';
     }
 }
 function connect() {
     const socket = new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/qlcplusWS');
-    let sent = null, timer;
-    const timeout = setTimeout(()=>socket.close(),5000);
+    activeSocket=socket;
+    let sent=null, timer;
+    const timeout=setTimeout(()=>disconnect('Tempo de conexão esgotado · reconectando'),5000);
+    function disconnect(message) {
+        if (activeSocket!==socket) return;
+        activeSocket=null;
+        clearTimeout(timeout);
+        clearInterval(timer);
+        socket.onopen=socket.onmessage=socket.onerror=socket.onclose=null;
+        if (socket.readyState<WebSocket.CLOSING) socket.close();
+        connectedAt=0;
+        endRequest('Sem confirmação');
+        engineVersion=null;
+        put(field('qlcVersion'),'QLC+ · Desconectado');
+        put(field('link'),'Desconectado');
+        unavailable(message);
+        setTimeout(connect,3000);
+    }
     function poll() {
-        if (sent !== null) {
-            if (performance.now()-sent > 3000) {
-                unavailable('Sem resposta da API · confira o acesso à mesa');
-                socket.close();
-            }
+        if (sent!==null) {
+            if (performance.now()-sent>3000) disconnect('Sem resposta da API · reconectando');
             return;
         }
-        if (socket.readyState !== WebSocket.OPEN) return;
-        sent = performance.now();
+        if (socket.readyState!==WebSocket.OPEN) return;
+        sent=performance.now();
+        pollNumber++;
         socket.send('QLC+API|getChannelsValues|3|180|33');
     }
     socket.onopen = ()=>{
         clearTimeout(timeout);
-        field('link').textContent='Conectado';
+        connectedAt=Date.now();
+        lost=false;
+        put(field('link'),'Conectado');
         identifyEngine(socket);
         if(opened) field('retries').textContent=String(++reconnects);
         opened=true;
         health();
         sequence=0;
+        primed=false;
         updated=performance.now();
         record('Aguardando dados do motor');
         poll();
@@ -197,15 +236,7 @@ function connect() {
         receive(values,Math.round(performance.now()-sent),code);
         sent=null;
     };
-    socket.onclose=()=>{
-        engineVersion = null;
-        field('qlcVersion').textContent = 'QLC+ · Desconectado';
-        clearTimeout(timeout);
-        clearInterval(timer);
-        field('link').textContent='Desconectado';
-        unavailable('Conexão perdida · reconectando');
-        setTimeout(connect,3000);
-    };
+    socket.onerror=socket.onclose=()=>disconnect('Conexão perdida · reconectando');
 }
 document.querySelector('#save').onclick=()=>{
     const url=URL.createObjectURL(new Blob([JSON.stringify(historyRows,null,2)],{type:'application/json'}));

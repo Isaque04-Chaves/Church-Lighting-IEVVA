@@ -10,8 +10,10 @@ p.add_argument('--workspace', required=True, type=Path)
 p.add_argument('--porta', required=True, type=int)
 p.add_argument('--saida', required=True, type=Path)
 a = p.parse_args()
-t = E.parse(str(a.workspace)); n = {'q': t.getroot().nsmap[None]}
-assert all(x.get('Plugin') == 'Loopback' and x.get('Line') == '0' and x.getparent().get('ID') == '2' for x in t.xpath('//q:InputOutputMap//q:Input | //q:InputOutputMap//q:Output | //q:InputOutputMap//q:Feedback', namespaces=n))
+links = E.parse(str(a.workspace)).xpath("//*[local-name()='InputOutputMap']//*[@Plugin]")
+if (sorted(E.QName(x).localname for x in links) != ['Input','Output'] or
+        any(x.get('Plugin')!='Loopback' or x.get('Line')!='0' or x.getparent().get('ID')!='2' for x in links)):
+    p.error('Exige uma cópia com apenas Loopback interno de U3.')
 report = {'physicalOutput': False, 'browser': 'Chromium', 'checks': []}
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
@@ -81,13 +83,6 @@ with sync_playwright() as pw:
     page.evaluate("async () => renderPages(await (await fetch('/vc.json')).json())")
     page.wait_for_function('operatorCompatible && !vcRoot.inert')
     report['checks'].append('Versão desconhecida bloqueada e QLC+ 5.3.1 liberado')
-    diagnostic = context.new_page()
-    diagnostic.on('pageerror', lambda e: errors.append(str(e)))
-    diagnostic.goto(f'http://127.0.0.1:{a.porta}/diagnostico.html')
-    diagnostic.wait_for_function("""document.getElementById('qlcVersion').textContent === 'QLC+ 5.3.1 · Versão compatível'
-        && historyRows.some(row => row.engineVersion === '5.3.1' && row.hz > 0)""")
-    diagnostic.close()
-    report['checks'].append('Diagnóstico identifica a versão e recebe amostras do motor')
     # Uma mesa anterior à inclusão do Tap ainda oferece as demais páginas.
     page.evaluate('''async () => {
       const data = await (await fetch('/vc.json')).json();
@@ -158,6 +153,56 @@ with sync_playwright() as pw:
     assert len(sockets) == count+1
     assert all(data.startswith(('QLC+API|get', 'QLC+API|isProjectLoaded')) for data in outgoing)
     report['checks'].append('Aba oculta preservada e conexão sem resposta recuperada uma vez, sem repetir comandos nem manter acesso técnico')
+    diagnostic = context.new_page()
+    diagnostic.on('pageerror', lambda e: errors.append(str(e)))
+    readings = []
+    diagnostic.on('websocket',lambda ws: ws.on('framesent',lambda msg: readings.append(msg)))
+    diagnostic.goto(f'http://127.0.0.1:{a.porta}/diagnostico.html')
+    diagnostic.wait_for_function("""document.getElementById('qlcVersion').textContent === 'QLC+ 5.3.1 · Versão compatível'
+        && historyRows.some(row => row.engineVersion === '5.3.1' && row.hz > 0)""")
+    report['checks'].append('Diagnóstico identifica a versão e recebe amostras do motor')
+    page.locator('.page-tab').nth(2).click()
+    page.locator('.resonance-card[data-id="2740"]').click()
+    diagnostic.wait_for_function("field('ack').textContent === 'Confirmado · Rupture'",timeout=5000)
+    report['checks'].append('Troca real para Rupture confirmada pela leitura do motor')
+
+    # Segura a próxima amostra nova. Ela foi consultada antes do segundo
+    # pedido local e não pode confirmá-lo, mesmo que indique o mesmo alvo.
+    diagnostic.evaluate("""() => {
+      const socket=activeSocket, original=socket.onmessage;
+      socket.onmessage=event=>{
+        const fields=event.data.split('|');
+        if(event.data.startsWith('QLC+API|getChannelsValues|180|') && (Number(fields[131])&127)!==sequence) {
+          window.deliver=()=>{socket.onmessage=original; original.call(socket,event)};
+        } else original.call(socket,event);
+      };
+    }""")
+    diagnostic.wait_for_function('!!window.deliver',timeout=3500)
+    page.evaluate("""() => {
+      window.testCue=new BroadcastChannel('ievva-cues');
+      testCue.postMessage({code:11,at:Date.now()});
+    }""")
+    diagnostic.wait_for_function("field('ack').textContent === 'Pendente · Rupture'")
+    assert diagnostic.evaluate("()=>{deliver();return field('ack').textContent}") == 'Pendente · Rupture'
+    diagnostic.wait_for_function("field('ack').textContent === 'Confirmado · Rupture'",timeout=4000)
+    report['checks'].append('Amostra já em trânsito não confirma um pedido novo')
+    diagnostic.evaluate("activeSocket.onmessage=()=>{}")
+    page.evaluate("testCue.postMessage({code:17,at:Date.now()})")
+    diagnostic.wait_for_function("field('ack').textContent === 'Pendente · Rain'")
+    diagnostic.evaluate("activeSocket.close()")
+    diagnostic.wait_for_function("field('link').textContent === 'Desconectado'")
+    assert diagnostic.locator('#ack').inner_text() == 'Sem confirmação · Rain'
+    diagnostic.wait_for_function("field('retries').textContent==='1' && current===11",timeout=9000)
+    assert diagnostic.locator('#ack').inner_text() == 'Sem confirmação · Rain'
+    with diagnostic.expect_download() as download:
+        diagnostic.locator('#save').click()
+    rows = json.loads(download.value.path().read_text())
+    assert sum(row.get('command')=='Confirmado · Rupture' for row in rows)==2
+    assert sum(row.get('command')=='Sem confirmação · Rain' for row in rows)==1
+    assert set(readings)=={'QLC+API|getChannelsValues|3|180|33'}, set(readings)
+    report['checks'].append('Diagnóstico somente leitura encerra pendência ao desconectar e exporta o histórico')
+    diagnostic.close()
+    page.get_by_role('button',name='PARAR EFEITOS',exact=True).click()
     assert not errors, errors
     browser.close()
 report['success'] = True
