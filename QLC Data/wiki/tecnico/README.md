@@ -6,7 +6,7 @@
 
 ```text
 Tablet ou celular ── rede local ── HTTP e WebSocket ─┐
-                                                     ├─ QLC+ 5.2.2 no PC Windows
+                                                     ├─ QLC+ 5.3.1 no PC Windows
 Virtual Console no monitor Full HD ──────────────────┘
      │
      ├─ U3 Loopback e U4 pads ── comandos internos, leitura e sincronização

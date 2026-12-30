@@ -1,4 +1,4 @@
-/* Apresentação para o projeto IEVVA no QLC+ 5.2.2 e 5.3.1.
+/* Apresentação para o projeto IEVVA no QLC+ 5.3.1.
  * Widgets vêm de /vc.json; limites gravados no projeto não são editáveis nesta interface.
  */
 // Guia visual local. A mesa publica BPM, sem posição absoluta no compasso.
@@ -332,7 +332,7 @@ function operatorCompatibility(vcData) {
     resonanceSpeeds.every((_, i) => widgets.get(2680 + i)?.functionId === 976 + i) &&
     widgets.get(2700)?.functionId === 981 && widgets.get(2701)?.sliderMode === 'Adjust' &&
     widgets.get(2616)?.functionId === 377 && widgets.get(2610)?.rangeHigh === 41;
-  const compatible = ['5.2.2', '5.3.1'].includes(vcData.app?.version) &&
+  const compatible = vcData.app?.version === '5.3.1' &&
     JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'CORES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
     [56,216,236,469,471,473,475,476,3003].every(id=>widgets.has(id)) && numericControls && manualControls && brightnessControls && paletteControls;
   return {compatible, brightnessControls, paletteControls, resonanceControls};
@@ -347,7 +347,7 @@ function operatorReflow(vcData) {
     if (safetyHost) { safetyHost.inert = true; safetyHost.replaceChildren(); }
     const notice = document.getElementById('connectionNotice');
     notice.hidden = false;
-    notice.textContent = 'Abra o projeto IEVVA atualizado no QLC+ 5.2.2 ou 5.3.1. Confira o pacote completo de projeto e perfis e os arquivos web.' + (!compatibility.brightnessControls ? ' Os controles de intensidade máxima e brilho dos MOVEs não correspondem a esta interface.' : '') + (!compatibility.paletteControls ? ' A paleta de cores dos MOVEs não corresponde a esta interface.' : '');
+    notice.textContent = 'Abra o projeto IEVVA atualizado no QLC+ 5.3.1. Confira o pacote completo de projeto e perfis e os arquivos web.' + (!compatibility.brightnessControls ? ' Os controles de intensidade máxima e brilho dos MOVEs não correspondem a esta interface.' : '') + (!compatibility.paletteControls ? ' A paleta de cores dos MOVEs não corresponde a esta interface.' : '');
     return;
   }
   let safetyHost = document.querySelector('.operator-safety-host');

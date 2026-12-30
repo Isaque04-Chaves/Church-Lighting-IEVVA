@@ -1,4 +1,4 @@
-/* Regressão do projeto vigente no QLC+ 5.2.2 ou 5.3.1. Exclusivamente cópia ArtNet em loopback.
+/* Regressão do projeto vigente no QLC+ 5.3.1. Exclusivamente cópia ArtNet em loopback.
  * node validar-motor.cjs COPIA.qxw PORTA RELATORIO.json
  * Requer Node 22+, Python/lxml e a instância indicada já aberta com a cópia.
  */

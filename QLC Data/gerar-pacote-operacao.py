@@ -29,14 +29,14 @@ def gerar():
         name=relative.as_posix()
         files[name]=(BASE/relative).read_bytes()
     quantidade = 'vinte' if root.find('.//q:Button[@ID="2660"]',ns) is not None else 'dez'
-    files['LEIA-ME.txt']=f'''IEVVA — QLC+ 5.2.2
+    files['LEIA-ME.txt']=f'''IEVVA — QLC+ 5.3.1
 
 1. Feche o QLC+, extraia TODOS os arquivos deste ZIP para uma pasta e abra o QXW dessa pasta. Não abra dentro do ZIP e mantenha os oito QXFs junto do projeto.
-2. Use modo de operação. Os MOVEs são manuais e abrem apagados, com Pan 170 / Tilt 127 (50%/100% no mapa) com Uniforme CH12=64.
-3. Na aba MOVIMENTOS: ACENDER MOVES liga os quatro e APAGAR MOVES apaga os quatro, ambos com fade fixo de0,7s; BRILHO / 4 MOVEs em MOVIMENTOS ajusta o grupo; em MOVIMENTO AVANÇADO, BRILHO ajusta cada um. APAGAR MOVES apaga somente os quatro, sem alterar a posição.
-4. CONTROLE MANUAL libera os pads. Os grupos 1/4, 2/3 e A 1/2 x B 3/4 centralizam primeiro; espelham apenas Pan e mantêm Tilt igual. As cenas de CULTO acendem os quatro MOVEs a 100%. APAGAR CULTO apaga também os MOVEs. Os focos são escolhidos em MOVIMENTOS.
+2. Use modo de operação. Os MOVEs abrem apagados, com Pan 170 e Tilt 127 (50% e 100% no mapa) e Uniforme em CH12=64.
+3. Na aba MOVIMENTOS, ACENDER MOVES e APAGAR MOVES usam fade de 0,7 s. BRILHO / 4 MOVEs ajusta o grupo. Em MOVIMENTO AVANÇADO, BRILHO ajusta cada um. APAGAR MOVES mantém a posição.
+4. CONTROLE MANUAL libera os pads. Os grupos 1/4, 2/3 e A 1/2 x B 3/4 centralizam primeiro, espelham apenas Pan e mantêm Tilt igual. RECEPÇÃO e APAGAR CULTO apagam os MOVEs. LOUVOR acende os quatro e chama MINISTRO. Escolha outros focos em MOVIMENTOS.
 5. Endereços preservados: MOVE 01 A201; MOVE 02 A221; MOVE 03 A241; MOVE 04 A261. Modo do projeto: 14CH. CH6 dimmer; CH7=0/251–255 contínua, 1–250 estrobo. Controles de estrobo dos MOVEs retirados da console. Reset CH14 sem controle. Conferir modo/endereço no aparelho.
-6. O Universo 3 utiliza somente Loopback interno (entrada e saída, linha 0). A saída USB física fica no Universo 1, com a configuração anterior.
+6. O Universo 3 utiliza 268 canais de Loopback interno (entrada e saída na linha 0). Os indicadores da Ressonância ocupam 257 a 268. Confira a associação USB local do Universo 1 antes de operar.
 
 Se o pad se mover sem mudar o Pan/Tilt no Monitor DMX, confira os perfis locais e CONTROLE MANUAL. Se os valores mudarem no Monitor DMX mas o aparelho não responder, confira modo, endereço e recepção DMX no equipamento.
 PAN (%) / TILT (%) mostram a posição lógica aplicada após os limites. MOVIMENTO AVANÇADO > AJUSTES DOS MOVEs tem EFEITOS e POSICOES. Em POSICOES, escolha um dos onze focos e ajuste Pan/Tilt de cada MOVE. Editar não movimenta; chame o foco em MOVIMENTOS para testar. Use Salvar no QLC+ (Ctrl+S) para gravar no QXW. No navegador, EDITAR POSIÇÕES permite digitar os mesmos valores e ATUALIZAR POSIÇÕES os envia ao projeto aberto. Referências físicas DMX: Pan zero 170, extremos 210/130; Tilt zero 127, extremo 17. Pan relativo: 0%=210, 50%=170, 100%=130; Tilt relativo: 0%=17, 50%=72, 100%=127. Editor e indicadores usam essas referências. As memórias Pan foram convertidas, preservando os destinos físicos calibrados. MOVEs abrem apagados mesmo após salvar acesos. A interface web não oferece edição de limites; os valores gravados no projeto permanecem ativos. As dez cenas possuem referência física anterior registrada; os valores atuais incluem os ajustes do operador recebidos na main2a168a4. Referências anteriores permanecem nos backups; confira novos ajustes no local. Nenhum foco é chamado na abertura.

@@ -40,6 +40,24 @@ with sync_playwright() as pw:
     page.wait_for_function('operatorCompatible && !vcRoot.inert')
     assert page.locator('#connectionNotice').is_hidden()
     report['checks'].append('Projeto compatível recarregado libera controles e remove aviso')
+    # A estrutura das páginas pode ser válida em uma versão não homologada.
+    page.evaluate("""async () => {
+        const data = await (await fetch('/vc.json')).json();
+        data.app.version = '0.0.0';
+        renderPages(data);
+    }""")
+    assert page.evaluate('vcRoot.inert && !operatorCompatible')
+    assert '5.3.1' in page.locator('#connectionNotice').inner_text()
+    page.evaluate("async () => renderPages(await (await fetch('/vc.json')).json())")
+    page.wait_for_function('operatorCompatible && !vcRoot.inert')
+    report['checks'].append('Versão desconhecida bloqueada e QLC+ 5.3.1 liberado')
+    diagnostic = context.new_page()
+    diagnostic.on('pageerror', lambda e: errors.append(str(e)))
+    diagnostic.goto(f'http://127.0.0.1:{a.porta}/diagnostico.html')
+    diagnostic.wait_for_function("""document.getElementById('qlcVersion').textContent === 'QLC+ 5.3.1 · Versão compatível'
+        && historyRows.some(row => row.engineVersion === '5.3.1' && row.hz > 0)""")
+    diagnostic.close()
+    report['checks'].append('Diagnóstico identifica a versão e recebe amostras do motor')
     # Uma mesa anterior à inclusão do Tap ainda oferece as demais páginas.
     page.evaluate('''async () => {
       const data = await (await fetch('/vc.json')).json();

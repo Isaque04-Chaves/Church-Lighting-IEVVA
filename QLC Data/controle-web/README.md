@@ -44,7 +44,7 @@ O [instalador](instalar-controle.py) exige os arquivos nativos `webaccess-v5.js`
 
 ## Contrato da interface
 
-O painel aceita QLC+ 5.2.2 e 5.3.1. A página Ressonância é localizada pelo título porque os IDs de página em `/vc.json` mudam entre versões. O TAP e a paleta continuam usando os controles 2701 e 2719, inclusive ao reconectar com outra aba aberta.
+O painel aceita somente QLC+ 5.3.1. Se a versão ou a estrutura do projeto for incompatível, os controles permanecem bloqueados. A página Ressonância é localizada pelo título porque os IDs de página em `/vc.json` mudam entre versões. O TAP e a paleta continuam usando os controles 2701 e 2719, inclusive ao reconectar com outra aba aberta.
 
 O diagnóstico consulta a versão ao conectar e reconectar. A indicação de compatibilidade refere-se à versão do QLC+. A conferência do projeto cabe ao painel. O campo `engineVersion` do histórico fica nulo enquanto a versão é desconhecida.
 

@@ -9,7 +9,7 @@
 
 ## Entrega da revisão
 
-- Extraia o [pacote](../../pacote-operacao-ievva.zip) em pasta própria. Confira a integridade da extração e abra o QXW com QLC+ 5.2.2. O ZIP traz o conjunto de operação. O instalador web é distribuído no repositório.
+- Extraia o [pacote](../../pacote-operacao-ievva.zip) em pasta própria. Confira a integridade da extração e abra o QXW com QLC+ 5.3.1. O ZIP traz o conjunto de operação. O instalador web é distribuído no repositório.
 - Preserve U1 no adaptador correto e U3 em Loopback 1. U2, U4 e U5 ficam sem saída física. Mantenha Open TX a 30 Hz na SL1000 da igreja.
 - Atualize a [web](../../controle-web/CONFIGURACAO.md) da mesma revisão. Reabra os navegadores. Confira desktop e tablet conectados à mesma sessão, cada um navegando na própria aba.
 - Para devolver a mesa ao líder, indique cena de partida, intensidade, direção dos feixes, velocidade e paleta. Confira fumaça sem emissão, perfil Operador e rota de luz de serviço.

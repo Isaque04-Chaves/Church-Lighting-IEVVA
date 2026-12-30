@@ -1,4 +1,4 @@
-// Uso em cópia Art-Net local exclusiva, aberta a 100% no QLC+ 5.2.2.
+// Uso em cópia Art-Net local exclusiva, aberta a 100% no QLC+ 5.3.1.
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const [file, port] = process.argv.slice(2);
@@ -69,6 +69,7 @@ function check(name, row) {
 }
 ws.onopen = async () => {
   try {
+    await require('./versao-qlc.cjs')(port);
     const names = Object.keys(meta.cues);
     const edges = names.map(a => names.filter(b => a !== b));
     const order = [];

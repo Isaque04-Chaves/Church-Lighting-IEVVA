@@ -1,6 +1,6 @@
 # Instalar a mesa web no Windows
 
-O QLC+ 5.2.2 ou 5.3.1 no computador da igreja hospeda o painel e a conexão de comandos. O tablet ou celular precisa apenas de navegador e acesso à mesma rede autorizada. O endereço de exemplo usa a porta padrão 9999. Substitua a porta se a instalação usar outra.
+O QLC+ 5.3.1 no computador da igreja hospeda o painel e a conexão de comandos. O tablet ou celular precisa apenas de navegador e acesso à mesma rede autorizada. O endereço de exemplo usa a porta padrão 9999. Substitua a porta se a instalação usar outra.
 
 ## 1. Prepare o computador
 
@@ -34,7 +34,7 @@ Limite o acesso à rede privada e aos equipamentos autorizados. Confira o firewa
 | Conexão recusada também no PC | Confira processo, servidor web em execução e porta. Evite duas instâncias disputando a mesma porta. |
 | Página nativa abre, painel dá 404 | Confira o caminho e reinstale na pasta web que contém os dois recursos nativos. |
 | Funciona apenas no PC | Confira IPv4 atual, Wi-Fi correto, isolamento e regra de firewall. No tablet, 127.0.0.1 é o próprio tablet. |
-| Abre mas pede versão compatível | Confira o QLC+ 5.2.2 ou 5.3.1, o QXW em uso e os nove arquivos da mesma revisão. Feche e reabra a página. Se necessário, limpe os dados desse site. |
+| Abre mas pede versão compatível | Confira o QLC+ 5.3.1, o QXW em uso e os nove arquivos da mesma revisão. Feche e reabra a página. Se necessário, limpe os dados desse site. |
 | Sem texturas ou com controles antigos | Atualize CSS, HTML e scripts juntos. Confira a revisão em cache e recarregue os clientes. |
 | Fica reconectando | Confira `/vc.json`, o serviço WebSocket `/qlcplusWS` e o [diagnóstico](../wiki/estabilidade-qlc.md). Assuma a operação no desktop. |
 

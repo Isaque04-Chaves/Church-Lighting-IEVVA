@@ -1,6 +1,6 @@
 # IEVVA • Relatório de compatibilidade com QLC+ 5.3.1
 
-**Conclusão** — A versão 5.3.1 está pronta para ensaio presencial. A 5.2.2 continua disponível para retorno. O ensaio de software não estabelece se os fechamentos inesperados foram resolvidos.
+**Em operação** — A mesa foi atualizada para o QLC+ 5.3.1. Esta é a única versão homologada para o painel e os novos ensaios. A comparação abaixo é o registro histórico da migração. Os ensaios de software não estabelecem se os fechamentos inesperados foram resolvidos.
 
 ## Ambiente e escopo
 

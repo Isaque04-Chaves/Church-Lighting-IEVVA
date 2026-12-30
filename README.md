@@ -1,6 +1,6 @@
 # Iluminação cênica • IEVVA
 
-Sistema de iluminação da Igreja Verbo da Vida para o culto presencial. A equipe prepara o ambiente, acompanha a banda e direciona os fachos pelo **QLC+ 5.2.2** no computador da igreja ou pelo navegador de um tablet ou celular na rede local.
+Sistema de iluminação da Igreja Verbo da Vida para o culto presencial. A equipe prepara o ambiente, acompanha a banda e direciona os fachos pelo **QLC+ 5.3.1** no computador da igreja ou pelo navegador de um tablet ou celular na rede local.
 
 **[Consulta rápida da mesa](QLC%20Data/wiki/11-console-nativa.md)** · **[Manual ilustrado em PDF](QLC%20Data/wiki/impressao/manual-voluntarios-ievva.pdf)** · **[Wiki completa](QLC%20Data/README.md)** · **[Suporte durante o culto](QLC%20Data/wiki/04-validacao-manutencao.md)**
 
@@ -74,7 +74,7 @@ O PC Windows executa uma única mesa. Na rede local, cada navegador escolhe a pr
 
 1. Preserve a pasta em uso e os ajustes gravados pelo operador. Siga o [procedimento de atualização e retorno](QLC%20Data/wiki/tecnico/04-validacao-manutencao.md).
 2. Extraia o [pacote de operação](QLC%20Data/pacote-operacao-ievva.zip) completo em uma pasta própria ou use o diretório `QLC Data` do repositório. Mantenha o [QXW de operação](QLC%20Data/infraestrutura-iluminacao-igreja-univ1.qxw) junto aos oito perfis QXF e às texturas.
-3. Abra o projeto no QLC+ 5.2.2. A Virtual Console tem cinco páginas. O perfil Operador da web mostra quatro e o acesso técnico libera **Técnico**.
+3. Abra o projeto no QLC+ 5.3.1. A Virtual Console tem cinco páginas. O perfil Operador da web mostra quatro e o acesso técnico libera **Técnico**.
 4. Para celular e tablet, [instale o painel web](QLC%20Data/controle-web/CONFIGURACAO.md) da mesma revisão. O endereço padrão na rede da igreja é `http://IP-DO-PC:9999/operadores.html`. Substitua o marcador pelo IPv4 da mesa.
 
 ## Manutenção e memória do projeto

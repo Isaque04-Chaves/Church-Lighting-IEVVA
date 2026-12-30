@@ -1,10 +1,10 @@
-/* Integration checks against a QLC+ 5.2.2 instance with no physical outputs (optional ArtDMX confined to loopback). */
+/* Integration checks against a QLC+ 5.3.1 instance with no physical outputs (optional ArtDMX confined to loopback). */
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 const dir=__dirname,m=JSON.parse(fs.readFileSync(path.join(dir,'console-nativa-audit.json')));
 const session=JSON.parse(fs.readFileSync(path.join(dir,'native-test-session.json'),'utf8').replace(/^\uFEFF/,''));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const useFrames=process.argv.includes('--artnet');
-const report={at:new Date().toISOString(),engine:'QLC+ 5.2.2',physicalOutput:false,measurement:useFrames?'complete ArtDMX frames on 127.0.0.2':'live preGM API (may expose intermediate frames)',checks:[],frames:0,checkedFrames:0};
+const report={at:new Date().toISOString(),engine:null,physicalOutput:false,measurement:useFrames?'complete ArtDMX frames on 127.0.0.2':'live preGM API (may expose intermediate frames)',checks:[],frames:0,checkedFrames:0};
 let udp,latestFrame,frameQueue=[];
 if(useFrames){
  require('child_process').execFileSync('python3',['-c',"from lxml import etree as E; import sys; t=E.parse(sys.argv[1]); ns={'q':t.getroot().nsmap[None]}; o=t.xpath('//q:InputOutputMap//q:Output',namespaces=ns); assert len(o)==1 and o[0].get('Plugin')=='ArtNet' and o[0].get('UID')=='127.0.0.1'; p=o[0].find('q:PluginParameters',ns); assert p.get('outputIP')=='127.0.0.2' and p.get('transmitMode')=='Full'; assert not t.xpath('//q:InputOutputMap//q:Input',namespaces=ns)",path.join(dir,'loopback.qxw')]);
@@ -27,6 +27,7 @@ const dimSet=new Set(lights.map(dim));
 function sameOptics(a,b,label){for(let i=0;i<376;i++)if(!dimSet.has(i))assert.equal(a[i],b[i],`${label}: canal ${i+1}`);}
 function ok(name){report.checks.push(name);console.log('PASS '+name);}
 ws.onopen=async()=>{try{
+ report.engine=await require('../verificacao/versao-qlc.cjs')(session.port);
  assert.match(await query('QLC+API|getFunctionsNumber'),new RegExp('\\|'+m.functions+'$'));
  await start(m.stop_effects);await slider('GERAL',255);for(const g of Object.keys(m.groups))await slider(g,255);
  await start(m.cues.LOUVOR);

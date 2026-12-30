@@ -148,7 +148,7 @@ async function identifyEngine(socket) {
         if (!app?.version) throw Error();
         if (socket.readyState !== WebSocket.OPEN) return;
         engineVersion = app.version;
-        const supported = ['5.2.2','5.3.1'].includes(engineVersion);
+        const supported = engineVersion === '5.3.1';
         field('qlcVersion').textContent = 'QLC+ ' + engineVersion +
             (supported ? ' · Versão compatível' : ' · Versão não homologada para o painel');
     } catch {

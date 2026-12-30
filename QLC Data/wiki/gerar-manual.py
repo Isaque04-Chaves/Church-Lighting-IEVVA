@@ -21,7 +21,7 @@ FONTES = {n: next(WIKI.glob(n + '-*.md')) for _, numeros in TRILHA for n in nume
 CSS = """
 @page {
  size:A4; margin:16mm 16mm 17mm;
- @bottom-left {content:"IEVVA     /     ILUMINAÇÃO CÊNICA                                     QLC+   5.2.2";
+ @bottom-left {content:"IEVVA     /     ILUMINAÇÃO CÊNICA                                     QLC+   5.3.1";
  font: bold 8pt "Liberation Sans",sans-serif; color:#43606a;}
  @bottom-right {content:counter(page) "   /   " counter(pages);
  font:bold 9pt "Liberation Sans",sans-serif;color:#076e6f}
