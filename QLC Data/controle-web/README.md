@@ -22,7 +22,9 @@ A barra mostra o contexto da operação. **Enviado** indica uma solicitação lo
 
 Em **Cores**, pare a ressonância e escolha PAR ou Estrobos para aplicar RGBW. Os favoritos ficam neste navegador. **Aplicar RGBW** grava os quatro canais de cor de cada equipamento do grupo na base interna U5 pelo Simple Desk. A intensidade continua no fader. **Usar cena** libera essa mistura. Disparar outra cena de Culto ou uma cor do grupo neste painel também libera a mistura reconhecida. Fechar o navegador não libera o Simple Desk. Evite editar os mesmos canais em outro cliente e confira a liberação antes de passar o controle ao desktop.
 
-O painel lê os universos 1 e 5 pelo WebSocket existente. A animação dos cartões é local. As leituras aceleram em Técnico e Cores e param com a página oculta. O PIN local evita acesso acidental. Use rede privada de operação.
+O painel lê os universos 1 e 5 pelo WebSocket existente. A faixa dos 16 PARs usa U1 até o canal 155. Técnico lê até 264 para incluir os quatro pares de Pan e Tilt. Cores e o painel de fumaça aberto leem até 376. O espelho U5 continua disponível em todas as abas para detectar e liberar o RGBW manual. As consultas aceleram em Técnico e Cores e param quando o navegador oculta a página.
+
+Os indicadores internos de foco e seleção continuam recebendo o pulso da mesa. O painel conserva o valor bruto e a hora de recepção sem redesenhar os controles ocultos. Só recalcula os destaques quando o estado muda, uma indicação temporária termina ou a leitura perde ou recupera a validade. O PIN local evita acesso acidental. Use rede privada de operação.
 
 Toda a moldura de TAP BPM recebe o toque, inclusive a leitura. Apenas o cartão ativo visível usa a animação local. A velocidade acompanha o andamento recebido. A opção de movimento reduzido do sistema mantém o desenho estático. As animações não enviam comandos.
 

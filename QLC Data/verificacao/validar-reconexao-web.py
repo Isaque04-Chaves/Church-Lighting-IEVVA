@@ -88,6 +88,11 @@ with sync_playwright() as pw:
     page.locator('.page-tab', has_text='TÉCNICO').click()
     page.wait_for_timeout(200)
     assert page.locator('.move-numbers').count() == 4
+    page.wait_for_function("""() => {
+      const out=[...document.querySelectorAll('.axis-limits')];
+      return out.length===4 && out.every(el=>el.textContent.includes('QLC+') && !el.textContent.includes('NaN'));
+    }""", timeout=5000)
+    report['checks'].append('Leitura técnica de Pan e Tilt chega completa para os quatro MOVEs')
     box = page.locator('.move-numbers').first
     box.locator('[name="pan"]').fill('25');box.locator('[name="tilt"]').fill('75');box.get_by_role('button').click()
     page.wait_for_function('Math.abs(state.widgets[283].data.position.x-63.75)<.01 && Math.abs(state.widgets[283].data.position.y-191.25)<.01')

@@ -47,10 +47,12 @@ sendMessage = function (message) {
   return nativeSendMessage(message);
 };
 handleSocketMessage = function (event) {
-  if (String(event.data).split('|', 1)[0] === 'VC_PAGE') return;
-  resonanceMessage(event.data);
-  if (palco.receive(event.data)) return;
-  operatorStatusMessage(event.data);
+  const data = event.data;
+  // O monitor recebe quadros grandes. Decodifique-os uma única vez, no palco.
+  if (data.startsWith('VC_PAGE|') || palco.receive(data)) return;
+  const [source, command, raw] = data.split('|', 3);
+  if (command === 'SLIDER') resonanceMessage(Number(source), raw);
+  if (operatorStatusMessage(source, command, raw)) return;
   return nativeHandleSocketMessage(event);
 };
 // A apresentação usa suas abas próprias para efeitos e posições.
@@ -129,7 +131,7 @@ function operatorConnected() {
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
   if (!connected) { releaseAccent(); resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
-  if (!connected) palco.disconnect();
+  if (!connected) { feedbackDirty = true; palco.disconnect(); }
   nativeSetStatus(connected);
   wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
   wsStatus.setAttribute('aria-label', wsStatus.textContent);
@@ -523,6 +525,7 @@ function operatorReflow(vcData) {
 }
 
 renderPages = function (vcData) {
+  feedbackDirty = true;
   vcData = compactConsole(vcData);
   const localPage = Number.isInteger(state.selectedPage) && state.selectedPage >= 0 && state.selectedPage < (vcData.pages || []).length ? state.selectedPage : 0;
   nativeRenderPages({ ...vcData, selectedPage: localPage });
@@ -546,20 +549,50 @@ const operatorSelectionGroups = [{"name":"culto","buttons":[{"widget":9,"functio
 const operatorGroupByWidget=new Map(operatorSelectionGroups.flatMap((g,index)=>g.buttons.map(b=>[b.widget,{group:index,value:b.value}])));
 let operatorOutputAt=0,operatorObservedFocus=null;
 const operatorMoveState=new Map(),operatorSelectedGroups=new Map(),operatorPulseUntil=new Map();
-function operatorStatusMessage(message){
- const parts=String(message).split('|'),id=Number(parts[0]);
- if(parts[0]==='FUNCTION'&&parts[2]==='Running')operatorPulseUntil.set(Number(parts[1]),Date.now()+900);
- if(parts[1]!=='SLIDER')return;
- if((id>=2400&&id<=2429)||(id>=2650&&id<=2655)){
-  const channel=id>=2650?id-2650:(id-2400)%6,range=[12,7,8,16,4,101][channel],value=Math.round(Number(parts[2])*range/255);
-  operatorOutputAt=Date.now();operatorMoveState.set(channel,value);
-  if(channel===0)operatorObservedFocus=value;
- }
- if((id>=2500&&id<=2544)||(id>=2640&&id<=2648)){operatorOutputAt=Date.now();operatorSelectedGroups.set(id>=2640?id-2640:(id-2500)%9,Math.round(Number(parts[2])*16/255));}
+let feedbackDirty=true, feedbackFresh=false;
+function operatorStatusMessage(source,command,raw) {
+  if(source==='FUNCTION' && raw==='Running'){
+    operatorPulseUntil.set(Number(command),Date.now()+900);
+    feedbackDirty=true;
+  }
+  if(command==='BUTTON') feedbackDirty=true;
+  if(command!=='SLIDER') return false;
+  const id=Number(source), level=Number(raw);
+  let group, channel, value;
+  if((id>=2400&&id<=2429)||(id>=2650&&id<=2655)){
+    group=operatorMoveState;
+    channel=id>=2650?id-2650:(id-2400)%6;
+    value=Math.round(level*[12,7,8,16,4,101][channel]/255);
+    if(channel===0)operatorObservedFocus=value;
+  } else if((id>=2500&&id<=2544)||(id>=2640&&id<=2648)){
+    group=operatorSelectedGroups;
+    channel=id>=2640?id-2640:(id-2500)%9;
+    value=Math.round(level*16/255);
+  } else return false;
+  // O bit de vida da mesa alterna o byte, sem alterar a seleção lógica.
+  operatorOutputAt=Date.now();
+  if(group.get(channel)!==value){
+    group.set(channel,value);
+    feedbackDirty=true;
+  }
+  // Somente seletores internos permanentemente ocultos. Os controles de
+  // operação continuam pelo caminho nativo, inclusive nas abas em segundo plano.
+  const widget=state.widgets[id];
+  if(!widget?.el.hidden || !widget.knobState || widget.updateClickAndGo)return false;
+  widget.data.value=widget.knobState.value=level;
+  return true;
 }
 function isDance(id){return id>=2720 && id<=2723;}
 function operatorRenderFeedback(){
- const fresh=operatorConnected()&&operatorCompatible&&Date.now()-operatorOutputAt<=3500;
+ if(document.hidden)return;
+ const now=Date.now();
+ const fresh=operatorConnected()&&operatorCompatible&&now-operatorOutputAt<=3500;
+ for(const [fn,until] of operatorPulseUntil){
+  if(until<=now){operatorPulseUntil.delete(fn);feedbackDirty=true;}
+ }
+ if(!feedbackDirty&&fresh===feedbackFresh)return;
+ feedbackDirty=false;
+ feedbackFresh=fresh;
  const mode=fresh?operatorObservedFocus:null;
  const syncActive=[517,518,519].some(id=>[2,255].includes(Number(state.widgets[id]?.data.state)));
  for(const w of Object.values(state.widgets)){
@@ -577,7 +610,7 @@ function operatorRenderFeedback(){
   else if(id>=2680&&id<=2684)selected=!resonanceStatus.bpm&&resonanceStatus.speed===resonanceSpeeds[id-2680];
   else if(resonancePresets.some(preset=>preset.id===id))selected=resonanceSelected(id);
   else if(isDance(id)||id===911||[517,518,519].includes(id)||Number(w.data.actionType)===2)selected=native;
-  else selected=native||(operatorPulseUntil.get(fn)||0)>Date.now();
+  else selected=native||operatorPulseUntil.has(fn);
   w.el.classList.toggle('operator-selected',selected);
   const value=String(selected);if(w.el.getAttribute('aria-pressed')!==value)w.el.setAttribute('aria-pressed',value);
  }
@@ -958,6 +991,7 @@ function resonancePaletteRefresh() {
   });
 }
 function resonanceTempoRefresh() {
+  feedbackDirty = true;
   const output = document.getElementById('tapReading');
   if (!output) return;
   const {bpm, taps} = resonanceStatus;
@@ -1016,10 +1050,8 @@ function resonanceValue(property, value) {
   if (property === 'paused') return Number(value) !== 0;
   return Number(value);
 }
-function resonanceMessage(data) {
-  const [id, command, value] = String(data).split('|');
-  if (command !== 'SLIDER') return;
-  const property = resonanceProperty(Number(id));
+function resonanceMessage(id, value) {
+  const property = resonanceProperty(id);
   if (property === undefined) return;
   const next = resonanceValue(property, value);
   if (resonanceStatus[property] === next && ['bpm','taps','speed'].includes(property)) return;

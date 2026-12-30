@@ -24,6 +24,13 @@ with sync_playwright() as pw:
     saved = None
     def ready(page):
         page.wait_for_function('operatorCompatible&&!vcRoot.inert')
+    def wait_range(size, start=0):
+        request = f'QLC+API|getChannelsValues|1|1|{size}'
+        for _ in range(70):
+            if request in frames[0][start:]:
+                return
+            pages[0].wait_for_timeout(50)
+        raise AssertionError(f'Faltou leitura de U1 até {size}')
     def project():
         return pages[0].evaluate('fetch("/vc.json").then(r=>r.json())')
     def slider(data):
@@ -45,6 +52,37 @@ with sync_playwright() as pw:
             page.on('websocket', lambda ws, i=i: ws.on('framesent', lambda data: frames[i].append(data)))
             page.goto(f'http://127.0.0.1:{a.porta}/operadores.html')
             ready(page)
+        # O roteador renova a leitura sem redesenhar indicadores invisíveis.
+        watch = pages[0]
+        watch.wait_for_function('operatorOutputAt>0 && operatorSelectedGroups.size===9', timeout=5000)
+        watch.evaluate("""() => {
+          const audit=window.monitorAudit={count:0,changed:0,at:operatorOutputAt};
+          const ob=audit.observer=new MutationObserver(rows=>audit.changed+=rows.length);
+          for(const w of Object.values(state.widgets)){
+            const id=w.data.id;
+            if(!w.el.hidden || !((id>=2400&&id<=2429)||(id>=2500&&id<=2544)||
+                               (id>=2640&&id<=2648)||(id>=2650&&id<=2655)))continue;
+            audit.count++;
+            ob.observe(w.el,{childList:true,attributes:true,subtree:true});
+          }
+        }""")
+        watch.wait_for_function('operatorOutputAt-monitorAudit.at>=600',timeout=5000)
+        assert watch.evaluate("""() => {
+          const {observer,count,changed}=window.monitorAudit;
+          observer.disconnect();delete window.monitorAudit;
+          return count>0 && changed===0;
+        }""")
+        wait_range(155)
+        frames[0].clear()
+        watch.locator('.page-tab').nth(2).click()
+        watch.locator('.smoke-drawer > summary').click()
+        wait_range(376)
+        watch.wait_for_function("document.querySelector('.smoke-drawer .machines')?.textContent.includes('Máquina 02')", timeout=5000)
+        last_read = len(frames[0])
+        watch.locator('.smoke-drawer > summary').click()
+        wait_range(155, last_read)
+        assert all(msg.startswith(('QLC+API|get', 'QLC+API|isProjectLoaded')) for msg in frames[0])
+        report['checks'].append('Monitores sem redesenho e leitura das duas máquinas sem acionar a fumaça')
         saved = project()
         original_page = saved['selectedPage']
         for page, index in zip(pages, [1, 3]):

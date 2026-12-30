@@ -16,7 +16,9 @@ const palco = (() => {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>';
   }
   let paint, readTechnical, lastSample=0, lastQuery=0, pendingAt=0, black=false;
-  let request, visibleCard, observer;
+  let request, visibleCard, observer, lastRange=0;
+  // Último canal em U1 necessário à faixa de PARs, ao editor de eixos e à mesa de cores.
+  const parsEnd=155, axesEnd=264, stageEnd=376, mirrorEnd=332;
   const fixtureGroups = [Array.from({length:16},(_,i)=>10*i),[282,297,312,327]];
   const overrides = new Set();
   const rgbw = ['0.#FF0000','0.#00FF00','0.#0000FF','0.#FFFFFF'];
@@ -125,7 +127,7 @@ const palco = (() => {
   function disconnect() {
     pendingLine=null;
     line.dataset.stale='';
-    lastSample=lastQuery=pendingAt=0;
+    lastSample=lastQuery=pendingAt=lastRange=lastMirrorQuery=0;
     mirrorAt=0;
     black=false;
     overrides.clear();
@@ -147,9 +149,9 @@ const palco = (() => {
     const fields=message.split('|');
     const count=(fields.length-2)/4;
     // Respostas do Simple Desk ao liberar um canal têm comprimentos próprios.
-    if (count===376 || count===332) {
+    if (fields[2]==='1' && [parsEnd,axesEnd,stageEnd,mirrorEnd].includes(count)) {
       const values=[];
-      if(count===332) {
+      if(count===mirrorEnd) {
         overrides.clear();
         mirrorAt=performance.now();
         compatibleGroups=fixtureGroups.map(addresses=>addresses.every(a=>
@@ -158,17 +160,16 @@ const palco = (() => {
       for(let i=2;i<fields.length;i+=4) {
         const channel=Number(fields[i])-1;
         values[channel]=Number(fields[i+1]);
-        if(count===332 && fields[i+3]==='1') overrides.add(channel);
+        if(count===mirrorEnd && fields[i+3]==='1') overrides.add(channel);
       }
-      if(count===376) {
-
+      if(count!==mirrorEnd) {
+        pendingAt=0;
         lastSample=performance.now();
         pendingLine=values;
         renderLine();
-        if(state.selectedPage===4)readTechnical?.(values);
-        paint?.monitor(values);
+        if(state.selectedPage===4 && count>=axesEnd)readTechnical?.(values);
+        if(count===stageEnd)paint?.monitor(values);
       }
-      pendingAt=0;
     }
     return true;
   }
@@ -221,11 +222,15 @@ const palco = (() => {
     paint.status();
     if(now-pendingAt<1200 && pendingAt)return;
     const technical=page===4;
-    if(now-lastQuery<(technical?200:page===1?480:1500))return;
+    const full=page===1 || (page===2 && vcRoot.querySelector('.smoke-drawer[open]'));
+    const range=full?stageEnd:technical?axesEnd:parsEnd;
+    if(range===lastRange && now-lastQuery<(technical?200:page===1?480:1500))return;
+    lastRange=range;
     lastQuery=pendingAt=now;
-    query(1,1,376);
-    if(page===1 || now-lastMirrorQuery>1500 || !mirrorAt) {
-      query(5,1,332);
+    query(1,1,range);
+    // O espelho continua necessário em todas as abas para devolver o RGBW ao Culto.
+    if(page===1 || now-lastMirrorQuery>=1500 || !mirrorAt) {
+      query(5,1,mirrorEnd);
       lastMirrorQuery=now;
     }
   }
@@ -352,6 +357,7 @@ const palco = (() => {
     });
     choose(0);
     const smoke=document.querySelector('.operator-smoke');
+    samples.forEach(sample=>{sample.title='Amostra do primeiro aparelho';});
     const machines=operatorContainer(smoke,'machines');
     machines.innerHTML='<span></span><span></span>';
     return {
@@ -361,15 +367,16 @@ const palco = (() => {
         const valid=mirrorAt && performance.now()-mirrorAt<2500 && compatibleGroups[group];
         put(output,!valid?'Aguardando RGBW compatível':active?(manualActive(group)?'Manual · Usar cena para liberar':'RGBW parcial · Usar cena para liberar'):
           resonanceStatus.code?'Pare a ressonância para aplicar':'');
-        reset.disabled=!valid || !active;
-        apply.disabled=!valid || !!resonanceStatus.code;
-        apply.title=apply.disabled?'Pare a ressonância para editar a base':'';
+        const disableReset=!valid || !active, disableApply=!valid || !!resonanceStatus.code;
+        if(reset.disabled!==disableReset)reset.disabled=disableReset;
+        if(apply.disabled!==disableApply)apply.disabled=disableApply;
+        const title=!valid?'Aguardando RGBW compatível':disableApply?'Pare a ressonância para editar a base':'';
+        if(apply.title!==title)apply.title=title;
       },
       monitor(frame){
         [0,282,344].forEach((a,i)=>{
           const rgb=i===2?[255,172+frame[a+3]*.32,103+frame[a+3]*.59]:[1,2,3].map(j=>Math.min(255,frame[a+j]+frame[a+4]));
           samples[i].style.background='rgb('+rgb.join(',')+')';
-          samples[i].title='Amostra do primeiro aparelho';
           put(samples[i],Math.round(frame[a]*100/255)+'%');
         });
         const moveColor=frame[207];
