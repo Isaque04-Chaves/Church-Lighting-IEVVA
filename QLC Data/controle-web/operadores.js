@@ -167,7 +167,7 @@ fetchVC = async function () {
 
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
-  if (!connected) { cancelConsoleRequest(); retryDelay = 1000; }
+  if (!connected) { cancelConsoleRequest(); retryDelay = 1000; closePicker(); }
   if (!connected) { releaseAccent(); resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
   if (!connected) { feedbackDirty = true; palco.disconnect(); }
   nativeSetStatus(connected);
@@ -190,7 +190,7 @@ function operatorUpdateSafety() {
 
 setSelectedPage = function (index) {
   const previousPage = state.selectedPage;
-  if (previousPage!==index) releaseAccent();
+  if (previousPage!==index) { releaseAccent(); closePicker(); }
   nativeSelectPage(index);
   placeSmoke(index);
   operatorUpdateSafety();
@@ -531,7 +531,8 @@ function operatorReflow(vcData) {
       if (el.classList.contains('vc-label')) el.hidden = true;
     });
   });
-  placeSmoke(vcData.selectedPage);
+  // A posição do painel de fumaça segue a aba local. As leituras são da mesa.
+  placeSmoke(state.selectedPage);
   resonanceLoad(vcData);
   const colorNames = new Set(['AMARELO', 'AMBAR', 'AZUL', 'BRANCO', 'CIANO', 'FRIO', 'LAVANDA', 'NEUTRO', 'QUENTE', 'ROSA', 'ROXO', 'TURQUESA', 'VERDE', 'VERMELHO']);
   document.querySelectorAll('.vc-button').forEach(el => {
@@ -563,6 +564,7 @@ function operatorReflow(vcData) {
 }
 
 renderPages = function (vcData) {
+  closePicker();
   feedbackDirty = true;
   vcData = compactConsole(vcData);
   const localPage = Number.isInteger(state.selectedPage) && state.selectedPage >= 0 && state.selectedPage < (vcData.pages || []).length ? state.selectedPage : 0;
@@ -693,31 +695,52 @@ const resonanceStatus = {code: 0, progress: 0, paused: false, palette: 0, speed:
 // Amostras geradas por ressonancia/paletas/gerar.py a partir dos PARs.
 const paletteSamples = [["violeta real e ouro", "#450085", "#8900f3", "#a500fd", "#ce00e0", "#ffc500"], ["azul profundo e lavanda", "#0e0e6c", "#0a07dc", "#472bf3", "#966dff", "#b4c5ff"], ["champagne e âmbar", "#a74100", "#ffce5a", "#ffac0a", "#ff7b00", "#ffe99a"], ["rubi, fogo e magenta", "#94001a", "#ff0024", "#ff0050", "#ee0096", "#ff5f00"], ["azul elétrico e ciano", "#00377b", "#0081ff", "#00c4ff", "#00fff6", "#7bffff"], ["rosa, coral e lilás", "#a00e70", "#ff4b9b", "#fc50c6", "#de69ff", "#ff8967"], ["jade e turquesa", "#006f4f", "#00d858", "#00e889", "#00ceba", "#adf810"], ["pérola e azul glacial", "#4a6490", "#c5dbff", "#98c7dd", "#78a8cb", "#ffe5be"]];
 
+// Fechar no clique evita deslocar o alvo entre pointerdown e pointerup.
+let expandedPicker = null;
+function closePicker(restoreFocus = false) {
+  if (!expandedPicker) return;
+  const {trigger, list} = expandedPicker;
+  expandedPicker = null;
+  list.hidden = true;
+  trigger.setAttribute('aria-expanded','false');
+  if (restoreFocus) trigger.focus({preventScroll:true});
+}
+function bindPicker(trigger, list) {
+  list.hidden = true;
+  trigger.setAttribute('aria-controls',list.id);
+  trigger.setAttribute('aria-expanded','false');
+  trigger.onclick = () => {
+    const opening = list.hidden;
+    closePicker();
+    if (opening) {
+      expandedPicker = {trigger,list};
+      list.hidden = false;
+      trigger.setAttribute('aria-expanded','true');
+    }
+  };
+}
+document.addEventListener('click', event => {
+  if (!expandedPicker || expandedPicker.trigger.contains(event.target)) return;
+  const inside = expandedPicker.list.contains(event.target);
+  if (!inside || event.target.closest('button')) closePicker(inside);
+}, true);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && expandedPicker) {
+    event.preventDefault();
+    closePicker(true);
+  }
+});
+
 function palettePicker(toolbar, palettes) {
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'palette-label';
-  trigger.setAttribute('aria-expanded', 'false');
-  trigger.setAttribute('aria-controls', 'paletteOptions');
   const current = document.createElement('strong');
   trigger.append('Paleta', current);
   toolbar.appendChild(trigger);
   const list = operatorContainer(toolbar, 'palette-options', 'Paletas de cores');
   list.id = 'paletteOptions';
-  list.hidden = true;
-
-  function expand(open) {
-    list.hidden = !open;
-    trigger.setAttribute('aria-expanded', String(open));
-    if (!open) trigger.focus({preventScroll:true});
-  }
-  trigger.onclick = () => expand(list.hidden);
-  toolbar.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !list.hidden) {
-      event.preventDefault();
-      expand(false);
-    }
-  });
+  bindPicker(trigger,list);
   palettes.forEach((widget,i) => {
     operatorEl(widget).hidden = true;
     const option = document.createElement('button');
@@ -740,7 +763,6 @@ function palettePicker(toolbar, palettes) {
     option.append(name, samples);
     option.onclick = () => {
       if (!operatorConnected() || vcRoot.inert) return;
-      expand(false);
       sendMessage('QLC+API|setFunctionStatus|' + widget.functionId + '|1');
     };
     list.appendChild(option);
@@ -883,26 +905,7 @@ function worshipShortcuts(page) {
   toolbar.append(trigger);
   const row = operatorContainer(toolbar,'live-scenes','Cenas de Culto');
   row.id = 'cultOptions';
-  trigger.setAttribute('aria-controls',row.id);
-  function expand(open) {
-    row.hidden = !open;
-    trigger.setAttribute('aria-expanded',String(open));
-  }
-  expand(false);
-  trigger.onclick = () => expand(row.hidden);
-  toolbar.addEventListener('keydown',event=>{
-    if (event.key==='Escape' && !row.hidden) {
-      expand(false);
-      trigger.focus();
-    }
-  });
-  toolbar.addEventListener('focusout',event=>{
-    if (event.relatedTarget && !toolbar.contains(event.relatedTarget)) expand(false);
-  });
-  row.addEventListener('click',()=>{
-    expand(false);
-    trigger.focus({preventScroll:true});
-  },true);
+  bindPicker(trigger,row);
   const titles = ['Recepção','Louvor','Pregação','Oração','Avisos','Encerramento','Luz branca','Apagar Culto'];
   for (const scene of operatorSelectionGroups.find(group=>group.name==='culto').buttons) {
     const widget = state.widgets[scene.widget]?.data;

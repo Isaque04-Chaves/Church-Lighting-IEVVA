@@ -95,6 +95,23 @@ with sync_playwright() as pw:
         assert project()['selectedPage'] == 2
         assert [page.evaluate('state.selectedPage') for page in pages] == [1, 3]
         report['checks'].append('Duas abas independentes; troca na mesa não muda navegadores e vice-versa')
+        # A troca de página da mesa não pode transferir a fumaça para uma aba
+        # invisível do navegador após a volta da conexão. Não mova os faders.
+        for native, local, host in [(2, 1, '[data-console="CORES"]'), (0, 2, '.smoke-drawer')]:
+            if project()['selectedPage'] != native:
+                watch.evaluate("i => state.socket.send('VC_PAGE|' + i)", native)
+                watch.wait_for_function("async i => (await (await fetch('/vc.json')).json()).selectedPage === i", arg=native)
+            watch.locator('.page-tab').nth(local).click()
+            watch.evaluate('state.socket.close()')
+            watch.wait_for_function('!operatorConnected() && vcRoot.inert')
+            ready(watch)
+            assert watch.evaluate('state.selectedPage') == local
+            assert watch.locator('.operator-smoke').count() == 1
+            assert watch.locator(host + ' .operator-smoke').count() == 1
+            assert not watch.locator('.smoke-drawer').evaluate('e => e.open')
+        watch.evaluate("state.socket.send('VC_PAGE|2')")
+        watch.wait_for_function("async () => (await (await fetch('/vc.json')).json()).selectedPage === 2")
+        report['checks'].append('Fumaça no painel local após reconexão em Cores e Ressonância')
         frames[0].clear(); frames[1].clear()
         for j in range(100):
             for i, page in enumerate(pages):

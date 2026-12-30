@@ -81,7 +81,7 @@ Instale juntos o QXW atualizado e os arquivos web. Ressonância abre sempre na g
 - **Suave** mantém a curva original. **Direta** troca a luz em 260 ms. **Imersiva** leva 3,6 s. **Suspensa** reduz a luz no meio da troca de 2,1 s. **Expansiva** se abre do centro em 1,75 s. A viagem dos MOVEs respeita seu tempo protegido. A seleção vale até a próxima alteração.
 - **Expansão** abre um leque de MOVEs e uma onda de intensidade com crista branca do centro às pontas em cerca de 1,36 s. Enquanto pressionada, fecha e reabre o leque em ciclos de 3,2 s e retorna em 1,45 s ao soltar.
 - **Crescendo** acelera pulsos de intensidade até um pico com reforço de branco em cerca de 3,28 s. Enquanto pressionado, recua e volta ao pico em ciclos de 4,4 s e retorna em 1,8 s ao soltar. Os MOVEs fazem uma varredura crescente. Ambos usam as cores originais ou da paleta ativa, preservam o andamento e respeitam o geral.
-- **Fumaça** abre os mesmos controles de Cores. Ajuste Ventoinhas e Ejeção separadamente. Recolher o painel ou mudar de aba mantém a emissão. Para interromper, zere a ejeção ou use **Parar fumaça**.
+- **Fumaça** abre os mesmos controles de Cores. Ao reconectar, eles permanecem na aba do próprio aparelho, mesmo que a mesa esteja em outra página. Ajuste Ventoinhas e Ejeção separadamente. Recolher o painel ou mudar de aba mantém a emissão. Para interromper, zere a ejeção ou use **Parar fumaça**.
 
 Em **diagnostico.html**, acompanhe a conexão, a atividade do motor, a ressonância publicada e as reconexões. Para acompanhar o último pedido de ressonância da web, abra o diagnóstico antes, no mesmo navegador e origem. O histórico é local à sessão. Exporte antes de fechar. A confirmação compara o alvo com a leitura do motor e não verifica a saída física ou a paleta.
 

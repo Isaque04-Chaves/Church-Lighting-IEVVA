@@ -107,6 +107,15 @@ with sync_playwright() as playwright:
             'items=>items.every(el=>el.scrollWidth<=el.clientWidth+2)'), width
         page.keyboard.press('Escape')
         assert shortcuts.count()==0
+        palette = page.locator('.palette-label')
+        palette.tap()
+        picker.tap()
+        assert shortcuts.count() == 8 and page.locator('#paletteOptions').is_hidden()
+        palette.tap()
+        assert shortcuts.count() == 0 and page.locator('#paletteOptions').is_visible()
+        page.keyboard.press('Escape')
+        assert palette.evaluate("e => document.activeElement === e && e.ariaExpanded === 'false'")
+        assert not selections
         drawer.locator('summary').click()
         for widget in [471,473]:
             control = drawer.locator(f'[data-id="{widget}"] input[type=range]')
