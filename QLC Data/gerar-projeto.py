@@ -11,6 +11,7 @@ BASE = Path(__file__).resolve().parent
 PROJECT = 'infraestrutura-iluminacao-igreja-univ1.qxw'
 PACKAGE = 'pacote-operacao-ievva.zip'
 OUTPUTS = (PROJECT, PACKAGE, 'ressonancia/simulacao/index.html',
+           'ressonancia/simulacao/performance.html',
            'ressonancia/paletas/catalogo.html', 'ressonancia/paletas/receitas.csv',
            'controle-web/operadores.css', 'controle-web/operadores.js',
            'calibracao/extensao-marcacao-ab.json')

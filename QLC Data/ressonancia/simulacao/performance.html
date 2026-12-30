@@ -333,7 +333,7 @@ function resonanceFormation(kind, cycles, index, pan, tilt) {
     return [pan + (x - pan) * mix, tilt + (y - tilt) * mix];
 }
 
-function resonanceRenderMove(row, state, time, index, position, routeTime) {
+function resonanceRenderMove(row, state, time, index, position, routeTime, flow) {
     if (routeTime === undefined) routeTime = time;
     var preset = resonanceStates[state];
     var outer = index === 0 || index === 3;
@@ -384,7 +384,7 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
         // O Teto pode estar no limite do Tilt. O Pan sustenta a resposta.
         if (!outer) pan = side * 0.45 * Math.sin(angle - Math.PI / 2);
     }
-    var formation = preset.colors ? stageMotion(preset,time/preset.wave,index,outer,side) :
+    var formation = preset.colors ? stageMotion(preset,time/preset.wave,index,outer,side,flow || organicFlow(state,time)) :
         resonanceFormation(kind, time / preset.wave, index, pan, tilt);
     if (formation) {
         pan = formation[0];
@@ -503,12 +503,13 @@ var resonanceLayers = [
 
 // Geometria da cor na linha dos PARs. O painel responde do plano posterior.
 // Fases contínuas em ciclos, sem sorteio nem mudança de posição dos feixes.
-function stagePhase(state, x, cycle, drift) {
+function stagePhase(state, x, cycle, drift, flow) {
     var radius = Math.abs(2*x-1);
     if (state>=10) {
         // Preserva o contorno do motivo também nas oito paletas alternativas.
         var lane = Math.round(15*x);
         var motif = resonanceStates[state].light(cycle,x,lane,radius);
+        if (flow) motif[1]=organicColor(resonanceStates[state].light,flow,x,lane,radius,motif[1]);
         return .32*cycle + .51*motif[1] + .22*motif[0] + .7*x;
     }
     switch (state) {
@@ -561,17 +562,18 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
     var preset = resonanceStates[state];
     var layers = resonanceLayers[state];
     var cycle = time / preset.period;
+    var flow = preset.colors ? organicFlow(state,time) : null;
     var drift = resonanceBreath(time / 137);
     var amount = tap ? resonanceSmooth(tap.blend) : 0;
     var musical = amount ? tap.beat / tapPhrases[state].beats + tapPhrases[state].offset : 0;
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         if (i >= 24) {
-            resonanceRenderMove(row, state, waveTime, i - 24, position, moveTime);
+            resonanceRenderMove(row, state, waveTime, i - 24, position, moveTime, flow);
             continue;
         }
         if (preset.colors) {
-            scoreLight(row,state,i,cycle,musical,amount);
+            scoreLight(row,state,i,cycle,musical,amount,flow);
             continue;
         }
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.
@@ -710,7 +712,76 @@ var stageBalance = [
     [.86,.73,10], [.82,.68,9], [.82,.68,10], [.70,.28,7], [.88,.88,11]
 ];
 var expression = 1, stageExpression = 1, motionExpression = 1;
-function scoreLight(row,state,index,cycle,musical,amount) {
+// Velocidade relativa, mistura da cor, percurso dos pares e recuo dos painéis.
+// Segundos musicais em Normal. Um conjunto de curvas por quadro, sem timers.
+var organicProfiles = [
+    [1.15,.64,.70,.46], // Rupture
+    [1.32,.58,.62,.26], // Ignition
+    [1.05,.57,.65,.44], // Echo
+    [1,.76,.58,.32],    // Kaleido
+    [.88,.54,.74,.34],  // Pendulum
+    [.75,.65,.78,.50],  // Gravity
+    [.97,.56,.54,.47],  // Rain
+    [.58,.61,.60,.31],  // Horizon
+    [.68,.52,.48,.36],  // Ember
+    [.46,.38,.46,.22]   // Sanctum
+];
+function organicFlow(state,time) {
+    var profile=organicProfiles[state-10], t=time/resonanceTempo*profile[0];
+    var strength=stageExpression*resonanceSmooth(t/4);
+    return {t:t, hue:strength*profile[1], motion:strength*profile[2],
+        panel:strength*profile[3], sweep:resonanceBreath(t/7),
+        reach:resonanceBreath(t/13), pair:resonanceBreath(t/19),
+        space:resonanceBreath(t/23), turn:resonanceBreath(t/37)};
+}
+
+// Campo contínuo de distribuição da cor. Só mistura tons da receita vigente.
+// O motivo rápido continua vindo da frase, inclusive quando sincronizado.
+function organicColor(kind,f,x,i,r,hue) {
+    var axis=x+(1-2*x)*f.turn;
+    var radial=r+(1-2*r)*f.pair;
+    var front=axis+(radial-axis)*f.space;
+    var band, target;
+    if (kind===rupture) {
+        band=radial-f.sweep;
+        target=Math.exp(-(6+32*f.reach)*band*band);
+    } else if (kind===ignition) {
+        // Frentes opostas, com a segunda onda crescendo entre as primeiras.
+        var flame=resonanceBreath(f.t/4-front*(1+f.reach)+.24*f.sweep);
+        target=flame+(1-flame)*f.pair*resonanceBreath(f.t/3+front*2);
+    } else if (kind===echo) {
+        var delay=axis*(.35+.6*f.reach), q=f.t/6-delay;
+        target=.57*resonanceBreath(q)+.43*resonanceBreath(q*2-.35-f.space*.3);
+    } else if (kind===kaleido) {
+        // Interpolar os desenhos de 2, 4 e 8 setores evita trocar índices em degrau.
+        var facet=r+.12*(2*x-1)*f.turn, rotation=f.t/9;
+        var wide=resonanceBreath(rotation+facet);
+        var mid=resonanceBreath(rotation+2*facet);
+        var fine=resonanceBreath(rotation+4*facet);
+        target=wide+(mid-wide)*f.reach;
+        target+=(fine-target)*f.pair;
+    } else if (kind===pendulum) {
+        band=2*x-1-Math.sin(f.t*2*Math.PI/7)*(.35+.65*f.reach);
+        target=Math.exp(-5*band*band);
+    } else if (kind===gravity) {
+        band=x-.5-.32*(2*f.turn-1);
+        target=Math.exp(-(6+42*f.reach)*band*band);
+    } else if (kind===rain) {
+        // A fase por aparelho é determinística e não depende da taxa de quadros.
+        var drop=resonanceBreath(i*.618+f.t/5+axis*.8);
+        target=Math.pow(drop,2+6*f.space);
+    } else if (kind===horizon) {
+        target=resonanceSmooth(.5+(x-.15-.70*f.turn)*(1.6+4*f.reach));
+    } else if (kind===ember) {
+        var warmth=resonanceBreath(f.t/8-x*2+.15*resonanceBreath(i*.37+f.t/5));
+        target=warmth*warmth;
+    } else {
+        target=.32+.36*resonanceBreath(f.t/24+r*.34);
+    }
+    return hue+f.hue*(target-hue);
+}
+
+function scoreLight(row,state,index,cycle,musical,amount,flow) {
     var preset = resonanceStates[state], energy = stageContrast[state];
     var balance = stageBalance[state-10];
     var panel = index>=20, par = index<16;
@@ -735,8 +806,15 @@ function scoreLight(row,state,index,cycle,musical,amount) {
     var separation = 1 + (.50+.16*spread)*energy;
     if (preset.light === kaleido) separation = par ? 1.2 : 2.8;
     hue = resonanceSmooth(.5+(hue-.5)*separation);
+    flow=flow || organicFlow(state,cycle*preset.period);
+    hue=organicColor(preset.light,flow,x,i,radius,hue);
     hue = .5 + (hue-.5)*stageExpression;
-    if (panel && preset.light===echo) level *= .78+.22*hue;
+    if (panel) {
+        if (preset.light===echo) level *= .78+.22*hue;
+        var density=1-flow.panel*(1-flow.space)*(.3+.7*(lane===0 || lane===3 ? flow.pair : 1-flow.pair));
+        level*=density;
+        white*=density;
+    }
     if (!par && !panel) {
         var cold = preset.light===ember ? 10+14*hue : preset.light===ignition ? 25+24*hue : preset.light===rain ? 125+33*hue : 58+77*(1-hue);
         cold = Math.round(cold);
@@ -808,7 +886,7 @@ function stageFigure(name,z,i,outer,side) {
     case 'split': return [Math.sin(a+i*1.86),Math.cos(a+i*1.86)];
     }
 }
-function stageMotion(preset,z,i,outer,side) {
+function stageMotion(preset,z,i,outer,side,flow) {
     var base = scoreMotion(preset.light,z,i,outer,side);
     var shape = stageFigure(preset.figure,z,i,outer,side);
     // Variações dentro da memória individual, sem ampliar os limites de curso.
@@ -820,7 +898,40 @@ function stageMotion(preset,z,i,outer,side) {
     if (kind===ember) { base[0]*=.65; base[1]*=.65; }
     if (kind===horizon && outer) t = .62+.2*resonanceBreath(z/3);
     if (kind===sanctum && !outer) base[0] = side*.55*Math.sin(2*Math.PI*z);
-    return [base[0]+t*(shape[0]-base[0]),base[1]+t*(shape[1]-base[1])];
+    var pan=base[0]+t*(shape[0]-base[0]), tilt=base[1]+t*(shape[1]-base[1]);
+    if (!flow || !flow.motion) return [pan,tilt];
+    var pair=outer ? 1 : -1, reach=outer ? flow.reach : 1-flow.reach;
+    var phase=2*Math.PI*(z+pair*.22*flow.pair);
+    var u=Math.sin(phase), v=Math.cos(phase), strength=flow.motion;
+    if (kind===rupture) {
+        u=side*(2*flow.sweep-1)*(.28+.72*reach);
+        v*=reach;
+    } else if (kind===ignition) {
+        u=side*Math.sin(phase+pair*Math.PI*flow.turn);
+        v*=.55+.45*reach;
+    } else if (kind===echo) {
+        phase-=i*(.3+flow.turn);
+        u=Math.sin(phase); v=Math.cos(phase);
+    } else if (kind===kaleido) {
+        u*=side*pair; v*=pair*(2*flow.space-1);
+    } else if (kind===pendulum) {
+        u*=.36+.64*reach; v=.6*(u*u-.5);
+    } else if (kind===gravity) {
+        u=.32*(2*flow.turn-1)+side*.68*(1-2*flow.reach);
+        v=-.64*flow.sweep;
+    } else if (kind===rain) {
+        u*=.38; v=Math.cos(phase+i*(.55+flow.turn));
+    } else if (kind===horizon) {
+        u=side*(.22+.78*flow.turn)*(.65+.35*reach); v*=.18;
+    } else if (kind===ember) {
+        u*=.34*reach; v*=.28;
+    } else {
+        // Pausa suave dos feixes no Teto. Sem excursão de Tilt.
+        u=side*(outer ? .76 : .34)*flow.sweep; v=0;
+        var rest=resonanceSmooth((flow.turn-.72)/.20)*stageExpression;
+        pan*=1-rest; u*=1-rest;
+    }
+    return [pan+(u-pan)*strength,tilt+(v-tilt)*strength];
 }
 
 // Parâmetros iniciais de ensaio, não medições fotométricas.
@@ -1245,7 +1356,7 @@ function paletteField(id, x, cycle, field) {
     default: return field*.51 + radius*.43;
     }
 }
-function paletteTone(p, index, row, time, state) {
+function paletteTone(p, index, row, time, state, flow) {
     var panel = index >= 20;
     var recipe = panel ? p.painel : p.par;
     var profile = paletteAccents[state] || paletteAccents[0];
@@ -1254,7 +1365,7 @@ function paletteTone(p, index, row, time, state) {
     var x = panel ? (index-20)/3 : index/15;
     time = time || 0;
     var cycle = time/resonanceStates[state].period;
-    var field = stagePhase(state,x,cycle,resonanceBreath(time/137));
+    var field = stagePhase(state,x,cycle,resonanceBreath(time/137),flow);
     var energy = stageContrast[state];
     field = paletteField(p.id, x, cycle, field);
     // Defasagem entre planos e faixas de cor plena, sem diluir todos os tons.
@@ -1304,6 +1415,7 @@ function paletteWheel(clock, index, row, wanted, now) {
 }
 function paletteApply(clock, frame, now, time, state) {
     var p = resonancePalettes[clock.id-1];
+    var flow = p && state>=10 ? organicFlow(state,time) : null;
     var t = clock.from ? lightColor((now-clock.start)/engineTiming.paletteMs) : 1;
     if (t === 1) clock.from = null;
     for (var i=0; i<frame.length; i++) {
@@ -1318,11 +1430,11 @@ function paletteApply(clock, frame, now, time, state) {
         if (p) {
             if (i >= 16 && i < 20) {
                 var cold = resonanceMix(p.cobFrio[0],p.cobFrio[1],row[3]/200);
-                var front = resonanceBreath(stagePhase(state,(i-16)/3,time/resonanceStates[state].period,resonanceBreath(time/137)));
+                var front = resonanceBreath(stagePhase(state,(i-16)/3,time/resonanceStates[state].period,resonanceBreath(time/137),flow));
                 cold = resonanceMix(cold,p.cobFrio[3],resonanceSmooth((row[0]-95)/95)*front);
                 cold = resonanceMix(cold,p.cobFrio[2],(1-front)*.44);
                 resonanceOptics(row,1,[200-cold,200-cold,cold,cold]);
-            } else resonanceOptics(row,1,paletteTone(p,i,row,time,state));
+            } else resonanceOptics(row,1,paletteTone(p,i,row,time,state,flow));
         }
         // Misture antes da troca de paleta, mantendo RGBW válido nos painéis.
         if (p && state>=10 && stageExpression<1) {

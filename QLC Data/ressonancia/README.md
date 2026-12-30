@@ -109,6 +109,25 @@ Para restabelecer a grade de dez, use `python ressonancia/botoes.py novas`. Conf
 
 [Simulador Performance offline](simulacao/performance.html) · Teste Impacto com o geral baixo. As oito bases são capturas estáticas do QLC+ 5.2.2 em Loopback. O gerador atualiza o motor e as texturas das duas prévias.
 
-[Operação e tempos dos controles](../controle-web/README.md#performance). O EFX 1100 sem aparelhos guarda Expressão (atributo 2), comando de acento (3), Impacto paralelo (4) e estilo de transição (5). Os scripts 1101–1121, 1122–1125 (toques curtos), 1126–1130 e 1131–1136 (pressão, soltura e renovação) e 1137–1140 (Impacto paralelo) são gerados com a função 960. O tempo de expressão de 0 a 100% é de aproximadamente 625 ms. A evolução espacial segue o relógio de luz com período de 96 s em Normal. Ignition, Echo e Rain usam Teto nos extremos e Frente do Altar no centro. Confira essas memórias antes do uso ao vivo.
+[Operação e tempos dos controles](../controle-web/README.md#performance). O EFX 1100 sem aparelhos guarda Expressão (atributo 2), comando de acento (3), Impacto paralelo (4) e estilo de transição (5). Os scripts 1101–1121, 1122–1125 (toques curtos), 1126–1130 e 1131–1136 (pressão, soltura e renovação) e 1137–1140 (Impacto paralelo) são gerados com a função 960. O tempo de expressão de 0 a 100% é de aproximadamente 625 ms. A distribuição básica de 96 s segue o relógio da luz. Ignition, Echo e Rain usam Teto nos extremos e Frente do Altar no centro. Confira essas memórias antes do uso ao vivo.
 
-Teste local sem saída com `node verificacao/validar-performance.cjs` a partir de QLC Data.
+### Evolução orgânica
+
+Na segunda coleção, **Expressão** também regula a profundidade da variação. Em 0% a camada adicional fica desativada. Em 100% cada composição atinge seu próprio limite. Para comparar, escolha a mesma ressonância por pelo menos um minuto, em Normal, sem ativar a sequência de 10 segundos. Repita com a mesma paleta e Expressão em 25%, 50% e 100%.
+
+| Composição | Cor e espaço |
+|---|---|
+| Rupture | Frentes de largura variável entre centro e laterais, com abertura alternada dos pares. |
+| Ignition | Ondas cromáticas sobrepostas e leque em contraponto. |
+| Echo | Respostas de cor com distância variável e defasagem entre feixes. |
+| Kaleido | Passagem contínua entre padrões de dois, quatro e oito setores e tesouras espelhadas. |
+| Pendulum | Faixa oscilante e balanço com amplitudes distintas entre pares. |
+| Gravity | Núcleo cromático móvel, concentração e dispersão dos fachos. |
+| Rain | Gotas determinísticas com densidade variável e trajetórias desencontradas. |
+| Horizon | Horizonte de largura variável e abertura lenta das laterais. |
+| Ember | Ondas curtas de calor entre vizinhos e pequenos deslocamentos dos pares. |
+| Sanctum | Arco lento com repouso dos feixes no Teto em Expressão máxima. |
+
+O motor 960 calcula as curvas de 7, 13, 19, 23 e 37 segundos uma vez por quadro, com escala temporal própria de cada composição. Os motivos rápidos continuam seguindo o TAP. Estático congela a evolução após a desaceleração. Os acentos continuam sobrepostos à composição. O campo de cor atua na receita original e nas oito paletas. A densidade reduz a participação dos painéis em momentos alternados, sem alterar o dimmer dos PARs, o Master ou as memórias dos MOVEs.
+
+Teste local sem saída com `node verificacao/validar-performance.cjs` e `node verificacao/validar-evolucao.cjs` a partir de QLC Data. O segundo percorre quatro minutos por composição em passos de 40 ms. O gerador do projeto inclui as duas prévias 2D. Regenere também o [Salão 3D](sala3d/README.md) a partir do HTML Performance atualizado.

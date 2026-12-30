@@ -33,7 +33,7 @@ function paletteField(id, x, cycle, field) {
     default: return field*.51 + radius*.43;
     }
 }
-function paletteTone(p, index, row, time, state) {
+function paletteTone(p, index, row, time, state, flow) {
     var panel = index >= 20;
     var recipe = panel ? p.painel : p.par;
     var profile = paletteAccents[state] || paletteAccents[0];
@@ -42,7 +42,7 @@ function paletteTone(p, index, row, time, state) {
     var x = panel ? (index-20)/3 : index/15;
     time = time || 0;
     var cycle = time/resonanceStates[state].period;
-    var field = stagePhase(state,x,cycle,resonanceBreath(time/137));
+    var field = stagePhase(state,x,cycle,resonanceBreath(time/137),flow);
     var energy = stageContrast[state];
     field = paletteField(p.id, x, cycle, field);
     // Defasagem entre planos e faixas de cor plena, sem diluir todos os tons.
@@ -92,6 +92,7 @@ function paletteWheel(clock, index, row, wanted, now) {
 }
 function paletteApply(clock, frame, now, time, state) {
     var p = resonancePalettes[clock.id-1];
+    var flow = p && state>=10 ? organicFlow(state,time) : null;
     var t = clock.from ? lightColor((now-clock.start)/engineTiming.paletteMs) : 1;
     if (t === 1) clock.from = null;
     for (var i=0; i<frame.length; i++) {
@@ -106,11 +107,11 @@ function paletteApply(clock, frame, now, time, state) {
         if (p) {
             if (i >= 16 && i < 20) {
                 var cold = resonanceMix(p.cobFrio[0],p.cobFrio[1],row[3]/200);
-                var front = resonanceBreath(stagePhase(state,(i-16)/3,time/resonanceStates[state].period,resonanceBreath(time/137)));
+                var front = resonanceBreath(stagePhase(state,(i-16)/3,time/resonanceStates[state].period,resonanceBreath(time/137),flow));
                 cold = resonanceMix(cold,p.cobFrio[3],resonanceSmooth((row[0]-95)/95)*front);
                 cold = resonanceMix(cold,p.cobFrio[2],(1-front)*.44);
                 resonanceOptics(row,1,[200-cold,200-cold,cold,cold]);
-            } else resonanceOptics(row,1,paletteTone(p,i,row,time,state));
+            } else resonanceOptics(row,1,paletteTone(p,i,row,time,state,flow));
         }
         // Misture antes da troca de paleta, mantendo RGBW válido nos painéis.
         if (p && state>=10 && stageExpression<1) {

@@ -211,7 +211,7 @@ function resonanceFormation(kind, cycles, index, pan, tilt) {
     return [pan + (x - pan) * mix, tilt + (y - tilt) * mix];
 }
 
-function resonanceRenderMove(row, state, time, index, position, routeTime) {
+function resonanceRenderMove(row, state, time, index, position, routeTime, flow) {
     if (routeTime === undefined) routeTime = time;
     var preset = resonanceStates[state];
     var outer = index === 0 || index === 3;
@@ -262,7 +262,7 @@ function resonanceRenderMove(row, state, time, index, position, routeTime) {
         // O Teto pode estar no limite do Tilt. O Pan sustenta a resposta.
         if (!outer) pan = side * 0.45 * Math.sin(angle - Math.PI / 2);
     }
-    var formation = preset.colors ? stageMotion(preset,time/preset.wave,index,outer,side) :
+    var formation = preset.colors ? stageMotion(preset,time/preset.wave,index,outer,side,flow || organicFlow(state,time)) :
         resonanceFormation(kind, time / preset.wave, index, pan, tilt);
     if (formation) {
         pan = formation[0];
@@ -381,12 +381,13 @@ var resonanceLayers = [
 
 // Geometria da cor na linha dos PARs. O painel responde do plano posterior.
 // Fases contínuas em ciclos, sem sorteio nem mudança de posição dos feixes.
-function stagePhase(state, x, cycle, drift) {
+function stagePhase(state, x, cycle, drift, flow) {
     var radius = Math.abs(2*x-1);
     if (state>=10) {
         // Preserva o contorno do motivo também nas oito paletas alternativas.
         var lane = Math.round(15*x);
         var motif = resonanceStates[state].light(cycle,x,lane,radius);
+        if (flow) motif[1]=organicColor(resonanceStates[state].light,flow,x,lane,radius,motif[1]);
         return .32*cycle + .51*motif[1] + .22*motif[0] + .7*x;
     }
     switch (state) {
@@ -439,17 +440,18 @@ function resonanceRender(state, time, rows, position, moveTime, tap, waveTime) {
     var preset = resonanceStates[state];
     var layers = resonanceLayers[state];
     var cycle = time / preset.period;
+    var flow = preset.colors ? organicFlow(state,time) : null;
     var drift = resonanceBreath(time / 137);
     var amount = tap ? resonanceSmooth(tap.blend) : 0;
     var musical = amount ? tap.beat / tapPhrases[state].beats + tapPhrases[state].offset : 0;
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         if (i >= 24) {
-            resonanceRenderMove(row, state, waveTime, i - 24, position, moveTime);
+            resonanceRenderMove(row, state, waveTime, i - 24, position, moveTime, flow);
             continue;
         }
         if (preset.colors) {
-            scoreLight(row,state,i,cycle,musical,amount);
+            scoreLight(row,state,i,cycle,musical,amount,flow);
             continue;
         }
         // Ordem lógica dos aparelhos; a dispersão espacial depende da ordem física.

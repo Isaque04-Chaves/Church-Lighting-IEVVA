@@ -228,6 +228,16 @@ async function verifyActive(mode) {
   // O indicador chega por Loopback e pode anteceder a leitura do universo físico.
   await wait(180);
   const frame = await channels();
+  // A API pode ler o dimmer durante o zeramento HTP, antes da mistura.
+  // Releia uma vez apenas os zeros suspeitos. Quadros ArtDMX são finais.
+  if (!artnet) {
+    const zeros = dimmers.slice(0,16).filter(a => frame[a] === 0);
+    if (zeros.length) {
+      const check = await readChannels(1, 1, 151);
+      console.log('Conferência HTP, estado', mode + 1, 'canais', zeros.join(','));
+      for (const a of zeros) frame[a] = check[a];
+    }
+  }
   validateLight(frame, mode);
   return frame;
 }

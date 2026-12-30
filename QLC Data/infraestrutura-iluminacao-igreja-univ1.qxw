@@ -24880,7 +24880,7 @@
    <Command>%20%20%20%20return%20%5Bpan%20%2B%20%28x%20-%20pan%29%20%2A%20mix%2C%20tilt%20%2B%20%28y%20-%20tilt%29%20%2A%20mix%5D%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>function%20resonanceRenderMove%28row%2C%20state%2C%20time%2C%20index%2C%20position%2C%20routeTime%29%20%7B</Command>
+   <Command>function%20resonanceRenderMove%28row%2C%20state%2C%20time%2C%20index%2C%20position%2C%20routeTime%2C%20flow%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28routeTime%20%3D%3D%3D%20undefined%29%20routeTime%20%3D%20time%3B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20outer%20%3D%20index%20%3D%3D%3D%200%20%7C%7C%20index%20%3D%3D%3D%203%3B</Command>
@@ -24931,7 +24931,7 @@
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20O%20Teto%20pode%20estar%20no%20limite%20do%20Tilt.%20O%20Pan%20sustenta%20a%20resposta.</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28%21outer%29%20pan%20%3D%20side%20%2A%200.45%20%2A%20Math.sin%28angle%20-%20Math.PI%20%2F%202%29%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20var%20formation%20%3D%20preset.colors%20%3F%20stageMotion%28preset%2Ctime%2Fpreset.wave%2Cindex%2Couter%2Cside%29%20%3A</Command>
+   <Command>%20%20%20%20var%20formation%20%3D%20preset.colors%20%3F%20stageMotion%28preset%2Ctime%2Fpreset.wave%2Cindex%2Couter%2Cside%2Cflow%20%7C%7C%20organicFlow%28state%2Ctime%29%29%20%3A</Command>
    <Command>%20%20%20%20%20%20%20%20resonanceFormation%28kind%2C%20time%20%2F%20preset.wave%2C%20index%2C%20pan%2C%20tilt%29%3B</Command>
    <Command>%20%20%20%20if%20%28formation%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20pan%20%3D%20formation%5B0%5D%3B</Command>
@@ -25050,12 +25050,13 @@
    <Command></Command>
    <Command>%2F%2F%20Geometria%20da%20cor%20na%20linha%20dos%20PARs.%20O%20painel%20responde%20do%20plano%20posterior.</Command>
    <Command>%2F%2F%20Fases%20cont%C3%ADnuas%20em%20ciclos%2C%20sem%20sorteio%20nem%20mudan%C3%A7a%20de%20posi%C3%A7%C3%A3o%20dos%20feixes.</Command>
-   <Command>function%20stagePhase%28state%2C%20x%2C%20cycle%2C%20drift%29%20%7B</Command>
+   <Command>function%20stagePhase%28state%2C%20x%2C%20cycle%2C%20drift%2C%20flow%29%20%7B</Command>
    <Command>%20%20%20%20var%20radius%20%3D%20Math.abs%282%2Ax-1%29%3B</Command>
    <Command>%20%20%20%20if%20%28state%3E%3D10%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Preserva%20o%20contorno%20do%20motivo%20tamb%C3%A9m%20nas%20oito%20paletas%20alternativas.</Command>
    <Command>%20%20%20%20%20%20%20%20var%20lane%20%3D%20Math.round%2815%2Ax%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20motif%20%3D%20resonanceStates%5Bstate%5D.light%28cycle%2Cx%2Clane%2Cradius%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28flow%29%20motif%5B1%5D%3DorganicColor%28resonanceStates%5Bstate%5D.light%2Cflow%2Cx%2Clane%2Cradius%2Cmotif%5B1%5D%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20return%20.32%2Acycle%20%2B%20.51%2Amotif%5B1%5D%20%2B%20.22%2Amotif%5B0%5D%20%2B%20.7%2Ax%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20switch%20%28state%29%20%7B</Command>
@@ -25108,17 +25109,18 @@
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20layers%20%3D%20resonanceLayers%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20cycle%20%3D%20time%20%2F%20preset.period%3B</Command>
+   <Command>%20%20%20%20var%20flow%20%3D%20preset.colors%20%3F%20organicFlow%28state%2Ctime%29%20%3A%20null%3B</Command>
    <Command>%20%20%20%20var%20drift%20%3D%20resonanceBreath%28time%20%2F%20137%29%3B</Command>
    <Command>%20%20%20%20var%20amount%20%3D%20tap%20%3F%20resonanceSmooth%28tap.blend%29%20%3A%200%3B</Command>
    <Command>%20%20%20%20var%20musical%20%3D%20amount%20%3F%20tap.beat%20%2F%20tapPhrases%5Bstate%5D.beats%20%2B%20tapPhrases%5Bstate%5D.offset%20%3A%200%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%20rows.length%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20rows%5Bi%5D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28i%20%3E%3D%2024%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceRenderMove%28row%2C%20state%2C%20waveTime%2C%20i%20-%2024%2C%20position%2C%20moveTime%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceRenderMove%28row%2C%20state%2C%20waveTime%2C%20i%20-%2024%2C%20position%2C%20moveTime%2C%20flow%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20continue%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28preset.colors%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20scoreLight%28row%2Cstate%2Ci%2Ccycle%2Cmusical%2Camount%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20scoreLight%28row%2Cstate%2Ci%2Ccycle%2Cmusical%2Camount%2Cflow%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20continue%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Ordem%20l%C3%B3gica%20dos%20aparelhos%3B%20a%20dispers%C3%A3o%20espacial%20depende%20da%20ordem%20f%C3%ADsica.</Command>
@@ -25257,7 +25259,76 @@
    <Command>%20%20%20%20%5B.86%2C.73%2C10%5D%2C%20%5B.82%2C.68%2C9%5D%2C%20%5B.82%2C.68%2C10%5D%2C%20%5B.70%2C.28%2C7%5D%2C%20%5B.88%2C.88%2C11%5D</Command>
    <Command>%5D%3B</Command>
    <Command>var%20expression%20%3D%201%2C%20stageExpression%20%3D%201%2C%20motionExpression%20%3D%201%3B</Command>
-   <Command>function%20scoreLight%28row%2Cstate%2Cindex%2Ccycle%2Cmusical%2Camount%29%20%7B</Command>
+   <Command>%2F%2F%20Velocidade%20relativa%2C%20mistura%20da%20cor%2C%20percurso%20dos%20pares%20e%20recuo%20dos%20pain%C3%A9is.</Command>
+   <Command>%2F%2F%20Segundos%20musicais%20em%20Normal.%20Um%20conjunto%20de%20curvas%20por%20quadro%2C%20sem%20timers.</Command>
+   <Command>var%20organicProfiles%20%3D%20%5B</Command>
+   <Command>%20%20%20%20%5B1.15%2C.64%2C.70%2C.46%5D%2C%20%2F%2F%20Rupture</Command>
+   <Command>%20%20%20%20%5B1.32%2C.58%2C.62%2C.26%5D%2C%20%2F%2F%20Ignition</Command>
+   <Command>%20%20%20%20%5B1.05%2C.57%2C.65%2C.44%5D%2C%20%2F%2F%20Echo</Command>
+   <Command>%20%20%20%20%5B1%2C.76%2C.58%2C.32%5D%2C%20%20%20%20%2F%2F%20Kaleido</Command>
+   <Command>%20%20%20%20%5B.88%2C.54%2C.74%2C.34%5D%2C%20%20%2F%2F%20Pendulum</Command>
+   <Command>%20%20%20%20%5B.75%2C.65%2C.78%2C.50%5D%2C%20%20%2F%2F%20Gravity</Command>
+   <Command>%20%20%20%20%5B.97%2C.56%2C.54%2C.47%5D%2C%20%20%2F%2F%20Rain</Command>
+   <Command>%20%20%20%20%5B.58%2C.61%2C.60%2C.31%5D%2C%20%20%2F%2F%20Horizon</Command>
+   <Command>%20%20%20%20%5B.68%2C.52%2C.48%2C.36%5D%2C%20%20%2F%2F%20Ember</Command>
+   <Command>%20%20%20%20%5B.46%2C.38%2C.46%2C.22%5D%20%20%20%2F%2F%20Sanctum</Command>
+   <Command>%5D%3B</Command>
+   <Command>function%20organicFlow%28state%2Ctime%29%20%7B</Command>
+   <Command>%20%20%20%20var%20profile%3DorganicProfiles%5Bstate-10%5D%2C%20t%3Dtime%2FresonanceTempo%2Aprofile%5B0%5D%3B</Command>
+   <Command>%20%20%20%20var%20strength%3DstageExpression%2AresonanceSmooth%28t%2F4%29%3B</Command>
+   <Command>%20%20%20%20return%20%7Bt%3At%2C%20hue%3Astrength%2Aprofile%5B1%5D%2C%20motion%3Astrength%2Aprofile%5B2%5D%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20panel%3Astrength%2Aprofile%5B3%5D%2C%20sweep%3AresonanceBreath%28t%2F7%29%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20reach%3AresonanceBreath%28t%2F13%29%2C%20pair%3AresonanceBreath%28t%2F19%29%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20space%3AresonanceBreath%28t%2F23%29%2C%20turn%3AresonanceBreath%28t%2F37%29%7D%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>%2F%2F%20Campo%20cont%C3%ADnuo%20de%20distribui%C3%A7%C3%A3o%20da%20cor.%20S%C3%B3%20mistura%20tons%20da%20receita%20vigente.</Command>
+   <Command>%2F%2F%20O%20motivo%20r%C3%A1pido%20continua%20vindo%20da%20frase%2C%20inclusive%20quando%20sincronizado.</Command>
+   <Command>function%20organicColor%28kind%2Cf%2Cx%2Ci%2Cr%2Chue%29%20%7B</Command>
+   <Command>%20%20%20%20var%20axis%3Dx%2B%281-2%2Ax%29%2Af.turn%3B</Command>
+   <Command>%20%20%20%20var%20radial%3Dr%2B%281-2%2Ar%29%2Af.pair%3B</Command>
+   <Command>%20%20%20%20var%20front%3Daxis%2B%28radial-axis%29%2Af.space%3B</Command>
+   <Command>%20%20%20%20var%20band%2C%20target%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%3D%3D%3Drupture%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20band%3Dradial-f.sweep%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3DMath.exp%28-%286%2B32%2Af.reach%29%2Aband%2Aband%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dignition%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Frentes%20opostas%2C%20com%20a%20segunda%20onda%20crescendo%20entre%20as%20primeiras.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20flame%3DresonanceBreath%28f.t%2F4-front%2A%281%2Bf.reach%29%2B.24%2Af.sweep%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3Dflame%2B%281-flame%29%2Af.pair%2AresonanceBreath%28f.t%2F3%2Bfront%2A2%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Decho%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20delay%3Daxis%2A%28.35%2B.6%2Af.reach%29%2C%20q%3Df.t%2F6-delay%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3D.57%2AresonanceBreath%28q%29%2B.43%2AresonanceBreath%28q%2A2-.35-f.space%2A.3%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dkaleido%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Interpolar%20os%20desenhos%20de%202%2C%204%20e%208%20setores%20evita%20trocar%20%C3%ADndices%20em%20degrau.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20facet%3Dr%2B.12%2A%282%2Ax-1%29%2Af.turn%2C%20rotation%3Df.t%2F9%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20wide%3DresonanceBreath%28rotation%2Bfacet%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20mid%3DresonanceBreath%28rotation%2B2%2Afacet%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20fine%3DresonanceBreath%28rotation%2B4%2Afacet%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3Dwide%2B%28mid-wide%29%2Af.reach%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%2B%3D%28fine-target%29%2Af.pair%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dpendulum%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20band%3D2%2Ax-1-Math.sin%28f.t%2A2%2AMath.PI%2F7%29%2A%28.35%2B.65%2Af.reach%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3DMath.exp%28-5%2Aband%2Aband%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dgravity%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20band%3Dx-.5-.32%2A%282%2Af.turn-1%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3DMath.exp%28-%286%2B42%2Af.reach%29%2Aband%2Aband%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Drain%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20A%20fase%20por%20aparelho%20%C3%A9%20determin%C3%ADstica%20e%20n%C3%A3o%20depende%20da%20taxa%20de%20quadros.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20drop%3DresonanceBreath%28i%2A.618%2Bf.t%2F5%2Baxis%2A.8%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3DMath.pow%28drop%2C2%2B6%2Af.space%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dhorizon%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3DresonanceSmooth%28.5%2B%28x-.15-.70%2Af.turn%29%2A%281.6%2B4%2Af.reach%29%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dember%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20warmth%3DresonanceBreath%28f.t%2F8-x%2A2%2B.15%2AresonanceBreath%28i%2A.37%2Bf.t%2F5%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3Dwarmth%2Awarmth%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20target%3D.32%2B.36%2AresonanceBreath%28f.t%2F24%2Br%2A.34%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20return%20hue%2Bf.hue%2A%28target-hue%29%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
+   <Command>function%20scoreLight%28row%2Cstate%2Cindex%2Ccycle%2Cmusical%2Camount%2Cflow%29%20%7B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20resonanceStates%5Bstate%5D%2C%20energy%20%3D%20stageContrast%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20var%20balance%20%3D%20stageBalance%5Bstate-10%5D%3B</Command>
    <Command>%20%20%20%20var%20panel%20%3D%20index%3E%3D20%2C%20par%20%3D%20index%3C16%3B</Command>
@@ -25282,8 +25353,15 @@
    <Command>%20%20%20%20var%20separation%20%3D%201%20%2B%20%28.50%2B.16%2Aspread%29%2Aenergy%3B</Command>
    <Command>%20%20%20%20if%20%28preset.light%20%3D%3D%3D%20kaleido%29%20separation%20%3D%20par%20%3F%201.2%20%3A%202.8%3B</Command>
    <Command>%20%20%20%20hue%20%3D%20resonanceSmooth%28.5%2B%28hue-.5%29%2Aseparation%29%3B</Command>
+   <Command>%20%20%20%20flow%3Dflow%20%7C%7C%20organicFlow%28state%2Ccycle%2Apreset.period%29%3B</Command>
+   <Command>%20%20%20%20hue%3DorganicColor%28preset.light%2Cflow%2Cx%2Ci%2Cradius%2Chue%29%3B</Command>
    <Command>%20%20%20%20hue%20%3D%20.5%20%2B%20%28hue-.5%29%2AstageExpression%3B</Command>
-   <Command>%20%20%20%20if%20%28panel%20%26%26%20preset.light%3D%3D%3Decho%29%20level%20%2A%3D%20.78%2B.22%2Ahue%3B</Command>
+   <Command>%20%20%20%20if%20%28panel%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28preset.light%3D%3D%3Decho%29%20level%20%2A%3D%20.78%2B.22%2Ahue%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20density%3D1-flow.panel%2A%281-flow.space%29%2A%28.3%2B.7%2A%28lane%3D%3D%3D0%20%7C%7C%20lane%3D%3D%3D3%20%3F%20flow.pair%20%3A%201-flow.pair%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20level%2A%3Ddensity%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20white%2A%3Ddensity%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20if%20%28%21par%20%26%26%20%21panel%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20cold%20%3D%20preset.light%3D%3D%3Dember%20%3F%2010%2B14%2Ahue%20%3A%20preset.light%3D%3D%3Dignition%20%3F%2025%2B24%2Ahue%20%3A%20preset.light%3D%3D%3Drain%20%3F%20125%2B33%2Ahue%20%3A%2058%2B77%2A%281-hue%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20cold%20%3D%20Math.round%28cold%29%3B</Command>
@@ -25355,7 +25433,7 @@
    <Command>%20%20%20%20case%20%27split%27%3A%20return%20%5BMath.sin%28a%2Bi%2A1.86%29%2CMath.cos%28a%2Bi%2A1.86%29%5D%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
-   <Command>function%20stageMotion%28preset%2Cz%2Ci%2Couter%2Cside%29%20%7B</Command>
+   <Command>function%20stageMotion%28preset%2Cz%2Ci%2Couter%2Cside%2Cflow%29%20%7B</Command>
    <Command>%20%20%20%20var%20base%20%3D%20scoreMotion%28preset.light%2Cz%2Ci%2Couter%2Cside%29%3B</Command>
    <Command>%20%20%20%20var%20shape%20%3D%20stageFigure%28preset.figure%2Cz%2Ci%2Couter%2Cside%29%3B</Command>
    <Command>%20%20%20%20%2F%2F%20Varia%C3%A7%C3%B5es%20dentro%20da%20mem%C3%B3ria%20individual%2C%20sem%20ampliar%20os%20limites%20de%20curso.</Command>
@@ -25367,7 +25445,40 @@
    <Command>%20%20%20%20if%20%28kind%3D%3D%3Dember%29%20%7B%20base%5B0%5D%2A%3D.65%3B%20base%5B1%5D%2A%3D.65%3B%20%7D</Command>
    <Command>%20%20%20%20if%20%28kind%3D%3D%3Dhorizon%20%26%26%20outer%29%20t%20%3D%20.62%2B.2%2AresonanceBreath%28z%2F3%29%3B</Command>
    <Command>%20%20%20%20if%20%28kind%3D%3D%3Dsanctum%20%26%26%20%21outer%29%20base%5B0%5D%20%3D%20side%2A.55%2AMath.sin%282%2AMath.PI%2Az%29%3B</Command>
-   <Command>%20%20%20%20return%20%5Bbase%5B0%5D%2Bt%2A%28shape%5B0%5D-base%5B0%5D%29%2Cbase%5B1%5D%2Bt%2A%28shape%5B1%5D-base%5B1%5D%29%5D%3B</Command>
+   <Command>%20%20%20%20var%20pan%3Dbase%5B0%5D%2Bt%2A%28shape%5B0%5D-base%5B0%5D%29%2C%20tilt%3Dbase%5B1%5D%2Bt%2A%28shape%5B1%5D-base%5B1%5D%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21flow%20%7C%7C%20%21flow.motion%29%20return%20%5Bpan%2Ctilt%5D%3B</Command>
+   <Command>%20%20%20%20var%20pair%3Douter%20%3F%201%20%3A%20-1%2C%20reach%3Douter%20%3F%20flow.reach%20%3A%201-flow.reach%3B</Command>
+   <Command>%20%20%20%20var%20phase%3D2%2AMath.PI%2A%28z%2Bpair%2A.22%2Aflow.pair%29%3B</Command>
+   <Command>%20%20%20%20var%20u%3DMath.sin%28phase%29%2C%20v%3DMath.cos%28phase%29%2C%20strength%3Dflow.motion%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%3D%3D%3Drupture%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20u%3Dside%2A%282%2Aflow.sweep-1%29%2A%28.28%2B.72%2Areach%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20v%2A%3Dreach%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dignition%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20u%3Dside%2AMath.sin%28phase%2Bpair%2AMath.PI%2Aflow.turn%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20v%2A%3D.55%2B.45%2Areach%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Decho%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20phase-%3Di%2A%28.3%2Bflow.turn%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20u%3DMath.sin%28phase%29%3B%20v%3DMath.cos%28phase%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dkaleido%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20u%2A%3Dside%2Apair%3B%20v%2A%3Dpair%2A%282%2Aflow.space-1%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dpendulum%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20u%2A%3D.36%2B.64%2Areach%3B%20v%3D.6%2A%28u%2Au-.5%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dgravity%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20u%3D.32%2A%282%2Aflow.turn-1%29%2Bside%2A.68%2A%281-2%2Aflow.reach%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20v%3D-.64%2Aflow.sweep%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Drain%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20u%2A%3D.38%3B%20v%3DMath.cos%28phase%2Bi%2A%28.55%2Bflow.turn%29%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dhorizon%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20u%3Dside%2A%28.22%2B.78%2Aflow.turn%29%2A%28.65%2B.35%2Areach%29%3B%20v%2A%3D.18%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dember%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20u%2A%3D.34%2Areach%3B%20v%2A%3D.28%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Pausa%20suave%20dos%20feixes%20no%20Teto.%20Sem%20excurs%C3%A3o%20de%20Tilt.</Command>
+   <Command>%20%20%20%20%20%20%20%20u%3Dside%2A%28outer%20%3F%20.76%20%3A%20.34%29%2Aflow.sweep%3B%20v%3D0%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20rest%3DresonanceSmooth%28%28flow.turn-.72%29%2F.20%29%2AstageExpression%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20pan%2A%3D1-rest%3B%20u%2A%3D1-rest%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20return%20%5Bpan%2B%28u-pan%29%2Astrength%2Ctilt%2B%28v-tilt%29%2Astrength%5D%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>%2F%2F%20Par%C3%A2metros%20iniciais%20de%20ensaio%2C%20n%C3%A3o%20medi%C3%A7%C3%B5es%20fotom%C3%A9tricas.</Command>
@@ -25792,7 +25903,7 @@
    <Command>%20%20%20%20default%3A%20return%20field%2A.51%20%2B%20radius%2A.43%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
-   <Command>function%20paletteTone%28p%2C%20index%2C%20row%2C%20time%2C%20state%29%20%7B</Command>
+   <Command>function%20paletteTone%28p%2C%20index%2C%20row%2C%20time%2C%20state%2C%20flow%29%20%7B</Command>
    <Command>%20%20%20%20var%20panel%20%3D%20index%20%3E%3D%2020%3B</Command>
    <Command>%20%20%20%20var%20recipe%20%3D%20panel%20%3F%20p.painel%20%3A%20p.par%3B</Command>
    <Command>%20%20%20%20var%20profile%20%3D%20paletteAccents%5Bstate%5D%20%7C%7C%20paletteAccents%5B0%5D%3B</Command>
@@ -25801,7 +25912,7 @@
    <Command>%20%20%20%20var%20x%20%3D%20panel%20%3F%20%28index-20%29%2F3%20%3A%20index%2F15%3B</Command>
    <Command>%20%20%20%20time%20%3D%20time%20%7C%7C%200%3B</Command>
    <Command>%20%20%20%20var%20cycle%20%3D%20time%2FresonanceStates%5Bstate%5D.period%3B</Command>
-   <Command>%20%20%20%20var%20field%20%3D%20stagePhase%28state%2Cx%2Ccycle%2CresonanceBreath%28time%2F137%29%29%3B</Command>
+   <Command>%20%20%20%20var%20field%20%3D%20stagePhase%28state%2Cx%2Ccycle%2CresonanceBreath%28time%2F137%29%2Cflow%29%3B</Command>
    <Command>%20%20%20%20var%20energy%20%3D%20stageContrast%5Bstate%5D%3B</Command>
    <Command>%20%20%20%20field%20%3D%20paletteField%28p.id%2C%20x%2C%20cycle%2C%20field%29%3B</Command>
    <Command>%20%20%20%20%2F%2F%20Defasagem%20entre%20planos%20e%20faixas%20de%20cor%20plena%2C%20sem%20diluir%20todos%20os%20tons.</Command>
@@ -25851,6 +25962,7 @@
    <Command>%7D</Command>
    <Command>function%20paletteApply%28clock%2C%20frame%2C%20now%2C%20time%2C%20state%29%20%7B</Command>
    <Command>%20%20%20%20var%20p%20%3D%20resonancePalettes%5Bclock.id-1%5D%3B</Command>
+   <Command>%20%20%20%20var%20flow%20%3D%20p%20%26%26%20state%3E%3D10%20%3F%20organicFlow%28state%2Ctime%29%20%3A%20null%3B</Command>
    <Command>%20%20%20%20var%20t%20%3D%20clock.from%20%3F%20lightColor%28%28now-clock.start%29%2FengineTiming.paletteMs%29%20%3A%201%3B</Command>
    <Command>%20%20%20%20if%20%28t%20%3D%3D%3D%201%29%20clock.from%20%3D%20null%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%3D0%3B%20i%3Cframe.length%3B%20i%2B%2B%29%20%7B</Command>
@@ -25865,11 +25977,11 @@
    <Command>%20%20%20%20%20%20%20%20if%20%28p%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28i%20%3E%3D%2016%20%26%26%20i%20%3C%2020%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20cold%20%3D%20resonanceMix%28p.cobFrio%5B0%5D%2Cp.cobFrio%5B1%5D%2Crow%5B3%5D%2F200%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20front%20%3D%20resonanceBreath%28stagePhase%28state%2C%28i-16%29%2F3%2Ctime%2FresonanceStates%5Bstate%5D.period%2CresonanceBreath%28time%2F137%29%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20var%20front%20%3D%20resonanceBreath%28stagePhase%28state%2C%28i-16%29%2F3%2Ctime%2FresonanceStates%5Bstate%5D.period%2CresonanceBreath%28time%2F137%29%2Cflow%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20cold%20%3D%20resonanceMix%28cold%2Cp.cobFrio%5B3%5D%2CresonanceSmooth%28%28row%5B0%5D-95%29%2F95%29%2Afront%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20cold%20%3D%20resonanceMix%28cold%2Cp.cobFrio%5B2%5D%2C%281-front%29%2A.44%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C1%2C%5B200-cold%2C200-cold%2Ccold%2Ccold%5D%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20resonanceOptics%28row%2C1%2CpaletteTone%28p%2Ci%2Crow%2Ctime%2Cstate%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%7D%20else%20resonanceOptics%28row%2C1%2CpaletteTone%28p%2Ci%2Crow%2Ctime%2Cstate%2Cflow%29%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Misture%20antes%20da%20troca%20de%20paleta%2C%20mantendo%20RGBW%20v%C3%A1lido%20nos%20pain%C3%A9is.</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28p%20%26%26%20state%3E%3D10%20%26%26%20stageExpression%3C1%29%20%7B</Command>
