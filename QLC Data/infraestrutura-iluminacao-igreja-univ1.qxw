@@ -20838,22 +20838,32 @@
    <Command>%20for%28var%20id%3D378%3Bid%3C%3D388%3Bid%2B%2B%29if%28Engine.isFunctionRunning%28id%29%29Engine.stopFunction%28id%29%3B</Command>
    <Command>%20mode%3D-1%3B</Command>
    <Command>%7D</Command>
-   <Command>function%20readFocus%28scene%29%7B</Command>
+   <Command>function%20readFocus%28scene%29%20%7B</Command>
    <Command>%20var%20base%3Dscene%3D%3D%3D10%3F212%3Ascene%3C8%3F47%2Bscene%2A8%3A146%2B%28scene-8%29%2A8%3B</Command>
    <Command>%20var%20levels%3D%5B%5D%3B</Command>
    <Command>%20for%28var%20i%3D0%3Bi%3C8%3Bi%2B%2B%29levels.push%28Math.max%280%2CMath.min%28100%2CEngine.getChannelValue%282%2Cbase%2Bi%29%29%29%29%3B</Command>
    <Command>%20return%20levels%3B</Command>
    <Command>%7D</Command>
-   <Command>function%20selectPosition%28scene%2CfromRandom%29%20%7B</Command>
-   <Command>%20%2F%2F%20O%20Loopback%20pode%20estar%20zerado%20no%20meio%20da%20mistura%20HTP.%20Confirme%20o%20conjunto%20inteiro%2C%20inclusive%20zeros%20reais.</Command>
-   <Command>%20var%20levels%3DreadFocus%28scene%29%3B</Command>
-   <Command>%20for%28var%20sample%3D0%3Bsample%3C4%3Bsample%2B%2B%29%7B</Command>
-   <Command>%20%20if%28%21Engine.waitTime%2840%29%29return%3B</Command>
+   <Command>function%20confirmedFocus%28scene%29%20%7B</Command>
+   <Command>%20%2F%2F%20Nas%20oito%20primeiras%20mem%C3%B3rias%20o%20QLC%2B%20zera%20os%20canais%20HTP%20antes%20da%20mistura.</Command>
+   <Command>%20%2F%2F%20Dois%20quadros%20incompletos%20podem%20ser%20id%C3%AAnticos.%20Confirme%20o%20conjunto%2C%20sem</Command>
+   <Command>%20%2F%2F%20misturar%20amostras%20e%20sem%20substituir%20um%20zero%20real%20pelo%20%C3%BAltimo%20valor%20do%20eixo.</Command>
+   <Command>%20var%20request%3DEngine.getFunctionAttribute%281100%2C6%29%3B</Command>
+   <Command>%20var%20levels%3DreadFocus%28scene%29%2Cmatches%3D1%3B</Command>
+   <Command>%20for%28var%20sample%3D0%3Bsample%3C5%3Bsample%2B%2B%29%7B</Command>
+   <Command>%20%20if%28%21Engine.waitTime%2840%29%7C%7CEngine.getFunctionAttribute%281100%2C6%29%21%3D%3Drequest%29return%20null%3B</Command>
    <Command>%20%20var%20next%3DreadFocus%28scene%29%3B</Command>
-   <Command>%20%20if%28JSON.stringify%28levels%29%3D%3D%3DJSON.stringify%28next%29%29break%3B</Command>
+   <Command>%20%20matches%3Dlevels.join%28%29%3D%3D%3Dnext.join%28%29%3Fmatches%2B1%3A1%3B</Command>
    <Command>%20%20levels%3Dnext%3B</Command>
+   <Command>%20%20if%28matches%3C2%29continue%3B</Command>
+   <Command>%20%20if%28scene%3E%3D8%7C%7Clevels.indexOf%280%29%3D%3D%3D-1%29return%20levels%3B</Command>
+   <Command>%20%20if%28matches%3E%3D3%26%26levels.join%28%29%3D%3D%3DreadFocus%28scene%29.join%28%29%29return%20levels%3B</Command>
    <Command>%20%7D</Command>
-   <Command>%20if%28sample%3D%3D%3D4%29return%3B</Command>
+   <Command>%20return%20null%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20selectPosition%28scene%2CfromRandom%29%20%7B</Command>
+   <Command>%20var%20levels%3DconfirmedFocus%28scene%29%3B</Command>
+   <Command>%20if%28%21levels%29return%3B</Command>
    <Command>%20if%28%21fromRandom%29randomCancel%28%29%3B</Command>
    <Command>%20positionRelease%28%29%3B</Command>
    <Command>%20var%20targets%3D%5B%5D%3B</Command>
@@ -20934,14 +20944,47 @@
    <Command>%20positionRequest%3Drequest%3B</Command>
    <Command>%20if%28request%21%3D%3D0%29positionDispatch%28request%2564%29%3B</Command>
    <Command>%7D</Command>
-   <Command>function%20watchPendingPosition%28%29%20%7B</Command>
-   <Command>%20if%28%28%21positionFade%26%26%21randomMotion%26%26%21choreography%29%7C%7C%21pendingPadSync%29return%3B</Command>
-   <Command>%20var%20inputs%3DinputPositions%28%29%3B</Command>
-   <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29%7B</Command>
-   <Command>%20%20var%20changed%3DJSON.stringify%28inputs%5Bm%5D%29%21%3D%3DJSON.stringify%28previous%5Bm%5D%29%2Cecho%3Dtrue%3B</Command>
-   <Command>%20%20for%28var%20axis%3D0%3Baxis%3C2%3Baxis%2B%2B%29%7Bvar%20c%3Daxis%2A2%3Bif%28Math.abs%28inputs%5Bm%5D%5Bc%5D%2A256%2Binputs%5Bm%5D%5Bc%2B1%5D-padTargets%5Bm%5D%5Bc%5D%2A256-padTargets%5Bm%5D%5Bc%2B1%5D%29%3E257%29echo%3Dfalse%3B%7D</Command>
-   <Command>%20%20if%28changed%26%26%21echo%29%7B%7BEngine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3Broute%28m%2Cinputs%5Bm%5D%29%3B%7Dprevious%3Dinputs%3Breturn%3B%7D</Command>
+   <Command>%2F%2F%20O%20QLC%2B%20pode%20devolver%20o%20pulso%20do%20Loopback%20ao%20reconstruir%20uma%20p%C3%A1gina%20nativa.</Command>
+   <Command>%2F%2F%20S%C3%B3%20os%20quatro%20bytes%20enviados%20ao%20pad%20%28ou%20o%20pr%C3%B3prio%20pulso%29%20constituem%20um%20eco.</Command>
+   <Command>var%20padSent%3Dnull%2CpriorPadSent%3Dnull%2CpadRetryAt%3D0%3B</Command>
+   <Command>function%20padPulse%28value%29%20%7B%20return%20value%3D%3D%3D255%3F254%3Avalue%2B1%3B%20%7D</Command>
+   <Command>function%20matchesPad%28input%2Ctarget%29%20%7B</Command>
+   <Command>%20for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29if%28input%5Bc%5D%21%3D%3Dtarget%5Bc%5D%26%26input%5Bc%5D%21%3D%3DpadPulse%28target%5Bc%5D%29%29return%20false%3B</Command>
+   <Command>%20return%20true%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20sendPads%28pulse%29%20%7B</Command>
+   <Command>%20for%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29%7B</Command>
+   <Command>%20%20var%20value%3DpadSent%5Bm%5D%5Bc%5D%3B</Command>
+   <Command>%20%20Engine.setFixture%2838%2Cm%2A4%2Bc%2Cpulse%3FpadPulse%28value%29%3Avalue%29%3B</Command>
    <Command>%20%7D</Command>
+   <Command>%7D</Command>
+   <Command>function%20readPositionPads%28%29%20%7B</Command>
+   <Command>%20var%20first%3DinputPositions%28%29%2Cnow%3DDate.now%28%29%2Csync%3Dfalse%3B</Command>
+   <Command>%20%2F%2F%20Uma%20p%C3%A1gina%20oculta%20pode%20n%C3%A3o%20confirmar%20a%20posi%C3%A7%C3%A3o.%20Reutilize%20os%2040%20ms%20da</Command>
+   <Command>%20%2F%2F%20leitura%20manual%20e%20n%C3%A3o%20repita%20o%20destino%20anterior%20durante%20um%20deslocamento.</Command>
+   <Command>%20if%28pendingPadSync%26%26%21positionFade%26%26%21choreography%26%26first.join%28%29%21%3D%3DpadTargets.join%28%29%29%7B</Command>
+   <Command>%20%20var%20changed%3D%21padSent%7C%7CpadSent.join%28%29%21%3D%3DpadTargets.join%28%29%3B</Command>
+   <Command>%20%20if%28%28changed%7C%7Cnow%3E%3DpadRetryAt%29%26%26first.join%28%29%3D%3D%3Dprevious.join%28%29%29%7B</Command>
+   <Command>%20%20%20if%28changed%29%7BpriorPadSent%3DpadSent%3BpadSent%3DpadTargets.map%28function%28p%29%7Breturn%20p.slice%28%29%3B%7D%29%3B%7D</Command>
+   <Command>%20%20%20padRetryAt%3Dnow%2B400%3B</Command>
+   <Command>%20%20%20sendPads%28true%29%3Bsync%3Dtrue%3B</Command>
+   <Command>%20%20%7D</Command>
+   <Command>%20%7D</Command>
+   <Command>%20if%28%21Engine.waitTime%2840%29%29return%20false%3B</Command>
+   <Command>%20if%28sync%29sendPads%28false%29%3B</Command>
+   <Command>%20var%20current%3DinputPositions%28%29%3B</Command>
+   <Command>%20for%28var%20i%3D0%3Bi%3C4%3Bi%2B%2B%29%7B</Command>
+   <Command>%20%20var%20value%3Dcurrent%5Bi%5D.join%28%29%3B</Command>
+   <Command>%20%20if%28value%3D%3D%3Dprevious%5Bi%5D.join%28%29%7C%7Cvalue%21%3D%3Dfirst%5Bi%5D.join%28%29%29continue%3B</Command>
+   <Command>%20%20var%20echo%3Dvalue%3D%3D%3DpadTargets%5Bi%5D.join%28%29%7C%7C</Command>
+   <Command>%20%20%20%28padSent%26%26now%3CpadRetryAt%2B200%26%26%28matchesPad%28current%5Bi%5D%2CpadSent%5Bi%5D%29%7C%7C</Command>
+   <Command>%20%20%20%20%20%28priorPadSent%26%26matchesPad%28current%5Bi%5D%2CpriorPadSent%5Bi%5D%29%29%29%29%3B</Command>
+   <Command>%20%20if%28%21echo%29%7BEngine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3Broute%28i%2C%20current%5Bi%5D%29%3B%7D</Command>
+   <Command>%20%20previous%5Bi%5D%3Dcurrent%5Bi%5D%3B</Command>
+   <Command>%20%7D</Command>
+   <Command>%20if%28pendingPadSync%26%26current.join%28%29%3D%3D%3DpadTargets.join%28%29%29pendingPadSync%3Dfalse%3B</Command>
+   <Command>%20if%28positionFade%7C%7Cchoreography%29movementTick%28%29%3B</Command>
+   <Command>%20return%20true%3B</Command>
    <Command>%7D</Command>
    <Command>var%20operationLevels%3D%5B%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%2C%5B0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%2C0%5D%5D%3B</Command>
    <Command>var%20operationLastBytes%3D%5B%5D%3B</Command>
@@ -21025,11 +21068,7 @@
    <Command>for%20%28var%20i%20%3D%200%3B%20i%20%3C%205%3B%20i%2B%2B%29%20%7B%20var%20v%20%3D%20Engine.getChannelValue%282%2C%2016%2Bi%29%3B%20if%20%28v%20%3D%3D%3D%20255%20%26%26%20centers%5Bi%5D%20%21%3D%3D%20255%29%20%7B%20cancelPosition%28%29%3Bif%20%28%21center%28i%29%29%20return%3B%20var%20p%20%3D%20inputPositions%28%29%3B%20if%20%28i%20%3D%3D%3D%204%29%20%7B%20for%20%28var%20j%20%3D%200%3B%20j%20%3C%204%3B%20j%2B%2B%29%20route%28j%2CinitialInput%29%3B%20%7D%20else%20route%28i%2CinitialInput%29%3B%20previous%20%3D%20inputPositions%28%29%3B%20%7D%20centers%5Bi%5D%20%3D%20v%3B%20%7D</Command>
    <Command>for%20%28var%20scene%20%3D%200%3B%20scene%20%3C%2010%3B%20scene%2B%2B%29%20%7B%20var%20trigger%20%3D%20Engine.getChannelValue%282%2Cscene%3C8%3F21%2Bscene%3A162%2Bscene-8%29%3B%20if%20%28trigger%20%3D%3D%3D%20255%20%26%26%20sceneTriggers%5Bscene%5D%20%21%3D%3D%20255%29%20%7B%20selectPosition%28scene%29%3B%20%7D%20sceneTriggers%5Bscene%5D%20%3D%20trigger%3B%20%7D</Command>
    <Command/>
-   <Command>watchPendingPosition%28%29%3B</Command>
-   <Command>if%28pendingPadSync%26%26JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D</Command>
-   <Command>if%28pendingPadSync%29%7Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%3D%3D%3D255%3F254%3ApadTargets%5Bm%5D%5Bc%5D%2B1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29for%28var%20c%3D0%3Bc%3C4%3Bc%2B%2B%29Engine.setFixture%2838%2Cm%2A4%2Bc%2CpadTargets%5Bm%5D%5Bc%5D%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bif%28JSON.stringify%28inputPositions%28%29%29%3D%3D%3DJSON.stringify%28padTargets%29%29%7Bprevious%3DinputPositions%28%29%3BpendingPadSync%3Dfalse%3B%7D%7D</Command>
-   <Command>var%20first%20%3D%20inputPositions%28%29%3B%20if%20%28%21Engine.waitTime%2840%29%29%20return%3B%20var%20current%20%3D%20inputPositions%28%29%3Bif%28positionFade%7C%7Cchoreography%29movementTick%28%29%3B</Command>
-   <Command>if%20%28%21pendingPadSync%20%26%26%20JSON.stringify%28first%29%20%3D%3D%3D%20JSON.stringify%28current%29%29%20%7B%20for%20%28var%20i%20%3D%200%3B%20i%20%3C%204%3B%20i%2B%2B%29%20if%20%28JSON.stringify%28current%5Bi%5D%29%20%21%3D%3D%20JSON.stringify%28previous%5Bi%5D%29%29%20%7BEngine.setFunctionAttribute%28982%2C3%2CEngine.getFunctionAttribute%28982%2C3%29%3D%3D%3D0%3F16%3A0%29%3Broute%28i%2C%20current%5Bi%5D%29%3B%7D%20previous%20%3D%20current%3B%20%7D</Command>
+   <Command>if%28%21readPositionPads%28%29%29return%3B</Command>
    <Command>if%28pendingPowerSync%29%7B</Command>
    <Command>%20var%20matched%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29if%28moveDimmerValue%28m%29%21%3D%3DpowerTarget%29matched%3Dfalse%3B</Command>
    <Command>%20if%28%21matched%29%7BEngine.setFixture%2838%2C46%2CpowerTarget%3D%3D%3D255%3F254%3A1%29%3Bif%28%21Engine.waitTime%2840%29%29return%3BEngine.setFixture%2838%2C46%2CpowerTarget%29%3Bif%28%21Engine.waitTime%2880%29%29return%3Bmatched%3Dtrue%3Bfor%28var%20m%3D0%3Bm%3C4%3Bm%2B%2B%29if%28moveDimmerValue%28m%29%21%3D%3DpowerTarget%29matched%3Dfalse%3B%7D</Command>

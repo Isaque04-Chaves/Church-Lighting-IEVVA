@@ -22,6 +22,10 @@ O nome desta pasta é histórico. A operação usa o roteador dos quatro BEAMs. 
 
 Cada foco, o controle manual, o Aleatório e as quatro coreografias publicam o último pedido no atributo 6 do EFX interno 1100. Os valores 10–20 selecionam as onze memórias. O bit 64 permite repetir o mesmo pedido. O roteador só inicia o deslocamento depois da leitura estável dos oito percentuais. O apagamento cancela pedidos pendentes. As cenas publicam o foco junto com o brilho, sem uma segunda chamada atrasada.
 
+Os canais 48–111 de U3 contêm as primeiras oito memórias e passam pela mistura HTP. O QLC+ pode ler zeros temporários antes de completar um quadro. O roteador compara o conjunto de oito eixos em instantes diferentes e exige uma confirmação adicional quando há zeros nesses canais. Não substitui o Tilt 0% de Teto por um valor anterior. Um novo comando durante a leitura cancela o destino antigo.
+
+A entrada do pad em U4 precisa ficar estável por 40 ms. A sincronização usa essa mesma janela para enviar o pulso e o destino por U3. Enquanto a página está oculta, um pedido sem confirmação é repetido no máximo a cada 400 ms e fica suspenso durante o deslocamento. O retorno recente do destino anterior não assume o controle. Um movimento manual diferente continua cancelando a automação.
+
 Os botões usam três atributos do EFX 992, sem aparelhos vinculados. O atributo 2 pede acender ou apagar (20/21), o 5 pede óptica ou estrobo (1–13) e o 6 pede roda de cor (30–37). O bit 64 alterna a cada toque para permitir repetir o preset. O roteador registra esses três valores antes da espera inicial. As cenas de Culto pedem brilho e Uniforme de forma independente.
 
 Quando o roteador está parado, o comando que solicita a partida reserva o atributo de brilho com um código de 1 a 8 (Culto) ou 11 e 12 (Acender e Apagar). Esses valores não acendem a luz. Depois da espera de 600 ms, o emissor só publica o brilho se o roteador estiver ativo e a reserva ainda for sua. Um segundo toque substitui a reserva. Em operação normal não há essa espera.

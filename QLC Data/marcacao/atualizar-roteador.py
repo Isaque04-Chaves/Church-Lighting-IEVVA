@@ -47,9 +47,10 @@ scene_end=code.index('pendingPadSync=true; } sceneTriggers[scene]',scene_start)+
 change(code[scene_start:scene_end],'selectPosition(scene);')
 change('Engine.setFixture(fixtures[j],5,dimmer);','operationWrite(fixtures[j],5,dimmer);')
 change('if (level !== shutterInputs[j]) Engine.setFixture(fixtures[j],6,level);','if (level !== shutterInputs[j]) operationWrite(fixtures[j],6,level);')
-change('if(pendingPadSync&&JSON.stringify(inputPositions())', 'watchPendingPosition();\nif(pendingPadSync&&JSON.stringify(inputPositions())')
-# Aproveita a segunda metade do intervalo de leitura dos pads sem criar outro timer.
-change('var current = inputPositions();','var current = inputPositions();if(positionFade||choreography)movementTick();')
+# A leitura manual e o retorno dos pads usam uma única amostra estável por MOVE.
+pads_start=code.index('if(pendingPadSync&&JSON.stringify(inputPositions())')
+pads_end=code.index('previous = current; }', pads_start)+len('previous = current; }')
+change(code[pads_start:pads_end],'if(!readPositionPads())return;')
 change('var readoutAddresses = [200,220,240,260];','positionTick();positionFeedback();\nvar readoutAddresses = [200,220,240,260];')
 change('Engine.setFixture(fixtures[m],opticPhysicalChannels[optical],level)',
        'operationWrite(fixtures[m],opticPhysicalChannels[optical],level)')

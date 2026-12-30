@@ -120,4 +120,57 @@ for (let i=0;i<4;i++){
  assert.deepEqual(coords(),last);assert.equal(run('choreography'),null);
 }
 checks.push('Quatro trajetórias, memórias de partida, limites, troca rápida e parada sem retorno');
+// O QLC+ lê preGM enquanto o Universo 3 ainda está misturando os canais HTP.
+// Simule dois quadros iguais com ausência parcial ou total da memória Ministro.
+const engine = context.Engine;
+const originalRead = engine.getChannelValue, originalWait = engine.waitTime;
+for (const missing of [[47], [48, 50, 52], [47,48,49,50,51,52,53,54]]) {
+ let sample = 0;
+ engine.waitTime = () => { sample++; return true; };
+ engine.getChannelValue = (u,c) => u===2 && missing.includes(c) && sample<2 ? 0 : originalRead(u,c);
+ run('selectPosition(0)');
+ assert(run('positionFade'), 'O foco deve se recuperar sem outro toque');
+ now+=700; run('movementTick()');
+ assert.deepEqual(coords(),endpoint[0],'Zero transitório mandou um MOVE ao extremo');
+}
+engine.waitTime = originalWait;
+engine.getChannelValue = originalRead;
+run('selectPosition(6)');
+now+=700; run('movementTick()');
+assert.deepEqual(coords(),endpoint[6]);
+for (const p of coords()) assert.equal(p[2]*256+p[3],4352,'O zero real de Tilt foi descartado');
+engine.waitTime = () => { attributes.set(key(1100,6), 13); return true; };
+attributes.set(key(1100,6),10);
+run('positionTick()');
+assert.equal(run('positionFade'),null,'O pedido antigo começou durante a troca');
+engine.waitTime = originalWait;
+run('positionTick()');
+now+=700;run('movementTick()');
+assert.deepEqual(coords(),endpoint[3]);
+checks.push('Ministro resiste a dois zeros HTP, Teto conserva Tilt zero e o novo foco cancela a leitura anterior');
+// A página dos pads está oculta. O retorno pode chegar só na troca de página.
+const feedPad = (pad, bytes) => bytes.forEach((v,i)=>channels.set(key(3,pad*4+i),v));
+const padWrites = () => writes.filter(([f,c])=>f===38&&c<16).length;
+run('previous=inputPositions();pendingPadSync=true');
+const beforeSync = padWrites();
+run('readPositionPads()');
+assert.equal(padWrites()-beforeSync,32);
+const pulse = run('padSent[0].map(padPulse)');
+for(let i=0;i<4;i++){ now+=80;run('readPositionPads()'); }
+assert.equal(padWrites()-beforeSync,32,'O roteador reenviou o mesmo destino a cada volta');
+run('selectPosition(0)');
+feedPad(0,pulse);
+now+=80;run('readPositionPads()');
+assert.equal(run('positionMode'),1,'O pulso de Púlpito cancelou Ministro');
+now+=700;run('movementTick();readPositionPads()');
+assert.deepEqual(coords(),endpoint[0]);
+feedPad(0,run('priorPadSent[0]'));
+now+=80;run('readPositionPads()');
+assert.deepEqual(coords(),endpoint[0],'Retorno atrasado alterou os eixos');
+feedPad(0,[63,192,191,64]);
+now+=80;run('readPositionPads()');
+assert.equal(run('positionMode'),0,'Um toque manual deve assumir o controle com retorno pendente');
+assert.deepEqual(coords()[0],[190,0,99,128]);
+assert.deepEqual(coords().slice(1),endpoint[0].slice(1));
+checks.push('O retorno atrasado não cancela o foco e uma intervenção manual assume apenas o pad tocado');
 const report={success:true,physicalOutput:false,kind:'simulation',checks};const out=process.argv[2];if(out)fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));

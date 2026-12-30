@@ -121,7 +121,9 @@ def audit(schema=None, package=None):
                 require(int(fx) in fixtures and int(channel) < int(text(fixtures[int(fx)], 'Channels')), 'Canal de script fora do modo')
     subprocess.run(['node', '-e', 'const s=JSON.parse(require("fs").readFileSync(0,"utf8"));for(const [id,code] of Object.entries(s)){try{new Function("Engine",code)}catch(e){throw Error(id+": "+e.message)}}'], input=json.dumps(scripts), text=True, check=True)
     require(int(engine.get('Autostart')) in functions, 'Autostart inexistente')
-    require(scripts[643].count(SIGNAL.strip()) == 3 and
+    require(scripts[643].count(SIGNAL.strip()) == 2 and
+            SIGNAL.strip()+'route(i, current[i]);' in scripts[643] and
+            SIGNAL.strip()+' operationWrite(fixtures[j],5,dimmer);' in scripts[643] and
             all(scripts[id].startswith(SIGNAL) for id in EXTENSION['emissores']),
             'Sinal manual ausente no roteador ou em um botão')
     scripts[643] = original_router(scripts[643])
@@ -291,7 +293,11 @@ def audit(schema=None, package=None):
                 f'Botão de foco {900+i} fora da seção esperada')
         require(button.find('q:Function', ns).get('ID') == str(position_buttons[i]), 'Botão de foco incorreto')
         require(position_request(10+i) in scripts[position_buttons[i]], 'Pedido de foco incorreto')
-    require('(scene===10?212:scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis' in scripts[643], 'Roteador não lê posições individuais')
+    require(all(step in scripts[643] for step in (
+        'var base=scene===10?212:scene<8?47+scene*8:146+(scene-8)*8;',
+        'for(var i=0;i<8;i++)levels.push(Math.max(0,Math.min(100,Engine.getChannelValue(2,base+i))))',
+        'var levels=confirmedFocus(scene);', 'var percent=levels[move*2+axis];',
+    )), 'Roteador não confirma os oito eixos da memória individual')
     require(by_id[720].find('q:Multipage',ns).get('PagesNum')=='11', 'Editor deve ter onze posições')
     for i in range(8):
         level=by_id[880+i].find('q:Level',ns);ch=level.find('q:Channel',ns)

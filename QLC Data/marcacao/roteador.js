@@ -128,18 +128,43 @@ function positionRelease() {
  for(var id=378;id<=388;id++)if(Engine.isFunctionRunning(id))Engine.stopFunction(id);
  mode=-1;
 }
+function readFocus(scene) {
+ var base=scene===10?212:scene<8?47+scene*8:146+(scene-8)*8;
+ var levels=[];
+ for(var i=0;i<8;i++)levels.push(Math.max(0,Math.min(100,Engine.getChannelValue(2,base+i))));
+ return levels;
+}
+function confirmedFocus(scene) {
+ // Nas oito primeiras memórias o QLC+ zera os canais HTP antes da mistura.
+ // Dois quadros incompletos podem ser idênticos. Confirme o conjunto, sem
+ // misturar amostras e sem substituir um zero real pelo último valor do eixo.
+ var request=Engine.getFunctionAttribute(1100,6);
+ var levels=readFocus(scene),matches=1;
+ for(var sample=0;sample<5;sample++){
+  if(!Engine.waitTime(40)||Engine.getFunctionAttribute(1100,6)!==request)return null;
+  var next=readFocus(scene);
+  matches=levels.join()===next.join()?matches+1:1;
+  levels=next;
+  if(matches<2)continue;
+  if(scene>=8||levels.indexOf(0)===-1)return levels;
+  if(matches>=3&&levels.join()===readFocus(scene).join())return levels;
+ }
+ return null;
+}
 function selectPosition(scene,fromRandom) {
+ var levels=confirmedFocus(scene);
+ if(!levels)return;
  if(!fromRandom)randomCancel();
  positionRelease();
  var targets=[];
  for(var move=0;move<4;move++)for(var axis=0;axis<2;axis++){
-  var percent=Math.max(0,Math.min(100,Engine.getChannelValue(2,(scene===10?212:scene<8?47+scene*8:146+(scene-8)*8)+move*2+axis)));
+  var percent=levels[move*2+axis];
   var value=axis===0?scenePan(scene,move,percent):sceneTilt(scene,move,percent);
   targets.push(Math.floor(value/256));targets.push(value%256);
  }
  positionFade={from:requests.map(function(p){return p.slice();}),targets:[],started:Date.now(),duration:fromRandom?438:700};
  for(var move=0;move<4;move++)positionFade.targets.push(positionValues(targets.slice(move*4,move*4+4)));
- positionMode=scene===10?12:scene+1;previous=inputPositions();
+ positionMode=scene===10?12:scene+1; // Preserve a última leitura estável dos pads até a próxima confirmação.
 }
 function randomCancel() {
  randomMotion=null;
@@ -209,14 +234,47 @@ function positionTick() {
  positionRequest=request;
  if(request!==0)positionDispatch(request%64);
 }
-function watchPendingPosition() {
- if((!positionFade&&!randomMotion&&!choreography)||!pendingPadSync)return;
- var inputs=inputPositions();
- for(var m=0;m<4;m++){
-  var changed=JSON.stringify(inputs[m])!==JSON.stringify(previous[m]),echo=true;
-  for(var axis=0;axis<2;axis++){var c=axis*2;if(Math.abs(inputs[m][c]*256+inputs[m][c+1]-padTargets[m][c]*256-padTargets[m][c+1])>257)echo=false;}
-  if(changed&&!echo){route(m,inputs[m]);previous=inputs;return;}
+// O QLC+ pode devolver o pulso do Loopback ao reconstruir uma página nativa.
+// Só os quatro bytes enviados ao pad (ou o próprio pulso) constituem um eco.
+var padSent=null,priorPadSent=null,padRetryAt=0;
+function padPulse(value) { return value===255?254:value+1; }
+function matchesPad(input,target) {
+ for(var c=0;c<4;c++)if(input[c]!==target[c]&&input[c]!==padPulse(target[c]))return false;
+ return true;
+}
+function sendPads(pulse) {
+ for(var m=0;m<4;m++)for(var c=0;c<4;c++){
+  var value=padSent[m][c];
+  Engine.setFixture(38,m*4+c,pulse?padPulse(value):value);
  }
+}
+function readPositionPads() {
+ var first=inputPositions(),now=Date.now(),sync=false;
+ // Uma página oculta pode não confirmar a posição. Reutilize os 40 ms da
+ // leitura manual e não repita o destino anterior durante um deslocamento.
+ if(pendingPadSync&&!positionFade&&!choreography&&first.join()!==padTargets.join()){
+  var changed=!padSent||padSent.join()!==padTargets.join();
+  if((changed||now>=padRetryAt)&&first.join()===previous.join()){
+   if(changed){priorPadSent=padSent;padSent=padTargets.map(function(p){return p.slice();});}
+   padRetryAt=now+400;
+   sendPads(true);sync=true;
+  }
+ }
+ if(!Engine.waitTime(40))return false;
+ if(sync)sendPads(false);
+ var current=inputPositions();
+ for(var i=0;i<4;i++){
+  var value=current[i].join();
+  if(value===previous[i].join()||value!==first[i].join())continue;
+  var echo=value===padTargets[i].join()||
+   (padSent&&now<padRetryAt+200&&(matchesPad(current[i],padSent[i])||
+     (priorPadSent&&matchesPad(current[i],priorPadSent[i]))));
+  if(!echo)route(i, current[i]);
+  previous[i]=current[i];
+ }
+ if(pendingPadSync&&current.join()===padTargets.join())pendingPadSync=false;
+ if(positionFade||choreography)movementTick();
+ return true;
 }
 var operationLevels=[[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0]];
 var operationLastBytes=[];
