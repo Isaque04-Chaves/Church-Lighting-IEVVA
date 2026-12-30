@@ -18,7 +18,7 @@ from lxml import etree as E
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
-from marcacao.pedidos import position_request
+from marcacao.pedidos import position_request, recover_router
 from ressonancia.integracao import EXTENSION, MIRROR, SIGNAL, original_emitter, original_router, motor_source
 
 PROJECT = BASE / 'infraestrutura-iluminacao-igreja-univ1.qxw'
@@ -276,6 +276,8 @@ def audit(schema=None, package=None):
     require('Engine.getFunctionAttribute(1100,6)' in scripts[643] and
             not any('Engine.setFixture(41,8,' in code or 'Engine.setFixture(41,9,' in code
                     for code in scripts.values()), 'Barramento antigo de posição ainda ativo')
+    for function in (*range(192,200),216,217):
+        require('\n'.join(recover_router(function)) in scripts[function], f'Espera de partida desprotegida em {function}')
     position_buttons = [855,856,857,858,859,860,861,862,874,875,891]
     requests = {192:0, 193:10, 194:13, 195:17, 196:13, 197:17, 199:0, 217:0, 389:3, 890:4,
                 **{1040+i:30+i for i in range(4)}}

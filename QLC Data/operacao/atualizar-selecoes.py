@@ -5,7 +5,7 @@ from urllib.parse import quote,unquote
 import json,sys
 B=Path(__file__).resolve().parents[1];p=B/'infraestrutura-iluminacao-igreja-univ1.qxw';t=E.parse(str(p));n={'q':t.getroot().nsmap[None]};manifest=B/'calibracao/extensao-selecoes.json'
 sys.path.insert(0,str(B))
-from marcacao.pedidos import position_request
+from marcacao.pedidos import position_request, recover_router
 from ressonancia.integracao import linked_emitter, original_emitter
 resonance=t.find('.//q:Engine/q:Function[@ID="960"]',n) is not None
 old=json.loads(manifest.read_text())if manifest.exists()else{'edits':[]}
@@ -56,14 +56,15 @@ for fn,updates in settings['updates'].items():
   # Pedidos independentes, sem competição entre os faders LTP de scripts.
   power = 21 if move_power[cue] == 217 else 20
   commands = [marker,
-              'if (!Engine.isFunctionRunning(643)) { Engine.startFunction(643); if (!Engine.waitTime(600)) return; }',
+              *recover_router(cue),
               *signals,
+              'if(moveReady){',
               f'Engine.setFunctionAttribute(992,2,{power}+(Engine.getFunctionAttribute(992,2)<64?64:0));',
               'Engine.setFunctionAttribute(992,5,5+(Engine.getFunctionAttribute(992,5)<64?64:0));']
   # O foco faz parte do mesmo toque. Não crie uma segunda função atrasada.
   if cue in focus or power == 21:
    commands.append(position_request(focus.get(cue, 0)))
-  commands.append('if (!Engine.waitTime(40)) return;')
+  commands.extend(['}', 'if (!Engine.waitTime(40)) return;'])
   body = body.replace(marker, '\n'.join(commands), 1)
  after='\n'.join(lines)+'\n'+body;write(f,linked_emitter(after,int(fn)) if resonance else after);edits.append({'id':int(fn),'before':before,'after':after})
 p.write_bytes(E.tostring(t,encoding='UTF-8',xml_declaration=True));manifest.write_text(json.dumps({'description':'Feedback de seleção e acionamento do brilho dos MOVEs pelas cenas de CULTO','edits':edits},ensure_ascii=False,indent=2)+'\n')

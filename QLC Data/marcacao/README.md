@@ -24,6 +24,8 @@ Cada foco, o controle manual, o Aleatório e as quatro coreografias publicam o �
 
 Os botões usam três atributos do EFX 992, sem aparelhos vinculados. O atributo 2 pede acender ou apagar (20/21), o 5 pede óptica ou estrobo (1–13) e o 6 pede roda de cor (30–37). O bit 64 alterna a cada toque para permitir repetir o preset. O roteador registra esses três valores antes da espera inicial. As cenas de Culto pedem brilho e Uniforme de forma independente.
 
+Quando o roteador está parado, o comando que solicita a partida reserva o atributo de brilho com um código de 1 a 8 (Culto) ou 11 e 12 (Acender e Apagar). Esses valores não acendem a luz. Depois da espera de 600 ms, o emissor só publica o brilho se o roteador estiver ativo e a reserva ainda for sua. Um segundo toque substitui a reserva. Em operação normal não há essa espera.
+
 Os índices 144/145 do banco 38 permanecem reservados. Não os use para novos pedidos. Na troca para Recepção, o monitor do QLC+ 5.3.1 mostrou um par antigo reaparecendo e acionando novamente a função 884. Para repetir o ensaio em cópia interna, use [validar-recepcao.cjs](../verificacao/validar-recepcao.cjs).
 
 O valor isolado de uma barra avançada não descreve necessariamente o último preset aplicado. [Valores dos efeitos](../wiki/combinacoes-moves.md).
