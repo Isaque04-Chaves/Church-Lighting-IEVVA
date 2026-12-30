@@ -13,7 +13,9 @@ a = p.parse_args()
 r = E.parse(str(a.workspace))
 n = {'q': r.getroot().nsmap[None]}
 links = r.xpath('//q:InputOutputMap//*[@Plugin]', namespaces=n)
-assert links and all(x.get('Plugin') == 'Loopback' for x in links)
+if (sorted(E.QName(x).localname for x in links) != ['Input','Output'] or
+        any(x.get('Plugin')!='Loopback' or x.get('Line')!='0' or x.getparent().get('ID')!='2' for x in links)):
+    p.error('Exige uma cópia com apenas Loopback interno de U3.')
 report = {'success': False, 'physicalOutput': False, 'checks': []}
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
@@ -129,6 +131,41 @@ with sync_playwright() as pw:
         assert project()['selectedPage'] == 2
         assert not errors, errors
         report['checks'].append('Reload inicia em CULTO sem mudar a mesa; sem erros JavaScript')
+        # Mudanças vindas de outro aparelho devem atualizar até a aba oculta,
+        # sem converter o feedback num segundo comando.
+        def settings(level, style):
+            for client in pages:
+                client.wait_for_function("""([level,style])=>
+                  document.querySelector('.live-expression input').value===String(level) &&
+                  document.querySelector('.live-expression output').textContent===level+'%' &&
+                  document.querySelector('.live-tools select').value===style
+                """, arg=[level,style],timeout=3500)
+        def sent(client):
+            return [msg for msg in frames[client] if msg.startswith('QLC+API|setFunctionStatus|')]
+
+        frames[0].clear(); frames[1].clear()
+        watch.locator('.page-tab').nth(2).click()
+        watch.locator('.live-expression input').press('Home')
+        watch.locator('.live-tools select').select_option('Suspensa')
+        settings(0,'Suspensa')
+        assert not sent(1) and sent(0)==['QLC+API|setFunctionStatus|1101|1','QLC+API|setFunctionStatus|1129|1']
+        other = pages[1]
+        other.locator('.page-tab').nth(2).click()
+        other.evaluate('state.socket.close()')
+        other.wait_for_function('vcRoot.inert')
+        ready(other)
+        assert other.locator('.live-expression output').text_content()=='0%*'
+        assert other.locator('.live-tools option:checked').text_content()=='Suspensa*'
+        assert not sent(1)
+        # Selecionar a mesma indicação de referência também deve ser possível.
+        other.locator('.live-tools select').select_option('Suspensa')
+        other.locator('.live-expression input').press('End')
+        settings(100,'Suspensa')
+        other.locator('.live-tools select').select_option('Suave')
+        settings(100,'Suave')
+        assert len(sent(0))==2 and sent(1)==[f'QLC+API|setFunctionStatus|{fn}|1' for fn in [1129,1121,1126]]
+        assert not errors,errors
+        report['checks'].append('Expressão e Transição compartilhadas sem eco e referências sinalizadas após reconectar')
         report['success'] = True
     except Exception as e:
         report['error'] = str(e)

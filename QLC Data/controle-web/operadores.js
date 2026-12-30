@@ -57,6 +57,7 @@ handleSocketMessage = function (event) {
   if (data.startsWith('VC_PAGE|') || palco.receive(data)) return;
   const [source, command, raw] = data.split('|', 3);
   if (command === 'SLIDER') resonanceMessage(Number(source), raw);
+  if (source==='FUNCTION' && raw==='Running') observePerformance(Number(command));
   if (operatorStatusMessage(source, command, raw)) return;
   return nativeHandleSocketMessage(event);
 };
@@ -661,6 +662,7 @@ renderPages = function (vcData) {
   closePicker();
   faderTouches.clear();
   moveEditors.length = 0;
+  for (const setting of performanceSettings) setting.render=null;
   feedbackDirty = true;
   vcData = compactConsole(vcData);
   const localPage = Number.isInteger(state.selectedPage) && state.selectedPage >= 0 && state.selectedPage < (vcData.pages || []).length ? state.selectedPage : 0;
@@ -784,6 +786,7 @@ function operatorRenderFeedback(){
 }
 setInterval(() => {
   checkOperatorLink();
+  for (const setting of performanceSettings) if (setting.dirty) syncPerformance(setting);
   operatorRenderFeedback();
   refreshMoveEditors();
   palco.refresh();
@@ -1043,6 +1046,36 @@ function worshipShortcuts(page) {
   }
 }
 
+// Os atributos do EFX 1100 não vêm em /vc.json. A mesa anuncia os
+// comandos como FUNCTION em todos os clientes, inclusive em outras abas.
+const expressionSetting={base:1101, index:20};
+const transitionSetting={base:1126, index:0};
+const performanceSettings=[expressionSetting,transitionSetting];
+const referenceTip='* Referência local. Aguardando um comando desta conexão.';
+function observePerformance(fn) {
+  const setting=fn>=1101 && fn<=1121 ? expressionSetting :
+    fn>=1126 && fn<=1130 ? transitionSetting : null;
+  if (!setting) return;
+  setting.index=fn-setting.base;
+  setting.known=true;
+  if (setting.index===setting.pending) setting.pending=null;
+  setting.dirty=true;
+  syncPerformance(setting);
+}
+function syncPerformance(setting) {
+  // Um eco antigo não pode puxar o cursor de volta no meio do arraste.
+  if (!setting.render || (setting.pending!=null && performance.now()<setting.until)) return;
+  if (!setting.render(setting.index,setting.known)) return;
+  setting.pending=null;
+  setting.dirty=false;
+}
+function setPerformance(setting,index) {
+  if (!liveCommand(setting.base+index)) return;
+  setting.pending=index;
+  setting.until=performance.now()+1200;
+  setting.dirty=true;
+}
+
 function performancePanel(page, sliders, intensity) {
   worshipShortcuts(page);
   const bar = operatorContainer(page,'live-tools','Intensidade, transição e acentos');
@@ -1052,14 +1085,47 @@ function performancePanel(page, sliders, intensity) {
   sliders.append(expression);
   bar.append(intensity);
   const slider = expression.querySelector('input');
+  const output = expression.querySelector('output');
+  expressionSetting.render = (index,known) => {
+    if (faderTouches.has(slider) || slider.matches(':active')) return false;
+    const value=String(index*5);
+    if (slider.value!==value) slider.value=value;
+    const text=value+'%'+(known?'':'*');
+    if (output.textContent!==text) output.textContent=text;
+    if (!known) expression.title=referenceTip;
+    else if (expression.title) expression.removeAttribute('title');
+    const description=known?text:value+'% de referência';
+    if (slider.getAttribute('aria-valuetext')!==description) slider.setAttribute('aria-valuetext',description);
+    return true;
+  };
   slider.oninput = () => {
-    expression.querySelector('output').textContent = slider.value+'%';
-    liveCommand(1101+Number(slider.value)/5);
+    output.textContent=slider.value+'%';
+    slider.setAttribute('aria-valuetext',output.textContent);
+    if (expression.title) expression.removeAttribute('title');
+    setPerformance(expressionSetting,Number(slider.value)/5);
   };
   const transition = document.createElement('select');
   transition.setAttribute('aria-label','Transição da próxima troca');
-  ['Suave','Direta','Imersiva','Suspensa','Expansiva'].forEach(name=>transition.add(new Option(name)));
-  transition.onchange = () => liveCommand(1126+transition.selectedIndex);
+  const styles=['Suave','Direta','Imersiva','Suspensa','Expansiva'];
+  styles.forEach(name=>transition.add(new Option(name)));
+  // Permite escolher a própria referência, inclusive Suave na abertura.
+  const reference=new Option('','');
+  reference.hidden=reference.disabled=true;
+  transition.add(reference);
+  transitionSetting.render = (index,known) => {
+    if (!known) reference.textContent=styles[index]+'*';
+    if (!known) transition.title=referenceTip;
+    else if (transition.title) transition.removeAttribute('title');
+    const selected=known?index:reference.index;
+    if (transition.selectedIndex!==selected) transition.selectedIndex=selected;
+    return true;
+  };
+  transition.onchange = () => {
+    if (transition.selectedIndex<0 || transition.selectedIndex>=styles.length) return;
+    if (transition.title) transition.removeAttribute('title');
+    setPerformance(transitionSetting,transition.selectedIndex);
+  };
+  for (const setting of performanceSettings) syncPerformance(setting);
   const styleLabel = document.createElement('label');
   styleLabel.append('Transição',transition);
   bar.append(styleLabel);
@@ -1129,6 +1195,11 @@ function requestResonance(fn,code) {
 
 function resonanceReset() {
   resetBeatGuide();
+  for (const setting of performanceSettings) {
+    setting.pending=null;
+    setting.known=setting.dirty=false;
+    setting.render=null;
+  }
   Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null});
 }
 function resonanceLoad(consoleData) {

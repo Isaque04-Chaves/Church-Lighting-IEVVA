@@ -30,6 +30,8 @@ Antes do primeiro ajuste, o pad lê os dois eixos publicados pelo QLC+ para pres
 
 Os indicadores internos de foco e seleção continuam recebendo o pulso da mesa. O painel conserva o valor bruto e a hora de recepção sem redesenhar os controles ocultos. Só recalcula os destaques quando o estado muda, uma indicação temporária termina ou a leitura perde ou recupera a validade. O PIN local evita acesso acidental. Use rede privada de operação.
 
+Em **Ressonância**, Expressão e Transição acompanham os comandos recebidos do QLC+ em todos os navegadores conectados, mesmo em outra aba. O asterisco marca uma referência local. Ao abrir o painel, os valores de referência são 100% e Suave. Ao reconectar, o navegador conserva o último comando observado. A API não fornece o histórico desses dois ajustes. O asterisco sai quando a mesa publica um novo comando. Nada é reaplicado automaticamente.
+
 Os faders de nível e efeito são horizontais. O pad dos MOVEs conserva Pan na horizontal e Tilt na vertical. Para ajustar um fader, toque e solte ou arraste na direção da faixa. Deslizar a página sobre um fader horizontal não deve alterar o nível. Com mouse, selecione o fader antes de usar a roda.
 
 Toda a moldura de TAP BPM recebe o toque, inclusive a leitura. Apenas o cartão ativo visível usa a animação local. A velocidade acompanha o andamento recebido. A opção de movimento reduzido do sistema mantém o desenho estático. As animações não enviam comandos.
