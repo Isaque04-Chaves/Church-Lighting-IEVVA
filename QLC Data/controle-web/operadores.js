@@ -133,6 +133,60 @@ function operatorConnected() {
   return state.socket?.readyState === WebSocket.OPEN;
 }
 
+// No celular, o range nativo pode disparar input antes que o navegador
+// reconheça uma rolagem. Reserve a primeira leitura até conhecer o gesto.
+const faderTouches = new Map();
+function cancelFaderTouches() {
+  faderTouches.clear();
+}
+vcRoot.addEventListener('pointerdown', event => {
+  const input=event.target;
+  if (event.pointerType!=='touch' || input.type!=='range' || event.button!==0) return;
+  const rect=input.getBoundingClientRect();
+  faderTouches.set(input, {id:event.pointerId, x:event.clientX, y:event.clientY,
+    vertical:rect.height>rect.width, original:input.value});
+}, true);
+vcRoot.addEventListener('pointermove', event => {
+  const gesture=faderTouches.get(event.target);
+  if (!gesture || gesture.id!==event.pointerId || gesture.cancelled || gesture.drag) return;
+  const dx=Math.abs(event.clientX-gesture.x), dy=Math.abs(event.clientY-gesture.y);
+  if (Math.max(dx,dy)<8) return;
+  gesture.drag=gesture.vertical ? dy>dx : dx>dy;
+  gesture.cancelled=!gesture.drag;
+}, true);
+vcRoot.addEventListener('input', event => {
+  const input=event.target, gesture=faderTouches.get(input);
+  if (!gesture) return;
+  if (gesture.drag && !gesture.cancelled) {
+    faderTouches.delete(input);
+    return; // O próprio range envia cada ajuste intencional.
+  }
+  event.stopImmediatePropagation();
+  gesture.proposed=input.value;
+  const slider=input.closest('.vc-slider');
+  input.value=state.widgets[slider?.dataset.id]?.data.value ?? gesture.original;
+}, true);
+function finishFaderTouch(event) {
+  const input=event.target, gesture=faderTouches.get(input);
+  if (!gesture || gesture.id!==event.pointerId) return;
+  faderTouches.delete(input);
+  if (event.type!=='pointerup' || gesture.cancelled || gesture.proposed===undefined ||
+      input.value===gesture.proposed || vcRoot.inert || !operatorConnected()) return;
+  input.value=gesture.proposed;
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+}
+for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+  vcRoot.addEventListener(type,finishFaderTouch,true);
+}
+window.addEventListener('blur',cancelFaderTouches);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelFaderTouches();});
+// O WebAccess altera o nível com a roda mesmo sem foco no fader.
+// Só repasse a roda para um controle que o operador selecionou.
+vcRoot.addEventListener('wheel',event=>{
+  if (!event.target.closest('.vc-slider')) return;
+  if (event.ctrlKey || !event.deltaY || document.activeElement!==event.target) event.stopPropagation();
+}, {capture:true,passive:true});
+
 // O palco já consulta a mesa a cada 1,5 s ou menos. Quatro períodos sem
 // nenhuma resposta indicam um socket travado, mesmo que ainda conste OPEN.
 function checkOperatorLink() {
@@ -190,7 +244,7 @@ fetchVC = async function () {
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
   lastResponseAt = performance.now();
-  if (!connected) { cancelConsoleRequest(); retryDelay = 1000; closePicker(); }
+  if (!connected) { cancelConsoleRequest(); retryDelay = 1000; closePicker(); cancelFaderTouches(); }
   if (!connected) { releaseAccent(); resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
   if (!connected) { feedbackDirty = true; palco.disconnect(); }
   nativeSetStatus(connected);
@@ -222,7 +276,7 @@ function refreshMoveEditors() {
 
 setSelectedPage = function (index) {
   const previousPage = state.selectedPage;
-  if (previousPage!==index) { releaseAccent(); closePicker(); }
+  if (previousPage!==index) { releaseAccent(); closePicker(); cancelFaderTouches(); }
   nativeSelectPage(index);
   placeSmoke(index);
   operatorUpdateSafety();
@@ -600,6 +654,7 @@ function operatorReflow(vcData) {
 
 renderPages = function (vcData) {
   closePicker();
+  faderTouches.clear();
   moveEditors.length = 0;
   feedbackDirty = true;
   vcData = compactConsole(vcData);

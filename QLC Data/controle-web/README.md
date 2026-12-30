@@ -30,6 +30,8 @@ Os campos de posição e as memórias dos MOVEs são atualizados no mesmo ciclo 
 
 Os indicadores internos de foco e seleção continuam recebendo o pulso da mesa. O painel conserva o valor bruto e a hora de recepção sem redesenhar os controles ocultos. Só recalcula os destaques quando o estado muda, uma indicação temporária termina ou a leitura perde ou recupera a validade. O PIN local evita acesso acidental. Use rede privada de operação.
 
+Para ajustar um fader pelo toque, toque e solte ou arraste na direção da faixa. Deslizar a página sobre um fader horizontal não deve alterar o nível. Com mouse, selecione o fader antes de usar a roda.
+
 Toda a moldura de TAP BPM recebe o toque, inclusive a leitura. Apenas o cartão ativo visível usa a animação local. A velocidade acompanha o andamento recebido. A opção de movimento reduzido do sistema mantém o desenho estático. As animações não enviam comandos.
 
 ## Arquivos instalados

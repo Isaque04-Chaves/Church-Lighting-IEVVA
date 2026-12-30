@@ -168,6 +168,55 @@ def multitouch():
     print('PASS: Blackout de outro aparelho interrompe o acento sem retomá-lo ao soltar')
 
 
+def faders():
+    phone = observer
+    phone.set_viewport_size(dict(width=390, height=680))
+    phone.locator('.page-tab').nth(2).tap()
+    cdp = phone.context.new_cdp_session(phone)
+    def touch(kind, *points):
+        cdp.send('Input.dispatchTouchEvent', dict(type='touch'+kind, touchPoints=list(points)))
+
+    for selector in ('.live-expression input','[data-id="2609"] input'):
+        control = phone.locator(selector)
+        def point(dx=0, dy=0):
+            return dict(x=x+dx, y=y+dy, id=1)
+
+        for action in ('scroll','cancel','tap','drag'):
+            control.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+            phone.wait_for_timeout(180)
+            r = control.bounding_box()
+            x, y = r['x']+r['width']*.36, r['y']+r['height']*.5
+            before = control.input_value()
+            frames.clear()
+            touch('Start', point())
+            if action=='scroll':
+                for i in range(1,9):
+                    touch('Move',point(2,-10*i))
+            elif action=='drag':
+                for i in range(1,7):
+                    touch('Move',point(10*i,1))
+            touch('Cancel' if action=='cancel' else 'End')
+            phone.wait_for_timeout(285)
+            if action in ('scroll','cancel'):
+                assert before == control.input_value() and not commands(), (selector, action, commands())
+            elif action=='tap':
+                assert before != control.input_value() and len(commands()) == 1, (selector, commands())
+            else:
+                assert int(control.input_value()) > int(before) and len(commands()) >= 2, commands()
+    cdp.detach()
+    print('PASS: rolar e cancelar não alteram Expressão nem Intensidade, toque e arraste ajustam')
+    level = int(control.input_value())
+    for focus in (False, True):
+        control.hover()
+        control.focus() if focus else control.blur()
+        frames.clear()
+        phone.mouse.wheel(0, 125)
+        phone.wait_for_timeout(250)
+        assert int(control.input_value()) == level-int(focus)
+        assert commands() == ([f'2609|{level-1}'] if focus else []), commands()
+    print('PASS: roda do mouse só ajusta o fader com foco explícito')
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     pages = [browser.new_page(viewport=dict(width=w, height=h), has_touch=True, is_mobile=True)
@@ -232,6 +281,7 @@ with sync_playwright() as pw:
         assert commands() == [blackout+'0']
         print('PASS: Retomar em Culto após fechar o perfil Técnico')
         multitouch()
+        faders()
         assert not errors, errors
     finally:
         browser.close()
