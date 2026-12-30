@@ -23,23 +23,47 @@ with sync_playwright() as pw:
     page.wait_for_function('operatorConnected() && operatorCompatible && !vcRoot.inert')
     # Interrompe a entrega do próximo /vc.json, sem bloquear o WebSocket novo.
     page.evaluate("""() => {
-      window.pendingVC = []; const original = window.fetch.bind(window);
-      window.fetch = (...args) => String(args[0]).startsWith('/vc.json?')
-        ? new Promise(resolve => pendingVC.push(() => resolve(original(...args))))
-        : original(...args);
+      window.pendingVC = []; window.realFetch = window.fetch.bind(window);
+      window.fetch = async (...args) => {
+        const response = await realFetch(...args);
+        if (!String(args[0]).startsWith('/vc.json?')) return response;
+        const data = await response.text();
+        return new Promise(resolve => pendingVC.push(() => resolve(new Response(data))));
+      };
     }""")
     page.evaluate('state.socket.close()')
     page.wait_for_function('!operatorConnected() && vcRoot.inert')
     page.wait_for_function('operatorConnected() && vcRoot.inert && !operatorCompatible')
-    page.wait_for_timeout(300)
+    page.wait_for_function('pendingVC.length > 0')
     assert page.locator('.operator-safety-host').evaluate('(el) => el.inert')
     assert not page.locator('#connectionNotice').is_hidden()
     report['checks'].append('Reconexão mantém controles e BLACKOUT bloqueados até conferir /vc.json')
-    assert page.evaluate('pendingVC.length > 0')
+    page.evaluate('state.socket.close()')
+    page.wait_for_function('!operatorConnected()')
+    page.wait_for_function('operatorConnected() && pendingVC.length >= 2')
+    page.evaluate('pendingVC.shift()()')
+    page.wait_for_timeout(150)
+    assert page.evaluate('!operatorCompatible && vcRoot.inert && document.querySelector(".operator-safety-host").inert')
+    report['checks'].append('Uma resposta de conexão encerrada não libera o painel da sessão seguinte')
     page.evaluate('pendingVC.splice(0).forEach(release => release())')
     page.wait_for_function('operatorCompatible && !vcRoot.inert')
     assert page.locator('#connectionNotice').is_hidden()
     report['checks'].append('Projeto compatível recarregado libera controles e remove aviso')
+    page.evaluate("""() => {
+      window.failOnce = true;
+      window.fetch = (...args) => {
+        if (failOnce && String(args[0]).startsWith('/vc.json?')) {
+          failOnce = false;
+          return Promise.resolve(new Response('', {status:503}));
+        }
+        return realFetch(...args);
+      };
+      state.socket.close();
+    }""")
+    page.wait_for_function("!failOnce && vcRoot.inert && document.querySelector('#connectionNotice').textContent.includes('Tentando')")
+    page.wait_for_function('operatorCompatible && !vcRoot.inert', timeout=5000)
+    page.evaluate('window.fetch=realFetch')
+    report['checks'].append('HTTP 503 deixa o painel bloqueado até a recuperação automática')
     # A estrutura das páginas pode ser válida em uma versão não homologada.
     page.evaluate("""async () => {
         const data = await (await fetch('/vc.json')).json();

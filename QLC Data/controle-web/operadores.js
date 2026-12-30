@@ -43,7 +43,8 @@ const nativeHandleSocketMessage = handleSocketMessage;
 // VC_PAGE altera a página nativa e reconstrói seus itens QML. Cada navegador
 // navega localmente; valores/comandos dos equipamentos continuam compartilhados.
 sendMessage = function (message) {
-  if (String(message).split('|', 1)[0] === 'VC_PAGE') return;
+  if (message.startsWith('VC_PAGE|')) return;
+  if ((!operatorCompatible || vcRoot.inert) && message !== 'QLC+API|isProjectLoaded') return;
   return nativeSendMessage(message);
 };
 handleSocketMessage = function (event) {
@@ -128,8 +129,45 @@ function operatorConnected() {
   return state.socket?.readyState === WebSocket.OPEN;
 }
 
+// O JSON pode chegar depois de uma queda, quando outro socket já está aberto.
+// Somente a leitura mais recente da conexão atual pode liberar os comandos.
+let consoleRequest, consoleRetry, retryDelay = 1000;
+function cancelConsoleRequest() {
+  clearTimeout(consoleRetry);
+  consoleRequest?.abort();
+  consoleRequest = null;
+}
+fetchVC = async function () {
+  cancelConsoleRequest();
+  if (!operatorConnected()) return;
+  const socket = state.socket;
+  const request = consoleRequest = new AbortController();
+  const current = () => consoleRequest === request && socket === state.socket && operatorConnected();
+  const timeout = setTimeout(() => request.abort(), 8000);
+  try {
+    const response = await fetch('/vc.json?ts=' + Date.now(), {signal: request.signal});
+    if (!response.ok) throw Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (!current()) return;
+    if (!Array.isArray(data?.pages)) throw Error('Console incompleta');
+    renderVC(data);
+    retryDelay = 1000;
+  } catch (error) {
+    if (!current()) return;
+    operatorCompatible = false;
+    setStatus(true);
+    document.getElementById('connectionNotice').textContent = 'Falha ao carregar o painel. Tentando novamente…';
+    consoleRetry = setTimeout(fetchVC, retryDelay);
+    retryDelay = Math.min(10000, retryDelay * 2);
+  } finally {
+    clearTimeout(timeout);
+    if (consoleRequest === request) consoleRequest = null;
+  }
+};
+
 setStatus = function (connected) {
   // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
+  if (!connected) { cancelConsoleRequest(); retryDelay = 1000; }
   if (!connected) { releaseAccent(); resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
   if (!connected) { feedbackDirty = true; palco.disconnect(); }
   nativeSetStatus(connected);

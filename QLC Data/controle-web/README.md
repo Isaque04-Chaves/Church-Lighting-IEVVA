@@ -14,7 +14,7 @@ Em Ressonância, a barra segmentada representa a agitação da composição. Dur
 
 O PC com QLC+ é a autoridade sobre a iluminação. Cada navegador monta a interface a partir dos dados reais da Virtual Console. As abas são locais. O código filtra mensagens `VC_PAGE` de navegação para evitar reconstruções de página no desktop e nos demais clientes. Comandos de cena, nível, posição, Tap e paleta vão à mesa. Acesso técnico vale só para a sessão que o liberou.
 
-O cliente aguarda conexão e verificação da estrutura antes de liberar os controles. Ao reconectar, recupere o estado da mesa. Não reaplique automaticamente a última interação do usuário. Durante o culto, passe explicitamente o comando de um dispositivo para outro.
+O cliente aguarda conexão e verificação da estrutura antes de liberar os controles. Ao reconectar, só a resposta da conexão atual libera os controles. Se a leitura da console falhar, o painel tenta novamente com intervalos de 1 a 10 segundos, sem repetir o último comando. Durante o culto, passe explicitamente o comando de um dispositivo para outro.
 
 ## IEVVA Web 2.0
 
