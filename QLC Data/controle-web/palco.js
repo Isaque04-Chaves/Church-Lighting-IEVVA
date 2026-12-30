@@ -143,13 +143,24 @@ const palco = (() => {
     for(const item of el('stageStrip').querySelectorAll('span')) put(item,'');
     put(el('stageCue'),'Reconectando…');
   }
+  function showBlackout(active) {
+    black=active;
+    document.body.classList.toggle('in-black',active);
+    const title=active?'RETOMAR':'BLACKOUT';
+    for(const button of document.querySelectorAll('.operator-danger')) {
+      put(button,title);
+      button.setAttribute('aria-label',title);
+      button.setAttribute('aria-pressed',String(active));
+      button.classList.toggle('operator-selected',active);
+    }
+  }
   function receive(message) {
     if (typeof message!=='string') return false;
     if(message.startsWith('QLC+API|getFunctionStatus|')) {
-      black=message.endsWith('|Running');
+      showBlackout(message.endsWith('|Running'));
       return true;
     }
-    if (message.startsWith('FUNCTION|967|')) black=message.split('|')[2]==='Running';
+    if (message.startsWith('FUNCTION|967|')) showBlackout(message.split('|')[2]==='Running');
     if (!message.startsWith('QLC+API|getChannelsValues|')) return false;
     const fields=message.split('|');
     const count=(fields.length-2)/4;
@@ -181,18 +192,11 @@ const palco = (() => {
     const cue=fresh && operatorSelectedGroups.get(0);
     const current=cue && widget(6+cue*3)?.caption;
     const live=document.querySelector('.resonance-status span')?.textContent;
-    const activeBlack=black;
-    document.body.classList.toggle('in-black',activeBlack);
-    for(const button of document.querySelectorAll('.operator-danger')) {
-      const title=activeBlack?'RETOMAR':'BLACKOUT';
-      put(button,title);
-      if(button.getAttribute('aria-label')!==title)button.setAttribute('aria-label',title);
-    }
     if(request && (request.button.getAttribute('aria-pressed')==='true'||now-request.time>3000)){
       request.button.classList.remove('sent');
       request=null;
     }
-    put(el('stageCue'),activeBlack?'BLACKOUT':request?'Enviado · '+request.name:current || 'Culto · —');
+    put(el('stageCue'),black?'BLACKOUT':request?'Enviado · '+request.name:current || 'Culto · —');
     put(el('stageLook'),live==='Inativo'?'Cena estática':live || '—');
     el('stageTempo').toggleAttribute('data-bpm',!!resonanceStatus.bpm);
     put(el('stageTempo'),resonanceStatus.bpm ? resonanceStatus.bpm+' BPM':resonanceStatus.speed+'%');
@@ -446,7 +450,7 @@ const palco = (() => {
     observer?.disconnect();
     observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('flow',e.isIntersecting)));
     visibleCard=null;
-    black=[127,255,2].includes(Number(widget(5)?.state));
+    showBlackout([1,2,127,255].includes(Number(widget(5)?.state)));
     if(ready())sendMessage('QLC+API|getFunctionStatus|967');
     document.querySelectorAll('.page-tab').forEach((tab,i)=>tab.insertAdjacentHTML('afterbegin',icon(icons[i])));
     document.querySelectorAll('.operator-scene .vc-button').forEach(btn=>{
@@ -468,6 +472,14 @@ const palco = (() => {
     if(!btn)return;
     const id=Number(btn.dataset.cultScene||btn.dataset.id);
     const scene=widget(id)?.functionId;
+    if (scene===967) {
+      // Um botão de outra aba pode estar apenas monitorando (127).
+      // O Toggle nativo o ligaria outra vez mesmo ao tocar em RETOMAR.
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      sendMessage('QLC+API|setFunctionStatus|967|'+(black ? 0 : 1));
+      return;
+    }
     if(scene>=192 && scene<=199){
       for(const group of [0,1])releaseMix(group);
     } else {

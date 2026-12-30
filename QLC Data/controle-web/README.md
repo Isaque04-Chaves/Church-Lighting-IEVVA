@@ -18,7 +18,7 @@ O cliente aguarda conexão e verificação da estrutura antes de liberar os cont
 
 ## IEVVA Web 2.0
 
-A barra mostra o contexto da operação. **Enviado** indica uma solicitação local. A seleção depende da resposta da mesa. Em Blackout use **Retomar**. Os símbolos de Culto identificam as oito cenas. Em Movimentos, use as posições diretamente na grade. A faixa superior usa as amostras da saída da mesa para representar os 16 PARs, sem telemetria física.
+A barra mostra o contexto da operação. **Enviado** indica uma solicitação local. A seleção depende da resposta da mesa. Em Blackout use **Retomar** em qualquer aba ou aparelho. O painel acompanha a função global 967. Pelo teclado, Enter e Espaço acionam abas e comandos uma vez por pressão. Os símbolos de Culto identificam as oito cenas. Em Movimentos, use as posições diretamente na grade. A faixa superior usa as amostras da saída da mesa para representar os 16 PARs, sem telemetria física.
 
 Em **Cores**, pare a ressonância e escolha PAR ou Estrobos para aplicar RGBW. Os favoritos ficam neste navegador. **Aplicar RGBW** grava os quatro canais de cor de cada equipamento do grupo na base interna U5 pelo Simple Desk. A intensidade continua no fader. **Usar cena** libera os canais manuais do grupo, inclusive uma edição parcial.
 
