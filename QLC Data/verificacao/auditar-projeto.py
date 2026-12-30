@@ -379,7 +379,8 @@ def audit(schema=None, package=None):
     current_checkpoint = importlib.util.module_from_spec(current_spec)
     current_spec.loader.exec_module(current_checkpoint)
     current_result = current_checkpoint.verify(PROJECT)
-    checks.append('Referências físicas anteriores e80 memórias atuais preservadas; ' + current_result['confirmacaoFisica'])
+    checks.append(f"Loopback interno com {current_result['loopbackChannels']} canais e mapa de saída {current_result['outputMap']}")
+    checks.append(f"{current_result['memoriasPreservadas']} memórias preservadas e {current_result['confirmacaoFisica']}")
     return {'success': True, 'sourceSHA256': sha256(PROJECT.read_bytes()).hexdigest(),
             'physicalOutput': False, 'kind': 'static', 'functions': len(functions),
             'widgets': len(widgets), 'profiles': len(profiles), 'scripts': len(scripts), 'checks': checks}

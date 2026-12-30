@@ -17,7 +17,10 @@ with tempfile.TemporaryDirectory()as tmp:
  engine=t.find('q:Engine',n);fixtures=engine.findall('q:Fixture',n)
  for fixture in fixtures:engine.remove(fixture)
  for fixture in reversed(fixtures):engine.append(fixture)
- t.write(str(dest));assert g.verify(dest)['success'];checks.append('Command agregado e fixtures reordenados aceitos somente com o mesmo código/definições')
+ t.write(str(dest))
+ result=g.verify(dest)
+ assert result['success'] and result['loopbackChannels']==268 and result['outputMap']=='portátil 59d8600'
+ checks.append('Command agregado e fixtures reordenados aceitos somente com o mesmo código/definições')
  def rejected(name,mutate):
   t,n=fresh();mutate(t,n);t.write(str(dest))
   try:g.verify(dest)
@@ -26,6 +29,19 @@ with tempfile.TemporaryDirectory()as tmp:
  rejected('Alteração de memória protegida',lambda t,n:t.find('.//q:Slider[@ID="800"]/q:Level',n).set('Value','1'))
  rejected('Alteração de endereço físico',lambda t,n:setattr(t.find('.//q:Engine/q:Fixture[q:ID="10"]/q:Address',n),'text','199'))
  rejected('Alteração de saída USB',lambda t,n:t.find('.//q:Universe[@ID="0"]/q:Output',n).set('Line','1'))
+ rejected('UID USB não registrado',lambda t,n:t.find('.//q:Universe[@ID="0"]/q:Output',n).set('UID','outro'))
+ loopback='.//q:Universe[@ID="2"]/q:Output/q:PluginParameters'
+ for size in ('248','267','269','512'):
+  rejected('Loopback com '+size+' canais',lambda t,n:t.find(loopback,n).set('UniverseChannels',size))
+ rejected('Linha de entrada do Loopback',lambda t,n:t.find('.//q:Universe[@ID="2"]/q:Input',n).set('Line','1'))
+ rejected('Saída externa no U3',lambda t,n:t.find('.//q:Universe[@ID="2"]/q:Output',n).set('Plugin','ArtNet'))
+ def remove_indicators(t,n):
+  bank=t.find('.//q:Engine/q:Fixture[q:ID="47"]',n)
+  bank.getparent().remove(bank)
+  t.find(loopback,n).set('UniverseChannels','248')
+ rejected('Remoção do banco 47 com redução simultânea do Loopback',remove_indicators)
+ for field,value in [('Address','255'),('Channels','11'),('Universe','0')]:
+  rejected('Banco 47 com '+field+' incorreto',lambda t,n:setattr(t.find('.//q:Engine/q:Fixture[q:ID="47"]/q:'+field,n),'text',value))
  def alter_code(t,n):
   c=t.find('.//q:Function[@ID="643"]/q:Command',n);c.text=quote(unquote(c.text or '')+'\nEngine.setFixture(10,0,1);',safe='')
  rejected('Comando novo fora da extensão autorizada',alter_code)

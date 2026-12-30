@@ -32,7 +32,7 @@ O ensaio dos Chasers verificou o estado de execução. A forma de onda e a preci
 
 Passaram os ensaios de leitura do espelho, telemetria, acentos, blackout, paletas e TAP. O teste de TAP agora representa o banco de controles 1100 e as durações já existentes de Rain e Horizon, de 8 e 12 batidas. Foram exercitados 75 mil quadros das 20 ressonâncias, 24.336 pares de andamento, 900 combinações com master a 50% e 1.440 trocas de paleta. Os relógios simulados não equivalem a tempo de operação física.
 
-**Ressalva conhecida** — A guarda histórica falhou antes e depois da alteração por esperar 248 canais no Loopback. O projeto mantém 268. A referência histórica ficou intacta.
+**Atualização da verificação** — O checkpoint reconhece o mapa portátil de `59d8600` e exige os 268 canais do Loopback com o banco de indicadores 47. A auditoria do pacote e a geração em cópia passaram sem mudar o patch ou os backups.
 
 ## Ensaio presencial
 

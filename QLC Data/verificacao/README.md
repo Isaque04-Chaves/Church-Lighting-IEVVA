@@ -6,6 +6,8 @@ Execute os exemplos a partir de **QLC Data**. Use Python 3 com lxml e Node.js 22
 
 ```sh
 python verificacao/verificar-checkpoint-atual.py
+python verificacao/validar-serializacao-checkpoint.py
+python verificacao/validar-backup-checkpoint.py
 python verificacao/auditar-projeto.py --pacote pacote-operacao-ievva.zip
 python ressonancia/atualizar-motor.py --verificar
 python controle-web/incorporar-texturas.py --verificar
@@ -13,7 +15,7 @@ python controle-web/incorporar-texturas.py --verificar
 
 O checkpoint compara referências de calibração, perfil e infraestrutura. A auditoria aceita também `--saida ARQUIVO.json` e `--xsd CAMINHO`. Os dois últimos comandos comparam fontes e artefatos incorporados, sem regenerar o operacional.
 
-**Leitura da revisão 752291a.** O XML usa `UniverseChannels=268` em U3. O ramo da guarda para esta configuração espera `248`. Por isso o checkpoint e a auditoria param com `Marcação: tamanho do Loopback alterado`. A mensagem vem do nome histórico da verificação. O QXW usa o intervalo adicional para indicadores de Ressonância. Não reduzir o Loopback, editar backups, desativar a guarda ou tratar essa interrupção como aprovação. O [gerador completo](../../CONTRIBUTING.md) inicia pela mesma guarda. A conferência independente de arquivos não substitui a auditoria.
+**Alcance do Loopback.** Em U3, o banco 45 termina em 248. Depois de oito canais livres, o banco 47 ocupa 257–268. A guarda confere a definição completa do banco e soma o endereço XML 256 aos 12 canais. O resultado deve coincidir com `UniverseChannels`. A saída USB do projeto portátil não tem dispositivo fixo. O verificador confere o mapa completo de `59d8600` e só então reconstitui o vínculo do backup em memória para comparar as demais referências. Nenhum arquivo de calibração é regravado.
 
 ## Testes sem QLC+ e sem saída
 
@@ -45,7 +47,7 @@ python wiki/preparar-teste-loopback.py --somente-interno --entrada infraestrutur
 ```
 
 1. Inspecione todos os Input, Output e Feedback do XML da cópia. Com a opção acima, só pode haver Loopback 1 na linha 0 do universo de índice 2. Confira a ausência de saída USB e de rede externa.
-2. Abra a cópia em QLC+ 5.2.2 ou 5.3.1 isolado da produção, no modo de operação. Para testes web, instale a [interface da mesma revisão](../controle-web/CONFIGURACAO.md) nessa instância. Verifique o processo que possui a porta e o endereço real antes de abrir clientes.
+2. Abra a cópia em QLC+ 5.3.1 isolado da produção, no modo de operação. Para testes web, instale a [interface da mesma revisão](../controle-web/CONFIGURACAO.md) nessa instância. Verifique o processo que possui a porta e o endereço real antes de abrir clientes.
 3. Nos exemplos seguintes, substitua `PORTA` pelo número de porta do processo isolado e `COPIA.qxw` pelo caminho completo da cópia. O arquivo e o processo precisam corresponder. A validação pode mudar a memória da sessão de teste. Reabra a cópia entre cenários que exigem abertura limpa.
 
 ```sh

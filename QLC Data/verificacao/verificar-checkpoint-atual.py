@@ -7,6 +7,10 @@ from urllib.parse import unquote
 BASE=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(BASE))
 from ressonancia.integracao import MIRROR, original_emitter, original_router
+# Mapa portátil gravado em 59d8600. Hash do InputOutputMap completo em C14N
+# sem espaços de indentação. Não é o hash de uma interface USB conectada.
+PORTABLE_IO_SHA256='3b2438742ddc9e4188539c1e5e6c478a39b275997a27edfd382011f903c21bc4'
+
 def snapshot(project):
  r=E.parse(str(project),E.XMLParser(remove_blank_text=True));n={'q':r.getroot().nsmap[None]};h=lambda b:hashlib.sha256(b).hexdigest();canon=lambda x:E.tostring(x,method='c14n')
  return {'limites':{str(i):dict(r.xpath('//q:Slider[@ID=$id]/q:Level',namespaces=n,id=str(i))[0].attrib)for i in range(2004,2037)},'vinculos_memorias':{str(i):[dict(c.attrib,canal=c.text)for c in r.xpath('//q:Slider[@ID=$id]/q:Level/q:Channel',namespaces=n,id=str(i))]for i in range(800,880)},'chamadas_focos':{str(i):h(canon(r.find('q:Engine/q:Function[@ID="%d"]'%i,n)))for i in list(range(855,863))+[874,875]},'memorias':{str(i):dict(r.xpath('//q:VirtualConsole//*[@ID=$id and @Caption]/q:Level',namespaces=n,id=str(i))[0].attrib)for i in range(800,880)},'roteador_sha256':h(canon(r.find('q:Engine/q:Function[@ID="643"]',n))),'fixtures_sha256':h(b''.join(canon(x)for x in r.findall('q:Engine/q:Fixture',n))),'saidas_sha256':h(canon(r.find('q:Engine/q:InputOutputMap',n))),'perfis_sha256':{p.name:h(p.read_bytes())for p in sorted((BASE/'perfis-orcamento').glob('*.qxf'))}}
@@ -33,6 +37,8 @@ def verify(project, checkpoint=None):
  # Normalize only the explicitly authorized A/B extension; the original router stays exact.
  marking=BASE/'calibracao/extensao-marcacao-ab.json'
  current=E.parse(str(project));cn={'q':current.getroot().nsmap[None]}
+ channels=176
+ portable=False
  added=[f for f in current.findall('q:Engine/q:Fixture',cn) if f.findtext('q:ID',namespaces=cn) in {'40','41'}]
  if added:
   extension=json.loads(marking.read_text())
@@ -62,9 +68,12 @@ def verify(project, checkpoint=None):
    if canon(bank)!=canon(expected_bank):raise ValueError('Banco interno adicional diverge: '+str(identifier))
    bank.getparent().remove(bank);present.append(identifier)
   if present and present!=[43,44,45]:raise ValueError('Bancos internos adicionais incompletos')
-  params=current.find('.//q:Universe[@ID="2"]/q:Output/q:PluginParameters',cn)
-  if params.get('UniverseChannels')!=('248' if present else '212' if telemetry is not None else '200'):raise ValueError('Marcação: tamanho do Loopback alterado')
-  params.set('UniverseChannels','176')
+  # O banco 45 termina no canal 248, mas o banco 47 pode ocupar 257–268.
+  # Valide o endereço e os 12 canais antes de calcular o alcance do Loopback.
+  channels=248 if present else 212 if telemetry is not None else 200
+  io=current.find('q:Engine/q:InputOutputMap',cn)
+  if io is None:raise ValueError('Mapa de entradas e saídas ausente')
+  portable=hashlib.sha256(canon(io)).hexdigest()==PORTABLE_IO_SHA256
   resonance=current.find('.//q:Engine/q:Function[@ID="960"]',cn) is not None
   if resonance:
    room=current.find('.//q:InputOutputMap/q:Universe[@ID="4"]',cn)
@@ -82,7 +91,11 @@ def verify(project, checkpoint=None):
     for tag,value in [('ID','47'),('Name','INTERNO - LEDs de estado da Ressonancia'),('Address','256')]:
      expected_indicators.find('q:'+tag,cn).text=value
     if canon(indicators)!=canon(expected_indicators):raise ValueError('Banco de indicadores da Ressonância diverge')
+    if present!=[43,44,45] or telemetry is None:raise ValueError('Bancos de operação incompletos')
+    channels=int(indicators.findtext('q:Address',namespaces=cn))+int(indicators.findtext('q:Channels',namespaces=cn))
     indicators.getparent().remove(indicators)
+   elif any(int(x.get('Channel','-1'))>=256 for x in current.findall('.//q:Input[@Universe="2"]',cn)):
+    raise ValueError('Indicadores da Ressonância sem o banco 47')
    for physical,mirror in MIRROR.items():
     physical_node=current.find('.//q:Fixture[q:ID="%d"]'%physical,cn)
     mirror_node=current.find('.//q:Fixture[q:ID="%d"]'%mirror,cn)
@@ -92,6 +105,17 @@ def verify(project, checkpoint=None):
     expected.find('q:Universe',cn).text='4'
     if canon(mirror_node)!=canon(expected):raise ValueError('Espelho da Ressonância diverge')
     mirror_node.getparent().remove(mirror_node)
+  params=current.find('q:Engine/q:InputOutputMap/q:Universe[@ID="2"]/q:Output[@Plugin="Loopback"]/q:PluginParameters',cn)
+  actual_channels=params.get('UniverseChannels') if params is not None else None
+  if actual_channels!=str(channels):
+   raise ValueError(f'Loopback U3: esperados {channels} canais para os bancos instalados, encontrado {actual_channels!r}')
+  if portable:
+   # O mapa completo já foi conferido. Reconstitua, só na cópia em memória,
+   # o vínculo do backup para comparar também o restante com a referência física.
+   usb='q:Engine/q:InputOutputMap/q:Universe[@ID="0"]/q:Output'
+   output=current.find(usb,cn)
+   output.getparent().replace(output,deepcopy(reference.find(usb,ns)))
+  params.set('UniverseChannels','176')
   strobe_white = current.find('.//q:Fixture[q:ID="46"]',cn)
   if strobe_white is not None:
    expected_white = deepcopy(current.find('.//q:Fixture[q:ID="12"]',cn))
@@ -177,6 +201,6 @@ def verify(project, checkpoint=None):
   if a['memorias']==minister:expected['memorias']=minister;software_reference='b14b130'
  differences=[k for k,v in expected.items()if a[k]!=v]
  if differences:raise ValueError('Checkpoint atual diverge: '+', '.join(differences))
- return {'success':True,'checkpoint':'2026-11-04-bcb3326','memoriasPreservadas':80,'confirmacaoFisica':('referência física anterior preservada; ajustes de software '+software_reference+' sem nova confirmação física' if software_reference else m['confirmacao_fisica']),'softwareReference':software_reference,'physicalOutput':False}
+ return {'success':True,'loopbackChannels':channels,'outputMap':'portátil 59d8600' if portable else 'referência original','checkpoint':'2026-11-04-bcb3326','memoriasPreservadas':80,'confirmacaoFisica':('referência física anterior preservada; ajustes de software '+software_reference+' sem nova confirmação física' if software_reference else m['confirmacao_fisica']),'softwareReference':software_reference,'physicalOutput':False}
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--workspace',type=Path,default=BASE/'infraestrutura-iluminacao-igreja-univ1.qxw');a=p.parse_args();print(json.dumps(verify(a.workspace),ensure_ascii=False,indent=2))

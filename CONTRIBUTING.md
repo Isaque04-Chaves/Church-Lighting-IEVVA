@@ -41,7 +41,7 @@ python gerar-projeto.py
 
 O último comando constrói em diretório temporário e compara. A geração verifica a referência, reconstrói o roteador quando necessário, atualiza paletas, texturas, motor, simulador e ZIP, confere o motor e audita o resultado. Se houver um XSD da versão correta, forneça `--xsd CAMINHO`. A opção `--aplicar` escreve os artefatos modificados. Use-a somente para mudanças de projeto solicitadas e após revisar os resultados. Ela também verifica se os arquivos mudaram durante a geração.
 
-**Comportamento da revisão de referência** — a guarda histórica compara o Loopback com 248 canais. O arquivo ativo utiliza 268. A verificação do checkpoint, a auditoria que a invoca e o gerador completo interrompem nesse ponto. Preserve os canais e registre a causa específica. Não distribua um novo pacote com base apenas em testes parciais. A documentação pode ser gerada de forma independente. Veja a [matriz de verificação](QLC%20Data/verificacao/README.md).
+**Loopback e saída USB** — Preserve os 268 canais do U3. A guarda valida a posição e o tamanho do banco 47 antes de conferir o alcance do Loopback. O mapa portátil de `59d8600` não fixa a interface USB da igreja. Mudanças de linha, dispositivo, conexões ou memória precisam ser investigadas. Veja a [matriz de verificação](QLC%20Data/verificacao/README.md).
 
 ## 4. Revisão e entrega
 
