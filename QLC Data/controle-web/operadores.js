@@ -581,6 +581,11 @@ renderPages = function (vcData) {
   vcData = compactConsole(vcData);
   const localPage = Number.isInteger(state.selectedPage) && state.selectedPage >= 0 && state.selectedPage < (vcData.pages || []).length ? state.selectedPage : 0;
   nativeRenderPages({ ...vcData, selectedPage: localPage });
+  // Só funções com botão no painel participam do destaque temporário.
+  // O Blackout tem estado global próprio em palco.js.
+  feedbackButtons = Object.values(state.widgets).filter(w => w.type === 'button' && w.data.functionId !== 967);
+  feedbackFunctions = new Set(feedbackButtons.map(w => w.data.functionId));
+  operatorPulseUntil.clear();
   operatorReflow(vcData);
   configureMobileNavigation();
   if (operatorCompatible) palco.mount();
@@ -614,13 +619,18 @@ const operatorSelectionGroups = [{"name":"culto","buttons":[{"widget":9,"functio
 const operatorGroupByWidget=new Map(operatorSelectionGroups.flatMap((g,index)=>g.buttons.map(b=>[b.widget,{group:index,value:b.value}])));
 let operatorOutputAt=0,operatorObservedFocus=null;
 const operatorMoveState=new Map(),operatorSelectedGroups=new Map(),operatorPulseUntil=new Map();
+let feedbackButtons=[], feedbackFunctions=new Set();
 let feedbackDirty=true, feedbackFresh=false;
 function operatorStatusMessage(source,command,raw) {
-  if(source==='FUNCTION' && raw==='Running'){
-    operatorPulseUntil.set(Number(command),Date.now()+900);
-    feedbackDirty=true;
+  if(source==='FUNCTION' && raw==='Running' && feedbackFunctions.has(Number(command))){
+    const fn=Number(command);
+    if (!operatorPulseUntil.has(fn)) feedbackDirty=true;
+    operatorPulseUntil.set(fn,Date.now()+900);
   }
-  if(command==='BUTTON') feedbackDirty=true;
+  if(command==='BUTTON'){
+    const button=state.widgets[source];
+    if(button?.type==='button' && button.data.functionId!==967 && Number(button.data.state)!==Number(raw)) feedbackDirty=true;
+  }
   if(command!=='SLIDER') return false;
   const id=Number(source), level=Number(raw);
   let group, channel, value;
@@ -660,10 +670,8 @@ function operatorRenderFeedback(){
  feedbackFresh=fresh;
  const mode=fresh?operatorObservedFocus:null;
  const syncActive=[517,518,519].some(id=>[2,255].includes(Number(state.widgets[id]?.data.state)));
- for(const w of Object.values(state.widgets)){
-  if(w.type!=='button')continue;
+ for(const w of feedbackButtons){
   const id=w.data.id,fn=w.data.functionId,native=[2,255].includes(Number(w.data.state));let selected=false;
-  if(fn===967)continue; // O estado global do Blackout é publicado em palco.js.
   const group=operatorGroupByWidget.get(id);
   if(group)selected=fresh&&operatorSelectedGroups.get(group.group)===group.value;
   else if(id>=900&&id<=910)selected=mode===(id===910?12:id-899);
@@ -1126,7 +1134,7 @@ function resonanceMessage(id, value) {
   const property = resonanceProperty(id);
   if (property === undefined) return;
   const next = resonanceValue(property, value);
-  if (resonanceStatus[property] === next && ['bpm','taps','speed'].includes(property)) return;
+  if (resonanceStatus[property] === next) return;
   resonanceStatus[property] = next;
   if (property === 'palette') return resonancePaletteRefresh();
   if (property === 'bpm' || property === 'taps' || property === 'speed') {

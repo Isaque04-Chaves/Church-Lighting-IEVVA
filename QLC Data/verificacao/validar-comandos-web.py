@@ -107,6 +107,10 @@ def multitouch():
     first = start()
     touch('Start', first, point(pads.first, 2))
     tablet.wait_for_timeout(345)
+    assert tablet.evaluate('![1136,1140].some(id=>operatorPulseUntil.has(id))'), 'Renovação gerou pulso de seleção'
+    tablet.emulate_media(reduced_motion='reduce')
+    assert pads.nth(1).evaluate('b=>b.getAnimations({subtree:true}).length===0')
+    tablet.emulate_media(reduced_motion='no-preference')
     touch('Cancel')
     tablet.wait_for_timeout(365)
     assert 1140 in functions() and sorted(functions()[-2:]) == [1135, 1139], commands()

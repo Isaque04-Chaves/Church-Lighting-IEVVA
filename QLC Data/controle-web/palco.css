@@ -163,13 +163,11 @@ body {color:var(--ink)!important;background:var(--base)!important}
 #vcRoot .resonance-card{position:relative!important;overflow:hidden!important;min-height:clamp(88px,14vh,170px)!important;isolation:isolate;color:white!important}
 .resonance-card strong,.energy-meter{z-index:2}
 #vcRoot .resonance-tempo{display:flex!important;align-items:center!important;justify-content:space-evenly!important;gap:4px!important;padding:6px!important}
-@keyframes pulse{from{box-shadow:0 0 0 0 #ffb454bf}60%,to{box-shadow:0 0 0 7px #ffb45400}}
 #tapReading{min-width:0;flex:none!important}
 .live-accents button{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;touch-action:none!important;transition:box-shadow .65s,background-color .65s!important}
 .live-accents svg{color:var(--accent);flex:none}
 .live-accents button.live-active{color:white!important;background:#156768!important;box-shadow:inset 0 0 28px #fff9;transition:none!important}
 .live-active:nth-child(1){animation:hit .5s}
-.live-active:nth-child(2){animation:pulse 1s infinite}
 .live-active:nth-child(3){filter:saturate(0)}
 .live-active:nth-child(4)::before{content:"";position:absolute;inset:0;background:#fff4;transform-origin:left;animation:enter 2s both}
 @keyframes hit{from{filter:brightness(4)}}
@@ -230,7 +228,7 @@ body {color:var(--ink)!important;background:var(--base)!important}
  .live-accents svg{width:15px}
 }
 @media(prefers-reduced-motion:reduce){
- #app *{animation:none!important;transition:none!important}
+ #app *,#app *::before,#app *::after{animation:none!important;transition:none!important}
 }
 }
 @layer palco {
@@ -278,7 +276,18 @@ body {color:var(--ink)!important;background:var(--base)!important}
 #app .topbar .operator-danger::after{display:none!important}
 #app .operator-page .resonance-card.flow{outline:2px solid var(--accent);outline-offset:-2px}
 #app .live-accents button.live-active svg{color:white}
-#app .live-accents button:nth-child(2).live-active:before{position:absolute;content:"";border:2px solid #fff9;width:80px;height:40px;border-radius:50%;animation:burst 1.1s infinite}
+@media(prefers-reduced-motion:no-preference){
+ #app .live-accents button:nth-child(2).live-active::before{
+   content:"";position:absolute;inset:2px;pointer-events:none;
+   border:2px solid currentColor;border-radius:inherit;
+   animation:expand-accent 1.1s ease-out infinite;
+ }
+ @keyframes expand-accent{
+   from{transform:scale(.3,.5);opacity:0}
+   22%{opacity:.48}
+   85%,to{transform:scale(1);opacity:0}
+ }
+}
 #app .live-accents button:nth-child(3).live-active{box-shadow:inset 0 0 0 3px #fff}
 @media (max-width:739px){
  #vcRoot .panel-switch button{gap:4px;padding:3px!important}
