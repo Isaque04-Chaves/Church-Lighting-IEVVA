@@ -22,9 +22,9 @@ Use **Tab** e **Shift+Tab** para percorrer os controles sem acioná-los. Nas tel
 
 A barra mostra o contexto da operação. **Enviado** indica uma solicitação local. A seleção depende da resposta da mesa. Em Blackout use **Retomar** em qualquer aba ou aparelho. O painel acompanha a função global 967. Pelo teclado, Enter e Espaço acionam abas e comandos uma vez por pressão. Os símbolos de Culto identificam as oito cenas. Em Movimentos, use as posições diretamente na grade. A faixa superior usa as amostras da saída da mesa para representar os 16 PARs, sem telemetria física.
 
-Em **Cores**, pare a ressonância e escolha PAR ou Estrobos para aplicar RGBW. Os favoritos ficam neste navegador. **Aplicar RGBW** grava os quatro canais de cor de cada equipamento do grupo na base interna U5 pelo Simple Desk. A intensidade continua no fader. **Usar cena** libera os canais manuais do grupo, inclusive uma edição parcial.
+Em **Cores**, pare a ressonância e escolha PAR ou Estrobos para aplicar RGBW. **Aplicar RGBW** grava os quatro canais de cor de cada equipamento do grupo na base interna U5 pelo Simple Desk. A intensidade continua no fader. **Usar cena** libera os canais manuais do grupo, inclusive uma edição parcial.
 
-Na roda, o vermelho fica no topo. Ao editar uma mistura ou um favorito, matiz e saturação preservam o maior valor de R, G e B. O branco é independente. Se R, G e B estiverem em zero, aumente um desses canais para voltar a misturar cor. A roda, as setas e os favoritos só alteram a prévia até você tocar em **Aplicar RGBW**.
+Na roda, o vermelho fica no topo. Ao editar uma mistura, matiz e saturação preservam o maior valor de R, G e B. O branco é independente. Se R, G e B estiverem em zero, aumente um desses canais para voltar a misturar cor. A roda e as setas só alteram a prévia até você tocar em **Aplicar RGBW**.
 
 Ao escolher uma cena de Culto no painel, a web consulta os dois grupos na mesa e libera as misturas completas, inclusive as aplicadas em outro dispositivo. Uma cor pronta consulta e libera apenas o grupo escolhido. Uma edição parcial é preservada. Se a confirmação demorar mais de 1,2 s ou a conexão cair, confira o estado em **Cores** e toque em **Usar cena** se necessário. Fechar o navegador não libera o Simple Desk. Evite escrever simultaneamente nos mesmos canais.
 

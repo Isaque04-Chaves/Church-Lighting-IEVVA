@@ -306,10 +306,9 @@ const palco = (() => {
     editor.innerHTML=`<summary>Cor personalizada <output></output></summary>
       <div class="mix"><div class="wheel" role="slider" aria-label="Matiz" tabindex="0" aria-valuemin="0" aria-valuemax="359"><i></i></div>
       <div class="components"></div>
-      <div class="mix-actions"><button>Aplicar RGBW</button><button>Usar cena</button><button>☆ Favoritar</button></div>
-      <div class="favorites"></div></div>`;
-    const [apply,reset,save]=editor.querySelectorAll('button');
-    const wheel=editor.querySelector('.wheel'), favorites=editor.querySelector('.favorites');
+      <div class="mix-actions"><button>Aplicar RGBW</button><button>Usar cena</button></div></div>`;
+    const [apply,reset]=editor.querySelectorAll('button');
+    const wheel=editor.querySelector('.wheel');
     const output=editor.querySelector('output');
     let hue=0, saturation=100, peak=255, group=0;
     const sliders=['Saturação','R','G','B','W'].map((label,i)=>{
@@ -331,7 +330,7 @@ const palco = (() => {
     function mix() {
       sliders[0].value=saturation;
       // HSV com vermelho no topo da roda. Mudar matiz ou saturação preserva
-      // o pico RGB do favorito/ajuste manual e nunca escreve no canal W.
+      // o pico RGB do ajuste manual e nunca escreve no canal W.
       [5,3,1].forEach((offset,i)=>{
         const k=(offset+hue/60)%6;
         sliders[i+1].value=Math.round(peak*(1-saturation/100*Math.max(0,Math.min(k,4-k,1))));
@@ -377,25 +376,7 @@ const palco = (() => {
       e.preventDefault();
       mix();
     };
-    let saved=[];
-    try{saved=JSON.parse(localStorage.getItem('ievva.rgbw')||'[]').filter(a=>Array.isArray(a)&&a.length===4&&a.every(Number.isFinite)).slice(0,8)}catch{}
-    function drawSaved(){
-      favorites.replaceChildren();
-      for(const color of saved){
-        const button=document.createElement('button');
-        button.setAttribute('aria-label','RGBW '+color.join(' '));
-        button.style.background='rgb('+color.slice(0,3).map(v=>Math.min(255,v+color[3])).join(',')+')';
-        button.onclick=()=>load(color);
-        favorites.append(button);
-      }
-    }
-    save.onclick=()=>{
-      const color=read();
-      saved=[color,...saved.filter(a=>String(a)!==String(color))].slice(0,8);
-      try{localStorage.setItem('ievva.rgbw',JSON.stringify(saved))}catch{}
-      drawSaved();
-    };
-    drawSaved();mix();
+    mix();
     apply.onclick=()=>applyMix(group,read());
     reset.onclick=()=>releaseMix(group,true);
     function choose(index){

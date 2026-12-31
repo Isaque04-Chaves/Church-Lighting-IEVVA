@@ -94,11 +94,9 @@ body {color:var(--ink)!important;background:var(--base)!important}
 }
 .components label{display:grid;grid-template-columns:86px 1fr 34px;align-items:center;min-width:0;font-size:14px}
 .components input{width:100%;min-width:0;height:40px}
-.mix-actions button,.favorites button{font:inherit;font-weight:600;cursor:pointer}
+.mix-actions button{font:inherit;font-weight:600;cursor:pointer}
 .mix-actions button:first-child:before{display:inline-block;content:"";vertical-align:middle;width:18px;height:18px;border-radius:50%;background:var(--sample);margin-right:8px;border:1px solid #888}
 .mix button:disabled{opacity:.55}
-.favorites{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
-.favorites button{width:48px;border:1px solid var(--edge)}
 .machines{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 4px;font-size:13px;color:var(--muted);line-height:1.25}
 .machines>div{
  display:grid;grid-template-columns:repeat(3,auto);align-items:baseline;justify-content:space-between;

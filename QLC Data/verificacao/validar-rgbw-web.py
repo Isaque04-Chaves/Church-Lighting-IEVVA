@@ -92,15 +92,15 @@ with sync_playwright() as pw:
 
     for i, value in enumerate([40,30,20,10], 1):
         mixer.locator('.components input').nth(i).fill(str(value))
-    mixer.locator('.mix-actions button').last.tap()
+    assert mixer.locator('.mix button').all_text_contents() == ['Aplicar RGBW', 'Usar cena']
     wheel.press('Home')
     assert levels() == [50,40,20,20,10]
-    mixer.locator('.favorites button').first.tap()
+    mixer.locator('.components input').nth(2).fill('30')
     assert levels() == [50,40,30,20,10]
     mixer.locator('.components input').first.press('ArrowRight')
     assert levels() == [51,40,30,20,10]
     assert not writes and not resets
-    print('PASS: 360 matizes, toque no marcador e favorito com pico RGB e W preservados sem enviar canais')
+    print('PASS: 360 matizes, toque no marcador e ajuste manual com pico RGB e W preservados sem enviar canais')
 
     # Disparar Louvor enquanto o tablet ainda desconhece a aplicação do celular.
     desk.wait_for_function('window.u5?.length === 0 && performance.now() - sample < 80')
