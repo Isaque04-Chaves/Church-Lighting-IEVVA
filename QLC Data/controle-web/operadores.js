@@ -662,6 +662,7 @@ renderPages = function (vcData) {
   closePicker();
   faderTouches.clear();
   moveEditors.length = 0;
+  resonanceView = null;
   for (const setting of performanceSettings) setting.render=null;
   feedbackDirty = true;
   vcData = compactConsole(vcData);
@@ -768,7 +769,7 @@ function operatorRenderFeedback(){
   else if(id===522)selected=fresh&&!syncActive;
   else if(id===2700)selected=resonanceStatus.bpm>0;
   else if(id>=2680&&id<=2684)selected=!resonanceStatus.bpm&&resonanceStatus.speed===resonanceSpeeds[id-2680];
-  else if(resonancePresets.some(preset=>preset.id===id))selected=resonanceSelected(id);
+  else if(resonanceCodes.has(id))selected=resonanceCodes.get(id)===resonanceTarget(resonanceStatus.code);
   else if(isDance(id)||id===911||[517,518,519].includes(id)||Number(w.data.actionType)===2)selected=native;
   else selected=native||operatorPulseUntil.has(fn);
   w.el.classList.toggle('operator-selected',selected);
@@ -816,6 +817,8 @@ const resonancePresets = [
 ];
 const resonanceSpeeds = [0, 40, 70, 100, 130];
 const resonanceStopCode = resonancePresets.length + 1;
+const resonanceCodes = new Map(resonancePresets.map(({id}, index) => [id, index + 1]));
+let resonanceView = null;
 const resonanceStatus = {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null};
 
 // Amostras geradas por ressonancia/paletas/gerar.py a partir dos PARs.
@@ -906,6 +909,8 @@ function resonancePanel(page, children) {
   progressText.setAttribute('aria-hidden', 'true');
   status.append(statusName, progressText);
   toolbar.appendChild(status);
+  const cards = new Map();
+  resonanceView = {statusName, progressText, cards};
 
   const palettes = children.filter(w => w.id >= 2710 && w.id <= 2718).sort((a,b) => a.id-b.id);
   const buttons = operatorContainer(page, 'resonance-buttons', 'Estados de ressonância por ordem de agitação');
@@ -913,6 +918,7 @@ function resonancePanel(page, children) {
     const widget = children.find(entry => entry.id === preset.id);
     if (!widget) continue;
     const element = operatorEl(widget);
+    cards.set(index + 1, element);
     element.classList.add('resonance-card');
     element.style.setProperty('--energy', preset.activity + '%');
     element.dataset.resonance = preset.name.toLowerCase();
@@ -1253,23 +1259,33 @@ function resonanceRefresh() {
   const {code, progress, paused, pending} = resonanceStatus;
   const target = resonanceTarget(code);
   if (pending && target === pending.code) resonanceStatus.pending = null;
-  const node = document.querySelector('.resonance-toolbar .resonance-status');
-  if (!node) return;
+  const view = resonanceView;
+  if (!view) return;
   const requested = resonanceStatus.pending?.code;
+  const changed = view.code !== code || view.requested !== requested;
+  // Durante a entrada só variam o percentual e a barra do cartão de destino.
+  if (changed || view.progress !== progress) {
+    const percentage = code >= resonanceStopCode && !requested ? `${progress}%` : '';
+    if (view.progressText.textContent !== percentage) view.progressText.textContent = percentage;
+    if (changed || code > resonanceStopCode) {
+      view.cards.get(target)?.style.setProperty('--entry', (code > resonanceStopCode ? progress : 100) + '%');
+    }
+    view.progress = progress;
+  }
+  if (!changed && view.paused === paused) return;
+  view.paused = paused;
   const name = resonancePresets[target - 1]?.name;
   const text = requested ?
     (requested === resonanceStopCode ? 'Parar · Enviado' : `${resonancePresets[requested - 1].name} · Enviado`) :
     code === resonanceStopCode ? 'Parando' : code > resonanceStopCode ? `Entrando em ${name}` :
     name ? name + (paused ? ' · Em pausa' : ' · Ativo') : 'Inativo';
-  if (node.firstElementChild.textContent !== text) node.firstElementChild.textContent = text;
-  const percentage = code >= resonanceStopCode && !requested ? `${progress}%` : '';
-  if (node.lastElementChild.textContent !== percentage) node.lastElementChild.textContent = percentage;
-  for (const [index, preset] of resonancePresets.entries()) {
-    const element = operatorEl(preset);
-    const selected = target === index + 1;
-    if (!element) continue;
-    if (selected) element.style.setProperty('--entry', (code > resonanceStopCode ? progress : 100) + '%');
-    element.classList.toggle('resonance-pending', requested === index + 1);
+  if (view.statusName.textContent !== text) view.statusName.textContent = text;
+  if (!changed) return;
+  view.code = code;
+  view.requested = requested;
+  for (const [key, element] of view.cards) {
+    const selected = target === key;
+    element.classList.toggle('resonance-pending', requested === key);
     element.classList.toggle('resonance-transition', selected && code > resonanceStopCode);
     element.classList.toggle('operator-selected', selected);
     if (element.getAttribute('aria-pressed') !== String(selected)) {
@@ -1302,10 +1318,6 @@ function resonanceMessage(id, value) {
     return;
   }
   resonanceRefresh();
-}
-function resonanceSelected(id) {
-  const index = resonancePresets.findIndex(preset => preset.id === id);
-  return index >= 0 && resonanceTarget(resonanceStatus.code) === index + 1;
 }
 
 // Preferências de apresentação locais, sem comandos de rede.

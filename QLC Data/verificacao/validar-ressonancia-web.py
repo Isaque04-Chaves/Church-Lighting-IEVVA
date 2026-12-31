@@ -15,7 +15,10 @@ parser.add_argument('--capturas', type=Path)
 args = parser.parse_args()
 tree = etree.parse(str(args.workspace))
 ns = {'q': tree.getroot().nsmap[None]}
-assert all(e.get('Plugin') == 'Loopback' for e in tree.xpath('//q:InputOutputMap//q:Output', namespaces=ns))
+links = tree.xpath('//q:InputOutputMap//*[@Plugin]', namespaces=ns)
+if (sorted(etree.QName(x).localname for x in links) != ['Input', 'Output'] or
+        any(x.get('Plugin') != 'Loopback' or x.get('Line') != '0' or x.getparent().get('ID') != '2' for x in links)):
+    parser.error('Exige uma cópia com apenas Loopback interno de U3.')
 
 names = ['Supernova', 'Voltage', 'Pulse', 'Prisma', 'Vortex', 'Tidal', 'Aurora', 'Eden', 'Nebula', 'Glory']
 new_names = ['Rupture', 'Ignition', 'Echo', 'Kaleido', 'Pendulum', 'Gravity', 'Rain', 'Horizon', 'Ember', 'Sanctum']
@@ -145,12 +148,22 @@ with sync_playwright() as playwright:
             check_speed(index)
         desktop.get_by_role('button', name='Rupture', exact=False).click()
         for page in pages:
-            page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Entrando em Rupture'")
+            page.wait_for_function("""() => {
+                const card = document.querySelector('.resonance-card.resonance-transition.operator-selected');
+                const progress = document.querySelector('.resonance-progress').textContent;
+                return document.querySelector('.resonance-status span').textContent === 'Entrando em Rupture' &&
+                    card?.dataset.resonance === 'rupture' && parseInt(progress) > 0 && parseInt(progress) < 100 &&
+                    card.style.getPropertyValue('--entry') === progress;
+            }""", timeout=4500)
             assert page.get_by_role('button', name='Rupture', exact=False).get_attribute('aria-pressed') == 'true'
         phone.get_by_role('button', name='Sanctum', exact=False).click()
         for page in pages:
             page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Sanctum · Ativo'")
             assert page.get_by_role('button', name='Sanctum', exact=False).get_attribute('aria-pressed') == 'true'
+            assert page.locator('.resonance-card.operator-selected').evaluate(
+                "el => el.dataset.resonance === 'sanctum' && el.style.getPropertyValue('--entry') === '100%'")
+            assert not page.locator('.resonance-transition, .resonance-pending').count()
+            assert not page.locator('.resonance-progress').text_content()
         check_speed(4)
         phone.select_option('#speedSelect', str(2680 + 0))
         check_speed(0)
@@ -168,6 +181,7 @@ with sync_playwright() as playwright:
         phone.get_by_role('button', name='PARAR EFEITOS', exact=True).click()
         for page in pages:
             page.wait_for_function("document.querySelector('.resonance-status span').textContent === 'Inativo'")
+            assert not page.locator('.resonance-card.operator-selected, .resonance-transition, .resonance-pending').count()
         print('PASS: dois clientes, feedback de transição, troca interrompida e Parar.')
 
         def check_tap(expected, count=4, tolerance=2):
