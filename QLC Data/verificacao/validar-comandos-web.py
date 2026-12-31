@@ -220,6 +220,29 @@ def faders():
     print('PASS: roda do mouse só ajusta o fader com foco explícito')
 
 
+def keyboard_scroll(phone):
+    phone.set_viewport_size(dict(width=390, height=680))
+    phone.locator('.page-tab').nth(1).tap()
+    phone.locator('[data-console="CORES"] details:visible').evaluate_all('items => items.forEach(el => el.open=true)')
+    phone.locator('.operator-danger:visible').focus()
+    frames.clear()
+    visited = set()
+    for _ in range(80):
+        phone.keyboard.press('Tab')
+        inside, name, visible = phone.evaluate("""() => {
+          const el = document.activeElement, rect = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(rect.x + rect.width/2, rect.y + rect.height/2);
+          return [vcRoot.contains(el), el.getAttribute('aria-label') || el.dataset.id, el.contains(hit)];
+        }""")
+        if not inside:
+            break
+        assert visible, f'Foco encoberto ao navegar com Tab em Cores: {name}'
+        visited.add(name)
+    assert {'Ejeção de fumaça', 'Ventoinhas'} <= visited
+    assert not commands() and not any(s.startswith('CH|') for s in frames)
+    print('PASS: a navegação por Tab alcança a fumaça sem focar atrás da barra nem emitir comandos')
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     pages = [browser.new_page(viewport=dict(width=w, height=h), has_touch=True, is_mobile=True)
@@ -297,6 +320,7 @@ with sync_playwright() as pw:
         print('PASS: Retomar em Culto após fechar o perfil Técnico')
         multitouch()
         faders()
+        keyboard_scroll(observer)
         assert not errors, errors
     finally:
         browser.close()
