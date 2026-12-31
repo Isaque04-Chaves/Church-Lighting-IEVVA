@@ -11,7 +11,7 @@
 | Referência | Nova opção | Energia | Motivo em Normal | Tap | O que observar |
 |---|---|---|---|---|---|
 | Supernova | Rupture | 100% | 2 s | 4 tempos | A linha se divide em oito fragmentos rubi e violeta. O leque dos MOVEs se desfaz em trajetórias independentes e volta ao eixo. |
-| Voltage | Ignition | 90% | 2,25 s | 4 | Um ataque curto abre o vermelho em âmbar. Meia frase depois, uma segunda onda âmbar percorre os PARs sem repetir o branco. Cada facho ganha brilho após o anterior, com pico de 100% e base de 17% antes do geral. |
+| Voltage | Ignition | 90% | 2,25 s | 4 | O vermelho abre em âmbar. Os fachos aceleram no ataque e respondem à segunda onda sem repetir o branco dos PARs. O dimmer de cada MOVE vai de 24% a 100% antes do geral. |
 | Pulse | Echo | 82% | 2 s | 4 | Um ataque rosa e azul percorre os PARs em sequência. A resposta perde força e a direção muda com a frase. |
 | Prisma | Kaleido | 76% | 3,2 s | 8 | Ouro e turquesa em reflexos espelhados. Os externos em âmbar se opõem aos internos brancos. Prisma giratório em 128 e foco em 127, sem troca de gobo. |
 | Vortex | Pendulum | 65% | 2,7 s | 8 | Uma faixa lateral atravessa a fileira enquanto quatro pêndulos percorrem grupos de quatro PARs em verde e azul. A diferença de 4% entre frequências vizinhas desfaz e recompõe o alinhamento. |
@@ -21,7 +21,11 @@
 | Nebula | Ember | 25% | 4 s | 8 | Brasas em ritmos independentes. COBs quentes, fachos externos âmbar e acentos pequenos nos painéis. |
 | Glory | Sanctum | 10% | 6 s | 16 | Branco perolado sobre um fundo de tons frios e quentes. Os quatro fachos brancos abrem arcos em Pan no Teto. |
 
-As posições de referência são **Frente do Altar** em Rupture até Rain e em Ember, **Teto** em Sanctum e ambas em Horizon. As trajetórias partem das memórias individuais e respeitam a margem disponível em cada eixo. A foto orientou a composição, com os MOVEs 01/02 de um lado e 03/04 do outro. A prévia é ilustrativa, sem escala física.
+Rupture, Kaleido, Pendulum, Gravity e Ember partem da **Frente do Altar**. Em Ignition, Echo, Rain e Horizon, os MOVEs externos usam **Teto** e os internos usam **Frente do Altar**. Sanctum usa **Teto** nos quatro. As trajetórias partem das memórias individuais e respeitam a margem disponível em cada eixo.
+
+Rupture alterna quebras entre pares. Ignition ganha velocidade na abertura e Echo reduz o curso de cada resposta. Em Gravity, a convergência atravessa um arco mais amplo. Em Horizon, o movimento lateral dos externos acompanha a luz. O verificador `validar-partituras.cjs` compara a soma dos deslocamentos de Pan e Tilt comandados ao longo de 96 segundos. A energia artística também depende de cor, contraste e distribuição espacial.
+
+Com TAP, os MOVEs dessa grade acompanham a frase de cada partitura. O limite de velocidade usa a maior razão entre segundos e tempos da grade. Quando o andamento exige dobrar o número de tempos do movimento, a proteção se aplica às dez opções no mesmo limiar. Assim, a troca entre Ignition e Echo não inverte o ritmo do movimento por volta de 110 BPM. O TAP dos PARs segue independente dessa proteção.
 
 ## Estados e velocidade
 

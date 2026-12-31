@@ -216,11 +216,15 @@ function tapMoveRate(clock, state, moveTime, dt) {
     var beats = tapPhrases[state].move;
     var maxRate = resonanceTempo / wave;
     // Uma pequena margem evita alternar a divisão a cada toque perto do limite.
-    var load = clock.speed / (beats * maxRate);
-    if (clock.moveState !== state || load > 0.98 || load < 0.92) {
-        clock.moveState = state;
+    // Na grade, usar o mesmo limiar de proteção. Se apenas Ignition dobrar
+    // a duração, Echo ultrapassa seu percurso perto de 110 BPM. A cor segue
+    // a frase original. A primeira coleção conserva o limite individual.
+    var load = state>=10 ? clock.speed*stageSecondsPerBeat : clock.speed/(beats*maxRate);
+    var changed = clock.moveState!==state && (clock.moveState<10 || state<10);
+    if (changed || load > 0.98 || load < 0.92) {
         clock.divide = load > 0.95;
     }
+    clock.moveState = state;
     if (clock.divide) beats *= 2;
     var rate = clock.speed / beats;
     var error = clock.beat / beats - (moveTime / wave + dt * rate);

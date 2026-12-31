@@ -3,11 +3,15 @@ const assert = require('node:assert/strict');
 const {script,inputs} = require('./ler-ressonancia.cjs');
 const model = Function('Engine',script.split('Engine.stopOnExit(false);')[0]+`
   resonancePositions={};
-  return {states:resonanceStates,clock:paletteClock,
+  let move=0, tap;
+  return {states:resonanceStates,clock:paletteClock,reset(bpm) {
+      tap=tapClock();tap.blend=bpm?1:0;tap.speed=bpm/60;move=0;
+    },
     frame(s,ms,bpm) {
       const t=ms*.001*resonanceTempo;
-      return resonanceRender(s,t,resonanceBlankFrame(),resonancePosition,t,
-        {beat:ms*bpm/60000,blend:bpm ? 1 : 0},t);
+      tap.beat=ms*bpm/60000;
+      if (ms>0 && bpm) move+=.04*resonanceTempo*tapMoveRate(tap,s,move,.04);
+      return resonanceRender(s,t,resonanceBlankFrame(),resonancePosition,bpm?move:t,tap);
     },
     apply(s,frame,ms,clock) {
       const rows=paletteApply(clock,resonanceCopy(frame),ms,ms*.001*resonanceTempo,s);
@@ -18,13 +22,17 @@ const model = Function('Engine',script.split('Engine.stopOnExit(false);')[0]+`
 
 // Uma volta completa da deriva espacial, com o quadro na cadência do motor.
 // Mede códigos RGB e deslocamento comandado. Não estima lux nem ângulos físicos.
-for (const bpm of [0,141]) {
+for (const bpm of [0,110,141]) {
+  let lastTravel=Infinity;
   const colors=[];
   for (let s=10;s<20;s++) {
     const name=model.states[s].light.name;
     const variants=Array.from({length:9},(_,id)=>({
       clock:Object.assign(model.clock(),{id}),rgb:0,peak:0,lit:0
     }));
+    let travel=0;
+    model.reset(bpm);
+    for(let ms=0;ms<4000;ms+=40) model.frame(s,ms,bpm);
     for (let ms=4000;ms<=100000;ms+=40) {
       const native=model.frame(s,ms,bpm);
       for (const item of variants) {
@@ -37,12 +45,15 @@ for (const bpm of [0,141]) {
           if (prev) for (let c=1;c<=3;c++) item.rgb+=Math.abs(row[c]-prev[c]);
         }
         for (let j=24;j<28;j++) for (const c of [0,2]) {
-          const row=rows[j];
+          const row=rows[j], prev=item.last?.[j];
           if (row[c]!==native[j][c] || row[c+1]!==native[j][c+1]) assert.fail(name+' eixo alterado');
+          if (prev && !item.clock.id) travel+=Math.abs((row[c]-prev[c])*256+row[c+1]-prev[c+1]);
         }
         item.last=rows;
       }
     }
+    assert(travel>0 && travel<lastTravel,name+' fora da ordem de movimento');
+    lastTravel=travel;
     for (const v of variants.slice(1)) {
       const label=name+' / paleta '+v.clock.id;
       const ratio=v.rgb/variants[0].rgb;

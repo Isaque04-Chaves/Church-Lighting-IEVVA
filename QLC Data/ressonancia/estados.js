@@ -285,7 +285,14 @@ function resonanceRenderMove(row, state, time, index, position, routeTime, flow)
         accentLevel=opening ? (outer?255:145) : 64+191*width;
     }
     var aim = resonanceAim(anchor,panOffset,tiltOffset);
-    var dimmer = kind===ignition ? Math.round(255*(.17+.83*resonanceAccent(time/preset.wave,index*.59/3,.14,.48))) : 255;
+    var dimmer = 255;
+    if (kind===ignition) {
+        // A resposta âmbar segue o ataque principal sem fechar o feixe.
+        var spark=time/preset.wave-index*.59/3;
+        var fire=resonanceAccent(spark,0,.14,.48);
+        fire+=(1-fire)*.54*resonanceAccent(spark,.5,.17,.31);
+        dimmer=Math.round(255*(.24+.76*fire));
+    }
     if (preset.colors && kind !== ignition) {
         // Respirações em pares sem fechar os quatro feixes.
         var beat = time/preset.wave;

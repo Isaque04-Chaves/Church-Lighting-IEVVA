@@ -1,5 +1,6 @@
 // Segunda coleção. Uma linha de 16 PARs, quatro setores de luz e dois pares
 // laterais. Os períodos do estudo IEVVA-20 são segundos na velocidade Normal.
+var stageSecondsPerBeat = 0;
 function addScore(light, seconds, beats, offset, energy, colors, optics, profile, fade) {
     var period = seconds * resonanceTempo;
     var preset = {light:light, period:period, wave:period, colors:colors,
@@ -14,7 +15,8 @@ function addScore(light, seconds, beats, offset, energy, colors, optics, profile
     // após os PARs e antes dos painéis, sem criar um relógio por equipamento.
     resonanceLayers.push({cob:[.035,.025,.025,.035],panel:[.075,.065,.065,.075],
         base:120+20*energy,depth:.60+.16*energy});
-    tapPhrases.push({beats:beats, offset:offset, move:Math.min(8,beats)});
+    tapPhrases.push({beats:beats, offset:offset, move:beats});
+    stageSecondsPerBeat = Math.max(stageSecondsPerBeat,seconds/beats);
     stageContrast.push(energy);
     stageFadeMs.push(fade);
     paletteAccents.push(profile);
@@ -240,7 +242,12 @@ function scoreMotion(kind,z,i,outer,side) {
         var split = resonanceBreath(z/3);
         return [side*swing*(1-split)+split*Math.sin(angle*1.28+i*2),Math.cos(angle+i*1.7*split)];
     }
-    if (kind===ignition) return [Math.sin(angle-i*.91),Math.cos(angle-i*.91)];
+    if (kind===ignition) {
+        // A frente ganha velocidade no ataque e desacelera no alto do arco.
+        var sweep=angle-i*(.84+.26*resonanceBreath(z/4));
+        sweep+=.21*Math.sin(sweep);
+        return [Math.sin(sweep),Math.cos(sweep)];
+    }
     if (kind===echo) {
         var lag = echoDelay(z,i), a = angle-lag*2*Math.PI;
         return [Math.sin(a)*(1-2*lag),Math.cos(a)*(1-2*lag)];
@@ -289,22 +296,30 @@ function stageMotion(preset,z,i,outer,side,flow) {
     var t = .18+.45*resonanceBreath(z/3);
     var kind = preset.light;
     if (kind===pendulum) t *= .45;
-    if (kind===kaleido || kind===gravity) t = .5+.4*resonanceBreath(z/2);
-    if (kind===rupture) t = .22+.54*resonanceBreath(z/2+i*.25);
+    if (kind===kaleido) t = .5+.4*resonanceBreath(z/2);
+    if (kind===gravity) t *= .46;
+    if (kind===rupture) t = .12+.33*resonanceBreath(z/2+i*.25);
+    if (kind===ignition) t *= .54;
     if (kind===ember) { base[0]*=.65; base[1]*=.65; }
-    if (kind===horizon && outer) t = .62+.2*resonanceBreath(z/3);
+    if (kind===horizon && outer) t = .72+.21*resonanceBreath(z/3);
     if (kind===sanctum && !outer) base[0] = side*.55*Math.sin(2*Math.PI*z);
     var pan=base[0]+t*(shape[0]-base[0]), tilt=base[1]+t*(shape[1]-base[1]);
-    if (!flow || !flow.motion) return [pan,tilt];
+    // Echo conserva o atraso entre aparelhos, com a resposta cada vez menor.
+    var echoGain=kind===echo ? .87-.17*echoDelay(z,i)*4 : 1;
+    if (!flow || !flow.motion) return [pan*echoGain,tilt*echoGain];
     var pair=outer ? 1 : -1, reach=outer ? flow.reach : 1-flow.reach;
     var phase=2*Math.PI*(z+pair*.22*flow.pair);
     var u=Math.sin(phase), v=Math.cos(phase), strength=flow.motion;
     if (kind===rupture) {
-        u=side*(2*flow.sweep-1)*(.28+.72*reach);
-        v*=reach;
+        // A quebra alterna os pares sem anular o ataque da frase rápida.
+        u=side*Math.sin(2*phase+Math.PI*flow.sweep)*(.54+.46*reach);
+        v=side*Math.cos(phase+flow.space*Math.PI);
+        strength*=.4;
     } else if (kind===ignition) {
-        u=side*Math.sin(phase+pair*Math.PI*flow.turn);
-        v*=.55+.45*reach;
+        phase-=i*.91+pair*.6*flow.turn;
+        u=Math.sin(phase);
+        v=Math.cos(phase)*(.65+.35*reach);
+        strength*=.62;
     } else if (kind===echo) {
         phase-=i*(.3+flow.turn);
         u=Math.sin(phase); v=Math.cos(phase);
@@ -315,10 +330,12 @@ function stageMotion(preset,z,i,outer,side,flow) {
     } else if (kind===gravity) {
         u=.32*(2*flow.turn-1)+side*.68*(1-2*flow.reach);
         v=-.64*flow.sweep;
+        strength*=.56;
     } else if (kind===rain) {
         u*=.38; v=Math.cos(phase+i*(.55+flow.turn));
     } else if (kind===horizon) {
         u=side*(.22+.78*flow.turn)*(.65+.35*reach); v*=.18;
+        strength*=.58;
     } else if (kind===ember) {
         u*=.34*reach; v*=.28;
     } else {
@@ -327,5 +344,5 @@ function stageMotion(preset,z,i,outer,side,flow) {
         var rest=resonanceSmooth((flow.turn-.72)/.20)*stageExpression;
         pan*=1-rest; u*=1-rest;
     }
-    return [pan+(u-pan)*strength,tilt+(v-tilt)*strength];
+    return [(pan+(u-pan)*strength)*echoGain,(tilt+(v-tilt)*strength)*echoGain];
 }

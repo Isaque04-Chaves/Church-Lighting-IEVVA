@@ -24954,7 +24954,14 @@
    <Command>%20%20%20%20%20%20%20%20accentLevel%3Dopening%20%3F%20%28outer%3F255%3A145%29%20%3A%2064%2B191%2Awidth%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20aim%20%3D%20resonanceAim%28anchor%2CpanOffset%2CtiltOffset%29%3B</Command>
-   <Command>%20%20%20%20var%20dimmer%20%3D%20kind%3D%3D%3Dignition%20%3F%20Math.round%28255%2A%28.17%2B.83%2AresonanceAccent%28time%2Fpreset.wave%2Cindex%2A.59%2F3%2C.14%2C.48%29%29%29%20%3A%20255%3B</Command>
+   <Command>%20%20%20%20var%20dimmer%20%3D%20255%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%3D%3D%3Dignition%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20A%20resposta%20%C3%A2mbar%20segue%20o%20ataque%20principal%20sem%20fechar%20o%20feixe.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20spark%3Dtime%2Fpreset.wave-index%2A.59%2F3%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20fire%3DresonanceAccent%28spark%2C0%2C.14%2C.48%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20fire%2B%3D%281-fire%29%2A.54%2AresonanceAccent%28spark%2C.5%2C.17%2C.31%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20dimmer%3DMath.round%28255%2A%28.24%2B.76%2Afire%29%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20if%20%28preset.colors%20%26%26%20kind%20%21%3D%3D%20ignition%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Respira%C3%A7%C3%B5es%20em%20pares%20sem%20fechar%20os%20quatro%20feixes.</Command>
    <Command>%20%20%20%20%20%20%20%20var%20beat%20%3D%20time%2Fpreset.wave%3B</Command>
@@ -25155,6 +25162,7 @@
    <Command></Command>
    <Command>%2F%2F%20Segunda%20cole%C3%A7%C3%A3o.%20Uma%20linha%20de%2016%20PARs%2C%20quatro%20setores%20de%20luz%20e%20dois%20pares</Command>
    <Command>%2F%2F%20laterais.%20Os%20per%C3%ADodos%20do%20estudo%20IEVVA-20%20s%C3%A3o%20segundos%20na%20velocidade%20Normal.</Command>
+   <Command>var%20stageSecondsPerBeat%20%3D%200%3B</Command>
    <Command>function%20addScore%28light%2C%20seconds%2C%20beats%2C%20offset%2C%20energy%2C%20colors%2C%20optics%2C%20profile%2C%20fade%29%20%7B</Command>
    <Command>%20%20%20%20var%20period%20%3D%20seconds%20%2A%20resonanceTempo%3B</Command>
    <Command>%20%20%20%20var%20preset%20%3D%20%7Blight%3Alight%2C%20period%3Aperiod%2C%20wave%3Aperiod%2C%20colors%3Acolors%2C</Command>
@@ -25169,7 +25177,8 @@
    <Command>%20%20%20%20%2F%2F%20ap%C3%B3s%20os%20PARs%20e%20antes%20dos%20pain%C3%A9is%2C%20sem%20criar%20um%20rel%C3%B3gio%20por%20equipamento.</Command>
    <Command>%20%20%20%20resonanceLayers.push%28%7Bcob%3A%5B.035%2C.025%2C.025%2C.035%5D%2Cpanel%3A%5B.075%2C.065%2C.065%2C.075%5D%2C</Command>
    <Command>%20%20%20%20%20%20%20%20base%3A120%2B20%2Aenergy%2Cdepth%3A.60%2B.16%2Aenergy%7D%29%3B</Command>
-   <Command>%20%20%20%20tapPhrases.push%28%7Bbeats%3Abeats%2C%20offset%3Aoffset%2C%20move%3AMath.min%288%2Cbeats%29%7D%29%3B</Command>
+   <Command>%20%20%20%20tapPhrases.push%28%7Bbeats%3Abeats%2C%20offset%3Aoffset%2C%20move%3Abeats%7D%29%3B</Command>
+   <Command>%20%20%20%20stageSecondsPerBeat%20%3D%20Math.max%28stageSecondsPerBeat%2Cseconds%2Fbeats%29%3B</Command>
    <Command>%20%20%20%20stageContrast.push%28energy%29%3B</Command>
    <Command>%20%20%20%20stageFadeMs.push%28fade%29%3B</Command>
    <Command>%20%20%20%20paletteAccents.push%28profile%29%3B</Command>
@@ -25395,7 +25404,12 @@
    <Command>%20%20%20%20%20%20%20%20var%20split%20%3D%20resonanceBreath%28z%2F3%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20return%20%5Bside%2Aswing%2A%281-split%29%2Bsplit%2AMath.sin%28angle%2A1.28%2Bi%2A2%29%2CMath.cos%28angle%2Bi%2A1.7%2Asplit%29%5D%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20if%20%28kind%3D%3D%3Dignition%29%20return%20%5BMath.sin%28angle-i%2A.91%29%2CMath.cos%28angle-i%2A.91%29%5D%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%3D%3D%3Dignition%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20A%20frente%20ganha%20velocidade%20no%20ataque%20e%20desacelera%20no%20alto%20do%20arco.</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20sweep%3Dangle-i%2A%28.84%2B.26%2AresonanceBreath%28z%2F4%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20sweep%2B%3D.21%2AMath.sin%28sweep%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20return%20%5BMath.sin%28sweep%29%2CMath.cos%28sweep%29%5D%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20if%20%28kind%3D%3D%3Decho%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20lag%20%3D%20echoDelay%28z%2Ci%29%2C%20a%20%3D%20angle-lag%2A2%2AMath.PI%3B</Command>
    <Command>%20%20%20%20%20%20%20%20return%20%5BMath.sin%28a%29%2A%281-2%2Alag%29%2CMath.cos%28a%29%2A%281-2%2Alag%29%5D%3B</Command>
@@ -25444,22 +25458,30 @@
    <Command>%20%20%20%20var%20t%20%3D%20.18%2B.45%2AresonanceBreath%28z%2F3%29%3B</Command>
    <Command>%20%20%20%20var%20kind%20%3D%20preset.light%3B</Command>
    <Command>%20%20%20%20if%20%28kind%3D%3D%3Dpendulum%29%20t%20%2A%3D%20.45%3B</Command>
-   <Command>%20%20%20%20if%20%28kind%3D%3D%3Dkaleido%20%7C%7C%20kind%3D%3D%3Dgravity%29%20t%20%3D%20.5%2B.4%2AresonanceBreath%28z%2F2%29%3B</Command>
-   <Command>%20%20%20%20if%20%28kind%3D%3D%3Drupture%29%20t%20%3D%20.22%2B.54%2AresonanceBreath%28z%2F2%2Bi%2A.25%29%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%3D%3D%3Dkaleido%29%20t%20%3D%20.5%2B.4%2AresonanceBreath%28z%2F2%29%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%3D%3D%3Dgravity%29%20t%20%2A%3D%20.46%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%3D%3D%3Drupture%29%20t%20%3D%20.12%2B.33%2AresonanceBreath%28z%2F2%2Bi%2A.25%29%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%3D%3D%3Dignition%29%20t%20%2A%3D%20.54%3B</Command>
    <Command>%20%20%20%20if%20%28kind%3D%3D%3Dember%29%20%7B%20base%5B0%5D%2A%3D.65%3B%20base%5B1%5D%2A%3D.65%3B%20%7D</Command>
-   <Command>%20%20%20%20if%20%28kind%3D%3D%3Dhorizon%20%26%26%20outer%29%20t%20%3D%20.62%2B.2%2AresonanceBreath%28z%2F3%29%3B</Command>
+   <Command>%20%20%20%20if%20%28kind%3D%3D%3Dhorizon%20%26%26%20outer%29%20t%20%3D%20.72%2B.21%2AresonanceBreath%28z%2F3%29%3B</Command>
    <Command>%20%20%20%20if%20%28kind%3D%3D%3Dsanctum%20%26%26%20%21outer%29%20base%5B0%5D%20%3D%20side%2A.55%2AMath.sin%282%2AMath.PI%2Az%29%3B</Command>
    <Command>%20%20%20%20var%20pan%3Dbase%5B0%5D%2Bt%2A%28shape%5B0%5D-base%5B0%5D%29%2C%20tilt%3Dbase%5B1%5D%2Bt%2A%28shape%5B1%5D-base%5B1%5D%29%3B</Command>
-   <Command>%20%20%20%20if%20%28%21flow%20%7C%7C%20%21flow.motion%29%20return%20%5Bpan%2Ctilt%5D%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Echo%20conserva%20o%20atraso%20entre%20aparelhos%2C%20com%20a%20resposta%20cada%20vez%20menor.</Command>
+   <Command>%20%20%20%20var%20echoGain%3Dkind%3D%3D%3Decho%20%3F%20.87-.17%2AechoDelay%28z%2Ci%29%2A4%20%3A%201%3B</Command>
+   <Command>%20%20%20%20if%20%28%21flow%20%7C%7C%20%21flow.motion%29%20return%20%5Bpan%2AechoGain%2Ctilt%2AechoGain%5D%3B</Command>
    <Command>%20%20%20%20var%20pair%3Douter%20%3F%201%20%3A%20-1%2C%20reach%3Douter%20%3F%20flow.reach%20%3A%201-flow.reach%3B</Command>
    <Command>%20%20%20%20var%20phase%3D2%2AMath.PI%2A%28z%2Bpair%2A.22%2Aflow.pair%29%3B</Command>
    <Command>%20%20%20%20var%20u%3DMath.sin%28phase%29%2C%20v%3DMath.cos%28phase%29%2C%20strength%3Dflow.motion%3B</Command>
    <Command>%20%20%20%20if%20%28kind%3D%3D%3Drupture%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20u%3Dside%2A%282%2Aflow.sweep-1%29%2A%28.28%2B.72%2Areach%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20v%2A%3Dreach%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20A%20quebra%20alterna%20os%20pares%20sem%20anular%20o%20ataque%20da%20frase%20r%C3%A1pida.</Command>
+   <Command>%20%20%20%20%20%20%20%20u%3Dside%2AMath.sin%282%2Aphase%2BMath.PI%2Aflow.sweep%29%2A%28.54%2B.46%2Areach%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20v%3Dside%2AMath.cos%28phase%2Bflow.space%2AMath.PI%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20strength%2A%3D.4%3B</Command>
    <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dignition%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20u%3Dside%2AMath.sin%28phase%2Bpair%2AMath.PI%2Aflow.turn%29%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20v%2A%3D.55%2B.45%2Areach%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20phase-%3Di%2A.91%2Bpair%2A.6%2Aflow.turn%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20u%3DMath.sin%28phase%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20v%3DMath.cos%28phase%29%2A%28.65%2B.35%2Areach%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20strength%2A%3D.62%3B</Command>
    <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Decho%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20phase-%3Di%2A%28.3%2Bflow.turn%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20u%3DMath.sin%28phase%29%3B%20v%3DMath.cos%28phase%29%3B</Command>
@@ -25470,10 +25492,12 @@
    <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dgravity%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20u%3D.32%2A%282%2Aflow.turn-1%29%2Bside%2A.68%2A%281-2%2Aflow.reach%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20v%3D-.64%2Aflow.sweep%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20strength%2A%3D.56%3B</Command>
    <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Drain%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20u%2A%3D.38%3B%20v%3DMath.cos%28phase%2Bi%2A%28.55%2Bflow.turn%29%29%3B</Command>
    <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dhorizon%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20u%3Dside%2A%28.22%2B.78%2Aflow.turn%29%2A%28.65%2B.35%2Areach%29%3B%20v%2A%3D.18%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20strength%2A%3D.58%3B</Command>
    <Command>%20%20%20%20%7D%20else%20if%20%28kind%3D%3D%3Dember%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20u%2A%3D.34%2Areach%3B%20v%2A%3D.28%3B</Command>
    <Command>%20%20%20%20%7D%20else%20%7B</Command>
@@ -25482,7 +25506,7 @@
    <Command>%20%20%20%20%20%20%20%20var%20rest%3DresonanceSmooth%28%28flow.turn-.72%29%2F.20%29%2AstageExpression%3B</Command>
    <Command>%20%20%20%20%20%20%20%20pan%2A%3D1-rest%3B%20u%2A%3D1-rest%3B</Command>
    <Command>%20%20%20%20%7D</Command>
-   <Command>%20%20%20%20return%20%5Bpan%2B%28u-pan%29%2Astrength%2Ctilt%2B%28v-tilt%29%2Astrength%5D%3B</Command>
+   <Command>%20%20%20%20return%20%5B%28pan%2B%28u-pan%29%2Astrength%29%2AechoGain%2C%28tilt%2B%28v-tilt%29%2Astrength%29%2AechoGain%5D%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
    <Command>%2F%2F%20Par%C3%A2metros%20iniciais%20de%20ensaio%2C%20n%C3%A3o%20medi%C3%A7%C3%B5es%20fotom%C3%A9tricas.</Command>
@@ -25846,11 +25870,15 @@
    <Command>%20%20%20%20var%20beats%20%3D%20tapPhrases%5Bstate%5D.move%3B</Command>
    <Command>%20%20%20%20var%20maxRate%20%3D%20resonanceTempo%20%2F%20wave%3B</Command>
    <Command>%20%20%20%20%2F%2F%20Uma%20pequena%20margem%20evita%20alternar%20a%20divis%C3%A3o%20a%20cada%20toque%20perto%20do%20limite.</Command>
-   <Command>%20%20%20%20var%20load%20%3D%20clock.speed%20%2F%20%28beats%20%2A%20maxRate%29%3B</Command>
-   <Command>%20%20%20%20if%20%28clock.moveState%20%21%3D%3D%20state%20%7C%7C%20load%20%3E%200.98%20%7C%7C%20load%20%3C%200.92%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20clock.moveState%20%3D%20state%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Na%20grade%2C%20usar%20o%20mesmo%20limiar%20de%20prote%C3%A7%C3%A3o.%20Se%20apenas%20Ignition%20dobrar</Command>
+   <Command>%20%20%20%20%2F%2F%20a%20dura%C3%A7%C3%A3o%2C%20Echo%20ultrapassa%20seu%20percurso%20perto%20de%20110%20BPM.%20A%20cor%20segue</Command>
+   <Command>%20%20%20%20%2F%2F%20a%20frase%20original.%20A%20primeira%20cole%C3%A7%C3%A3o%20conserva%20o%20limite%20individual.</Command>
+   <Command>%20%20%20%20var%20load%20%3D%20state%3E%3D10%20%3F%20clock.speed%2AstageSecondsPerBeat%20%3A%20clock.speed%2F%28beats%2AmaxRate%29%3B</Command>
+   <Command>%20%20%20%20var%20changed%20%3D%20clock.moveState%21%3D%3Dstate%20%26%26%20%28clock.moveState%3C10%20%7C%7C%20state%3C10%29%3B</Command>
+   <Command>%20%20%20%20if%20%28changed%20%7C%7C%20load%20%3E%200.98%20%7C%7C%20load%20%3C%200.92%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20clock.divide%20%3D%20load%20%3E%200.95%3B</Command>
    <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20clock.moveState%20%3D%20state%3B</Command>
    <Command>%20%20%20%20if%20%28clock.divide%29%20beats%20%2A%3D%202%3B</Command>
    <Command>%20%20%20%20var%20rate%20%3D%20clock.speed%20%2F%20beats%3B</Command>
    <Command>%20%20%20%20var%20error%20%3D%20clock.beat%20%2F%20beats%20-%20%28moveTime%20%2F%20wave%20%2B%20dt%20%2A%20rate%29%3B</Command>
