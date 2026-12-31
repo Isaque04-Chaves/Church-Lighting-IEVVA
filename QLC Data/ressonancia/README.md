@@ -113,7 +113,13 @@ Para restabelecer a grade de dez, use `python ressonancia/botoes.py novas`. Conf
 
 [Simulador Performance offline](simulacao/performance.html) · Teste Impacto com o geral baixo. As oito bases são capturas estáticas do QLC+ 5.2.2 em Loopback. O gerador atualiza o motor e as texturas das duas prévias.
 
-[Operação e tempos dos controles](../controle-web/README.md#performance). O EFX 1100 sem aparelhos guarda Expressão (atributo 2), comando de acento (3), Impacto paralelo (4) e estilo de transição (5). Os scripts 1101–1121, 1122–1125 (toques curtos), 1126–1130 e 1131–1136 (pressão, soltura e renovação) e 1137–1140 (Impacto paralelo) são gerados com a função 960. O tempo de expressão de 0 a 100% é de aproximadamente 625 ms. A distribuição básica de 96 s segue o relógio da luz. Ignition, Echo e Rain usam Teto nos extremos e Frente do Altar no centro. Confira essas memórias antes do uso ao vivo.
+[Operação e tempos dos controles](../controle-web/README.md#performance). O EFX 1100 sem aparelhos guarda o pedido de retorno (atributo 1), Expressão (atributo 2), comando de acento (3), Impacto paralelo (4) e estilo de transição (5). Os scripts 1101–1121, 1122–1125 (toques curtos), 1126–1130 e 1131–1136 (pressão, soltura e renovação), 1137–1140 (Impacto paralelo) e 1141–1150 (retorno por destino) são gerados com a função 960. O tempo de expressão de 0 a 100% é de aproximadamente 625 ms. A distribuição básica de 96 s segue o relógio da luz. Ignition, Echo e Rain usam Teto nos extremos e Frente do Altar no centro. Confira essas memórias antes do uso ao vivo.
+
+### Retorno na sessão da mesa
+
+[Memória](memoria.js) guarda a última composição da grade ao sair dela. O pedido é consumido uma vez e precisa corresponder à ressonância anterior. Blackout, parada e trocas simultâneas têm prioridade. A retomada passa pela mesma viagem protegida de uma troca manual. A memória se perde ao reiniciar o motor.
+
+No banco 45, U3 canal 247 de visor publica `1 + expressão/5 + 21 × estilo`. O zero reserva uma leitura indisponível. O canal 248 publica `1 + 9 × posição na grade + paleta`, com posição e paleta iniciadas em zero. Sem composição anterior, publica 0. A web lê esses bytes sem escrever neles. Os indicadores de seleção e Sanctum continuam em 237–246.
 
 ### Evolução orgânica
 

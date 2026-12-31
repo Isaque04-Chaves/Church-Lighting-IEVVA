@@ -51,6 +51,10 @@ def performance(text):
     fields[1136] = ('Manter acento', 3, 'Engine.getFunctionAttribute(1100,3)==32 ? 40 : 32')
     for i, name in enumerate(['Suave','Direta','Imersiva','Suspensa','Expansiva']):
         fields[1126+i] = ('Transição ' + name, 5, str(i))
+    # O botão pede um destino explícito. O motor confere se ainda é o anterior.
+    for i in range(10):
+        name = re.search(fr'<Function ID="{1060+i}" Type="Script" Name="([^"]+)"', text)[1]
+        fields[1141+i] = ('Retomar ' + name, 1, f'{i+1} + (Engine.getFunctionAttribute(1100,1)<16 ? 16 : 0)')
     template = re.search(r'  <Function ID="982" .*?</Function>', text, re.S)[0]
     bank = template.replace('ID="982"', 'ID="1100"').replace('Comandos e BPM / Ressonância','Performance IEVVA')
     for tag, value in [('Height',100), ('Rotation',0), ('StartOffset',0)]:

@@ -218,18 +218,21 @@ with sync_playwright() as pw:
         other.evaluate('state.socket.close()')
         other.wait_for_function('vcRoot.inert')
         ready(other)
-        assert other.locator('.live-expression output').text_content()=='0%*'
-        assert other.locator('.live-tools option:checked').text_content()=='Suspensa*'
+        settings(0,'Suspensa')
         assert not sent(1)
-        # Selecionar a mesma indicação de referência também deve ser possível.
-        other.locator('.live-tools select').select_option('Suspensa')
+        # Uma aba aberta do zero não acompanhou nenhum FUNCTION anterior.
+        other.reload()
+        ready(other)
+        settings(0,'Suspensa')
+        assert not sent(1)
+        other.locator('.page-tab').nth(2).click()
         other.locator('.live-expression input').press('End')
         settings(100,'Suspensa')
         other.locator('.live-tools select').select_option('Suave')
         settings(100,'Suave')
-        assert len(sent(0))==2 and sent(1)==[f'QLC+API|setFunctionStatus|{fn}|1' for fn in [1129,1121,1126]]
+        assert len(sent(0))==2 and sent(1)==[f'QLC+API|setFunctionStatus|{fn}|1' for fn in [1121,1126]]
         assert not errors,errors
-        report['checks'].append('Expressão e Transição compartilhadas sem eco e referências sinalizadas após reconectar')
+        report['checks'].append('Expressão e Transição lidas da mesa após reconectar e recarregar sem reenviar comandos')
         if a.selecoes:
             check_selections(pages, frames)
             assert not errors, errors

@@ -26104,6 +26104,57 @@
    <Command>%20%20%20%20report%20%3D%20performanceWindow%28now%2C%20sequence%29%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
+   <Command>%2F%2F%20Um%20%C3%BAnico%20retorno%2C%20compartilhado%20pelos%20clientes%20e%20v%C3%A1lido%20s%C3%B3%20nesta%20sess%C3%A3o.</Command>
+   <Command>%2F%2F%20Guardar%20ao%20sair%20da%20partitura%20evita%20gravar%20cada%20passo%20de%20um%20fader%20no%20hist%C3%B3rico.</Command>
+   <Command>function%20stageMemory%28signal%29%20%7B</Command>
+   <Command>%20%20%20%20return%20%7Bsignal%3Asignal%2C%20previous%3Anull%2C%20settings%3A-1%2C%20feedback%3A-1%7D%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20stageStyle%28%29%20%7B</Command>
+   <Command>%20%20%20%20var%20style%3DEngine.getFunctionAttribute%281100%2C5%29%3B</Command>
+   <Command>%20%20%20%20return%20style%3E%3D0%20%26%26%20style%3C%3D4%20%26%26%20style%3D%3D%3DMath.floor%28style%29%20%3F%20style%20%3A%200%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20stageSnapshot%28%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28resonanceMode%3C10%29%20return%20null%3B</Command>
+   <Command>%20%20%20%20return%20%7Bmode%3AresonanceMode%2C%20palette%3Apalette.id%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20expression%3AEngine.getFunctionAttribute%281100%2C2%29%2C%20style%3AstageStyle%28%29%2C</Command>
+   <Command>%20%20%20%20%20%20%20%20speed%3Atap.period%20%3F%20-1%20%3A%20speedLevels.indexOf%28tap.manual%29%7D%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20rememberStage%28%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28resonanceMode%3E%3D10%29%20memory.previous%3DstageSnapshot%28%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20takeStageMemory%28blocked%29%20%7B</Command>
+   <Command>%20%20%20%20var%20signal%3DEngine.getFunctionAttribute%281100%2C1%29%3B</Command>
+   <Command>%20%20%20%20if%20%28memory.signal%3D%3D%3Dsignal%29%20return%20null%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Consumir%20inclusive%20comandos%20recusados.%20N%C3%A3o%20repetir%20ap%C3%B3s%20Blackout%20ou</Command>
+   <Command>%20%20%20%20%2F%2F%20recuperar%20outra%20composi%C3%A7%C3%A3o%20se%20um%20segundo%20cliente%20j%C3%A1%20alterou%20o%20palco.</Command>
+   <Command>%20%20%20%20memory.signal%3Dsignal%3B</Command>
+   <Command>%20%20%20%20var%20slot%3Dmemory.previous%3B</Command>
+   <Command>%20%20%20%20if%20%28blocked%20%7C%7C%20%21slot%20%7C%7C%20slot.mode%3D%3D%3DresonanceMode%20%7C%7C%20signal%2516%21%3D%3Dslot.mode-9%29%20return%20null%3B</Command>
+   <Command>%20%20%20%20memory.previous%3DstageSnapshot%28%29%3B</Command>
+   <Command>%20%20%20%20Engine.setFunctionAttribute%28982%2C2%2Cslot.palette%29%3B</Command>
+   <Command>%20%20%20%20Engine.setFunctionAttribute%281100%2C2%2Cslot.expression%29%3B</Command>
+   <Command>%20%20%20%20Engine.setFunctionAttribute%281100%2C5%2Cslot.style%29%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20Preservar%20o%20TAP%20em%20curso%2C%20inclusive%20o%20primeiro%20toque%20de%20uma%20medi%C3%A7%C3%A3o.</Command>
+   <Command>%20%20%20%20if%20%28slot.speed%3E%3D0%20%26%26%20%21tap.period%20%26%26%20%21tap.times.length%29</Command>
+   <Command>%20%20%20%20%20%20%20%20Engine.setFunctionAttribute%28982%2C5%2Cslot.speed%29%3B</Command>
+   <Command>%20%20%20%20return%20slot%3B</Command>
+   <Command>%7D</Command>
+   <Command>function%20stageMemoryFeedback%28expressionTarget%29%20%7B</Command>
+   <Command>%20%20%20%20%2F%2F%20%C3%9Altimos%20dois%20bytes%20livres%20do%20banco%2045%2C%20U3%20247%E2%80%93248.%20Zero%20no%20primeiro</Command>
+   <Command>%20%20%20%20%2F%2F%20byte%20indica%20que%20ainda%20n%C3%A3o%20h%C3%A1%20leitura.%20Uma%20amostra%20traz%20os%20dois%20ajustes.</Command>
+   <Command>%20%20%20%20var%20settings%3D1%2BMath.round%28expressionTarget%2F5%29%2B21%2AstageStyle%28%29%3B</Command>
+   <Command>%20%20%20%20var%20slot%3Dmemory.previous%3B</Command>
+   <Command>%20%20%20%20var%20previous%3Dslot%20%26%26%20slot.mode%21%3D%3DresonanceMode%20%3F%201%2B%28slot.mode-10%29%2A9%2Bslot.palette%20%3A%200%3B</Command>
+   <Command>%20%20%20%20if%20%28settings%21%3D%3Dmemory.settings%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20Engine.setFixture%2845%2C10%2Csettings%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20memory.settings%3Dsettings%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20if%20%28previous%21%3D%3Dmemory.feedback%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20Engine.setFixture%2845%2C11%2Cprevious%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20memory.feedback%3Dprevious%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%7D</Command>
+   <Command></Command>
    <Command>%2F%2F%20O%20espelho%20interno%20conserva%20a%20mistura%20normal%20do%20QLC%2B.%20S%C3%B3%20este%20motor%20escreve%20as%20luzes%20f%C3%ADsicas.</Command>
    <Command>function%20resonanceBlankFrame%28%29%20%7B</Command>
    <Command>%20%20%20%20return%20resonanceFixtures.map%28function%28fixture%29%20%7B</Command>
@@ -26423,6 +26474,7 @@
    <Command>%20%20%20%20stageExpression%20%3D%20k%3D%3D%3D3%20%3F%20expression%2A%281-.95%2Agesture.strength%29%20%3A%20expression%3B</Command>
    <Command>%20%20%20%20%2F%2F%20Ampliar%20os%20MOVEs%20sem%20alterar%20a%20mistura%20crom%C3%A1tica%20da%20composi%C3%A7%C3%A3o.</Command>
    <Command>%20%20%20%20motionExpression%20%3D%20k%3D%3D%3D2%20%7C%7C%20k%3D%3D%3D4%20%3F%20expression%2B%281-expression%29%2Agesture.strength%20%3A%20stageExpression%3B</Command>
+   <Command>%20%20%20%20return%20target%3B</Command>
    <Command>%7D</Command>
    <Command>function%20updateAccent%28gesture%2Ccommand%2Cnow%2Cblack%29%20%7B</Command>
    <Command>%20%20%20%20%2F%2F%20S%C3%B3%20o%20in%C3%ADcio%20arma%20o%20acento.%20Renova%C3%A7%C3%B5es%20atrasadas%20nunca%20o%20reativam.</Command>
@@ -26573,6 +26625,7 @@
    <Command>var%20speedFeedback%20%3D%20-1%3B</Command>
    <Command>var%20tap%20%3D%20tapClock%28%29%3B</Command>
    <Command>var%20palette%20%3D%20paletteClock%28%29%3B</Command>
+   <Command>var%20memory%20%3D%20stageMemory%28Engine.getFunctionAttribute%281100%2C1%29%29%3B</Command>
    <Command>Engine.setFunctionAttribute%28982%2C%202%2C%200%29%3B</Command>
    <Command>var%20resonanceFade%20%3D%20null%2C%20resonanceService%20%3D%20null%2C%20resonanceBaseline%20%3D%20null%3B</Command>
    <Command>%2F%2F%20A%20onda%20local%20pode%20recuperar%20a%20fase%20ap%C3%B3s%20atraso.%20Os%20deslocamentos%20entre</Command>
@@ -26619,7 +26672,7 @@
    <Command>%20%20%20%20if%20%28worshipFade%20%26%26%20worshipBlend%28base%2CworshipFade%2Cnow%29%29%20worshipFade%3Dnull%3B</Command>
    <Command>%7D</Command>
    <Command></Command>
-   <Command>function%20activateState%28command%2C%20now%29%20%7B</Command>
+   <Command>function%20activateState%28command%2C%20now%2C%20restored%29%20%7B</Command>
    <Command>%20%20%20%20var%20previousState%20%3D%20resonanceMode%3B</Command>
    <Command>%20%20%20%20if%20%28previousState%20%3C%200%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20effect%20%3D%200%3B%20effect%20%3C%20resonanceEffectFunctions.length%3B%20effect%2B%2B%29%20%7B</Command>
@@ -26629,8 +26682,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20gesture.kind%20%3D%20impact.kind%20%3D%200%3B</Command>
    <Command>%20%20%20%20var%20incoming%20%3D%20resonanceStates%5Bcommand%20-%201%5D%3B</Command>
-   <Command>%20%20%20%20var%20style%20%3D%20incoming.colors%20%3F%20Engine.getFunctionAttribute%281100%2C5%29%20%3A%200%3B</Command>
-   <Command>%20%20%20%20if%20%28%21%28style%3E%3D0%20%26%26%20style%3C%3D4%29%29%20style%3D0%3B</Command>
+   <Command>%20%20%20%20var%20style%20%3D%20restored%20%3F%20restored.style%20%3A%20incoming.colors%20%3F%20stageStyle%28%29%20%3A%200%3B</Command>
    <Command>%20%20%20%20var%20washMs%20%3D%20%5B0%2C260%2C3600%2C2100%2C1750%5D%5Bstyle%5D%3B</Command>
    <Command>%20%20%20%20var%20outgoing%20%3D%20resonanceStates%5BpreviousState%5D%3B</Command>
    <Command>%20%20%20%20var%20continuousMoves%20%3D%20%21resonanceFade%20%26%26%20outgoing%20%26%26%20outgoing.anchor%20%3D%3D%3D%20incoming.anchor%20%26%26</Command>
@@ -26664,12 +26716,17 @@
    <Command>%20%20%20%20%20%20%20%20resonanceBlackout%20%3D%20black%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%2F%2F%20O%20Blackout%20mant%C3%A9m%20a%20composi%C3%A7%C3%A3o%20em%20curso.%20Parada%20e%20devolu%C3%A7%C3%A3o%20continuam%20dispon%C3%ADveis.</Command>
-   <Command>%20%20%20%20if%20%28request%20%21%3D%3D%20resonanceRequest%29%20%7B</Command>
+   <Command>%20%20%20%20var%20restored%3DtakeStageMemory%28black%20%7C%7C%20request%21%3D%3DresonanceRequest%29%3B</Command>
+   <Command>%20%20%20%20if%20%28restored%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20activateState%28restored.mode%2B1%2Cnow%2Crestored%29%3B</Command>
+   <Command>%20%20%20%20%7D%20else%20if%20%28request%20%21%3D%3D%20resonanceRequest%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20command%20%3D%20request%20%3E%3D%2032%20%3F%2010%20%2B%20request%20%25%2032%20%3A%20request%20%25%2016%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28request%20%3C%2032%20%26%26%20command%20%3D%3D%3D%2011%29%20command%20%3D%20resonanceStop%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28%21black%20%26%26%20command%20%3E%3D%201%20%26%26%20command%20%3C%20resonanceStop%20%26%26%20command%20-%201%20%21%3D%3D%20resonanceMode%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20rememberStage%28%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20activateState%28command%2C%20now%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D%20else%20if%20%28command%20%3D%3D%3D%20resonanceStop%20%26%26%20resonanceMode%20%3E%3D%200%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20rememberStage%28%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceService%20%3D%20resonanceRest%28base%2C%20resonanceComposed%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceBaseline%20%3D%20captureLightBase%28base%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceGuard%20%3D%200%3B</Command>
@@ -26690,6 +26747,7 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20if%20%28bypass%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceMode%20%3E%3D%200%20%7C%7C%20resonanceService%20%7C%7C%20resonanceFade%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20rememberStage%28%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceFade%20%3D%20%7Bfrom%3AresonanceCopy%28resonanceComposed%29%2C%20start%3Anow%2C%20length%3AengineTiming.returnMs%7D%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceMode%20%3D%20-1%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceService%20%3D%20null%3B</Command>
@@ -26788,7 +26846,8 @@
    <Command>%20%20%20%20readTempo%28now%2C%20dt%29%3B</Command>
    <Command>%20%20%20%20blendWorshipCue%28base%2C%20black%2C%20now%29%3B</Command>
    <Command>%20%20%20%20resolveCommands%28base%2C%20black%2C%20now%29%3B</Command>
-   <Command>%20%20%20%20liveUpdate%28now%2Cdt%2Cblack%29%3B</Command>
+   <Command>%20%20%20%20var%20expressionTarget%3DliveUpdate%28now%2Cdt%2Cblack%29%3B</Command>
+   <Command>%20%20%20%20stageMemoryFeedback%28expressionTarget%29%3B</Command>
    <Command>%20%20%20%20advanceClocks%28dt%2C%20interval%20%2F%201000%29%3B</Command>
    <Command>%20%20%20%20publishStage%28composeStage%28base%2C%20now%29%2C%20black%2C%20now%29%3B</Command>
    <Command>%20%20%20%20recordPerformance%28now%2C%20interval%2C%20mirrorUnstable%2C%20black%29%3B</Command>
@@ -27886,6 +27945,66 @@
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
    <Command>Engine.setFunctionAttribute%281100%2C4%2CEngine.getFunctionAttribute%281100%2C4%29%3D%3D32%20%3F%2040%20%3A%2032%29%3B</Command>
+  </Function>
+  <Function ID="1141" Type="Script" Name="Retomar Rupture" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C1%2C1%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
+  </Function>
+  <Function ID="1142" Type="Script" Name="Retomar Ignition" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C1%2C2%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
+  </Function>
+  <Function ID="1143" Type="Script" Name="Retomar Echo" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C1%2C3%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
+  </Function>
+  <Function ID="1144" Type="Script" Name="Retomar Kaleido" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C1%2C4%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
+  </Function>
+  <Function ID="1145" Type="Script" Name="Retomar Pendulum" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C1%2C5%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
+  </Function>
+  <Function ID="1146" Type="Script" Name="Retomar Gravity" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C1%2C6%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
+  </Function>
+  <Function ID="1147" Type="Script" Name="Retomar Rain" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C1%2C7%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
+  </Function>
+  <Function ID="1148" Type="Script" Name="Retomar Horizon" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C1%2C8%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
+  </Function>
+  <Function ID="1149" Type="Script" Name="Retomar Ember" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C1%2C9%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
+  </Function>
+  <Function ID="1150" Type="Script" Name="Retomar Sanctum" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281100%2C1%2C10%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
   </Function>
  </Engine>
  <VirtualConsole>

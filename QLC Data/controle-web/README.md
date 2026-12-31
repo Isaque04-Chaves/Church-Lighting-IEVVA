@@ -34,7 +34,7 @@ Antes do primeiro ajuste, o pad lê os dois eixos publicados pelo QLC+ para pres
 
 Os indicadores internos de foco e seleção continuam recebendo o pulso da mesa. O painel conserva o valor bruto e a hora de recepção sem redesenhar os controles ocultos. Só recalcula os destaques quando o estado muda, uma indicação temporária termina ou a leitura perde ou recupera a validade. O PIN local evita acesso acidental. Use rede privada de operação.
 
-Em **Ressonância**, Expressão e Transição acompanham os comandos recebidos do QLC+ em todos os navegadores conectados, mesmo em outra aba. O asterisco marca uma referência local. Ao abrir o painel, os valores de referência são 100% e Suave. Ao reconectar, o navegador conserva o último comando observado. A API não fornece o histórico desses dois ajustes. O asterisco sai quando a mesa publica um novo comando. Nada é reaplicado automaticamente.
+Em **Ressonância**, Expressão e Transição acompanham os comandos da mesa. Após abrir ou reconectar, o painel lê os dois valores do motor em U3. Um asterisco indica uma referência local enquanto falta confirmação. A leitura nunca reaplica os ajustes.
 
 Os faders de nível e efeito são horizontais. O pad dos MOVEs conserva Pan na horizontal e Tilt na vertical. Para ajustar um fader, toque e solte ou arraste na direção da faixa. Deslizar a página sobre um fader horizontal não deve alterar o nível. Com mouse, selecione o fader antes de usar a roda.
 
@@ -47,6 +47,7 @@ Toda a moldura de TAP BPM recebe o toque, inclusive a leitura. Apenas o cartão 
 | [operadores.html](operadores.html) | Estrutura, bibliotecas nativas, painel, status, diálogo de acesso e referências de cache |
 | [operadores.css](operadores.css) | Estilos responsivos, cores, indicadores, texturas incorporadas |
 | [operadores.js](operadores.js) | Compatibilidade, adaptação da Virtual Console, seleções, níveis, velocidade, Tap, paletas e estados |
+| [composicao.js](composicao.js) | Memória compartilhada de uma composição, leitura dos ajustes e sugestões locais |
 | [palco.js](palco.js) | Estado do palco, edição RGBW e leituras técnicas dos quatro MOVEs |
 | [palco.css](palco.css) | Temas, geometria e animações da superfície de operação |
 | [arte-palco.js](arte-palco.js) | Oito símbolos de Culto e dez animações procedurais locais |
@@ -83,7 +84,9 @@ Atualize o QXW e os arquivos web juntos. Os quadros nativos 3000 a 3002 organiza
 
 Instale juntos o QXW atualizado e os arquivos web. Ressonância abre sempre na grade Performance. Os oito atalhos ficam no seletor **Culto** acima das ressonâncias e usam os mesmos comandos e indicadores da aba Culto. A **Paleta** fica abaixo da grade. TAP, velocidade, intensidade geral, Parar efeitos e Blackout continuam independentes.
 
-- **Expressão** ajusta a variação de luz e a amplitude de movimento em passos de 5%. Em 0% a composição estabiliza, em 100% usa o desenho completo. O relógio continua. O controle mostra a solicitação local. Após reconectar ou trocar de tablet, reaplique o valor desejado.
+- **Expressão** ajusta a variação de luz e a amplitude de movimento em passos de 5%. Em 0% a composição estabiliza, em 100% usa o desenho completo. O relógio continua.
+- **Voltar** traz a última ressonância da grade, sua paleta, Expressão, Transição e velocidade manual. No celular, procure a seta de retorno junto ao nome e à paleta. A memória pertence à sessão da mesa e fica disponível após uma troca ou parada. Ao retornar de uma ressonância ativa, as duas se alternam. O geral e o TAP atual são preservados. Um TAP antigo não é reativado. Parar efeitos, Blackout, acentos e fumaça nunca são reproduzidos pela memória.
+- **Sugestão** destaca no máximo um comando com uma estrela. Por exemplo, Louvor pode sugerir uma ressonância conforme o andamento ou um acento conforme a energia atual. Durante a fala, o guia pode sugerir Suspensão se houver efeito ativo. A decisão de tocar é sempre do operador. Blackout bloqueia o retorno e as sugestões.
 - Com uma ressonância ativa, **toque** por menos de 200 ms para executar o pulso completo. Impacto dura 620 ms, Expansão 2,2 s, Suspensão 2,6 s e Crescendo 4,2 s. **Segure** por 200 ms ou mais para sustentar e solte para voltar suavemente à composição. O ataque começa no primeiro contato. Também funciona com Espaço ou Enter. Em tablets na horizontal, marque o TAP à esquerda com o outro polegar. Os quatro acentos ficam à direita.
 - Enquanto segura **Expansão**, **Suspensão** ou **Crescendo**, toque ou segure **Impacto** com outro dedo. O branco se sobrepõe ao efeito em curso. Cada dedo pode ser solto separadamente e o primeiro efeito mantém sua fase.
 - **Impacto** sustenta o branco nos PARs e painéis após 100 ms de subida. Ao soltar, a cor reaparece do fundo e das bordas para o centro em 0,85 s. Teste com o geral baixo. **Suspensão** recolhe os lados e os painéis em 420 ms, mesmo com Expressão a zero, e retorna em 1,65 s.

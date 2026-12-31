@@ -61,6 +61,7 @@ node verificacao/validar-pan-relativo.cjs COPIA.qxw PORTA /tmp/ievva-sessao/pan.
 python verificacao/validar-ressonancia-web.py COPIA.qxw PORTA --somente-layout
 python verificacao/validar-reconexao-web.py --workspace COPIA.qxw --porta PORTA --saida /tmp/ievva-sessao/reconexao.json
 python verificacao/validar-navegacao-multicliente.py --workspace COPIA.qxw --porta PORTA --saida /tmp/ievva-sessao/navegacao.json --selecoes
+python verificacao/validar-memoria-web.py --workspace COPIA.qxw --porta PORTA
 python verificacao/validar-rgbw-web.py --workspace COPIA.qxw --porta PORTA
 ```
 

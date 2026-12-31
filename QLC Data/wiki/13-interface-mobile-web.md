@@ -19,4 +19,6 @@ Abra a engrenagem no modo Operador. Escolha **Pulse** (ciano), **Studio** (âmba
 
 Em Ressonância, a barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
 
+A estrela sugere uma opção para a cena atual. Toque apenas se quiser usá-la. Para voltar à ressonância anterior, confira o nome e a paleta ao lado da seta de retorno. O comando recupera os ajustes da composição, conserva o geral e mantém o TAP em curso. Essa memória é compartilhada entre as telas até o motor reiniciar.
+
 [Voltar ao guia](../README.md)

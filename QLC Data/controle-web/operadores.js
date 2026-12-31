@@ -1062,7 +1062,12 @@ function observePerformance(fn) {
   const setting=fn>=1101 && fn<=1121 ? expressionSetting :
     fn>=1126 && fn<=1130 ? transitionSetting : null;
   if (!setting) return;
-  setting.index=fn-setting.base;
+  composicao.invalidate();
+  confirmPerformance(setting,fn-setting.base);
+}
+function confirmPerformance(setting,index) {
+  if (setting.known && setting.index===index && setting.pending==null) return;
+  setting.index=index;
   setting.known=true;
   if (setting.index===setting.pending) setting.pending=null;
   setting.dirty=true;
@@ -1144,6 +1149,7 @@ function performancePanel(page, sliders, intensity) {
     bindAccent(button,i,liveCommand);
     group.append(button);
   });
+  composicao.mount(page);
   const drawer=document.createElement('details');
   drawer.className='smoke-drawer';
   drawer.innerHTML='<summary>Fumaça · duas máquinas <span></span></summary>';
@@ -1200,6 +1206,7 @@ function requestResonance(fn,code) {
 }
 
 function resonanceReset() {
+  composicao.reset();
   resetBeatGuide();
   for (const setting of performanceSettings) {
     setting.pending=null;
@@ -1281,6 +1288,7 @@ function resonanceRefresh() {
     name ? name + (paused ? ' · Em pausa' : ' · Ativo') : 'Inativo';
   if (view.statusName.textContent !== text) view.statusName.textContent = text;
   if (!changed) return;
+  if (view.code!==code) composicao.invalidate();
   view.code = code;
   view.requested = requested;
   for (const [key, element] of view.cards) {

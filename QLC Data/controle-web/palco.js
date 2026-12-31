@@ -167,6 +167,10 @@ const palco = (() => {
     if (!message.startsWith('QLC+API|getChannelsValues|')) return false;
     const fields=message.split('|');
     const count=(fields.length-2)/4;
+    if (fields[2]==='247' && fields[6]==='248' && count===2) {
+      composicao.receive(fields);
+      return true;
+    }
     const mix=mixes.find(item=>item.first===Number(fields[2]));
     if(mix) {
       finishRelease(mix,fields,count);
@@ -194,6 +198,7 @@ const palco = (() => {
     const fresh=Date.now()-operatorOutputAt<=3500;
     const cue=fresh && operatorSelectedGroups.get(0);
     const current=cue && widget(6+cue*3)?.caption;
+    composicao.refresh(now,cue,current,black,query);
     const live=document.querySelector('.resonance-status span')?.textContent;
     if(request && (request.button.getAttribute('aria-pressed')==='true'||now-request.time>3000)){
       request.button.classList.remove('sent');

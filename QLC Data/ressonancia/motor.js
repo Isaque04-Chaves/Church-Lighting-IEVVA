@@ -317,6 +317,7 @@ function liveUpdate(now, dt, black) {
     stageExpression = k===3 ? expression*(1-.95*gesture.strength) : expression;
     // Ampliar os MOVEs sem alterar a mistura cromática da composição.
     motionExpression = k===2 || k===4 ? expression+(1-expression)*gesture.strength : stageExpression;
+    return target;
 }
 function updateAccent(gesture,command,now,black) {
     // Só o início arma o acento. Renovações atrasadas nunca o reativam.
@@ -467,6 +468,7 @@ var speedTarget = 1, resonanceSpeed = 1, speedFrom = 1, speedElapsed = engineTim
 var speedFeedback = -1;
 var tap = tapClock();
 var palette = paletteClock();
+var memory = stageMemory(Engine.getFunctionAttribute(1100,1));
 Engine.setFunctionAttribute(982, 2, 0);
 var resonanceFade = null, resonanceService = null, resonanceBaseline = null;
 // A onda local pode recuperar a fase após atraso. Os deslocamentos entre
@@ -513,7 +515,7 @@ function blendWorshipCue(base, black, now) {
     if (worshipFade && worshipBlend(base,worshipFade,now)) worshipFade=null;
 }
 
-function activateState(command, now) {
+function activateState(command, now, restored) {
     var previousState = resonanceMode;
     if (previousState < 0) {
         for (var effect = 0; effect < resonanceEffectFunctions.length; effect++) {
@@ -523,8 +525,7 @@ function activateState(command, now) {
     }
     gesture.kind = impact.kind = 0;
     var incoming = resonanceStates[command - 1];
-    var style = incoming.colors ? Engine.getFunctionAttribute(1100,5) : 0;
-    if (!(style>=0 && style<=4)) style=0;
+    var style = restored ? restored.style : incoming.colors ? stageStyle() : 0;
     var washMs = [0,260,3600,2100,1750][style];
     var outgoing = resonanceStates[previousState];
     var continuousMoves = !resonanceFade && outgoing && outgoing.anchor === incoming.anchor &&
@@ -558,12 +559,17 @@ function resolveCommands(base, black, now) {
         resonanceBlackout = black;
     }
     // O Blackout mantém a composição em curso. Parada e devolução continuam disponíveis.
-    if (request !== resonanceRequest) {
+    var restored=takeStageMemory(black || request!==resonanceRequest);
+    if (restored) {
+        activateState(restored.mode+1,now,restored);
+    } else if (request !== resonanceRequest) {
         var command = request >= 32 ? 10 + request % 32 : request % 16;
         if (request < 32 && command === 11) command = resonanceStop;
         if (!black && command >= 1 && command < resonanceStop && command - 1 !== resonanceMode) {
+            rememberStage();
             activateState(command, now);
         } else if (command === resonanceStop && resonanceMode >= 0) {
+            rememberStage();
             resonanceService = resonanceRest(base, resonanceComposed);
             resonanceBaseline = captureLightBase(base);
             resonanceGuard = 0;
@@ -584,6 +590,7 @@ function resolveCommands(base, black, now) {
     }
     if (bypass) {
         if (resonanceMode >= 0 || resonanceService || resonanceFade) {
+            rememberStage();
             resonanceFade = {from:resonanceCopy(resonanceComposed), start:now, length:engineTiming.returnMs};
             resonanceMode = -1;
             resonanceService = null;
@@ -682,7 +689,8 @@ while (true) {
     readTempo(now, dt);
     blendWorshipCue(base, black, now);
     resolveCommands(base, black, now);
-    liveUpdate(now,dt,black);
+    var expressionTarget=liveUpdate(now,dt,black);
+    stageMemoryFeedback(expressionTarget);
     advanceClocks(dt, interval / 1000);
     publishStage(composeStage(base, now), black, now);
     recordPerformance(now, interval, mirrorUnstable, black);

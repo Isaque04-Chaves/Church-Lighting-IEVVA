@@ -229,3 +229,50 @@ c.paletteSelect(clock,1,3210,true);
 const start=c.paletteApply(clock,sample(),3210,8,10);
 assert.deepEqual(start.slice(0,24),base.slice(0,24));
 console.log('PASS troca de paleta durante Impacto sem branco residual');
+
+// A memória pertence ao motor. O navegador pede um destino sem escrever em U3.
+const attrs={982:{2:0,5:4},1100:{1:100,2:0,5:4}};
+const monitor=[];
+const ctx=vm.createContext({Engine:{
+  getFunctionAttribute:(id,at)=>attrs[id][at],
+  setFunctionAttribute:(id,at,value)=>{attrs[id][at]=value;},
+  setFixture:(id,at,value)=>{assert.equal(id,45);monitor.push([at,value]);}
+}});
+vm.runInContext(script.split('Engine.stopOnExit(false);')[0],ctx);
+ctx.memory=ctx.stageMemory(100);
+ctx.palette=ctx.paletteClock();
+ctx.tap=ctx.tapClock();
+for (let mode=10;mode<20;mode++) {
+  ctx.resonanceMode=mode;
+  ctx.palette.id=mode%9;
+  attrs[1100][2]=0;
+  attrs[1100][5]=4;
+  ctx.tap.manual=70;
+  ctx.rememberStage();
+  ctx.resonanceMode=mode===19 ? 10 : mode+1;
+  monitor.length=0;
+  ctx.memory.settings=ctx.memory.feedback=-1;
+  ctx.stageMemoryFeedback(0);ctx.stageMemoryFeedback(0);
+  assert.deepEqual(monitor,[[10,85],[11,1+(mode-10)*9+mode%9]]);
+  // Uma tela com destino antigo nunca deve chamar outro efeito.
+  const press=()=>vm.runInContext(commands[1141+mode-10],ctx);
+  vm.runInContext(commands[1141+ctx.resonanceMode-10],ctx);
+  assert.equal(ctx.takeStageMemory(false),null);
+  press();
+  assert.equal(ctx.takeStageMemory(true),null);
+  assert.equal(ctx.takeStageMemory(false),null);
+  attrs[1100][2]=100;
+  attrs[1100][5]=1;
+  attrs[982][5]=4;
+  ctx.tap.times=mode%2 ? [100] : [];
+  press();
+  assert.equal(ctx.takeStageMemory(false).mode,mode);
+  assert.equal(attrs[1100][2],0);
+  assert.equal(attrs[1100][5],4);
+  assert.equal(attrs[982][2],mode%9);
+  assert.equal(attrs[982][5],mode%2 ? 4 : 3);
+  assert.equal(ctx.memory.previous.mode,ctx.resonanceMode);
+  assert.equal(ctx.memory.previous.expression,100);
+  assert.equal(ctx.takeStageMemory(false),null);
+}
+console.log('PASS dez retornos, destino obsoleto, bloqueio, primeiro toque e feedback diferencial');

@@ -13,7 +13,7 @@ O QLC+ 5.3.1 no computador da igreja hospeda o painel e a conexão de comandos. 
 python instalar-controle.py --web-dir "CAMINHO DA PASTA WEB DO QLC+"
 ```
 
-O instalador verifica os dois recursos nativos e sobrescreve os nove arquivos IEVVA listados no [guia do cliente](README.md). A atualização usa o mesmo comando. Mantenha os recursos nativos no diretório. Use permissão administrativa apenas se exigida para gravar a pasta da instalação.
+O instalador verifica os dois recursos nativos e sobrescreve os arquivos IEVVA listados no [guia do cliente](README.md). A atualização usa o mesmo comando. Mantenha os recursos nativos no diretório. Use permissão administrativa apenas se exigida para gravar a pasta da instalação.
 
 ## 2. Habilite o servidor
 
@@ -34,7 +34,7 @@ Limite o acesso à rede privada e aos equipamentos autorizados. Confira o firewa
 | Conexão recusada também no PC | Confira processo, servidor web em execução e porta. Evite duas instâncias disputando a mesma porta. |
 | Página nativa abre, painel dá 404 | Confira o caminho e reinstale na pasta web que contém os dois recursos nativos. |
 | Funciona apenas no PC | Confira IPv4 atual, Wi-Fi correto, isolamento e regra de firewall. No tablet, 127.0.0.1 é o próprio tablet. |
-| Abre mas pede versão compatível | Confira o QLC+ 5.3.1, o QXW em uso e os nove arquivos da mesma revisão. Feche e reabra a página. Se necessário, limpe os dados desse site. |
+| Abre mas pede versão compatível | Confira o QLC+ 5.3.1, o QXW em uso e os arquivos web da mesma revisão. Feche e reabra a página. Se necessário, limpe os dados desse site. |
 | Sem texturas ou com controles antigos | Atualize CSS, HTML e scripts juntos. Confira a revisão em cache e recarregue os clientes. |
 | Fica reconectando | Confira `/vc.json`, o serviço WebSocket `/qlcplusWS` e o [diagnóstico](../wiki/estabilidade-qlc.md). Assuma a operação no desktop. |
 
