@@ -60,8 +60,11 @@ node verificacao/validar-recepcao.cjs COPIA.qxw PORTA
 node verificacao/validar-pan-relativo.cjs COPIA.qxw PORTA /tmp/ievva-sessao/pan.json
 python verificacao/validar-ressonancia-web.py COPIA.qxw PORTA --somente-layout
 python verificacao/validar-reconexao-web.py --workspace COPIA.qxw --porta PORTA --saida /tmp/ievva-sessao/reconexao.json
+python verificacao/validar-navegacao-multicliente.py --workspace COPIA.qxw --porta PORTA --saida /tmp/ievva-sessao/navegacao.json --selecoes
 python verificacao/validar-rgbw-web.py --workspace COPIA.qxw --porta PORTA
 ```
+
+**Seleções em dois navegadores.** Use uma cópia nova com `--somente-interno`. A opção `--selecoes` acrescenta à navegação o acionamento dos nove grupos de `operacao/selecoes.json` e dos botões de posição, cor, óptica e coreografia dos MOVEs. O verificador compara o destaque e o estado acessível nos dois clientes, confere a parada das coreografias e verifica se o observador ficou na aba local sem reenviar comandos. Esse percurso altera a sessão de teste. Omita a opção para o ensaio curto.
 
 **Indicadores de U3.** Abra uma cópia nova com `--somente-interno` e use `--loopback`. O ensaio percorre as 20 composições, compara os valores brutos com a seleção da console e confere a liberação por Parar efeitos. Cada indicador deve passar de 128 na entrada para 255 quando ativo e voltar a zero ao sair. Os canais 249–256 ficam livres. Rupture usa o 267 e Ignition usa o 268. Essa leitura cobre o retorno interno do QLC+, sem medir a saída USB.
 

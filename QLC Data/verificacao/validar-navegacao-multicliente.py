@@ -9,6 +9,8 @@ p = ArgumentParser(description=__doc__)
 p.add_argument('--workspace', required=True, type=Path)
 p.add_argument('--porta', type=int, default=9999)
 p.add_argument('--saida', required=True, type=Path)
+p.add_argument('--selecoes', action='store_true',
+               help='Percorre também as seleções de Culto, Cores e Movimentos. Modifica a sessão isolada.')
 a = p.parse_args()
 r = E.parse(str(a.workspace))
 n = {'q': r.getroot().nsmap[None]}
@@ -17,6 +19,68 @@ if (sorted(E.QName(x).localname for x in links) != ['Input','Output'] or
         any(x.get('Plugin')!='Loopback' or x.get('Line')!='0' or x.getparent().get('ID')!='2' for x in links)):
     p.error('Exige uma cópia com apenas Loopback interno de U3.')
 report = {'success': False, 'physicalOutput': False, 'checks': []}
+
+
+def check_selections(pages, frames):
+    controller, observer = pages
+    controller.set_viewport_size({'width': 1280, 'height': 800})
+    observer.locator('.page-tab').nth(2).click()
+    for group in frames:
+        group.clear()
+    source = Path(__file__).resolve().parents[1] / 'operacao' / 'selecoes.json'
+    groups = {g['name']: [b['widget'] for b in g['buttons']]
+              for g in json.loads(source.read_text(encoding='utf-8'))['groups']}
+    counts = {}
+
+    def panel(tab, section=None):
+        controller.locator('.page-tab').nth(tab).click()
+        if section is not None:
+            controller.locator('.panel-switch:visible button').nth(section).click()
+
+    def select_all(name, ids):
+        for widget in ids:
+            button = controller.locator(f'.vc-button[data-id="{widget}"]')
+            button.evaluate("b => { const d=b.closest('details'); if (d) d.open=true; }")
+            button.click(timeout=3500)
+            for client in pages:
+                client.wait_for_function("""([id, ids]) => ids.every(k => {
+                  const b = state.widgets[k].el;
+                  return b.classList.contains('operator-selected') === (k === id)
+                      && b.getAttribute('aria-pressed') === String(k === id);
+                })""", arg=[widget, ids], timeout=3500)
+        counts[name] = len(ids)
+
+    panel(0)
+    for name in ('culto', 'ritmo-geral'):
+        select_all(name, groups.pop(name))
+    for section, names in enumerate([('cor-par', 'ritmo-par', 'borda-par'),
+                                      ('cor-estrobo', 'ritmo-estrobo'), ('temperatura-cob', 'ritmo-cob')]):
+        panel(1, section)
+        for name in names:
+            select_all(name, groups.pop(name))
+    assert not groups, f'Grupos ainda não testados: {list(groups)}'
+    stop = controller.get_by_role('button', name='PARAR EFEITOS', exact=True)
+    stop.click()
+    panel(3, 0)
+    select_all('posições', [900, 901, 902, 903, 904, 905, 906, 907, 910, 909, 908])
+    select_all('cores-moves', [2160, 2161, 2162, 2163, 2170, 2171, 2172, 2173])
+    panel(3, 2)
+    select_all('óptica', [2121, 2123, 2124, 2125, 2725, 2726])
+    panel(3, 1)
+    dances = [2720, 2721, 2722, 2723]
+    select_all('coreografias', dances)
+    controller.locator('.vc-button[data-id="2724"]').click()
+    for client in pages:
+        client.wait_for_function("""ids => ids.every(k =>
+          state.widgets[k].el.getAttribute('aria-pressed') === 'false')""", arg=dances, timeout=3500)
+    stop.click()
+    assert observer.evaluate('state.selectedPage') == 2
+    assert all(msg.startswith(('QLC+API|get', 'QLC+API|isProjectLoaded')) for msg in frames[1])
+    assert not any(msg.startswith('VC_PAGE|') for msg in frames[0])
+    report['selections'] = counts
+    report['checks'].append(f'{sum(counts.values())} seleções exclusivas nos dois clientes, sem eco do observador')
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
     contexts = [browser.new_context(viewport={'width': 390, 'height': 844}) for _ in range(2)]
@@ -166,6 +230,9 @@ with sync_playwright() as pw:
         assert len(sent(0))==2 and sent(1)==[f'QLC+API|setFunctionStatus|{fn}|1' for fn in [1129,1121,1126]]
         assert not errors,errors
         report['checks'].append('Expressão e Transição compartilhadas sem eco e referências sinalizadas após reconectar')
+        if a.selecoes:
+            check_selections(pages, frames)
+            assert not errors, errors
         report['success'] = True
     except Exception as e:
         report['error'] = str(e)
