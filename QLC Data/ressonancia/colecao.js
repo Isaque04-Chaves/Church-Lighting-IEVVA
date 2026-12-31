@@ -4,6 +4,10 @@ function addScore(light, seconds, beats, offset, energy, colors, optics, profile
     var period = seconds * resonanceTempo;
     var preset = {light:light, period:period, wave:period, colors:colors,
         anchor:resonanceAltar, pan:.10*energy, tilt:.08*energy};
+    // O RGB nativo percorre uma reta entre as duas cores. A distância
+    // normalizada recupera essa mesma fase após o TAP e a evolução orgânica.
+    preset.colorSpan = Math.abs(colors[1][0]-colors[0][0]) +
+        Math.abs(colors[1][1]-colors[0][1]) + Math.abs(colors[1][2]-colors[0][2]);
     for (var key in optics) preset[key] = optics[key];
     resonanceStates.push(preset);
     // Conserva uma frente estável sob a projeção. Os dois lados respondem
@@ -18,13 +22,13 @@ function addScore(light, seconds, beats, offset, energy, colors, optics, profile
 addScore(rupture,2,4,.16,1,[[255,0,12],[14,0,255]],{figure:'split',outerColor:20},[58,209,1,180],440);
 addScore(ignition,2.25,4,.07,.90,[[192,24,0],[255,132,12]],{figure:'open',outerAnchor:resonanceRoof,outerColor:110,innerColor:20},[45,200,1,177],460);
 addScore(echo,2,4,0,.82,[[255,1,124],[29,0,228]],{figure:'cascade',outerAnchor:resonanceRoof,outerColor:55},[36,165,.94,161],480);
-addScore(kaleido,3.2,8,.5-1.6/15,.76,[[255,135,0],[0,222,184]],{figure:'scissors',prism:'all',outerColor:110},[62,191,.91,175],520);
-addScore(pendulum,2.7,8,0,.65,[[0,206,76],[0,44,138]],{figure:'counter',outerColor:55},[58,186,.84,163],560);
-addScore(gravity,4,8,.5,.50,[[8,5,148],[162,8,250]],{figure:'close',},[45,178,.85,162],620);
-addScore(rain,3,8,0,.40,[[0,24,171],[0,201,255]],{figure:'orbit',outerAnchor:resonanceRoof,outerColor:55},[36,169,.75,154],660);
-addScore(horizon,6,12,.5,.32,[[9,22,210],[255,89,0]],{figure:'mirror',outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[41,167,.70,150],710);
-addScore(ember,4,8,0,.25,[[112,9,0],[255,82,0]],{figure:'breath',outerColor:110},[18,51,.36,146],780);
-addScore(sanctum,6,16,.5,.10,[[89,128,187],[246,171,79]],{figure:'crown',anchor:resonanceRoof},[169,235,.65,152],840);
+addScore(kaleido,3.2,8,.5-1.6/15,.76,[[255,135,0],[0,222,184]],{figure:'scissors',prism:'all',outerColor:110},[24,56,.25,175],520);
+addScore(pendulum,2.7,8,0,.65,[[0,206,76],[0,44,138]],{figure:'counter',outerColor:55},[23,82,.36,163],560);
+addScore(gravity,4,8,.5,.50,[[8,5,148],[162,8,250]],{figure:'close'},[34,116,.54,162],620);
+addScore(rain,3,8,0,.40,[[0,24,171],[0,201,255]],{figure:'orbit',outerAnchor:resonanceRoof,outerColor:55},[24,80,.34,154],660);
+addScore(horizon,6,12,.5,.32,[[9,22,210],[255,89,0]],{figure:'mirror',outerAnchor:resonanceRoof,outerColor:55,innerColor:110},[21,105,.46,150],710);
+addScore(ember,4,8,0,.25,[[112,9,0],[255,82,0]],{figure:'breath',outerColor:110},[3,12,.052,146],780);
+addScore(sanctum,6,16,.5,.10,[[89,128,187],[246,171,79]],{figure:'crown',anchor:resonanceRoof},[140,218,.65,152],840);
 var resonanceStop = resonanceStates.length + 1;
 
 // Cada partitura devolve energia, mistura cromática e branco independente.

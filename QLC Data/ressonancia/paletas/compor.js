@@ -33,10 +33,53 @@ function paletteField(id, x, cycle, field) {
     default: return field*.51 + radius*.43;
     }
 }
+// Profundidade, destaque, peso da secundária no meio-tom e abertura por
+// partitura (Rupture a Sanctum). Ouro sobre violeta pede menos curso que
+// dois tons de azul. Os valores são independentes do dimmer e do BPM.
+var paletteVoices = {
+    majestade:  [.52,.92,.12, [1.04,.39,.70,1.06,.55,.62,.73,1,.55,.70]],
+    presenca:   [.84,.85,.22, [1.06,.37,.66,1.08,.45,.53,.55,1.08,.44,.62]],
+    gloria:     [.96,.91,.65, [1.14,.64,1,1.20,.78,.85,.90,1.12,.80,1]],
+    avivamento: [.98,.98,1,   [1.22,.68,1,1.32,.79,.87,.88,1.23,.76,1]],
+    eternidade: [.85,.83,.24, [1.12,.41,.75,1.12,.48,.57,.55,1.11,.47,.70]],
+    graca:      [.87,.92,.95, [1.15,.58,.87,1.2,.64,.68,.69,1.13,.61,.89]],
+    esperanca:  [.87,.98,.85, [1.12,.53,.84,1.15,.64,.72,.76,1.09,.64,.85]],
+    santidade:  [.97,1,.48,   [1.16,.64,1,1.18,.76,.76,.84,1.1,.76,1]]
+};
+function paletteScore(p,index,row,state) {
+    var preset=resonanceStates[state], start=preset.colors[0], recipe=p.par;
+    var voice=paletteVoices[p.id], width=voice[3][state-10];
+    var hue=(Math.abs(row[1]-start[0])+Math.abs(row[2]-start[1])+
+        Math.abs(row[3]-start[2]))/preset.colorSpan;
+    var phase=lightClamp(.5+(hue-.5)*width);
+    var radius=Math.abs(2*index/15-1);
+    // Seguir a onda já desenhada pelos PARs. A profundidade nas laterais
+    // preserva a simetria das facetas e não introduz outro relógio de cor.
+    var depth=voice[0]*(1-phase)*(1-phase);
+    var accent=voice[1]*phase*phase*phase;
+    var a=phase<.5 ? recipe[0] : recipe[5], b=phase<.5 ? recipe[5] : recipe[1];
+    var mix=phase<.5 ? 2*phase : 2*phase-1;
+    var color=[];
+    for (var i=0;i<3;i++) {
+        var tone=a[i]+(b[i]-a[i])*mix;
+        tone+=(recipe[1][i]-recipe[5][i])*voice[2]*(1-Math.abs(phase*2-1));
+        tone+=(recipe[2][i]-tone)*depth;
+        tone+=(recipe[3][i]-tone)*accent;
+        color[i]=Math.round(tone+(recipe[2][i]-tone)*.15*radius);
+    }
+    return color;
+}
 function paletteTone(p, index, row, time, state, flow) {
     var panel = index >= 20;
     var recipe = panel ? p.painel : p.par;
     var profile = paletteAccents[state] || paletteAccents[0];
+    if (!panel && state>=10) {
+        var par=paletteScore(p,index,row,state);
+        var white=profile[2]*resonanceSmooth((row[4]-profile[0])/(profile[1]-profile[0]));
+        if (resonanceStates[state].light!==sanctum) white*=.76;
+        par[3]=Math.round(recipe[4][3]*white);
+        return par;
+    }
     var rgb = row.slice(1,4);
     // A onda cromática usa o relógio da luz e para junto com Estático.
     var x = panel ? (index-20)/3 : index/15;
@@ -69,7 +112,6 @@ function paletteTone(p, index, row, time, state, flow) {
     var accent = resonanceSmooth((row[0]-profile[3])/38);
     tone = paletteMix(tone,recipe[3],accent*(.32+.47*energy));
     var lift = profile[2]*resonanceSmooth((row[4]-profile[0])/(profile[1]-profile[0]));
-    if (state >= 10 && resonanceStates[state].light !== sanctum) lift *= .76;
     var color = paletteMix(tone,recipe[4],lift*.12);
     color[3] = Math.round(recipe[4][3]*lift);
     return color;

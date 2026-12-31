@@ -10,6 +10,10 @@ Responda em português do Brasil. Diferencie o que foi lido no projeto, o que o 
 4. Use [arquitetura e roteamento](QLC%20Data/wiki/revisao-comandos.md), [mapas oficiais](QLC%20Data/wiki/canais-oficiais.md), [endereços](QLC%20Data/wiki/enderecos-dmx.md) e [origem dos dados](QLC%20Data/wiki/tecnico/07-fontes-infra-real.md). Evidências, backups, protótipos e capturas datadas documentam as revisões indicadas. Não execute migrações históricas, em especial `wiki/reconstruir-console.py`, para atualizar a mesa atual. Elas podem substituir cenas, focos e controles.
 5. Delimite o pedido. Mudança de documentação não exige regravar o QXW. Mudança do simulador não autoriza modificar o patch. Preserve configurações físicas, saídas, posições e perfis salvo pedido explícito. Se uma alteração aparece em mais de uma interface, confira os dois caminhos.
 
+## Entrega por etapas
+
+Em trabalhos de implementação divididos em etapas, o padrão permanente é **um commit e um push por etapa concluída**, salvo instrução diferente do responsável. Valide a etapa, revise o diff, inclua apenas os arquivos dela e confira a referência remota antes de avançar. Cada commit deve funcionar de forma independente, com as fontes, artefatos dependentes e verificações correspondentes. Não acumule as etapas em um único envio no fim. Se o push falhar, preserve o commit e investigue a causa sem forçar o envio. Consultas, avaliações e planos não autorizam alterações por si só.
+
 ## Fontes, consumidores e artefatos
 
 Caminhos na tabela relativos a `QLC Data/`. Consulte [desenvolvimento](CONTRIBUTING.md) para a ordem de geração.

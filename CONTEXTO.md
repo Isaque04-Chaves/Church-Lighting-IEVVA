@@ -61,6 +61,8 @@ Na manutenção, preservar o último QXW salvo pelo responsável. Verificar o di
 
 ## Memória de decisões e retorno
 
+Por orientação do responsável, cada etapa de implementação concluída recebe validação, commit e push próprios, com a ponta remota conferida antes da próxima etapa. A regra permanente está em [AGENTS.md](AGENTS.md#entrega-por-etapas).
+
 | Referência | Significado |
 |---|---|
 | `calibracao/2026-11-04-bcb3326` | Dez focos confirmados pelo operador. As edições posteriores no QXW são preservadas. |
@@ -81,6 +83,8 @@ O [registro cronológico anterior](https://github.com/Isaque04-Chaves/Church-Lig
 A referência 00 é c159d55. As referências locais 01–08 permitem comparar [as etapas do ensaio](QLC%20Data/wiki/ensaio-palco.md). O QXW 06–08 é idêntico. O monitor representa 14 × 25 m, sem levantamento de altura. Variações de dimmer dos MOVEs são exclusivas das dez partituras novas. Somente a função 960 foi alterada. As receitas alternativas são compartilhadas. A configuração original continua disponível na referência 00. Execute os testes de impacto e direção separadamente dos testes de tempo real. Não substitua medidas de campo por métricas DMX.
 
 ## Performance na web
+
+Nas dez ressonâncias da grade, os PARs seguem a mesma fase da partitura em Original e nas oito paletas. A calibração por par de ressonância e paleta conserva o desenho do TAP e da evolução orgânica. O branco de Kaleido é um reflexo curto e o de Ember acompanha as brasas. A troca de paleta preserva os dimmers dos PARs e os eixos dos MOVEs.
 
 A aba Ressonância mantém a operação direta e usa grade compacta permanente, Expressão, quatro acentos temporários, cinco transições e controles de fumaça compartilhados com Cores. Consulte o [guia](QLC%20Data/controle-web/README.md#performance). As dez ressonâncias principais combinam a distribuição de 96 s com ciclos orgânicos independentes em `colecao.js`. Expressão regula a profundidade. A camada preserva os dimmers dos PARs e usa os relógios existentes, sem novos canais ou quantização por compasso. Ignition, Echo e Rain passam a usar Teto nos MOVEs externos. Conferir presencialmente. As funções internas 1100–1136 não ampliam o Loopback. O diagnóstico lê U3 180 e 207–212, compara o estado do motor com pedidos de ressonância do mesmo navegador e registra eventos locais. Os ensaios de integração em Linux usam cópia com Loopback interno, sem saída física. Verificados os dez estados, Expressão, acentos, transições, Blackout, intensidade, TAP e reconexão. O atributo 5 do EFX 1100 é o deslocamento Y e deve iniciar em zero para a transição Suave. A validação presencial segue pendente.
 
