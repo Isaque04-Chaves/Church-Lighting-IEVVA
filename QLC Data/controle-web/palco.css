@@ -182,8 +182,11 @@ body {color:var(--ink)!important;background:var(--base)!important}
 .paint summary output{pointer-events:none;color:var(--gold);margin-left:10px}
 .mix,.mix-actions,.components,.machines{display:grid;gap:8px;min-width:0}
 .mix{grid-template-columns:160px 1fr 180px;padding:12px;align-items:center}
-.wheel{width:144px;height:144px;border-radius:50%;background:radial-gradient(white,transparent 71%),conic-gradient(red,yellow,lime,cyan,blue,magenta,red);display:grid;place-items:center;touch-action:none}
-.wheel i{border:3px solid white;box-shadow:0 0 4px #000;width:16px;height:16px;border-radius:50%}
+.wheel{--wheel-size:144px;--dot-size:16px;width:var(--wheel-size);height:var(--wheel-size);border-radius:50%;background:radial-gradient(white,transparent 71%),conic-gradient(red,yellow,lime,cyan,blue,magenta,red);display:grid;place-items:center;touch-action:none}
+.wheel i{
+ border:3px solid white;box-shadow:0 0 4px #000;width:var(--dot-size);height:var(--dot-size);border-radius:50%;
+ transform:rotate(var(--hue)) translateY(calc((var(--dot-size) - var(--wheel-size)) * var(--saturation) / 2))
+}
 .components label{display:grid;grid-template-columns:86px 1fr 34px;align-items:center;min-width:0;font-size:14px}
 .components input{width:100%;min-width:0;height:40px}
 .mix-actions button,.favorites button{font:inherit;font-weight:600;cursor:pointer}

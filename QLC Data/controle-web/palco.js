@@ -313,7 +313,7 @@ const palco = (() => {
     const [apply,reset,save]=editor.querySelectorAll('button');
     const wheel=editor.querySelector('.wheel'), favorites=editor.querySelector('.favorites');
     const output=editor.querySelector('output');
-    let hue=0, saturation=100, group=0;
+    let hue=0, saturation=100, peak=255, group=0;
     const sliders=['Saturação','R','G','B','W'].map((label,i)=>{
       const row=document.createElement('label');
       row.innerHTML=label+'<input aria-label="'+label+'" type="range" max="'+(i?255:100)+'" value="0"><output></output>';
@@ -327,39 +327,57 @@ const palco = (() => {
       apply.style.setProperty('--sample','rgb('+rgb.join(',')+')');
       sliders.forEach(s=>put(s.nextElementSibling,s.value));
       wheel.setAttribute('aria-valuenow',Math.round(hue)%360);
-      wheel.firstChild.style.transform='rotate('+hue+'deg) translateY('+(-saturation*.63)+'px)';
+      wheel.firstChild.style.setProperty('--hue',hue+'deg');
+      wheel.firstChild.style.setProperty('--saturation',saturation/100);
     }
     function mix() {
       sliders[0].value=saturation;
-      [0,4,2].forEach((offset,i)=>{
+      // HSV com vermelho no topo da roda. Mudar matiz ou saturação preserva
+      // o pico RGB do favorito/ajuste manual e nunca escreve no canal W.
+      [5,3,1].forEach((offset,i)=>{
         const k=(offset+hue/60)%6;
-        sliders[i+1].value=Math.round(255*(1-saturation/100*Math.max(0,Math.min(k,4-k,1))));
+        sliders[i+1].value=Math.round(peak*(1-saturation/100*Math.max(0,Math.min(k,4-k,1))));
       });
       show();
     }
     function load(rgba) {
       rgba.forEach((v,i)=>sliders[i+1].value=v);
-      const [r,g,b]=rgba, high=Math.max(r,g,b), diff=high-Math.min(r,g,b);
-      if(diff) hue=(360+60*(high===r?(g-b)/diff:high===g?2+(b-r)/diff:4+(r-g)/diff))%360;
-      sliders[0].value=saturation=high?100*diff/high:0;
+      const [r,g,b]=rgba;
+      peak=Math.max(r,g,b);
+      const diff=peak-Math.min(r,g,b);
+      if(diff) hue=(360+60*(peak===r?(g-b)/diff:peak===g?2+(b-r)/diff:4+(r-g)/diff))%360;
+      sliders[0].value=saturation=peak?100*diff/peak:0;
       show();
     }
     sliders.forEach((s,i)=>s.oninput=()=>{
-      if(i)load(read());
+      if(i===4)show();
+      else if(i)load(read());
       else {saturation=Number(s.value);mix();}
     });
     function point(e){
       const rect=wheel.getBoundingClientRect();
       const x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
-      hue=(Math.atan2(x,-y)*180/Math.PI+360)%360;
-      saturation=Math.min(100,Math.hypot(x,y)*200/rect.width);
+      // O zoom da grade afeta a caixa visível, mas não o offsetWidth.
+      const radius=rect.width/2*(1-wheel.firstChild.offsetWidth/wheel.offsetWidth);
+      if(!(radius>0))return;
+      if(x || y)hue=(Math.atan2(x,-y)*180/Math.PI+360)%360;
+      saturation=Math.min(100,Math.hypot(x,y)*100/radius);
       mix();
     }
-    wheel.onpointerdown=e=>{wheel.setPointerCapture(e.pointerId);point(e)};
-    wheel.onpointermove=e=>{if(wheel.hasPointerCapture(e.pointerId))point(e)};
+    wheel.onpointerdown=e=>{
+      if(!e.isPrimary || e.button!==0)return;
+      wheel.setPointerCapture(e.pointerId);
+      point(e);
+    };
+    wheel.onpointermove=e=>{if(e.isPrimary && wheel.hasPointerCapture(e.pointerId))point(e)};
     wheel.onkeydown=e=>{
-      if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-      e.preventDefault();hue=(hue+(e.key==='ArrowLeft'?359:1))%360;mix();
+      if(e.key==='Home')hue=0;
+      else if(e.key==='End')hue=359;
+      else if(e.key==='ArrowLeft' || e.key==='ArrowDown')hue=(hue+359)%360;
+      else if(e.key==='ArrowRight' || e.key==='ArrowUp')hue=(hue+1)%360;
+      else return;
+      e.preventDefault();
+      mix();
     };
     let saved=[];
     try{saved=JSON.parse(localStorage.getItem('ievva.rgbw')||'[]').filter(a=>Array.isArray(a)&&a.length===4&&a.every(Number.isFinite)).slice(0,8)}catch{}

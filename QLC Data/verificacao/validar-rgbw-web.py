@@ -1,5 +1,6 @@
 """Dois operadores na cópia 5.3.1 com --somente-interno. Não aciona fumaça."""
 from argparse import ArgumentParser
+from colorsys import hsv_to_rgb
 from pathlib import Path
 
 from lxml import etree as E
@@ -18,12 +19,14 @@ if (sorted(E.QName(x).localname for x in links) != ['Input', 'Output'] or
 url = f'http://127.0.0.1:{args.porta}'
 pars = [10 * i + c for i in range(16) for c in range(2, 6)]
 panels = [15 * i + c for i in range(4) for c in range(284, 288)]
-errors, resets = [], []
+errors, resets, writes = [], [], []
 
 
 def sent(message):
     if message.startswith('QLC+API|sdResetChannel|'):
         resets.append(int(message.split('|')[-1]) - 2048)
+    if message.startswith('CH|'):
+        writes.append(message)
 
 
 def expect(page, channels):
@@ -54,8 +57,12 @@ with sync_playwright() as pw:
           if (data.length !== 332 * 4) return;
           window.sample = performance.now();
           window.u5 = [];
+          window.u5Values = [];
           for (let i = 0; i < data.length; i += 4)
-            if (data[i+3] === '1') window.u5.push(Number(data[i]));
+            if (data[i+3] === '1') {
+              window.u5.push(Number(data[i]));
+              window.u5Values.push(Number(data[i+1]));
+            }
         })""")
     mixer.locator('.page-tab').nth(1).tap()
     mixer.locator('.paint summary').tap()
@@ -64,10 +71,43 @@ with sync_playwright() as pw:
     groups = mixer.locator('[data-console="CORES"] .panel-switch button')
     expect(mixer, [])
 
+    # A roda começa em vermelho. A marca e o ponto tocado usam a mesma escala.
+    wheel = mixer.locator('.wheel')
+    wheel.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
+    wheel.locator('i').tap()
+    spectrum = mixer.evaluate("""() => {
+      const wheel = document.querySelector('.wheel'), rows = [];
+      for (let i=0; i<360; i++) {
+        rows.push(Array.from(document.querySelectorAll('.components input'), e => Number(e.value)));
+        wheel.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowRight', bubbles:true}));
+      }
+      return rows;
+    }""")
+    for degree, (sat, *rgb, white) in enumerate(spectrum):
+        target = hsv_to_rgb(degree / 360, 1, 1)
+        assert sat == 100 and white == 0 and all(abs(x-y*255) <= .51 for x,y in zip(rgb,target)), (degree,rgb)
+
+    def levels():
+        return mixer.locator('.components input').evaluate_all('inputs => inputs.map(el => Number(el.value))')
+
+    for i, value in enumerate([40,30,20,10], 1):
+        mixer.locator('.components input').nth(i).fill(str(value))
+    mixer.locator('.mix-actions button').last.tap()
+    wheel.press('Home')
+    assert levels() == [50,40,20,20,10]
+    mixer.locator('.favorites button').first.tap()
+    assert levels() == [50,40,30,20,10]
+    mixer.locator('.components input').first.press('ArrowRight')
+    assert levels() == [51,40,30,20,10]
+    assert not writes and not resets
+    print('PASS: 360 matizes, toque no marcador e favorito com pico RGB e W preservados sem enviar canais')
+
     # Disparar Louvor enquanto o tablet ainda desconhece a aplicação do celular.
     desk.wait_for_function('window.u5?.length === 0 && performance.now() - sample < 80')
     apply.tap()
     expect(mixer, pars)
+    assert mixer.evaluate('u5Values') == [40,30,20,10]*16
+    assert len(writes) == 64
     assert desk.evaluate('u5.length') == 0, 'A leitura do tablet já mudou antes do teste'
     desk.locator('.vc-button[data-id="12"]').tap()
     check_release(pars, [])
