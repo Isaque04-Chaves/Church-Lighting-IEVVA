@@ -47,5 +47,5 @@ O último comando constrói em diretório temporário e compara. A geração ver
 
 - Registre o problema reproduzido, a mudança, o resultado esperado, as versões dos arquivos e os comandos executados. Diferencie inspeção, simulação, QLC+ isolado e observação do operador.
 - Se uma cena mudar, atualize a referência de operação, o capítulo do aluno e a folha rápida. Se uma regra técnica mudar, registre a decisão em CONTEXTO e a orientação de manutenção em AGENTS. Mantenha material datado em sua versão original.
-- Execute `git diff --check`, revise arquivos novos e binários e confirme que o diff respeita o escopo. Ao receber pedido de commit e push, inclua apenas o que pertence à entrega, confirme a ponta remota e informe revisão e estado final.
+- Execute `git diff --check`, revise arquivos novos e binários e confirme que o diff respeita o escopo. Na implementação por etapas, faça um commit e um push por etapa concluída, salvo orientação diferente do responsável. Inclua apenas os arquivos da etapa e confirme a ponta remota antes de avançar.
 - Relatórios e experimentos históricos ficam em `wiki/evidencias/` e `wiki/historico/`. Protótipos ficam separados. Uma restauração histórica deve usar o [procedimento de retorno](QLC%20Data/wiki/tecnico/04-validacao-manutencao.md).

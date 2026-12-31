@@ -13,7 +13,13 @@ O QLC+ 5.3.1 no computador da igreja hospeda o painel e a conexão de comandos. 
 python instalar-controle.py --web-dir "CAMINHO DA PASTA WEB DO QLC+"
 ```
 
-O instalador verifica os dois recursos nativos e sobrescreve os arquivos IEVVA listados no [guia do cliente](README.md). A atualização usa o mesmo comando. Mantenha os recursos nativos no diretório. Use permissão administrativa apenas se exigida para gravar a pasta da instalação.
+O instalador verifica os dois recursos nativos e atualiza os arquivos IEVVA do [guia do cliente](README.md) que mudaram. Mantenha os recursos nativos no diretório. Use permissão administrativa apenas se exigida para gravar a pasta da instalação.
+
+Confira o código de 12 caracteres exibido ao instalar. Ele identifica a revisão web pelo conteúdo. Após recarregar cada dispositivo, compare esse código na engrenagem de **Preferências** ou em `/diagnostico.html`. Para conferir os arquivos instalados sem alterá-los, execute o comando abaixo.
+
+```powershell
+python instalar-controle.py --web-dir "CAMINHO DA PASTA WEB DO QLC+" --verificar
+```
 
 ## 2. Habilite o servidor
 
@@ -35,7 +41,7 @@ Limite o acesso à rede privada e aos equipamentos autorizados. Confira o firewa
 | Página nativa abre, painel dá 404 | Confira o caminho e reinstale na pasta web que contém os dois recursos nativos. |
 | Funciona apenas no PC | Confira IPv4 atual, Wi-Fi correto, isolamento e regra de firewall. No tablet, 127.0.0.1 é o próprio tablet. |
 | Abre mas pede versão compatível | Confira o QLC+ 5.3.1, o QXW em uso e os arquivos web da mesma revisão. Feche e reabra a página. Se necessário, limpe os dados desse site. |
-| Sem texturas ou com controles antigos | Atualize CSS, HTML e scripts juntos. Confira a revisão em cache e recarregue os clientes. |
+| Sem texturas ou com controles antigos | Confira a revisão em Preferências. Execute a verificação, reinstale se houver divergências e recarregue os clientes. |
 | Fica reconectando | Confira `/vc.json`, o serviço WebSocket `/qlcplusWS` e o [diagnóstico](../wiki/estabilidade-qlc.md). Assuma a operação no desktop. |
 
 [Uso no celular](../wiki/13-interface-mobile-web.md) · [Acesso técnico e kiosk](../wiki/perfis-e-kiosk.md) · [Wiki](../README.md)

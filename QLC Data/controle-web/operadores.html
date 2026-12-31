@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Iluminação IEVVA</title>
   <link rel="stylesheet" href="webaccess-v5.css">
-  <link rel="stylesheet" href="operadores.css?v=palco-4">
-  <link rel="stylesheet" href="palco.css?v=17">
+  <script defer src="recursos.js"></script>
+  <link rel="stylesheet" href="operadores.css">
+  <link rel="stylesheet" href="palco.css">
 </head>
 <body>
   <div id="app">
@@ -26,6 +27,7 @@
     <fieldset class="local-look"><legend>Neste dispositivo</legend>
       <label>Tema <select id="look"><option value="pulse" selected>Pulse</option><option value="studio">Studio</option><option value="orbit">Orbit</option><option value="piano">Dark Piano</option><option value="white-piano">White Piano</option></select></label>
       <label hidden id="touchSetting"><input type="checkbox" id="touchFeedback"> Vibração ao tocar</label>
+      <small id="webVersion">IEVVA Web 2.0</small>
     </fieldset>
     <form id="profileForm">
       <h2 id="profileTitle">Acesso técnico</h2>
@@ -37,11 +39,13 @@
     </form>
   </dialog>
   <script src="webaccess-v5.js"></script>
-  <script src="posicoes-moves.js?v=20261230-primeira-posicao"></script>
-  <script src="composicao.js?v=1"></script>
-  <script src="operadores.js?v=palco-20"></script>
-  <script src="arte-palco.js?v=6"></script>
-  <script src="palco.js?v=14"></script>
-  <script src="perfis-acesso.js?v=performance-3"></script>
+  <script src="estado.js"></script>
+  <script src="conexao.js"></script>
+  <script src="posicoes-moves.js"></script>
+  <script src="composicao.js"></script>
+  <script src="operadores.js"></script>
+  <script src="arte-palco.js"></script>
+  <script src="palco.js"></script>
+  <script src="perfis-acesso.js"></script>
 </body>
 </html>

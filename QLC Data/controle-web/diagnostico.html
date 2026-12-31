@@ -19,7 +19,7 @@ li {border-top:1px solid #31445b;padding:10px 0}
 time {margin-right:14px}
 </style>
 <header><h1>IEVVA · Diagnóstico</h1><span id="status" role="status">Conectando…</span></header>
-<p>Motor de iluminação · <span id="qlcVersion">Consultando QLC+…</span></p>
+<p><span id="webVersion">IEVVA Web 2.0</span> · <span id="qlcVersion">Consultando QLC+…</span></p>
 <section aria-label="Saúde do sistema">
 <article>Geral<strong id="health">Aguardando</strong></article>
 <article>WebSocket<strong id="link">Conectando</strong></article>
@@ -239,7 +239,9 @@ function connect() {
     socket.onerror=socket.onclose=()=>disconnect('Conexão perdida · reconectando');
 }
 document.querySelector('#save').onclick=()=>{
-    const url=URL.createObjectURL(new Blob([JSON.stringify(historyRows,null,2)],{type:'application/json'}));
+    const webVersion = field('webVersion').textContent;
+    const rows = historyRows.map(row => ({...row, webVersion}));
+    const url=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));
     const link=document.createElement('a');
     link.href=url;
     link.download='ievva-'+Date.now()+'.json';

@@ -16,7 +16,7 @@ const palco = (() => {
     return '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>';
   }
   let paint, readTechnical, lastSample=0, lastQuery=0, pendingAt=0, black=false;
-  let request, visibleCard, observer, lastRange=0;
+  let request, visibleCard, observer, surface, lastRange=0;
   // Último canal em U1 necessário à faixa de PARs, ao editor de eixos e à mesa de cores.
   const parsEnd=155, axesEnd=264, stageEnd=376, mirrorEnd=332;
   const rgbw = ['0.#FF0000','0.#00FF00','0.#0000FF','0.#FFFFFF'];
@@ -30,8 +30,6 @@ const palco = (() => {
   let mirrorAt=0, lastMirrorQuery=0;
   const hasManualChannels = group => mixes[group].active>0;
   const manualActive = group => mixes[group].active===mixes[group].channels.length;
-  const ready = () => operatorConnected() && operatorCompatible && !vcRoot.inert;
-  const query = (universe,start,count) => sendMessage(['QLC+API','getChannelsValues',universe,start,count].join('|'));
   // Mesma amostra do monitor de saída. Nenhum relógio ou pedido extra.
   const line = el('parLine');
   const lenses = Array.from({length:16}, () => line.appendChild(document.createElement('i')));
@@ -110,17 +108,23 @@ const palco = (() => {
       btn.style.setProperty('--chip',swatches[widget(btn.dataset.id)?.caption] || 'var(--accent)');
     });
     const palette=vcRoot.querySelector('.palette-label');
+    surface={
+      drawer:vcRoot.querySelector('.smoke-drawer'),
+      paletteName:palette?.querySelector('strong'),
+      options:el('paletteOptions')
+    };
     if(palette) {
       const samples=document.createElement('span');
       samples.className='current-samples';
       samples.setAttribute('aria-hidden','true');
       palette.append(samples);
+      surface.samples=samples;
     }
   }
   function showPalette() {
-    const samples=vcRoot.querySelector('.current-samples');
+    const samples=surface.samples;
     if(!samples || samples.dataset.index===String(resonanceStatus.palette))return;
-    const option=el('paletteOptions')?.children[resonanceStatus.palette];
+    const option=surface.options?.children[resonanceStatus.palette];
     if(!option)return;
     samples.replaceChildren(...Array.from(option.querySelectorAll('i'),chip=>chip.cloneNode(false)));
     samples.dataset.index=resonanceStatus.palette;
@@ -137,6 +141,8 @@ const palco = (() => {
       mix.release=null;
     }
     request=null;
+    paint?.clearSmoke();
+    paint=readTechnical=surface=visibleCard=null;
     artePalco.play(null);
     observer?.disconnect();
     document.body.classList.remove('in-black');
@@ -156,21 +162,8 @@ const palco = (() => {
       button.classList.toggle('operator-selected',active);
     }
   }
-  function receive(message) {
-    if (typeof message!=='string') return false;
-    if(message.startsWith('QLC+API|getFunctionStatus|')) {
-      showBlackout(message.endsWith('|Running'));
-      return true;
-    }
-    if (message.startsWith('FUNCTION|967|')) showBlackout(message.split('|')[2]==='Running');
-    if (message==='FUNCTION|377|Running') releaseAccent();
-    if (!message.startsWith('QLC+API|getChannelsValues|')) return false;
-    const fields=message.split('|');
+  function receive(fields) {
     const count=(fields.length-2)/4;
-    if (fields[2]==='247' && fields[6]==='248' && count===2) {
-      composicao.receive(fields);
-      return true;
-    }
     const mix=mixes.find(item=>item.first===Number(fields[2]));
     if(mix) {
       finishRelease(mix,fields,count);
@@ -192,14 +185,14 @@ const palco = (() => {
     return true;
   }
   function refresh() {
-    if (!ready() || document.hidden || !paint) return;
+    if (!operatorReady() || document.hidden || !paint) return;
     const now=performance.now();
     const page=state.selectedPage;
     const fresh=Date.now()-operatorOutputAt<=3500;
     const cue=fresh && operatorSelectedGroups.get(0);
     const current=cue && widget(6+cue*3)?.caption;
-    composicao.refresh(now,cue,current,black,query);
-    const live=document.querySelector('.resonance-status span')?.textContent;
+    composicao.refresh(now,cue,current,black,readChannels);
+    const live=resonanceView?.statusName.textContent;
     if(request && (request.button.getAttribute('aria-pressed')==='true'||now-request.time>3000)){
       request.button.classList.remove('sent');
       request=null;
@@ -208,9 +201,9 @@ const palco = (() => {
     put(el('stageLook'),live==='Inativo'?'Cena estática':live || '—');
     el('stageTempo').toggleAttribute('data-bpm',!!resonanceStatus.bpm);
     put(el('stageTempo'),resonanceStatus.bpm ? resonanceStatus.bpm+' BPM':resonanceStatus.speed+'%');
-    put(el('stageColor'),!resonanceStatus.code && (hasManualChannels(0)||hasManualChannels(1))?'RGBW manual':document.querySelector('.palette-label strong')?.textContent || 'Original');
+    put(el('stageColor'),!resonanceStatus.code && (hasManualChannels(0)||hasManualChannels(1))?'RGBW manual':surface.paletteName?.textContent || 'Original');
     put(el('stageLevel'),'Master '+Math.round((widget(page===2?2609:43)?.value??0)*100/255)+'%');
-    const card=page===2 && document.querySelector('.resonance-card.operator-selected');
+    const card=page===2 && resonanceView?.cards.get(resonanceTarget(resonanceStatus.code));
     if((card || null)!==visibleCard){
       observer.disconnect();
       visibleCard?.classList.remove('flow');
@@ -226,18 +219,18 @@ const palco = (() => {
     } else renderLine();
     showPalette();
     el('stageStrip').classList.toggle('performing',page===2);
-    paint.status();
+    paint.status(now);
     if(now-pendingAt<1200 && pendingAt)return;
     const technical=page===4;
-    const full=page===1 || (page===2 && vcRoot.querySelector('.smoke-drawer[open]'));
+    const full=page===1 || (page===2 && surface.drawer?.open);
     const range=full?stageEnd:technical?axesEnd:parsEnd;
     if(range===lastRange && now-lastQuery<(technical?200:page===1?480:1500))return;
     lastRange=range;
     lastQuery=pendingAt=now;
-    query(1,1,range);
+    readChannels(1,1,range);
     // O espelho continua necessário em todas as abas para devolver o RGBW ao Culto.
     if(page===1 || now-lastMirrorQuery>=1500 || !mirrorAt) {
-      query(5,1,mirrorEnd);
+      readChannels(5,1,mirrorEnd);
       lastMirrorQuery=now;
     }
   }
@@ -261,16 +254,16 @@ const palco = (() => {
   }
   function applyMix(group,rgba) {
     const mix=mixes[group];
-    if(!ready() || !mix.compatible || !mirrorAt || resonanceStatus.code || performance.now()-mirrorAt>2500)return;
+    if(!operatorReady() || !mix.compatible || !mirrorAt || resonanceStatus.code || performance.now()-mirrorAt>2500)return;
     mix.release=null;
-    mix.channels.forEach((channel,i)=>sendMessage('CH|'+(2048+channel)+'|'+rgba[i%4]));
+    writeMirror(mix.channels,rgba);
     mix.active=mix.channels.length;
     lastQuery=0;
   }
   // Outro operador pode ter aplicado ou liberado RGBW desde a última leitura.
   // Consulte só o grupo afetado, sem atrasar o disparo da cena.
   function releaseMix(group,explicit=false) {
-    if(!ready())return;
+    if(!operatorReady())return;
     const mix=mixes[group];
     // O WebAccess não ecoa um ID de pedido. Se ainda falta uma resposta,
     // varie o fim da leitura dentro de U5 para distinguir o novo recorte.
@@ -278,7 +271,7 @@ const palco = (() => {
     const next=mix.readSize+1;
     mix.readSize=mix.readSize && mix.first+next-1<=512 ? next : mix.size;
     mix.release={at:performance.now(),explicit};
-    query(5,mix.first,mix.readSize);
+    readChannels(5,mix.first,mix.readSize);
   }
   function finishRelease(mix,fields,count) {
     // Uma resposta perdida ou atrasada não deve bloquear o próximo pedido.
@@ -286,11 +279,11 @@ const palco = (() => {
     mix.readSize=0;
     const release=mix.release;
     mix.release=null;
-    if(!release || !ready() || performance.now()-release.at>1200)return;
+    if(!release || !operatorReady() || performance.now()-release.at>1200)return;
     const active=readMix(mix,fields,mix.first);
     // Somente o comando explícito Usar cena libera uma edição parcial.
     if(!active?.length || (!release.explicit && active.length!==mix.channels.length))return;
-    for(const channel of active)sendMessage('QLC+API|sdResetChannel|'+(2048+channel));
+    resetMirror(active);
     mix.active=0;
     lastQuery=0;
   }
@@ -417,13 +410,25 @@ const palco = (() => {
     choose(0);
     const smoke=document.querySelector('.operator-smoke');
     samples.forEach(sample=>{sample.title='Amostra do primeiro aparelho';});
-    const machines=operatorContainer(smoke,'machines');
-    machines.innerHTML='<span></span><span></span>';
+    const machines=operatorContainer(smoke,'machines','Saída das máquinas de fumaça');
+    const readouts=[280,342].map((offset,i)=>{
+      const row=document.createElement('div');
+      row.innerHTML='<b>Máquina 0'+(i+1)+'</b><span>Ejeção <strong>—</strong></span><span>Ar <strong>—</strong></span>';
+      machines.append(row);
+      return {offset,values:row.querySelectorAll('strong')};
+    });
+    let smokeAt=0;
+    function clearSmoke(){
+      smokeAt=0;
+      for (const {values} of readouts) values.forEach(node=>put(node,'—'));
+    }
     return {
-      status(){
+      clearSmoke,
+      status(now){
+        if(smokeAt && now-smokeAt>2500)clearSmoke();
         if(group>1)return;
         const active=hasManualChannels(group);
-        const valid=mirrorAt && performance.now()-mirrorAt<2500 && mixes[group].compatible;
+        const valid=mirrorAt && now-mirrorAt<2500 && mixes[group].compatible;
         put(output,!valid?'Aguardando RGBW compatível':active?(manualActive(group)?'Manual · Usar cena para liberar':'RGBW parcial · Usar cena para liberar'):
           resonanceStatus.code?'Pare a ressonância para aplicar':'');
         const disableReset=!valid || !active, disableApply=!valid || !!resonanceStatus.code;
@@ -441,7 +446,10 @@ const palco = (() => {
         const moveColor=frame[207];
         moveSample.style.background=beamColor(moveColor);
         put(moveSample,Math.round(frame[205]/2.55)+'%');
-        [280,342].forEach((a,i)=>put(machines.children[i],'Máquina 0'+(i+1)+'  ·  Ejeção '+Math.round(frame[a]/2.55)+'%  ·  Ar '+Math.round(frame[a+1]/2.55)+'%'));
+        smokeAt=performance.now();
+        for (const {offset,values} of readouts) {
+          values.forEach((node,i)=>put(node,Math.round(frame[offset+i]*100/255)+'%'));
+        }
       }
     };
   }
@@ -481,7 +489,7 @@ const palco = (() => {
   function bindSafety(button) {
     button.onpointerdown=event=>{
       safetyPress.delete(button);
-      if (event.button!==0 || !ready()) return;
+      if (event.button!==0 || !operatorReady()) return;
       const secondary=event.pointerType==='touch' && !event.isPrimary;
       if (secondary && !(heldAccent || heldImpact)) return;
       if (secondary) event.preventDefault();
@@ -491,7 +499,7 @@ const palco = (() => {
     button.onpointerup=event=>{
       const press=safetyPress.get(button);
       if (!press?.secondary || press.id!==event.pointerId) return;
-      if (ready() && press.black===black && (heldAccent || heldImpact) &&
+      if (operatorReady() && press.black===black && (heldAccent || heldImpact) &&
           button.contains(document.elementFromPoint(event.clientX,event.clientY))) button.click();
     };
   }
@@ -503,7 +511,7 @@ const palco = (() => {
     visibleCard=null;
     showBlackout([1,2,127,255].includes(Number(widget(5)?.state)));
     document.querySelectorAll('.operator-safety .vc-button').forEach(bindSafety);
-    if(ready())sendMessage('QLC+API|getFunctionStatus|967');
+    if(operatorReady())readBlackout();
     document.querySelectorAll('.page-tab').forEach((tab,i)=>tab.insertAdjacentHTML('afterbegin',icon(icons[i])));
     document.querySelectorAll('.operator-scene .vc-button').forEach(btn=>{
       const index=widget(btn.dataset.id).functionId-192;
@@ -519,7 +527,7 @@ const palco = (() => {
     refresh();
   }
   document.addEventListener('click',event=>{
-    if(!ready())return;
+    if(!operatorReady())return;
     const btn=event.target.closest('.vc-button,[data-cult-scene]');
     if(!btn)return;
     const id=Number(btn.dataset.cultScene||btn.dataset.id);
@@ -540,7 +548,7 @@ const palco = (() => {
       // O Toggle nativo o ligaria outra vez mesmo ao tocar em RETOMAR.
       event.preventDefault();
       event.stopImmediatePropagation();
-      sendMessage('QLC+API|setFunctionStatus|967|'+(black ? 0 : 1));
+      liveCommand(967,!black);
       return;
     }
     if(scene>=192 && scene<=199){
@@ -555,5 +563,5 @@ const palco = (() => {
       btn.classList.add('sent');
     }
   },true);
-  return {mount,refresh,receive,disconnect};
+  return {mount,refresh,receive,disconnect,showBlackout};
 })();

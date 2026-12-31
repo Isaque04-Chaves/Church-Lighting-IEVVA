@@ -325,7 +325,7 @@ def audit(schema=None, package=None):
         require(all(id in functions for id in metadata[key].values()), 'Metadados apontam para função inexistente')
     selections=json.loads((BASE/'operacao/selecoes.json').read_text())
     require(len(selections['groups'])==9,'Seleções devem ter nove famílias')
-    web=(BASE/'controle-web/operadores.js').read_text()
+    web=(BASE/'controle-web/estado.js').read_text(encoding='utf-8')
     require(json.dumps(selections['groups'],ensure_ascii=False,separators=(',',':')) in web,'Web diverge do mapa de seleções')
     require((BASE/'operacao/selecoes-roteador.js').read_text() in scripts[643],'Fonte de seleção diverge do roteador')
     signals = selections['signals']

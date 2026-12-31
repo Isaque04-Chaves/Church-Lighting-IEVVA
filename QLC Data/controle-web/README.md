@@ -45,8 +45,12 @@ Toda a moldura de TAP BPM recebe o toque, inclusive a leitura. Apenas o cartão 
 | Arquivo | Papel |
 |---|---|
 | [operadores.html](operadores.html) | Estrutura, bibliotecas nativas, painel, status, diálogo de acesso e referências de cache |
-| [operadores.css](operadores.css) | Estilos responsivos, cores, indicadores, texturas incorporadas |
-| [operadores.js](operadores.js) | Compatibilidade, adaptação da Virtual Console, seleções, níveis, velocidade, Tap, paletas e estados |
+| [operadores.css](operadores.css) | Base responsiva, widgets, cores e indicadores |
+| [estado.js](estado.js) | Compatibilidade, seleções, leitura dos monitores e confirmação de ajustes |
+| [conexao.js](conexao.js) | Integração com o WebAccess, validação da sessão, comandos e recuperação |
+| [operadores.js](operadores.js) | Montagem da Virtual Console, gestos, níveis, TAP e paletas |
+| [recursos.js](recursos.js) | Carregamento local da fonte e das texturas com revisão por pacote |
+| `recursos-inter.css`, `recursos-grade.css`, `recursos-originais.css` | Fonte, artes da grade atual e coleção original sob demanda |
 | [composicao.js](composicao.js) | Memória compartilhada de uma composição, leitura dos ajustes e sugestões locais |
 | [palco.js](palco.js) | Estado do palco, edição RGBW e leituras técnicas dos quatro MOVEs |
 | [palco.css](palco.css) | Temas, geometria e animações da superfície de operação |
@@ -61,7 +65,9 @@ O [instalador](instalar-controle.py) exige os arquivos nativos `webaccess-v5.js`
 
 O painel aceita somente QLC+ 5.3.1. Se a versão ou a estrutura do projeto for incompatível, os controles permanecem bloqueados. A página Ressonância é localizada pelo título porque os IDs de página em `/vc.json` mudam entre versões. O TAP e a paleta continuam usando os controles 2701 e 2719, inclusive ao reconectar com outra aba aberta.
 
-O diagnóstico consulta a versão ao conectar e reconectar. A indicação de compatibilidade refere-se à versão do QLC+. A conferência do projeto cabe ao painel. O campo `engineVersion` do histórico fica nulo enquanto a versão é desconhecida.
+O diagnóstico consulta a versão ao conectar e reconectar. A indicação de compatibilidade refere-se à versão do QLC+. A conferência do projeto cabe ao painel. O campo `engineVersion` do histórico fica nulo enquanto a versão é desconhecida. O campo `webVersion` registra a identificação da interface instalada.
+
+Os três pacotes gráficos funcionam sem internet. O WebAccess fornece folhas CSS locais. O navegador pode reaproveitar somente os dados da fonte e das imagens em IndexedDB, com uma entrada por pacote. Quando a revisão muda, ele busca de novo o pacote correspondente. Quando o armazenamento está bloqueado, as folhas continuam funcionando diretamente pelo servidor da mesa. O carregamento da coleção original ocorre apenas com a grade ampliada.
 
 - `operatorCompatibility` verifica a versão, ordem e grafia das páginas, escalas, pads, destinos e vínculos. A sequência é CULTO, CORES, RESSONÂNCIA, MOVIMENTOS, MOVIMENTO AVANÇADO. O perfil Operador oculta a última. Movimentos mantém Parar efeitos no cabeçalho e Padrão óptico em Efeitos.
 - Pads 283/287/291/295, barras de memória 800–887 com máximo 100 e botões 900–910 são verificados em conjunto. Os indicadores 2004–2036 usam faixa interna 255. A apresentação traduz os valores relativos dos eixos.

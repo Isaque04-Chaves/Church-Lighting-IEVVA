@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 import json
 from lxml import etree as E
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 p = ArgumentParser(description=__doc__)
 p.add_argument('--workspace', required=True, type=Path)
@@ -42,12 +42,21 @@ def check_selections(pages, frames):
             button = controller.locator(f'.vc-button[data-id="{widget}"]')
             button.evaluate("b => { const d=b.closest('details'); if (d) d.open=true; }")
             button.click(timeout=3500)
-            for client in pages:
-                client.wait_for_function("""([id, ids]) => ids.every(k => {
-                  const b = state.widgets[k].el;
-                  return b.classList.contains('operator-selected') === (k === id)
-                      && b.getAttribute('aria-pressed') === String(k === id);
-                })""", arg=[widget, ids], timeout=3500)
+            for index, client in enumerate(pages):
+                try:
+                    client.wait_for_function("""([id, ids]) => ids.every(k => {
+                      const b = state.widgets[k].el;
+                      return b.classList.contains('operator-selected') === (k === id)
+                          && b.getAttribute('aria-pressed') === String(k === id);
+                    })""", arg=[widget, ids], timeout=3500)
+                except PlaywrightTimeoutError as exc:
+                    observed = client.evaluate("""ids => ({
+                      foco:operatorObservedFocus, idadeMs:Date.now()-operatorOutputAt,
+                      destaque:ids.filter(k=>state.widgets[k].el.classList.contains('operator-selected')),
+                      pressionados:ids.filter(k=>state.widgets[k].el.getAttribute('aria-pressed')==='true')
+                    })""", ids)
+                    role = 'observador' if index else 'operador'
+                    raise AssertionError(f'{name}, widget {widget} sem confirmação no {role}. Retorno {observed}') from exc
         counts[name] = len(ids)
 
     panel(0)
@@ -143,7 +152,12 @@ with sync_playwright() as pw:
         watch.locator('.page-tab').nth(2).click()
         watch.locator('.smoke-drawer > summary').click()
         wait_range(376)
-        watch.wait_for_function("document.querySelector('.smoke-drawer .machines')?.textContent.includes('Máquina 02')", timeout=5000)
+        watch.wait_for_function(r"""() => {
+          const row = document.querySelector('.smoke-drawer .machines');
+          const values = row.querySelectorAll('strong');
+          return row.textContent.includes('Máquina 02') && values.length === 4 &&
+            [...values].every(value => /^\d+%$/.test(value.textContent));
+        }""", timeout=5000)
         last_read = len(frames[0])
         watch.locator('.smoke-drawer > summary').click()
         wait_range(155, last_read)

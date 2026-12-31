@@ -1,6 +1,6 @@
 # Tipografia da interface
 
-A fonte ativa é [Inter Variable](Inter/README.md), incorporada em operadores.css. Os arquivos FiraCode-Variable.ttf e OFL.txt nesta pasta documentam a fonte da revisão anterior.
+A fonte ativa é [Inter Variable](Inter/README.md). O pacote `recursos-inter.css` contém o recorte latino da fonte. Os arquivos FiraCode-Variable.ttf e OFL.txt nesta pasta documentam a fonte da revisão anterior.
 
 ---
 

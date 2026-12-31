@@ -35,37 +35,12 @@ function updateBeatGuide(bpm, taps) {
 }
 
 const nativeRenderPages = renderPages;
-const nativeSetStatus = setStatus;
 const nativeSelectPage = setSelectedPage;
 const nativeApplyFramePage = applyFramePage;
-const nativeSendMessage = sendMessage;
-const nativeHandleSocketMessage = handleSocketMessage;
-let lastResponseAt = 0;
-// VC_PAGE altera a página nativa e reconstrói seus itens QML. Cada navegador
-// navega localmente; valores/comandos dos equipamentos continuam compartilhados.
-sendMessage = function (message) {
-  if (message.startsWith('VC_PAGE|')) return;
-  if ((!operatorCompatible || vcRoot.inert) && message !== 'QLC+API|isProjectLoaded') return;
-  return nativeSendMessage(message);
-};
-handleSocketMessage = function (event) {
-  if (event.currentTarget && event.currentTarget !== state.socket) return;
-  const data = event.data;
-  if (typeof data !== 'string') return;
-  lastResponseAt = performance.now();
-  // O monitor recebe quadros grandes. Decodifique-os uma única vez, no palco.
-  if (data.startsWith('VC_PAGE|') || palco.receive(data)) return;
-  const [source, command, raw] = data.split('|', 3);
-  if (command === 'SLIDER') resonanceMessage(Number(source), raw);
-  if (source==='FUNCTION' && raw==='Running') observePerformance(Number(command));
-  if (operatorStatusMessage(source, command, raw)) return;
-  return nativeHandleSocketMessage(event);
-};
 // A apresentação usa suas abas próprias para efeitos e posições.
 applyFramePage = function (id, pageIndex) {
   nativeApplyFramePage(id, Number(id) === 500 ? 0 : pageIndex);
 };
-let operatorCompatible = false;
 const operatorRhythmsOpen = new Map();
 const operatorPatterns = ['PISCA LENTO', 'PISCA RAPIDO', 'PULSO SUAVE', 'ALTERNADO', 'DUPLO FLASH', 'VARREDURA', 'CAUDA', 'LUZ CONTINUA'];
 
@@ -130,10 +105,6 @@ window.addEventListener('pagehide',releaseAccent);
 document.addEventListener('visibilitychange',()=>{if(document.hidden) releaseAccent()});
 // Fim dos controles compartilhados
 
-function operatorConnected() {
-  return state.socket?.readyState === WebSocket.OPEN;
-}
-
 // No celular, o range nativo pode disparar input antes que o navegador
 // reconheça uma rolagem. Reserve a primeira leitura até conhecer o gesto.
 const faderTouches = new Map();
@@ -188,78 +159,36 @@ vcRoot.addEventListener('wheel',event=>{
   if (event.ctrlKey || !event.deltaY || document.activeElement!==event.target) event.stopPropagation();
 }, {capture:true,passive:true});
 
-// O palco já consulta a mesa a cada 1,5 s ou menos. Quatro períodos sem
-// nenhuma resposta indicam um socket travado, mesmo que ainda conste OPEN.
-function checkOperatorLink() {
-  if (document.hidden || !operatorCompatible || !operatorConnected()) return;
-  if (performance.now() - lastResponseAt < 6000) return;
-  const socket = state.socket;
-  const reconnect = socket.onclose;
-  // Não espere a confirmação de fechamento de uma rede sem resposta.
-  // Preserve o único caminho de reconexão do WebAccess 5.3.1.
-  socket.onmessage = socket.onerror = socket.onclose = null;
-  socket.close();
-  reconnect.call(socket);
-  document.getElementById('connectionNotice').textContent = 'Sem resposta da mesa. Reconectando…';
+function connectionNotice(message) {
+  const notice = document.getElementById('connectionNotice');
+  notice.hidden = !message;
+  if (message) notice.textContent = message;
 }
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) lastResponseAt = performance.now();
-});
 
-// O JSON pode chegar depois de uma queda, quando outro socket já está aberto.
-// Somente a leitura mais recente da conexão atual pode liberar os comandos.
-let consoleRequest, consoleRetry, retryDelay = 1000;
-function cancelConsoleRequest() {
-  clearTimeout(consoleRetry);
-  consoleRequest?.abort();
-  consoleRequest = null;
-}
-fetchVC = async function () {
-  cancelConsoleRequest();
-  if (!operatorConnected()) return;
-  const socket = state.socket;
-  const request = consoleRequest = new AbortController();
-  const current = () => consoleRequest === request && socket === state.socket && operatorConnected();
-  const timeout = setTimeout(() => request.abort(), 8000);
-  try {
-    const response = await fetch('/vc.json?ts=' + Date.now(), {signal: request.signal});
-    if (!response.ok) throw Error('HTTP ' + response.status);
-    const data = await response.json();
-    if (!current()) return;
-    if (!Array.isArray(data?.pages)) throw Error('Console incompleta');
-    renderVC(data);
-    retryDelay = 1000;
-  } catch (error) {
-    if (!current()) return;
-    operatorCompatible = false;
-    setStatus(true);
-    document.getElementById('connectionNotice').textContent = 'Falha ao carregar o painel. Tentando novamente…';
-    consoleRetry = setTimeout(fetchVC, retryDelay);
-    retryDelay = Math.min(10000, retryDelay * 2);
-  } finally {
-    clearTimeout(timeout);
-    if (consoleRequest === request) consoleRequest = null;
-  }
-};
-
-setStatus = function (connected) {
-  // A conexão nova precisa carregar e conferir o projeto antes de liberar a UI.
-  lastResponseAt = performance.now();
-  if (!connected) { cancelConsoleRequest(); retryDelay = 1000; closePicker(); cancelFaderTouches(); }
-  if (!connected) { releaseAccent(); resonanceReset(); operatorCompatible = false; operatorOutputAt=0; operatorObservedFocus=null; operatorMoveState.clear();operatorSelectedGroups.clear();operatorPulseUntil.clear(); }
-  if (!connected) { feedbackDirty = true; palco.disconnect(); }
-  nativeSetStatus(connected);
+function renderConnection(connected, message) {
   wsStatus.textContent = connected ? 'Conectado' : 'Sem conexão';
   wsStatus.title = wsStatus.textContent;
   wsStatus.setAttribute('aria-label', wsStatus.textContent);
-  document.getElementById('connectionNotice').hidden = connected && operatorCompatible;
-  document.getElementById('connectionNotice').textContent = connected
-    ? 'Conferindo o projeto da mesa…'
-    : 'Sem conexão com a mesa. Reconectando…';
   vcRoot.inert = !connected || !operatorCompatible;
+  connectionNotice(vcRoot.inert && (message || (connected
+    ? 'Conferindo o projeto da mesa…'
+    : 'Sem conexão com a mesa. Reconectando…')));
   const safety = document.querySelector('.operator-safety-host');
   if (safety) safety.inert = vcRoot.inert;
-};
+  if (connected) operatorProfile.refresh();
+  else operatorProfile.lock();
+}
+
+function clearOperatorView() {
+  closePicker();
+  cancelFaderTouches();
+  releaseAccent();
+  clearTimeout(pendingCueTimeout);
+  composicao.reset();
+  resetBeatGuide();
+  performanceViews.clear();
+  palco.disconnect();
+}
 
 function operatorUpdateSafety() {
   document.querySelectorAll('.operator-safety-host > .operator-safety').forEach(el => {
@@ -276,6 +205,7 @@ function refreshMoveEditors() {
 }
 
 setSelectedPage = function (index) {
+  index = operatorProfile.allowedPage(index);
   const previousPage = state.selectedPage;
   if (previousPage!==index) { releaseAccent(); closePicker(); cancelFaderTouches(); }
   nativeSelectPage(index);
@@ -328,9 +258,7 @@ function bindSceneCommand(button, widget) {
   button.addEventListener('click', event => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (operatorConnected() && !vcRoot.inert) {
-      sendMessage(`QLC+API|setFunctionStatus|${widget.functionId}|1`);
-    }
+    liveCommand(widget.functionId);
   }, true);
 }
 
@@ -441,35 +369,6 @@ function compactMoves(page) {
   const stop=page.querySelector('[data-id="2724"]');
   panels[0].before(stop);
   switchPanels(page,stop,['Posições','Movimento','Efeitos'],panels.map(el=>[el]));
-}
-
-function operatorCompatibility(vcData) {
-  const widgets = new Map();
-  const collect = source => (source.children || []).forEach(widget => {
-    widgets.set(widget.id, widget);
-    collect(widget);
-  });
-  (vcData.pages || []).forEach(collect);
-  const degreeControls = Array.from({length:33},(_,i)=>2004+i).every(id=>widgets.get(id)?.rangeHigh===255);
-  const numericControls = widgets.get(277)?.caption.startsWith('Pan 50% = DMX 170 / Tilt 50% = DMX 72.') && degreeControls && [283,287,291,295].every(id=>widgets.get(id)?.type==='XY Pad') &&
-    Array.from({length:88},(_,i)=>800+i).every(id=>widgets.get(id)?.rangeHigh===100) &&
-    [855,856,857,858,859,860,861,862,874,875,891].every((fn,i)=>widgets.get(900+i)?.functionId===fn);
-  const manualControls = widgets.get(258)?.functionId === 216 && widgets.get(259)?.functionId === 217;
-  const safetyControls = (vcData.pages || []).every(page =>
-    page.children?.some(w => w.caption === 'BLACKOUT' && w.functionId === 967) &&
-    page.children?.some(w => w.caption === 'PARAR EFEITOS' && w.functionId === 377));
-  const brightnessControls = widgets.get(2290)?.functionId===880 && (vcData.pages?.find(page => page.caption === 'MOVIMENTOS')?.children || []).some(w=>w.id===503 && w.type==='Slider');
-  const paletteControls = [2160,2161,2162,2163].every((id,i)=>widgets.get(id)?.functionId===876+i);
-  const originals = resonancePresets.slice(0, 10);
-  const visiblePresets = originals.some(({id}) => widgets.has(id)) ? resonancePresets : resonancePresets.slice(10);
-  const resonanceControls = visiblePresets.every(({id, fn}) => widgets.get(id)?.functionId === fn) &&
-    resonanceSpeeds.every((_, i) => widgets.get(2680 + i)?.functionId === 976 + i) &&
-    widgets.get(2700)?.functionId === 981 && widgets.get(2701)?.sliderMode === 'Adjust' &&
-    widgets.get(2616)?.functionId === 377 && widgets.get(2610)?.rangeHigh === 41;
-  const compatible = vcData.app?.version === '5.3.1' && safetyControls &&
-    JSON.stringify((vcData.pages || []).map(p => p.caption)) === JSON.stringify(['CULTO', 'CORES', 'RESSONÂNCIA', 'MOVIMENTOS', 'MOVIMENTO AVANÇADO']) &&
-    [56,216,236,469,471,473,475,476,3003].every(id=>widgets.has(id)) && numericControls && manualControls && brightnessControls && paletteControls;
-  return {compatible, brightnessControls, paletteControls, resonanceControls};
 }
 
 function operatorReflow(vcData) {
@@ -633,6 +532,9 @@ function operatorReflow(vcData) {
   // A posição do painel de fumaça segue a aba local. As leituras são da mesa.
   placeSmoke(state.selectedPage);
   resonanceLoad(vcData);
+  resonancePaletteRefresh();
+  resonanceTempoRefresh();
+  resonanceRefresh();
   const colorNames = new Set(['AMARELO', 'AMBAR', 'AZUL', 'BRANCO', 'CIANO', 'FRIO', 'LAVANDA', 'NEUTRO', 'QUENTE', 'ROSA', 'ROXO', 'TURQUESA', 'VERDE', 'VERMELHO']);
   document.querySelectorAll('.vc-button').forEach(el => {
     const caption = state.widgets[el.dataset.id]?.data?.caption || '';
@@ -663,7 +565,7 @@ renderPages = function (vcData) {
   faderTouches.clear();
   moveEditors.length = 0;
   resonanceView = null;
-  for (const setting of performanceSettings) setting.render=null;
+  performanceViews.clear();
   feedbackDirty = true;
   vcData = compactConsole(vcData);
   const localPage = Number.isInteger(state.selectedPage) && state.selectedPage >= 0 && state.selectedPage < (vcData.pages || []).length ? state.selectedPage : 0;
@@ -676,6 +578,7 @@ renderPages = function (vcData) {
   operatorReflow(vcData);
   configureMobileNavigation();
   if (operatorCompatible) palco.mount();
+  operatorProfile.refresh();
 };
 
 
@@ -701,77 +604,13 @@ document.addEventListener('keydown', event => {
   if (button.classList.contains('page-tab') || (operatorConnected() && !vcRoot.inert)) button.click();
 });
 
-/* Seleções compartilhadas pelos monitores; ações momentâneas apenas confirmam o comando. */
-const operatorSelectionGroups = [{"name":"culto","buttons":[{"widget":9,"function":192,"label":"RECEPCAO","value":1},{"widget":12,"function":193,"label":"LOUVOR","value":2},{"widget":15,"function":194,"label":"PREGACAO","value":3},{"widget":18,"function":195,"label":"ORACAO","value":4},{"widget":21,"function":196,"label":"AVISOS","value":5},{"widget":24,"function":197,"label":"ENCERRAMENTO","value":6},{"widget":27,"function":198,"label":"LUZ BRANCA","value":7},{"widget":30,"function":199,"label":"APAGAR CULTO","value":8}]},{"name":"cor-par","buttons":[{"widget":58,"function":200,"label":"BRANCO","value":1},{"widget":59,"function":201,"label":"AMBAR","value":2},{"widget":60,"function":202,"label":"AZUL","value":3},{"widget":61,"function":203,"label":"ROXO","value":4},{"widget":62,"function":204,"label":"VERMELHO","value":5},{"widget":63,"function":205,"label":"VERDE","value":6},{"widget":64,"function":206,"label":"ROSA","value":7},{"widget":65,"function":207,"label":"APAGAR","value":8}]},{"name":"temperatura-cob","buttons":[{"widget":218,"function":208,"label":"QUENTE","value":1},{"widget":219,"function":209,"label":"NEUTRO","value":2},{"widget":220,"function":210,"label":"FRIO","value":3},{"widget":221,"function":211,"label":"APAGAR","value":4}]},{"name":"cor-estrobo","buttons":[{"widget":238,"function":212,"label":"BRANCO","value":1},{"widget":239,"function":213,"label":"AZUL","value":2},{"widget":240,"function":214,"label":"ROXO","value":3},{"widget":241,"function":215,"label":"APAGAR","value":4},{"widget":524,"function":808,"label":"VERMELHO","value":5},{"widget":525,"function":813,"label":"VERDE","value":6},{"widget":526,"function":818,"label":"ROSA","value":7},{"widget":527,"function":823,"label":"CIANO","value":8},{"widget":528,"function":828,"label":"TURQUESA","value":9},{"widget":529,"function":833,"label":"LAVANDA","value":10},{"widget":530,"function":838,"label":"AMARELO","value":11},{"widget":531,"function":843,"label":"AMBAR","value":12}]},{"name":"ritmo-geral","buttons":[{"widget":33,"function":335,"label":"PISCA LENTO","value":1},{"widget":34,"function":337,"label":"PISCA RAPIDO","value":2},{"widget":35,"function":346,"label":"PULSO SUAVE","value":3},{"widget":36,"function":350,"label":"ALTERNADO","value":4},{"widget":37,"function":352,"label":"DUPLO FLASH","value":5},{"widget":38,"function":376,"label":"VARREDURA","value":6},{"widget":464,"function":617,"label":"CAUDA","value":7},{"widget":512,"function":377,"label":"LUZ CONTINUA","value":8}]},{"name":"ritmo-par","buttons":[{"widget":50,"function":221,"label":"PISCA LENTO","value":1},{"widget":51,"function":223,"label":"PISCA RAPIDO","value":2},{"widget":52,"function":232,"label":"PULSO SUAVE","value":3},{"widget":53,"function":236,"label":"ALTERNADO","value":4},{"widget":54,"function":238,"label":"DUPLO FLASH","value":5},{"widget":55,"function":250,"label":"VARREDURA","value":6},{"widget":465,"function":565,"label":"CAUDA","value":7}]},{"name":"ritmo-cob","buttons":[{"widget":230,"function":254,"label":"PISCA LENTO","value":1},{"widget":231,"function":256,"label":"PISCA RAPIDO","value":2},{"widget":232,"function":265,"label":"PULSO SUAVE","value":3},{"widget":233,"function":269,"label":"ALTERNADO","value":4},{"widget":234,"function":271,"label":"DUPLO FLASH","value":5},{"widget":235,"function":277,"label":"VARREDURA","value":6},{"widget":466,"function":571,"label":"CAUDA","value":7},{"widget":513,"function":377,"label":"LUZ CONTINUA","value":8}]},{"name":"ritmo-estrobo","buttons":[{"widget":250,"function":281,"label":"PISCA LENTO","value":1},{"widget":251,"function":283,"label":"PISCA RAPIDO","value":2},{"widget":252,"function":292,"label":"PULSO SUAVE","value":3},{"widget":253,"function":296,"label":"ALTERNADO","value":4},{"widget":254,"function":298,"label":"DUPLO FLASH","value":5},{"widget":255,"function":304,"label":"VARREDURA","value":6},{"widget":467,"function":577,"label":"CAUDA","value":7},{"widget":514,"function":377,"label":"LUZ CONTINUA","value":8}]},{"name":"borda-par","buttons":[{"widget":477,"function":627,"label":"BORDA OFF","value":1},{"widget":478,"function":628,"label":"BORDA 1","value":2},{"widget":479,"function":629,"label":"BORDA 2","value":3},{"widget":480,"function":630,"label":"BORDA 3","value":4},{"widget":481,"function":631,"label":"BORDA 4","value":5},{"widget":482,"function":632,"label":"BORDA 5","value":6}]}];
-const operatorGroupByWidget=new Map(operatorSelectionGroups.flatMap((g,index)=>g.buttons.map(b=>[b.widget,{group:index,value:b.value}])));
-let operatorOutputAt=0,operatorObservedFocus=null;
-const operatorMoveState=new Map(),operatorSelectedGroups=new Map(),operatorPulseUntil=new Map();
-let feedbackButtons=[], feedbackFunctions=new Set();
-let feedbackDirty=true, feedbackFresh=false;
-function operatorStatusMessage(source,command,raw) {
-  if(source==='FUNCTION' && raw==='Running' && feedbackFunctions.has(Number(command))){
-    const fn=Number(command);
-    if (!operatorPulseUntil.has(fn)) feedbackDirty=true;
-    operatorPulseUntil.set(fn,Date.now()+900);
-  }
-  if(command==='BUTTON'){
-    const button=state.widgets[source];
-    if(button?.type==='button' && button.data.functionId!==967 && Number(button.data.state)!==Number(raw)) feedbackDirty=true;
-  }
-  if(command!=='SLIDER') return false;
-  const id=Number(source), level=Number(raw);
-  let group, channel, value;
-  if((id>=2400&&id<=2429)||(id>=2650&&id<=2655)){
-    group=operatorMoveState;
-    channel=id>=2650?id-2650:(id-2400)%6;
-    value=Math.round(level*[12,7,8,16,4,101][channel]/255);
-    if(channel===0)operatorObservedFocus=value;
-  } else if((id>=2500&&id<=2544)||(id>=2640&&id<=2648)){
-    group=operatorSelectedGroups;
-    channel=id>=2640?id-2640:(id-2500)%9;
-    value=Math.round(level*16/255);
-  } else return false;
-  // O bit de vida da mesa alterna o byte, sem alterar a seleção lógica.
-  operatorOutputAt=Date.now();
-  if(group.get(channel)!==value){
-    group.set(channel,value);
-    feedbackDirty=true;
-  }
-  // Somente seletores internos permanentemente ocultos. Os controles de
-  // operação continuam pelo caminho nativo, inclusive nas abas em segundo plano.
-  const widget=state.widgets[id];
-  if(!widget?.el.hidden || !widget.knobState || widget.updateClickAndGo)return false;
-  widget.data.value=widget.knobState.value=level;
-  return true;
-}
-function isDance(id){return id>=2720 && id<=2723;}
+let feedbackButtons=[];
 function operatorRenderFeedback(){
  if(document.hidden)return;
- const now=Date.now();
- const fresh=operatorConnected()&&operatorCompatible&&now-operatorOutputAt<=3500;
- for(const [fn,until] of operatorPulseUntil){
-  if(until<=now){operatorPulseUntil.delete(fn);feedbackDirty=true;}
- }
- if(!feedbackDirty&&fresh===feedbackFresh)return;
- feedbackDirty=false;
- feedbackFresh=fresh;
- const mode=fresh?operatorObservedFocus:null;
+ if (!updateFeedback(Date.now(), operatorConnected())) return;
  const syncActive=[517,518,519].some(id=>[2,255].includes(Number(state.widgets[id]?.data.state)));
  for(const w of feedbackButtons){
-  const id=w.data.id,fn=w.data.functionId,native=[2,255].includes(Number(w.data.state));let selected=false;
-  const group=operatorGroupByWidget.get(id);
-  if(group)selected=fresh&&operatorSelectedGroups.get(group.group)===group.value;
-  else if(id>=900&&id<=910)selected=mode===(id===910?12:id-899);
-  else if((id>=2160&&id<=2163)||(id>=2170&&id<=2173))selected=fresh&&operatorMoveState.get(2)===(id>=2170?id-2170+4:id-2160);
-  else if([2121,2123,2124,2125,2725,2726].includes(id)){
-   const expected={2121:[2],2123:[3],2124:[4],2125:[6,7],2725:[9],2726:[10]};selected=fresh&&expected[id].includes(operatorMoveState.get(3));
-  }else if(id===258||id===259){const level=operatorMoveState.get(5);selected=fresh&&(id===259?level===0:level>0&&level<=100);}
-  else if(id===522)selected=fresh&&!syncActive;
-  else if(id===2700)selected=resonanceStatus.bpm>0;
-  else if(id>=2680&&id<=2684)selected=!resonanceStatus.bpm&&resonanceStatus.speed===resonanceSpeeds[id-2680];
-  else if(resonanceCodes.has(id))selected=resonanceCodes.get(id)===resonanceTarget(resonanceStatus.code);
-  else if(isDance(id)||id===911||[517,518,519].includes(id)||Number(w.data.actionType)===2)selected=native;
-  else selected=native||operatorPulseUntil.has(fn);
+  const selected=operatorSelection(w.data,feedbackFresh,syncActive);
   w.el.classList.toggle('operator-selected',selected);
   const value=String(selected);if(w.el.getAttribute('aria-pressed')!==value)w.el.setAttribute('aria-pressed',value);
  }
@@ -785,41 +624,15 @@ function operatorRenderFeedback(){
    if (current.textContent!==label) current.textContent=label;
  }
 }
-setInterval(() => {
+window.addEventListener('load', () => setInterval(() => {
   checkOperatorLink();
   for (const setting of performanceSettings) if (setting.dirty) syncPerformance(setting);
   operatorRenderFeedback();
   refreshMoveEditors();
   palco.refresh();
-},250);
+},250), {once:true});
 
-const resonancePresets = [
-  {id:2660, fn:961, name:'Supernova', family:'Explosiva', activity:100},
-  {id:2661, fn:962, name:'Voltage', family:'Explosiva', activity:90},
-  {id:2668, fn:974, name:'Pulse', family:'Cinética', activity:83},
-  {id:2662, fn:963, name:'Prisma', family:'Cinética', activity:76},
-  {id:2663, fn:964, name:'Vortex', family:'Cinética', activity:65},
-  {id:2664, fn:970, name:'Tidal', family:'Fluida', activity:50},
-  {id:2665, fn:971, name:'Aurora', family:'Fluida', activity:40},
-  {id:2669, fn:975, name:'Eden', family:'Fluida', activity:32},
-  {id:2666, fn:972, name:'Nebula', family:'Fluida', activity:25},
-  {id:2667, fn:973, name:'Glory', family:'Atmosférica', activity:10},
-  {id:2740, fn:1060, name:'Rupture', family:'Explosiva', activity:100},
-  {id:2741, fn:1061, name:'Ignition', family:'Explosiva', activity:90},
-  {id:2742, fn:1062, name:'Echo', family:'Cinética', activity:82},
-  {id:2743, fn:1063, name:'Kaleido', family:'Cinética', activity:76},
-  {id:2744, fn:1064, name:'Pendulum', family:'Cinética', activity:65},
-  {id:2745, fn:1065, name:'Gravity', family:'Fluida', activity:50},
-  {id:2746, fn:1066, name:'Rain', family:'Fluida', activity:40},
-  {id:2747, fn:1067, name:'Horizon', family:'Fluida', activity:32},
-  {id:2748, fn:1068, name:'Ember', family:'Fluida', activity:25},
-  {id:2749, fn:1069, name:'Sanctum', family:'Atmosférica', activity:10}
-];
-const resonanceSpeeds = [0, 40, 70, 100, 130];
-const resonanceStopCode = resonancePresets.length + 1;
-const resonanceCodes = new Map(resonancePresets.map(({id}, index) => [id, index + 1]));
 let resonanceView = null;
-const resonanceStatus = {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null};
 
 // Amostras geradas por ressonancia/paletas/gerar.py a partir dos PARs.
 const paletteSamples = [["violeta real e ouro", "#450085", "#8900f3", "#a500fd", "#ce00e0", "#ffc500"], ["azul profundo e lavanda", "#0e0e6c", "#0a07dc", "#472bf3", "#966dff", "#b4c5ff"], ["champagne e âmbar", "#a74100", "#ffce5a", "#ffac0a", "#ff7b00", "#ffe99a"], ["rubi, fogo e magenta", "#94001a", "#ff0024", "#ff0050", "#ee0096", "#ff5f00"], ["azul elétrico e ciano", "#00377b", "#0081ff", "#00c4ff", "#00fff6", "#7bffff"], ["rosa, coral e lilás", "#a00e70", "#ff4b9b", "#fc50c6", "#de69ff", "#ff8967"], ["jade e turquesa", "#006f4f", "#00d858", "#00e889", "#00ceba", "#adf810"], ["pérola e azul glacial", "#4a6490", "#c5dbff", "#98c7dd", "#78a8cb", "#ffe5be"]];
@@ -890,15 +703,13 @@ function palettePicker(toolbar, palettes) {
       }
     }
     option.append(name, samples);
-    option.onclick = () => {
-      if (!operatorConnected() || vcRoot.inert) return;
-      sendMessage('QLC+API|setFunctionStatus|' + widget.functionId + '|1');
-    };
+    option.onclick = () => liveCommand(widget.functionId);
     list.appendChild(option);
   });
 }
 
 function resonancePanel(page, children) {
+  if (typeof recursos !== 'undefined') recursos.prepare(children.some(widget => resonanceCodes.get(widget.id) <= 10));
   const toolbar = operatorContainer(page, 'resonance-toolbar', 'Operação da Ressonância');
   const status = document.createElement('p');
   status.className = 'resonance-status';
@@ -971,9 +782,7 @@ function resonancePanel(page, children) {
     element.addEventListener('click', event => {
       event.preventDefault();
       event.stopImmediatePropagation();
-      if (operatorConnected() && !vcRoot.inert) {
-        sendMessage(`QLC+API|setFunctionStatus|${widget.functionId}|1`);
-      }
+      liveCommand(widget.functionId);
     }, true);
   });
   const tempo = operatorContainer(sliders, 'resonance-tempo', 'Sincronizar com a música');
@@ -990,10 +799,7 @@ function resonancePanel(page, children) {
   tap.replaceChildren(pad);
   tap.setAttribute('aria-describedby', 'tapReading');
   const hit = () => {
-    if (operatorConnected() && !vcRoot.inert) {
-      sendMessage(`QLC+API|setFunctionStatus|${tapWidget.functionId}|1`);
-      markLocalTap(beats);
-    }
+    if (liveCommand(tapWidget.functionId)) markLocalTap(beats);
   };
   // Marque o início do toque. A duração da pressão no tablet não altera o BPM.
   tap.addEventListener('pointerdown', event => {
@@ -1023,11 +829,6 @@ function resonancePanel(page, children) {
   }
 }
 
-function liveCommand(id) {
-  if (!operatorConnected() || vcRoot.inert) return false;
-  sendMessage('QLC+API|setFunctionStatus|' + id + '|1');
-  return true;
-}
 function worshipShortcuts(page) {
   const toolbar = page.querySelector('.resonance-toolbar');
   const trigger = document.createElement('button');
@@ -1052,39 +853,22 @@ function worshipShortcuts(page) {
   }
 }
 
-// Os atributos do EFX 1100 não vêm em /vc.json. A mesa anuncia os
-// comandos como FUNCTION em todos os clientes, inclusive em outras abas.
-const expressionSetting={base:1101, index:20};
-const transitionSetting={base:1126, index:0};
-const performanceSettings=[expressionSetting,transitionSetting];
+const performanceViews = new Map();
 const referenceTip='* Referência local. Aguardando um comando desta conexão.';
-function observePerformance(fn) {
-  const setting=fn>=1101 && fn<=1121 ? expressionSetting :
-    fn>=1126 && fn<=1130 ? transitionSetting : null;
-  if (!setting) return;
-  composicao.invalidate();
-  confirmPerformance(setting,fn-setting.base);
-}
 function confirmPerformance(setting,index) {
-  if (setting.known && setting.index===index && setting.pending==null) return;
-  setting.index=index;
-  setting.known=true;
-  if (setting.index===setting.pending) setting.pending=null;
-  setting.dirty=true;
-  syncPerformance(setting);
+  if (receivePerformance(setting,index)) syncPerformance(setting);
 }
 function syncPerformance(setting) {
   // Um eco antigo não pode puxar o cursor de volta no meio do arraste.
-  if (!setting.render || (setting.pending!=null && performance.now()<setting.until)) return;
-  if (!setting.render(setting.index,setting.known)) return;
+  const render = performanceViews.get(setting);
+  if (!render || (setting.pending!=null && performance.now()<setting.until)) return;
+  if (!render(setting.index,setting.known)) return;
   setting.pending=null;
   setting.dirty=false;
 }
 function setPerformance(setting,index) {
   if (!liveCommand(setting.base+index)) return;
-  setting.pending=index;
-  setting.until=performance.now()+1200;
-  setting.dirty=true;
+  requestPerformance(setting,index);
 }
 
 function performancePanel(page, sliders, intensity) {
@@ -1097,7 +881,7 @@ function performancePanel(page, sliders, intensity) {
   bar.append(intensity);
   const slider = expression.querySelector('input');
   const output = expression.querySelector('output');
-  expressionSetting.render = (index,known) => {
+  performanceViews.set(expressionSetting, (index,known) => {
     if (faderTouches.has(slider) || slider.matches(':active')) return false;
     const value=String(index*5);
     if (slider.value!==value) slider.value=value;
@@ -1108,7 +892,7 @@ function performancePanel(page, sliders, intensity) {
     const description=known?text:value+'% de referência';
     if (slider.getAttribute('aria-valuetext')!==description) slider.setAttribute('aria-valuetext',description);
     return true;
-  };
+  });
   slider.oninput = () => {
     output.textContent=slider.value+'%';
     slider.setAttribute('aria-valuetext',output.textContent);
@@ -1123,14 +907,14 @@ function performancePanel(page, sliders, intensity) {
   const reference=new Option('','');
   reference.hidden=reference.disabled=true;
   transition.add(reference);
-  transitionSetting.render = (index,known) => {
+  performanceViews.set(transitionSetting, (index,known) => {
     if (!known) reference.textContent=styles[index]+'*';
     if (!known) transition.title=referenceTip;
     else if (transition.title) transition.removeAttribute('title');
     const selected=known?index:reference.index;
     if (transition.selectedIndex!==selected) transition.selectedIndex=selected;
     return true;
-  };
+  });
   transition.onchange = () => {
     if (transition.selectedIndex<0 || transition.selectedIndex>=styles.length) return;
     if (transition.title) transition.removeAttribute('title');
@@ -1185,7 +969,7 @@ function resonanceBind(element, fn, code) {
 }
 
 // O diagnóstico só observa pedidos da mesma origem, nunca aceita comandos.
-let cueMonitor;
+let cueMonitor, pendingCueTimeout;
 function requestResonance(fn,code) {
   releaseAccent();
   if (!liveCommand(fn)) return;
@@ -1198,37 +982,14 @@ function requestResonance(fn,code) {
   const pending = {code};
   resonanceStatus.pending = pending;
   resonanceRefresh();
-  setTimeout(() => {
+  clearTimeout(pendingCueTimeout);
+  pendingCueTimeout = setTimeout(() => {
     if (resonanceStatus.pending !== pending) return;
     resonanceStatus.pending = null;
     resonanceRefresh();
   }, 1000);
 }
 
-function resonanceReset() {
-  composicao.reset();
-  resetBeatGuide();
-  for (const setting of performanceSettings) {
-    setting.pending=null;
-    setting.known=setting.dirty=false;
-    setting.render=null;
-  }
-  Object.assign(resonanceStatus, {code: 0, progress: 0, paused: false, palette: 0, speed: 100, bpm: 0, taps: 0, pending: null});
-}
-function resonanceLoad(consoleData) {
-  for (const widget of consoleData.pages[consoleData.selectedPage]?.children || []) {
-    const property = resonanceProperty(widget.id);
-    if (property !== undefined) resonanceStatus[property] = resonanceValue(property, widget.value);
-  }
-  // O monitor de BPM é único, mesmo quando a mesa está em outra página.
-  const controls = consoleData.pages.find(page => page.caption === 'RESSONÂNCIA')?.children;
-  const monitor = controls?.find(entry => entry.id === 2701);
-  resonanceStatus.palette = Number(controls?.find(entry => entry.id === 2719)?.value) || 0;
-  resonancePaletteRefresh();
-  resonanceStatus.bpm = Number(monitor?.value) || 0;
-  resonanceTempoRefresh();
-  resonanceRefresh();
-}
 function resonancePaletteRefresh() {
   const label = document.querySelector('.resonance-sliders .palette-label strong');
   if (!label) return;
@@ -1258,9 +1019,6 @@ function resonanceTempoRefresh() {
   if (output.firstElementChild.textContent !== reading) output.firstElementChild.textContent = reading;
   if (output.lastElementChild.textContent !== tip) output.lastElementChild.textContent = tip;
   operatorRenderFeedback();
-}
-function resonanceTarget(code) {
-  return code > resonanceStopCode ? code - resonanceStopCode : code;
 }
 function resonanceRefresh() {
   const {code, progress, paused, pending} = resonanceStatus;
@@ -1301,25 +1059,7 @@ function resonanceRefresh() {
     }
   }
 }
-function resonanceProperty(id) {
-  if (id === 2719) return 'palette';
-  if (id === 2701) return 'bpm';
-  if (id >= 2702 && id <= 2707) return 'taps';
-  if (id >= 2690 && id <= 2695) return 'speed';
-  if (id >= 2620 && id <= 2634) return ['code', 'progress', 'paused'][(id - 2620) % 3];
-  return {2610:'code',2611:'progress',2614:'paused'}[id];
-}
-function resonanceValue(property, value) {
-  if (property === 'progress') return Math.round(Number(value) * 100 / 255);
-  if (property === 'paused') return Number(value) !== 0;
-  return Number(value);
-}
-function resonanceMessage(id, value) {
-  const property = resonanceProperty(id);
-  if (property === undefined) return;
-  const next = resonanceValue(property, value);
-  if (resonanceStatus[property] === next) return;
-  resonanceStatus[property] = next;
+function refreshResonanceValue(property) {
   if (property === 'palette') return resonancePaletteRefresh();
   if (property === 'bpm' || property === 'taps' || property === 'speed') {
     resonanceTempoRefresh();

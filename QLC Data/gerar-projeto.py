@@ -13,7 +13,9 @@ PACKAGE = 'pacote-operacao-ievva.zip'
 OUTPUTS = (PROJECT, PACKAGE, 'ressonancia/simulacao/index.html',
            'ressonancia/simulacao/performance.html',
            'ressonancia/paletas/catalogo.html', 'ressonancia/paletas/receitas.csv',
-           'controle-web/operadores.css', 'controle-web/operadores.js',
+           'controle-web/operadores.js', 'controle-web/recursos.js',
+           'controle-web/recursos-inter.css', 'controle-web/recursos-grade.css',
+           'controle-web/recursos-originais.css',
            'calibracao/extensao-marcacao-ab.json')
 
 

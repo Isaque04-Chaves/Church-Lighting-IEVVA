@@ -1,5 +1,5 @@
 /* Barreira de interface contra alterações acidentais; não é autenticação do servidor. */
-(() => {
+const operatorProfile = (() => {
   const technicianPIN = '4826';
   let technician = false;
   const button = document.getElementById('profileAccess');
@@ -7,9 +7,6 @@
   const form = document.getElementById('profileForm');
   const input = document.getElementById('profilePIN');
   const message = document.getElementById('profileMessage');
-  const originalSelect = setSelectedPage;
-  const originalRender = renderPages;
-  const originalStatus = setStatus;
   const advanced = () => state.pages.findIndex(p => p.caption === 'MOVIMENTO AVANÇADO');
 
   function refresh() {
@@ -32,19 +29,14 @@
 
   function lock() {
     technician=false;
-    if(state.selectedPage===advanced())originalSelect(0);
+    if(state.selectedPage===advanced())setSelectedPage(0);
     if(dialog.open)dialog.close();
     input.value='';message.textContent='';refresh();
   }
 
-  setSelectedPage = function(index) {
-    originalSelect(!technician && Number(index)===advanced() ? 0 : index);
-  };
-  renderPages = function(data) {originalRender(data);refresh();};
-  setStatus = function(connected) {
-    originalStatus(connected);
-    if(!connected)lock();else refresh();
-  };
+  function allowedPage(index) {
+    return !technician && Number(index)===advanced() ? 0 : index;
+  }
 
   button.addEventListener('click', () => {
     if(technician){lock();return;}
@@ -59,4 +51,5 @@
     technician=true;dialog.close();refresh();
   });
   refresh();
+  return {refresh, lock, allowedPage};
 })();

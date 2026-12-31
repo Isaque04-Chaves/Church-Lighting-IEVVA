@@ -61,11 +61,13 @@ with sync_playwright()as pw:
   for width,height in [(320,740),(390,844),(844,390),(1680,1050)]:
    p.set_viewport_size({'width':width,'height':height});assert p.evaluate('document.documentElement.scrollWidth')<=width
   report['checks'].append('Controles em quatro larguras sem excesso horizontal')
-  # As leituras do palco são compartilhadas. Abrir o editor não cria consultas por MOVE.
+  # A consulta de dois canais em U3 confirma a composição de todos os clientes.
+  # Abrir o editor não cria consultas por MOVE.
   readings = {f for f in frames if str(f).startswith('QLC+API|getChannelsValues|')}
   assert 'QLC+API|getChannelsValues|1|1|264' in readings
+  assert 'QLC+API|getChannelsValues|3|247|2' in readings
   assert readings <= {'QLC+API|getChannelsValues|1|1|155','QLC+API|getChannelsValues|1|1|264',
-                      'QLC+API|getChannelsValues|5|1|332'}, readings
+                      'QLC+API|getChannelsValues|3|247|2','QLC+API|getChannelsValues|5|1|332'}, readings
   report['checks'].append('Leituras limitadas aos intervalos compartilhados pelo palco e Técnico')
   assert not errors,errors;report['success']=True
  except Exception as e:report['error']=str(e);raise
