@@ -277,11 +277,13 @@ function resonanceRenderMove(row, state, time, index, position, routeTime, flow)
         accentGain=resonanceSmooth(p/.28)*resonanceSmooth((1-p)/.28);
         if (gesture.held) accentGain*=gesture.fade;
         var opening=gesture.kind===2;
-        var width=opening ? resonanceSmooth(p/.65) : resonanceSmooth(p/.8);
-        var arc=opening ? 1 : Math.sin(Math.PI*2*(p*.48+p*p*.46));
+        var width=opening ? resonanceSmooth((p-(outer ? .075 : 0))/.56) : resonanceSmooth(p/.8);
+        var turn=gesture.roll ? .78*.48+.78*.78*.46+gesture.roll : p*.48+p*p*.46;
+        var arc=opening ? 1 : Math.sin(Math.PI*2*turn+(outer?0:.62));
         var reach=side*(outer?1:.48)*width;
         panOffset+=(reach*arc*.1-panOffset)*accentGain;
-        tiltOffset+=((kind===sanctum?0:-.06*width)-tiltOffset)*accentGain;
+        var rise=opening ? width : width*(.65+.35*Math.cos(Math.PI*2*turn));
+        tiltOffset+=((kind===sanctum?0:-.06*rise)-tiltOffset)*accentGain;
         accentLevel=opening ? (outer?255:145) : 64+191*width;
     }
     var aim = resonanceAim(anchor,panOffset,tiltOffset);

@@ -77,6 +77,28 @@ for(let style=0;style<5;style++){
   }
 }
 console.log('PASS cinco transições e proteção de viagem');
+// O relógio do feixe é independente da direção ou da pausa da luz.
+const from=c.resonanceBlankFrame(), to=c.resonanceBlankFrame();
+for (let i=0;i<24;i++) { from[i][0]=80;to[i][0]=240; }
+for (let i=24;i<28;i++) {
+  from[i][5]=to[i][5]=255;
+  to[i][0]=146;to[i][2]=40;to[i][7]=55;
+}
+const mix=(style,t)=>c.resonanceMorph(from,to,t,false,true,null,t,style);
+const levels=Array.from({length:5},(_,i)=>mix(i,.42).slice(0,24).map(r=>r[0]));
+assert.equal(new Set(levels.map(String)).size,5);
+assert(levels[1][0]>levels[0][0] && levels[2][20]>levels[2][0] && levels[2][0]>levels[2][7]);
+assert(levels[4][7]>levels[4][0]);
+assert.deepEqual(mix(3,.43).slice(0,24),mix(3,.55).slice(0,24));
+for (let step=0;step<=100;step++) {
+  const base=mix(0,step/100);
+  for (let style=1;style<5;style++) {
+    const next=mix(style,step/100);
+    assert.deepEqual(next.slice(24),base.slice(24));
+    assert.deepEqual(c.resonanceMorph(next,from,0,false,true,null,0,style),next);
+  }
+}
+console.log('PASS cinco desenhos distintos, interrupção e mesma janela dos MOVEs');
 for(let state=10;state<20;state++){
   function wash(seconds){
     const rows=c.resonanceBlankFrame();
@@ -197,3 +219,13 @@ for (const k of [2,3,4]) {
   assert.equal(c.impact.kind,0);
 }
 console.log('PASS Impacto simultâneo com Expansão, Suspensão e Crescendo');
+// O quadro do Impacto não pode contaminar o início de uma troca de paleta.
+run(1137);c.liveUpdate(3000,.04,false);c.liveUpdate(3200,.04,false);
+const clock=c.paletteClock(), hit=sample(), base=sample();
+c.paletteApply(clock,hit,3200,8,10);
+c.liveFrame(hit,clock);
+assert(hit[7][4]===255 && base[7][4]!==255);
+c.paletteSelect(clock,1,3210,true);
+const start=c.paletteApply(clock,sample(),3210,8,10);
+assert.deepEqual(start.slice(0,24),base.slice(0,24));
+console.log('PASS troca de paleta durante Impacto sem branco residual');

@@ -155,16 +155,27 @@ function stageWashProgress(elapsed, mode) {
 function stageTravelMs(continuous, mode) {
     return continuous ? engineTiming.continuousMs : engineTiming.protectedMs + engineTiming.protectedExtraMs*(1-stageContrast[mode]);
 }
+// Somente o plano de cor e luz. A viagem em 16 bits e a janela de troca
+// de óptica continuam sempre no relógio protegido da transição.
+function stageWash(t,index,style) {
+    if (!style || index>=24) return t;
+    if (style===1) return 1-(1-t)*(1-t); // Direta, ataque à frente.
+    if (style===3) {
+        // Duas respirações com um breve repouso no vale de luz.
+        return .5*resonanceSmooth(t/.42)+.5*resonanceSmooth((t-.56)/.44);
+    }
+    var radius=index<16 ? Math.abs(2*index-15)/15 : Math.abs(2*(index%4)-3)/3;
+    // Imersiva vem do fundo para o centro. Expansiva abre em sentido inverso.
+    var delay=style===2 ? (index>=20 ? 0 : index<16 ? .06+.26*(1-radius) : .34) :
+        .40*radius+(index<16 ? 0 : index<20 ? .04 : .09);
+    return lightClamp((t-delay)/(style===2 ? .66 : .51));
+}
 function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windows, washProgress, style) {
     var overall = washProgress === undefined ? fraction : washProgress;
     var motion = lightTravel(fraction);
     return from.map(function(source, index) {
         var target = to[index];
-        var wash = overall;
-        if (style===4 && index<24) {
-            var radius = index<16 ? Math.abs(2*index/15-1) : Math.abs(2*(index%4)/3-1);
-            wash = lightClamp((overall-.4*radius)/.6);
-        }
+        var wash = stageWash(overall,index,style);
         var amount = resonanceSmooth(wash), color = lightColor(wash);
         if (index < 24 && wash >= 1) return target;
         var progress = index < 24 ? wash : fraction;
@@ -207,7 +218,7 @@ function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windo
                 wash < 0.52 ? 0 : lightLevel(0, target[0], resonanceSmooth((wash - 0.52) / 0.48), lightFamily(index));
         }
         if (style===3 && (index<16 || index>=20 && index<24))
-            mixed[0] = Math.round(mixed[0]*(1-.48*resonanceBreath(wash)));
+            mixed[0] = Math.round(mixed[0]*(1-(index<16 ? .48 : .72)*resonanceBreath(wash)));
         return mixed;
     });
 }
@@ -330,6 +341,8 @@ function updateAccent(gesture,command,now,black) {
         }
     }
     var k=gesture.kind, t=now-gesture.start;
+    gesture.roll=0;
+    gesture.returning=false;
     var end=[0,620,2200,2600,4200][k];
     var attack=[1,100,180,420,180][k];
     if (black || resonanceMode<10) gesture.kind=0;
@@ -346,15 +359,21 @@ function updateAccent(gesture,command,now,black) {
             var cycle=after/(k===2 ? 3200 : 4400);
             var wave=.5-.5*Math.cos(2*Math.PI*cycle);
             gesture.phase=peak-(k===2 ? .48 : .44)*wave;
+            // Ao respirar, a crista do Crescendo continua avançando em vez
+            // de reproduzir o ataque de trás para frente a cada ciclo.
+            if (k===4) gesture.roll=cycle;
         }
         gesture.fade=1-resonanceSmooth(tail);
+        gesture.returning=tail>0;
         gesture.strength=resonanceSmooth(age/attack)*gesture.fade;
         if (tail>=1) gesture.kind=0;
     } else if (gesture.kind) {
         // Duração original do toque curto.
         if (t>=end) gesture.kind=0;
         gesture.phase=lightClamp(t/end);
-        gesture.strength=resonanceSmooth(t/attack)*resonanceSmooth((end-t)/[1,420,600,680,850][k]);
+        var releaseMs=[1,420,600,680,850][k];
+        gesture.returning=t>end-releaseMs;
+        gesture.strength=resonanceSmooth(t/attack)*resonanceSmooth((end-t)/releaseMs);
     }
     if (!gesture.kind) {
         gesture.held=false;
@@ -372,12 +391,15 @@ function accentLight(row,index,level,k,gain) {
         var delta=radius-front;
         peak=Math.exp(-12*delta*delta);
         var trail=resonanceSmooth((front-radius+.18)/.42);
-        white=peak*peak;
-        target=28+108*trail+180*peak;
+        // Um segundo reflexo, mais estreito, passa pela região aberta.
+        var wake=trail*Math.exp(-31*(delta+.37)*(delta+.37));
+        white=peak*peak+.24*wake;
+        target=28+98*trail+180*peak+36*wake;
     } else {
         // Onda acelerada. Os setores se unem no clímax.
         var rise=resonanceSmooth(p/.78);
-        var pulse=resonanceBreath(.5+1.25*p+3*p*p-x*.42);
+        var wave=gesture.roll ? 3.3+gesture.roll*3 : .5+1.25*p+3*p*p;
+        var pulse=resonanceBreath(wave+.62*radius-.14*x);
         peak=rise+(1-rise)*pulse;
         white=.32*peak*peak+.68*rise*rise;
         target=45+210*peak;
@@ -394,10 +416,14 @@ function accentLight(row,index,level,k,gain) {
     }
     return resonanceMix(level,Math.min(255,target),gain);
 }
-function liveFrame(frame) {
+function liveFrame(frame,clock) {
     var k = gesture.kind, gain = gesture.strength;
     var flash = Math.max(k===1 ? gain : 0, impact.strength);
+    var returning=(k===1 && gain>impact.strength ? gesture : impact).returning;
     if (stageExpression===1 && !gain && !flash) return;
+    // Trocar a paleta no meio de um acento deve partir da cor de base.
+    // Sem esta separação o Impacto ficava impresso na próxima mistura.
+    if (clock && clock.last===frame) clock.last=resonanceCopy(frame.slice(0,24));
     for (var i=0;i<24;i++) {
         var row = frame[i];
         var floor = i<16 ? 126 : i<20 ? 108 : 12;
@@ -405,14 +431,24 @@ function liveFrame(frame) {
         if (i<16) row[4] = resonanceMix(0,row[4],stageExpression);
         if ((k===2 || k===4) && gain>0 && (i<16 || i>=20))
             level=accentLight(row,i,level,k,gain);
+        if (k===3 && gain>0 && (i<16 || i>=20)) {
+            // Suspensão recolhe a periferia e silencia o fundo, inclusive
+            // com Expressão a zero. A frente de fala permanece disponível.
+            var rest=i<16 ? 116-72*Math.abs(2*i-15)/15 : 3;
+            level=resonanceMix(level,rest,gain);
+        }
         // Um pulso RGBW antes do master. Preserva frente, óptica e shutter.
         if (flash>0 && (i<16 || i>=20)) {
-            level = resonanceMix(level,255,flash);
+            // Ataque simultâneo. Na cauda, o fundo e as bordas devolvem a
+            // cor primeiro. A região central guarda a última luz do pulso.
+            var hit=flash;
+            if (returning) hit+=flash*(1-flash)*(i<16 ? .65-1.3*Math.abs(2*i-15)/15 : -.85);
+            level = resonanceMix(level,255,hit);
             if (i<16) {
-                for (var ch=1;ch<=4;ch++) row[ch]=resonanceMix(row[ch],255,flash);
+                for (var ch=1;ch<=4;ch++) row[ch]=resonanceMix(row[ch],255,hit);
             } else {
                 // O branco dedicado dos painéis só entra após saturar o RGB.
-                resonanceMorphStrobeWhite(row,row,[255,255,255,255,255],flash);
+                resonanceMorphStrobeWhite(row,row,[255,255,255,255,255],hit);
             }
         }
         row[0] = level;
@@ -585,7 +621,7 @@ function composeStage(base, now) {
         if (resonanceMode>=10 && motionExpression<1)
             for (var m=24;m<28;m++) frame[m][5] = resonanceMix(154,frame[m][5],motionExpression);
         paletteApply(palette, frame, now, resonanceTime, resonanceMode);
-        if (resonanceMode>=10) liveFrame(frame);
+        if (resonanceMode>=10) liveFrame(frame,palette);
         for (var move = 24; move < 28; move++) {
             frame[move][4] = base[move][4];
             if (!frame[move].slice(0, 4).some(function(value) { return value !== 0; })) {
