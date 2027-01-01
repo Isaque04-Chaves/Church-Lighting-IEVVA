@@ -1,5 +1,5 @@
 /* Retorno compartilhado da sessão e orientação local. Nenhuma sugestão
- * aciona a mesa. A única saída de operação é o clique explícito em Voltar. */
+ * aciona a mesa. Só um clique explícito envia comandos. */
 const composicao = (() => {
   const mark = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2C11 9 9 11 2 12c7 1 9 3 10 10 1-7 3-9 10-10-7-1-9-3-10-10Z"/></svg>';
   const scenes=['','Recepção','Louvor','Pregação','Oração','Avisos','Encerramento'];
@@ -28,7 +28,20 @@ const composicao = (() => {
     back.hidden=back.disabled=true;
     back.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg><span><small>Voltar</small><strong></strong></span><em></em>';
     toolbar.querySelector('.cult-picker').before(back);
-    view={back,guide,cards:resonanceView.cards,accents:page.querySelectorAll('.live-accents button'),
+    const front=document.createElement('button');
+    front.type='button';
+    front.className='front-lock';
+    front.disabled=true;
+    front.setAttribute('aria-pressed','false');
+    front.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>Proteger ministração<small>Manter os 4 COBs estáveis</small></span><b>—</b>';
+    front.onclick=()=>{
+      if (front.disabled || !frontReady(performance.now()) || !liveCommand(view.fixed?1153:1152)) return;
+      view.waitUntil=performance.now()+1800;
+      invalidate();
+      renderFront(performance.now());
+    };
+    page.append(front);
+    view={front,fixed:false,waitUntil:0,back,guide,cards:resonanceView.cards,accents:page.querySelectorAll('.live-accents button'),
       speed:page.querySelector('.resonance-speeds'),palettes:page.querySelectorAll('.palette-option'),
       label:guide.querySelector('span'),action:guide.querySelector('b'),slot:0,marked:null,lock:0};
     // Se outro tablet mudou o destino entre o contato e a soltura, cancelar.
@@ -46,6 +59,18 @@ const composicao = (() => {
       requestResonance(1141+code-11,code);
     };
   }
+  function frontReady(now) {
+    return confirmedAt>0 && confirmedAt>=changedAt && now-confirmedAt<3200 && now>=view.waitUntil &&
+      operatorReady() && !document.hidden && !document.body.classList.contains('in-black');
+  }
+  function renderFront(now) {
+    const {front,fixed}=view;
+    const disabled=!frontReady(now);
+    if (front.disabled!==disabled) front.disabled=disabled;
+    const label=now<view.waitUntil ? 'Enviando' : !confirmedAt || now-confirmedAt>=3200 ? '—' : fixed ? 'Ativa' : 'Inativa';
+    if (front.lastChild.textContent!==label) front.lastChild.textContent=label;
+    if (front.getAttribute('aria-pressed')!==String(fixed)) front.setAttribute('aria-pressed',String(fixed));
+  }
   function slotCode() { return previous ? 11+Math.floor((previous-1)/9) : 0; }
   function available(now) {
     return previous && view && now>=view.lock && confirmedAt>=changedAt && now-confirmedAt<3200 && operatorConnected() &&
@@ -58,13 +83,15 @@ const composicao = (() => {
     const requested=pending;
     pending=-1;
     if (requested<changedAt) return;
-    const settings=Number(fields[3])-1, slot=Number(fields[7]);
+    const settings=Number(fields[3])-1, raw=Number(fields[7]), slot=raw%128;
     if (fields[5]!=='0' || fields[9]!=='0' || !Number.isInteger(settings) || settings<0 ||
-        settings>=105 || !Number.isInteger(slot) || slot<0 || slot>90) {
+        settings>=105 || !Number.isInteger(slot) || raw<0 || raw>218 || slot>90) {
       previous=confirmedAt=0;
       view.back.hidden=view.back.disabled=true;
       return;
     }
+    if (view.fixed!==(raw>=128)) view.waitUntil=0;
+    view.fixed=raw>=128;
     previous=slot;
     confirmedAt=performance.now();
     confirmPerformance(expressionSetting,settings%21);
@@ -72,6 +99,7 @@ const composicao = (() => {
     renderMemory(confirmedAt);
   }
   function renderMemory(now) {
+    renderFront(now);
     const {back}=view;
     if (previous && view.slot!==previous) {
       const name=resonancePresets[slotCode()-1].name;

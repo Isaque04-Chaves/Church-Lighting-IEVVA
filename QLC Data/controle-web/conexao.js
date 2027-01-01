@@ -37,6 +37,7 @@ handleSocketMessage = function (event) {
     if (command === '967') palco.showBlackout(raw === 'Running');
     if (raw === 'Running') {
       if (command === '377') releaseAccent();
+      if (command === '1152' || command === '1153') composicao.invalidate();
       const setting = performanceFor(Number(command));
       if (setting) {
         composicao.invalidate();

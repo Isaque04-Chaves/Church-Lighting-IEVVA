@@ -26145,6 +26145,8 @@
    <Command>%20%20%20%20var%20settings%3D1%2BMath.round%28expressionTarget%2F5%29%2B21%2AstageStyle%28%29%3B</Command>
    <Command>%20%20%20%20var%20slot%3Dmemory.previous%3B</Command>
    <Command>%20%20%20%20var%20previous%3Dslot%20%26%26%20slot.mode%21%3D%3DresonanceMode%20%3F%201%2B%28slot.mode-10%29%2A9%2Bslot.palette%20%3A%200%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20U3%2F248%20preserva%20os%20destinos%200%E2%80%9390%20nos%20sete%20bits%20inferiores.</Command>
+   <Command>%20%20%20%20if%20%28front.enabled%29%20previous%20%2B%3D%20128%3B</Command>
    <Command>%20%20%20%20if%20%28settings%21%3D%3Dmemory.settings%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20Engine.setFixture%2845%2C10%2Csettings%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20memory.settings%3Dsettings%3B</Command>
@@ -26636,6 +26638,40 @@
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
    <Command></Command>
+   <Command>%2F%2F%20A%20frente%20usa%20a%20cena%20de%20Culto.%20Sem%20frente%20acesa%2C%20tomar%20a%20luz%20da</Command>
+   <Command>%2F%2F%20resson%C3%A2ncia%20antes%20dos%20acentos%20para%20nunca%20congelar%20o%20branco%20do%20Impacto.</Command>
+   <Command>var%20front%20%3D%20%7Benabled%3Afalse%2C%20held%3Anull%2C%20from%3Anull%2C%20start%3A0%7D%3B</Command>
+   <Command>function%20prepareFront%28base%2C%20frame%2C%20now%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28front.enabled%20%3D%3D%3D%20%21%21front.held%29%20return%3B</Command>
+   <Command>%20%20%20%20front.from%20%3D%20resonanceCopy%28resonanceComposed.slice%2816%2C20%29%29%3B</Command>
+   <Command>%20%20%20%20front.start%20%3D%20now%3B</Command>
+   <Command>%20%20%20%20front.held%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20if%20%28%21front.enabled%29%20return%3B</Command>
+   <Command>%20%20%20%20var%20rows%20%3D%20base.slice%2816%2C20%29%3B</Command>
+   <Command>%20%20%20%20var%20lit%20%3D%20rows.some%28function%28r%29%20%7B%20return%20r%5B0%5D%20%26%26%20%28r%5B1%5D%20%7C%7C%20r%5B2%5D%20%7C%7C%20r%5B3%5D%20%7C%7C%20r%5B4%5D%29%3B%20%7D%29%3B</Command>
+   <Command>%20%20%20%20front.held%20%3D%20resonanceCopy%28lit%20%3F%20rows%20%3A%20frame.slice%2816%2C20%29%29%3B</Command>
+   <Command>%7D</Command>
+   <Command>%2F%2F%20Depois%20da%20transi%C3%A7%C3%A3o%20entre%20cenas%20e%20antes%20do%20geral%20e%20do%20blackout.</Command>
+   <Command>function%20protectFront%28frame%2C%20now%29%20%7B</Command>
+   <Command>%20%20%20%20if%20%28resonanceMode%20%3C%200%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20front.held%20%3D%20front.from%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20return%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20var%20t%20%3D%20front.from%20%3F%20resonanceSmooth%28%28now-front.start%29%2F750%29%20%3A%201%3B</Command>
+   <Command>%20%20%20%20if%20%28t%3D%3D%3D1%29%20front.from%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20if%20%28%21front.held%20%26%26%20%21front.from%29%20return%3B</Command>
+   <Command>%20%20%20%20%2F%2F%20O%20quadro%20pode%20pertencer%20ao%20hist%C3%B3rico%20da%20paleta.</Command>
+   <Command>%20%20%20%20frame%20%3D%20frame.slice%28%29%3B</Command>
+   <Command>%20%20%20%20for%20%28var%20i%3D0%3B%20i%3C4%3B%20i%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20%28front.held%20%3F%20front.held%5Bi%5D%20%3A%20frame%5B16%2Bi%5D%29.slice%28%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28front.from%29%20for%20%28var%20j%3D0%3B%20j%3C5%3B%20j%2B%2B%29</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20row%5Bj%5D%20%3D%20resonanceMix%28front.from%5Bi%5D%5Bj%5D%2C%20row%5Bj%5D%2C%20t%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20row%5B5%5D%20%3D%20row%5B6%5D%20%3D%20row%5B7%5D%20%3D%200%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20frame%5B16%2Bi%5D%20%3D%20row%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20return%20frame%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
    <Command>Engine.stopOnExit%28false%29%3B</Command>
    <Command>var%20resonanceOutput%20%3D%20resonanceBlankFrame%28%29%3B</Command>
    <Command>var%20resonancePositions%20%3D%20%7B%7D%3B</Command>
@@ -26808,6 +26844,7 @@
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceMode%3E%3D10%20%26%26%20motionExpression%3C1%29</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20for%20%28var%20m%3D24%3Bm%3C28%3Bm%2B%2B%29%20frame%5Bm%5D%5B5%5D%20%3D%20resonanceMix%28154%2Cframe%5Bm%5D%5B5%5D%2CmotionExpression%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20paletteApply%28palette%2C%20frame%2C%20now%2C%20resonanceTime%2C%20resonanceMode%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20prepareFront%28base%2C%20frame%2C%20now%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28resonanceMode%3E%3D10%29%20liveFrame%28frame%2Cpalette%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20for%20%28var%20move%20%3D%2024%3B%20move%20%3C%2028%3B%20move%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20frame%5Bmove%5D%5B4%5D%20%3D%20base%5Bmove%5D%5B4%5D%3B</Command>
@@ -26833,6 +26870,7 @@
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceFade.style%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28progress%20%3E%3D%201%29%20resonanceFade%20%3D%20null%3B</Command>
    <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20frame%20%3D%20protectFront%28frame%2C%20now%29%20%7C%7C%20frame%3B</Command>
    <Command>%20%20%20%20resonanceComposed%20%3D%20frame%3B</Command>
    <Command>%20%20%20%20resonanceMaster%20%3D%20resonanceMasterValue%28%29%3B</Command>
    <Command>%20%20%20%20resonanceWrite%28resonanceApplyMaster%28frame%2C%20black%20%3F%200%20%3A%20Math.max%280%2C%20Math.min%281%2C%20resonanceMaster%20%2F%20255%29%29%29%29%3B</Command>
@@ -26870,6 +26908,7 @@
    <Command>%20%20%20%20blendWorshipCue%28base%2C%20black%2C%20now%29%3B</Command>
    <Command>%20%20%20%20resolveCommands%28base%2C%20black%2C%20now%29%3B</Command>
    <Command>%20%20%20%20var%20expressionTarget%3DliveUpdate%28now%2Cdt%2Cblack%29%3B</Command>
+   <Command>%20%20%20%20front.enabled%20%3D%20Engine.getFunctionAttribute%281151%2C2%29%20%3D%3D%3D%201%3B</Command>
    <Command>%20%20%20%20stageMemoryFeedback%28expressionTarget%29%3B</Command>
    <Command>%20%20%20%20advanceClocks%28dt%2C%20interval%20%2F%201000%29%3B</Command>
    <Command>%20%20%20%20publishStage%28composeStage%28base%2C%20now%29%2C%20black%2C%20now%29%3B</Command>
@@ -28028,6 +28067,40 @@
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
    <Command>Engine.setFunctionAttribute%281100%2C1%2C10%20%2B%20%28Engine.getFunctionAttribute%281100%2C1%29%3C16%20%3F%2016%20%3A%200%29%29%3B</Command>
+  </Function>
+  <Function ID="1151" Type="EFX" Name="Protecao frontal IEVVA" Path="Interno/Leituras">
+   <PropagationMode>Parallel</PropagationMode>
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Algorithm>Circle</Algorithm>
+   <Width>1</Width>
+   <Height>0</Height>
+   <Rotation>0</Rotation>
+   <StartOffset>0</StartOffset>
+   <IsRelative>0</IsRelative>
+   <Axis Name="X">
+    <Offset>0</Offset>
+    <Frequency>0</Frequency>
+    <Phase>0</Phase>
+   </Axis>
+   <Axis Name="Y">
+    <Offset>0</Offset>
+    <Frequency>0</Frequency>
+    <Phase>0</Phase>
+   </Axis>
+  </Function>
+  <Function ID="1152" Type="Script" Name="Proteger ministração" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281151%2C2%2C1%29%3B</Command>
+  </Function>
+  <Function ID="1153" Type="Script" Name="Liberar ministração" Path="Ressonancia/Performance" Version="2">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <Command>Engine.setFunctionAttribute%281151%2C2%2C0%29%3B</Command>
   </Function>
  </Engine>
  <VirtualConsole>

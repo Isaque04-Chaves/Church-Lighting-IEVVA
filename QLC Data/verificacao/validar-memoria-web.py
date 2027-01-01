@@ -93,7 +93,7 @@ with sync_playwright() as pw:
         print('PASS retorno único após reload com paleta, velocidade, expressão zero e transição')
         tablet.locator('.operator-safety .operator-danger:visible').tap()
         phone.wait_for_function("document.body.classList.contains('in-black') && document.querySelector('.stage-return').disabled")
-        assert not phone.locator('[data-suggested]').count()
+        phone.wait_for_selector('[data-suggested]',state='detached')
         tablet.locator('.operator-safety .operator-danger:visible').tap()
         phone.wait_for_selector('.stage-return:enabled')
         verify(14,1,70,0,'Imersiva')
@@ -112,5 +112,56 @@ with sync_playwright() as pw:
         assert writes==['QLC+API|setFunctionStatus|1142|1'],writes
         assert not errors,errors
         print('PASS retorno reversível entre aparelhos, com TAP preservado e sem eco')
+        writes.clear()
+        phone.locator('.front-lock[aria-pressed=false]:enabled').tap()
+        for page in (tablet, phone):
+            page.wait_for_selector('.front-lock[aria-pressed=true]:enabled')
+        assert writes==['QLC+API|setFunctionStatus|1152|1'],writes
+        open_page(phone)
+        phone.wait_for_selector('.front-lock[aria-pressed=true]:enabled')
+        phone.locator('.front-lock').scroll_into_view_if_needed()
+        capture(phone,'Protecao')
+        tablet.wait_for_timeout(900)
+        def sample():
+            return tablet.evaluate("""() => new Promise((resolve,reject)=>{
+              const timer=setTimeout(()=>reject(Error('U1 sem resposta')),1800);
+              function read(event) {
+                if(!event.data.startsWith('QLC+API|getChannelsValues|1|')) return;
+                const fields=event.data.split('|').slice(2);
+                if(fields.length!==376*4) return;
+                clearTimeout(timer);
+                state.socket.removeEventListener('message',read);
+                resolve(fields.filter((_,i)=>i%4===1).map(Number));
+              }
+              state.socket.addEventListener('message',read);
+              readChannels(1,1,376);
+            })""")
+        before=sample()
+        assert all(before[i] and any(before[i+1:i+5]) for i in range(344,376,8)),before[344:]
+        tablet.locator('.live-accents button').first.tap()
+        def check_front():
+            changed=False
+            for _ in range(10):
+                tablet.wait_for_timeout(95)
+                frame=sample()
+                assert frame[344:]==before[344:],(frame[344:],before[344:])
+                changed |= frame[:160]!=before[:160]
+            assert changed
+        check_front()
+        tablet.locator('.stage-return').tap()
+        check_front()
+        tablet.locator('.operator-safety .operator-danger:visible').tap()
+        phone.wait_for_function("document.body.classList.contains('in-black') && document.querySelector('.front-lock').disabled")
+        tablet.wait_for_timeout(250)
+        assert not any(sample()[344::8])
+        tablet.locator('.operator-safety .operator-danger:visible').tap()
+        phone.wait_for_selector('.front-lock[aria-pressed=true]:enabled')
+        check_front()
+        tablet.locator('.front-lock').tap()
+        phone.wait_for_selector('.front-lock[aria-pressed=false]:enabled')
+        tablet.wait_for_timeout(900)
+        assert sample()[344:]!=before[344:]
+        assert not errors,errors
+        print('PASS proteção compartilhada, reload, saída de 4 COBs, PARs ativos, Impacto, retorno, Blackout e liberação')
     finally:
         browser.close()

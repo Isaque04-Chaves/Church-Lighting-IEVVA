@@ -479,6 +479,40 @@ function liveFrame(frame,clock) {
     }
 }
 
+// A frente usa a cena de Culto. Sem frente acesa, tomar a luz da
+// ressonância antes dos acentos para nunca congelar o branco do Impacto.
+var front = {enabled:false, held:null, from:null, start:0};
+function prepareFront(base, frame, now) {
+    if (front.enabled === !!front.held) return;
+    front.from = resonanceCopy(resonanceComposed.slice(16,20));
+    front.start = now;
+    front.held = null;
+    if (!front.enabled) return;
+    var rows = base.slice(16,20);
+    var lit = rows.some(function(r) { return r[0] && (r[1] || r[2] || r[3] || r[4]); });
+    front.held = resonanceCopy(lit ? rows : frame.slice(16,20));
+}
+// Depois da transição entre cenas e antes do geral e do blackout.
+function protectFront(frame, now) {
+    if (resonanceMode < 0) {
+        front.held = front.from = null;
+        return;
+    }
+    var t = front.from ? resonanceSmooth((now-front.start)/750) : 1;
+    if (t===1) front.from = null;
+    if (!front.held && !front.from) return;
+    // O quadro pode pertencer ao histórico da paleta.
+    frame = frame.slice();
+    for (var i=0; i<4; i++) {
+        var row = (front.held ? front.held[i] : frame[16+i]).slice();
+        if (front.from) for (var j=0; j<5; j++)
+            row[j] = resonanceMix(front.from[i][j], row[j], t);
+        row[5] = row[6] = row[7] = 0;
+        frame[16+i] = row;
+    }
+    return frame;
+}
+
 Engine.stopOnExit(false);
 var resonanceOutput = resonanceBlankFrame();
 var resonancePositions = {};
@@ -651,6 +685,7 @@ function composeStage(base, now) {
         if (resonanceMode>=10 && motionExpression<1)
             for (var m=24;m<28;m++) frame[m][5] = resonanceMix(154,frame[m][5],motionExpression);
         paletteApply(palette, frame, now, resonanceTime, resonanceMode);
+        prepareFront(base, frame, now);
         if (resonanceMode>=10) liveFrame(frame,palette);
         for (var move = 24; move < 28; move++) {
             frame[move][4] = base[move][4];
@@ -676,6 +711,7 @@ function publishStage(frame, black, now) {
             resonanceFade.style);
         if (progress >= 1) resonanceFade = null;
     }
+    frame = protectFront(frame, now) || frame;
     resonanceComposed = frame;
     resonanceMaster = resonanceMasterValue();
     resonanceWrite(resonanceApplyMaster(frame, black ? 0 : Math.max(0, Math.min(1, resonanceMaster / 255))));
@@ -713,6 +749,7 @@ while (true) {
     blendWorshipCue(base, black, now);
     resolveCommands(base, black, now);
     var expressionTarget=liveUpdate(now,dt,black);
+    front.enabled = Engine.getFunctionAttribute(1151,2) === 1;
     stageMemoryFeedback(expressionTarget);
     advanceClocks(dt, interval / 1000);
     publishStage(composeStage(base, now), black, now);

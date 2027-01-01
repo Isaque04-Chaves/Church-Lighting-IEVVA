@@ -39,6 +39,8 @@ function stageMemoryFeedback(expressionTarget) {
     var settings=1+Math.round(expressionTarget/5)+21*stageStyle();
     var slot=memory.previous;
     var previous=slot && slot.mode!==resonanceMode ? 1+(slot.mode-10)*9+slot.palette : 0;
+    // U3/248 preserva os destinos 0–90 nos sete bits inferiores.
+    if (front.enabled) previous += 128;
     if (settings!==memory.settings) {
         Engine.setFixture(45,10,settings);
         memory.settings=settings;

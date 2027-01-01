@@ -294,3 +294,38 @@ for (const [kind,ms] of [[1,420],[2,780],[3,900],[4,1300]]) {
   assert.equal(signatures.size,10,'desenhos distintos no acento '+kind);
 }
 console.log('PASS 40 assinaturas de acentos sobre fundo neutro');
+
+// Cena, acento e referência sem alias. Reversão a meio caminho e parada.
+for (let mode=10;mode<20;mode++) {
+  c.resonanceMode=mode;
+  const scene=c.resonanceBlankFrame(), look=sample();
+  c.resonanceComposed=c.resonanceBlankFrame();
+  for (let i=16;i<20;i++) scene[i]=[140+i,120,120,40,40,255,255,255];
+  c.front.enabled=true;
+  c.prepareFront(scene,look,0);
+  const frozen=c.protectFront(look,750);
+  for(let i=0;i<28;i++) {
+    if(i<16 || i>=20) assert.deepEqual(frozen[i],look[i]);
+    else {
+      assert.deepEqual(Array.from(frozen[i]),[140+i,120,120,40,40,0,0,0]);
+      assert.equal(c.resonanceApplyMaster(frozen,0)[i][0],0);
+      assert.equal(c.resonanceApplyMaster(frozen,.5)[i][0],Math.round((140+i)/2));
+    }
+  }
+  c.resonanceComposed=frozen;
+  c.front.enabled=false;
+  c.prepareFront(scene,look,900);
+  const mid=c.protectFront(look,1275);
+  assert.equal(mid[16][0],Math.round((156+look[16][0])/2));
+  c.resonanceComposed=mid;
+  c.front.enabled=true;
+  c.prepareFront(c.resonanceBlankFrame(),look,1275);
+  assert.deepEqual(c.protectFront(look,1275),mid);
+  const flash=c.resonanceCopy(look);
+  flash[16][0]=255;
+  assert.deepEqual(c.protectFront(flash,2100)[16],look[16]);
+  c.resonanceMode=-1;
+  c.protectFront(scene,2200);
+  assert.equal(c.front.held,null);
+}
+console.log('PASS proteção frontal nas dez ressonâncias, geral, reversão, fallback e parada');
