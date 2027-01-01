@@ -4,6 +4,27 @@
 
 ![Exemplos do painel no celular](../wiki/imagens/formacao/celular.png)
 
+## Treino offline no iPhone
+
+Baixe apenas [IEVVA-Offline.html](offline/IEVVA-Offline.html) e salve em **Arquivos → No Meu iPhone**. Abra com um leitor de HTML local que execute JavaScript. Se aparecer só a prévia estática do app Arquivos, use **Compartilhar** para abrir nesse leitor. O ponto âmbar e a indicação **Offline** nas preferências identificam o treino.
+
+Os comandos e as leituras são locais. O painel não abre conexão com o QLC+, não transmite DMX e não sincroniza com outros aparelhos. Recarregar reinicia o treino, inclusive os ajustes técnicos. As preferências visuais dependem do armazenamento permitido pelo leitor. Baixe o novo arquivo para receber cada atualização.
+
+### Manutenção
+
+A partir de `QLC Data/`, execute estes comandos após atualizar o painel ou os scripts do projeto. Inclua o HTML no mesmo commit da mudança.
+
+```sh
+python controle-web/offline/gerar.py
+python verificacao/validar-offline-web.py
+```
+
+O gerador reaproveita o instalador web, o HTML de operadores, os estilos, o JavaScript, a fonte e as artes. Extrai do QXW os controles, as cenas e os scripts, inclusive o motor e o roteador. A mesa em memória interpreta os comandos do painel para treino. Os tempos de mistura dependem do navegador e não servem para validar o equipamento físico. O instalador do QLC+ continua separado.
+
+Use `python controle-web/offline/gerar.py --verificar` para conferir se o arquivo corresponde às fontes. A validação de recursos web também faz essa conferência. A base `offline/webaccess-5.3.1.zip` guarda os dois arquivos nativos do WebAccess, a licença Apache 2.0 e a estrutura de `vc.json` obtida em cópia isolada. Não é preciso instalar o QLC+ para gerar o HTML normalmente.
+
+Se mudar a estrutura da Virtual Console, exporte `/vc.json` de uma cópia com apenas Loopback interno. Separe `webaccess-v5.js`, `webaccess-v5.css` e a licença `LICENSE` em uma pasta. Renove a base com `python controle-web/offline/gerar.py --web-dir PASTA --console vc.json` e repita o teste.
+
 ## Preferências no navegador
 
 Abra as preferências no modo Operador. Escolha **Pulse**, **Studio**, **Orbit**, **Dark Piano** ou **White Piano** e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.

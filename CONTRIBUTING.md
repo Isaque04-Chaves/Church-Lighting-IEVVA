@@ -36,6 +36,7 @@ Entre em `QLC Data`. Os exemplos abaixo usam Python 3 com lxml. Os testes dos sc
 python verificacao/verificar-checkpoint-atual.py
 python ressonancia/atualizar-motor.py --verificar
 python controle-web/incorporar-texturas.py --verificar
+python controle-web/offline/gerar.py --verificar
 python gerar-projeto.py
 ```
 

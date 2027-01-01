@@ -18,6 +18,7 @@ if sorted(E.QName(x).localname for x in links) != ['Input','Output'] or any(
 
 base = f'http://127.0.0.1:{args.porta}/'
 web = Path(__file__).resolve().parents[1] / 'controle-web'
+runpy.run_path(str(web / 'offline' / 'gerar.py'))['verify']()
 revision, _ = runpy.run_path(str(web / 'instalar-controle.py'))['build']()
 version = f'IEVVA Web 2.5 · {revision}'
 errors, writes = [], []
