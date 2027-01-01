@@ -49,7 +49,7 @@ with sync_playwright() as playwright:
         assert page.locator('.page-tab:visible').all_text_contents() == ['CULTO','CORES','RESSONÂNCIA','MOVIMENTOS']
         for tab, panels in [
             ('CORES', [('PAR LED', 58), ('Estrobos', 238), ('COBs', 218)]),
-            ('MOVIMENTOS', [('Posições', 900), ('Movimento', 2720), ('Efeitos', 2121)]),
+            ('MOVIMENTOS', [('Focos', 900), ('Coreografias', 2720), ('Óptica', 2121)]),
         ]:
             page.locator('.page-tab', has_text=tab).click()
             for label, target in panels:

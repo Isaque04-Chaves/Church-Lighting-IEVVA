@@ -60,27 +60,19 @@ const palco = (() => {
       908:'M12 2v6m0 8v6M2 12h6m8 0h6M12 5a7 7 0 1 0 .01 0',
       911:'M3 6h3c5 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',
       2724:'M5 5h14v14H5z',
-      900:'M12 3a4 4 0 1 0 .01 0M4 21a8 7 0 0 1 16 0',
-      901:icons[0],902:'M9 17V5l12-3v14M9 17a3 3 0 1 0 0 .1M21 16a3 3 0 1 0 0 .1M9 9l12-3',
-      903:'M4 5h16l-2 5H6zM9 10l1 10m5-10-1 10M6 20h12',
-      904:'M4 19 20 5h-6m6 0v6M20 19 4 5h6M4 5v6',905:'M2 12h20M8 6l-6 6 6 6m8-12 6 6-6 6',
-      906:'M3 4h18M12 21V8m-6 6 6-6 6 6',907:'M3 20h18M12 3v13m-6-6 6 6 6-6',
-      909:'M3 5h18M3 19h18M5 9l5 3-5 3m14-6-5 3 5 3',910:'M4 21 9 3m11 18L15 3m-3 3v3m0 4v6',
-      2121:'M12 2 22 20H2zM12 2v12L2 20m10-6 10 6',2123:'M12 2 22 20H2zM12 10a3 3 0 1 0 .01 0',
-      2124:'M12 3a9 9 0 1 0 .01 0M12 7a5 5 0 1 0 .01 0',2125:'M12 3a9 9 0 1 0 .01 0M12 5l6 11H6z',
-      2725:'M9 12H2l4-4m-4 4 4 4m9-4h7l-4-4m4 4-4 4M12 4v16',
-      2726:'M2 12h7L5 8m4 4-4 4m17-4h-7l4-4m-4 4 4 4M12 4v16',
       2103:'M4 12a8 8 0 1 1 3 6M4 5v7h7'
     };
     const tones=['#f8fbff','#5196ff','#ffb246','#ff485d'];
     const pairs=[[0,0],[1,1],[2,2],[3,3],[1,0],[2,0],[1,2],[3,1]];
     page.querySelectorAll('.vc-button').forEach(btn=>{
       const id=Number(btn.dataset.id);
-      if(paths[id])btn.insertAdjacentHTML('afterbegin',icon(paths[id]));
+      const glyph=paths[id]?icon(paths[id]):artePalco.movement(id);
+      if(glyph)btn.insertAdjacentHTML('afterbegin',glyph);
       if(btn.closest('.operator-move-colors')){
         const [a,b]=pairs[id>=2170?id-2170+4:id-2160];
         btn.style.setProperty('--left',tones[a]);
         btn.style.setProperty('--right',tones[b]);
+        if(a!==b)btn.title='MOVEs 01 e 04 na primeira cor, 02 e 03 na segunda';
       }
     });
     // A escolha de painel sempre aparece antes da seção fixa de cores.

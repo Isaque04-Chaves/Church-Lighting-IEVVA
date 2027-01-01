@@ -31,6 +31,64 @@ const artePalco = (() => {
     btn.insertAdjacentHTML('afterbegin','<svg class="emblem" viewBox="-80 -80 160 160" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width=".75">'+contours+'</g><path transform="translate(-32 -32)" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="'+path+'"/></svg>');
   }
 
+  // Símbolos de intenção, sem mapa nem inferência da posição física dos fachos.
+  const focusTips={
+    900:[[54,31],[57,32],[63,32],[66,31]],901:[[10,34],[42,34],[78,34],[110,34]],
+    902:[[30,30],[39,29],[81,29],[90,30]],903:[[58,28],[60,30],[60,30],[62,28]],
+    904:[[108,32],[99,28],[21,28],[12,32]],905:[[4,33],[18,32],[102,32],[116,33]],
+    906:[[18,4],[45,4],[75,4],[102,4]],907:[[29,35],[49,35],[71,35],[91,35]],
+    909:[[18,19],[46,19],[74,19],[102,19]],910:[[44,33],[55,33],[65,33],[76,33]]
+  };
+  function focusGlyph(id) {
+    const top=id===906?33:5;
+    const beam=focusTips[id].map(([x,y],i)=>{
+      const start=21+26*i;
+      return '<path d="M'+start+' '+top+'L'+(x-6)+' '+y+'h12Z" fill="currentColor" opacity=".17"/>'+
+        '<path d="M'+start+' '+top+'L'+x+' '+y+'" opacity=".72" stroke="currentColor"/>'+
+        '<circle cx="'+start+'" cy="'+top+'" r="2.4"/><ellipse cx="'+x+'" cy="'+y+'" rx="4" ry="1.5"/>';
+    }).join('');
+    const mark={
+      900:'M57 28a3 3 0 1 0 6 0 3 3 0 1 0 -6 0M54 38q6-11 12 0',
+      903:'M51 29h18l-4 4H55ZM60 33v5m-5 0h10',906:'M8 2h104',
+      909:'M8 24h104M10 29h100',910:'M25 38l25-21m45 21L70 17'
+    }[id];
+    const target=mark?'<path d="'+mark+'" fill="none" stroke="currentColor" stroke-width="1.6"/>':'';
+    return '<svg class="focus-glyph" aria-hidden="true" viewBox="0 0 120 40" fill="currentColor">'+beam+target+'</svg>';
+  }
+  // No mesmo período das coreografias do QLC+. O traço pontilhado corre localmente.
+  const dancePaths=[
+    [6.4,['M11 12Q32 36 60 36','M109 12Q88 36 60 36','M36 8Q47 25 60 25','M84 8Q73 25 60 25']],
+    [5.6,['M6 20C24 -16 42 56 60 20C78 -16 96 56 114 20','M6 31C24 -5 42 67 60 31C78 -5 96 67 114 31']],
+    [7.2,['M15 25a45 14 -6 1 0 90 -10 45 14 -6 1 0 -90 10','M38 19a22 8 6 1 0 44 2 22 8 6 1 0 -44 -2']],
+    [8,['M12 4C63 4 59 36 108 36','M108 4C59 4 63 36 12 36','M31 4L89 36','M89 4L31 36']]
+  ];
+  function danceGlyph(id) {
+    const [period,paths]=dancePaths[id-2720];
+    const strokes=paths.map((d,i)=>'<path d="'+d+'" opacity=".3"/><path class="tracer" d="'+d+
+      '" pathLength="100" style="--lag:'+(-period*i/paths.length)+'s"/>').join('');
+    return '<svg class="dance-glyph" aria-hidden="true" viewBox="0 -8 120 60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" style="--period:'+period+'s">'+strokes+'</svg>';
+  }
+  function opticGlyph(id) {
+    // Esquerda para direita, MOVEs 01 a 04. A difusão é indicada pelo disco maior.
+    const lights=[12,40,68,96].map((x,i)=>{
+      const pair=id===2725 || id===2726;
+      const gobo=pair ? (id===2725)===(i===0 || i===3) : id===2123 || id===2125;
+      const diffuse=pair ? !gobo : id===2124 || id===2125;
+      const split=id!==2124;
+      return '<g transform="translate('+x+' 13)">'+
+       (diffuse?'<circle r="12" opacity=".18"/><circle r="9" opacity=".26"/>':'')+
+       (split?Array.from({length:6},(_,k)=>'<circle r="2.2" cy="-7" transform="rotate('+k*60+')"/>').join(''):'')+
+       (gobo?'<path d="M0-5 1-1 5 0 1 1 0 5 -1 1 -5 0 -1 -1Z"/>':'<circle r="2.5"/>')+'</g>';
+    }).join('');
+    return '<svg class="optic-glyph" aria-hidden="true" viewBox="0 0 108 26" fill="currentColor">'+lights+'</svg>';
+  }
+  function movement(id){
+    if (focusTips[id])return focusGlyph(id);
+    if (id>=2720 && id<=2723)return danceGlyph(id);
+    if ([2121,2123,2124,2125,2725,2726].includes(id))return opticGlyph(id);
+    return '';
+  }
+
   // A animação observa o estado dos botões após o envio aceito. A comunicação
   // de toque, pressão simultânea e cancelamento permanece em bindAccent.
   const effects=new Map();
@@ -292,5 +350,5 @@ const artePalco = (() => {
   function beat(){
     beatAt=performance.now();
   }
-  return {emblem,play,spectrum,beat,mountAccents,clearAccents,scrolling:()=>performance.now()-lastScroll<140};
+  return {emblem,movement,play,spectrum,beat,mountAccents,clearAccents,scrolling:()=>performance.now()-lastScroll<140};
 })();

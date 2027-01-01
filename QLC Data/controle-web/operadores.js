@@ -245,10 +245,6 @@ function operatorEl(widget) {
 
 // Arte vetorial estática por cena. Os controles nativos conservam o nome e o alvo.
 const scenePaths = {
-  2720: 'M2 4l10 17L22 4 M7 4l5 17 5-17 M12 4v17',
-  2721: 'M1 12Q6 1 12 12T23 12 M1 17Q6 6 12 17T23 17',
-  2722: 'M3 18a11 5 -32 1 0 18-12 11 5 -32 1 0-18 12 M12 10a2 2 0 1 0 .01 0',
-  2723: 'M3 4C10 4 14 20 21 20 M3 20C10 20 14 4 21 4 M17 4h4v4 M17 20h4v-4',
   9: 'M3 17h18 M6 20h12 M6 14a6 6 0 0 1 12 0 M12 2v3 M3 6l2 2 M21 6l-2 2',
   12: 'M2 10v4 M6 6v12 M10 2v20 M14 7v10 M18 4v16 M22 10v4',
   15: 'M12 7Q7 4 2 5v14q5-1 10 2 5-3 10-2V5Q17 4 12 7v14 M12 2v2',
@@ -373,7 +369,7 @@ function compactMoves(page) {
   optics.appendChild(reset);
   const stop=page.querySelector('[data-id="2724"]');
   panels[0].before(stop);
-  switchPanels(page,stop,['Posições','Movimento','Efeitos'],panels.map(el=>[el]));
+  switchPanels(page,stop,['Focos','Coreografias','Óptica'],panels.map(el=>[el]));
 }
 
 function operatorReflow(vcData) {
@@ -517,7 +513,6 @@ function operatorReflow(vcData) {
         const grid=operatorContainer(pageEl,classes,title);
         children.filter(w=>ids.includes(w.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id)).forEach(w=>{
           const el=operatorEl(w);grid.appendChild(el);
-          if (isDance(w.id)) decorateScene(el);
           if(w.type!=='Button'||w.id===911||isDance(w.id))return;
           bindSceneCommand(el, w);
         });

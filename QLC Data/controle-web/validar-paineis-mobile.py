@@ -28,7 +28,7 @@ panels = {
     'CULTO': {'Momentos': [9, 30, 2290]},
     'CORES': {'PAR LED': [58, 209], 'Estrobos': [238, 248, 2550], 'COBs': [218, 228]},
     'RESSONÂNCIA': {'Estados': list(range(2740, 2750)) + [2700]},
-    'MOVIMENTOS': {'Posições': [900, 910], 'Movimento': [2720, 2723], 'Efeitos': [2121, 2103]},
+    'MOVIMENTOS': {'Focos': [900, 910], 'Coreografias': [2720, 2723], 'Óptica': [2121, 2103]},
 }
 fixed = {'CORES': [471, 473, 475], 'MOVIMENTOS': [258, 259, 2724, 503]}
 sizes = [(360, 600), (390, 664), (390, 844), (667, 300), (780, 300), (844, 390)]
