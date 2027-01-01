@@ -121,7 +121,7 @@ with sync_playwright() as pw:
         phone.wait_for_selector('.front-lock[aria-pressed=true]:enabled')
         phone.locator('.front-lock').scroll_into_view_if_needed()
         capture(phone,'Protecao')
-        tablet.wait_for_timeout(900)
+        tablet.wait_for_timeout(2500)
         def sample():
             return tablet.evaluate("""() => new Promise((resolve,reject)=>{
               const timer=setTimeout(()=>reject(Error('U1 sem resposta')),1800);
@@ -136,7 +136,20 @@ with sync_playwright() as pw:
               state.socket.addEventListener('message',read);
               readChannels(1,1,376);
             })""")
+        # U1 CH221–224 e CH241–244. Memória 0 dos MOVEs centrais, em 16 bits.
+        def central(frame):
+            return (frame[220:224],frame[240:244])
+        project=E.parse(str(args.workspace))
+        def percent(widget):
+            return int(project.find(f'.//{{*}}Slider[@ID="{widget}"]/{{*}}Level').get('Value'))
+        def focus(widget):
+            pan=round(53760-percent(widget)*20480/100)
+            tilt=round(4352+percent(widget+1)*28160/100)
+            return [*divmod(pan,256),*divmod(tilt,256)]
+        minister=(focus(802),focus(804))
         before=sample()
+        assert central(before)==minister,(central(before),minister)
+        capture(tablet,'Protecao-tablet')
         assert all(before[i] and any(before[i+1:i+5]) for i in range(344,376,8)),before[344:]
         tablet.locator('.live-accents button').first.tap()
         def check_front():
@@ -145,6 +158,7 @@ with sync_playwright() as pw:
                 tablet.wait_for_timeout(95)
                 frame=sample()
                 assert frame[344:]==before[344:],(frame[344:],before[344:])
+                assert central(frame)==minister,central(frame)
                 changed |= frame[:160]!=before[:160]
             assert changed
         check_front()
@@ -159,9 +173,11 @@ with sync_playwright() as pw:
         check_front()
         tablet.locator('.front-lock').tap()
         phone.wait_for_selector('.front-lock[aria-pressed=false]:enabled')
-        tablet.wait_for_timeout(900)
-        assert sample()[344:]!=before[344:]
+        tablet.wait_for_timeout(2500)
+        released=sample()
+        assert released[344:]!=before[344:]
+        assert central(released)!=minister
         assert not errors,errors
-        print('PASS proteção compartilhada, reload, saída de 4 COBs, PARs ativos, Impacto, retorno, Blackout e liberação')
+        print('PASS proteção compartilhada, reload, 4 COBs e MOVEs 2 e 3 em Ministro, PARs ativos, Impacto, retorno, Blackout e liberação')
     finally:
         browser.close()

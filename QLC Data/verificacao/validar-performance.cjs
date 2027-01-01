@@ -303,9 +303,16 @@ for (let mode=10;mode<20;mode++) {
   for (let i=16;i<20;i++) scene[i]=[140+i,120,120,40,40,255,255,255];
   c.front.enabled=true;
   c.prepareFront(scene,look,0);
-  const frozen=c.protectFront(look,750);
+  const moving=c.protectFront(look,1100);
+  assert.equal(moving[25][5],0);
+  assert.equal(moving[26][5],0);
+  const frozen=c.protectFront(look,2400);
   for(let i=0;i<28;i++) {
-    if(i<16 || i>=20) assert.deepEqual(frozen[i],look[i]);
+    if(i===25 || i===26) {
+      const focus=c.resonancePosition(0,i-24);
+      assert.deepEqual(frozen[i].slice(0,4),c.resonancePack(focus.pan,focus.tilt));
+      assert.deepEqual(frozen[i].slice(4),look[i].slice(4));
+    } else if(i<16 || i>=20) assert.deepEqual(frozen[i],look[i]);
     else {
       assert.deepEqual(Array.from(frozen[i]),[140+i,120,120,40,40,0,0,0]);
       assert.equal(c.resonanceApplyMaster(frozen,0)[i][0],0);
@@ -314,18 +321,23 @@ for (let mode=10;mode<20;mode++) {
   }
   c.resonanceComposed=frozen;
   c.front.enabled=false;
-  c.prepareFront(scene,look,900);
-  const mid=c.protectFront(look,1275);
+  c.prepareFront(scene,look,2500);
+  const mid=c.protectFront(look,2875);
   assert.equal(mid[16][0],Math.round((156+look[16][0])/2));
   c.resonanceComposed=mid;
   c.front.enabled=true;
-  c.prepareFront(c.resonanceBlankFrame(),look,1275);
-  assert.deepEqual(c.protectFront(look,1275),mid);
+  c.prepareFront(c.resonanceBlankFrame(),look,2875);
+  assert.deepEqual(c.protectFront(look,2875),mid);
   const flash=c.resonanceCopy(look);
   flash[16][0]=255;
-  assert.deepEqual(c.protectFront(flash,2100)[16],look[16]);
+  assert.deepEqual(c.protectFront(flash,3700)[16],look[16]);
+  c.resonanceComposed=c.protectFront(look,5300);
+  c.front.enabled=false;
+  c.prepareFront(scene,look,5400);
+  assert.equal(c.protectFront(look,6500)[25][5],0);
+  assert.deepEqual(c.protectFront(look,7800),look);
   c.resonanceMode=-1;
-  c.protectFront(scene,2200);
+  c.protectFront(scene,7900);
   assert.equal(c.front.held,null);
 }
 console.log('PASS proteção frontal nas dez ressonâncias, geral, reversão, fallback e parada');

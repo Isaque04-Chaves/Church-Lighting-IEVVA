@@ -73,6 +73,9 @@ input[type=number]{width:100%;background:#192639;border:1px solid #334459;color:
  #tap{min-height:58px;touch-action:none}
  #grid button{height:clamp(54px,8vh,76px)}
 }
+#minister{width:100%;min-height:46px;font-weight:600}
+#minister small{display:block;font-weight:400}
+#minister[aria-pressed=true]{background:#173d48;color:#94f1ff;border-color:#56d6df}
 </style>
 <main><header><div class="logo"><strong>IEVVA</strong><small>Performance · Palco virtual</small></div>
 <nav><button id="stop">Parar efeitos</button><button id="black" aria-pressed="false">Blackout</button></nav></header>
@@ -86,6 +89,7 @@ input[type=number]{width:100%;background:#192639;border:1px solid #334459;color:
 <label><span class="line">Expressão <em id="expval">100%</em></span><input id="expr" type="range" step="5" value="100"></label></div>
 <div class="settings"><label>Transição<select id="style"></select></label><label>Andamento <input type="number" id="bpm" placeholder="45 a 200 BPM" min="45" max="200"></label></div>
 <div class="accents" id="accents"></div><div id="progress"><i></i></div>
+<button type="button" id="minister" aria-pressed="false">Proteger ministração<small>COBs fixos · MOVEs 2 e 3 em Ministro</small></button>
 <small id="hint">Toque em uma ressonância para iniciar.</small></div>
 </section><section><div class="actions"><select id="collection" aria-label="Coleção de ressonâncias"><option value="10">Novas · 10</option><option value="0">Anteriores · 10</option></select><button id="tour" aria-pressed="false">▶ Sequência · 10 s</button></div><div id="grid"></div>
 <details id="fog"><summary>Fumaça · simulação visual</summary>
@@ -2093,10 +2097,11 @@ function liveFrame(frame,clock) {
 
 // A frente usa a cena de Culto. Sem frente acesa, tomar a luz da
 // ressonância antes dos acentos para nunca congelar o branco do Impacto.
-var front = {enabled:false, held:null, from:null, start:0};
+var front = {enabled:false, held:null, from:null, travel:null, start:0};
 function prepareFront(base, frame, now) {
     if (front.enabled === !!front.held) return;
     front.from = resonanceCopy(resonanceComposed.slice(16,20));
+    front.travel = resonanceCopy(resonanceComposed.slice(25,27));
     front.start = now;
     front.held = null;
     if (!front.enabled) return;
@@ -2104,17 +2109,47 @@ function prepareFront(base, frame, now) {
     var lit = rows.some(function(r) { return r[0] && (r[1] || r[2] || r[3] || r[4]); });
     front.held = resonanceCopy(lit ? rows : frame.slice(16,20));
 }
+// Ministro é a memória 0. Os dois eixos usam a precisão e os limites
+// do editor. Não enviar uma cena de Culto, que também moveria os laterais.
+function ministerFocus(frame, now) {
+    var t = front.travel ? lightClamp((now-front.start)/engineTiming.protectedMs) : 1;
+    if (t===1) front.travel = null;
+    if (!front.held && !front.travel) return;
+    for (var i=1; i<=2; i++) {
+        var row = frame[24+i] = frame[24+i].slice();
+        var pose = front.held ? resonancePosition(0,i) : null;
+        if (front.held && !pose) {
+            row[5] = 0;
+            resonanceOptics(row,0,front.travel ? front.travel[i-1].slice(0,4) : resonanceComposed[24+i].slice(0,4));
+            continue;
+        }
+        var pan = pose ? pose.pan : row[0]*256+row[1];
+        var tilt = pose ? pose.tilt : row[2]*256+row[3];
+        if (front.travel) {
+            var source = front.travel[i-1];
+            var travel = lightTravel((t-.22)/.51);
+            pan = resonanceMix(source[0]*256+source[1],pan,travel);
+            tilt = resonanceMix(source[2]*256+source[3],tilt,travel);
+            // Fechar antes de cruzar o salão e reabrir após acomodação.
+            row[5] = t<.22 ? Math.round(source[5]*lightBeam(1-t/.22)) :
+                t<.82 ? 0 : Math.round(row[5]*lightBeam((t-.82)/.18));
+        }
+        resonanceOptics(row,0,resonancePack(pan,tilt));
+    }
+}
 // Depois da transição entre cenas e antes do geral e do blackout.
 function protectFront(frame, now) {
     if (resonanceMode < 0) {
-        front.held = front.from = null;
+        front.held = front.from = front.travel = null;
         return;
     }
     var t = front.from ? resonanceSmooth((now-front.start)/750) : 1;
     if (t===1) front.from = null;
-    if (!front.held && !front.from) return;
+    if (!front.held && !front.travel) return;
     // O quadro pode pertencer ao histórico da paleta.
     frame = frame.slice();
+    ministerFocus(frame,now);
+    if (!front.held && !front.from) return frame;
     for (var i=0; i<4; i++) {
         var row = (front.held ? front.held[i] : frame[16+i]).slice();
         if (front.from) for (var j=0; j<5; j++)
@@ -2180,6 +2215,11 @@ function draw(rows){
  rows.slice(24).forEach((r,i)=>{
   let x=[108,187,1013,1092][i],y=173,a=m*r[5]/255,c=({0:[216,232,255],20:[255,38,29],55:[40,100,255],110:[255,159,45]})[r[7]]||[240,245,255];
   let pan=r[0]*256+r[1],tilt=r[2]*256+r[3],u=600+(x-600)*.17+(43520-pan)*.066,v=24+(tilt-4352)*.051;
+  if((front.held || front.travel) && (i===1 || i===2)){
+   const pose=resonancePosition(0,i);
+   const weight=1-resonanceSmooth(Math.hypot(pan-pose.pan,tilt-pose.tilt)/1200);
+   u+=(600-u)*weight;v+=(528-v)*weight;
+  }
   ctx.globalCompositeOperation='source-over';line(x,110,x,143,'#313949',5);rect(x-27,133,54,16,'#272d3b');rect(x-19,149,38,25,'#151b29');ctx.globalCompositeOperation='lighter';
   glow(x,y,56,49,c,a);glow(x,y,14,11,[255,255,255],a);
   const prism=r[9]>=8,n=prism?5:1;
@@ -2207,7 +2247,13 @@ const bases=scenes.map(scene=>resonanceFixtures.map(([,address,len])=>scene.slic
 const accents=['Impacto','Expansão','Suspensão','Crescendo'];
 const options=(id,arr)=>arr.forEach((v,i)=>$(id).add(new Option(v,i)));
 options('base',['Escolher cena…',...worship]);
-let baseIndex=1;
+let baseIndex=1,resonanceComposed=resonanceBlankFrame();
+$('minister').onclick=()=>{
+ if(black)return;
+ front.enabled=!front.enabled;
+ $('minister').setAttribute('aria-pressed',front.enabled);
+ render(0);
+};
 $('base').options[0].text='Base · Louvor';
 options('style',styles);
 const colors=resonancePalettes.map(p=>p.nome);
@@ -2234,6 +2280,7 @@ function render(dt){
   frame=resonanceRender(mode,t,resonanceBlankFrame(),resonancePosition,mt,clock);
   if(mode>=10)for(const r of frame.slice(24))r[5]=resonanceMix(154,r[5],motionExpression);
   paletteApply(palette,frame,elapsed,t,mode);
+  prepareFront(bases[baseIndex],frame,elapsed);
   if(mode>=10)liveFrame(frame,palette);
  }else frame=resonanceCopy(bases[baseIndex]);
  let progress=0;
@@ -2245,6 +2292,9 @@ function render(dt){
   frame=resonanceMorph(fade.from,frame,progress,fade.continuous,!fade.continuous,fade.windows,wash,fade.style);
   if(progress===1)fade=null;
  }
+ frame=protectFront(frame,elapsed)||frame;
+ resonanceComposed=frame;
+ $('minister').disabled=black;
  draw(resonanceApplyMaster(frame,black?0:+$('level').value/100));
  $('time').textContent=(elapsed/1000).toFixed(1).replace('.',',')+' s';
  $('status').textContent=black?'BLACKOUT':!playing?'Pausado':fade?'Transição · '+Math.round(progress*100)+'%':impact.kind?(gesture.kind?accents[gesture.kind-1]+' + ':'')+'Impacto':gesture.kind?accents[gesture.kind-1]:mode<0?'Culto':speed?'Em reprodução':'Estático';
@@ -2408,7 +2458,7 @@ $('collection').onchange=()=>{sequence(false);choose(+$('collection').value+Math
 $('tour').onclick=()=>{sequence(tourStart===null);if(tourStart!==null){if(mode<0)choose(+$('collection').value);start(true)}};
 $('pause').onclick=()=>start(!playing);
 $('step').onclick=()=>{start(false);for(let i=0;i<10;i++)render(50)};
-$('reset').onclick=()=>{start(false);sequence(false);clock=tapClock();$('bpm').value='';gesture.kind=impact.kind=0;fade=null;elapsed=t=mt=spin=0;palette=paletteClock();palette.id=$('pal').selectedIndex;speed=+$('rate').value;levels();choose(mode)};
+$('reset').onclick=()=>{start(false);sequence(false);clock=tapClock();$('bpm').value='';gesture.kind=impact.kind=0;fade=null;front.held=front.from=front.travel=null;elapsed=t=mt=spin=0;palette=paletteClock();palette.id=$('pal').selectedIndex;speed=+$('rate').value;levels();choose(mode)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)start(false)});
 const panel=document.querySelector('.panel');
 $('tap').closest('.settings').prepend($('tap').parentElement);
@@ -2422,8 +2472,8 @@ function arrangeControls(){
  rightPanel.hidden=!wide.matches;
  if(wide.matches){
   $('tap').closest('.settings').after(levelsRow);
-  rightPanel.append($('accents'),$('progress'),$('hint'));
- }else panel.prepend(levelsRow,$('accents'),$('progress'),$('hint'));
+  rightPanel.append($('accents'),$('progress'),$('minister'),$('hint'));
+ }else panel.prepend(levelsRow,$('accents'),$('progress'),$('minister'),$('hint'));
 }
 wide.addEventListener('change',arrangeControls);
 arrangeControls();

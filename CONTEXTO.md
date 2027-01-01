@@ -86,7 +86,7 @@ A referência 00 é c159d55. As referências locais 01–08 permitem comparar [a
 
 ## Performance na web
 
-O motor 960 preserva a frente dos quatro COBs quando a proteção está ativa. Comandos 1152 e 1153 gravam o estado no banco 1151. O bit alto de U3/248 confirma a proteção, os sete bits baixos continuam identificando a memória anterior. Atualizar juntos o projeto e o controle web.
+O motor 960 preserva os quatro COBs e fixa os MOVEs 2 e 3 na memória Ministro (800–807) quando a proteção está ativa. Apenas os eixos centrais saem da coreografia. A entrada e a saída fecham os feixes durante o deslocamento. Comandos 1152 e 1153 gravam o estado no banco 1151. O bit alto de U3/248 confirma a proteção, os sete bits baixos continuam identificando a memória anterior. Atualizar juntos o projeto e o controle web.
 
 O motor 960 memoriza a composição anterior da sessão em `memoria.js`. U3 247–248 publica os ajustes e a identidade da composição anterior. O botão de retorno usa um único pedido por destino. A cena, o andamento e a energia orientam uma sugestão visual local sem disparo de comandos. O retorno preserva o geral e um TAP ativo.
 

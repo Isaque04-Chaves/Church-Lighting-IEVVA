@@ -33,7 +33,7 @@ const composicao = (() => {
     front.className='front-lock';
     front.disabled=true;
     front.setAttribute('aria-pressed','false');
-    front.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>Proteger ministração<small>Manter os 4 COBs estáveis</small></span><b>—</b>';
+    front.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>Proteger ministração<small>COBs fixos · MOVEs 2 e 3 em Ministro</small></span><b>—</b>';
     front.onclick=()=>{
       if (front.disabled || !frontReady(performance.now()) || !liveCommand(view.fixed?1153:1152)) return;
       view.waitUntil=performance.now()+1800;

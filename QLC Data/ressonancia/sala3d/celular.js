@@ -58,7 +58,7 @@ function phoneLayout(){
   if(!compact.matches)return;
   place(bar,$('pause'));
   place(tabs[0].pane,document.querySelector('.actions'),$('grid'));
-  place(tabs[1].pane,$('tap').closest('.settings'),$('accents'),$('progress'),$('hint'),levelsRow,
+  place(tabs[1].pane,$('tap').closest('.settings'),$('accents'),$('progress'),$('minister'),$('hint'),levelsRow,
    $('pal').closest('.settings'),$('style').closest('.settings'),$('fog'));
   place(tabs[2].pane,$('views'),$('inspect'),document.querySelector('.tools'),$('caption'),$('warning'),document.querySelector('.stage details:last-of-type'));
  }

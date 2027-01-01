@@ -2044,10 +2044,11 @@ function liveFrame(frame,clock) {
 
 // A frente usa a cena de Culto. Sem frente acesa, tomar a luz da
 // ressonância antes dos acentos para nunca congelar o branco do Impacto.
-var front = {enabled:false, held:null, from:null, start:0};
+var front = {enabled:false, held:null, from:null, travel:null, start:0};
 function prepareFront(base, frame, now) {
     if (front.enabled === !!front.held) return;
     front.from = resonanceCopy(resonanceComposed.slice(16,20));
+    front.travel = resonanceCopy(resonanceComposed.slice(25,27));
     front.start = now;
     front.held = null;
     if (!front.enabled) return;
@@ -2055,17 +2056,47 @@ function prepareFront(base, frame, now) {
     var lit = rows.some(function(r) { return r[0] && (r[1] || r[2] || r[3] || r[4]); });
     front.held = resonanceCopy(lit ? rows : frame.slice(16,20));
 }
+// Ministro é a memória 0. Os dois eixos usam a precisão e os limites
+// do editor. Não enviar uma cena de Culto, que também moveria os laterais.
+function ministerFocus(frame, now) {
+    var t = front.travel ? lightClamp((now-front.start)/engineTiming.protectedMs) : 1;
+    if (t===1) front.travel = null;
+    if (!front.held && !front.travel) return;
+    for (var i=1; i<=2; i++) {
+        var row = frame[24+i] = frame[24+i].slice();
+        var pose = front.held ? resonancePosition(0,i) : null;
+        if (front.held && !pose) {
+            row[5] = 0;
+            resonanceOptics(row,0,front.travel ? front.travel[i-1].slice(0,4) : resonanceComposed[24+i].slice(0,4));
+            continue;
+        }
+        var pan = pose ? pose.pan : row[0]*256+row[1];
+        var tilt = pose ? pose.tilt : row[2]*256+row[3];
+        if (front.travel) {
+            var source = front.travel[i-1];
+            var travel = lightTravel((t-.22)/.51);
+            pan = resonanceMix(source[0]*256+source[1],pan,travel);
+            tilt = resonanceMix(source[2]*256+source[3],tilt,travel);
+            // Fechar antes de cruzar o salão e reabrir após acomodação.
+            row[5] = t<.22 ? Math.round(source[5]*lightBeam(1-t/.22)) :
+                t<.82 ? 0 : Math.round(row[5]*lightBeam((t-.82)/.18));
+        }
+        resonanceOptics(row,0,resonancePack(pan,tilt));
+    }
+}
 // Depois da transição entre cenas e antes do geral e do blackout.
 function protectFront(frame, now) {
     if (resonanceMode < 0) {
-        front.held = front.from = null;
+        front.held = front.from = front.travel = null;
         return;
     }
     var t = front.from ? resonanceSmooth((now-front.start)/750) : 1;
     if (t===1) front.from = null;
-    if (!front.held && !front.from) return;
+    if (!front.held && !front.travel) return;
     // O quadro pode pertencer ao histórico da paleta.
     frame = frame.slice();
+    ministerFocus(frame,now);
+    if (!front.held && !front.from) return frame;
     for (var i=0; i<4; i++) {
         var row = (front.held ? front.held[i] : frame[16+i]).slice();
         if (front.from) for (var j=0; j<5; j++)

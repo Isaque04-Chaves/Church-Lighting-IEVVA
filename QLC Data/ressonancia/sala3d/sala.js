@@ -19,18 +19,18 @@ function pitchAt(points,t){
 const beamSlope=.085, segmentCut=.58513742;
 function moveAxes(index,src,depth){
  const roof=resonancePosition(resonanceRoof,index);
- const front=resonancePosition(resonanceAltar,index);
+ const altar=resonancePosition(resonanceAltar,index);
  const church=resonancePosition(1,index);
  const yaw=pan=>(43520-pan)*2*Math.PI/65536;
  // Ângulos inferidos pela altura e pela distância horizontal até cada alvo.
  const elevation=(pose,y,z)=>Math.atan2((y-src.y)*Math.cos(yaw(pose.pan)),z-src.z);
- const floor=z=>elevation(front,.02,z);
+ const floor=z=>elevation(altar,.02,z);
  const points=[
   [roof.tilt,elevation(roof,4.6,25)+Math.atan(segmentCut*beamSlope)],
   [church.tilt,elevation(church,.02,14)],
-  [front.tilt-2816,floor(depth+1.32)],
-  [front.tilt,floor(depth)],
-  [front.tilt+2816,floor(depth-1.32)],
+  [altar.tilt-2816,floor(depth+1.32)],
+  [altar.tilt,floor(depth)],
+  [altar.tilt+2816,floor(depth-1.32)],
   [32512,-Math.PI/2]
  ];
  // Os pares de palco têm Pan e Tilt próximos mas destinos distintos.
@@ -43,9 +43,10 @@ function moveAxes(index,src,depth){
   target.yaw=Math.atan2(-src.x,dz);
   target.pitch=Math.atan2(.615-src.y,Math.hypot(src.x,dz));
  }
- return {roof,front,direction(pan,tilt,theta,prism){
+ return {roof,front:altar,direction(pan,tilt,theta,prism){
   let a=yaw(pan),b=pitchAt(points,tilt);
-  if(mode<0 && (baseIndex===1 || baseIndex===2 || baseIndex===4))for(const target of targets){
+  if((mode<0 && (baseIndex===1 || baseIndex===2 || baseIndex===4)) ||
+     (mode>=0 && (front.held || front.travel) && (index===1 || index===2)))for(const target of targets){
    const {pose}=target;
    const d=Math.hypot(pan-pose.pan,tilt-pose.tilt);
    const weight=1-resonanceSmooth(d/Math.max(1,Math.min(separation,1200)));

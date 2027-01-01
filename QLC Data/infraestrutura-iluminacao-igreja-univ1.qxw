@@ -26640,10 +26640,11 @@
    <Command></Command>
    <Command>%2F%2F%20A%20frente%20usa%20a%20cena%20de%20Culto.%20Sem%20frente%20acesa%2C%20tomar%20a%20luz%20da</Command>
    <Command>%2F%2F%20resson%C3%A2ncia%20antes%20dos%20acentos%20para%20nunca%20congelar%20o%20branco%20do%20Impacto.</Command>
-   <Command>var%20front%20%3D%20%7Benabled%3Afalse%2C%20held%3Anull%2C%20from%3Anull%2C%20start%3A0%7D%3B</Command>
+   <Command>var%20front%20%3D%20%7Benabled%3Afalse%2C%20held%3Anull%2C%20from%3Anull%2C%20travel%3Anull%2C%20start%3A0%7D%3B</Command>
    <Command>function%20prepareFront%28base%2C%20frame%2C%20now%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28front.enabled%20%3D%3D%3D%20%21%21front.held%29%20return%3B</Command>
    <Command>%20%20%20%20front.from%20%3D%20resonanceCopy%28resonanceComposed.slice%2816%2C20%29%29%3B</Command>
+   <Command>%20%20%20%20front.travel%20%3D%20resonanceCopy%28resonanceComposed.slice%2825%2C27%29%29%3B</Command>
    <Command>%20%20%20%20front.start%20%3D%20now%3B</Command>
    <Command>%20%20%20%20front.held%20%3D%20null%3B</Command>
    <Command>%20%20%20%20if%20%28%21front.enabled%29%20return%3B</Command>
@@ -26651,17 +26652,47 @@
    <Command>%20%20%20%20var%20lit%20%3D%20rows.some%28function%28r%29%20%7B%20return%20r%5B0%5D%20%26%26%20%28r%5B1%5D%20%7C%7C%20r%5B2%5D%20%7C%7C%20r%5B3%5D%20%7C%7C%20r%5B4%5D%29%3B%20%7D%29%3B</Command>
    <Command>%20%20%20%20front.held%20%3D%20resonanceCopy%28lit%20%3F%20rows%20%3A%20frame.slice%2816%2C20%29%29%3B</Command>
    <Command>%7D</Command>
+   <Command>%2F%2F%20Ministro%20%C3%A9%20a%20mem%C3%B3ria%200.%20Os%20dois%20eixos%20usam%20a%20precis%C3%A3o%20e%20os%20limites</Command>
+   <Command>%2F%2F%20do%20editor.%20N%C3%A3o%20enviar%20uma%20cena%20de%20Culto%2C%20que%20tamb%C3%A9m%20moveria%20os%20laterais.</Command>
+   <Command>function%20ministerFocus%28frame%2C%20now%29%20%7B</Command>
+   <Command>%20%20%20%20var%20t%20%3D%20front.travel%20%3F%20lightClamp%28%28now-front.start%29%2FengineTiming.protectedMs%29%20%3A%201%3B</Command>
+   <Command>%20%20%20%20if%20%28t%3D%3D%3D1%29%20front.travel%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20if%20%28%21front.held%20%26%26%20%21front.travel%29%20return%3B</Command>
+   <Command>%20%20%20%20for%20%28var%20i%3D1%3B%20i%3C%3D2%3B%20i%2B%2B%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20frame%5B24%2Bi%5D%20%3D%20frame%5B24%2Bi%5D.slice%28%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20pose%20%3D%20front.held%20%3F%20resonancePosition%280%2Ci%29%20%3A%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28front.held%20%26%26%20%21pose%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20row%5B5%5D%20%3D%200%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceOptics%28row%2C0%2Cfront.travel%20%3F%20front.travel%5Bi-1%5D.slice%280%2C4%29%20%3A%20resonanceComposed%5B24%2Bi%5D.slice%280%2C4%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20continue%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20pan%20%3D%20pose%20%3F%20pose.pan%20%3A%20row%5B0%5D%2A256%2Brow%5B1%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20tilt%20%3D%20pose%20%3F%20pose.tilt%20%3A%20row%5B2%5D%2A256%2Brow%5B3%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20if%20%28front.travel%29%20%7B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20source%20%3D%20front.travel%5Bi-1%5D%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20travel%20%3D%20lightTravel%28%28t-.22%29%2F.51%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20pan%20%3D%20resonanceMix%28source%5B0%5D%2A256%2Bsource%5B1%5D%2Cpan%2Ctravel%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20tilt%20%3D%20resonanceMix%28source%5B2%5D%2A256%2Bsource%5B3%5D%2Ctilt%2Ctravel%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Fechar%20antes%20de%20cruzar%20o%20sal%C3%A3o%20e%20reabrir%20ap%C3%B3s%20acomoda%C3%A7%C3%A3o.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20row%5B5%5D%20%3D%20t%3C.22%20%3F%20Math.round%28source%5B5%5D%2AlightBeam%281-t%2F.22%29%29%20%3A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20t%3C.82%20%3F%200%20%3A%20Math.round%28row%5B5%5D%2AlightBeam%28%28t-.82%29%2F.18%29%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20%20%20%20%20resonanceOptics%28row%2C0%2CresonancePack%28pan%2Ctilt%29%29%3B</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%7D</Command>
    <Command>%2F%2F%20Depois%20da%20transi%C3%A7%C3%A3o%20entre%20cenas%20e%20antes%20do%20geral%20e%20do%20blackout.</Command>
    <Command>function%20protectFront%28frame%2C%20now%29%20%7B</Command>
    <Command>%20%20%20%20if%20%28resonanceMode%20%3C%200%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20front.held%20%3D%20front.from%20%3D%20null%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20front.held%20%3D%20front.from%20%3D%20front.travel%20%3D%20null%3B</Command>
    <Command>%20%20%20%20%20%20%20%20return%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%20%20%20%20var%20t%20%3D%20front.from%20%3F%20resonanceSmooth%28%28now-front.start%29%2F750%29%20%3A%201%3B</Command>
    <Command>%20%20%20%20if%20%28t%3D%3D%3D1%29%20front.from%20%3D%20null%3B</Command>
-   <Command>%20%20%20%20if%20%28%21front.held%20%26%26%20%21front.from%29%20return%3B</Command>
+   <Command>%20%20%20%20if%20%28%21front.held%20%26%26%20%21front.travel%29%20return%3B</Command>
    <Command>%20%20%20%20%2F%2F%20O%20quadro%20pode%20pertencer%20ao%20hist%C3%B3rico%20da%20paleta.</Command>
    <Command>%20%20%20%20frame%20%3D%20frame.slice%28%29%3B</Command>
+   <Command>%20%20%20%20ministerFocus%28frame%2Cnow%29%3B</Command>
+   <Command>%20%20%20%20if%20%28%21front.held%20%26%26%20%21front.from%29%20return%20frame%3B</Command>
    <Command>%20%20%20%20for%20%28var%20i%3D0%3B%20i%3C4%3B%20i%2B%2B%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20row%20%3D%20%28front.held%20%3F%20front.held%5Bi%5D%20%3A%20frame%5B16%2Bi%5D%29.slice%28%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28front.from%29%20for%20%28var%20j%3D0%3B%20j%3C5%3B%20j%2B%2B%29</Command>

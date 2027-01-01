@@ -14,7 +14,7 @@ Em Câmera no celular, ou abaixo da imagem no computador, abra **MOVEs · Pan e 
 
 Cada eixo usa 256 × canal grosso + canal fino. Pan usa zero em 170/0 e a escala visual de 360° do monitor QLC+. O perfil local não declara o curso mecânico. Tilt usa uma curva cúbica monotônica por aparelho. Os pontos de referência são Teto (altura 4,59 m), Igreja (piso a 14 m), Frente do Altar (piso a 6,5 m) e vertical para baixo em 127/0. As distâncias de Teto e Igreja são hipóteses. A faixa de ±10 pontos percentuais de Tilt ao redor de Frente do Altar é ajustada a ±1,32 m de profundidade para manter margem para prisma e abertura. O simulador calcula o ângulo de elevação pela diferença de altura e distância horizontal e intercepta o raio com teto, paredes, palco ou piso. Não há leitura ao vivo nem modelo de inércia do motor.
 
-Nas cenas de Culto, os quatro MOVEs convergem no eixo central do palco. Os alvos estimados ficam a 48 cm da borda frontal para Ministro e a 1,35 m para Púlpito. A correção local usa os pares Pan/Tilt da memória correspondente e fica desligada nas ressonâncias.
+Nas cenas de Culto, os quatro MOVEs convergem no eixo central do palco. Os alvos estimados ficam a 48 cm da borda frontal para Ministro e a 1,35 m para Púlpito. A correção local usa os pares Pan/Tilt da memória correspondente e também se aplica ao par central durante **Proteger ministração**, disponível em Performance. A proteção mantém os quatro COBs estáveis e posiciona os MOVEs 2 e 3 em Ministro. Os MOVEs laterais continuam na coreografia. Para visualizar os feixes, ajuste a ejeção de fumaça.
 
 ## Abertura e fumaça
 
