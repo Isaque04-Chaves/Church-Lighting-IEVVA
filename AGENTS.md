@@ -12,7 +12,11 @@ Responda em português do Brasil. Diferencie o que foi lido no projeto, o que o 
 
 ## Entrega por etapas
 
-Em trabalhos de implementação divididos em etapas, o padrão permanente é **um commit e um push por etapa concluída**, salvo instrução diferente do responsável. Valide a etapa, revise o diff, inclua apenas os arquivos dela e confira a referência remota antes de avançar. Cada commit deve funcionar de forma independente, com as fontes, artefatos dependentes e verificações correspondentes. Não acumule as etapas em um único envio no fim. Se o push falhar, preserve o commit e investigue a causa sem forçar o envio. Consultas, avaliações e planos não autorizam alterações por si só.
+- **Correções de bugs** têm autorização permanente. Ao confirmar um defeito, corrija, valide e faça commit e push sem pedir confirmação, mesmo que o relato venha como pergunta ou print. Respeite instruções explícitas para apenas diagnosticar ou para não publicar.
+- **Funcionalidades novas ou alteradas** exigem confirmação do responsável. Se a implementação já foi autorizada, siga o escopo aprovado sem pedir nova confirmação. Se uma correção também exigir mudar o comportamento esperado, separe essa decisão da correção do defeito.
+- **Um commit e um push por etapa concluída**, salvo instrução diferente do responsável.
+
+Valide a etapa, revise o diff, inclua apenas os arquivos dela e confira a referência remota antes de avançar. Cada commit deve funcionar de forma independente, com as fontes, artefatos dependentes e verificações correspondentes. Não acumule as etapas em um único envio no fim. Se o push falhar, preserve o commit e investigue a causa sem forçar o envio. Consultas, avaliações e planos, por si só, não autorizam mudanças de funcionalidade.
 
 ## Fontes, consumidores e artefatos
 
@@ -48,4 +52,4 @@ A confirmação dos dez focos está em `calibracao/2026-11-04-bcb3326/`. A base 
 
 Trabalhe em cópias isoladas para comandos de motor, navegador e testes de gravação. Use `wiki/preparar-teste-loopback.py --somente-interno` com entrada e destino diferentes. Confira o XML da cópia, processo, porta e ausência de saída externa antes de conectar clientes. Nunca use a sessão de um culto. Não publique endereços internos reais, PINs, senhas nem dados de rede em capturas ou relatórios.
 
-Execute os verificadores aplicáveis à mudança, em especial `validar-pan-relativo.cjs` para posição e `validar-ressonancia.cjs --intensidade` para dimmers. Não confunda simulação Node, motor QLC+, navegador e instalação física. Atualize os guias afetados e registre decisões em CONTEXTO.md. Revise o diff, informe resultados e limitações concretas. Faça commit e push quando solicitados, conferindo a referência remota e a árvore final.
+Execute os verificadores aplicáveis à mudança, em especial `validar-pan-relativo.cjs` para posição e `validar-ressonancia.cjs --intensidade` para dimmers. Não confunda simulação Node, motor QLC+, navegador e instalação física. Atualize os guias afetados e registre decisões em CONTEXTO.md. Revise o diff, informe resultados e limitações concretas. Siga a regra de [entrega por etapas](#entrega-por-etapas) e confira a referência remota e a árvore final.

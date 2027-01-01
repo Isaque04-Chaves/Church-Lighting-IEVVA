@@ -63,7 +63,7 @@ Na manutenção, preservar o último QXW salvo pelo responsável. Verificar o di
 
 ## Memória de decisões e retorno
 
-Por orientação do responsável, cada etapa de implementação concluída recebe validação, commit e push próprios, com a ponta remota conferida antes da próxima etapa. A regra permanente está em [AGENTS.md](AGENTS.md#entrega-por-etapas).
+Por orientação do responsável, corrija bugs confirmados, valide e faça commit e push sem perguntar. Peça confirmação apenas para criar ou alterar funcionalidades quando ainda não houver autorização. Cada etapa concluída recebe commit e push próprios, com a ponta remota conferida antes da próxima etapa. A regra permanente está em [AGENTS.md](AGENTS.md#entrega-por-etapas).
 
 | Referência | Significado |
 |---|---|
