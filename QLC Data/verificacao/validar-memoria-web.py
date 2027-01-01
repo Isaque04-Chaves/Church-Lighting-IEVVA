@@ -87,6 +87,13 @@ with sync_playwright() as pw:
         capture(tablet,'Memoria')
         capture(phone,'Memoria-celular')
         await_back=phone.locator('.stage-return')
+        # O fim da transição invalida a memória entre dois ciclos da UI.
+        # O botão deve recusar o toque e parecer desabilitado no mesmo instante.
+        assert await_back.evaluate("""button => {
+          composicao.invalidate();
+          return button.disabled && !button.hidden;
+        }""")
+        phone.wait_for_selector('.stage-return:enabled')
         await_back.tap()
         verify(14,1,70,0,'Imersiva')
         assert writes==['QLC+API|setFunctionStatus|1144|1'],writes

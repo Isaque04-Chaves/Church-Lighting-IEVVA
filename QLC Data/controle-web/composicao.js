@@ -15,7 +15,7 @@ const composicao = (() => {
     nextRead=0;
     // A leitura anterior deixou de ser válida. Não oferecer um toque que
     // seria recusado antes do próximo ciclo de atualização da superfície.
-    if(view)renderFront(changedAt);
+    if(view)renderMemory(changedAt);
   }
   function mount(page) {
     reset();
