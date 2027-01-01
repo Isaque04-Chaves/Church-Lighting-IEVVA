@@ -38,7 +38,7 @@ def open_panel(page, expected):
     page.locator('.page-tab').nth(2).click()
     page.wait_for_function("""() => {
         const cards = [...document.querySelectorAll('.resonance-card')];
-        return cards.length === 10 && cards.every(c => getComputedStyle(c).backgroundImage.includes('data:image/svg+xml;base64,'))
+        return cards.length === 10 && cards.every(c => getComputedStyle(c,'::before').maskImage.includes('data:image/svg+xml;base64,'))
           && [...document.fonts].some(f => f.family === 'Inter' && f.status === 'loaded');
     }""")
     assets = page.evaluate("""() => performance.getEntriesByType('resource')
@@ -47,7 +47,7 @@ def open_panel(page, expected):
     assert page.evaluate("""() => [...document.querySelectorAll('script[src],link[rel=stylesheet]')]
         .every(n => /webaccess-v5|[?]v=[a-f0-9]{16}$/.test(n.src || n.href))""")
     return page.evaluate("""() => [...document.querySelectorAll('.resonance-card')]
-        .map(c=>getComputedStyle(c).backgroundImage)""")
+        .map(c=>getComputedStyle(c,'::before').maskImage)""")
 
 
 with sync_playwright() as pw:

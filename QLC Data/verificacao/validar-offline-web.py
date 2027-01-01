@@ -70,14 +70,21 @@ with sync_playwright() as api:
 
     tab(2)
     assert page.evaluate('''[...document.querySelectorAll(".resonance-card")].every(card =>
-      getComputedStyle(card).backgroundImage.includes("data:image/svg+xml;base64,") &&
+      getComputedStyle(card,"::before").display === "block" &&
+      getComputedStyle(card,"::before").maskImage.includes("data:image/svg+xml;base64,") &&
       !state.widgets[card.dataset.id].data.bgImage)''')
+    marks = """[...document.querySelectorAll('.resonance-card')].map(c => getComputedStyle(c,'::before').maskImage)"""
+    initial = page.evaluate(marks)
+    assert len(set(initial)) == 10
     page.locator('[data-resonance=kaleido]').tap()
     page.locator('.palette-label').tap()
     page.locator('.palette-option').nth(1).tap()
     page.locator('#speedSelect').select_option('2682')
     page.locator('.live-expression input').press('Home')
     wait('resonanceStatus.code===14 && resonanceStatus.palette===1 && resonanceStatus.speed===70 && expressionSetting.index===0')
+    wait("document.querySelector('.resonance-card').closest('[data-graded]') !== null")
+    assert page.evaluate(marks) == initial
+    assert page.locator('[data-resonance=kaleido] canvas.light-field').count() == 1
     page.locator('[data-resonance=ignition]').tap()
     wait('resonanceStatus.code===12 && resonanceView.code===12 && !document.querySelector(".stage-return").disabled')
     page.locator('.stage-return').tap()

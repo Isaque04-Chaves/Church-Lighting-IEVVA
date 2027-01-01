@@ -179,7 +179,6 @@ body {color:var(--ink)!important;background:var(--base)!important}
 #vcRoot .operator-rhythms summary{line-height:22px!important}
 #vcRoot .operator-page .operator-danger,#vcRoot .operator-page .operator-move-actions .operator-selected{border-color:var(--accent)!important}
 #app .topbar .operator-danger::after{display:none!important}
-#app .operator-page .resonance-card.flow{outline:2px solid var(--accent);outline-offset:-2px}
 #app .live-accents button.live-active svg{color:white}
 @media(prefers-reduced-motion:no-preference){
  #app .live-accents button:nth-child(2).live-active::before{
@@ -262,14 +261,10 @@ body[data-look=studio]{--accent:#ffca74!important}
 #vcRoot .operator-page:has(.flow) .resonance-status span:first-child::before{color:var(--accent)}
 #vcRoot .cult-picker{box-shadow:none!important;border:0!important;background:var(--surface)!important}
 #vcRoot .resonance-buttons .resonance-card{
- background:linear-gradient(90deg,#0a0c16fa,#0a0c1690 43%,#0a0c1622 84%),var(--resonance-texture, none) center/100% 100%!important;
  align-items:flex-start!important;justify-content:flex-end!important;flex-direction:column!important;
  padding:clamp(14px,1.6vw,30px)!important;gap:10px!important;min-height:clamp(116px,17vh,220px)!important;
 }
 #vcRoot .resonance-buttons .resonance-card strong{font-size:clamp(20px,1.72vw,32px)!important;letter-spacing:-.035em!important;font-weight:680!important;text-transform:capitalize!important}
-#vcRoot .resonance-card .energy-meter{border-radius:4px}
-#vcRoot .resonance-card.resonance-transition .energy-meter{width:100%;opacity:1}
-#vcRoot .resonance-buttons .resonance-card.operator-selected{outline:none!important;box-shadow:inset 0 0 0 3px var(--accent)!important}
 #vcRoot .resonance-sliders,#vcRoot .live-tools{padding:var(--unit)!important;box-sizing:border-box;background:var(--surface)!important;border-radius:var(--curve);align-items:stretch!important}
 #vcRoot :is(.resonance-sliders>:not(.palette-options),.live-tools>label,.live-tools>.live-accents){border:0!important;box-shadow:none!important;background:none!important;padding:6px!important;min-width:0}
 #vcRoot .palette-label{display:grid!important;grid-template-columns:1fr auto!important;gap:6px!important;align-content:center!important;text-align:left!important;font-weight:500!important;color:var(--muted)!important}
@@ -316,7 +311,6 @@ body[data-look=studio]{--accent:#ffca74!important}
 /* As medidas são em pixels CSS antes da escala de operação. */
 #stageStrip{padding-inline:var(--unit)!important;height:42px!important;border:0!important;font-size:clamp(13px,1.1vw,17px)!important}
 #vcRoot .resonance-card strong::before{display:none!important}
-#vcRoot .resonance-card .energy-meter:not(.resonance-transition *){mask:none!important;color:white!important;height:3px!important;opacity:.68!important;margin:0!important;width:42%!important}
 #vcRoot .cult-picker strong{color:var(--ink)!important}
 #vcRoot #tapReading span{color:var(--muted)!important}
 #vcRoot .beat-dots i{background:currentColor!important}
@@ -324,9 +318,7 @@ body[data-look=studio]{--accent:#ffca74!important}
 #vcRoot .resonance-speeds select{height:56px!important}
 #pagesBar .page-tab:not(.active),#profileAccess{box-shadow:none!important}
 #vcRoot .operator-color .scene-symbol{display:none!important}
-#vcRoot .resonance-card:is(.resonance-pending,.resonance-transition){outline:2px dashed var(--gold)!important;outline-offset:-3px!important}
 #vcRoot .resonance-status .resonance-progress{color:var(--accent)!important}
-#vcRoot .resonance-buttons .resonance-card.flow .energy-meter{opacity:1!important;color:#fff!important}
 #vcRoot .palette-strip{color:var(--muted)!important}
 #vcRoot .live-accents button:not(.live-active){background:var(--raised)!important;color:var(--ink)!important}
 #vcRoot .live-accents button.live-active svg{color:var(--base)!important}
@@ -385,8 +377,7 @@ body[data-look=studio]{--accent:#ffca74!important}
   body[data-operator-profile=technician] #pagesBar .page-tab:is(:nth-child(3),:nth-child(4)){flex:1.4!important}
  }
 
-.light-field{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent 4%,#000 66%)}
-#vcRoot .resonance-card.flow{background:linear-gradient(90deg,#090c15fa,#090c1599),var(--resonance-texture, none) center/100% 100%!important}
+.light-field{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 #vcRoot .resonance-sliders .resonance-tempo{padding:0!important;min-width:0!important}
 #vcRoot .resonance-tempo .vc-button{
  display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr;

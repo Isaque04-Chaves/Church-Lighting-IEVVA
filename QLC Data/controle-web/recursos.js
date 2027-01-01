@@ -2,7 +2,7 @@
  * apenas os dados públicos das imagens e da fonte, nunca código ou estado. */
 const recursos = (() => {
   // Catálogo gerado por incorporar-texturas.py.
-  const packs = {"inter":{"version":"367b0c3074518a75","sizes":{"inter":214732}},"grade":{"version":"2ba2ec412332090c","sizes":{"rupture":15544,"ignition":9144,"echo":9008,"kaleido":7912,"pendulum":8464,"gravity":9748,"rain":16568,"horizon":9324,"ember":14572,"sanctum":9736}},"originais":{"version":"11b4f1f186e65c95","sizes":{"supernova":27204,"voltage":17944,"pulse":21800,"prisma":27112,"vortex":65184,"tidal":64132,"aurora":59544,"eden":13396,"nebula":61080,"glory":21204}}};
+  const packs = {"inter":{"version":"367b0c3074518a75","sizes":{"inter":214732}},"grade":{"version":"5a5454cbcf1ec2f2","sizes":{"rupture":824,"ignition":616,"echo":632,"kaleido":832,"pendulum":704,"gravity":780,"rain":552,"horizon":640,"ember":560,"sanctum":524}},"originais":{"version":"85ce008086f188cc","sizes":{"supernova":440,"voltage":412,"pulse":384,"prisma":384,"vortex":404,"tidal":344,"aurora":328,"eden":380,"nebula":484,"glory":380}}};
   const requested = new Set();
   const store = 'arquivos';
   const database = new Promise(resolve => {

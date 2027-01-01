@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 88" fill="none" stroke="white"
+     stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Máscaras do painel web. O relevo vem da opacidade, a cor vem do tema e da paleta. -->
+  <symbol id="rupture">
+    <g transform="rotate(12 56 44)" fill="white" stroke="none">
+      <path d="M56 2 62 32 56 38 50 32ZM56 86 50 56 56 50 62 56ZM6 44 42 37 50 44 42 51ZM106 44 70 51 62 44 70 37Z"/>
+      <path d="M21 12 47 28 48 35 40 34ZM91 12 72 34 64 35 65 28ZM91 76 65 60 64 53 72 54ZM21 76 40 54 48 53 47 60Z" opacity=".7"/>
+      <circle cx="56" cy="44" r="3.8"/>
+    </g>
+    <path d="m30 11 6 8m44 50 5 7M12 52l12-3m64-10 12-3" opacity=".65" stroke-width="2.8"/>
+  </symbol>
+  <symbol id="ignition">
+    <path fill="white" fill-opacity=".18" d="M35 76C12 58 37 36 34 28Q44 31 45 42C61 27 55 14 52 7Q79 18 73 43L85 31C94 61 76 75 68 78"/>
+    <path fill="white" stroke="none" d="M56 82C34 76 41 57 54 47L65 33C70 53 50 60 56 68L67 55Q78 75 56 82"/>
+    <path d="m17 51 3-8m56-28 3 5" opacity=".58"/>
+  </symbol>
+  <symbol id="echo">
+    <g stroke-width="4.4">
+      <path d="M24 13Q-2 44 24 75M88 13Q114 44 88 75" opacity=".38"/>
+      <path d="M34 22Q16 44 34 66M78 22Q96 44 78 66" opacity=".73"/>
+      <path d="M44 30Q32 44 44 58M68 30Q80 44 68 58"/>
+    </g>
+    <rect x="52" y="34" width="8" height="20" rx="4" fill="white" stroke="none"/>
+  </symbol>
+  <symbol id="kaleido">
+    <path d="m56 6 33 19v38L56 82 23 63V25Z" stroke-width="3.4"/>
+    <path d="M56 6 70 36 89 25M89 25V63L70 52 70 36M89 63 56 60 56 82M56 82 42 52 23 63M23 63 42 36 23 25M23 25 56 28 56 6" stroke-width="2.2"/>
+    <path fill="white" stroke="none" d="M56 6 70 36 56 28ZM89 25 70 52V36ZM89 63 56 60 70 52ZM56 82 42 52 56 60ZM23 63 42 36V52ZM23 25 56 28 42 36Z"/>
+    <path d="M56 28 70 36V52L56 60 42 52V36Z" fill="white" fill-opacity=".15" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="pendulum">
+    <path d="M22 58a56 56 0 0 0 67 0" stroke-width="3" opacity=".56"/>
+    <path d="M56 13 22 58M56 13 39 67M56 13V70" opacity=".29" stroke-width="2.8"/>
+    <path d="M43 13H69M56 13 84 52"/>
+    <circle cx="89" cy="58" r="8" fill="white"/>
+    <circle cx="22" cy="58" r="6.5" fill="white" opacity=".38"/>
+    <path d="M54 78h4M28 70l1-2m53 2-1-2" opacity=".72"/>
+  </symbol>
+  <symbol id="gravity">
+    <g transform="rotate(-23 56 44)">
+      <circle cx="56" cy="44" r="28" fill="white" fill-opacity=".12"/>
+      <path d="M28 38C-8 43-8 56 56 56S120 43 84 38"/>
+      <path stroke="none" fill="white" opacity=".4" d="M29 40C35 10 78 10 82 42Q63 18 29 40M37 61H75Q56 80 37 61"/>
+      <path d="M35 49Q68 53 93 46" stroke-width="2.4" opacity=".68"/>
+    </g>
+    <circle cx="88" cy="13" r="3" fill="white" stroke="none"/>
+  </symbol>
+  <symbol id="rain">
+    <path d="m30 21-8 18M53 8 39 40M83 13 70 44M94 29l-6 14M15 53l2-4" opacity=".6"/>
+    <path d="m65 14-4 10M37 49l-3 7M57 34 47 57M83 53l-2 5" stroke-width="5"/>
+    <path d="M32 63C5 70 26 78 55 78S105 70 78 63M43 66Q55 72 67 66" stroke-width="3"/>
+  </symbol>
+  <symbol id="horizon">
+    <path d="M30 45a26 26 0 0 1 52-2" opacity=".65"/>
+    <path d="M39 37a18 18 0 0 1 34 0L52 50Z" fill="white" stroke="none" opacity=".36"/>
+    <path d="M8 56 34 33 57 56M47 56 76 32 104 56M23 56 34 45M72 43 86 56M13 64H99M34 74H78"/>
+    <path d="M56 6V10M29 16l4 5M83 16l-4 5" opacity=".78" stroke-width="2.8"/>
+  </symbol>
+  <symbol id="ember">
+    <path d="M54 30 67 53 52 77 40 56Z" fill="white" fill-opacity=".23"/>
+    <path d="M54 30 52 77 40 56ZM72 16 80 30 70 45 64 30ZM32 27 38 37 30 49 24 39Z" stroke="none" fill="white"/>
+    <path d="m45 9-2 12m45 19-2 9M27 57l-2 6m50-7-3 15" opacity=".68"/>
+  </symbol>
+  <symbol id="sanctum">
+    <path d="M25 65V45Q25 21 56 6Q87 21 87 45V65M36 65V44Q36 29 56 19Q76 29 76 44V65" stroke-width="3.4"/>
+    <path d="M56 30 69 65H43Z" fill="white" fill-opacity=".39" stroke="none"/>
+    <path d="M56 33V54M19 66H93M12 76H100"/>
+  </symbol>
+
+  <!-- Repertório original, carregado somente quando a mesa publica a grade completa. -->
+  <symbol id="supernova">
+    <path d="M56 5 64 33 91 20 68 43 93 65 62 55 56 83 50 55 19 65 44 43 21 20 48 33Z" fill="white" fill-opacity=".3"/>
+    <circle cx="56" cy="44" r="7" fill="white"/>
+  </symbol>
+  <symbol id="voltage">
+    <path d="M58 7 30 49H51L43 82 83 35H61L76 7Z" fill="white" fill-opacity=".3"/>
+    <path d="M32 21H19M42 11H29M74 68H90M66 77H79" opacity=".6"/>
+  </symbol>
+  <symbol id="pulse">
+    <path d="M8 44H27L39 23 51 78 64 10 76 56 84 44H104" stroke-width="5"/>
+    <circle cx="56" cy="44" r="31" opacity=".32"/>
+  </symbol>
+  <symbol id="prisma">
+    <path d="M20 67 54 13 84 67Z" fill="white" fill-opacity=".2"/>
+    <path d="M6 48 53 36 102 25M53 36 103 42M53 36 100 58"/>
+  </symbol>
+  <symbol id="vortex">
+    <path d="M56 44Q66 54 74 37C83 14 19 7 25 47S108 82 93 29"/>
+    <path d="M56 44Q46 34 38 51C29 74 93 81 87 41S4 6 19 59" opacity=".58"/>
+  </symbol>
+  <symbol id="tidal">
+    <path d="M9 54Q33 52 40 30T91 24Q63 16 64 40T103 49M9 65Q39 65 48 40Q57 70 103 60M11 75H98"/>
+  </symbol>
+  <symbol id="aurora">
+    <path d="M13 56Q45-5 56 40T99 21M13 68Q45 7 56 52T99 33M13 44Q45-17 56 28T99 9"/>
+  </symbol>
+  <symbol id="eden">
+    <path d="M56 76V45Q56 12 91 14Q93 48 56 49Q51 21 21 26Q21 60 56 61M38 40 56 57 76 29" fill="white" fill-opacity=".16"/>
+  </symbol>
+  <symbol id="nebula">
+    <ellipse cx="56" cy="44" rx="44" ry="17" transform="rotate(36 56 44)"/>
+    <ellipse cx="56" cy="44" rx="44" ry="17" transform="rotate(-36 56 44)"/>
+    <circle cx="56" cy="44" r="6" fill="white"/>
+  </symbol>
+  <symbol id="glory">
+    <path d="M13 23 35 44 56 11 77 44 99 23 87 64H25Z" fill="white" fill-opacity=".23"/>
+    <path d="M29 74H83M56 36V49"/>
+  </symbol>
+</svg>

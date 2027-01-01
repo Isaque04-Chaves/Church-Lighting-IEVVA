@@ -85,11 +85,16 @@ with sync_playwright() as playwright:
         assert page.locator('#tapReading').is_visible()
         assert page.locator('.resonance-tempo').evaluate(
             'e => e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1'), width
-        backgrounds = cards.evaluate_all("(cards) => cards.map(card => getComputedStyle(card).backgroundImage)")
-        assert len(set(backgrounds)) == len(names)
-        for name, background in zip(names, backgrounds):
-            match = re.search(r'data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)', background)
-            assert match and b'<svg' in b64decode(match[1]), name
+        assert cards.evaluate_all("""cards => cards.every(card => {
+          const s = getComputedStyle(card,'::before');
+          return s.display === 'block' && s.maskSize === 'contain' && s.backgroundImage !== 'none'
+            && parseFloat(s.width) > 0 && parseFloat(s.height) > 0;
+        })"""), width
+        masks = cards.evaluate_all("cards => cards.map(card => getComputedStyle(card,'::before').maskImage)")
+        assert len(set(masks)) == len(names)
+        for name, mask in zip(names, masks):
+            match = re.search(r'data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)', mask)
+            assert match and etree.fromstring(b64decode(match[1])).get('viewBox') == '0 0 112 88', name
         assert page.evaluate('document.documentElement.scrollWidth') <= width, (width, height)
         assert cards.evaluate_all('cards => cards.every(card => card.scrollWidth <= card.clientWidth + 1)')
         assert not page.get_by_role('button', name='PARAR', exact=True).count()

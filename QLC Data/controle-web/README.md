@@ -29,7 +29,7 @@ Se mudar a estrutura da Virtual Console, exporte `/vc.json` de uma cópia com ap
 
 Abra as preferências no modo Operador. Escolha **Pulse**, **Studio**, **Orbit**, **Dark Piano** ou **White Piano** e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
 
-Em Ressonância, a barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
+Em Ressonância, cada cartão mantém seu símbolo ao trocar de paleta. A luz ao redor do símbolo acompanha a composição ativa. A barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
 
 ## O que é compartilhado
 
@@ -70,6 +70,7 @@ Toda a moldura de TAP BPM recebe o toque, inclusive a leitura. Apenas o cartão 
 | [estado.js](estado.js) | Compatibilidade, seleções, leitura dos monitores e confirmação de ajustes |
 | [conexao.js](conexao.js) | Integração com o WebAccess, validação da sessão, comandos e recuperação |
 | [operadores.js](operadores.js) | Montagem da Virtual Console, gestos, níveis, TAP e paletas |
+| [assinaturas.svg](assinaturas.svg) | Símbolos do painel web e da cópia offline. Os SVGs da mesa nativa continuam em `ressonancia/texturas/` |
 | [recursos.js](recursos.js) | Carregamento local da fonte e das texturas com revisão por pacote |
 | `recursos-inter.css`, `recursos-grade.css`, `recursos-originais.css` | Fonte, artes da grade atual e coleção original sob demanda |
 | [composicao.js](composicao.js) | Memória compartilhada de uma composição, leitura dos ajustes e sugestões locais |
@@ -100,7 +101,7 @@ Os três pacotes gráficos funcionam sem internet. O WebAccess fornece folhas CS
 ## Alterações seguras
 
 1. Localize o botão pelo ID no QXW e compare a versão de `/vc.json` da cópia. Veja [rotas de comando](../wiki/revisao-comandos.md).
-2. Atualize as regras web e os recursos gerados quando aplicável. As texturas vêm de `incorporar-texturas.py` e as amostras de paleta de `../ressonancia/paletas/gerar.py`. Atualize a referência de cache da página que carrega o recurso.
+2. Atualize as regras web e os recursos gerados quando aplicável. Se alterar `assinaturas.svg` ou a fonte, execute `python incorporar-texturas.py` antes de gerar a cópia offline. O instalador atualiza as referências de cache automaticamente. As amostras de paleta vêm de `../ressonancia/paletas/gerar.py`.
 3. Instale em cópia isolada. Verifique desktop, tablet e celular em retrato e paisagem, legibilidade, rolagem até os controles inferiores e reconexão. Confira se o segundo navegador permanece na sua página e recebe o novo nível uma única vez.
 4. Após Todos 100%, reduza separadamente geral, grupo e individual. Saia da página e retorne. Repita a verificação de branco isolado e do desligamento de borda. Consulte os [scripts de validação](../verificacao/README.md).
 

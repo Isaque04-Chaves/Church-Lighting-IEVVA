@@ -152,8 +152,14 @@ const artePalco = (() => {
   function spectrum(group,tones){
     palette=tones;
     group.toggleAttribute('data-graded',!!tones);
-    if(tones)group.style.setProperty('--grade','linear-gradient(124deg,'+tones.join(',')+')');
-    else group.style.removeProperty('--grade');
+    if(tones){
+      group.style.setProperty('--palette-tone',tones[2]);
+      const stops=tones.map((tone,i)=>'color-mix(in srgb,'+tone+' 56%,var(--ink)) '+(16+i*17)+'%');
+      group.style.setProperty('--grade','linear-gradient(128deg,'+stops.join(',')+')');
+    }else{
+      group.style.removeProperty('--palette-tone');
+      group.style.removeProperty('--grade');
+    }
     if(active)resume();
   }
   const canvas=document.createElement('canvas');
@@ -162,10 +168,17 @@ const artePalco = (() => {
   const ctx=canvas.getContext('2d');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let active, beatAt=0, frame=0, time=0, last=0, rate=1;
-  const colors={rupture:'#ff355e',ignition:'#ff8723',echo:'#ff6adb',kaleido:'#30e7df',
-    pendulum:'#2effcb',gravity:'#996aff',rain:'#1fbdff',horizon:'#fea967',ember:'#ff6024',sanctum:'#ffe7af'};
+  const colors={rupture:'#ff5772',ignition:'#ff9136',echo:'#ef7dd9',kaleido:'#40d8e0',
+    pendulum:'#35dbad',gravity:'#ab84ff',rain:'#48b7ff',horizon:'#ffb061',ember:'#ff754c',sanctum:'#ffe1aa',
+    supernova:'#ff587c',voltage:'#ffc05c',pulse:'#3ad9e6',prisma:'#e78dfa',vortex:'#9387ff',
+    tidal:'#58aaff',aurora:'#45dfb8',eden:'#9bdb6c',nebula:'#bc93f7',glory:'#ffe4b9'};
+  function signature(card){
+    card.style.setProperty('--res-color',colors[card.dataset.resonance]);
+  }
   // Distribuição estável para não introduzir cintilações entre quadros.
-  const seeds=Array.from({length:88},(_,i)=>[(i*.618034)%1,(i*.37271)%1,(i*.73913)%1]);
+  const samples={rupture:46,ignition:36,echo:7,kaleido:18,pendulum:18,
+    gravity:44,rain:38,horizon:10,ember:34,sanctum:32};
+  const seeds=Array.from({length:Math.max(...Object.values(samples))},(_,i)=>[(i*.618034)%1,(i*.37271)%1,(i*.73913)%1]);
   function glow(x,y,r,color,alpha){
     const gradient=ctx.createRadialGradient(x,y,0,x,y,r);
     gradient.addColorStop(0,color);
@@ -196,8 +209,10 @@ const artePalco = (() => {
     }
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,w,h);
-    const scale=Math.min(h/100,w/169)*(.76+.24*strength+.33*width+.12*rise);
-    ctx.setTransform(scale,0,0,scale,w*.73,h*.49);
+    // Mesmo centro e escala "contain" das assinaturas (112 × 88). Cada
+    // acento abre ou fecha a luz em torno do desenho sem mover o texto.
+    const scale=Math.min(h*.84/88,w*.42/112)*(.8+.2*strength+.33*width+.12*rise);
+    ctx.setTransform(scale,0,0,scale,w*.74,h*.5);
     ctx.globalCompositeOperation='lighter';
     const pulse=Math.pow(.5+.5*cos(tau*(now-beatAt)*rate/1000),4);
     glow(0,0,75,tone,.08+.18*pulse+.18*rise);
@@ -208,13 +223,13 @@ const artePalco = (() => {
       line(x,55,x,42-90*rise*(.62+.36*sin(a+i)),2,.28*rise,palette?.[4] || tone);
     }
 
-    for(let i=0;i<seeds.length;i++){
+    for(let i=0;i<(samples[id] || 0);i++){
       const [u,v,z]=seeds[i], f=(u+t*(.32+v*.38))%1, angle=tau*u;
       const light=i%7===0?'#ffffff':palette?.[i%5] || tone;
       switch(id){
         case 'rupture': {
-          const r=3+74*f*f, b=angle+.09*sin(a+z);
-          line(r*cos(b),r*sin(b),r*1.48*cos(b),r*1.48*sin(b),.25+z,1-f,light);
+          const r=10+63*f*f, b=angle+.09*sin(a+z);
+          line(r*cos(b),r*sin(b),r*1.48*cos(b),r*1.48*sin(b),.5+z*1.3,1-f,light);
           break;
         }
         case 'ignition': {
@@ -225,52 +240,64 @@ const artePalco = (() => {
           break;
         }
         case 'echo': {
-          if(i>=26)break;
-          const r=(i/26+t*.48)%1;
-          ctx.beginPath();ctx.ellipse(0,0,1+36*r,1+65*r,.15*sin(t),0,tau);
-          ctx.strokeStyle=light;ctx.lineWidth=.5+u;ctx.globalAlpha=(1-r)*(.5+.42*cos(24*r));ctx.stroke();
+          const phase=(i/7+t*.34)%1, r=7+phase*65;
+          ctx.strokeStyle=light;
+          ctx.globalAlpha=(1-phase)*.74;
+          ctx.lineWidth=2.5*(1-phase)+.45;
+          for(const axis of [0,Math.PI]){
+            ctx.beginPath();
+            ctx.arc(0,0,r,axis-.82,axis+.82);ctx.stroke();
+          }
           break;
         }
         case 'kaleido': {
-          if(i>=48)break;
-          const ring=i%4,b=Math.floor(i/4)*tau/12+sin(t*.9+ring)*.36;
-          const r=14+ring*14+6*sin(a*.5+ring);
-          ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(r*cos(b),r*sin(b));ctx.lineTo(r*1.4*cos(b+.24),r*1.4*sin(b+.24));ctx.closePath();
-          ctx.globalAlpha=.18;ctx.fillStyle=palette?.[[0,3,1,4][ring]] || ['#ffa842',tone,'#ff4764','#fff6ba'][ring];ctx.fill();
+          const ring=i%3,b=Math.floor(i/3)*tau/6+t*.65-ring*.16;
+          const r=24+ring*13+5*sin(a*.5+ring);
+          ctx.beginPath();
+          ctx.moveTo(r*cos(b),r*sin(b));
+          ctx.lineTo((r+15)*cos(b+.34),(r+15)*sin(b+.34));
+          ctx.lineTo(r*cos(b+tau/6),r*sin(b+tau/6));ctx.closePath();
+          ctx.fillStyle=palette?.[ring+1] || tone;
+          ctx.globalAlpha=.15;ctx.fill();
+          ctx.globalAlpha=.38;ctx.lineWidth=1;ctx.strokeStyle=light;ctx.stroke();
           break;
         }
         case 'pendulum': {
-          if(i>=36)break;
-          const b=.66*sin(a*.42-i*.035),x=68*sin(b),y=68*cos(b)-43;
-          line(0,-43,x,y,.38,(1-i/36)*.65,light);
-          glow(x,y,i?2:8,light,.85*(1-i/36));break;
+          const b=.64*sin(a*.42-i*.046),x=56*sin(b),y=56*cos(b)-31;
+          line(0,-31,x,y,i ? .8 : 2.5,(1-i/18)*.65,light);
+          glow(x,y,i?3:11,light,.9*(1-i/18));break;
         }
         case 'gravity': {
-          const b=angle+t*(.5+2*v),r=13+z*52;
-          const x=r*cos(b),y=r*.32*sin(b)-x*.32;
-          line(x,y,x+sin(b)*6,y-cos(b)*2-sin(b)*2,.4+v,.3+z*.5,light);break;
+          const b=angle+t*(.5+2*v),r=22+z*42;
+          const x=r*cos(b),y=r*.29*sin(b)-x*.424;
+          line(x,y,x+sin(b)*9,y-cos(b)*2.6-sin(b)*3.8,.7+v,.38+z*.42,light);break;
         }
         case 'rain': {
-          const y=f*160-82,x=115*z-62-y*.23;
-          line(x,y,x+v*4,y-v*18,.3+v,.7*sin(f*Math.PI),light);break;
+          const y=f*102-76,x=98*z-50-y*.42;
+          if(i<4){
+            ctx.beginPath();ctx.ellipse(0,25,f*53,f*10,0,0,tau);
+            ctx.lineWidth=1.6;ctx.globalAlpha=.68*(1-f);ctx.strokeStyle=light;ctx.stroke();
+          }else line(x,y,x+v*7,y-v*17,.6+v,.78*sin(f*Math.PI),light);
+          break;
         }
         case 'horizon': {
-          if(i>=28)break;
           ctx.beginPath();
-          for(let x=-125;x<=70;x+=3){
-            const y=14*sin(x*.055+t*2+i*.14)+6*cos(x*.11-t+i*.1)+i*.85-9;
+          for(let x=-82;x<=82;x+=4){
+            const y=10*sin(x*.055+t*2+i*.28)+4*cos(x*.11-t+i*.24)+i*2.6;
             ctx.lineTo(x,y);
           }
-          ctx.lineWidth=.7;ctx.globalAlpha=.4;ctx.strokeStyle=palette?.[Math.floor(i/6)] || (i%3?tone:'#52caff');ctx.stroke();break;
+          ctx.lineWidth=1;ctx.globalAlpha=.46;ctx.strokeStyle=palette?.[i%5] || tone;ctx.stroke();break;
         }
         case 'ember': {
-          const x=z*100-56+9*sin(t+v*8+f*4),y=65-f*135;
-          glow(x,y,.65+v*v*4,light,sin(f*Math.PI)*.9);break;
+          const x=z*84-42+7*sin(t+v*8+f*4),y=52-f*114;
+          const size=1.2+v*v*4;
+          line(x,y,x-1,y+size*2,size*.7,sin(f*Math.PI)*.67,light);
+          glow(x,y,size,light,sin(f*Math.PI)*.88);break;
         }
         case 'sanctum': {
-          const x=(u-.5)*138+19*sin(t*.8+z);
-          line(0,-51,x,65,.5+v*3,.06+z*.14,light);
-          glow(x*f,116*f-51,1+v,light,.6);break;
+          const x=(u-.5)*122+16*sin(t*.8+z);
+          line(0,-36,x,52,.6+v*3,.07+z*.16,light);
+          glow(x*f,88*f-36,1+v,light,.68);break;
         }
       }
     }
@@ -325,7 +352,7 @@ const artePalco = (() => {
     if(!ctx || (active===card && rate===speed && strength===expression && intensity===master))return;
     strength=expression;
     intensity=master;
-    canvas.style.opacity=.23+.77*intensity;
+    canvas.style.opacity=.18+.56*intensity;
     if(active!==card){
       resize.disconnect();
       canvas.remove();
@@ -354,5 +381,5 @@ const artePalco = (() => {
   function beat(){
     beatAt=performance.now();
   }
-  return {emblem,movement,play,spectrum,beat,mountAccents,clearAccents,scrolling:()=>performance.now()-lastScroll<140};
+  return {emblem,movement,signature,play,spectrum,beat,mountAccents,clearAccents,scrolling:()=>performance.now()-lastScroll<140};
 })();

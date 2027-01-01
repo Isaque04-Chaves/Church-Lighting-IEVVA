@@ -732,6 +732,7 @@ function resonancePanel(page, children) {
     element.classList.add('resonance-card');
     element.style.setProperty('--energy', preset.activity + '%');
     element.dataset.resonance = preset.name.toLowerCase();
+    artePalco.signature(element);
     const title = document.createElement('strong');
     title.textContent = preset.name;
     const info = document.createElement('span');
