@@ -6,7 +6,7 @@
 
 ## Preferências no navegador
 
-Abra a engrenagem no modo Operador. Escolha **Pulse** (ciano), **Studio** (âmbar) ou **Orbit** (violeta) e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
+Abra as preferências no modo Operador. Escolha **Pulse**, **Studio**, **Orbit**, **Dark Piano** ou **White Piano** e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
 
 Em Ressonância, a barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
 
@@ -16,13 +16,13 @@ O PC com QLC+ é a autoridade sobre a iluminação. Cada navegador monta a inter
 
 O cliente aguarda conexão e verificação da estrutura antes de liberar os controles. Ao reconectar, só a resposta da conexão atual libera os controles. Com a tela visível, seis segundos sem receber nenhuma mensagem da mesa bloqueiam o painel, encerram o acesso técnico e iniciam a reconexão. O prazo recomeça ao voltar do segundo plano. Se a leitura da console falhar, o painel tenta novamente com intervalos de 1 a 10 segundos, sem repetir o último comando. Durante o culto, passe explicitamente o comando de um dispositivo para outro.
 
-## IEVVA Web 2.0
+## IEVVA Web 2.5
 
 Use **Tab** e **Shift+Tab** para percorrer os controles sem acioná-los. Nas telas com abas fixas embaixo, a rolagem reserva o espaço da barra para manter o foco visível.
 
-A barra mostra o contexto da operação. **Enviado** indica uma solicitação local. A seleção depende da resposta da mesa. Em Blackout use **Retomar** em qualquer aba ou aparelho. O painel acompanha a função global 967. Pelo teclado, Enter e Espaço acionam abas e comandos uma vez por pressão. Os símbolos de Culto identificam as oito cenas. Em Movimentos, use as posições diretamente na grade. A faixa superior usa as amostras da saída da mesa para representar os 16 PARs, sem telemetria física.
+A barra mostra o contexto da operação. **Enviado** indica uma solicitação local. A seleção depende da resposta da mesa. Em Blackout use **Retomar** em qualquer aba ou aparelho. O painel acompanha a função global 967. Pelo teclado, Enter e Espaço acionam abas e comandos uma vez por pressão. Os símbolos de Culto identificam as oito cenas. Em Movimentos, **Focos** indica destinos, **Coreografias** mostra trajetórias e **Óptica** ilustra o desenho dos feixes. Os símbolos representam a intenção. Os pontos de cor seguem a ordem 01, 02, 03 e 04 dos MOVEs. A faixa superior usa as amostras da saída da mesa para representar os 16 PARs, sem telemetria física.
 
-Em **Cores**, pare a ressonância e escolha PAR ou Estrobos para aplicar RGBW. **Aplicar RGBW** grava os quatro canais de cor de cada equipamento do grupo na base interna U5 pelo Simple Desk. A intensidade continua no fader. **Usar cena** libera os canais manuais do grupo, inclusive uma edição parcial.
+Em **Cores**, a faixa numerada mostra as saídas na ordem dos endereços DMX. A amostra de cada COB combina os dois canais quentes e os dois frios. O gradiente indica a faixa de temperatura, com três escolhas prontas. Para editar uma cor, pare a ressonância e escolha PAR ou Estrobos para aplicar RGBW. **Aplicar RGBW** grava os quatro canais de cor de cada equipamento do grupo na base interna U5 pelo Simple Desk. A intensidade continua no fader. **Usar cena** libera os canais manuais do grupo, inclusive uma edição parcial.
 
 Na roda, o vermelho fica no topo. Ao editar uma mistura, matiz e saturação preservam o maior valor de R, G e B. O branco é independente. Se R, G e B estiverem em zero, aumente um desses canais para voltar a misturar cor. A roda e as setas só alteram a prévia até você tocar em **Aplicar RGBW**.
 
@@ -54,7 +54,8 @@ Toda a moldura de TAP BPM recebe o toque, inclusive a leitura. Apenas o cartão 
 | [composicao.js](composicao.js) | Memória compartilhada de uma composição, leitura dos ajustes e sugestões locais |
 | [palco.js](palco.js) | Estado do palco, edição RGBW e leituras técnicas dos quatro MOVEs |
 | [palco.css](palco.css) | Temas, geometria e animações da superfície de operação |
-| [arte-palco.js](arte-palco.js) | Oito símbolos de Culto e dez animações procedurais locais |
+| [mesa.css](mesa.css) | Geometria por orientação, dimensões de toque, estados e acabamentos da Web 2.5 |
+| [arte-palco.js](arte-palco.js) | Símbolos de Culto e Movimentos, dez animações locais e resposta visual dos acentos |
 | [posicoes-moves.js](posicoes-moves.js) | Campos numéricos das onze memórias e sincronização de edição |
 | [perfis-acesso.js](perfis-acesso.js) | Operador, acesso técnico local e retorno ao perfil inicial |
 | [diagnostico.html](diagnostico.html) | Cliente de leitura e exportação local de eventos, separado da operação |
@@ -113,4 +114,4 @@ Com o cliente instalado em uma instância isolada, inicie uma cópia do projeto 
 python validar-palco.py --workspace /caminho/loopback.qxw --porta 9999 --saida /tmp/ievva-gui
 ```
 
-O ensaio abre o Chromium, testa os cinco temas em 390 × 844, 844 × 390, 800 × 1280 e 1280 × 800 e acrescenta quatro dimensões para Pulse, Dark Piano e White Piano. Confere as áreas de toque dos faders e do TAP BPM, os níveis individuais e o editor de posições. Salva 416 capturas e `geometria.json`. Cada linha contém o identificador da vista, a largura excedente e a lista de colisões ou cortes encontrados. Use também `validar-controle.py` para testar comandos em uma instância isolada.
+O ensaio verifica a chave de Ministração dentro da moldura, o encaixe da roda RGBW e a posição de Velocidade com a paleta aberta. Abre o Chromium, testa os cinco temas em 390 × 844, 844 × 390, 800 × 1280 e 1280 × 800 e acrescenta quatro dimensões para Pulse, Dark Piano e White Piano. Confere as áreas de toque dos faders e do TAP BPM, os níveis individuais e o editor de posições. Salva 416 capturas e `geometria.json`. Cada linha contém o identificador da vista, a largura excedente e a lista de colisões ou cortes encontrados. Use também `validar-controle.py` para testar comandos em uma instância isolada.

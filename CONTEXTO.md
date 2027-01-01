@@ -11,7 +11,7 @@
 
 ## Preferências no navegador
 
-Abra a engrenagem no modo Operador. Escolha **Pulse** (ciano), **Studio** (âmbar) ou **Orbit** (violeta) e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
+Abra as preferências no modo Operador. Escolha **Pulse**, **Studio**, **Orbit**, **Dark Piano** ou **White Piano** e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
 
 Em Ressonância, a barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
 
@@ -85,6 +85,8 @@ O [registro cronológico anterior](https://github.com/Isaque04-Chaves/Church-Lig
 A referência 00 é c159d55. As referências locais 01–08 permitem comparar [as etapas do ensaio](QLC%20Data/wiki/ensaio-palco.md). O QXW 06–08 é idêntico. O monitor representa 14 × 25 m, sem levantamento de altura. Variações de dimmer dos MOVEs são exclusivas das dez partituras novas. Somente a função 960 foi alterada. As receitas alternativas são compartilhadas. A configuração original continua disponível na referência 00. Execute os testes de impacto e direção separadamente dos testes de tempo real. Não substitua medidas de campo por métricas DMX.
 
 ## Performance na web
+
+A Web 2.5 traz contexto de palco nas quatro abas. O escudo lê a proteção da mesa pelo banco existente em U3. Em Ressonância, o interruptor só aceita um comando após confirmação atual. A animação do cartão ativo, as trajetórias e os acentos são locais. Cores apresenta amostras por equipamento da leitura de U1. O instalador atualiza a web separadamente, sem alterar o QXW.
 
 O motor 960 preserva os quatro COBs e fixa os MOVEs 2 e 3 na memória Ministro (800–807) quando a proteção está ativa. Apenas os eixos centrais saem da coreografia. A entrada e a saída fecham os feixes durante o deslocamento. Comandos 1152 e 1153 gravam o estado no banco 1151. O bit alto de U3/248 confirma a proteção, os sete bits baixos continuam identificando a memória anterior. Atualizar juntos o projeto e o controle web.
 

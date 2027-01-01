@@ -1,10 +1,10 @@
 /* Superfície de operação. Mantém a estrutura e as zonas de toque do WebAccess. */
 @layer mesa {
  body{
-  --key-face:linear-gradient(170deg,color-mix(in srgb,var(--raised) 92%,white),var(--raised));
+  --key-face:linear-gradient(170deg,color-mix(in srgb,var(--raised) 92%,white),var(--raised))!important;
   --deck:color-mix(in srgb,var(--surface) 82%,var(--base))!important;
-  --lift-key:inset 0 1px 1px #ffffff22,0 2px 4px #0003;
-  --well:inset 0 2px 5px #0004;
+  --lift-key:inset 0 1px 1px #ffffff22,0 2px 4px #0003!important;
+  --well:inset 0 2px 5px #0004!important;
  }
  #app #stageStrip{
   display:flex;justify-content:space-between;gap:clamp(10px,1.7vw,32px);
@@ -232,6 +232,19 @@
   #app #vcRoot .live-tools .slider-caption{font-size:12px!important}
   #app #vcRoot .resonance-sliders{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   #app #vcRoot .live-accents button{font-size:14px!important}
+  /* Abrir Paleta mantém a velocidade na mesma linha e conserva o foco. */
+  #app #vcRoot .resonance-sliders .palette-options:not([hidden]){
+   grid-row:3!important;grid-template-columns:repeat(2,minmax(0,1fr))!important
+  }
+  #app #vcRoot .palette-options .palette-option:first-child{grid-column:1/-1}
+  #app #vcRoot .palette-options .palette-strip{color:var(--muted)!important}
+  #app #vcRoot .palette-options .palette-option:not(:first-child){
+   display:grid!important;grid-template-columns:14px minmax(0,1fr);row-gap:4px;
+   min-height:var(--hit)!important;padding:7px!important;align-content:center
+  }
+  #app #vcRoot .palette-options .palette-option:not(:first-child) .palette-strip{
+   grid-column:1/-1;max-width:none!important;width:100%
+  }
  }
  @media(min-width:740px) and (orientation:landscape) and (max-height:540px){
   #app [data-console="RESSONÂNCIA"]{--unit:5px}
@@ -429,5 +442,66 @@
   #app #vcRoot .mix-actions::before{height:20px;grid-column:1/-1}
   #app #vcRoot .components label{grid-template-columns:78px minmax(0,1fr) 32px!important;font-size:13px!important}
   #app #vcRoot .output-rack i{font-size:10px}
+ }
+}
+
+@layer mesa {
+ /* Cada acabamento mantém os mesmos alvos e os mesmos códigos de alerta. */
+ body[data-look=pulse]{
+  --base:#101b2b!important;--surface:#1d2b3d!important;--raised:#30455c!important;
+  --accent:#69e1e5!important;--muted:#c1cde0!important
+ }
+ body[data-look=studio]{
+  --base:#191919!important;--surface:#282725!important;--raised:#3e3a34!important;
+  --accent:#ffcd83!important;--muted:#d4ccc1!important;--curve:11px!important;--gold:#ffba75!important
+ }
+ body[data-look=orbit]{
+  --base:#161429!important;--surface:#26233e!important;--raised:#3c3656!important;
+  --accent:#c9b6ff!important;--muted:#d5cdea!important;--curve:17px!important
+ }
+ body[data-look=piano]{
+  --raised:#28282b!important;--muted:#cccbd2!important;--accent:#f9f4e9!important;
+  --lift-key:inset 0 1px 1px #ffffff27,inset 0 -1px 1px #0004,0 3px 6px #0005!important
+ }
+ body[data-look=white-piano]{
+  --ink:#17212e!important;--muted:#485460!important;--raised:#e4e7e9!important;
+  --track:#cdd3d8!important;--well:inset 0 2px 5px #18212b22,inset 0 -1px 1px white!important;
+  --lift-key:inset 0 1px white,0 2px 5px #121f3626!important
+ }
+ body[data-look=white-piano] #app #vcRoot .operator-page{background:var(--base)!important}
+ body[data-look=white-piano] #app #vcRoot .operator-scene .vc-button{color:white!important}
+ body[data-look=white-piano] #app #vcRoot .operator-scenes .emblem{color:var(--tone)!important}
+ body[data-look=white-piano] #app #vcRoot .mix-actions button:first-child{color:white!important}
+ body[data-look=white-piano] #app #vcRoot .operator-color.operator-selected{box-shadow:inset 0 0 0 2px var(--accent)!important}
+ #app :is(#stageStrip,.slider-value,output,.stage-return,#tapReading,.beat-dots,.machines,.panel-switch i){font-variant-numeric:tabular-nums!important}
+ #app #vcRoot :is(.operator-rhythms,.smoke-drawer,.paint) summary{font-weight:550!important;color:var(--muted)!important}
+ #app #vcRoot details[open]>summary{color:var(--ink)!important}
+ #app #vcRoot .live-aux .front-lock:disabled{opacity:.65;cursor:wait}
+ #app #vcRoot .live-aux .front-lock[aria-pressed=true]{
+  box-shadow:inset 0 0 0 1px var(--accent)!important;
+  background:color-mix(in srgb,var(--accent) 12%,var(--deck))!important
+ }
+ #app #vcRoot .front-lock i::before{box-shadow:0 1px 3px #0004}
+ #app #vcRoot :is(button,.vc-button,summary):active:not(:disabled,.operator-danger,.resonance-card){
+  box-shadow:var(--well),inset 0 0 0 2px var(--accent)!important
+ }
+ @media(prefers-reduced-motion:no-preference){
+  @supports not (-webkit-touch-callout:none){
+   #app #vcRoot .operator-page:not([hidden]){animation:panel-enter .15s ease-out}
+   #app #vcRoot .operator-page :is(.front-lock,.mix-actions button,.panel-switch button,summary){
+    transition:box-shadow .125s,background-color .125s,color .125s!important
+   }
+  }
+ }
+ @keyframes panel-enter{from{opacity:.78}to{opacity:1}}
+ /* O relógio do palco continua independente do desenho em tela. */
+ body.resting #app *,body.resting #app ::before,body.resting #app ::after,
+ #app .operator-dances:not(.in-sight) .tracer,#app .operator-scene:not(.in-sight) .aura,
+ #app .resonance-tempo:not(.in-sight) .pulsing::before,
+ body.in-black #app :is(.tracer,.aura),body.in-black #app .pulsing::before{animation-play-state:paused!important}
+ @media(prefers-reduced-motion:reduce){
+  #app #vcRoot *,#app #vcRoot ::before,#app #vcRoot ::after,#app #stageStrip ::before{
+   animation:none!important;transition:none!important
+  }
  }
 }

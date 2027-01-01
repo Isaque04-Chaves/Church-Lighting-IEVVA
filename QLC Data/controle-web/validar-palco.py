@@ -1,4 +1,4 @@
-"""Captura a matriz da Web 2.0 em uma cópia Loopback isolada."""
+"""Captura a matriz da Web 2.5 em uma cópia Loopback isolada."""
 from argparse import ArgumentParser
 from pathlib import Path
 import json
@@ -104,6 +104,11 @@ with sync_playwright() as pw:
     if i==2:
      for sel,desc in [('.palette-label','palette'),('.cult-picker','cult'),('.smoke-drawer summary','smoke')]:
       p.locator(sel).click(timeout=2500);check(name+desc)
+      if desc=='palette':
+       assert p.locator('.resonance-speeds').evaluate('''speed=>{
+        const list=document.getElementById('paletteOptions');
+        return speed.getBoundingClientRect().bottom<=list.getBoundingClientRect().top+1;
+       }'''),name
       if desc=='smoke':p.locator(sel).click()
       else:p.keyboard.press('Escape')
     if i==4:

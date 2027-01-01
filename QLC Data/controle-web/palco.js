@@ -17,6 +17,10 @@ const palco = (() => {
   }
   let paint, readTechnical, lastSample=0, lastQuery=0, pendingAt=0, black=false;
   let request, visibleCard, observer, surface, lastRange=0;
+  // Os traços e os halos só avançam quando o respectivo controle está visível.
+  const motionArea=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries)target.classList.toggle('in-sight',isIntersecting);
+  });
   // Último canal em U1 necessário à faixa de PARs, ao editor de eixos e à mesa de cores.
   const parsEnd=155, axesEnd=264, stageEnd=376, mirrorEnd=332;
   const rgbw = ['0.#FF0000','0.#00FF00','0.#0000FF','0.#FFFFFF'];
@@ -155,7 +159,7 @@ const palco = (() => {
     const manual=!code && (hasManualChannels(0)||hasManualChannels(1));
     const level=Math.round((widget(page===2?2609:43)?.value??0)*100/255);
     updateShield(composicao.protection(now));
-    const key=[cue,live,bpm,speed,palette,manual,level,black,request?.name].join('|');
+    const key=[cue,code,live,paused,pending,bpm,speed,palette,manual,level,black,request?.name].join('|');
     if(surfaceKey===key)return;
     surfaceKey=key;
     const score=resonancePresets[resonanceTarget(code)-1];
@@ -172,7 +176,10 @@ const palco = (() => {
     el('stageLook').title=status;
     const tempo=el('stageTempo');
     tempo.toggleAttribute('data-bpm',!!bpm);
-    tempo.style.setProperty('--beat',60000/(bpm||100)+'ms');
+    if(tempo.dataset.rate!==String(bpm)){
+      tempo.dataset.rate=String(bpm);
+      tempo.style.setProperty('--beat',60000/(bpm||100)+'ms');
+    }
     put(tempo,bpm ? bpm+' BPM':speed+'%');
     tempo.title=bpm?'Andamento pelo TAP':'Velocidade manual';
     put(el('stageColor'),name);
@@ -198,6 +205,7 @@ const palco = (() => {
     paint=readTechnical=surface=visibleCard=null;
     artePalco.play(null);
     observer?.disconnect();
+    motionArea.disconnect();
     document.body.classList.remove('in-black');
     for(const item of el('stageStrip').querySelectorAll('span')) put(item,'');
     put(el('stageCue'),'Reconectando…');
@@ -592,6 +600,7 @@ const palco = (() => {
     request=null;
     artePalco.play(null);
     observer?.disconnect();
+    motionArea.disconnect();
     observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('flow',e.isIntersecting)));
     visibleCard=null;
     showBlackout([1,2,127,255].includes(Number(widget(5)?.state)));
@@ -610,6 +619,7 @@ const palco = (() => {
     });
     artePalco.mountAccents(vcRoot.querySelector('.live-accents'));
     stageControls();
+    vcRoot.querySelectorAll('.operator-dances,.operator-scene,.resonance-tempo').forEach(node=>motionArea.observe(node));
     paint=colors();
     readTechnical=technicalReadouts();
     refresh();

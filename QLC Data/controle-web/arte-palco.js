@@ -336,7 +336,17 @@ const artePalco = (() => {
     rate=speed;
     resume();
   }
-  document.addEventListener('visibilitychange',resume);
+  function visibility(){
+    document.body.classList.toggle('resting',document.hidden);
+    if(document.hidden){
+      clearTimeout(scrollTimer);
+      scrollTimer=0;
+      clearAccents();
+    }
+    resume();
+  }
+  document.addEventListener('visibilitychange',visibility);
+  visibility();
   reduced.addEventListener('change',()=>{
     if(reduced.matches)clearAccents();
     resume();

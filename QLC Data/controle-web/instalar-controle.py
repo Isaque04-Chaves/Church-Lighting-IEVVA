@@ -11,7 +11,7 @@ WEB = Path(__file__).resolve().parent
 NATIVE = ('webaccess-v5.js', 'webaccess-v5.css')
 PAGES = ('diagnostico.html', 'operadores.html')
 REFERENCE = re.compile(r'((?:src|href)=")([a-z0-9-]+\.(?:css|js))"')
-TITLE = 'id="webVersion">IEVVA Web 2.0'
+TITLE = 'id="webVersion">IEVVA Web 2.5'
 
 
 def build():
@@ -97,7 +97,7 @@ def main():
     except (OSError, ValueError) as error:
         parser.error(str(error))
     result = 'atualizado' if changes else 'conferido'
-    print(f'IEVVA Web 2.0 · {revision} · {result}. Abra /operadores.html no servidor da mesa.')
+    print(f'IEVVA Web 2.5 · {revision} · {result}. Abra /operadores.html no servidor da mesa.')
 
 
 if __name__ == '__main__':

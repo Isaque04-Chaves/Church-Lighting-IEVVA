@@ -15,9 +15,13 @@ O PC executa o QLC+. O navegador atua como controle remoto. Use a rede autorizad
 
 ## Preferências no navegador
 
-Abra a engrenagem no modo Operador. Escolha **Pulse** (ciano), **Studio** (âmbar) ou **Orbit** (violeta) e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
+Abra as preferências no modo Operador. Escolha **Pulse**, **Studio**, **Orbit**, **Dark Piano** ou **White Piano** e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
 
 Em Ressonância, a barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
+
+Confira na barra superior a cena, a ressonância, a paleta, o andamento e a intensidade. O escudo marcado indica Ministração protegida. Em **Ressonância**, use a chave ao lado de **Fumaça**. Aguarde a confirmação da mesa antes de tocar de novo. A proteção mantém a frente de luz e leva os MOVEs 02 e 03 para Ministro.
+
+Em **Movimentos**, escolha **Focos** para apontar, **Coreografias** para mover ou **Óptica** para mudar o desenho. Os traços ilustram os comandos. As quatro amostras de cor correspondem aos MOVEs na ordem de 01 a 04.
 
 A estrela sugere uma opção para a cena atual. Toque apenas se quiser usá-la. Para voltar à ressonância anterior, confira o nome e a paleta ao lado da seta de retorno. O comando recupera os ajustes da composição, conserva o geral e mantém o TAP em curso. Essa memória é compartilhada entre as telas até o motor reiniciar.
 
