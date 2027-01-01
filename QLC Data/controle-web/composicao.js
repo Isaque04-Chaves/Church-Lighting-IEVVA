@@ -32,8 +32,10 @@ const composicao = (() => {
     front.type='button';
     front.className='front-lock';
     front.disabled=true;
+    front.setAttribute('aria-label','Proteger ministração com COBs e MOVEs 2 e 3 em Ministro');
+    front.title='Manter os COBs estáveis e focar os MOVEs 2 e 3 em Ministro';
     front.setAttribute('aria-pressed','false');
-    front.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>Proteger ministração<small>COBs fixos · MOVEs 2 e 3 em Ministro</small></span><b>—</b>';
+    front.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>Ministração<small>COBs + MOVE 02 e 03</small></span><b>—</b><i aria-hidden="true"></i>';
     front.onclick=()=>{
       if (front.disabled || !frontReady(performance.now()) || !liveCommand(view.fixed?1153:1152)) return;
       view.waitUntil=performance.now()+1800;
@@ -41,7 +43,7 @@ const composicao = (() => {
       renderFront(performance.now());
     };
     page.append(front);
-    view={front,fixed:false,waitUntil:0,back,guide,cards:resonanceView.cards,accents:page.querySelectorAll('.live-accents button'),
+    view={front,frontLabel:front.querySelector('b'),fixed:false,waitUntil:0,back,guide,cards:resonanceView.cards,accents:page.querySelectorAll('.live-accents button'),
       speed:page.querySelector('.resonance-speeds'),palettes:page.querySelectorAll('.palette-option'),
       label:guide.querySelector('span'),action:guide.querySelector('b'),slot:0,marked:null,lock:0};
     // Se outro tablet mudou o destino entre o contato e a soltura, cancelar.
@@ -68,7 +70,7 @@ const composicao = (() => {
     const disabled=!frontReady(now);
     if (front.disabled!==disabled) front.disabled=disabled;
     const label=now<view.waitUntil ? 'Enviando' : !confirmedAt || now-confirmedAt>=3200 ? '—' : fixed ? 'Ativa' : 'Inativa';
-    if (front.lastChild.textContent!==label) front.lastChild.textContent=label;
+    if (view.frontLabel.textContent!==label) view.frontLabel.textContent=label;
     if (front.getAttribute('aria-pressed')!==String(fixed)) front.setAttribute('aria-pressed',String(fixed));
   }
   function slotCode() { return previous ? 11+Math.floor((previous-1)/9) : 0; }

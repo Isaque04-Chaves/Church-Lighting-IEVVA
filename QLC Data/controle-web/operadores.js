@@ -8,6 +8,11 @@ function markLocalTap(dots) {
   const now = performance.now();
   beatIndex = now - lastLocalTap > 1800 ? 0 : (beatIndex + 1) % 4;
   lastLocalTap = now;
+  artePalco.beat();
+  const key=dots.closest('.vc-button');
+  for(const node of [key,document.getElementById('stageTempo')]){
+    for(const anim of node.getAnimations())if(anim.animationName)anim.currentTime=0;
+  }
   updateBeatGuide(resonanceStatus.bpm, 1);
   // Reinicia a fase apenas no toque, nunca durante o feedback de canais.
   for (const dot of dots.children) dot.getAnimations?.().forEach(animation => animation.currentTime = 0);
@@ -790,13 +795,14 @@ function resonancePanel(page, children) {
   const tap = operatorEl(tapWidget);
   const pad = document.createElement('span');
   pad.className = 'tap-pad';
-  pad.textContent = 'TAP BPM';
+  pad.textContent = 'TAP';
   const beats = document.createElement('span');
   beats.className = 'beat-dots';
   beats.setAttribute('aria-hidden','true');
   for (let i=0; i<4; i++) beats.appendChild(document.createElement('i'));
   pad.appendChild(beats);
   tap.replaceChildren(pad);
+  tap.setAttribute('aria-label','TAP BPM');
   tap.setAttribute('aria-describedby', 'tapReading');
   const hit = () => {
     if (liveCommand(tapWidget.functionId)) markLocalTap(beats);
@@ -936,8 +942,9 @@ function performancePanel(page, sliders, intensity) {
   composicao.mount(page);
   const drawer=document.createElement('details');
   drawer.className='smoke-drawer';
-  drawer.innerHTML='<summary>Fumaça · duas máquinas <span></span></summary>';
-  page.append(drawer);
+  drawer.innerHTML='<summary>Fumaça <span></span></summary>';
+  const auxiliary=operatorContainer(page,'live-aux','Ministração e fumaça');
+  auxiliary.append(page.querySelector('.front-lock'),drawer);
 }
 
 // Um único conjunto de widgets preserva os valores e vínculos nativos.
@@ -1007,6 +1014,7 @@ function resonanceTempoRefresh() {
   const tap = document.querySelector('.resonance-tempo .vc-button');
   if (tap) {
     tap.classList.toggle('pulsing',!!bpm);
+    tap.dataset.source=bpm?'tap':'manual';
     tap.style.setProperty('--beat',60000/(bpm||100)+'ms');
   }
   const speed = document.getElementById('speedSelect');

@@ -58,3 +58,77 @@
   #stagePalette::before{width:18px}
  }
 }
+
+@layer mesa {
+ /* A textura vetorial fornece a luminância. A cor vem das amostras do motor. */
+ #vcRoot .resonance-buttons[data-graded] .resonance-card{
+  background:linear-gradient(90deg,#060914f2,#07091477 43%,#090b160d 80%),var(--grade),var(--resonance-texture,none) center/100% 100%!important;
+  background-blend-mode:normal,color,normal!important;
+ }
+ #vcRoot .light-field{border-radius:inherit;transition:opacity .2s}
+ #app #vcRoot .resonance-tempo .vc-button{grid-template-columns:36% minmax(0,1fr)!important;gap:0!important}
+ #app #vcRoot .tap-pad{width:100%;aspect-ratio:auto;line-height:1.04;gap:7px}
+ #app #vcRoot .beat-dots{gap:clamp(3px,.33vw,6px)}
+ #app #vcRoot .beat-dots i{width:clamp(6px,.76vw,13px);height:7px;border-radius:6px}
+ #app #vcRoot #tapReading strong{font-size:clamp(18px,2vw,29px)!important;line-height:1.04;letter-spacing:-.045em}
+ #app #vcRoot .resonance-tempo [data-source=manual]{
+  background:linear-gradient(145deg,var(--tempo-light),color-mix(in srgb,var(--tempo-dark) 65%,var(--surface)))!important
+ }
+ #app #vcRoot .resonance-tempo .pulsing::before{
+  background:none;z-index:1;box-shadow:inset 0 0 0 3px #fff,inset 0 0 20px #fff9;
+ }
+ #app #vcRoot .resonance-tempo .vc-button:active{outline:3px solid var(--tempo-ink)!important;outline-offset:-5px}
+ #app #vcRoot .live-accents button{isolation:isolate;position:relative;overflow:hidden;animation:none!important}
+ #app #vcRoot .live-accents button::before{display:none!important}
+ #app #vcRoot .live-accents button.live-active{background:var(--surface)!important;color:var(--ink)!important}
+ #app #vcRoot .live-accents .live-active>svg{color:var(--accent)!important}
+ #app .live-accents .accent-art{display:none;position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--accent) 26%,transparent))}
+ #app .live-accents .sounding .accent-art{display:block}
+ #app .live-accents .accent-art svg{
+  background:none;border-radius:0;display:block;padding:0;width:100%;height:100%;
+  color:var(--accent);opacity:.52;fill:currentColor;stroke:none;overflow:visible
+ }
+ #app .live-accents button:nth-child(1) .accent-art{background:radial-gradient(ellipse at center,#fff7,transparent 75%)}
+ #app .live-accents button:nth-child(1) .accent-art svg{color:var(--ink);stroke:currentColor;stroke-width:1.6}
+ #app .live-accents button:nth-child(2) .accent-art svg{fill:none;stroke:currentColor;stroke-width:1.5}
+ @media(prefers-reduced-motion:no-preference){
+  .sounding:nth-child(1) .accent-art svg{animation:flare .68s ease-out infinite}
+  .sounding:nth-child(2) .accent-art circle{animation:ripple 1.55s linear calc(-.38s * var(--i)) infinite}
+  .sounding:nth-child(3) .accent-art circle{animation:float-points 2.6s cubic-bezier(.05,.9,.3,1) calc(-.13s * var(--i)) infinite alternate}
+  .sounding:nth-child(4) .accent-art rect{transform-origin:0 18px;animation:build-up 1.1s ease-in-out calc(-.09s * var(--i)) infinite alternate}
+ }
+ @keyframes flare{from{transform:scale(.24);opacity:.94}to{transform:scale(1.6);opacity:0}}
+ @keyframes ripple{from{transform:scale(.06);opacity:1}to{transform:scale(2.6);opacity:0}}
+ @keyframes float-points{from{transform:translateY(16px);opacity:.2}to{transform:translateY(-5px);opacity:.95}}
+ @keyframes build-up{from{transform:scaleY(.18)}to{transform:scaleY(1.05)}}
+ .live-aux{grid-column:1/-1;display:grid;align-items:start;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--unit)}
+ #vcRoot .live-aux .front-lock,#vcRoot .live-aux .smoke-drawer{
+  grid-column:auto!important;box-sizing:border-box;min-width:0;min-height:var(--hit);padding:0 14px!important;border-radius:var(--curve)
+ }
+ #vcRoot .live-aux .front-lock{gap:9px;background:var(--deck);box-shadow:none}
+ #vcRoot .live-aux .front-lock[aria-pressed=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--deck))}
+ #vcRoot .front-lock i{display:flex;flex:none;align-items:center;background:var(--track);border-radius:22px;padding:4px;width:40px;box-sizing:border-box}
+ #vcRoot .front-lock i::before{content:"";width:15px;height:15px;border-radius:50%;background:var(--muted);transition:transform .2s}
+ #vcRoot .front-lock[aria-pressed=true] i{background:var(--accent)}
+ #vcRoot .front-lock[aria-pressed=true] i::before{transform:translateX(17px);background:var(--base)}
+ #vcRoot .live-aux .smoke-drawer summary{box-sizing:border-box;padding:calc((var(--hit) - 20px)/2) 0!important}
+ #vcRoot .live-aux:has([open]) .smoke-drawer{grid-column:1/-1!important}
+ #vcRoot .live-aux:has([open]) .front-lock{grid-column:1/-1!important}
+ @media(max-width:960px){
+  #app #vcRoot #tapReading strong{font-size:16px!important}
+  #app #vcRoot .beat-dots i{width:6px;height:6px}
+  #app #vcRoot .live-aux{grid-template-columns:1.1fr 1fr}
+  #vcRoot .live-aux .front-lock,#vcRoot .live-aux .smoke-drawer{padding-inline:10px!important}
+ }
+ @media(max-width:739px){
+  #app #vcRoot #tapReading strong{font-size:15px!important}
+  #app #vcRoot .front-lock{font-size:13px;gap:5px}
+  #app #vcRoot .front-lock b{display:none}
+  #app #vcRoot .front-lock i{margin-left:auto;width:32px}
+  #app #vcRoot .front-lock i::before{width:12px;height:12px}
+  #app #vcRoot .front-lock[aria-pressed=true] i::before{transform:translateX(12px)}
+  #app #vcRoot .front-lock svg{width:17px}
+  #app #vcRoot .front-lock small{font-size:10px}
+  #app #vcRoot .live-aux .smoke-drawer summary{font-size:12px!important}
+ }
+}

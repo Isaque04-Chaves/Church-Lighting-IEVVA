@@ -109,6 +109,8 @@ const palco = (() => {
     });
     const palette=vcRoot.querySelector('.palette-label');
     surface={
+      cards:vcRoot.querySelector('.resonance-buttons'),
+      expression:vcRoot.querySelector('.live-expression input'),
       drawer:vcRoot.querySelector('.smoke-drawer'),
       paletteName:palette?.querySelector('strong'),
       options:el('paletteOptions')
@@ -128,6 +130,7 @@ const palco = (() => {
     if(!option)return;
     samples.replaceChildren(...Array.from(option.querySelectorAll('i'),chip=>chip.cloneNode(false)));
     samples.dataset.index=resonanceStatus.palette;
+    artePalco.spectrum(surface.cards,paletteSamples[resonanceStatus.palette-1]?.slice(1));
   }
   const strip=el('stageStrip');
   const cueSymbols=[icons[0],
@@ -196,6 +199,7 @@ const palco = (() => {
       mix.release=null;
     }
     request=null;
+    artePalco.mountAccents(null);
     paint?.clearSmoke();
     paint=readTechnical=surface=visibleCard=null;
     artePalco.play(null);
@@ -211,7 +215,7 @@ const palco = (() => {
   }
   function showBlackout(active) {
     black=active;
-    if (active) releaseAccent();
+    if (active) {releaseAccent();artePalco.clearAccents()}
     for (const button of document.querySelectorAll('.live-accents button')) button.disabled=active;
     document.body.classList.toggle('in-black',active);
     const title=active?'RETOMAR':'BLACKOUT';
@@ -266,8 +270,10 @@ const palco = (() => {
       if(card)observer.observe(card);
     }
     const playing=visibleCard?.classList.contains('flow') && !black;
-    const pace=resonanceStatus.bpm ? resonanceStatus.bpm/120 : resonanceStatus.speed/100;
-    artePalco.play(playing ? visibleCard : null,resonanceStatus.paused ? 0 : pace);
+    const pace=resonanceStatus.bpm ? resonanceStatus.bpm/60 : resonanceStatus.speed/100;
+    const expression=Number(surface.expression?.value??100)/100;
+    const master=(widget(2609)?.value??255)/255;
+    artePalco.play(playing ? visibleCard : null,resonanceStatus.paused ? 0 : pace,expression,master);
     if(!lastSample || now-lastSample>2500) {
       pendingLine=null;
       if(!line.hasAttribute('data-stale'))line.dataset.stale='';
@@ -556,6 +562,7 @@ const palco = (() => {
     document.querySelectorAll('.live-accents button').forEach((button,i)=>{
       button.insertAdjacentHTML('afterbegin',icon([scenePaths[18],icons[3],'M8 4v16M16 4v16','M3 18v-3m6 3V9m6 9V6m6 12V2'][i]));
     });
+    artePalco.mountAccents(vcRoot.querySelector('.live-accents'));
     stageControls();
     paint=colors();
     readTechnical=technicalReadouts();

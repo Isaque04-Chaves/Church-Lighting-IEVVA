@@ -31,12 +31,85 @@ const artePalco = (() => {
     btn.insertAdjacentHTML('afterbegin','<svg class="emblem" viewBox="-80 -80 160 160" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width=".75">'+contours+'</g><path transform="translate(-32 -32)" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="'+path+'"/></svg>');
   }
 
+  // A animação observa o estado dos botões após o envio aceito. A comunicação
+  // de toque, pressão simultânea e cancelamento permanece em bindAccent.
+  const effects=new Map();
+  const tapMs=[620,2200,2600,4200], tailMs=[850,1450,1650,1800];
+  const accentObserver=new MutationObserver(changes=>{
+    const now=performance.now();
+    for(const {target} of changes) {
+      const fx=effects.get(target);
+      if(!fx)continue;
+      fx.fade?.cancel();
+      if(target.getAttribute('aria-pressed')==='true'){
+        fx.start=now;
+        fx.until=Infinity;
+        target.classList.add('sounding');
+        if(active && !rate)resume();
+        continue;
+      }
+      const age=now-fx.start;
+      const short=age<200 && !fx.cancelled;
+      const length=short ? tapMs[fx.index]-age : tailMs[fx.index];
+      fx.cancelled=false;
+      fx.until=now+length;
+      fx.tail=short ? Math.min(length,[420,600,680,850][fx.index]) : length;
+      if(reduced.matches || document.hidden || !target.getClientRects().length || document.body.classList.contains('in-black')){
+        target.classList.remove('sounding');
+        fx.until=0;
+        continue;
+      }
+      fx.fade=fx.art.animate([{opacity:1},{opacity:1,offset:1-fx.tail/length},{opacity:0}],
+        {duration:length,easing:'ease-in-out'});
+      fx.fade.onfinish=()=>target.classList.remove('sounding');
+    }
+  });
+  function clearAccents(){
+    for(const [btn,fx] of effects){
+      fx.fade?.cancel();
+      fx.until=0;
+      btn.classList.remove('sounding');
+    }
+  }
+  function mountAccents(group){
+    accentObserver.disconnect();
+    clearAccents();
+    effects.clear();
+    if(!group)return;
+    const repeat=(n,make)=>Array.from({length:n},(_,i)=>make(i)).join('');
+    const patterns=[
+      repeat(18,i=>'<path transform="rotate('+20*i+')" d="M0 -4V-'+(i%2?25:42)+'"/>'),
+      repeat(4,i=>'<circle r="24" style="--i:'+i+'"/>'),
+      repeat(15,i=>'<circle cx="'+(i%5*21-42)+'" cy="'+(i%3*10-10)+'" r="'+(1+i%3)+'" style="--i:'+i+'"/>'),
+      repeat(11,i=>'<rect x="'+(i*9-47)+'" y="'+(12-i*3)+'" width="5" height="'+(i*3+6)+'" rx="2" style="--i:'+i+'"/>')
+    ];
+    group.querySelectorAll('button').forEach((btn,index)=>{
+      const art=document.createElement('span');
+      art.className='accent-art';
+      art.setAttribute('aria-hidden','true');
+      art.innerHTML='<svg viewBox="-50 -22 100 44">'+patterns[index]+'</svg>';
+      btn.append(art);
+      const fx={art,index,until:0};
+      effects.set(btn,fx);
+      btn.addEventListener('pointercancel',()=>{fx.cancelled=true});
+      accentObserver.observe(btn,{attributes:true,attributeFilter:['aria-pressed']});
+    });
+  }
+
+  let palette=null, strength=1, intensity=1;
+  function spectrum(group,tones){
+    palette=tones;
+    group.toggleAttribute('data-graded',!!tones);
+    if(tones)group.style.setProperty('--grade','linear-gradient(124deg,'+tones.join(',')+')');
+    else group.style.removeProperty('--grade');
+    if(active)resume();
+  }
   const canvas=document.createElement('canvas');
   canvas.className='light-field';
   canvas.setAttribute('aria-hidden','true');
   const ctx=canvas.getContext('2d');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let active, frame=0, time=0, last=0, rate=1;
+  let active, beatAt=0, frame=0, time=0, last=0, rate=1;
   const colors={rupture:'#ff355e',ignition:'#ff8723',echo:'#ff6adb',kaleido:'#30e7df',
     pendulum:'#2effcb',gravity:'#996aff',rain:'#1fbdff',horizon:'#fea967',ember:'#ff6024',sanctum:'#ffe7af'};
   // Distribuição estável para não introduzir cintilações entre quadros.
@@ -55,18 +128,37 @@ const artePalco = (() => {
   }
   function paint(){
     const id=active.dataset.resonance;
-    const tone=colors[id];
+    const tone=palette?.[2] || colors[id];
     if(!tone)return;
+    const now=performance.now();
     const t=time, a=t*tau, w=canvas.width,h=canvas.height;
+    let burst=0, width=0, still=0, rise=0;
+    for(const fx of effects.values()){
+      if(fx.until<=now)continue;
+      const weight=fx.until===Infinity?1:Math.min(1,(fx.until-now)/fx.tail);
+      const age=(now-fx.start)/1000;
+      if(fx.index===0)burst=weight;
+      if(fx.index===1)width=weight*(.7+.3*sin(age*4));
+      if(fx.index===2)still=weight;
+      if(fx.index===3)rise=weight*Math.min(1,age*.8);
+    }
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,w,h);
-    const scale=Math.min(h/100,w/169);
+    const scale=Math.min(h/100,w/169)*(.76+.24*strength+.33*width+.12*rise);
     ctx.setTransform(scale,0,0,scale,w*.73,h*.49);
     ctx.globalCompositeOperation='lighter';
-    glow(0,0,64,tone,.16+.045*sin(a));
+    const pulse=Math.pow(.5+.5*cos(tau*(now-beatAt)*rate/1000),4);
+    glow(0,0,75,tone,.08+.18*pulse+.18*rise);
+    if(burst)glow(0,0,95,'#ffffff',.85*burst);
+    if(still)glow(0,0,50,'#defaff',.24*still);
+    if(rise)for(let i=0;i<12;i++){
+      const x=(i-6)*9;
+      line(x,55,x,42-90*rise*(.62+.36*sin(a+i)),2,.28*rise,palette?.[4] || tone);
+    }
+
     for(let i=0;i<seeds.length;i++){
       const [u,v,z]=seeds[i], f=(u+t*(.32+v*.38))%1, angle=tau*u;
-      const light=i%5===0?'#ffffff':tone;
+      const light=i%7===0?'#ffffff':palette?.[i%5] || tone;
       switch(id){
         case 'rupture': {
           const r=3+74*f*f, b=angle+.09*sin(a+z);
@@ -92,7 +184,7 @@ const artePalco = (() => {
           const ring=i%4,b=Math.floor(i/4)*tau/12+sin(t*.9+ring)*.36;
           const r=14+ring*14+6*sin(a*.5+ring);
           ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(r*cos(b),r*sin(b));ctx.lineTo(r*1.4*cos(b+.24),r*1.4*sin(b+.24));ctx.closePath();
-          ctx.globalAlpha=.18;ctx.fillStyle=['#ffa842',tone,'#ff4764','#fff6ba'][ring];ctx.fill();
+          ctx.globalAlpha=.18;ctx.fillStyle=palette?.[[0,3,1,4][ring]] || ['#ffa842',tone,'#ff4764','#fff6ba'][ring];ctx.fill();
           break;
         }
         case 'pendulum': {
@@ -117,7 +209,7 @@ const artePalco = (() => {
             const y=14*sin(x*.055+t*2+i*.14)+6*cos(x*.11-t+i*.1)+i*.85-9;
             ctx.lineTo(x,y);
           }
-          ctx.lineWidth=.7;ctx.globalAlpha=.4;ctx.strokeStyle=i%3?tone:'#52caff';ctx.stroke();break;
+          ctx.lineWidth=.7;ctx.globalAlpha=.4;ctx.strokeStyle=palette?.[Math.floor(i/6)] || (i%3?tone:'#52caff');ctx.stroke();break;
         }
         case 'ember': {
           const x=z*100-56+9*sin(t+v*8+f*4),y=65-f*135;
@@ -132,10 +224,20 @@ const artePalco = (() => {
     }
   }
   function draw(now){
-    time+=Math.min(64,now-last)*rate/1000;
+    if(!active || document.hidden || reduced.matches || scrollTimer)return;
+    if(now-last<30){frame=requestAnimationFrame(draw);return}
+    let speed=rate, envelope=false;
+    for(const fx of effects.values()){
+      if(fx.until<=now)continue;
+      envelope=true;
+      const weight=fx.until===Infinity?1:Math.min(1,(fx.until-now)/fx.tail);
+      if(fx.index===2)speed*=1-.91*weight;
+      if(fx.index===3)speed*=1+.65*weight;
+    }
+    time+=Math.min(75,now-last)*speed/1000;
     last=now;
     paint();
-    frame=requestAnimationFrame(draw);
+    if(rate || envelope)frame=requestAnimationFrame(draw);
   }
   // Mantém o último quadro durante a rolagem inercial, sem remover o canvas.
   let scrollTimer=0, lastScroll=-Infinity;
@@ -155,7 +257,7 @@ const artePalco = (() => {
     cancelAnimationFrame(frame);
     if(!active || document.hidden || scrollTimer)return;
     paint();
-    if(rate && !reduced.matches){
+    if(!reduced.matches && (rate || Array.from(effects.values()).some(f=>f.until>performance.now()))){
       last=performance.now();
       frame=requestAnimationFrame(draw);
     }
@@ -167,8 +269,11 @@ const artePalco = (() => {
     canvas.height=Math.max(1,Math.round(rect.height*dpr));
     paint();
   });
-  function play(card,speed=0){
-    if(!ctx || (active===card && rate===speed))return;
+  function play(card,speed=0,expression=1,master=1){
+    if(!ctx || (active===card && rate===speed && strength===expression && intensity===master))return;
+    strength=expression;
+    intensity=master;
+    canvas.style.opacity=.23+.77*intensity;
     if(active!==card){
       resize.disconnect();
       canvas.remove();
@@ -180,6 +285,12 @@ const artePalco = (() => {
     resume();
   }
   document.addEventListener('visibilitychange',resume);
-  reduced.addEventListener('change',resume);
-  return {emblem,play,scrolling:()=>performance.now()-lastScroll<140};
+  reduced.addEventListener('change',()=>{
+    if(reduced.matches)clearAccents();
+    resume();
+  });
+  function beat(){
+    beatAt=performance.now();
+  }
+  return {emblem,play,spectrum,beat,mountAccents,clearAccents,scrolling:()=>performance.now()-lastScroll<140};
 })();
