@@ -167,5 +167,10 @@ const composicao = (() => {
     renderMemory(now);
     guide(black || !scene ? 0 : cue,scene);
   }
-  return {mount,reset,invalidate,receive,refresh};
+  // Fora da aba de performance a consulta normal ocorre a cada 5 segundos.
+  function protection(now) {
+    const ttl=state.selectedPage===2 ? 3200 : 6500;
+    return view && confirmedAt && now-confirmedAt<ttl ? view.fixed : null;
+  }
+  return {mount,reset,invalidate,receive,refresh,protection};
 })();

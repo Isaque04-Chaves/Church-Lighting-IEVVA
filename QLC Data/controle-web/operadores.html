@@ -8,6 +8,7 @@
   <script defer src="recursos.js"></script>
   <link rel="stylesheet" href="operadores.css">
   <link rel="stylesheet" href="palco.css">
+  <link rel="stylesheet" href="mesa.css">
 </head>
 <body>
   <div id="app">
@@ -18,7 +19,15 @@
       <div id="pagesWrap" class="pages-wrap"><nav id="pagesBar" class="pages" aria-label="Telas de operação"></nav><select id="pagesSelect" class="pages-select" aria-label="Tela de operação"></select></div>
       <button id="profileAccess" class="profile-access" type="button" aria-label="Preferências e acesso técnico" title="Preferências e acesso técnico" disabled>⚙</button>
       <div id="wsStatus" class="status disconnected" role="status" aria-live="polite">Conectando…</div>
-      <div id="stageStrip" aria-label="Estado da mesa"><span id="stageCue"></span><span id="stageLook"></span><div id="parLine" role="img" aria-label="Saída dos 16 PARs no QLC+" title="Saída dos 16 PARs no QLC+"></div><span id="stageTempo"></span><span id="stageColor"></span><span id="stageLevel"></span></div>
+      <div id="stageStrip" role="group" aria-label="Estado da mesa">
+        <div class="cue-readout"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="cueMark"/></svg><span id="stageCue"></span></div>
+        <div class="look-readout"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="lookMark"/></svg><span id="stageLook"></span></div>
+        <div id="parLine" role="img" aria-label="Saída dos 16 PARs no QLC+" title="Saída dos 16 PARs no QLC+"></div>
+        <div id="stagePalette"><span id="stageColor"></span></div>
+        <span id="stageTempo"></span>
+        <div id="stageShield" role="img" aria-label="Aguardando estado da proteção"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z"/><path class="check" d="m8 12 3 3 5-6"/></svg></div>
+        <div class="master-readout"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span id="stageLevel"></span></div>
+      </div>
     </header>
     <div id="connectionNotice" role="status">Conectando à mesa. Os controles serão liberados após a conexão.</div>
     <main id="vcRoot" class="vc-stage" inert></main>

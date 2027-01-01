@@ -1,7 +1,7 @@
 /* O WebAccess aplica estilo embutido nos widgets. A ordem de prioridade
-   para !important é relevo, instrumento, palco e por último o CSS sem camada.
+   para !important é mesa, relevo, instrumento, palco e por último o CSS sem camada.
    Cada camada mantém suas regras de tela e de toque junto do componente. */
-@layer relevo, instrumento, palco;
+@layer mesa, relevo, instrumento, palco;
 
 @layer palco {
 /* Prioridade sobre estilos embutidos dos widgets QLC+. */
@@ -127,7 +127,6 @@ body {color:var(--ink)!important;background:var(--base)!important}
  #pagesBar{gap:4px!important}
  #pagesBar .page-tab:not([hidden]){flex-direction:column;gap:4px;}
  .page-tab svg{display:block}
- #stageColor,#stageTempo{display:none}
  #app #vcRoot .resonance-buttons{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #vcRoot .resonance-card{min-height:68px!important}
  .panel-switch{grid-template-columns:1fr 1fr!important}
@@ -245,7 +244,6 @@ body[data-look=studio]{--accent:#ffca74!important}
 .in-black #app .operator-safety .operator-danger{color:white!important;background:#ba2148!important}
 #stageStrip{background:var(--surface);border-radius:10px;}
 
-#stageStrip.performing :is(#stageLook,#stageTempo,#stageColor){display:none}
 #parLine{display:flex;align-items:center;gap:clamp(2px,.26vw,6px);height:60%;flex:1;max-width:35%;min-width:15%;overflow:hidden}
 #parLine i{flex:1;height:6px;border-radius:3px;background:var(--track)}
 #parLine[data-stale] i{background:var(--track)!important}
@@ -319,8 +317,6 @@ body[data-look=studio]{--accent:#ffca74!important}
 
 /* As medidas são em pixels CSS antes da escala de operação. */
 #stageStrip{padding-inline:var(--unit)!important;height:42px!important;border:0!important;font-size:clamp(13px,1.1vw,17px)!important}
-#stageStrip #stageTempo::before{content:"Vel. ";font-weight:400}
-#stageStrip #stageTempo[data-bpm]::before{content:none}
 #vcRoot .resonance-card strong::before{display:none!important}
 #vcRoot .resonance-card .energy-meter:not(.resonance-transition *){mask:none!important;color:white!important;height:3px!important;opacity:.68!important;margin:0!important;width:42%!important}
 #vcRoot .cult-picker strong{color:var(--ink)!important}

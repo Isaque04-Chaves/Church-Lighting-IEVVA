@@ -129,6 +129,61 @@ const palco = (() => {
     samples.replaceChildren(...Array.from(option.querySelectorAll('i'),chip=>chip.cloneNode(false)));
     samples.dataset.index=resonanceStatus.palette;
   }
+  const strip=el('stageStrip');
+  const cueSymbols=[icons[0],
+    'M2 16h20M5 13a7 7 0 0 1 14 0M6 20h12',
+    'M4 10v6m4-12v16m4-13v10m4-14v18m4-12v6',
+    'M3 5h6l3 2 3-2h6v13h-6l-3 2-3-2H3zM12 7v13',
+    'M12 3Q4 11 4 15a8 6 0 0 0 16 0q0-4-8-12ZM12 12v7',
+    'M2 10h5l11-6v16L7 14H2ZM7 14l2 6',
+    'M2 14h20M6 14a6 6 0 0 1 12 0M5 18h14M9 21h6',
+    'M12 2v20M2 12h20M5 5l14 14M5 19 19 5',
+    'M12 2v10M7 5a9 9 0 1 0 10 0'];
+  const signatures={
+    'Explosiva':'M2 13h4l3-7 3 14 3-17 3 10h4',
+    'Cinética':'M2 12h3l4-8 6 16 4-8h3',
+    'Fluida':'M1 12q6-14 11 0t11 0',
+    'Atmosférica':'M2 10q6-5 10 0t10 0M2 16q6-5 10 0t10 0'
+  };
+  let surfaceKey='';
+  function updateShield(value) {
+    const shield=el('stageShield');
+    if(shield.dataset.fixed===String(value))return;
+    shield.dataset.fixed=String(value);
+    shield.title=value===null?'Aguardando estado da proteção':value?'Ministração protegida':'Proteção desligada';
+    shield.setAttribute('aria-label',shield.title);
+  }
+  function stageReadout(now,page,cue,current,live) {
+    const {code,bpm,speed,palette,paused,pending}=resonanceStatus;
+    const manual=!code && (hasManualChannels(0)||hasManualChannels(1));
+    const level=Math.round((widget(page===2?2609:43)?.value??0)*100/255);
+    updateShield(composicao.protection(now));
+    const key=[cue,live,bpm,speed,palette,manual,level,black,request?.name].join('|');
+    if(surfaceKey===key)return;
+    surfaceKey=key;
+    const score=resonancePresets[resonanceTarget(code)-1];
+    const name=manual?'RGBW manual':surface.paletteName?.textContent || 'Original';
+    const colors=!manual && paletteSamples[palette-1];
+    const sent=request && widget(request.button.dataset.cultScene||request.button.dataset.id)?.functionId;
+    const cueName=black?'BLACKOUT':sent>=192 && sent<=199?'Enviado · '+request.name:current || 'Culto · —';
+    put(el('stageCue'),cueName);
+    el('cueMark').setAttribute('d',cueSymbols[cue]||icons[0]);
+    el('lookMark').setAttribute('d',signatures[score?.family]||'M3 12h18');
+    strip.toggleAttribute('data-running',!!score && !black && !paused);
+    const status=live==='Inativo'?'Cena estática':live || '—';
+    put(el('stageLook'),score && !pending && code<resonanceStopCode && !paused?score.name:status);
+    el('stageLook').title=status;
+    const tempo=el('stageTempo');
+    tempo.toggleAttribute('data-bpm',!!bpm);
+    tempo.style.setProperty('--beat',60000/(bpm||100)+'ms');
+    put(tempo,bpm ? bpm+' BPM':speed+'%');
+    tempo.title=bpm?'Andamento pelo TAP':'Velocidade manual';
+    put(el('stageColor'),name);
+    el('stagePalette').title=name;
+    strip.style.setProperty('--spectrum',colors?'linear-gradient(90deg,'+colors.slice(1).join(',')+')':'linear-gradient(90deg,var(--muted),var(--ink))');
+    put(el('stageLevel'),level+'%');
+    el('stageLevel').setAttribute('aria-label','Intensidade geral '+level+'%');
+  }
   function disconnect() {
     pendingLine=null;
     line.dataset.stale='';
@@ -148,6 +203,11 @@ const palco = (() => {
     document.body.classList.remove('in-black');
     for(const item of el('stageStrip').querySelectorAll('span')) put(item,'');
     put(el('stageCue'),'Reconectando…');
+    updateShield(null);
+    strip.removeAttribute('data-running');
+    strip.style.removeProperty('--spectrum');
+    el('stageTempo').removeAttribute('data-bpm');
+    surfaceKey='';
   }
   function showBlackout(active) {
     black=active;
@@ -197,12 +257,7 @@ const palco = (() => {
       request.button.classList.remove('sent');
       request=null;
     }
-    put(el('stageCue'),black?'BLACKOUT':request?'Enviado · '+request.name:current || 'Culto · —');
-    put(el('stageLook'),live==='Inativo'?'Cena estática':live || '—');
-    el('stageTempo').toggleAttribute('data-bpm',!!resonanceStatus.bpm);
-    put(el('stageTempo'),resonanceStatus.bpm ? resonanceStatus.bpm+' BPM':resonanceStatus.speed+'%');
-    put(el('stageColor'),!resonanceStatus.code && (hasManualChannels(0)||hasManualChannels(1))?'RGBW manual':surface.paletteName?.textContent || 'Original');
-    put(el('stageLevel'),'Master '+Math.round((widget(page===2?2609:43)?.value??0)*100/255)+'%');
+    stageReadout(now,page,cue,current,live);
     const card=page===2 && resonanceView?.cards.get(resonanceTarget(resonanceStatus.code));
     if((card || null)!==visibleCard){
       observer.disconnect();
@@ -218,7 +273,6 @@ const palco = (() => {
       if(!line.hasAttribute('data-stale'))line.dataset.stale='';
     } else renderLine();
     showPalette();
-    el('stageStrip').classList.toggle('performing',page===2);
     paint.status(now);
     if(now-pendingAt<1200 && pendingAt)return;
     const technical=page===4;
