@@ -276,3 +276,21 @@ for (let mode=10;mode<20;mode++) {
   assert.equal(ctx.takeStageMemory(false),null);
 }
 console.log('PASS dez retornos, destino obsoleto, bloqueio, primeiro toque e feedback diferencial');
+
+// A mesma base neutra isola a assinatura de cada acento da animação normal.
+c.liveUpdate(6000,.04,true); // Encerrar o Impacto paralelo do ensaio anterior.
+for (const [kind,ms] of [[1,420],[2,780],[3,900],[4,1300]]) {
+  const signatures=new Set();
+  for(let mode=10;mode<20;mode++){
+    c.resonanceMode=mode;
+    run(1121+kind);
+    c.liveUpdate(0,1,false);
+    c.liveUpdate(ms,.04,false);
+    const f=c.resonanceBlankFrame();
+    c.liveFrame(f);
+    signatures.add(f.slice(0,16).map(r=>r[0]).join(','));
+    c.liveUpdate(5000,.04,false);
+  }
+  assert.equal(signatures.size,10,'desenhos distintos no acento '+kind);
+}
+console.log('PASS 40 assinaturas de acentos sobre fundo neutro');

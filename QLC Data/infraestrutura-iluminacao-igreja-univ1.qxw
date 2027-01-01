@@ -26538,14 +26538,37 @@
    <Command>%20%20%20%20%20%20%20%20gesture.phase%3Dgesture.strength%3D0%3B</Command>
    <Command>%20%20%20%20%7D</Command>
    <Command>%7D</Command>
+   <Command>%2F%2F%20Relevo%20espacial%20da%20partitura%2C%20da%20esquerda%20%28-1%29%20%C3%A0%20direita%20%28%2B1%29.</Command>
+   <Command>%2F%2F%20O%20mesmo%20desenho%20rege%20o%20rastro%20do%20Impacto%2C%20a%20frente%2C%20o%20repouso%20e%20a%20onda.</Command>
+   <Command>function%20accentShape%28mode%2Cx%29%20%7B</Command>
+   <Command>%20%20%20%20var%20side%3D2%2Ax-1%2C%20radius%3DMath.abs%28side%29%3B</Command>
+   <Command>%20%20%20%20switch%28mode%29%20%7B</Command>
+   <Command>%20%20%20%20case%2010%3A%20return%202%2Aradius-1%3B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Rupture%3A%20bordas</Command>
+   <Command>%20%20%20%20case%2011%3A%20return%20side%3B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Ignition%3A%20ascens%C3%A3o%20lateral</Command>
+   <Command>%20%20%20%20case%2012%3A%20return%20Math.cos%284%2AMath.PI%2Ax%29%3B%20%20%20%20%20%20%20%20%20%2F%2F%20Echo%3A%20dois%20retornos</Command>
+   <Command>%20%20%20%20case%2013%3A%20return%20-Math.cos%286%2AMath.PI%2Ax%29%3B%20%20%20%20%20%20%20%20%2F%2F%20Kaleido%3A%20tr%C3%AAs%20facetas</Command>
+   <Command>%20%20%20%20case%2014%3A%20return%20Math.sin%282%2AMath.PI%2Ax%29%3B%20%20%20%20%20%20%20%20%20%2F%2F%20Pendulum%3A%20contrapesos</Command>
+   <Command>%20%20%20%20case%2015%3A%20return%201-2%2Aradius%2Aradius%3B%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Gravity%3A%20massa%20central</Command>
+   <Command>%20%20%20%20case%2016%3A%20return%20Math.sin%2810%2AMath.PI%2Ax%29%3B%20%20%20%20%20%20%20%20%2F%2F%20Rain%3A%20gotas%20intercaladas</Command>
+   <Command>%20%20%20%20case%2017%3A%20return%20-side%3B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Horizon%3A%20varredura%20inversa</Command>
+   <Command>%20%20%20%20case%2018%3A%20return%20-Math.cos%283%2AMath.PI%2Aradius%29%3B%20%20%2F%2F%20Ember%3A%20brasas%20em%20pares</Command>
+   <Command>%20%20%20%20case%2019%3A%20return%201-2%2Aradius%3B%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Sanctum%3A%20arco%20central</Command>
+   <Command>%20%20%20%20%7D</Command>
+   <Command>%20%20%20%20return%200%3B</Command>
+   <Command>%7D</Command>
+   <Command></Command>
    <Command>%2F%2F%20Rel%C3%B3gio%20local%20do%20acento.%20O%20TAP%20e%20a%20fase%20da%20composi%C3%A7%C3%A3o%20continuam%20livres.</Command>
    <Command>function%20accentLight%28row%2Cindex%2Clevel%2Ck%2Cgain%29%20%7B</Command>
    <Command>%20%20%20%20var%20x%3Dindex%3C16%20%3F%20index%2F15%20%3A%20%28index%254%29%2F3%3B</Command>
    <Command>%20%20%20%20var%20radius%3DMath.abs%282%2Ax-1%29%2C%20p%3Dgesture.phase%3B</Command>
    <Command>%20%20%20%20var%20peak%2C%20white%2C%20target%3B</Command>
+   <Command>%20%20%20%20var%20shape%3DaccentShape%28resonanceMode%2Cx%29%3B</Command>
    <Command>%20%20%20%20if%20%28k%3D%3D%3D2%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Crista%20branca%20estreita%20do%20centro%20%C3%A0s%20pontas.</Command>
    <Command>%20%20%20%20%20%20%20%20var%20front%3D1.6%2Ap%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%2F%2F%20Preservar%20o%20disparo%20central%20e%20a%20chegada%20%C3%A0s%20pontas.</Command>
+   <Command>%20%20%20%20%20%20%20%20front%2B%3D.25%2Ashape%2AMath.sin%28Math.PI%2AlightClamp%28front%29%29%2A</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20resonanceSmooth%28%28front-.22%29%2F.27%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20delta%3Dradius-front%3B</Command>
    <Command>%20%20%20%20%20%20%20%20peak%3DMath.exp%28-12%2Adelta%2Adelta%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20trail%3DresonanceSmooth%28%28front-radius%2B.18%29%2F.42%29%3B</Command>
@@ -26555,9 +26578,9 @@
    <Command>%20%20%20%20%20%20%20%20target%3D28%2B98%2Atrail%2B180%2Apeak%2B36%2Awake%3B</Command>
    <Command>%20%20%20%20%7D%20else%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Onda%20acelerada.%20Os%20setores%20se%20unem%20no%20cl%C3%ADmax.</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20rise%3DresonanceSmooth%28p%2F.78%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20rise%3DresonanceSmooth%28%28p%2B.12%2Ashape%2AMath.sin%28Math.PI%2AlightClamp%28p%2F.78%29%29%29%2F.78%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20var%20wave%3Dgesture.roll%20%3F%203.3%2Bgesture.roll%2A3%20%3A%20.5%2B1.25%2Ap%2B3%2Ap%2Ap%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20var%20pulse%3DresonanceBreath%28wave%2B.62%2Aradius-.14%2Ax%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20var%20pulse%3DresonanceBreath%28wave%2B.62%2Aradius-.14%2Ax%2B.31%2Ashape%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20peak%3Drise%2B%281-rise%29%2Apulse%3B</Command>
    <Command>%20%20%20%20%20%20%20%20white%3D.32%2Apeak%2Apeak%2B.68%2Arise%2Arise%3B</Command>
    <Command>%20%20%20%20%20%20%20%20target%3D45%2B210%2Apeak%3B</Command>
@@ -26592,15 +26615,15 @@
    <Command>%20%20%20%20%20%20%20%20if%20%28k%3D%3D%3D3%20%26%26%20gain%3E0%20%26%26%20%28i%3C16%20%7C%7C%20i%3E%3D20%29%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Suspens%C3%A3o%20recolhe%20a%20periferia%20e%20silencia%20o%20fundo%2C%20inclusive</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20com%20Express%C3%A3o%20a%20zero.%20A%20frente%20de%20fala%20permanece%20dispon%C3%ADvel.</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20rest%3Di%3C16%20%3F%20116-72%2AMath.abs%282%2Ai-15%29%2F15%20%3A%203%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20rest%3Di%3C16%20%3F%20112-60%2AMath.abs%282%2Ai-15%29%2F15%2B38%2AaccentShape%28resonanceMode%2Ci%2F15%29%20%3A%203%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20level%3DresonanceMix%28level%2Crest%2Cgain%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%7D</Command>
    <Command>%20%20%20%20%20%20%20%20%2F%2F%20Um%20pulso%20RGBW%20antes%20do%20master.%20Preserva%20frente%2C%20%C3%B3ptica%20e%20shutter.</Command>
    <Command>%20%20%20%20%20%20%20%20if%20%28flash%3E0%20%26%26%20%28i%3C16%20%7C%7C%20i%3E%3D20%29%29%20%7B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Ataque%20simult%C3%A2neo.%20Na%20cauda%2C%20o%20fundo%20e%20as%20bordas%20devolvem%20a</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20cor%20primeiro.%20A%20regi%C3%A3o%20central%20guarda%20a%20%C3%BAltima%20luz%20do%20pulso.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20Ataque%20simult%C3%A2neo.%20Na%20cauda%2C%20os%20pain%C3%A9is%20cedem%20primeiro.</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20%2F%2F%20A%20partitura%20determina%20onde%20fica%20a%20%C3%BAltima%20faixa%20de%20branco.</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20var%20hit%3Dflash%3B</Command>
-   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28returning%29%20hit%2B%3Dflash%2A%281-flash%29%2A%28i%3C16%20%3F%20.65-1.3%2AMath.abs%282%2Ai-15%29%2F15%20%3A%20-.85%29%3B</Command>
+   <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28returning%29%20hit%2B%3Dflash%2A%281-flash%29%2A%28i%3C16%20%3F%20.94%2AaccentShape%28resonanceMode%2Ci%2F15%29%20%3A%20-.85%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20level%20%3D%20resonanceMix%28level%2C255%2Chit%29%3B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20if%20%28i%3C16%29%20%7B</Command>
    <Command>%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20for%20%28var%20ch%3D1%3Bch%3C%3D4%3Bch%2B%2B%29%20row%5Bch%5D%3DresonanceMix%28row%5Bch%5D%2C255%2Chit%29%3B</Command>

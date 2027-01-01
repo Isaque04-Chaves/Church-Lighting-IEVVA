@@ -1991,14 +1991,37 @@ function updateAccent(gesture,command,now,black) {
         gesture.phase=gesture.strength=0;
     }
 }
+// Relevo espacial da partitura, da esquerda (-1) à direita (+1).
+// O mesmo desenho rege o rastro do Impacto, a frente, o repouso e a onda.
+function accentShape(mode,x) {
+    var side=2*x-1, radius=Math.abs(side);
+    switch(mode) {
+    case 10: return 2*radius-1;                    // Rupture: bordas
+    case 11: return side;                          // Ignition: ascensão lateral
+    case 12: return Math.cos(4*Math.PI*x);         // Echo: dois retornos
+    case 13: return -Math.cos(6*Math.PI*x);        // Kaleido: três facetas
+    case 14: return Math.sin(2*Math.PI*x);         // Pendulum: contrapesos
+    case 15: return 1-2*radius*radius;             // Gravity: massa central
+    case 16: return Math.sin(10*Math.PI*x);        // Rain: gotas intercaladas
+    case 17: return -side;                         // Horizon: varredura inversa
+    case 18: return -Math.cos(3*Math.PI*radius);  // Ember: brasas em pares
+    case 19: return 1-2*radius;                    // Sanctum: arco central
+    }
+    return 0;
+}
+
 // Relógio local do acento. O TAP e a fase da composição continuam livres.
 function accentLight(row,index,level,k,gain) {
     var x=index<16 ? index/15 : (index%4)/3;
     var radius=Math.abs(2*x-1), p=gesture.phase;
     var peak, white, target;
+    var shape=accentShape(resonanceMode,x);
     if (k===2) {
         // Crista branca estreita do centro às pontas.
         var front=1.6*p;
+        // Preservar o disparo central e a chegada às pontas.
+        front+=.25*shape*Math.sin(Math.PI*lightClamp(front))*
+            resonanceSmooth((front-.22)/.27);
         var delta=radius-front;
         peak=Math.exp(-12*delta*delta);
         var trail=resonanceSmooth((front-radius+.18)/.42);
@@ -2008,9 +2031,9 @@ function accentLight(row,index,level,k,gain) {
         target=28+98*trail+180*peak+36*wake;
     } else {
         // Onda acelerada. Os setores se unem no clímax.
-        var rise=resonanceSmooth(p/.78);
+        var rise=resonanceSmooth((p+.12*shape*Math.sin(Math.PI*lightClamp(p/.78)))/.78);
         var wave=gesture.roll ? 3.3+gesture.roll*3 : .5+1.25*p+3*p*p;
-        var pulse=resonanceBreath(wave+.62*radius-.14*x);
+        var pulse=resonanceBreath(wave+.62*radius-.14*x+.31*shape);
         peak=rise+(1-rise)*pulse;
         white=.32*peak*peak+.68*rise*rise;
         target=45+210*peak;
@@ -2045,15 +2068,15 @@ function liveFrame(frame,clock) {
         if (k===3 && gain>0 && (i<16 || i>=20)) {
             // Suspensão recolhe a periferia e silencia o fundo, inclusive
             // com Expressão a zero. A frente de fala permanece disponível.
-            var rest=i<16 ? 116-72*Math.abs(2*i-15)/15 : 3;
+            var rest=i<16 ? 112-60*Math.abs(2*i-15)/15+38*accentShape(resonanceMode,i/15) : 3;
             level=resonanceMix(level,rest,gain);
         }
         // Um pulso RGBW antes do master. Preserva frente, óptica e shutter.
         if (flash>0 && (i<16 || i>=20)) {
-            // Ataque simultâneo. Na cauda, o fundo e as bordas devolvem a
-            // cor primeiro. A região central guarda a última luz do pulso.
+            // Ataque simultâneo. Na cauda, os painéis cedem primeiro.
+            // A partitura determina onde fica a última faixa de branco.
             var hit=flash;
-            if (returning) hit+=flash*(1-flash)*(i<16 ? .65-1.3*Math.abs(2*i-15)/15 : -.85);
+            if (returning) hit+=flash*(1-flash)*(i<16 ? .94*accentShape(resonanceMode,i/15) : -.85);
             level = resonanceMix(level,255,hit);
             if (i<16) {
                 for (var ch=1;ch<=4;ch++) row[ch]=resonanceMix(row[ch],255,hit);

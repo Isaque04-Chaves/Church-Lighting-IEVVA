@@ -141,3 +141,5 @@ Na segunda coleção, **Expressão** também regula a profundidade da variação
 O motor 960 calcula as curvas de 7, 13, 19, 23 e 37 segundos uma vez por quadro, com escala temporal própria de cada composição. Os motivos rápidos continuam seguindo o TAP. Estático congela a evolução após a desaceleração. Os acentos continuam sobrepostos à composição. O campo de cor atua na receita original e nas oito paletas. A densidade reduz a participação dos painéis em momentos alternados, sem alterar o dimmer dos PARs, o Master ou as memórias dos MOVEs.
 
 Teste local sem saída com `node verificacao/validar-performance.cjs` e `node verificacao/validar-evolucao.cjs` a partir de QLC Data. O segundo percorre quatro minutos por composição em passos de 40 ms. O gerador do projeto inclui as duas prévias 2D. Regenere também o [Salão 3D](sala3d/README.md) a partir do HTML Performance atualizado.
+
+Os quatro acentos seguem o desenho espacial de cada uma das dez ressonâncias. Impacto diferencia a cauda branca, Expansão molda a frente, Suspensão escolhe as regiões de repouso e Crescendo escalona a chegada ao clímax. O TAP segue independente.
