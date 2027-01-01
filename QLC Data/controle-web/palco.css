@@ -546,18 +546,23 @@ body[data-look=orbit]{--tempo-light:#ead1ff;--tempo-dark:#b298ff;--tempo-ink:#1d
 #vcRoot .operator-horizontal .slider-track{grid-area:2/1/3/3;min-width:0;min-height:0!important;width:100%}
 /* O WebAccess bloqueia a rolagem no input e no seu contêiner. */
 #vcRoot .vc-slider :is(.slider-track,input.range-vertical){touch-action:pan-y!important}
-#vcRoot .vc-slider input.range-vertical{
+/* A aparência nativa do range no WebKit ignora o recuo da trilha. */
+#vcRoot .live-expression input{
+ -webkit-appearance:none;appearance:none;background:transparent;border:0;padding:0;
+}
+#vcRoot :is(.vc-slider input.range-vertical,.live-expression input){
  writing-mode:horizontal-tb!important;direction:ltr!important;
  width:100%!important;height:var(--hit)!important;min-width:0;box-sizing:border-box;margin:0;
 }
-#vcRoot .vc-slider input.range-vertical::-webkit-slider-runnable-track{
+#vcRoot :is(.vc-slider input.range-vertical,.live-expression input)::-webkit-slider-runnable-track{
  width:100%!important;height:6px!important;border:0!important;border-radius:3px;
  background:linear-gradient(to right,var(--accent) var(--slider-fill,0%),var(--track) var(--slider-fill,0%))!important;
 }
-#vcRoot .vc-slider input.range-vertical::-moz-range-track{width:100%!important;height:6px!important;background:var(--track)!important;border:0!important}
-#vcRoot .vc-slider input.range-vertical::-moz-range-progress{height:6px;background:var(--accent)}
-#vcRoot .vc-slider input.range-vertical::-moz-range-thumb{width:22px!important;height:22px!important;margin:0!important;background:var(--accent)!important;border-radius:50%!important;border:0!important}
-#vcRoot .vc-slider input.range-vertical::-webkit-slider-thumb{
+#vcRoot :is(.vc-slider input.range-vertical,.live-expression input)::-moz-range-track{width:100%!important;height:6px!important;background:var(--track)!important;border:0!important}
+#vcRoot :is(.vc-slider input.range-vertical,.live-expression input)::-moz-range-progress{height:6px;background:var(--accent)}
+#vcRoot :is(.vc-slider input.range-vertical,.live-expression input)::-moz-range-thumb{width:22px!important;height:22px!important;margin:0!important;background:var(--accent)!important;border-radius:50%!important;border:0!important}
+#vcRoot :is(.vc-slider input.range-vertical,.live-expression input)::-webkit-slider-thumb{
+ -webkit-appearance:none;appearance:none;
  width:22px!important;height:22px!important;margin:-8px 0 0!important;border-radius:50%!important;border:0!important;
  background:linear-gradient(140deg,color-mix(in srgb,white 38%,var(--accent)),var(--accent) 70%)!important;
  box-shadow:0 1px 5px #0007,inset 0 1px 1px #fff8!important;

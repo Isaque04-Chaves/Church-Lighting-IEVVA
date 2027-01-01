@@ -887,21 +887,25 @@ function performancePanel(page, sliders, intensity) {
   bar.append(intensity);
   const slider = expression.querySelector('input');
   const output = expression.querySelector('output');
+  function renderExpression(known) {
+    const fill=slider.value+'%';
+    const text=known?fill:fill+'*';
+    if(output.textContent!==text)output.textContent=text;
+    if(slider.style.getPropertyValue('--slider-fill')!==fill)slider.style.setProperty('--slider-fill',fill);
+    const description=known?fill:fill+' de referência';
+    if(slider.getAttribute('aria-valuetext')!==description)slider.setAttribute('aria-valuetext',description);
+  }
   performanceViews.set(expressionSetting, (index,known) => {
     if (faderTouches.has(slider) || slider.matches(':active')) return false;
     const value=String(index*5);
     if (slider.value!==value) slider.value=value;
-    const text=value+'%'+(known?'':'*');
-    if (output.textContent!==text) output.textContent=text;
+    renderExpression(known);
     if (!known) expression.title=referenceTip;
     else if (expression.title) expression.removeAttribute('title');
-    const description=known?text:value+'% de referência';
-    if (slider.getAttribute('aria-valuetext')!==description) slider.setAttribute('aria-valuetext',description);
     return true;
   });
   slider.oninput = () => {
-    output.textContent=slider.value+'%';
-    slider.setAttribute('aria-valuetext',output.textContent);
+    renderExpression(true);
     if (expression.title) expression.removeAttribute('title');
     setPerformance(expressionSetting,Number(slider.value)/5);
   };
