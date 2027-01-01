@@ -827,6 +827,12 @@ function resonancePanel(page, children) {
   const master = children.find(entry => entry.id === 2609);
   const intensity = operatorEl(master);
   intensity.querySelector('input[type=range]').setAttribute('aria-label', master.caption);
+  // Na tela mais estreita a leitura numérica continua inteira, inclusive a 100%.
+  const masterLabel=intensity.querySelector('.slider-caption');
+  const scope=document.createElement('span');
+  scope.className='master-scope';
+  scope.textContent=' GERAL';
+  masterLabel.replaceChildren('INTENSIDADE',scope);
   performancePanel(page, sliders, intensity);
 
   for (const id of [2719, 2610, 2611, 2614, 2693, 2701, 2705, ...resonancePresets.map(preset => preset.id + 10)]) {
@@ -928,7 +934,9 @@ function performancePanel(page, sliders, intensity) {
   };
   for (const setting of performanceSettings) syncPerformance(setting);
   const styleLabel = document.createElement('label');
-  styleLabel.append('Transição',transition);
+  const heading=document.createElement('span');
+  heading.textContent='Transição';
+  styleLabel.append(heading,transition);
   bar.append(styleLabel);
   const accents = ['Impacto','Expansão','Suspensão','Crescendo'];
   const group = operatorContainer(bar,'live-accents','Acentos · toque ou segure');
@@ -959,7 +967,7 @@ function placeSmoke(index) {
   if (!active) drawer.open=false;
   const value=frame.querySelector('[data-id="473"] .slider-value');
   if (value && !drawer.observer) {
-    const update=()=>{drawer.querySelector('summary span').textContent='· Ejeção '+value.textContent};
+    const update=()=>{drawer.querySelector('summary span').textContent='Ejeção '+value.textContent};
     drawer.observer=new MutationObserver(update);
     drawer.observer.observe(value,{childList:true,characterData:true,subtree:true});
     update();

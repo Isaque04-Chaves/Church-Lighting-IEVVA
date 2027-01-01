@@ -45,10 +45,16 @@ def check(label):
  const b=r(el);
  if(b.left< -1||b.right>innerWidth+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+3 &&el.matches('button,.vc-button'))issues.push([el.dataset.id||el.className||el.tagName,Math.round(b.left),Math.round(b.right),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
  }
- for(const row of document.querySelectorAll('.resonance-buttons,.operator-scenes,.live-accents,.panel-switch,.resonance-tempo,#pagesBar,.operator-move-scene-buttons,.resonance-sliders,.live-tools')){
+ for(const row of document.querySelectorAll('.resonance-buttons,.operator-scenes,.live-accents,.panel-switch,.resonance-tempo,#pagesBar,.operator-move-scene-buttons,.resonance-sliders,.live-tools,.live-aux,.front-lock')){
  const boxes=[...row.children].filter(e=>visible(e)&&e.tagName!=='svg').map(r);
  if(!boxes.length)continue;
  for(const [i,a] of boxes.entries())for(const b of boxes.slice(i+1))if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 &&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)issues.push(['overlap',row.className]);
+ }
+ const lock=document.querySelector('.front-lock');
+ if(lock && visible(lock)){
+  const rail=r(lock.querySelector('i')),host=r(lock);
+  if(rail.right>host.right-3 || rail.left<host.left || rail.bottom>host.bottom ||
+    r(lock.querySelector('small')).bottom>host.bottom)issues.push(['Ministração fora da moldura']);
  }
  return [document.documentElement.scrollWidth-innerWidth,issues]
 }""")

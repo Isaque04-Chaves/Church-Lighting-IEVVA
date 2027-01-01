@@ -13,6 +13,9 @@ const composicao = (() => {
   function invalidate() {
     changedAt=performance.now();
     nextRead=0;
+    // A leitura anterior deixou de ser válida. Não oferecer um toque que
+    // seria recusado antes do próximo ciclo de atualização da superfície.
+    if(view)renderFront(changedAt);
   }
   function mount(page) {
     reset();
@@ -40,7 +43,6 @@ const composicao = (() => {
       if (front.disabled || !frontReady(performance.now()) || !liveCommand(view.fixed?1153:1152)) return;
       view.waitUntil=performance.now()+1800;
       invalidate();
-      renderFront(performance.now());
     };
     page.append(front);
     view={front,frontLabel:front.querySelector('b'),fixed:false,waitUntil:0,back,guide,cards:resonanceView.cards,accents:page.querySelectorAll('.live-accents button'),
@@ -69,7 +71,7 @@ const composicao = (() => {
     const {front,fixed}=view;
     const disabled=!frontReady(now);
     if (front.disabled!==disabled) front.disabled=disabled;
-    const label=now<view.waitUntil ? 'Enviando' : !confirmedAt || now-confirmedAt>=3200 ? '—' : fixed ? 'Ativa' : 'Inativa';
+    const label=now<view.waitUntil ? 'Enviando' : !confirmedAt || confirmedAt<changedAt || now-confirmedAt>=3200 ? '—' : fixed ? 'Ativa' : 'Inativa';
     if (view.frontLabel.textContent!==label) view.frontLabel.textContent=label;
     if (front.getAttribute('aria-pressed')!==String(fixed)) front.setAttribute('aria-pressed',String(fixed));
   }
@@ -89,6 +91,7 @@ const composicao = (() => {
     if (fields[5]!=='0' || fields[9]!=='0' || !Number.isInteger(settings) || settings<0 ||
         settings>=105 || !Number.isInteger(slot) || raw<0 || raw>218 || slot>90) {
       previous=confirmedAt=0;
+      renderFront(performance.now());
       view.back.hidden=view.back.disabled=true;
       return;
     }

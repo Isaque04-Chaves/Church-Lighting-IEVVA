@@ -103,7 +103,8 @@ with sync_playwright() as pw:
             if i:
                 tablet.wait_for_timeout(450)
             tap.tap()
-        phone.wait_for_function('resonanceStatus.bpm>0')
+        # O valor do segundo toque ainda pode estar em trânsito no outro cliente.
+        phone.wait_for_function('resonanceStatus.taps===4 && resonanceStatus.bpm>0')
         current=phone.evaluate('resonanceStatus.bpm')
         writes.clear()
         tablet.locator('.stage-return').tap()
@@ -116,6 +117,11 @@ with sync_playwright() as pw:
         phone.locator('.front-lock[aria-pressed=false]:enabled').tap()
         for page in (tablet, phone):
             page.wait_for_selector('.front-lock[aria-pressed=true]:enabled')
+            assert page.locator('.front-lock').evaluate('''el=>{
+                const box=el.getBoundingClientRect(),rail=el.querySelector('i').getBoundingClientRect();
+                const txt=el.querySelector('small').getBoundingClientRect();
+                return txt.right<=rail.left && rail.right<=box.right-3 && txt.bottom<=box.bottom;
+            }''')
         assert writes==['QLC+API|setFunctionStatus|1152|1'],writes
         open_page(phone)
         phone.wait_for_selector('.front-lock[aria-pressed=true]:enabled')

@@ -101,34 +101,174 @@
  @keyframes ripple{from{transform:scale(.06);opacity:1}to{transform:scale(2.6);opacity:0}}
  @keyframes float-points{from{transform:translateY(16px);opacity:.2}to{transform:translateY(-5px);opacity:.95}}
  @keyframes build-up{from{transform:scaleY(.18)}to{transform:scaleY(1.05)}}
- .live-aux{grid-column:1/-1;display:grid;align-items:start;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--unit)}
+ .live-aux{grid-column:1/-1;display:grid;align-items:stretch;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--unit)}
  #vcRoot .live-aux .front-lock,#vcRoot .live-aux .smoke-drawer{
   grid-column:auto!important;box-sizing:border-box;min-width:0;min-height:var(--hit);padding:0 14px!important;border-radius:var(--curve)
  }
- #vcRoot .live-aux .front-lock{gap:9px;background:var(--deck);box-shadow:none}
+ /* A trilha do interruptor é reservada mesmo quando o WebKit amplia as letras. */
+ #app #vcRoot .live-aux .front-lock{
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;
+  gap:8px!important;min-height:var(--hit)!important;line-height:1.24;text-align:left;
+  padding-block:4px!important;font-size:15px!important;background:var(--deck);box-shadow:none
+ }
+ #app #vcRoot .front-lock>span{min-width:0;overflow-wrap:anywhere}
+ #app #vcRoot .front-lock small{display:block;font-size:12px!important}
+ #app #vcRoot .front-lock svg{width:21px!important;height:21px!important}
+ #app #vcRoot .live-aux summary{
+  display:grid;align-content:center;align-items:center;grid-template-columns:auto auto 1fr;gap:0 7px;
+  min-height:var(--hit);height:100%;list-style:none;line-height:17px!important;padding:4px 0!important
+ }
+ #app #vcRoot .live-aux [open] summary{height:auto}
+ #app #vcRoot .live-aux summary::-webkit-details-marker{display:none}
+ #app #vcRoot .live-aux summary::before{
+  content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(-45deg);margin-inline:1px 3px
+ }
+ #app #vcRoot .live-aux [open] summary::before{transform:rotate(45deg)}
+ #app #vcRoot .live-aux summary span{font-weight:550}
+
  #vcRoot .live-aux .front-lock[aria-pressed=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--deck))}
  #vcRoot .front-lock i{display:flex;flex:none;align-items:center;background:var(--track);border-radius:22px;padding:4px;width:40px;box-sizing:border-box}
  #vcRoot .front-lock i::before{content:"";width:15px;height:15px;border-radius:50%;background:var(--muted);transition:transform .2s}
  #vcRoot .front-lock[aria-pressed=true] i{background:var(--accent)}
  #vcRoot .front-lock[aria-pressed=true] i::before{transform:translateX(17px);background:var(--base)}
- #vcRoot .live-aux .smoke-drawer summary{box-sizing:border-box;padding:calc((var(--hit) - 20px)/2) 0!important}
  #vcRoot .live-aux:has([open]) .smoke-drawer{grid-column:1/-1!important}
  #vcRoot .live-aux:has([open]) .front-lock{grid-column:1/-1!important}
  @media(max-width:960px){
   #app #vcRoot #tapReading strong{font-size:16px!important}
   #app #vcRoot .beat-dots i{width:6px;height:6px}
-  #app #vcRoot .live-aux{grid-template-columns:1.1fr 1fr}
+  #app #vcRoot .live-aux{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
   #vcRoot .live-aux .front-lock,#vcRoot .live-aux .smoke-drawer{padding-inline:10px!important}
  }
  @media(max-width:739px){
   #app #vcRoot #tapReading strong{font-size:15px!important}
-  #app #vcRoot .front-lock{font-size:13px;gap:5px}
+  #app #vcRoot .live-aux{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}
+  #app #vcRoot .live-aux .front-lock{
+   grid-template-columns:auto minmax(0,1fr) auto;gap:5px!important;font-size:13px!important
+  }
+  #app #vcRoot .live-aux .smoke-drawer:not([open]) summary{grid-template-columns:auto 1fr;justify-content:center}
+  #app #vcRoot .live-aux .smoke-drawer:not([open]) summary::before{grid-row:1/3}
+  #app #vcRoot .live-aux .smoke-drawer:not([open]) summary span{grid-column:2}
   #app #vcRoot .front-lock b{display:none}
   #app #vcRoot .front-lock i{margin-left:auto;width:32px}
   #app #vcRoot .front-lock i::before{width:12px;height:12px}
   #app #vcRoot .front-lock[aria-pressed=true] i::before{transform:translateX(12px)}
-  #app #vcRoot .front-lock svg{width:17px}
-  #app #vcRoot .front-lock small{font-size:10px}
-  #app #vcRoot .live-aux .smoke-drawer summary{font-size:12px!important}
+  #app #vcRoot .front-lock svg{width:18px!important;height:18px!important}
+  #app #vcRoot .front-lock small{font-size:11px!important}
+  #app #vcRoot .live-aux .smoke-drawer summary{font-size:13px!important}
+ }
+ @media(max-width:359px){
+  #app #vcRoot .live-aux{grid-template-columns:minmax(0,1fr)}
+  #app #vcRoot .live-aux .smoke-drawer:not([open]) summary{grid-template-columns:auto auto 1fr}
+  #app #vcRoot .live-aux .smoke-drawer:not([open]) summary::before{grid-row:1}
+  #app #vcRoot .live-aux .smoke-drawer:not([open]) summary span{grid-column:3}
+  #app #vcRoot .live-tools .slider-caption .master-scope{display:none}
+ }
+}
+
+@layer mesa {
+ /* O menu de opções cresce no fluxo. Os atalhos continuam alcançáveis ao rolar. */
+ #app #vcRoot [data-console="RESSONÂNCIA"]{min-height:0!important}
+ #app #vcRoot .live-aux .smoke-drawer{border:0!important}
+ #app .live-tools .live-accents{align-items:stretch}
+ #app .resonance-sliders>*{box-sizing:border-box;min-width:0}
+ #app #vcRoot .resonance-sliders .live-expression input{box-sizing:border-box;margin:0}
+ @media(orientation:landscape) and (min-width:961px) and (min-height:690px){
+  /* Plano dos polegares. As duas colunas à esquerda compartilham eixos. */
+  #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(125px,19dvh,210px)!important}
+  #app #vcRoot .live-tools .live-accents{padding:0!important;grid-template-rows:auto 1fr 1fr}
+  #app #vcRoot .live-accents button{min-height:clamp(62px,8.8dvh,90px)!important;font-size:clamp(17px,1.45vw,22px)!important}
+  #app .operator-page[data-console="RESSONÂNCIA"]{--unit:clamp(10px,1.45dvh,17px)}
+  #app #vcRoot .live-tools .vc-slider{background:transparent!important}
+  #app #vcRoot .resonance-tempo .vc-button{min-height:clamp(92px,13dvh,138px)!important}
+ }
+ @media(orientation:portrait) and (min-width:740px){
+  #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(100px,11.1dvh,174px)!important}
+  #app #vcRoot .live-accents{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-row:1}
+  #app #vcRoot .live-accents button{min-height:82px!important;gap:6px;flex-direction:column}
+  #app #vcRoot .live-accents::before{display:none!important}
+  #app #vcRoot .resonance-sliders .live-expression{grid-area:1/2!important}
+  #app #vcRoot .live-tools .vc-slider{grid-area:2/1!important}
+  #app #vcRoot .live-tools>label{grid-area:2/2}
+  #app #vcRoot #tapReading strong{font-size:23px!important}
+ }
+ @media(max-width:739px), (orientation:landscape) and (max-height:540px){
+  /* O rótulo ocupa a parte superior do alvo. Todo o campo continua tocável. */
+  #app [data-console="RESSONÂNCIA"]{--unit:6px;--key-height:var(--hit)}
+  #app #vcRoot :is(.live-tools,.resonance-sliders){padding:5px!important}
+  #app #vcRoot .resonance-sliders>:not(.palette-options),
+  #app #vcRoot :is(.live-tools>label,.live-expression,.live-tools .vc-slider,.resonance-tempo .vc-button,.live-accents button){
+   height:var(--key-height)!important;min-height:var(--key-height)!important;box-sizing:border-box;padding-block:0!important
+  }
+  #app #vcRoot .resonance-sliders .resonance-speeds,#app #vcRoot .live-tools>label{
+   grid-template-rows:var(--key-height)!important;gap:0!important;padding:0!important
+  }
+  #app #vcRoot :is(.live-tools>label,.resonance-speeds) :is(span,h2,select){grid-area:1/1}
+  #app #vcRoot :is(.live-tools>label span,.resonance-speeds h2){
+   z-index:1;width:auto!important;align-self:start!important;pointer-events:none;line-height:16px!important;margin:5px 10px 0!important;height:auto!important
+  }
+  #app #vcRoot :is(.live-tools select,.resonance-speeds select){
+   padding:18px 8px 0!important;min-height:var(--key-height)!important;height:var(--key-height)!important
+  }
+  #app #vcRoot .live-accents{padding:0!important;gap:var(--unit)!important}
+  #app #vcRoot .live-accents::before{display:none!important}
+  #app #vcRoot .palette-label{grid-template-rows:1fr 1fr!important;gap:0!important}
+  #app #vcRoot :is(.live-expression,.live-tools .vc-slider){
+   grid-template-rows:16px calc(var(--key-height) - 16px)!important;row-gap:0!important;
+   align-content:center;padding:0 5px!important;min-width:0
+  }
+  #app #vcRoot :is(.live-expression,.live-tools .vc-slider) :is(input,.slider-track){align-self:end!important;height:var(--key-height)!important;min-height:0!important}
+  #app #vcRoot :is(.live-expression,.live-tools .vc-slider) input{padding-block:16px 0!important}
+  #app #vcRoot .live-tools .vc-slider .slider-caption{white-space:nowrap}
+  #app #vcRoot .live-tools .vc-slider{background:transparent!important}
+  #app #vcRoot :is(.live-expression,.live-tools .vc-slider) :is(.slider-value,output){font-size:14px!important}
+  #app #vcRoot .live-aux:has([open]) .smoke-drawer{width:100%}
+ }
+ @media(max-width:739px) and (orientation:portrait){
+  #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(56px,7.3dvh,86px)!important;gap:4px!important;padding:8px 12px!important}
+  #app #vcRoot .live-tools .live-accents{grid-template-columns:1fr 1fr!important}
+  #app #vcRoot .live-tools .vc-slider{grid-area:2/1!important}
+  #app #vcRoot .live-tools>label{grid-area:2/2}
+  #app #vcRoot .live-tools .slider-caption{font-size:12px!important}
+  #app #vcRoot .resonance-sliders{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #app #vcRoot .live-accents button{font-size:14px!important}
+ }
+ @media(min-width:740px) and (orientation:landscape) and (max-height:540px){
+  #app [data-console="RESSONÂNCIA"]{--unit:5px}
+  #app #vcRoot [data-console="RESSONÂNCIA"]{gap:5px!important}
+  #app #vcRoot:has(.resonance-buttons:not([hidden])){padding-block:5px!important}
+  #app #vcRoot :is(.live-tools,.resonance-sliders){padding:2px 5px!important}
+  #app #vcRoot .resonance-buttons .resonance-card{min-height:56px!important;gap:5px!important;padding:6px 12px!important}
+  #app #vcRoot .live-accents{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #app #vcRoot .live-accents button{font-size:13px!important;gap:2px}
+  #app #vcRoot .live-accents button>svg{padding:2px}
+  #app #vcRoot .tap-pad{height:auto!important;aspect-ratio:auto!important}
+  #app #vcRoot #tapReading{gap:2px!important;padding-block:0!important}
+  #app #vcRoot #tapReading strong{font-size:17px!important}
+ }
+ @supports(-webkit-touch-callout:none){
+  /* No WebKit os comprimentos de viewport já estão em pixels da janela ampliada. */
+  @media(min-width:961px) and (min-height:690px) and (orientation:landscape){
+   #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(92px,calc(32dvh - 150px),160px)!important}
+   #app #vcRoot .live-accents button{min-height:clamp(56px,7dvh,80px)!important}
+   #app #vcRoot .resonance-tempo .vc-button{min-height:82px!important}
+  }
+  @media(min-width:740px) and (orientation:portrait){
+   #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(74px,calc(18dvh - 100px),144px)!important}
+  }
+  @media(max-width:739px){
+   #app [data-console="RESSONÂNCIA"]{--hit:46px}
+   #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(44px,5.32dvh,80px)!important}
+   #app #vcRoot .resonance-toolbar button,#app #vcRoot .live-aux :is(button,summary){min-height:var(--hit)!important}
+   #app #vcRoot .live-tools .slider-caption{font-size:10px!important}
+   #app #vcRoot [data-console="RESSONÂNCIA"]{gap:6px!important}
+   #app #vcRoot .live-tools .vc-slider .slider-value{font-size:12px!important}
+   #app #vcRoot .live-aux{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+   #app #vcRoot .live-aux .front-lock{padding-inline:5px!important}
+   #app #vcRoot .resonance-sliders .resonance-tempo .vc-button{padding:0 4px!important}
+   #app #vcRoot .live-aux :is(summary,small),#app #vcRoot #tapReading span{font-size:11px!important}
+   #app #vcRoot .live-aux .smoke-drawer{padding-inline:6px!important}
+   #app #vcRoot :is(.resonance-speeds h2,.live-tools>label span){font-size:12px!important;margin-top:3px!important}
+  }
  }
 }
