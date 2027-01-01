@@ -40,12 +40,12 @@ def check(label):
   const b=r(input);
   if(Math.min(b.width,b.height)<44)issues.push(['alvo pequeno',input.getAttribute('aria-label'),b.width,b.height]);
  }
- for(const el of document.querySelectorAll('button,.vc-button,.page-tab,select,summary,.operator-scene,.vc-slider,.panel-switch,.operator-page,.mix,.live-accents,.resonance-card,.resonance-tempo,.emblem,.topbar,.operator-moves')){
+ for(const el of document.querySelectorAll('button,.vc-button,.page-tab,select,summary,.operator-scene,.vc-slider,.panel-switch,.operator-page,.mix,.wheel,.output-rack,.live-accents,.resonance-card,.resonance-tempo,.emblem,.topbar,.operator-moves')){
  if(!visible(el))continue;
  const b=r(el);
  if(b.left< -1||b.right>innerWidth+1||el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+3 &&el.matches('button,.vc-button'))issues.push([el.dataset.id||el.className||el.tagName,Math.round(b.left),Math.round(b.right),el.scrollWidth-el.clientWidth,el.scrollHeight-el.clientHeight]);
  }
- for(const row of document.querySelectorAll('.resonance-buttons,.operator-scenes,.live-accents,.panel-switch,.resonance-tempo,#pagesBar,.operator-move-scene-buttons,.resonance-sliders,.live-tools,.live-aux,.front-lock')){
+ for(const row of document.querySelectorAll('.resonance-buttons,.operator-scenes,.live-accents,.panel-switch,.resonance-tempo,#pagesBar,.operator-move-scene-buttons,.resonance-sliders,.live-tools,.live-aux,.front-lock,.mix,.components label,.mix-actions')){
  const boxes=[...row.children].filter(e=>visible(e)&&e.tagName!=='svg').map(r);
  if(!boxes.length)continue;
  for(const [i,a] of boxes.entries())for(const b of boxes.slice(i+1))if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 &&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)issues.push(['overlap',row.className]);

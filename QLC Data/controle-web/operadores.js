@@ -438,7 +438,6 @@ function operatorReflow(vcData) {
       const scenes = operatorContainer(body, 'operator-scenes', 'Momentos do culto');
       children.filter(w => w.type === 'Frame' && w.caption !== 'MASTER').forEach(w => scenes.appendChild(operatorFrame(w, 'operator-scene')));
       scenes.querySelectorAll('.operator-scene').forEach(frame => {
-        decorateScene(frame);
         const button = frame.querySelector('.vc-button');
         const widget = state.widgets[button?.dataset.id]?.data;
         if (widget?.functionId >= 192 && widget.functionId <= 199) bindSceneCommand(button, widget);

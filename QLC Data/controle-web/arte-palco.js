@@ -2,33 +2,27 @@
 const artePalco = (() => {
   const tau = Math.PI * 2;
   const {sin,cos} = Math;
-  const marks = [
-    // Acolhimento, música, livro, oração, anúncio, horizonte, luz e desligamento.
-    ['#ffb675','M12 54V32a20 20 0 0 1 40 0v22M21 54V32a11 11 0 0 1 22 0v22M32 48V29m-7 7 7-7 7 7'],
-    ['#b497ff','M6 29v6m8-15v24m9-34v44m9-30v16m9-27v38m9-32v26m8-17v8'],
-    ['#6ecfff','M32 25Q23 16 8 17v26q15-1 24 8 9-9 24-8V17q-15-1-24 8v26M15 25l10 3m-10 6 10 3m14-9 10-3m-10 12 10-3'],
-    ['#ef92c6','M32 9Q11 29 13 40a19 16 0 0 0 38 0Q53 29 32 9ZM32 55Q17 44 32 25q15 19 0 30M10 11l5 6m39-6-5 6'],
-    ['#60dcca','M10 26v13h10l19 10V15L20 26Zm10 0v13l5 13h-8l-4-13m33-15q7 8 0 16m6-22q12 14 0 28'],
-    ['#ff9161','M6 39h52M13 33a20 20 0 0 1 38 0M14 46h36m-29 7h22M32 5v4M9 14l4 4m42-4-4 4'],
-    ['#e9f6ff','M32 4v12m0 32v12M4 32h12m32 0h12M12 12l8 8m24 24 8 8m0-40-8 8M20 44l-8 8M32 21a11 11 0 1 0 .01 0'],
-    ['#a0b4ce','M32 6v24m-12-16a22 22 0 1 0 24 0']
+  // Marcas de culto. O brilho pertence à cena. A composição do palco vem do QLC+.
+  const marks=[
+    ['#ffb155','<path d="M12 56H116M24 64H104M42 72H86M34 51a30 30 0 0 1 60 0M42 51a22 22 0 0 1 44 0"/><path class="lit" d="M47 51a17 17 0 0 1 34 0Z"/>'],
+    ['#b891ff','<path d="M16 15 64 74 112 15M35 11 64 57 93 11M54 11 64 38 74 11"/><path class="lit" d="M18 14 51 27 64 73ZM110 14 77 27 64 73Z"/>'],
+    ['#ffebcd','<path class="lit" d="M61 8h6l23 60H38Z"/><path d="M56 10H72M44 42H84L79 50H49ZM54 50 57 69H71L74 50M46 70H82"/>'],
+    ['#69b4ff','<circle cx="64" cy="42" r="32" opacity=".35"/><circle cx="64" cy="42" r="24"/><path class="lit" d="M64 22Q66 40 80 42Q66 44 64 62Q62 44 48 42Q62 40 64 22"/>'],
+    ['#ecf7ff','<path class="lit" d="M38 14H45L53 64H19ZM83 14H90L109 64H75Z"/><path d="M32 13H49M79 13H96M30 21 16 66H55L47 21M81 21 73 66H112L98 21M64 28V54M64 62V64"/>'],
+    ['#f9c166','<path d="M11 43H117M27 51H101M41 59H87M53 67H75M36 37A29 29 0 0 1 92 37"/><path class="lit" d="M46 38A19 19 0 0 1 82 38Z"/>'],
+    ['#f3f9ff','<path d="M12 62 49 43 64 14 88 62H29L45 53M50 43 77 43"/><path d="M78 42 116 24M82 48 118 41M85 54 118 58" stroke="url(#cult-spectrum)" stroke-width="5"/>'],
+    ['#ff7182','<circle cx="64" cy="42" r="30" stroke-width="4"/><circle cx="71" cy="37" r="27" fill="#300f1b" stroke="none"/><path d="M64 14V39M51 28a19 19 0 1 0 26 0" stroke="#fff"/>']
   ];
   function emblem(btn,index) {
     const [tone,path]=marks[index];
     btn.style.setProperty('--tone',tone);
-    // Camadas de curvas fechadas formam um relevo óptico diferente em cada cena.
-    let contours='';
-    for(let j=0;j<19;j++){
-      const r=41+j*1.7;
-      let d='';
-      for(let k=0;k<=120;k++){
-        const angle=tau*k/120;
-        const radius=r+(2+j*.36)*sin((3+index%5)*angle+j*.21+index);
-        d+=(k?'L':'M')+(radius*cos(angle)).toFixed(1)+' '+(radius*sin(angle)).toFixed(1);
-      }
-      contours+='<path d="'+d+'Z" opacity="'+(.52-j*.024)+'"/>';
-    }
-    btn.insertAdjacentHTML('afterbegin','<svg class="emblem" viewBox="-80 -80 160 160" aria-hidden="true" fill="none"><g stroke="currentColor" stroke-width=".75">'+contours+'</g><path transform="translate(-32 -32)" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="'+path+'"/></svg>');
+    const key='light-'+index;
+    const spectrum=index===6?'<linearGradient id="cult-spectrum"><stop stop-color="#59b7ff"/><stop offset=".45" stop-color="#67ffd2"/><stop offset=".7" stop-color="#ffe174"/><stop offset="1" stop-color="#ff7c9a"/></linearGradient>':'';
+    const halo='<radialGradient id="'+key+'"><stop stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>';
+    const beams=index===0?Array.from({length:9},(_,k)=>'<path transform="rotate('+(k*20-80)+' 64 51)" d="M64 16V9"/>').join(''):'';
+    btn.insertAdjacentHTML('afterbegin','<svg class="emblem" viewBox="0 0 128 84" aria-hidden="true" fill="none">'+
+      '<defs>'+halo+spectrum+'</defs><ellipse class="aura" cx="64" cy="42" rx="64" ry="42" fill="url(#'+key+')"/>'+
+      '<g class="signature" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6" stroke-linecap="round">'+beams+path+'</g></svg>');
   }
 
   // Símbolos de intenção, sem mapa nem inferência da posição física dos fachos.

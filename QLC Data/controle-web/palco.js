@@ -97,7 +97,9 @@ const palco = (() => {
       AMARELO:'#ffdc54',LAVANDA:'#b2acff',TURQUESA:'#38ead4',
       QUENTE:'#ffbf81',NEUTRO:'#ffefda',FRIO:'#c8e5ff'};
     vcRoot.querySelectorAll('.operator-color').forEach(btn=>{
-      btn.style.setProperty('--chip',swatches[widget(btn.dataset.id)?.caption] || 'var(--accent)');
+      const caption=widget(btn.dataset.id)?.caption;
+      btn.style.setProperty('--chip',swatches[caption] || 'var(--muted)');
+      if(caption==='APAGAR')btn.classList.add('lamp-off');
     });
     const palette=vcRoot.querySelector('.palette-label');
     surface={
@@ -353,6 +355,42 @@ const palco = (() => {
     moves.setAttribute('aria-label','MOVEs');
     const moveSample=moves.appendChild(document.createElement('i'));
     nav.append(moves);
+    // Os grupos usam apenas os canais já recebidos do monitor do QLC+.
+    // Lâmpadas em ordem DMX. A saída é uma estimativa de cor, sem telemetria óptica.
+    const racks=holders.map((holder,i)=>{
+      const row=document.createElement('div');
+      row.className='output-rack';
+      row.setAttribute('role','img');
+      row.setAttribute('aria-label',['Saída dos 16 PAR LEDs','Saída dos quatro estrobos','Saída dos quatro COBs'][i]);
+      row.title='Saída do QLC+ em ordem de endereço. Cor aproximada.';
+      row.dataset.stale='';
+      const lamps=Array.from({length:i===0?16:4},(_,k)=>{
+        const node=document.createElement('i');
+        node.textContent=String(k+1).padStart(2,'0');
+        row.append(node);
+        return node;
+      });
+      holder.prepend(row);
+      return {row,lamps,previous:[]};
+    });
+    function colorAt(frame,a,cob) {
+      if(!cob)return [1,2,3].map(j=>Math.min(255,frame[a+j]+frame[a+4]));
+      const warm=(frame[a+1]+frame[a+2])/510;
+      const cold=(frame[a+3]+frame[a+4])/510;
+      return [255*warm+193*cold,175*warm+227*cold,89*warm+255*cold].map(v=>Math.min(255,Math.round(v)));
+    }
+    function lightRack(frame) {
+      if(state.selectedPage!==1 || document.hidden || artePalco.scrolling())return;
+      const {row,lamps,previous}=racks[group];
+      row.removeAttribute('data-stale');
+      lamps.forEach((lamp,k)=>{
+        const a=group===0?k*10:group===1?282+k*15:344+k*8;
+        const color='rgba('+colorAt(frame,a,group===2).join(',')+','+frame[a]/255+')';
+        if(previous[k]===color)return;
+        previous[k]=color;
+        lamp.style.setProperty('--light',color);
+      });
+    }
     const editor=document.createElement('details');
     editor.className='paint';
     editor.innerHTML=`<summary>Cor personalizada <output></output></summary>
@@ -373,8 +411,12 @@ const palco = (() => {
     function show() {
       const [r,g,b,w]=read();
       const rgb=[r,g,b].map(v=>Math.min(255,v+w));
-      apply.style.setProperty('--sample','rgb('+rgb.join(',')+')');
-      sliders.forEach(s=>put(s.nextElementSibling,s.value));
+      editor.style.setProperty('--sample','rgb('+rgb.join(',')+')');
+      sliders.forEach(s=>{
+        put(s.nextElementSibling,s.value);
+        const fill=(100*Number(s.value)/Number(s.max))+'%';
+        if(s.style.getPropertyValue('--filled')!==fill)s.style.setProperty('--filled',fill);
+      });
       wheel.setAttribute('aria-valuenow',Math.round(hue)%360);
       wheel.firstChild.style.setProperty('--hue',hue+'deg');
       wheel.firstChild.style.setProperty('--saturation',saturation/100);
@@ -431,8 +473,11 @@ const palco = (() => {
     mix();
     apply.onclick=()=>applyMix(group,read());
     reset.onclick=()=>releaseMix(group,true);
+    let smokeAt=0,lastFullFrame=null;
     function choose(index){
       group=index;
+      racks[index].row.dataset.stale='';
+      if(lastFullFrame && performance.now()-smokeAt<2500)lightRack(lastFullFrame);
       editor.hidden=index>1;
       if(!editor.hidden)holders[index].after(editor);
     }
@@ -450,9 +495,11 @@ const palco = (() => {
       machines.append(row);
       return {offset,values:row.querySelectorAll('strong')};
     });
-    let smokeAt=0;
     function clearSmoke(){
+      lastFullFrame=null;
       smokeAt=0;
+      for(const {row} of racks)row.dataset.stale='';
+      for(const sample of [...samples,moveSample]){sample.style.removeProperty('background');sample.style.removeProperty('color');put(sample,'—');}
       for (const {values} of readouts) values.forEach(node=>put(node,'—'));
     }
     return {
@@ -471,13 +518,18 @@ const palco = (() => {
         if(apply.title!==title)apply.title=title;
       },
       monitor(frame){
+        lastFullFrame=frame;
+        lightRack(frame);
         [0,282,344].forEach((a,i)=>{
-          const rgb=i===2?[255,172+frame[a+3]*.32,103+frame[a+3]*.59]:[1,2,3].map(j=>Math.min(255,frame[a+j]+frame[a+4]));
+          const rgb=colorAt(frame,a,i===2);
           samples[i].style.background='rgb('+rgb.join(',')+')';
+          const [r,g,b]=rgb;
+          samples[i].style.color=r*.21+g*.72+b*.07>145?'#081222':'#fff';
           put(samples[i],Math.round(frame[a]*100/255)+'%');
         });
         const moveColor=frame[207];
         moveSample.style.background=beamColor(moveColor);
+        moveSample.style.color=moveColor===20?'#fff':'#081222';
         put(moveSample,Math.round(frame[205]/2.55)+'%');
         smokeAt=performance.now();
         for (const {offset,values} of readouts) {
@@ -549,7 +601,9 @@ const palco = (() => {
     document.querySelectorAll('.operator-scene .vc-button').forEach(btn=>{
       const index=widget(btn.dataset.id).functionId-192;
       artePalco.emblem(btn,index);
-      btn.style.setProperty('--duration',([1250,880,1080,1650,920,1450][index]||500)+'ms');
+      // Somente as seis cenas com fade em worshipDurations têm progresso.
+      const duration=[1250,880,1080,1650,920,1450][index];
+      if(duration)btn.style.setProperty('--duration',duration+'ms');
     });
     document.querySelectorAll('.live-accents button').forEach((button,i)=>{
       button.insertAdjacentHTML('afterbegin',icon([scenePaths[18],icons[3],'M8 4v16M16 4v16','M3 18v-3m6 3V9m6 9V6m6 12V2'][i]));

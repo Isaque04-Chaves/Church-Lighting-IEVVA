@@ -106,8 +106,6 @@ body {color:var(--ink)!important;background:var(--base)!important}
 .machines strong{display:inline-block;width:4.7ch;text-align:right}
 .machines span{white-space:nowrap}
 .axis-limits{font-size:12px;line-height:1.6;white-space:pre-line;grid-column:1/-1;background:var(--raised);padding:6px 12px;border-left:3px solid var(--accent);border-radius:6px}
-.operator-dances:not([hidden]) .scene-symbol path{stroke-dasharray:8 4;animation:trail 2s linear infinite}
-@keyframes trail{to{stroke-dashoffset:-48}}
 @media(max-width:1100px){
  .page-tab svg{display:none}
  #wsStatus::after{font-size:12px}
@@ -414,9 +412,6 @@ body[data-look=studio]{--accent:#ffca74!important}
  color:#fafaff!important;font-size:clamp(14px,1.35vw,21px)!important;font-weight:650!important;letter-spacing:.065em!important;text-shadow:none!important;
 }
 .emblem{width:min(70%,20vh);height:clamp(94px,20vh,265px);color:var(--tone);pointer-events:none;flex:none}
-.emblem>path{filter:drop-shadow(0 0 5px var(--tone))}
-.operator-selected .emblem g{transform-origin:0 0;animation:unfold .8s cubic-bezier(.2,.8,.3,1)}
-@keyframes unfold{from{opacity:.25;transform:rotate(-23deg) scale(.68)}to{opacity:1;transform:rotate(0deg)}}
 @media(max-width:739px){
  #vcRoot .operator-scenes .operator-scene .vc-button{padding:8px!important;font-size:13px!important;min-height:126px!important}
  .emblem{width:80%;height:clamp(84px,12.5vh,128px)}
@@ -435,7 +430,7 @@ body[data-look=studio]{--accent:#ffca74!important}
  #vcRoot .operator-scenes .operator-scene .vc-button{min-height:clamp(140px,21vh,258px)!important}
  .emblem{height:clamp(105px,16vh,188px)}
 }
-@media(prefers-reduced-motion:reduce){.emblem g,#vcRoot .resonance-tempo .pulsing::before{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#vcRoot .resonance-tempo .pulsing::before{animation:none!important}}
 
 #vcRoot .operator-page:not([data-console="MOVIMENTO AVANÇADO"]) .operator-heading{display:none!important}
 #vcRoot .operator-master{display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;align-items:center;padding:0 8px!important;min-height:0!important}
