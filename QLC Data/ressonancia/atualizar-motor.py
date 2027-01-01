@@ -6,6 +6,7 @@ import json
 import re
 
 from lxml import etree as E
+from paletas.trajetorias import gradients
 from integracao import BASE, LIGHTS, motor_source
 
 DATA = BASE.parent
@@ -19,8 +20,10 @@ def context(workspace):
     router = engine.find('q:Function[@ID="643"]', NS)
     code = '\n'.join(unquote(row.text or '') for row in router.findall('q:Command', NS))
     metadata = json.loads((DATA / 'wiki/console-nativa-audit.json').read_text())
+    palettes = json.loads((BASE / 'paletas/biblioteca.json').read_text(encoding='utf-8'))['paletas']
     return {
-        'resonancePalettes': json.loads((BASE / 'paletas/biblioteca.json').read_text(encoding='utf-8'))['paletas'],
+        'resonancePalettes': palettes,
+        'resonanceGradients': gradients(palettes),
         'resonanceFixtures': [
             [id, int(fixtures[id].findtext('q:Address', namespaces=NS)),
              int(fixtures[id].findtext('q:Channels', namespaces=NS)) - (id in (10, 11, 22, 23))]

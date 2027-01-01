@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 from html import escape
+from trajetorias import gradients
 
 BASE = Path(__file__).resolve().parent
 WHEEL = {'white': 0, 'red': 20, 'blue': 55, 'amber': 110}
@@ -39,9 +40,10 @@ def preview(rgbw):
 def build():
     data = json.loads((BASE / 'biblioteca.json').read_text(encoding='utf-8'))
     validate(data)
-    # A mesa web recebe as mesmas cores do catálogo sem carregar arquivos extras.
+    # Cinco pontos do percurso completo. A abertura varia conforme a partitura.
+    curves = gradients(data["paletas"])
     panel = BASE.parents[1] / 'controle-web/operadores.js'
-    samples = [[p['uso'].split(' · ')[-1], *[preview(p['par'][i]) for i in (2,0,5,1,3)]]
+    samples = [[p['uso'].split(' · ')[-1], *[preview(rgb+[0]) for rgb in curves[p['id']][::8]]]
                for p in data['paletas']]
     line = 'const paletteSamples = ' + json.dumps(samples, ensure_ascii=False) + ';'
     script, count = re.subn(r'^const paletteSamples = .*?;$', lambda _: line,

@@ -33,40 +33,29 @@ function paletteField(id, x, cycle, field) {
     default: return field*.51 + radius*.43;
     }
 }
-// Profundidade, destaque, peso da secundária no meio-tom e abertura por
-// partitura (Rupture a Sanctum). Ouro sobre violeta pede menos curso que
-// dois tons de azul. Os valores são independentes do dimmer e do BPM.
-var paletteVoices = {
-    majestade:  [.52,.92,.12, [1.04,.39,.70,1.06,.55,.62,.73,1,.55,.70]],
-    presenca:   [.84,.85,.22, [1.06,.37,.66,1.08,.45,.53,.55,1.08,.44,.62]],
-    gloria:     [.96,.91,.65, [1.14,.64,1,1.20,.78,.85,.90,1.12,.80,1]],
-    avivamento: [.98,.98,1,   [1.22,.68,1,1.32,.79,.87,.88,1.23,.76,1]],
-    eternidade: [.85,.83,.24, [1.12,.41,.75,1.12,.48,.57,.55,1.11,.47,.70]],
-    graca:      [.87,.92,.95, [1.15,.58,.87,1.2,.64,.68,.69,1.13,.61,.89]],
-    esperanca:  [.87,.98,.85, [1.12,.53,.84,1.15,.64,.72,.76,1.09,.64,.85]],
-    santidade:  [.97,1,.48,   [1.16,.64,1,1.18,.76,.76,.84,1.1,.76,1]]
+// Alcance do gradiente por partitura, na ordem Rupture a Sanctum.
+// Um só relógio: seguir a fase desenhada pela Original, inclusive no TAP.
+var paletteWidths = {
+    majestade:  [.97,.17,.35,.44,.30,.36,.49,.95,.20,.21],
+    presenca:   [1.37,.47,.74,.89,.71,.86,1.13,1.01,.61,.70],
+    gloria:     [1.28,.38,.78,1.10,.46,.50,.46,1.01,.26,.47],
+    avivamento: [1.37,.56,.92,1.04,.68,.53,.53,1.01,.48,.68],
+    eternidade: [1.55,.46,.80,.98,.61,.68,.74,1.19,.35,.50],
+    graca:      [1.46,.40,.82,.98,.51,.53,.56,1.04,.29,.44],
+    esperanca:  [1.25,.31,.65,.77,.50,.41,.41,1.01,.28,.40],
+    santidade:  [1.52,.40,.64,1.01,.50,.59,.59,1.10,.32,.53]
 };
 function paletteScore(p,index,row,state) {
-    var preset=resonanceStates[state], start=preset.colors[0], recipe=p.par;
-    var voice=paletteVoices[p.id], width=voice[3][state-10];
+    var preset=resonanceStates[state], start=preset.colors[0];
     var hue=(Math.abs(row[1]-start[0])+Math.abs(row[2]-start[1])+
         Math.abs(row[3]-start[2]))/preset.colorSpan;
-    var phase=lightClamp(.5+(hue-.5)*width);
+    var curve=resonanceGradients[p.id], width=paletteWidths[p.id][state-10];
+    var phase=lightClamp(.5+(hue-.5)*width)*(curve.length-1);
+    var step=Math.min(curve.length-2,Math.floor(phase));
     var radius=Math.abs(2*index/15-1);
-    // Seguir a onda já desenhada pelos PARs. A profundidade nas laterais
-    // preserva a simetria das facetas e não introduz outro relógio de cor.
-    var depth=voice[0]*(1-phase)*(1-phase);
-    var accent=voice[1]*phase*phase*phase;
-    var a=phase<.5 ? recipe[0] : recipe[5], b=phase<.5 ? recipe[5] : recipe[1];
-    var mix=phase<.5 ? 2*phase : 2*phase-1;
-    var color=[];
-    for (var i=0;i<3;i++) {
-        var tone=a[i]+(b[i]-a[i])*mix;
-        tone+=(recipe[1][i]-recipe[5][i])*voice[2]*(1-Math.abs(phase*2-1));
-        tone+=(recipe[2][i]-tone)*depth;
-        tone+=(recipe[3][i]-tone)*accent;
-        color[i]=Math.round(tone+(recipe[2][i]-tone)*.15*radius);
-    }
+    var color=paletteMix(curve[step],curve[step+1],phase-step);
+    // Relevo lateral sem trocar a ordem dos tons.
+    for (var i=0;i<3;i++) color[i]=resonanceMix(color[i],p.par[2][i],.12*radius);
     return color;
 }
 function paletteTone(p, index, row, time, state, flow) {

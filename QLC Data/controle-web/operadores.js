@@ -635,7 +635,7 @@ window.addEventListener('load', () => setInterval(() => {
 let resonanceView = null;
 
 // Amostras geradas por ressonancia/paletas/gerar.py a partir dos PARs.
-const paletteSamples = [["violeta real e ouro", "#450085", "#8900f3", "#a500fd", "#ce00e0", "#ffc500"], ["azul profundo e lavanda", "#0e0e6c", "#0a07dc", "#472bf3", "#966dff", "#b4c5ff"], ["champagne e âmbar", "#a74100", "#ffce5a", "#ffac0a", "#ff7b00", "#ffe99a"], ["rubi, fogo e magenta", "#94001a", "#ff0024", "#ff0050", "#ee0096", "#ff5f00"], ["azul elétrico e ciano", "#00377b", "#0081ff", "#00c4ff", "#00fff6", "#7bffff"], ["rosa, coral e lilás", "#a00e70", "#ff4b9b", "#fc50c6", "#de69ff", "#ff8967"], ["jade e turquesa", "#006f4f", "#00d858", "#00e889", "#00ceba", "#adf810"], ["pérola e azul glacial", "#4a6490", "#c5dbff", "#98c7dd", "#78a8cb", "#ffe5be"]];
+const paletteSamples = [["violeta real e ouro", "#2e00c6", "#5500de", "#8900f3", "#f92934", "#ffc200"], ["azul profundo e lavanda", "#0045de", "#0029dd", "#0a07dc", "#a83ae7", "#f17192"], ["champagne e âmbar", "#cc1000", "#e66507", "#ffce5a", "#fae28f", "#f6eec2"], ["rubi, fogo e magenta", "#ab00e9", "#f40086", "#ff0024", "#ff4600", "#ff8b00"], ["azul elétrico e ciano", "#5400d9", "#2c41ec", "#0081ff", "#00e8fe", "#00fd69"], ["rosa, coral e lilás", "#701ae0", "#eb3af0", "#ff4b9b", "#ff5746", "#ff8922"], ["jade e turquesa", "#0082c7", "#00cfc9", "#00d858", "#71eb33", "#d8ff00"], ["pérola e azul glacial", "#073bc9", "#2b72ca", "#78a8cb", "#84e2ae", "#f8bf5c"]];
 
 // Fechar no clique evita deslocar o alvo entre pointerdown e pointerup.
 let expandedPicker = null;

@@ -90,7 +90,7 @@ O motor 960 preserva os quatro COBs e fixa os MOVEs 2 e 3 na memória Ministro (
 
 O motor 960 memoriza a composição anterior da sessão em `memoria.js`. U3 247–248 publica os ajustes e a identidade da composição anterior. O botão de retorno usa um único pedido por destino. A cena, o andamento e a energia orientam uma sugestão visual local sem disparo de comandos. O retorno preserva o geral e um TAP ativo.
 
-Nas dez ressonâncias da grade, os PARs seguem a mesma fase da partitura em Original e nas oito paletas. A calibração por par de ressonância e paleta conserva o desenho do TAP e da evolução orgânica. O branco de Kaleido é um reflexo curto e o de Ember acompanha as brasas. A troca de paleta preserva os dimmers dos PARs e os eixos dos MOVEs.
+Nas dez ressonâncias da grade, os PARs seguem a mesma fase da partitura em Original e nas oito paletas. Os PARs da grade usam curvas OKLCH pré-calculadas em `ressonancia/paletas/trajetorias.py` com 80 aberturas em `compor.js`. O teste `verificacao/validar-contraste-espacial.cjs` compara a dispersão RGB normalizada dos 16 PARs, sem estimar fotometria. A calibração por par de ressonância e paleta conserva o desenho do TAP e da evolução orgânica. O branco de Kaleido é um reflexo curto e o de Ember acompanha as brasas. A troca de paleta preserva os dimmers dos PARs e os eixos dos MOVEs.
 
 A curva de movimento vai de Rupture a Sanctum, na ordem da grade. Ignition tem dois ataques de brilho nos MOVEs e maior percurso acumulado que Echo. No TAP, a proteção de velocidade dos MOVEs usa um limiar comum às dez ressonâncias. A medição do BPM, os períodos de luz, os limites dos eixos e as memórias permanecem iguais. A comparação em software usa os comandos de 16 bits.
 
