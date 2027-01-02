@@ -124,10 +124,30 @@ var organicProfiles = [
     [.68,.52,.48,.36],  // Ember
     [.46,.38,.46,.22]   // Sanctum
 ];
+// A última volta de cada arco recolhe o fundo e deixa um desenho de cor.
+// Voltas, força do repouso e eixo do desenho (0 lateral, ±1 radial).
+// Só o repouso parte da seleção. Não reiniciar a fase da luz ou dos eixos.
+var depthStart = 0;
+var depthProfiles = [
+    [10,.92, 1],    // Rupture: fenda no centro
+    [12,.88,-1],    // Ignition: brasa central
+    [12,.84, 0],    // Echo: cauda lateral
+    [ 9,.80, .75],  // Kaleido: leque deslocado
+    [10,.78,-.25],  // Pendulum: retorno à esquerda
+    [ 8,.83,-1],    // Gravity: núcleo
+    [11,.74, .32],  // Rain: cortina assimétrica
+    [ 7,.66, 0],    // Horizon: linha quente à direita
+    [10,.60,-.72],  // Ember: calor recolhido
+    [ 8,.54, 1]     // Sanctum: arco claro
+];
 function organicFlow(state,time) {
     var profile=organicProfiles[state-10], t=time/resonanceTempo*profile[0];
     var strength=stageExpression*resonanceSmooth(t/4);
+    var depth=depthProfiles[state-10], cycle=(time-depthStart)/resonanceStates[state].period;
+    var left=depth[0]-cycle%depth[0];
+    var rest=left<1 ? strength*depth[1]*resonanceSmooth((1-left)/.42)*resonanceSmooth(left/.26) : 0;
     return {t:t, hue:strength*profile[1], motion:strength*profile[2],
+        rest:rest, axis:depth[2], depth:strength*(.20+.18*stageContrast[state]),
         panel:strength*profile[3], sweep:resonanceBreath(t/7),
         reach:resonanceBreath(t/13), pair:resonanceBreath(t/19),
         space:resonanceBreath(t/23), turn:resonanceBreath(t/37)};
@@ -206,11 +226,20 @@ function scoreLight(row,state,index,cycle,musical,amount,flow) {
     hue = resonanceSmooth(.5+(hue-.5)*separation);
     flow=flow || organicFlow(state,cycle*preset.period);
     hue=organicColor(preset.light,flow,x,i,radius,hue);
+    // A frente de fala continua na partitura. Nos PARs, repousam a cor e
+    // o branco, mantendo o dimmer e o percurso cromático da paleta.
+    if (flow.rest && (par || panel)) {
+        var field=x+(radius-x)*Math.abs(flow.axis);
+        if (flow.axis<0) field=1-field;
+        hue+=flow.rest*(field-hue);
+        white+=flow.rest*((preset.light===sanctum && par ? .77 : 0)-white);
+    }
     hue = .5 + (hue-.5)*stageExpression;
     if (panel) {
         if (preset.light===echo) level *= .78+.22*hue;
         var density=1-flow.panel*(1-flow.space)*(.3+.7*(lane===0 || lane===3 ? flow.pair : 1-flow.pair));
-        level*=density;
+        // O dimmer faz o contraponto sem cortar os picos do branco dedicado.
+        level*=density*(1-flow.depth*flow.reach)*(1-flow.rest);
         white*=density;
     }
     if (!par && !panel) {

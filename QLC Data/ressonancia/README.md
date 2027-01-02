@@ -144,6 +144,14 @@ Na segunda coleção, **Expressão** também regula a profundidade da variação
 
 O motor 960 calcula as curvas de 7, 13, 19, 23 e 37 segundos uma vez por quadro, com escala temporal própria de cada composição. Os motivos rápidos continuam seguindo o TAP. Estático congela a evolução após a desaceleração. Os acentos continuam sobrepostos à composição. O campo de cor atua na receita original e nas oito paletas. A densidade reduz a participação dos painéis em momentos alternados, sem alterar o dimmer dos PARs, o Master ou as memórias dos MOVEs.
 
+#### Planos e repouso
+
+Os painéis avançam quando os feixes recuam em pares. Na última volta do arco, o branco e a cor dos PARs assentam em um desenho da própria paleta. Painéis e feixes recuam sem apagar. Os dimmers dos PARs, os COBs, as posições e as rodas continuam na partitura. Os acentos manuais e a proteção de Ministração mantêm prioridade.
+
+Em Normal, a primeira volta de repouso de Rupture começa aos 18 s e termina aos 20 s. Em Sanctum vai dos 42 aos 48 s. Selecionar outra composição reinicia a contagem do repouso sem zerar a fase dos movimentos ou o TAP. A contagem usa a velocidade da luz. Em Estático ela congela. Em Expressão 0% esse desenho fica desativado.
+
+Para conferir, rode `node verificacao/validar-profundidade.cjs`. O teste compara o mesmo instante com e sem a camada, incluindo a entrada, o repouso e a retomada. A variação medida é a soma das diferenças absolutas de RGBW dos PARs, dimmer e RGBW dos painéis e dimmer dos MOVEs entre quadros. Não é uma medida de luminosidade no salão.
+
 Teste local sem saída com `node verificacao/validar-performance.cjs` e `node verificacao/validar-evolucao.cjs` a partir de QLC Data. O segundo percorre quatro minutos por composição em passos de 40 ms. O gerador do projeto inclui as duas prévias 2D. Regenere também o [Salão 3D](sala3d/README.md) a partir do HTML Performance atualizado.
 
 Os quatro acentos seguem o desenho espacial de cada uma das dez ressonâncias. Impacto diferencia a cauda branca, Expansão molda a frente, Suspensão escolhe as regiões de repouso e Crescendo escalona a chegada ao clímax. O TAP segue independente.

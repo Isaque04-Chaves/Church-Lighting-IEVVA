@@ -209,6 +209,7 @@ const engine = {
   },
   getFunctionAttribute(id, index) {
     if (id === 992) return 0;
+    if (id === 1151) { assert.equal(index, 2); return 0; } // Ministração desligada
     if (id === 1100) return index === 2 ? 100 : 0;
     if (id === 982) return attr[index];
     assert([968,969].includes(id));

@@ -262,7 +262,8 @@ function resonanceRenderMove(row, state, time, index, position, routeTime, flow)
         // O Teto pode estar no limite do Tilt. O Pan sustenta a resposta.
         if (!outer) pan = side * 0.45 * Math.sin(angle - Math.PI / 2);
     }
-    var formation = preset.colors ? stageMotion(preset,time/preset.wave,index,outer,side,flow || organicFlow(state,time)) :
+    if (preset.colors && !flow) flow=organicFlow(state,time);
+    var formation = preset.colors ? stageMotion(preset,time/preset.wave,index,outer,side,flow) :
         resonanceFormation(kind, time / preset.wave, index, pan, tilt);
     if (formation) {
         pan = formation[0];
@@ -303,6 +304,15 @@ function resonanceRenderMove(row, state, time, index, position, routeTime, flow)
             kind===gravity ? resonanceBreath(beat) : resonanceBreath(beat+index*.21);
         var floor = kind===ember ? .50 : kind===sanctum ? .86 : .68;
         dimmer = Math.round(255*(floor+(1-floor)*lift));
+    }
+    if (preset.colors) {
+        // Contraponto dos painéis. A luz recua em pares, sem alterar os eixos
+        // ou fechar o obturador. O gesto do operador continua por cima.
+        var pairDepth=outer ? flow.pair : 1-flow.pair;
+        var retreat=flow.depth*(1-flow.reach)*(.55+.45*pairDepth);
+        var restLevel=outer ? 38 : 68;
+        var beam=dimmer*(1-retreat);
+        dimmer=resonanceMix(beam,Math.min(beam,restLevel),flow.rest);
     }
     if (accentGain) dimmer=resonanceMix(dimmer,accentLevel,accentGain);
     var secondLook = false, pairedLook = 0;

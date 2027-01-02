@@ -674,6 +674,7 @@ function activateState(command, now, restored) {
     resonanceFade = stageTransition(previousState,command-1,resonanceComposed,now,style,!!resonanceFade);
     resonanceMode = command - 1;
     if (previousState < 0) resonanceTime = resonanceMoveTime = resonanceWaveTime = 0;
+    depthStart = resonanceTime;
     resonancePositions = {};
     resonanceArmAt = now + engineTiming.armMs;
     resonanceService = null;
