@@ -1,11 +1,126 @@
-/* Base dos widgets e das páginas construídas a partir da Virtual Console.
-   As camadas em palco.css controlam a superfície final de operação. */
-:root { color-scheme: dark; --text-size-default: 16px !important; --icon-size-default: 28px !important; }
+/* Escala, temas e medidas do painel. Pulse é a base dos cinco acabamentos.
+   Para estilos que substituem os valores embutidos do WebAccess, !important
+   prioriza as camadas da esquerda para a direita. */
+@layer mesa, relevo, instrumento, palco;
+
+:root {
+  color-scheme: dark;
+  --operator-ui-scale: .8;
+  --font-main: "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-main);
+  --text-size-default: 16px !important;
+  --icon-size-default: 28px !important;
+  --key-size: 56px; /* 44,8 px na escala de operação. */
+}
+body {
+  margin: 0;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  --hit: var(--key-size);
+  --unit: clamp(8px, 1vw, 16px);
+  --curve: 14px;
+  --speed: 160ms;
+
+  --base: #101b2b;
+  --surface: #1d2b3d;
+  --raised: #30455c;
+  --edge: #283140;
+  --ink: #f3f6fc;
+  --muted: #c1cde0;
+  --accent: #69e1e5;
+  --glow: #483291;
+  --gold: #ffc58a;
+  --danger: #ff526f;
+  --warning: #ff9896;
+  --ready: #6de5bb;
+  --tempo-light: #8adfff;
+  --tempo-dark: #399cff;
+  --tempo-ink: #051b34;
+
+  --track: color-mix(in srgb,var(--ink) 16%,transparent);
+  --halo: color-mix(in srgb,var(--accent) 14%,transparent);
+  --rim: color-mix(in srgb,var(--accent) 36%,var(--edge));
+  --glass: linear-gradient(125deg,#ffffff08,transparent 55%),var(--surface);
+  --deck: color-mix(in srgb,var(--surface) 82%,var(--base));
+  --key-face: linear-gradient(170deg,color-mix(in srgb,var(--raised) 92%,white),var(--raised));
+  --lift-key: inset 0 1px 1px #ffffff22,0 2px 4px #0003;
+  --well: inset 0 2px 5px #0004;
+}
+body[data-look=studio] {
+  --base: #191919;
+  --surface: #282725;
+  --raised: #3e3a34;
+  --accent: #ffcd83;
+  --muted: #d4ccc1;
+  --curve: 11px;
+  --glow: #784622;
+  --gold: #ffba75;
+  --tempo-light: #ffda92;
+  --tempo-dark: #ff9246;
+  --tempo-ink: #321804;
+}
+body[data-look=orbit] {
+  --base: #161429;
+  --surface: #26233e;
+  --raised: #3c3656;
+  --accent: #c9b6ff;
+  --muted: #d5cdea;
+  --curve: 17px;
+  --glow: #6e269c;
+  --tempo-light: #ead1ff;
+  --tempo-dark: #b298ff;
+  --tempo-ink: #1d1039;
+}
+body[data-look=piano] {
+  --base: #0b0b0d;
+  --surface: #17171a;
+  --raised: #28282b;
+  --accent: #f9f4e9;
+  --ink: #fcfbf8;
+  --muted: #cccbd2;
+  --curve: 10px;
+  --gold: #deb994;
+  --glow: #6999be;
+  --tempo-light: #fff7de;
+  --tempo-dark: #ccb58e;
+  --tempo-ink: #241e18;
+  --glass: linear-gradient(173deg,#202328 0%,#101215 37%,#070809 65%,#141619);
+  --silver: linear-gradient(175deg,#fff,#d4e0ea 48%,#abb9c6 51%,#eff7ff);
+  --lift-key: inset 0 1px 1px #ffffff27,inset 0 -1px 1px #0004,0 3px 6px #0005;
+}
+body[data-look=white-piano] {
+  color-scheme: light;
+  --base: #efeeeb;
+  --surface: #fffefa;
+  --raised: #e4e7e9;
+  --edge: #d7d5d0;
+  --ink: #17212e;
+  --muted: #485460;
+  --accent: #08655e;
+  --curve: 10px;
+  --gold: #924606;
+  --glow: #bed9ee;
+  --danger: #a61838;
+  --warning: #9b222b;
+  --ready: #116943;
+  --tempo-light: #126c75;
+  --tempo-dark: #083946;
+  --tempo-ink: #fff;
+  --track: #cdd3d8;
+  --glass: linear-gradient(173deg,#fff,#f9fbfd 45%,#e4eaf0 65%,#fafcff);
+  --well: inset 0 2px 5px #18212b22,inset 0 -1px 1px white;
+  --lift-key: inset 0 1px white,0 2px 5px #121f3626;
+}
+@media (min-width:740px) and (max-height:540px) {
+  body { --unit: 8px; }
+}
+
+/* Estrutura dos widgets da Virtual Console. */
 * { box-sizing: border-box; }
-body { margin: 0; }
 [hidden] { display: none !important; }
 #app { height: auto; overflow: visible; }
-.topbar { position: sticky; top: 0; z-index: 100; height: auto !important; display: flex; flex-wrap: wrap; gap: 12px; padding: 12px 18px; background: #102342; }
+.topbar { flex-wrap: wrap; }
 .brand { flex: 1 1 180px; }
 .brand-title { font-size: 20px; }
 .brand-sub { font-size: 12px; }
@@ -15,7 +130,7 @@ body { margin: 0; }
 #wsStatus { height: auto; min-width: 92px; border-radius: 8px; text-align: center; }
 #connectionNotice { margin: 12px; padding: 16px; background: #733f48; }
 #vcRoot { position: relative; overflow: visible; width: 100%; min-height: calc(100dvh - 90px); }
-.operator-page { position: relative !important; width: 100% !important; height: auto !important; min-height: calc(100dvh - 122px); display: flex; flex-direction: column; gap: 16px; }
+.operator-page { position: relative !important; height: auto !important; min-height: calc(100dvh - 122px); display: flex; flex-direction: column; gap: 16px; }
 .operator-page .vc-widget { position: relative !important; inset: auto !important; width: auto !important; height: auto !important; min-width: 0; font-family: inherit !important; font-size: 16px !important; }
 .operator-page .vc-frame-content { position: relative !important; inset: auto !important; width: 100%; height: auto !important; }
 .operator-page .vc-label { padding: 8px; white-space: normal; text-align: center; line-height: 1.4; }
@@ -29,14 +144,14 @@ body { margin: 0; }
 .operator-safety .vc-button { position: relative !important; inset: auto !important; width: auto !important; font: 700 15px "Inter", system-ui, sans-serif !important; cursor: pointer; border-radius: 7px; }
 
 .operator-effects { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.operator-rhythms summary { min-height: 44px; padding: 12px; color: #b0c4e0; font-size: 14px; cursor: pointer; }
-.operator-cult-body { display: grid; grid-template-columns: 1fr 160px; gap: 16px; flex: 1; }
+.operator-rhythms summary { min-height: 44px; padding: 12px; color: #b0c4e0; cursor: pointer; }
+.operator-cult-body { display: grid; gap: 16px; flex: 1; }
 .operator-scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.operator-scene { border-radius: 10px; padding: 12px; display: flex; align-items: stretch; }
+.operator-scene { border-radius: 10px; display: flex; align-items: stretch; }
 .operator-scene > .vc-frame-content { display: flex; flex-direction: column; }
 .operator-scene .vc-button { flex: 1; min-height: 130px; font-size: 22px !important; }
 .operator-scene .vc-label { font-size: 14px !important; }
-.operator-master { border-radius: 10px; padding: 12px; }
+.operator-master { border-radius: 10px; }
 .operator-pars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; flex: 1; }
 .operator-par { padding: 12px; border-radius: 10px; outline: none; border: 1px solid #3b5264; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .operator-par > .vc-frame-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -52,7 +167,7 @@ body { margin: 0; }
 .operator-panel .operator-effects { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .operator-panel .operator-rhythms { grid-column: 1 / -1; }
 .operator-moves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.operator-move { padding: 12px; border-radius: 10px; }
+.operator-move { padding: 12px; }
 .operator-move > .vc-frame-content { flex-direction: column; gap: 10px; }
 .operator-page .vc-xypad { height: 290px !important; width: 100% !important; }
 .operator-move > .vc-button { margin-top: 12px; }
@@ -61,7 +176,6 @@ body { margin: 0; }
 .operator-focus::before { content: 'FOCOS · aguardando instalação e calibração'; display: block; padding: 8px; }
 .operator-focus > .vc-frame-content { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .operator-page .vc-slider { height: 200px !important; margin-top: 8px; padding: 8px 2px; }
-.operator-page .operator-master .vc-slider { height: 420px !important; }
 .operator-page .vc-slider .slider-track { min-height: 120px; }
 .operator-page .vc-slider input.range-vertical { --slider-length: 130px !important; --slider-thumb-width: 32px !important; --slider-thumb-height: 28px !important; }
 .operator-page .operator-master input.range-vertical { --slider-length: 340px !important; }
@@ -70,12 +184,10 @@ body { margin: 0; }
 }
 @media (max-width: 1100px) {
   .operator-pars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .operator-scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .operator-moves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .operator-panels { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
-  .topbar { gap: 6px; padding: 8px 12px; }
   .brand { flex-basis: 180px; }
   .pages-wrap { order: 3; flex-basis: 100%; }
   .operator-safety-host { order: 4; flex-basis: 100%; }
@@ -86,9 +198,7 @@ body { margin: 0; }
   .operator-heading > .vc-label:nth-child(2) { display: none !important; }
   .operator-safety { grid-column: 1; grid-row: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .operator-effects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .operator-cult-body { grid-template-columns: 1fr; }
   .operator-master { order: -1; }
-  .operator-page .operator-master .vc-slider { height: 190px !important; }
   .operator-page .operator-master input.range-vertical { --slider-length: 120px !important; }
   .operator-scene .vc-button { min-height: 90px; font-size: 17px !important; }
   .operator-scene .vc-label { font-size: 12px !important; }
@@ -185,7 +295,6 @@ body { margin: 0; }
 .operator-heading > .vc-label:first-child { margin: 0; }
 .move-numbers input, .move-numbers button { min-height: 44px; }
 @media (max-width: 700px) and (orientation: portrait) {
-  .topbar { display: grid; }
   .brand { min-width: 0; }
   .brand-title { font-size: 17px; }
   .brand-sub { font-size: 11px; }
@@ -196,10 +305,7 @@ body { margin: 0; }
   .operator-heading > .vc-label:first-child { padding: 6px; font-size: 18px !important; }
   .operator-cult-body { gap: 10px; }
   .operator-scenes { gap: 10px; }
-  .operator-scene { padding: 8px; }
   .operator-page .operator-scene .vc-button { min-height: 72px; }
-  .operator-page .operator-master .vc-slider { height: 154px !important; }
-  .operator-page .operator-master .slider-track { min-height: 80px; }
   .operator-page .operator-master input.range-vertical { --slider-length: 80px !important; }
 }
 @media (orientation: landscape) and (max-height: 600px) and (max-width: 1100px) {
@@ -220,9 +326,6 @@ body { margin: 0; }
 /* Densidade compacta para telefone, sem zoom global nem perda de controles. */
 @media (max-width: 1100px) {
   :root { --text-size-default: 14px !important; --icon-size-default: 22px !important; }
-
-  .operator-page .vc-widget { font-size: 13px !important; }
-  .operator-page .vc-button { min-height: 44px; padding: 7px 5px; font-size: 12px !important; }
   .operator-page .vc-label { padding: 5px; }
   .operator-heading > .vc-label:first-child { font-size: 15px !important; padding: 4px; }
   .operator-scene, .operator-master, .operator-panel, .operator-par, .operator-move { padding: 6px; }
@@ -238,17 +341,16 @@ body { margin: 0; }
 
   .operator-move-adjustments .vc-slider { min-height: 180px; }
   .move-numbers { gap: 5px; padding: 6px 0; }
-  .move-numbers label { font-size: 11px; gap: 3px; }
+  .move-numbers label { gap: 3px; }
   /* 16 px prevents Safari auto-zoom when focusing numeric fields. */
   .move-numbers input { font-size: 16px; min-height: 36px; padding: 5px 7px; }
-  .move-numbers button { font-size: 12px; padding: 6px; min-height: 44px; }
+  .move-numbers button { padding: 6px; }
   .move-number-status { font-size: 11px; min-height: 14px; }
-  .operator-rhythms summary { font-size: 12px; padding: 8px; }
+  .operator-rhythms summary { padding: 8px; }
   .brand-title { font-size: 14px; }
   .brand-sub { font-size: 10px; }
 }
 @media (max-width: 700px) and (orientation: portrait) {
-  .topbar { grid-template-columns: 104px minmax(0, 1fr) 80px; padding: 5px 8px; gap: 5px; }
   .brand { grid-column: 1 / 3; grid-row: 1; }
   #wsStatus { grid-column: 3; grid-row: 1; }
   .pages-wrap { grid-column: 1; grid-row: 2; }
@@ -263,11 +365,10 @@ body { margin: 0; }
 /* Quatro destinos sempre visíveis no iPhone 16e. */
 
 @media (max-width: 1100px) {
-  .topbar { display: grid; grid-template-columns: 78px minmax(0,1fr); gap: 0 8px; padding: 0 max(6px,env(safe-area-inset-right)) 4px max(6px,env(safe-area-inset-left)); }
 
   .pages-wrap { grid-column: 1 / -1; grid-row: 1; width: 100%; order: initial; }
 
-  .page-tab { width: 100%; min-width: 0; min-height: 44px; padding: 12px 2px; font: 600 11px "Inter", system-ui, sans-serif; letter-spacing: 0; white-space: nowrap; text-align: center; border-radius: 0; }
+  .page-tab { width: 100%; min-width: 0; font: 600 11px "Inter", system-ui, sans-serif; letter-spacing: 0; text-align: center; border-radius: 0; }
   .page-tab.active { background: #193655; }
   .page-tab.active::after { background: #8bc5ff; height: 2px; }
   #wsStatus { grid-column: 1; grid-row: 2; min-width: 0; box-shadow: none; background-image: none; }
@@ -277,21 +378,15 @@ body { margin: 0; }
   .operator-safety .vc-button::before { border-width: 1px; }
   .operator-page .operator-heading { display: none; }
   .operator-page { gap: 6px; }
-
-  .operator-page .operator-scene { padding: 3px; }
-  .operator-page .operator-scene .vc-button { min-height: 48px; font-size: 12px !important; }
   .operator-scene .vc-label { display: none; }
   .operator-page .vc-button { border-radius: 5px; }
   .operator-page .vc-button::before { border-width: 1px; border-radius: 4px; }
   .operator-page .vc-button::after { border: 0; }
-  .operator-cult-body { grid-template-columns: 1fr; }
-  .operator-master { order: -1; display: grid; grid-template-columns: 48px minmax(0,1fr); align-items: center; padding: 0 6px; }
-  .operator-master > .vc-frame-content { display: contents; }
+  .operator-master { order: -1; align-items: center; }
   .operator-master .vc-label { font-size: 10px !important; padding: 2px; }
-  .operator-page .operator-master .vc-slider { display: grid; grid-template-columns: minmax(0,1fr) 36px; align-items: center; gap: 8px; height: 54px !important; min-height: 0; margin: 0; background: transparent !important; }
-  .operator-master .slider-caption { display: none; }
-  .operator-master .slider-value { grid-column: 2; grid-row: 1; font-size: 12px; }
-  .operator-page .operator-master .slider-track { grid-column: 1; grid-row: 1; min-height: 44px; }
+  .operator-page .operator-master .vc-slider { align-items: center; gap: 8px; }
+  .operator-master .slider-value { grid-column: 2; grid-row: 1; }
+  .operator-page .operator-master .slider-track { grid-column: 1; grid-row: 1; }
   .operator-page .operator-master input.range-vertical { writing-mode: horizontal-tb; direction: ltr; width: 100%; height: 44px; }
   .operator-master input.range-vertical::-webkit-slider-runnable-track { width: 100%; height: 5px; background: linear-gradient(to right,var(--accent) var(--slider-fill,0%),#385477 var(--slider-fill,0%)); }
   .operator-master input.range-vertical::-webkit-slider-thumb { margin: -9px 0 0; width: 26px; height: 22px; }
@@ -302,11 +397,9 @@ body { margin: 0; }
   .operator-move > .vc-frame-content { gap: 4px; }
   .operator-move > .vc-frame-content > .vc-label { padding: 3px; font-size: 12px !important; }
   .operator-move > .vc-button { margin-top: 0; }
-  .operator-move { padding: 4px; }
-  .operator-par > .vc-frame-content { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (orientation: landscape) and (max-height: 600px) and (max-width: 1100px) {
-  .topbar { grid-template-columns: minmax(320px,1fr) 70px minmax(220px,.8fr); gap: 6px; padding-top: 2px; padding-bottom: 2px; }
+  .topbar { padding-bottom: 2px; }
   .pages-wrap { grid-column: 1; grid-row: 1; }
   #wsStatus { grid-column: 2; grid-row: 1; }
   .operator-safety-host { grid-column: 3; grid-row: 1; }
@@ -339,9 +432,9 @@ body { margin: 0; }
 .operator-page [hidden] {display:none !important;}
 
 .operator-scene-window {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
-.operator-scene-window .vc-button {min-height:150px;font-size:20px;}
+.operator-scene-window .vc-button {min-height:150px;}
 @media(max-width:1100px){.operator-scene-window{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:500px){.operator-scene-window .vc-button{min-height:90px;font-size:16px;}}
+@media(max-width:500px){.operator-scene-window .vc-button{min-height:90px;}}
 
 .operator-move-colors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
 .operator-move-combinations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
@@ -373,7 +466,6 @@ body { margin: 0; }
 }
 
 /* Tipografia local dos controles nativos. */
-:root { --font-main: "Inter", system-ui, sans-serif; --font-mono: "Inter", system-ui, sans-serif; }
 body, button, input, select, textarea, .vc-widget, .operator-safety .vc-button, .page-tab {
   font-family: "Inter", system-ui, sans-serif !important;
   font-variant-ligatures: none;
@@ -400,11 +492,7 @@ body, button, input, select, textarea, .vc-widget, .operator-safety .vc-button, 
   .operator-page .vc-widget {font-size:11px !important;}
   .operator-page:not([data-console="MOVIMENTO AVANÇADO"]) .vc-button {font-size:9px !important;}
   .operator-page[data-console="MOVIMENTO AVANÇADO"] .vc-button {font-size:10px !important;}
-
-  .move-numbers label,.move-scene-editor label {font-size:10px;}
-  .move-numbers button,.move-scene-editor button,.operator-move-tabs button {font-size:10px;}
   .move-scene-editor p {font-size:11px;line-height:1.4;}
-  .operator-page .operator-scene {padding:3px;}
   .operator-panel,.operator-par,.operator-master,.operator-move {padding:6px;}
   .operator-page .vc-frame-content {gap:4px;}
 }
@@ -430,7 +518,6 @@ html {scroll-padding-top:110px;scroll-padding-bottom:16px;}
 .operator-page button,.operator-page input,.operator-page select,.operator-page .vc-button {scroll-margin-top:110px;scroll-margin-bottom:16px;}
 
 /* Inter com algarismos tabulares. */
-body {font-optical-sizing:auto;font-weight:400;}
 .operator-page .vc-label,.operator-page .slider-caption {font-weight:400 !important;}
 .operator-page .vc-button,.operator-safety .vc-button,.page-tab,
 .operator-move-tabs button,.move-numbers button,.move-scene-editor button {font-weight:500 !important;}
@@ -450,7 +537,7 @@ body {font-optical-sizing:auto;font-weight:400;}
  .operator-page .slider-value {font-size:16px !important;font-weight:600 !important;}
  .operator-horizontal .slider-caption,.operator-page .operator-master .vc-label {font-size:12px !important;}
  .operator-page[data-console="MOVIMENTOS"] h2 {font-size:14px;margin:16px 0 8px;}
- .operator-rhythms summary {font-size:13px;min-height:44px;display:flex;align-items:center;}
+ .operator-rhythms summary {min-height:44px;display:flex;align-items:center;}
  .page-tab {font-size:10px !important;min-height:44px;padding:8px 4px;white-space:normal;line-height:1.25;}
 
  .operator-scenes > .operator-scene {flex-basis:calc((100% - 8px)/2);}
@@ -482,7 +569,7 @@ body {font-optical-sizing:auto;font-weight:400;}
 .operator-safety .vc-button {display:flex;align-items:center;justify-content:center;gap:6px;overflow-wrap:normal;word-break:normal;}
 .operator-safety .vc-button-icon {position:static !important;inset:auto !important;transform:none !important;margin:0 !important;width:20px;height:20px;flex:0 0 20px;}
 @media(max-width:1400px) {
- .topbar {display:grid;gap:6px 8px;padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));align-items:stretch;}
+ .topbar {align-items:stretch;}
 
  .pages-wrap {grid-column:1/-1;grid-row:1;min-width:0;width:100%;}
  #pagesBar {height:auto !important;min-width:0;align-items:stretch;}
@@ -517,9 +604,6 @@ body {font-optical-sizing:auto;font-weight:400;}
 }
 #pagesBar .page-tab {display:flex;align-items:center;justify-content:center;text-align:center;}
 .operator-move-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;}
-
-/* Escala única: reduz todos os componentes e mantém a largura útil completa. */
-:root { --operator-ui-scale: .8; }
 #app {
  zoom: var(--operator-ui-scale);
  width: auto;
@@ -542,7 +626,6 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
 
 .profile-access[aria-pressed="true"] { border-color: #70c4bb; background: #174b50; }
 @media(max-width:1400px) {
- .topbar {grid-template-columns:78px minmax(0,1fr) 44px;}
  .profile-access {grid-column:3;grid-row:2;min-width:44px;padding:4px;}
  .operator-safety-host {grid-column:2;}
 }
@@ -564,7 +647,7 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.resonance-buttons, .resonance-sliders {
+.resonance-sliders {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -585,31 +668,6 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
   border-radius: 7px;
 }
 .resonance-progress { font-variant-numeric: tabular-nums; }
-#vcRoot .operator-page .resonance-buttons .resonance-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  color: #fff !important;
-  text-shadow: 0 1px 3px #000;
-  border-color: #ffffff42;
-  white-space: nowrap;
-  text-align: left;
-}
-.resonance-card strong { font-size: clamp(16px, 2.2vw, 23px); line-height: 1.1; }
-.resonance-card span { color: #f3edf7; font-size: 12px; font-weight: 550; }
-
-#vcRoot .operator-page .resonance-card.resonance-pending,
-#vcRoot .operator-page .resonance-card.resonance-transition {
-  border-color: #ffe0a2 !important;
-  box-shadow: inset 0 0 0 2px #ffca767d !important;
-}
-@media (min-width: 1050px) {
-  .resonance-buttons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  #vcRoot .operator-page .resonance-buttons .resonance-card {
-    padding-inline: clamp(14px, 1.6vw, 28px) !important;
-  }
-}
 .operator-page .live-tools > .vc-slider {
   min-height: 104px;
   height: auto !important;
@@ -621,22 +679,14 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
 }
 .resonance-sliders { grid-template-columns: minmax(0, 2.4fr) minmax(248px, 1.05fr) minmax(190px, 1fr); }
 .resonance-tempo {
-  display: grid;
   grid-template-columns: 1fr 1fr;
-  align-items: stretch;
   border: 1px solid #745430;
   border-radius: 12px;
-  padding: 6px;
-  gap: 5px;
 }
 #vcRoot .operator-page .resonance-tempo .vc-button {
   --tone: #77471b;
   --tone-light: #965b22;
-  touch-action: manipulation;
   user-select: none;
-  min-height: 62px !important;
-  padding: 4px !important;
-  font-size: clamp(16px, 1.3vw, 21px) !important;
 }
 #vcRoot .operator-page .resonance-tempo .operator-selected {
   border-color: #ffca87;
@@ -645,7 +695,6 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
 #vcRoot .operator-page .resonance-tempo .operator-selected::after { display: none; }
 #vcRoot .operator-page .resonance-tempo .vc-button:active { filter: brightness(1.55); }
 #tapReading {
-  display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
@@ -654,17 +703,9 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
   color: #ffe3b8;
   font-size: 13px;
 }
-#tapReading strong { font-size: clamp(17px, 1.55vw, 25px); }
 @media (min-width: 761px) and (max-width: 1049px) {
   .resonance-sliders { grid-template-columns: minmax(0, 2.6fr) minmax(207px, 1fr) minmax(170px, .95fr); }
   #tapReading { font-size: 12px; }
-  #tapReading strong { font-size: 16px; }
-}
-@media (min-width: 761px) and (max-width: 1049px) and (orientation: landscape) {
-  .resonance-buttons { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  #vcRoot .operator-page .resonance-buttons .resonance-card {
-    padding-inline: 12px !important;
-  }
 }
 .resonance-speeds {
   display: grid;
@@ -681,12 +722,11 @@ body[data-operator-profile="operator"] #pagesBar { grid-template-columns: repeat
 
 /* Mesa IEVVA — navegação e controles compartilhados */
 
-#app #pagesBar {grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#app #pagesBar {grid-template-columns:repeat(5,minmax(0,1fr))}
 body[data-operator-profile="technician"] #app #pagesBar {grid-template-columns:repeat(6,minmax(0,1fr))}
 #pagesBar .page-tab {border-radius:8px;}
 
 #pagesBar .page-tab.active::after {background:#62dfc5;height:3px}
-#app #wsStatus.connected {border:1px solid #246258}
 #app .operator-safety .vc-button {--vc-bg:#115052 !important;--vc-bg-light:#186464 !important}
 
 #app .operator-safety .operator-danger.state-active {--vc-bg:#b31c39 !important;--vc-bg-light:#e3374d !important}
@@ -718,7 +758,7 @@ body[data-operator-profile="technician"] #app #pagesBar {grid-template-columns:r
 #vcRoot [data-id="24"], #vcRoot [data-id="258"] {--tone:#174844;--tone-light:#23675f}
 #vcRoot [data-id="27"] {--tone:#435467;--tone-light:#5b7086}
 #vcRoot :is([data-id="30"],[data-id="475"],[data-id="259"],[data-id="65"],[data-id="221"],[data-id="241"]) {--tone:#632940;--tone-light:#84374a}
-#vcRoot .operator-rhythms {background:#111f32;padding:6px 12px;border:1px solid #293d55;border-radius:10px}
+#vcRoot .operator-rhythms {padding:6px 12px;border:1px solid #293d55;border-radius:10px}
 #vcRoot .operator-rhythms summary {cursor:pointer;display:list-item;}
 #vcRoot .operator-rhythms[open] {padding-bottom:12px}
 #vcRoot .operator-page[data-console="MOVIMENTOS"] .operator-scene-window {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
@@ -787,7 +827,7 @@ body[data-operator-profile="technician"] #app #pagesBar {grid-template-columns:r
 .palette-option:focus-visible, :is(.palette-label,.cult-picker):focus-visible {outline:3px solid #9cd6ff; outline-offset:1px}
 .palette-strip {
   display:flex; flex:1; max-width:55%; justify-content:flex-end;
-  overflow:hidden; color:#bcd3eb; font-size:12px; text-align:right;
+  overflow:hidden; font-size:12px; text-align:right;
 }
 .palette-strip i { flex:1}
 @media(max-width:900px) {
@@ -805,31 +845,12 @@ body[data-operator-profile="technician"] #app #pagesBar {grid-template-columns:r
 @media(min-width:800px){
  #vcRoot .operator-page[data-console="MOVIMENTOS"] .operator-move-combinations:not(.operator-dances) {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-
-/* Duas opções de energia próxima lado a lado em cada coleção. */
-#vcRoot .operator-page .resonance-buttons { grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px }
-#vcRoot .operator-page .resonance-buttons .resonance-card {
-  min-height:clamp(60px,calc((100vh - 385px)/5),132px) !important;
-  gap:2px; padding:7px 12px !important;
-}
-#vcRoot .operator-page .resonance-buttons.resonance-single {grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:760px) {
-  #vcRoot .operator-page .resonance-buttons {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-  #vcRoot .operator-page .resonance-buttons .resonance-card {min-height:55px !important;padding:6px 8px !important}
-  #vcRoot .resonance-card span {font-size:11px}
-}
-
-/* Performance • as três variantes preservam cores de função e emergência. */
-body {--glow:#483291}
-body[data-look=studio] {--base:#100f10;--surface:#211e1c;--edge:#49403b;--glow:#784622}
-body[data-look=orbit] {--base:#0d081a;--surface:#1c1630;--edge:#463064;--glow:#6e269c}
 body,#app,#vcRoot,#vcRoot .operator-page {background:var(--base) !important;color:#f4f7ff}
 
 .brand-title {letter-spacing:-.04em;color:#fff;font-weight:800!important}
-#pagesBar .page-tab {background:var(--base);color:#d6dbea;font-weight:650}
+#pagesBar .page-tab {background:var(--base);color:#d6dbea}
 
 #pagesBar .page-tab.active::after {display:none}
-#app #wsStatus.connected {color:#69ffca;background:#09312b}
 #app .operator-safety .operator-danger {--vc-bg:#8d1235!important;--vc-bg-light:#ce204a!important}
 #vcRoot .operator-page :is(.vc-frame,.vc-slider),.resonance-status,:is(.palette-label,.cult-picker),.palette-option,.resonance-tempo,#profileDialog {
  background:var(--surface)!important;border-color:var(--edge)
@@ -842,10 +863,6 @@ body,#app,#vcRoot,#vcRoot .operator-page {background:var(--base) !important;colo
  --vc-bg:var(--tone,var(--surface))!important;--vc-bg-light:var(--tone-light,var(--edge))!important
 }
 #vcRoot .operator-page .vc-button.operator-selected {box-shadow:inset 0 0 0 3px var(--accent);filter:none}
-#vcRoot .operator-page .resonance-buttons .resonance-card {
- border-radius:12px;overflow:hidden;border:1px solid #ffffff38;
- }
-.energy-meter {display:block;pointer-events:none}
 .palette-strip {border-radius:6px;box-shadow:0 0 0 1px #ffffff29}
 .palette-strip i {height:24px}
 .palette-option[aria-pressed=true],:is(.palette-label,.cult-picker)[aria-expanded=true] {box-shadow:inset 0 0 0 2px var(--accent)}
@@ -855,28 +872,16 @@ body,#app,#vcRoot,#vcRoot .operator-page {background:var(--base) !important;colo
 #profileDialog .local-look input {width:auto;min-height:auto}
 #profileDialog [hidden] {display:none!important}
 .beat-dots {display:flex;justify-content:center;gap:5px;margin-top:5px;pointer-events:none}
-.beat-dots i {width:7px;height:7px;border-radius:50%;background:#fff;opacity:.38}
+.beat-dots i {width:7px;height:7px;border-radius:50%;opacity:.38}
 .beat-dots i.marked {opacity:1}
 @keyframes beat-guide {0%,12% {opacity:1;transform:scale(1.23)} 25%,100% {opacity:.38;transform:none}}
 @media(prefers-reduced-motion:no-preference) {
  .beat-dots.running i {animation-name:beat-guide;animation-iteration-count:infinite}
  .vc-button:active,.palette-option:active,.page-tab:active {transform:scale(.98)}
 }
-@media(min-width:761px) {
- #vcRoot .operator-page .resonance-buttons .resonance-card {padding-inline:clamp(14px,2vw,32px)!important;gap:5px}
+#vcRoot .operator-page .resonance-tempo .vc-button {flex-direction:column;justify-content:center
 }
-#vcRoot .operator-page .resonance-tempo .vc-button {
- display:flex;flex-direction:column;justify-content:center;align-items:center
-}
-body[data-look=studio] #vcRoot .operator-page .resonance-buttons .resonance-card {border-radius:4px}
 body[data-look=orbit] #pagesBar .page-tab.active {box-shadow:0 0 14px var(--glow)}
-
-/* Orbital • painel web. As superfícies usam o tema local e preservam as cores DMX. */
-body {
- --halo:color-mix(in srgb,var(--accent) 14%,transparent);
- --rim:color-mix(in srgb,var(--accent) 36%,var(--edge));
- --glass:linear-gradient(125deg,#ffffff08,transparent 55%),var(--surface);
-}
 #app .topbar {
  border-bottom:1px solid var(--rim);}
 .brand-title::before {
@@ -884,18 +889,9 @@ body {
  background:var(--accent);clip-path:polygon(50% 0,100% 90%,64% 70%,50% 39%,36% 70%,0 90%)
 }
 #pagesBar .page-tab {border:1px solid var(--edge);letter-spacing:.035em}
-#pagesBar .page-tab.active {
- font-weight:800
-}
 #app #wsStatus.connected::before {
  content:'';display:inline-block;width:6px;height:6px;margin-right:5px;
  background:currentColor;border-radius:50%;box-shadow:0 0 7px currentColor
-}
-#app #vcRoot .operator-page {
- background:
-  radial-gradient(ellipse at 90% 0,var(--halo),transparent 52%),
-  linear-gradient(90deg,#8cadff08 1px,transparent 1px) 50% 0/40px 40px,
-  linear-gradient(#8cadff08 1px,transparent 1px) 50% 0/40px 40px,var(--base)!important
 }
 #vcRoot .operator-heading .vc-label:first-child {font-weight:750!important;letter-spacing:-.025em}
 #vcRoot .operator-heading .vc-label:first-child::before {
@@ -920,50 +916,29 @@ body {
  fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;
  filter:drop-shadow(0 0 7px #ffffff88)
 }
-#vcRoot .operator-page .operator-scene .vc-button.operator-selected,
-#vcRoot .operator-page .resonance-buttons .resonance-card.operator-selected {
- box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 28px var(--halo),0 0 15px var(--halo)
-}
 #app :is(.vc-button,.page-tab,.palette-option,.palette-label,.cult-picker):focus-visible {
  outline:3px solid white;outline-offset:-4px
-}
-@media(min-width:1000px) {
- #vcRoot .resonance-buttons {counter-reset:track}
- #vcRoot .resonance-buttons .resonance-card {counter-increment:track}
- #vcRoot .resonance-card strong::before {
-  content:counter(track,decimal-leading-zero);margin-right:12px;
-  color:var(--accent);font:600 .68em monospace;vertical-align:middle;letter-spacing:.04em
- }
 }
 @media(max-width:760px),(max-height:600px) {
  #vcRoot .operator-page .operator-scene .vc-button {gap:4px;letter-spacing:.015em}
  .scene-symbol {width:21px;height:21px}
- #vcRoot .resonance-card strong {letter-spacing:0;font-size:clamp(12px,3.6vw,16px)}
  #app #wsStatus.connected::before {display:none}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
  #vcRoot .vc-button:hover,#pagesBar .page-tab:hover {filter:brightness(1.16);transition:filter .12s}
 }
 @media(max-width:1100px) {
- #app #vcRoot .operator-master .vc-slider {
-  grid-template-columns:minmax(0,1fr) 52px;background:transparent!important;box-shadow:none;border:0
+ #app #vcRoot .operator-master .vc-slider {box-shadow:none;border:0
  }
 
- #vcRoot .operator-cult-body .operator-master {min-height:0!important;height:auto!important;align-self:start}
+ #vcRoot .operator-cult-body .operator-master {height:auto!important;align-self:start}
 }
 #vcRoot .operator-page .operator-dances .vc-button {
  display:flex;justify-content:center;align-items:center;gap:8px
 }
-.operator-dances .scene-symbol {width:20px;height:20px;color:var(--accent)}
-#vcRoot .operator-page .operator-move-scene-buttons .vc-button {
- background:linear-gradient(110deg,var(--halo),transparent 75%),var(--surface)!important;
- border:1px solid var(--rim)
-}
+.operator-dances .scene-symbol {color:var(--accent)}
 #vcRoot .operator-page .operator-move-scene-buttons .operator-selected {
  background:linear-gradient(105deg,var(--glow),var(--surface))!important
-}
-@media(max-width:370px) {
- .operator-dances .scene-symbol {width:15px;height:15px}
 }
 
 /* Seletores de seção e comandos de parada. */
@@ -1005,18 +980,8 @@ body[data-operator-profile=technician] #app #pagesBar {grid-template-columns:rep
 }
 
 /* Dark Piano — laca preta, metal polido e luz branca fria. */
-body[data-look=piano] {
- --edge:#383d43;
- --glow:#6999be;
- --glass:linear-gradient(173deg,#202328 0%,#101215 37%,#070809 65%,#141619);
- --silver:linear-gradient(175deg,#fff,#d4e0ea 48%,#abb9c6 51%,#eff7ff);
-}
 body[data-look=piano] #app .topbar {
- background:linear-gradient(#22262b,#090a0c 48%,#010203 51%,#121417);
  border-bottom-color:#69727c;
-}
-body[data-look=piano] #app #vcRoot .operator-page {
- background:linear-gradient(124deg,#16181b,transparent 26%,#ffffff05 60%,transparent 60.2%),var(--base)!important;
 }
 body[data-look=piano] :is(#pagesBar .page-tab,.panel-switch button,#speedSelect) {
  background:var(--glass);
@@ -1041,18 +1006,6 @@ body[data-look=piano] .scene-symbol {
 }
 
 /* White Piano — laca clara e metal escovado. */
-body[data-look=white-piano] {
- color-scheme:light;
-  --glow:#bed9ee;
- --glass:linear-gradient(173deg,#fff,#f9fbfd 45%,#e4eaf0 65%,#fafcff);
- --ink:#172636;
-}
-body[data-look=white-piano] #app .topbar {
- background:linear-gradient(#fff,#f8fafc 48%,#dfe6ec 51%,#fbfdff);
-}
-body[data-look=white-piano] #app #vcRoot .operator-page {
- background:linear-gradient(124deg,#d6dfe8,transparent 26%,#ffffff65 60%,transparent 60.2%),var(--base)!important;
-}
 body[data-look=white-piano] :is(#pagesBar .page-tab,.panel-switch button,#speedSelect,#pagesSelect,#profileAccess,#profileDialog,#profileDialog select) {
  background:var(--glass);
  color:var(--ink);
@@ -1100,16 +1053,12 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
 @media(max-width:620px){
  #vcRoot .resonance-sliders .palette-options:not([hidden]) {grid-template-columns:minmax(0,1fr)}
 }
-#vcRoot :is(.live-scenes,.live-tools,.live-accents),#vcRoot [data-console="RESSONÂNCIA"] .resonance-buttons {
+#vcRoot :is(.live-scenes,.live-tools,.live-accents) {
  display:grid;gap:clamp(8px,.8vw,14px);
 }
 #vcRoot .live-scenes[hidden] {display:none}
 #vcRoot [data-console="RESSONÂNCIA"] .live-scenes:not([hidden]) {display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
 #vcRoot [data-console="RESSONÂNCIA"] .operator-heading {display:none}
-#app #vcRoot [data-console="RESSONÂNCIA"] .resonance-buttons {grid-template-columns:repeat(5,minmax(0,1fr))}
-#app #vcRoot [data-console="RESSONÂNCIA"] .resonance-card {min-height:clamp(76px,10vh,112px);padding:10px}
-#app #vcRoot [data-console="RESSONÂNCIA"] .resonance-card strong {font-size:clamp(14px,1.3vw,21px)}
-#vcRoot [data-console="RESSONÂNCIA"] .resonance-card span {display:none}
 #vcRoot :is(.live-tools,.live-scenes) :is(button,select) {
  min-width:0;min-height:46px;box-sizing:border-box;border:1px solid var(--edge);border-radius:10px;
  background:var(--surface);color:inherit;font:inherit;font-size:clamp(13px,1vw,16px);font-weight:600;
@@ -1132,16 +1081,10 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
  #vcRoot [data-console="RESSONÂNCIA"] .live-scenes:not([hidden]) {grid-template-columns:repeat(4,minmax(0,1fr))}
  #vcRoot .live-tools {grid-template-columns:repeat(2,minmax(0,1fr))}
  #vcRoot .live-accents {grid-column:1/-1}
- #app #vcRoot [data-console="RESSONÂNCIA"] .resonance-card {padding:6px}
-}
-@media(max-width:960px){
- #app #vcRoot [data-console="RESSONÂNCIA"] .resonance-buttons {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
  #vcRoot [data-console="RESSONÂNCIA"] .resonance-toolbar .resonance-status {grid-column:1/-1}
  #vcRoot [data-console="RESSONÂNCIA"] .live-scenes {grid-row:auto}
- #app #vcRoot [data-console="RESSONÂNCIA"] .resonance-buttons {grid-template-columns:repeat(2,minmax(0,1fr))}
- #app #vcRoot [data-console="RESSONÂNCIA"] .resonance-card {min-height:60px}
 
  #vcRoot .live-scenes button {padding:4px;font-size:12px;overflow-wrap:anywhere}
 }
@@ -1150,7 +1093,7 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
  #vcRoot .live-scenes button {flex-direction:row;min-height:48px}
  #vcRoot .live-scenes .scene-symbol {width:17px;height:17px}
 }
-#vcRoot .operator-page>.live-tools {padding:14px 16px;border:1px solid var(--edge);border-radius:12px;background:var(--surface)}
+#vcRoot .operator-page>.live-tools {border:1px solid var(--edge);border-radius:12px}
 #vcRoot .operator-page>.resonance-sliders .live-expression {grid-template-columns:minmax(0,1fr) auto}
 #vcRoot .operator-page>.resonance-sliders .live-expression input[type=range] {width:100%!important;min-width:0;max-width:none;grid-column:1 / 3}
 #vcRoot .operator-page>.live-tools :is(select,button:not(:hover,:active,.live-active)) {background:var(--base)}
@@ -1160,7 +1103,6 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
  #vcRoot [data-console="RESSONÂNCIA"] .live-scenes button {min-height:clamp(80px,9.5vh,105px)}
 }
 @media(max-width:520px){
- #vcRoot .operator-page>.live-tools {padding:12px 9px}
  #vcRoot .live-tools select {min-width:0;padding:6px}
 }
 
@@ -1182,18 +1124,12 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
  #app #vcRoot .smoke-drawer .operator-smoke [data-id="475"] {min-height:48px}
 }
 
-#vcRoot .live-accents button {touch-action:none;user-select:none;-webkit-touch-callout:none;min-height:54px}
-#app #vcRoot .live-accents button.live-active {background:var(--accent);color:#081323;box-shadow:inset 0 0 0 3px currentColor}
+#vcRoot .live-accents button {user-select:none;-webkit-touch-callout:none;min-height:54px}
+#app #vcRoot .live-accents button.live-active {box-shadow:inset 0 0 0 3px currentColor}
 @media (orientation:landscape) and (min-width:740px) {
  #vcRoot .resonance-sliders .resonance-tempo {order:-1;}
- #vcRoot .operator-page .resonance-tempo .vc-button {min-height:72px!important}
- #app #vcRoot .live-tools {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(310px,1.35fr);align-items:center}
+ #app #vcRoot .live-tools {grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(310px,1.35fr)}
  #app #vcRoot .live-accents {grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-}
-
-@media (orientation:landscape) and (min-width:740px) and (max-width:960px) {
- #app #vcRoot [data-console="RESSONÂNCIA"] .resonance-buttons {grid-template-columns:repeat(5,minmax(0,1fr))}
- #app #vcRoot [data-console="RESSONÂNCIA"] .resonance-card {min-height:66px}
 }
 
 /* Mesmo contorno e alinhamento vertical para os ajustes de cada linha. */
@@ -1211,8 +1147,7 @@ body[data-look=white-piano] #app :is(.vc-button,.page-tab,.palette-option,.palet
 #app #vcRoot .live-accents::before {
  font-size:14px!important;line-height:18px;font-weight:600!important;color:var(--text,inherit)
 }
-#app #vcRoot .operator-page>.live-tools {
- padding:0;border:0;background:transparent;align-items:stretch;
+#app #vcRoot .operator-page>.live-tools {border:0;
 }
 #app #vcRoot .operator-page>.live-tools>label {
  grid-template-rows:18px 48px;align-content:center;align-items:center;

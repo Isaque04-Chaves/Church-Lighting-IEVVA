@@ -15,6 +15,8 @@ Abra as preferências no modo Operador. Escolha **Pulse**, **Studio**, **Orbit**
 
 Em Ressonância, cada cartão mantém seu símbolo ao trocar de paleta. A luz ao redor do símbolo acompanha a composição ativa. A barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
 
+Na web e no HTML offline, a escala, as medidas comuns e as cores dos cinco temas partem de `controle-web/operadores.css`. A grade de Ressonância usa as variáveis de cartão de `mesa.css` em cada orientação.
+
 ## O que existe na igreja
 
 Visto da plateia, o telão e o púlpito marcam o centro. Uma fileira superior de **16 PARs** cria o fundo. Os quatro MOVEs ficam em dois pares laterais, em ordem 01 a 04 da esquerda para a direita. Os quatro COBs cuidam da frente e os quatro painéis de estrobo dão cor e acentos. Duas máquinas de fumaça têm comando conjunto independente. A referência visual é a foto do culto com Pregação e o foco Ministro escolhido pelo operador. O foco programado de Pregação é **Púlpito**. A foto orienta a composição, sem definir medidas em metros.

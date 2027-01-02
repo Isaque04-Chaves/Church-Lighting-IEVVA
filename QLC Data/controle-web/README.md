@@ -66,7 +66,7 @@ Toda a moldura de TAP BPM recebe o toque, inclusive a leitura. Apenas o cartão 
 | Arquivo | Papel |
 |---|---|
 | [operadores.html](operadores.html) | Estrutura, bibliotecas nativas, painel, status, diálogo de acesso e referências de cache |
-| [operadores.css](operadores.css) | Base responsiva, widgets, cores e indicadores |
+| [operadores.css](operadores.css) | Escala, variáveis dos cinco temas, base responsiva e widgets |
 | [estado.js](estado.js) | Compatibilidade, seleções, leitura dos monitores e confirmação de ajustes |
 | [conexao.js](conexao.js) | Integração com o WebAccess, validação da sessão, comandos e recuperação |
 | [operadores.js](operadores.js) | Montagem da Virtual Console, gestos, níveis, TAP e paletas |
@@ -75,8 +75,8 @@ Toda a moldura de TAP BPM recebe o toque, inclusive a leitura. Apenas o cartão 
 | `recursos-inter.css`, `recursos-grade.css`, `recursos-originais.css` | Fonte, artes da grade atual e coleção original sob demanda |
 | [composicao.js](composicao.js) | Memória compartilhada de uma composição, leitura dos ajustes e sugestões locais |
 | [palco.js](palco.js) | Estado do palco, edição RGBW e leituras técnicas dos quatro MOVEs |
-| [palco.css](palco.css) | Temas, geometria e animações da superfície de operação |
-| [mesa.css](mesa.css) | Geometria por orientação, dimensões de toque, estados e acabamentos da Web 2.5 |
+| [palco.css](palco.css) | Estrutura, relevo e animações dos controles |
+| [mesa.css](mesa.css) | Grade dos cartões de Ressonância, medidas por orientação, estados e acabamentos da Web 2.5 |
 | [arte-palco.js](arte-palco.js) | Símbolos de Culto e Movimentos, dez animações locais e resposta visual dos acentos |
 | [posicoes-moves.js](posicoes-moves.js) | Campos numéricos das onze memórias e sincronização de edição |
 | [perfis-acesso.js](perfis-acesso.js) | Operador, acesso técnico local e retorno ao perfil inicial |

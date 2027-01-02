@@ -1,14 +1,7 @@
 /* Superfície de operação. Mantém a estrutura e as zonas de toque do WebAccess. */
 @layer mesa {
- body{
-  --key-face:linear-gradient(170deg,color-mix(in srgb,var(--raised) 92%,white),var(--raised))!important;
-  --deck:color-mix(in srgb,var(--surface) 82%,var(--base))!important;
-  --lift-key:inset 0 1px 1px #ffffff22,0 2px 4px #0003!important;
-  --well:inset 0 2px 5px #0004!important;
- }
  #app #stageStrip{
-  display:flex;justify-content:space-between;gap:clamp(10px,1.7vw,32px);
-  background:var(--deck)!important;box-shadow:none!important;line-height:1.2;font-weight:600;
+  background:var(--deck)!important;box-shadow:none!important;line-height:1.2;
  }
  #stageStrip>div:not(#parLine),#stageTempo{display:flex;align-items:center;gap:7px;min-width:0}
  #stageStrip svg{width:1.35em;height:1.35em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
@@ -26,7 +19,7 @@
  #stageStrip #parLine{min-width:0!important;max-width:27%!important;gap:3px!important}
  #stageStrip #parLine i{height:7px;border-radius:2px}
  #stageStrip .master-readout{color:var(--accent)}
- #app #wsStatus.connected::before{color:var(--ready);box-shadow:0 0 7px currentColor}
+ #app #wsStatus.connected::before{color:var(--ready)}
  #app .operator-safety .operator-danger{color:var(--warning)!important}
  .in-black #app .operator-safety .operator-danger{color:white!important}
  .in-black #stageStrip #stageCue{color:var(--warning)}
@@ -38,20 +31,20 @@
  }
  @keyframes tempo-led{from{transform:scale(1.3);opacity:1}65%,to{transform:scale(.8);opacity:.45}}
  @media(max-width:960px){
-  #app #stageStrip{gap:10px;font-size:13px!important}
+  #app #stageStrip{font-size:13px!important}
   #stageStrip #parLine{gap:2px!important}
  }
  @media(max-width:739px){
-  #app #stageStrip{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto auto auto auto;gap:4px 8px;height:46px!important;padding:5px 9px!important;font-size:12px!important}
+  #app #stageStrip{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto auto auto auto;height:46px!important;padding:5px 9px!important;font-size:12px!important}
   #stageStrip .cue-readout,#stageStrip .look-readout{max-width:none}
   #stageStrip #stageColor,.master-readout svg,#stageStrip .look-readout svg{display:none}
-  #stageStrip #parLine{grid-row:2;grid-column:1/-1;width:100%;max-width:none!important;height:5px}
+  #stageStrip #parLine{grid-row:2;grid-column:1/-1;width:100%;max-width:none!important}
   #stagePalette::before{width:30px}
   #stageTempo:not([data-bpm])::before{content:"×"}
   #stageStrip>div:not(#parLine),#stageTempo{gap:3px}
  }
  @media(max-width:389px){
-  #app #stageStrip{gap:3px 5px;font-size:11px!important}
+  #app #stageStrip{font-size:11px!important}
   #stageStrip .cue-readout svg{display:none}
   #stagePalette::before{width:18px}
  }
@@ -59,7 +52,28 @@
 
 @layer mesa {
  /* Ressonâncias. Mesma superfície da mesa, silhueta sempre na proporção do desenho. */
+ /* A grade só muda de colunas ao girar ou cruzar a largura de tablet.
+    Os pontos de corte da mesa ajustam as variáveis, sem disputar o widget. */
+ #vcRoot .resonance-buttons{
+  display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));
+  --columns:5;--card-height:clamp(116px,17vh,220px);
+  --card-gap:10px;--card-pad:clamp(14px,1.6vw,30px);
+  --card-title:clamp(20px,1.72vw,32px);
+ }
+ @media(max-width:960px){
+  #vcRoot .resonance-buttons{--card-title:18px;--card-height:92px;--card-pad:12px;--card-gap:7px}
+ }
+ @media(max-width:739px){
+  #vcRoot .resonance-buttons{--columns:2;--card-height:clamp(62px,8.25vh,92px);--card-gap:6px}
+ }
+ @media(min-width:740px) and (orientation:portrait){
+  #vcRoot .resonance-buttons{--columns:2;--card-title:25px;--card-pad:22px;--card-gap:12px}
+ }
  #app #vcRoot .resonance-buttons .resonance-card{
+  position:relative!important;overflow:hidden!important;isolation:isolate;
+  display:flex;flex-direction:column!important;align-items:flex-start!important;
+  white-space:nowrap;text-align:left;
+  min-height:var(--card-height)!important;gap:var(--card-gap)!important;padding:var(--card-pad)!important;
   --source:var(--palette-tone,var(--res-color,var(--accent)));
   --lamp:color-mix(in srgb,var(--source) 76%,var(--ink));
   --glint:color-mix(in srgb,var(--lamp) 48%,var(--ink));
@@ -74,8 +88,14 @@
   background-blend-mode:normal!important;
  }
  #app #vcRoot .resonance-buttons[data-graded] .resonance-card{--lamp:color-mix(in srgb,var(--source) 55%,var(--ink))}
- #app #vcRoot .resonance-card strong{color:inherit!important;text-shadow:none!important}
+ #vcRoot .resonance-card span{display:none}
+ #app #vcRoot .resonance-card strong{
+  position:relative;z-index:2;line-height:1.1;font-size:var(--card-title)!important;
+  font-weight:680!important;letter-spacing:-.035em!important;text-transform:capitalize!important;
+  color:inherit!important;text-shadow:none!important
+ }
  #app #vcRoot .resonance-card .energy-meter{
+  display:block;pointer-events:none;z-index:2;
   height:clamp(3px,.34vw,5px)!important;border-radius:1px!important;width:43%!important;
   opacity:1!important;color:var(--lamp)!important;margin:0!important;
   background:linear-gradient(90deg,currentColor var(--energy),color-mix(in srgb,var(--muted) 24%,transparent) var(--energy))!important;
@@ -101,7 +121,6 @@
   border-radius:inherit;transition:opacity .2s;
   mask-image:radial-gradient(ellipse 37% 81% at 74% 50%,#000 6%,#0009 50%,transparent 94%);
  }
- body[data-look=white-piano] .light-field{mix-blend-mode:multiply}
 }
 /* Os pseudo-elementos do botão nativo não pertencem às camadas do painel. */
  #app #vcRoot .resonance-buttons .resonance-card::before{
@@ -126,10 +145,8 @@
 
 @layer mesa {
  #app #vcRoot .resonance-tempo .vc-button{grid-template-columns:36% minmax(0,1fr)!important;gap:0!important}
- #app #vcRoot .tap-pad{width:100%;aspect-ratio:auto;line-height:1.04;gap:7px}
- #app #vcRoot .beat-dots{gap:clamp(3px,.33vw,6px)}
- #app #vcRoot .beat-dots i{width:clamp(6px,.76vw,13px);height:7px;border-radius:6px}
- #app #vcRoot #tapReading strong{font-size:clamp(18px,2vw,29px)!important;line-height:1.04;letter-spacing:-.045em}
+ #app #vcRoot .tap-pad{line-height:1.04}
+ #app #vcRoot #tapReading strong{font-size:clamp(18px,2vw,29px)!important}
  #app #vcRoot .resonance-tempo [data-source=manual]{
   background:linear-gradient(145deg,var(--tempo-light),color-mix(in srgb,var(--tempo-dark) 65%,var(--surface)))!important
  }
@@ -137,7 +154,7 @@
   background:none;z-index:1;box-shadow:inset 0 0 0 3px #fff,inset 0 0 20px #fff9;
  }
  #app #vcRoot .resonance-tempo .vc-button:active{outline:3px solid var(--tempo-ink)!important;outline-offset:-5px}
- #app #vcRoot .live-accents button{isolation:isolate;position:relative;overflow:hidden;animation:none!important}
+ #app #vcRoot .live-accents button{isolation:isolate;animation:none!important}
  #app #vcRoot .live-accents button::before{display:none!important}
  #app #vcRoot .live-accents button.live-active{background:var(--surface)!important;color:var(--ink)!important}
  #app #vcRoot .live-accents .live-active>svg{color:var(--accent)!important}
@@ -162,16 +179,16 @@
  @keyframes build-up{from{transform:scaleY(.18)}to{transform:scaleY(1.05)}}
  .live-aux{grid-column:1/-1;display:grid;align-items:stretch;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--unit)}
  #vcRoot .live-aux .front-lock,#vcRoot .live-aux .smoke-drawer{
-  grid-column:auto!important;box-sizing:border-box;min-width:0;min-height:var(--hit);padding:0 14px!important;border-radius:var(--curve)
+  grid-column:auto!important;box-sizing:border-box;min-width:0;min-height:var(--hit);padding:0 14px!important
  }
  /* A trilha do interruptor é reservada mesmo quando o WebKit amplia as letras. */
  #app #vcRoot .live-aux .front-lock{
-  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;
-  gap:8px!important;min-height:var(--hit)!important;line-height:1.24;text-align:left;
-  padding-block:4px!important;font-size:15px!important;background:var(--deck);box-shadow:none
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto;
+  gap:8px!important;min-height:var(--hit)!important;line-height:1.24;
+  padding-block:4px!important;font-size:15px!important;box-shadow:none
  }
  #app #vcRoot .front-lock>span{min-width:0;overflow-wrap:anywhere}
- #app #vcRoot .front-lock small{display:block;font-size:12px!important}
+ #app #vcRoot .front-lock small{font-size:12px!important}
  #app #vcRoot .front-lock svg{width:21px!important;height:21px!important}
  #app #vcRoot .live-aux summary{
   display:grid;align-content:center;align-items:center;grid-template-columns:auto auto 1fr;gap:0 7px;
@@ -185,8 +202,6 @@
  }
  #app #vcRoot .live-aux [open] summary::before{transform:rotate(45deg)}
  #app #vcRoot .live-aux summary span{font-weight:550}
-
- #vcRoot .live-aux .front-lock[aria-pressed=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--deck))}
  #vcRoot .front-lock i{display:flex;flex:none;align-items:center;background:var(--track);border-radius:22px;padding:4px;width:40px;box-sizing:border-box}
  #vcRoot .front-lock i::before{content:"";width:15px;height:15px;border-radius:50%;background:var(--muted);transition:transform .2s}
  #vcRoot .front-lock[aria-pressed=true] i{background:var(--accent)}
@@ -195,7 +210,6 @@
  #vcRoot .live-aux:has([open]) .front-lock{grid-column:1/-1!important}
  @media(max-width:960px){
   #app #vcRoot #tapReading strong{font-size:16px!important}
-  #app #vcRoot .beat-dots i{width:6px;height:6px}
   #app #vcRoot .live-aux{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
   #vcRoot .live-aux .front-lock,#vcRoot .live-aux .smoke-drawer{padding-inline:10px!important}
  }
@@ -234,7 +248,7 @@
  #app #vcRoot .resonance-sliders .live-expression input{box-sizing:border-box;margin:0}
  @media(orientation:landscape) and (min-width:961px) and (min-height:690px){
   /* Plano dos polegares. As duas colunas à esquerda compartilham eixos. */
-  #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(125px,19dvh,210px)!important}
+  #vcRoot .resonance-buttons{--card-height:clamp(125px,19dvh,210px)}
   #app #vcRoot .live-tools .live-accents{padding:0!important;grid-template-rows:auto 1fr 1fr}
   #app #vcRoot .live-accents button{min-height:clamp(62px,8.8dvh,90px)!important;font-size:clamp(17px,1.45vw,22px)!important}
   #app .operator-page[data-console="RESSONÂNCIA"]{--unit:clamp(10px,1.45dvh,17px)}
@@ -242,9 +256,9 @@
   #app #vcRoot .resonance-tempo .vc-button{min-height:clamp(92px,13dvh,138px)!important}
  }
  @media(orientation:portrait) and (min-width:740px){
-  #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(100px,11.1dvh,174px)!important}
+  #vcRoot .resonance-buttons{--card-height:clamp(100px,11.1dvh,174px)}
   #app #vcRoot .live-accents{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-row:1}
-  #app #vcRoot .live-accents button{min-height:82px!important;gap:6px;flex-direction:column}
+  #app #vcRoot .live-accents button{min-height:82px!important;flex-direction:column}
   #app #vcRoot .live-accents::before{display:none!important}
   #app #vcRoot .resonance-sliders .live-expression{grid-area:1/2!important}
   #app #vcRoot .live-tools .vc-slider{grid-area:2/1!important}
@@ -284,7 +298,7 @@
   #app #vcRoot .live-aux:has([open]) .smoke-drawer{width:100%}
  }
  @media(max-width:739px) and (orientation:portrait){
-  #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(56px,7.3dvh,86px)!important;gap:4px!important;padding:8px 12px!important}
+  #vcRoot .resonance-buttons{--card-height:clamp(var(--key-size),7.3dvh,86px);--card-gap:4px;--card-pad:8px 12px}
   #app #vcRoot .live-tools .live-accents{grid-template-columns:1fr 1fr!important}
   #app #vcRoot .live-tools .vc-slider{grid-area:2/1!important}
   #app #vcRoot .live-tools>label{grid-area:2/2}
@@ -310,9 +324,9 @@
   #app #vcRoot [data-console="RESSONÂNCIA"]{gap:5px!important}
   #app #vcRoot:has(.resonance-buttons:not([hidden])){padding-block:5px!important}
   #app #vcRoot :is(.live-tools,.resonance-sliders){padding:2px 5px!important}
-  #app #vcRoot .resonance-buttons .resonance-card{min-height:56px!important;gap:5px!important;padding:6px 12px!important}
+  #vcRoot .resonance-buttons{--card-height:var(--key-size);--card-gap:5px;--card-pad:6px 12px}
   #app #vcRoot .live-accents{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-  #app #vcRoot .live-accents button{font-size:13px!important;gap:2px}
+  #app #vcRoot .live-accents button{font-size:13px!important}
   #app #vcRoot .live-accents button>svg{padding:2px}
   #app #vcRoot .tap-pad{height:auto!important;aspect-ratio:auto!important}
   #app #vcRoot #tapReading{gap:2px!important;padding-block:0!important}
@@ -321,16 +335,16 @@
  @supports(-webkit-touch-callout:none){
   /* No WebKit os comprimentos de viewport já estão em pixels da janela ampliada. */
   @media(min-width:961px) and (min-height:690px) and (orientation:landscape){
-   #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(92px,calc(32dvh - 150px),160px)!important}
-   #app #vcRoot .live-accents button{min-height:clamp(56px,7dvh,80px)!important}
+   #vcRoot .resonance-buttons{--card-height:clamp(92px,calc(32dvh - 150px),160px)}
+   #app #vcRoot .live-accents button{min-height:clamp(var(--key-size),7dvh,80px)!important}
    #app #vcRoot .resonance-tempo .vc-button{min-height:82px!important}
   }
   @media(min-width:740px) and (orientation:portrait){
-   #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(74px,calc(18dvh - 100px),144px)!important}
+   #vcRoot .resonance-buttons{--card-height:clamp(74px,calc(18dvh - 100px),144px)}
   }
   @media(max-width:739px){
    #app [data-console="RESSONÂNCIA"]{--hit:46px}
-   #app #vcRoot .resonance-buttons .resonance-card{min-height:clamp(44px,5.32dvh,80px)!important}
+   #vcRoot .resonance-buttons{--card-height:clamp(44px,5.32dvh,80px)}
    #app #vcRoot .resonance-toolbar button,#app #vcRoot .live-aux :is(button,summary){min-height:var(--hit)!important}
    #app #vcRoot .live-tools .slider-caption{font-size:10px!important}
    #app #vcRoot [data-console="RESSONÂNCIA"]{gap:6px!important}
@@ -405,7 +419,7 @@
   background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--tone) 16%,transparent),transparent 70%),
     linear-gradient(150deg,#1c2432,#0e131e)!important
  }
- #app #vcRoot .emblem{color:var(--tone);width:90%!important;pointer-events:none}
+ #app #vcRoot .emblem{width:90%!important}
  .emblem .lit{fill:currentColor;fill-opacity:.34;stroke:none}
  .emblem :is(.aura,.signature){transform-box:fill-box;transform-origin:center}
  #app #vcRoot .operator-scenes .operator-selected .signature{animation:none!important;stroke:#fffc}
@@ -472,7 +486,6 @@
   --wheel-size:clamp(195px,21vw,288px)!important;--dot-size:22px!important;justify-self:center;
   box-shadow:0 0 0 6px var(--base),inset 0 0 9px #0005,0 0 22px color-mix(in srgb,var(--sample) 21%,transparent)
  }
- #app #vcRoot .wheel i{box-shadow:0 0 0 2px #0008,0 1px 5px #0009}
  .components input[aria-label=R]{--band:#ff686a}
  .components input[aria-label=G]{--band:#4ce59b}
  .components input[aria-label=B]{--band:#629dff}
@@ -505,28 +518,6 @@
 }
 
 @layer mesa {
- /* Cada acabamento mantém os mesmos alvos e os mesmos códigos de alerta. */
- body[data-look=pulse]{
-  --base:#101b2b!important;--surface:#1d2b3d!important;--raised:#30455c!important;
-  --accent:#69e1e5!important;--muted:#c1cde0!important
- }
- body[data-look=studio]{
-  --base:#191919!important;--surface:#282725!important;--raised:#3e3a34!important;
-  --accent:#ffcd83!important;--muted:#d4ccc1!important;--curve:11px!important;--gold:#ffba75!important
- }
- body[data-look=orbit]{
-  --base:#161429!important;--surface:#26233e!important;--raised:#3c3656!important;
-  --accent:#c9b6ff!important;--muted:#d5cdea!important;--curve:17px!important
- }
- body[data-look=piano]{
-  --raised:#28282b!important;--muted:#cccbd2!important;--accent:#f9f4e9!important;
-  --lift-key:inset 0 1px 1px #ffffff27,inset 0 -1px 1px #0004,0 3px 6px #0005!important
- }
- body[data-look=white-piano]{
-  --ink:#17212e!important;--muted:#485460!important;--raised:#e4e7e9!important;
-  --track:#cdd3d8!important;--well:inset 0 2px 5px #18212b22,inset 0 -1px 1px white!important;
-  --lift-key:inset 0 1px white,0 2px 5px #121f3626!important
- }
  body[data-look=white-piano] #app #vcRoot .operator-page{background:var(--base)!important}
  body[data-look=white-piano] #app #vcRoot .operator-scene .vc-button{color:white!important}
  body[data-look=white-piano] #app #vcRoot .operator-scenes .emblem{color:var(--tone)!important}
