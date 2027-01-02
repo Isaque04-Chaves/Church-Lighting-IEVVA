@@ -35,10 +35,13 @@ if(!process.argv[2]){
   for(let a=0;a<20;a++)for(let b=0;b<20;b++){
     if(a===b)continue;
     const from=render(a,17), length=c.stageTravelMs(false,b);
-    const windows=c.resonanceTravelWindows({from},render(b,17),b);
+    const fade=c.stageTransition(a,b,from,0,0,true);
+    assert.equal(fade.length,length);
+    assert.equal(fade.passage.length,24);
+    assert(fade.passage.every(v=>Math.abs(v)<1));
     for(let ms=0;ms<length;ms+=40){
       const target=render(b,17+ms*.001*c.resonanceTempo);
-      const mixed=c.resonanceMorph(from,target,ms/length,false,true,windows,c.stageWashProgress(ms,b));
+      const mixed=c.stageBlend(fade,target,b,ms,ms/length);
       if(ms===0)assert.deepEqual(mixed,from);
       if(ms===40)min=Math.min(min,...[mixed.slice(0,24).reduce((v,r,i)=>Math.max(v,...r.map((x,j)=>Math.abs(x-from[i][j]))),0)]);
       if(ms>=c.stageFadeMs[b])assert.deepEqual(mixed.slice(0,24),target.slice(0,24));

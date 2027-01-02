@@ -65,10 +65,14 @@ Os tempos abaixo são de um motivo principal com Velocidade a 100%. O relógio d
 
 O operador escolhe uma base em Culto e pode trocar de ressonância durante a música. O motor guarda a última composição, usa esse quadro como origem da nova transição e mantém o andamento. Apenas uma composição final dirige os 28 aparelhos de luz. As duas máquinas de fumaça não entram na composição. O ciclo continua até outro estado ou uma ação de saída. Repetir o mesmo pedido durante o estado ativo não inicia outra instância.
 
+Na troca entre composições, o destino define a direção da luz e a diferença de energia determina quanto cada plano se antecipa. De Sanctum para Rupture, o centro e os painéis chegam primeiro. No caminho inverso, as extremidades se recolhem e o centro sustenta a passagem. Echo percorre a fileira, Kaleido alterna setores e Rain distribui as entradas por aparelho.
+
+**Suave** deixa esse desenho mais evidente. **Direta** reduz a defasagem. **Imersiva** e **Expansiva** preservam o sentido escolhido. **Suspensa** mantém o intervalo de repouso. A distribuição altera somente a progressão dos 24 aparelhos de luz. Os MOVEs mantêm relógio e proteção independentes. A primeira entrada e a devolução ao Culto conservam suas curvas.
+
 | Ação | Tratamento temporal |
 |---|---|
 | Primeira entrada na composição | 2,8 s a partir da base. O monitor de intervenção manual tem janela inicial de 2,3 s. |
-| Mudança entre desenhos | A luz reage em 440, 460, 480, 520, 560, 620, 660, 710, 780 ou 840 ms, na ordem da segunda coleção. |
+| Mudança entre desenhos em Suave | A luz reage em 440, 460, 480, 520, 560, 620, 660, 710, 780 ou 840 ms, na ordem da segunda coleção. |
 | Viagem entre desenhos compatíveis | 1,2 s se âncoras e prisma coincidirem, sem alternância nem transição em andamento. |
 | Demais viagens | Proteção de 2,32 s mais até 0,28 s conforme o contraste do destino. Controle específico de dimmer, roda, posição e prisma. |
 | Troca de paleta | 1,4 s. A roda física tem sua própria proteção. |

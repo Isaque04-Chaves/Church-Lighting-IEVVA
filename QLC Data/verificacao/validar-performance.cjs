@@ -77,6 +77,33 @@ for(let style=0;style<5;style++){
   }
 }
 console.log('PASS cinco transições e proteção de viagem');
+// Mesmos eixos, proteção e quadros extremos em todas as passagens da grade.
+for(let a=10;a<20;a++)for(let b=10;b<20;b++)if(a!==b){
+  c.resonanceMode=a; const first=sample();
+  c.resonanceMode=b; const last=sample();
+  for(let style=0;style<5;style++){
+    const fade=c.stageTransition(a,b,first,100,style,false);
+    const at=t=>c.stageBlend(fade,last,b,100+t*fade.length,t);
+    assert.deepEqual(at(0),first);
+    assert.deepEqual(at(1),last);
+    for(const t of [.12,.37,.56,.87]){
+      const live=at(t);
+      const old=c.resonanceMorph(first,last,t,fade.continuousMoves,fade.protectMoves,fade.windows,t,style);
+      assert.deepEqual(live.slice(24),old.slice(24));
+      const redirected=c.stageTransition(b,a,live,0,style,true);
+      assert(!redirected.continuousMoves);
+      assert.deepEqual(c.stageBlend(redirected,first,a,0,0),live);
+    }
+  }
+}
+const rise=c.stagePassage(19,10,0), fall=c.stagePassage(10,19,0);
+assert(rise[7]>rise[0] && rise[20]>rise[16]);
+assert(fall[7]<fall[0] && fall[20]<fall[16]);
+assert.equal(c.stagePassage(-1,10,0),null);
+assert.equal(c.stagePassage(10,10,0),null);
+assert.notDeepEqual(c.stagePassage(18,14,0),c.stagePassage(11,14,0));
+console.log('PASS 450 passagens, 1.800 interrupções e independência dos quatro MOVEs');
+
 // O relógio do feixe é independente da direção ou da pausa da luz.
 const from=c.resonanceBlankFrame(), to=c.resonanceBlankFrame();
 for (let i=0;i<24;i++) { from[i][0]=80;to[i][0]=240; }

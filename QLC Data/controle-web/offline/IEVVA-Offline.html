@@ -15356,6 +15356,60 @@ function stageWashProgress(elapsed, mode) {
 function stageTravelMs(continuous, mode) {
     return continuous ? engineTiming.continuousMs : engineTiming.protectedMs + engineTiming.protectedExtraMs*(1-stageContrast[mode]);
 }
+// Uma passagem por troca. Ritmos próximos mantêm o desenho do destino;
+// um salto grande também muda quem toma a frente. Só os 24 aparelhos de luz.
+function stagePassage(previous, next, style) {
+    if (previous < 0 || next < 0 || previous === next) return null;
+    var change = stageContrast[next] - stageContrast[previous];
+    var direction = Math.max(-1, Math.min(1, change * 1.8));
+    var kind = resonanceStates[next].light;
+    var depth = [1, .34, .44, .78, .44][style];
+    var plan = [];
+    for (var i = 0; i < 24; i++) {
+        var x = i < 16 ? i / 15 : (i % 4) / 3;
+        var side = 2*x - 1, radius = Math.abs(side), center = 1 - 2*radius;
+        var shape;
+        if (kind === rupture) shape = center;
+        else if (kind === ignition) shape = 1 - 2*Math.abs(2*radius - 1);
+        else if (kind === echo) shape = -side;
+        else if (kind === kaleido) shape = Math.cos(4*Math.PI*radius);
+        else if (kind === pendulum) shape = side;
+        else if (kind === gravity) shape = -center;
+        else if (kind === rain) shape = Math.cos(i*2.4);
+        else if (kind === horizon) shape = -side;
+        else if (kind === ember) shape = Math.sin(3*Math.PI*x);
+        else if (kind === sanctum) shape = -center;
+        else shape = next % 2 ? side : center;
+
+        // Na subida, centro e fundo abrem caminho. Na descida as laterais
+        // se recolhem antes do núcleo. A frente acompanha sem varrer rostos.
+        var lead = i < 16 ? .56*shape + .35*direction*center :
+            i < 20 ? -.23*direction : .63*direction + .26*shape;
+        plan.push(depth*lead);
+    }
+    return plan;
+}
+
+// Mesma decisão de viagem e relógio nos simuladores e na função 960.
+function stageTransition(previous, next, frame, now, style, interrupted) {
+    var a = resonanceStates[previous], b = resonanceStates[next];
+    var continuous = !!(a && b && !interrupted && a.anchor === b.anchor &&
+        a.outerAnchor === b.outerAnchor && a.alternate === undefined &&
+        b.alternate === undefined && a.prism === b.prism);
+    var washMs = [0,260,3600,2100,1750][style];
+    var travel = !b ? engineTiming.returnMs : !a ? engineTiming.entryMs : stageTravelMs(continuous,next);
+    return {from:resonanceCopy(frame), start:now, style:style, washMs:washMs,
+        length:Math.max(washMs,travel), live:!!(a && b), continuousMoves:continuous,
+        protectMoves:!continuous, passage:stagePassage(previous,next,style)};
+}
+function stageBlend(fade, frame, mode, now, progress) {
+    if (!fade.windows && !fade.continuousMoves) fade.windows = resonanceTravelWindows(fade,frame,mode);
+    var elapsed = now-fade.start;
+    var wash = fade.washMs ? lightClamp(elapsed/fade.washMs) :
+        fade.live ? stageWashProgress(elapsed,mode) : progress;
+    return resonanceMorph(fade.from,frame,progress,fade.continuousMoves,fade.protectMoves,
+        fade.windows,wash,fade.style,fade.passage);
+}
 // Somente o plano de cor e luz. A viagem em 16 bits e a janela de troca
 // de óptica continuam sempre no relógio protegido da transição.
 function stageWash(t,index,style) {
@@ -15371,12 +15425,15 @@ function stageWash(t,index,style) {
         .40*radius+(index<16 ? 0 : index<20 ? .04 : .09);
     return lightClamp((t-delay)/(style===2 ? .66 : .51));
 }
-function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windows, washProgress, style) {
+function resonanceMorph(from, to, fraction, continuousMoves, protectMoves, windows, washProgress, style, passage) {
     var overall = washProgress === undefined ? fraction : washProgress;
     var motion = lightTravel(fraction);
     return from.map(function(source, index) {
         var target = to[index];
         var wash = stageWash(overall,index,style);
+        // |lead| < 1 garante percurso monotônico. A pausa da Suspensa,
+        // o primeiro quadro e a chegada permanecem nos mesmos instantes.
+        if (passage && index < 24) wash += passage[index]*wash*(1-wash);
         var amount = resonanceSmooth(wash), color = lightColor(wash);
         if (index < 24 && wash >= 1) return target;
         var progress = index < 24 ? wash : fraction;
@@ -15815,21 +15872,12 @@ function activateState(command, now, restored) {
     gesture.kind = impact.kind = 0;
     var incoming = resonanceStates[command - 1];
     var style = restored ? restored.style : incoming.colors ? stageStyle() : 0;
-    var washMs = [0,260,3600,2100,1750][style];
-    var outgoing = resonanceStates[previousState];
-    var continuousMoves = !resonanceFade && outgoing && outgoing.anchor === incoming.anchor &&
-        outgoing.outerAnchor === incoming.outerAnchor &&
-        outgoing.alternate === undefined && incoming.alternate === undefined && outgoing.prism === incoming.prism;
+    resonanceFade = stageTransition(previousState,command-1,resonanceComposed,now,style,!!resonanceFade);
     resonanceMode = command - 1;
     if (previousState < 0) resonanceTime = resonanceMoveTime = resonanceWaveTime = 0;
     resonancePositions = {};
     resonanceArmAt = now + engineTiming.armMs;
     resonanceService = null;
-    resonanceFade = {from:resonanceCopy(resonanceComposed), start:now,
-        style:style, washMs:washMs,
-        length:Math.max(washMs,previousState < 0 ? engineTiming.entryMs : stageTravelMs(continuousMoves,resonanceMode)),
-        live:previousState >= 0,
-        continuousMoves:continuousMoves, protectMoves:!continuousMoves};
 }
 
 // Só os 24 aparelhos de luz participam da detecção manual. O espelho
@@ -15933,14 +15981,7 @@ function publishStage(frame, black, now) {
     var progress = 0;
     if (resonanceFade) {
         progress = Math.min(1, Math.max(0, (now - resonanceFade.start) / resonanceFade.length));
-        if (!resonanceFade.windows && !resonanceFade.continuousMoves) {
-            resonanceFade.windows = resonanceTravelWindows(resonanceFade, frame, resonanceMode);
-        }
-        frame = resonanceMorph(resonanceFade.from, frame, progress, resonanceFade.continuousMoves,
-            resonanceFade.protectMoves, resonanceFade.windows,
-            resonanceFade.washMs ? lightClamp((now-resonanceFade.start)/resonanceFade.washMs) :
-            resonanceFade.live ? stageWashProgress(now-resonanceFade.start,resonanceMode) : progress,
-            resonanceFade.style);
+        frame = stageBlend(resonanceFade,frame,resonanceMode,now,progress);
         if (progress >= 1) resonanceFade = null;
     }
     frame = protectFront(frame, now) || frame;
