@@ -27,6 +27,12 @@ Rupture alterna quebras entre pares. Ignition ganha velocidade na abertura e Ech
 
 Com TAP, os MOVEs dessa grade acompanham a frase de cada partitura. O limite de velocidade usa a maior razão entre segundos e tempos da grade. Quando o andamento exige dobrar o número de tempos do movimento, a proteção se aplica às dez opções no mesmo limiar. Assim, a troca entre Ignition e Echo não inverte o ritmo do movimento por volta de 110 BPM. O TAP dos PARs segue independente dessa proteção.
 
+### Escada de agitação
+
+Rupture separa a segunda onda do primeiro ataque. Em Kaleido, o dimmer realça o centro de cada reflexo, mantendo o percurso da cor. Pendulum concentra o feixe de luz que atravessa a fileira de PARs. Em Horizon, duas ondas de luz por motivo percorrem a linha enquanto a mudança entre azul e âmbar continua lenta.
+
+A faixa de dimmer dos PARs em `stageBalance` compensa o número de ataques e a largura de cada motivo. Os percentuais dos cartões indicam a intenção artística. Para conferir a ordem, rode `node verificacao/impacto.cjs` em QLC Data. O teste mede a variação RMS por quadro do dimmer e do branco efetivo nos 24 aparelhos fixos. Usa 40 s por composição com Expressão a 100%, sem acentos manuais, nas nove paletas em Normal e com TAP a 45, 75, 100, 110, 120, 141, 150, 180 e 200 BPM. A medida não inclui os eixos dos MOVEs nem estima o brilho percebido.
+
 ## Estados e velocidade
 
 A ordem da grade é a mesma no desktop e na web. Rupture e Ignition são explosivas. Echo, Kaleido e Pendulum são cinéticas. Gravity, Rain, Horizon e Ember são fluidas. Sanctum é atmosférica. A forma de cada composição vem do comportamento dos grupos, da direção das ondas e do contraste. Energia baixa ainda admite atividade rápida.

@@ -785,8 +785,8 @@ function addScore(light, seconds, beats, offset, energy, colors, optics, profile
     stageFadeMs.push(fade);
     paletteAccents.push(profile);
 }
-addScore(rupture,2,4,.16,1,[[255,0,12],[14,0,255]],{figure:'split',outerColor:20},[58,209,1,180],440);
-addScore(ignition,2.25,4,.07,.90,[[192,24,0],[255,132,12]],{figure:'open',outerAnchor:resonanceRoof,outerColor:110,innerColor:20},[45,200,1,177],460);
+addScore(rupture,2,4,.16,1,[[255,0,12],[14,0,255]],{figure:'split',outerColor:20},[40,190,1,180],440);
+addScore(ignition,2.25,4,.07,.90,[[192,24,0],[255,132,12]],{figure:'open',outerAnchor:resonanceRoof,outerColor:110,innerColor:20},[28,210,.89,177],460);
 addScore(echo,2,4,0,.82,[[255,1,124],[29,0,228]],{figure:'cascade',outerAnchor:resonanceRoof,outerColor:55},[36,165,.94,161],480);
 addScore(kaleido,3.2,8,.5-1.6/15,.76,[[255,135,0],[0,222,184]],{figure:'scissors',prism:'all',outerColor:110},[24,56,.25,175],520);
 addScore(pendulum,2.7,8,0,.65,[[0,206,76],[0,44,138]],{figure:'counter',outerColor:55},[23,82,.36,163],560);
@@ -799,10 +799,14 @@ var resonanceStop = resonanceStates.length + 1;
 
 // Cada partitura devolve energia, mistura cromática e branco independente.
 // Os atrasos são frações da frase, inclusive durante a sincronização por Tap.
-function rupture(q,x,i,r) {
+function rupture(q,x,i,r,par) {
     var fracture = resonanceBreath(q/3), block = Math.floor(i/2);
-    var hit = resonanceAccent(q,.16+fracture*.46*resonanceBreath(block*.37),.075,.17);
-    hit += (1-hit)*.40*resonanceAccent(q,.16+.40*r,.09,.15);
+    var center = .16+fracture*.46*resonanceBreath(block*.37);
+    var hit = resonanceAccent(q,center,.075,.17);
+    // A segunda frente atravessa os pares sem cair sobre o primeiro ataque.
+    var reply = par ? .76*resonanceAccent(q,center+.41+.16*r,.10,.20) :
+        .40*resonanceAccent(q,.16+.40*r,.09,.15);
+    hit += (1-hit)*reply;
     return [hit,resonanceBreath(q*.5+fracture*block*.38),hit*hit*(.84+.16*resonanceBreath(q*.37+x))];
 }
 function ignition(q,x,i,r) {
@@ -834,16 +838,21 @@ function kaleido(q,x,i,r,par) {
     var sector = Math.floor(Math.min(i,15-i)/4);
     var offset = par ? .11*(1-r) : .14*cut;
     var hue = resonanceSmooth(resonanceBreath(q + sector*.5 + offset));
-    return [.42*facet+.58*cut,hue,.66*cut*cut];
+    // Destacar a faceta no dimmer, mantendo o percurso da cor e do branco.
+    var crest = cut*cut;
+    var level = par ? .18*facet+.82*crest : .42*facet+.58*cut;
+    return [level,hue,.66*crest];
 }
-function pendulum(q,x,i) {
+function pendulum(q,x,i,r,par) {
     var lane = Math.floor(i/4), swing = Math.sin(2*Math.PI*q*(1+lane*.04));
     var distance = swing-((i%4)-1.5)/1.5;
     var light = Math.exp(-4*distance*distance);
     // Uma faixa atravessa a fileira sem perder os quatro pêndulos locais.
     var sweep = Math.sin(2*Math.PI*q), delta = 2*x-1-sweep;
     var band = Math.exp(-5*delta*delta);
-    return [.38*light+.62*band,.5+.25*(swing+sweep),.62*band*band];
+    // Concentrar a travessia sobre a linha, preservando a cauda do branco.
+    var level = par ? .24*light+.76*band*band : .38*light+.62*band;
+    return [level,.5+.25*(swing+sweep),.62*band*band];
 }
 function gravity(q,x,i,r) {
     var center = Math.pow(resonanceBreath(q),2);
@@ -855,9 +864,11 @@ function rain(q,x,i) {
     var drop = resonanceAccent(q*(.83+.34*resonanceBreath(i*.72)),resonanceBreath(i*.381),.10,.32);
     return [drop,.64*drop+.36*resonanceBreath(q*.42+x+i*.17),.61*drop*drop*drop];
 }
-function horizon(q,x) {
+function horizon(q,x,i,r,par) {
     var distance = x-.14-.72*resonanceBreath(q*.52);
-    return [resonanceBreath(q*1.5+x*.28),resonanceSmooth(.5+4*distance), .82*Math.exp(-68*distance*distance)];
+    // Duas passagens de luz, com meia onda distribuída na largura dos PARs.
+    var level = resonanceBreath(par ? q*2+x*.52 : q*1.5+x*.28);
+    return [level,resonanceSmooth(.5+4*distance),.82*Math.exp(-68*distance*distance)];
 }
 function ember(q,x,i) {
     var heat = Math.pow(resonanceBreath(q*(.6+.64*resonanceBreath(i*.4))+i*.713),2);
@@ -868,10 +879,19 @@ function sanctum(q,x,i,r) {
     return [arc,resonanceBreath(q*.61+r*.47),.77+.21*arc];
 }
 
-// Ganhos de frente, branco de PAR e piso dos painéis, por partitura.
+// Frente, branco de PAR, piso dos painéis e faixa de dimmer dos PARs.
+// As faixas compensam diferenças de duração, largura e número de ataques.
 var stageBalance = [
-    [.78,.76,8], [.73,.77,7], [.80,.63,9], [.74,.41,8], [.82,.65,9],
-    [.86,.73,10], [.82,.68,9], [.82,.68,10], [.70,.28,7], [.88,.88,11]
+    [.78,.76, 8, 75,243], // Rupture
+    [.73,.77, 7, 89,228], // Ignition
+    [.80,.63, 9, 82,236], // Echo
+    [.74,.41, 8, 72,244], // Kaleido
+    [.82,.65, 9, 76,230], // Pendulum
+    [.86,.73,10, 96,210], // Gravity
+    [.82,.68, 9,110,192], // Rain
+    [.82,.68,10, 96,205], // Horizon
+    [.70,.28, 7,106,194], // Ember
+    [.88,.88,11,129,165]  // Sanctum
 ];
 var expression = 1, stageExpression = 1, motionExpression = 1;
 // Velocidade relativa, mistura da cor, percurso dos pares e recuo dos painéis.
@@ -1015,7 +1035,7 @@ function scoreLight(row,state,index,cycle,musical,amount,flow) {
     }
     var rgb = resonanceColor(preset.colors[0],preset.colors[1],hue);
     if (par) {
-        resonanceOptics(row,0,[134-50*energy+(24+128*energy)*level,rgb[0],rgb[1],rgb[2],
+        resonanceOptics(row,0,[balance[3]+(balance[4]-balance[3])*level,rgb[0],rgb[1],rgb[2],
             (preset.light===sanctum ? 236 : 166+50*energy)*white*balance[1]]);
     } else {
         // O vermelho das brasas permanece entre acentos bem discretos.
