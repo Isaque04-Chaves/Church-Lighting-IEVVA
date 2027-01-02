@@ -37,20 +37,29 @@ const palco = (() => {
   // Mesma amostra do monitor de saída. Nenhum relógio ou pedido extra.
   const line = el('parLine');
   const lenses = Array.from({length:16}, () => line.appendChild(document.createElement('i')));
+  // Um quadro reutilizável para cada recorte de U1. Uma leitura curta nunca
+  // sobrescreve os canais de fumaça, COB ou MOVE da última leitura completa.
+  const frames=new Map([parsEnd,axesEnd,stageEnd].map(n=>[n,new Uint8Array(n)]));
+  // Dimmer e quatro canais cabem exatamente em 40 bits. Compare antes de
+  // converter a cor e montar strings CSS, inclusive durante cenas estáticas.
+  function lightKey(frame,a) {
+    return frame[a]*4294967296 + frame[a+1]*16777216 + frame[a+2]*65536 + frame[a+3]*256 + frame[a+4];
+  }
   const levels = [];
   let pendingLine=null;
   function renderLine() {
     if(!pendingLine || document.hidden || artePalco.scrolling())return;
     const frame=pendingLine;
     pendingLine=null;
-    line.removeAttribute('data-stale');
+    if(line.hasAttribute('data-stale'))line.removeAttribute('data-stale');
     lenses.forEach((lens,i)=>{
-      const a=10*i, white=frame[a+4];
+      const a=10*i, key=frame[a] ? lightKey(frame,a) : 0;
+      if(levels[i]===key)return;
+      levels[i]=key;
+      const white=frame[a+4];
       const rgb=[1,2,3].map(j=>Math.min(255,frame[a+j]+white));
       // Um único estilo por PAR. A intensidade modula o brilho sem mover a grade.
       const color=frame[a] && Math.max(...rgb) ? 'rgba('+rgb.join(',')+','+frame[a]/255+')' : '';
-      if(levels[i]===color)return;
-      levels[i]=color;
       lens.style.backgroundColor=color;
     });
   }
@@ -236,8 +245,8 @@ const palco = (() => {
     } else if(fields[2]==='1' && count===mirrorEnd) {
       mirrorAt=performance.now();
       for(const group of mixes) readMix(group,fields,1);
-    } else if(fields[2]==='1' && [parsEnd,axesEnd,stageEnd].includes(count)) {
-      const values=[];
+    } else if(fields[2]==='1' && frames.has(count)) {
+      const values=frames.get(count);
       for(let i=2;i<fields.length;i+=4) {
         values[Number(fields[i])-1]=Number(fields[i+1]);
       }
@@ -390,12 +399,13 @@ const palco = (() => {
     function lightRack(frame) {
       if(state.selectedPage!==1 || document.hidden || artePalco.scrolling())return;
       const {row,lamps,previous}=racks[group];
-      row.removeAttribute('data-stale');
+      if(row.hasAttribute('data-stale'))row.removeAttribute('data-stale');
       lamps.forEach((lamp,k)=>{
         const a=group===0?k*10:group===1?282+k*15:344+k*8;
+        const key=lightKey(frame,a);
+        if(previous[k]===key)return;
+        previous[k]=key;
         const color='rgba('+colorAt(frame,a,group===2).join(',')+','+frame[a]/255+')';
-        if(previous[k]===color)return;
-        previous[k]=color;
         lamp.style.setProperty('--light',color);
       });
     }
@@ -481,7 +491,30 @@ const palco = (() => {
     mix();
     apply.onclick=()=>applyMix(group,read());
     reset.onclick=()=>releaseMix(group,true);
-    let smokeAt=0,lastFullFrame=null;
+    const sampleStarts=[0,282,344];
+    const sampleKeys=[];
+    let smokeAt=0,lastFullFrame=null,colorsPending=false;
+    function renderColors(){
+      if(!colorsPending || state.selectedPage!==1 || document.hidden || artePalco.scrolling())return;
+      colorsPending=false;
+      const frame=lastFullFrame;
+      lightRack(frame);
+      sampleStarts.forEach((a,i)=>{
+        const key=lightKey(frame,a);
+        if(sampleKeys[i]===key)return;
+        sampleKeys[i]=key;
+        const [r,g,b]=colorAt(frame,a,i===2);
+        samples[i].style.background='rgb('+r+','+g+','+b+')';
+        samples[i].style.color=r*.21+g*.72+b*.07>145?'#081222':'#fff';
+        put(samples[i],Math.round(frame[a]*100/255)+'%');
+      });
+      if(sampleKeys[3]!==frame[207]){
+        sampleKeys[3]=frame[207];
+        moveSample.style.background=beamColor(frame[207]);
+        moveSample.style.color=frame[207]===20?'#fff':'#081222';
+      }
+      put(moveSample,Math.round(frame[205]/2.55)+'%');
+    }
     function choose(index){
       group=index;
       racks[index].row.dataset.stale='';
@@ -505,6 +538,8 @@ const palco = (() => {
     });
     function clearSmoke(){
       lastFullFrame=null;
+      colorsPending=false;
+      sampleKeys.length=0;
       smokeAt=0;
       for(const {row} of racks)row.dataset.stale='';
       for(const sample of [...samples,moveSample]){sample.style.removeProperty('background');sample.style.removeProperty('color');put(sample,'—');}
@@ -514,6 +549,7 @@ const palco = (() => {
       clearSmoke,
       status(now){
         if(smokeAt && now-smokeAt>2500)clearSmoke();
+        renderColors();
         if(group>1)return;
         const active=hasManualChannels(group);
         const valid=mirrorAt && now-mirrorAt<2500 && mixes[group].compatible;
@@ -527,18 +563,8 @@ const palco = (() => {
       },
       monitor(frame){
         lastFullFrame=frame;
-        lightRack(frame);
-        [0,282,344].forEach((a,i)=>{
-          const rgb=colorAt(frame,a,i===2);
-          samples[i].style.background='rgb('+rgb.join(',')+')';
-          const [r,g,b]=rgb;
-          samples[i].style.color=r*.21+g*.72+b*.07>145?'#081222':'#fff';
-          put(samples[i],Math.round(frame[a]*100/255)+'%');
-        });
-        const moveColor=frame[207];
-        moveSample.style.background=beamColor(moveColor);
-        moveSample.style.color=moveColor===20?'#fff':'#081222';
-        put(moveSample,Math.round(frame[205]/2.55)+'%');
+        colorsPending=true;
+        renderColors();
         smokeAt=performance.now();
         for (const {offset,values} of readouts) {
           values.forEach((node,i)=>put(node,Math.round(frame[offset+i]*100/255)+'%'));

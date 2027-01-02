@@ -61,6 +61,27 @@ with sync_playwright() as api:
     page.locator('.operator-scene [data-id="12"]').tap()
     wait('operatorSelectedGroups.get(0) === 2 && operatorObservedFocus === 1')
     tab(1)
+    # Injeta somente respostas do monitor local. Durante a rolagem, só o
+    # último quadro deve chegar à faixa e ao rack depois da retomada.
+    assert page.evaluate("""() => {
+      const line=document.querySelector('#parLine i'), lamp=document.querySelector('.output-rack i');
+      const color=()=>[line.style.backgroundColor,lamp.style.getPropertyValue('--light')].join('|');
+      const frame=['QLC+API','getChannelsValues'];
+      for(let i=1;i<=376;i++)frame.push(String(i),i===1?'255':'0','0','0');
+      const scrolling=artePalco.scrolling;
+      try {
+        artePalco.scrolling=()=>false;
+        frame[7]='37';
+        palco.receive(frame);
+        const before=color();
+        artePalco.scrolling=()=>true;
+        for(const r of ['62','97']){frame[7]=r;palco.receive(frame)}
+        if(color()!==before)return false;
+        artePalco.scrolling=()=>false;
+        palco.refresh();
+        return color().split('|').every(c=>c.includes('97,'));
+      } finally {artePalco.scrolling=scrolling}
+    }""")
     page.locator('.paint summary').tap()
     page.locator('.components input').nth(2).fill('75')
     page.get_by_role('button', name='Aplicar RGBW', exact=True).tap()
@@ -122,6 +143,9 @@ with sync_playwright() as api:
     tab(3)
     page.locator('[data-id="902"]').tap()
     wait('operatorObservedFocus===3')
+    # O visor confirma o pedido no início do fade. O roteador devolve os
+    # pads somente após 700 ms de viagem e o ciclo de sincronização de U3.
+    page.wait_for_timeout(850)
     page.locator('#profileAccess').tap()
     pin = re.search(r"technicianPIN\s*=\s*'(\d+)'", (web / 'perfis-acesso.js').read_text(encoding='utf-8'))[1]
     page.locator('#profilePIN').fill(pin)

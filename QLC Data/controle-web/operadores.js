@@ -613,15 +613,15 @@ function operatorRenderFeedback(){
   w.el.classList.toggle('operator-selected',selected);
   const value=String(selected);if(w.el.getAttribute('aria-pressed')!==value)w.el.setAttribute('aria-pressed',value);
  }
- for (const button of vcRoot.querySelectorAll('.operator-page[data-console="RESSONÂNCIA"] [data-cult-scene]')) {
+ const picker=resonanceView?.picker;
+ if (!picker) return;
+ let label='Selecionar';
+ for (const button of picker.buttons) {
    const pressed=state.widgets[button.dataset.cultScene]?.el.getAttribute('aria-pressed') || 'false';
    if (button.getAttribute('aria-pressed')!==pressed) button.setAttribute('aria-pressed',pressed);
+   if (pressed==='true') label=button.textContent;
  }
- const current=vcRoot.querySelector('.operator-page[data-console="RESSONÂNCIA"] .cult-picker strong');
- if (current) {
-   const label=vcRoot.querySelector('.operator-page[data-console="RESSONÂNCIA"] [data-cult-scene][aria-pressed=true]')?.textContent || 'Selecionar';
-   if (current.textContent!==label) current.textContent=label;
- }
+ if (picker.title.textContent!==label) picker.title.textContent=label;
 }
 window.addEventListener('load', () => setInterval(() => {
   checkOperatorLink();
@@ -858,6 +858,7 @@ function worshipShortcuts(page) {
     bindSceneCommand(button,widget);
     row.append(button);
   }
+  resonanceView.picker={title:trigger.querySelector('strong'),buttons:row.children};
 }
 
 const performanceViews = new Map();
