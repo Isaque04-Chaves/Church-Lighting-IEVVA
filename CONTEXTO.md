@@ -13,7 +13,7 @@
 
 Abra as preferências no modo Operador. Escolha **Pulse**, **Studio**, **Orbit**, **Dark Piano** ou **White Piano** e toque em **Fechar**. O navegador guarda a escolha localmente quando permitido. O PIN continua reservado ao acesso técnico. A vibração opcional depende do navegador e indica o toque, sem confirmar a saída DMX.
 
-Em Ressonância, cada cartão mantém seu símbolo ao trocar de paleta. A luz ao redor do símbolo acompanha a composição ativa. A barra segmentada representa a agitação da composição. Durante uma troca, a barra dourada indica o progresso. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
+Em Ressonância, cada cartão mantém seu símbolo ao trocar de paleta. A luz ao redor do símbolo acompanha a composição ativa. A barra segmentada representa a agitação da composição. Durante uma troca ou parada, a barra dourada indica o progresso informado por U3. O traço sob cada acento representa o gesto local e encolhe ao soltar, com duração própria para cada efeito. Confira o nome ativo e a marca de seleção. Os quatro pontos do TAP BPM acompanham o andamento informado pela mesa, com fase local estimada. Não identificam o compasso da música. A animação respeita a preferência de movimento reduzido do dispositivo.
 
 Na web e no HTML offline, a escala, as medidas comuns e as cores dos cinco temas partem de `controle-web/operadores.css`. A grade de Ressonância usa as variáveis de cartão de `mesa.css` em cada orientação.
 

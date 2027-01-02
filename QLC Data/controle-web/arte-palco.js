@@ -83,48 +83,71 @@ const artePalco = (() => {
     return '';
   }
 
-  // A animação observa o estado dos botões após o envio aceito. A comunicação
-  // de toque, pressão simultânea e cancelamento permanece em bindAccent.
+  // A decisão de toque ou pressão é a mesma que disparou o comando.
+  // Tempos locais em ms de updateAccent (motor.js), sem inferir a saída física.
   const effects=new Map();
-  const tapMs=[620,2200,2600,4200], tailMs=[850,1450,1650,1800];
-  const accentObserver=new MutationObserver(changes=>{
-    const now=performance.now();
-    for(const {target} of changes) {
-      const fx=effects.get(target);
-      if(!fx)continue;
-      fx.fade?.cancel();
-      if(target.getAttribute('aria-pressed')==='true'){
-        fx.start=now;
-        fx.until=Infinity;
-        target.classList.add('sounding');
-        if(active && !rate)resume();
-        continue;
-      }
-      const age=now-fx.start;
-      const short=age<200 && !fx.cancelled;
-      const length=short ? tapMs[fx.index]-age : tailMs[fx.index];
-      fx.cancelled=false;
-      fx.until=now+length;
-      fx.tail=short ? Math.min(length,[420,600,680,850][fx.index]) : length;
-      if(reduced.matches || document.hidden || !target.getClientRects().length || document.body.classList.contains('in-black')){
-        target.classList.remove('sounding');
-        fx.until=0;
-        continue;
-      }
-      fx.fade=fx.art.animate([{opacity:1},{opacity:1,offset:1-fx.tail/length},{opacity:0}],
-        {duration:length,easing:'ease-in-out'});
-      fx.fade.onfinish=()=>target.classList.remove('sounding');
+  const attackMs=[100,180,420,180], tapMs=[620,2200,2600,4200];
+  const releaseMs=[420,600,680,850], tailMs=[850,1450,1650,1800];
+  function envelope(t){
+    const x=Math.min(1,Math.max(0,t));
+    return x*x*(3-2*x);
+  }
+  function accentGain(fx,now){
+    const attack=envelope((now-fx.start)/attackMs[fx.index]);
+    return fx.until===Infinity ? attack : (fx.releaseGain ?? attack)*envelope((fx.until-now)/fx.tail);
+  }
+  function clearAccent(button,fx){
+    fx.level?.cancel();
+    if(fx.fade){
+      fx.fade.onfinish=null;
+      fx.fade.cancel();
     }
-  });
+    fx.level=fx.fade=null;
+    fx.until=0;
+    button.classList.remove('sounding');
+  }
+  function accent(button,event,start,parallel){
+    const fx=effects.get(button);
+    if(!fx || reduced.matches || document.hidden || document.body.classList.contains('in-black'))return;
+    const now=performance.now(), age=now-start;
+    const attack=attackMs[fx.index];
+    const key=(gain,offset)=>({transform:'scaleX('+gain+')',offset,easing:'ease-in-out'});
+    if(event==='press'){
+      // Impacto simultâneo tem sua própria curva. Uma nova pressão na mesma
+      // voz interrompe a cauda anterior, como no motor.
+      for(const [other,old] of effects){
+        if(old.until && (other===button || old.parallel===parallel))clearAccent(other,old);
+      }
+      fx.start=start;
+      fx.parallel=parallel;
+      fx.until=Infinity;
+      button.classList.add('sounding');
+      fx.level=fx.rail.animate([key(0,0),key(1,1)],{duration:attack,fill:'forwards'});
+      if(active && !rate)resume();
+      return;
+    }
+    if(!fx.until)return;
+    fx.level.cancel();
+    const tap=event==='tap', full=tapMs[fx.index];
+    const length=tap ? Math.max(1,full-age) : tailMs[fx.index];
+    fx.tail=tap ? Math.min(length,releaseMs[fx.index]) : length;
+    fx.until=now+length;
+    // O toque completa o ataque desde o primeiro contato. Soltar durante o
+    // ataque devolve a luz a partir do ganho já atingido, sem saltar ao pico.
+    const gain=envelope(age/attack);
+    fx.releaseGain=tap ? null : gain;
+    const keys=tap ? [key(0,0),key(1,attack/full),key(1,1-fx.tail/full),key(0,1)] :
+      [key(gain,0),key(0,1)];
+    fx.level=fx.rail.animate(keys,{duration:tap ? full : length});
+    if(tap)fx.level.currentTime=age;
+    fx.fade=fx.art.animate([{opacity:1},{opacity:1,offset:1-fx.tail/length},{opacity:0}],
+      {duration:length,easing:'ease-in-out'});
+    fx.fade.onfinish=()=>clearAccent(button,fx);
+  }
   function clearAccents(){
-    for(const [btn,fx] of effects){
-      fx.fade?.cancel();
-      fx.until=0;
-      btn.classList.remove('sounding');
-    }
+    for(const [btn,fx] of effects)clearAccent(btn,fx);
   }
   function mountAccents(group){
-    accentObserver.disconnect();
     clearAccents();
     effects.clear();
     if(!group)return;
@@ -141,10 +164,11 @@ const artePalco = (() => {
       art.setAttribute('aria-hidden','true');
       art.innerHTML='<svg viewBox="-50 -22 100 44">'+patterns[index]+'</svg>';
       btn.append(art);
-      const fx={art,index,until:0};
-      effects.set(btn,fx);
-      btn.addEventListener('pointercancel',()=>{fx.cancelled=true});
-      accentObserver.observe(btn,{attributes:true,attributeFilter:['aria-pressed']});
+      const rail=document.createElement('span');
+      rail.className='accent-level';
+      rail.setAttribute('aria-hidden','true');
+      btn.append(rail);
+      effects.set(btn,{art,rail,index,until:0});
     });
   }
 
@@ -200,7 +224,7 @@ const artePalco = (() => {
     let burst=0, width=0, still=0, rise=0;
     for(const fx of effects.values()){
       if(fx.until<=now)continue;
-      const weight=fx.until===Infinity?1:Math.min(1,(fx.until-now)/fx.tail);
+      const weight=accentGain(fx,now);
       const age=(now-fx.start)/1000;
       if(fx.index===0)burst=weight;
       if(fx.index===1)width=weight*(.7+.3*sin(age*4));
@@ -309,7 +333,7 @@ const artePalco = (() => {
     for(const fx of effects.values()){
       if(fx.until<=now)continue;
       envelope=true;
-      const weight=fx.until===Infinity?1:Math.min(1,(fx.until-now)/fx.tail);
+      const weight=accentGain(fx,now);
       if(fx.index===2)speed*=1-.91*weight;
       if(fx.index===3)speed*=1+.65*weight;
     }
@@ -381,5 +405,5 @@ const artePalco = (() => {
   function beat(){
     beatAt=performance.now();
   }
-  return {emblem,movement,signature,play,spectrum,beat,mountAccents,clearAccents,scrolling:()=>performance.now()-lastScroll<140};
+  return {emblem,movement,signature,play,spectrum,beat,accent,mountAccents,clearAccents,scrolling:()=>performance.now()-lastScroll<140};
 })();

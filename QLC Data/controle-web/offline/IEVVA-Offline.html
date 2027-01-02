@@ -3301,7 +3301,7 @@ body {color:var(--ink)!important;background:var(--base)!important}
 #vcRoot .resonance-tempo{display:flex!important;align-items:center!important;justify-content:space-evenly!important;gap:4px!important;padding:6px!important}
 #tapReading{min-width:0;flex:none!important}
 .live-accents button{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;touch-action:none!important;transition:box-shadow .65s,background-color .65s!important}
-.live-accents svg{color:var(--accent);flex:none}
+.live-accents button>svg{color:var(--accent);flex:none}
 .live-accents button.live-active{transition:none!important}
 .live-active:nth-child(1){animation:hit .5s}
 .live-active:nth-child(3){filter:saturate(0)}
@@ -3360,7 +3360,7 @@ body {color:var(--ink)!important;background:var(--base)!important}
  .wheel{justify-self:center}
  .machines{grid-template-columns:1fr}
 
- .live-accents svg{width:15px}
+ .live-accents button>svg{width:15px}
 }
 @media(prefers-reduced-motion:reduce){
  #app *,#app *::before,#app *::after{animation:none!important;transition:none!important}
@@ -3401,19 +3401,6 @@ body {color:var(--ink)!important;background:var(--base)!important}
 #vcRoot .operator-rhythms summary{line-height:22px!important}
 #vcRoot .operator-page .operator-danger,#vcRoot .operator-page .operator-move-actions .operator-selected{border-color:var(--accent)!important}
 #app .topbar .operator-danger::after{display:none!important}
-@media(prefers-reduced-motion:no-preference){
- #app .live-accents button:nth-child(2).live-active::before{
-   content:"";position:absolute;inset:2px;pointer-events:none;
-   border:2px solid currentColor;border-radius:inherit;
-   animation:expand-accent 1.1s ease-out infinite;
- }
- @keyframes expand-accent{
-   from{transform:scale(.3,.5);opacity:0}
-   22%{opacity:.48}
-   85%,to{transform:scale(1);opacity:0}
- }
-}
-#app .live-accents button:nth-child(3).live-active{box-shadow:inset 0 0 0 3px #fff}
 @media (max-width:739px){
  #vcRoot .panel-switch button{gap:4px;padding:3px!important}
  #vcRoot .panel-switch button svg{width:15px}
@@ -3517,7 +3504,6 @@ body {color:var(--ink)!important;background:var(--base)!important}
 #vcRoot .resonance-status .resonance-progress{color:var(--accent)!important}
 #vcRoot .palette-strip{color:var(--muted)!important}
 #vcRoot .live-accents button:not(.live-active){background:var(--raised)!important;color:var(--ink)!important}
-#vcRoot .live-accents button.live-active svg{color:var(--base)!important}
 #vcRoot .resonance-status .resonance-progress:empty{display:none}
 #profileAccess[aria-pressed=true]{color:var(--gold)!important}
 #vcRoot .palette-label{grid-template-rows:20px var(--key-size)!important}
@@ -3525,7 +3511,6 @@ body {color:var(--ink)!important;background:var(--base)!important}
 #vcRoot .live-tools select{height:var(--key-size)!important}
 #vcRoot .live-tools .vc-slider{height:auto!important}
 #vcRoot .live-tools .slider-value,#vcRoot .live-expression output{font-size:16px!important}
-#vcRoot .live-accents .live-active svg{color:inherit}
 #vcRoot [data-id="475"]{background:color-mix(in srgb,var(--danger) 13%,var(--surface))!important;color:var(--danger)!important}
 #vcRoot .operator-smoke .vc-slider,#vcRoot .operator-master .vc-slider{background:transparent!important}
 #vcRoot .operator-scene .vc-button.operator-selected::before{display:block!important}
@@ -3557,7 +3542,7 @@ body {color:var(--ink)!important;background:var(--base)!important}
  #stageStrip{height:26px!important}
  #vcRoot .live-accents{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center;gap:5px!important}
  #vcRoot .live-accents button{flex-direction:column;font-size:12px!important;padding:0!important;height:100%!important}
- #vcRoot .live-accents svg{height:17px}
+ #vcRoot .live-accents button>svg{height:17px}
  #vcRoot .resonance-sliders>:not(.palette-options),#vcRoot .live-tools>:is(label,.live-accents){padding:0 5px!important}
 }
 
@@ -3678,11 +3663,11 @@ body {color:var(--ink)!important;background:var(--base)!important}
 }
 #app #pagesBar .page-tab.active{border-radius:var(--curve)!important}
 #app #vcRoot .palette-label{padding-inline:clamp(10px,1.1vw,20px)!important}
-#app .live-accents button svg{
+#app .live-accents button>svg{
  background:color-mix(in srgb,currentColor 13%,transparent);
  border-radius:50%;padding:5px;width:20px;height:20px;box-sizing:content-box;
 }
-#app .live-accents button:first-child:not(.live-active) svg{color:var(--gold)}
+#app .live-accents button:first-child:not(.live-active)>svg{color:var(--gold)}
 /* A trilha fina é visual. O campo inteiro recebe o toque, inclusive em
    Cores, no painel de fumaça compartilhado e nos ajustes técnicos. */
 #vcRoot .vc-slider.operator-horizontal:not([hidden]){
@@ -3717,11 +3702,11 @@ body {color:var(--ink)!important;background:var(--base)!important}
  box-shadow:0 1px 5px #0007,inset 0 1px 1px #fff8!important;
 }
 @media(max-width:739px){
- #app .live-accents button svg{width:15px;height:15px;padding:3px}
+ #app .live-accents button>svg{width:15px;height:15px;padding:3px}
  #app .tap-pad{letter-spacing:0}
 }
 @media(max-height:540px){
- #app .live-accents button svg{width:17px;height:17px;padding:3px}
+ #app .live-accents button>svg{width:17px;height:17px;padding:3px}
 }
 #app :is(.operator-scene [data-id="30"],[data-cult-scene="30"]){
  background:radial-gradient(ellipse at 50% 38%,#b13b4b77,transparent 75%),linear-gradient(145deg,#722333,#370f1b)!important;color:#fff!important;--tone:#ff9b9e!important
@@ -4101,15 +4086,39 @@ body {color:var(--ink)!important;background:var(--base)!important}
  #app #vcRoot .resonance-tempo .vc-button:active{outline:3px solid var(--tempo-ink)!important;outline-offset:-5px}
  #app #vcRoot .live-accents button{isolation:isolate;animation:none!important}
  #app #vcRoot .live-accents button::before{display:none!important}
- #app #vcRoot .live-accents button.live-active{background:var(--surface)!important;color:var(--ink)!important}
- #app #vcRoot .live-accents .live-active>svg{color:var(--accent)!important}
+ /* O traço acompanha o gesto local. A barra dourada usa apenas o progresso de U3. */
+ #app #vcRoot .live-accents button.live-active{
+  background:color-mix(in srgb,var(--accent) 15%,var(--surface))!important;color:var(--ink)!important;
+  box-shadow:var(--well),inset 0 0 0 2px var(--accent)!important;transition:none!important
+ }
+ #app #vcRoot .live-accents button.live-active>svg{background:var(--accent)!important;color:var(--base)!important}
+ #app .accent-level{
+  position:absolute;inset:auto 9% 4px;height:3px;border-radius:3px;pointer-events:none;
+  background:var(--accent);box-shadow:0 0 6px var(--accent);transform:scaleX(0)
+ }
+ #app #vcRoot .resonance-status{position:relative}
+ #app #vcRoot .resonance-status[data-transition]::after{
+  content:"";position:absolute;inset:auto 3px 0;height:3px;border-radius:3px;pointer-events:none;
+  background:linear-gradient(90deg,var(--gold) var(--entry),var(--track) var(--entry))
+ }
+ #app #vcRoot .resonance-status .resonance-progress{color:var(--gold)!important;font-weight:700}
+ #app #vcRoot .resonance-card.resonance-transition .energy-meter{width:82%!important}
+ @media(prefers-reduced-motion:no-preference){
+  #app #vcRoot .resonance-card.resonance-transition .energy-meter{transition:width .14s ease-out}
+  #app #vcRoot :is(.vc-button,button,summary):active:not(:disabled,.operator-danger),
+  #app .page-tab:active{
+   translate:0 1px;transition:none!important;
+   box-shadow:inset 0 3px 7px #0005,inset 0 0 0 2px var(--accent)!important
+  }
+ }
  #app .live-accents .accent-art{display:none;position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--accent) 26%,transparent))}
  #app .live-accents .sounding .accent-art{display:block}
  #app .live-accents .accent-art svg{
   background:none;border-radius:0;display:block;padding:0;width:100%;height:100%;
-  color:var(--accent);opacity:.52;fill:currentColor;stroke:none;overflow:visible
+  color:var(--accent);opacity:.55;fill:currentColor;stroke:none;overflow:visible;
+  mask-image:linear-gradient(90deg,#000 10%,#0004 40% 60%,#000 90%)
  }
- #app .live-accents button:nth-child(1) .accent-art{background:radial-gradient(ellipse at center,#fff7,transparent 75%)}
+ #app .live-accents button:nth-child(1) .accent-art{background:radial-gradient(ellipse at center,#fff4,transparent 75%)}
  #app .live-accents button:nth-child(1) .accent-art svg{color:var(--ink);stroke:currentColor;stroke-width:1.6}
  #app .live-accents button:nth-child(2) .accent-art svg{fill:none;stroke:currentColor;stroke-width:1.5}
  @media(prefers-reduced-motion:no-preference){
@@ -4529,7 +4538,7 @@ body {color:var(--ink)!important;background:var(--base)!important}
     <fieldset class="local-look"><legend>Neste dispositivo</legend>
       <label>Tema <select id="look"><option value="pulse" selected>Pulse</option><option value="studio">Studio</option><option value="orbit">Orbit</option><option value="piano">Dark Piano</option><option value="white-piano">White Piano</option></select></label>
       <label hidden id="touchSetting"><input type="checkbox" id="touchFeedback"> Vibração ao tocar</label>
-      <small id="webVersion">IEVVA Web 2.5 · 0ad156742faa · Offline</small>
+      <small id="webVersion">IEVVA Web 2.5 · 6af31e47351d · Offline</small>
     </fieldset>
     <form id="profileForm">
       <h2 id="profileTitle">Acesso técnico</h2>
@@ -8534,12 +8543,13 @@ function finishAccent(hold,completed=false) {
   const tap=completed && performance.now()-started<200;
   if (parallel) send(tap ? 1138 : 1139);
   else send(tap ? 1122+index : 1135);
+  hold.feedback?.(button,tap?'tap':'release',started,parallel);
 }
 function releaseAccent() {
   if (heldImpact) finishAccent(heldImpact);
   if (heldAccent) finishAccent(heldAccent);
 }
-function bindAccent(button,index,send) {
+function bindAccent(button,index,send,feedback) {
   function press(token) {
     // Só Impacto pode entrar como segunda voz. Cada dedo mantém seu próprio prazo.
     if (heldImpact || (heldAccent && (index!==0 || heldAccent.index===0))) return;
@@ -8547,12 +8557,13 @@ function bindAccent(button,index,send) {
     if (!send(parallel ? 1137 : 1131+index)) return;
     button.classList.add('live-active');
     button.setAttribute('aria-pressed','true');
-    const hold={button,token,send,index,started:performance.now()};
+    const hold={button,token,send,index,feedback,started:performance.now()};
     if (parallel) heldImpact=hold;
     else heldAccent=hold;
     hold.timer=setInterval(()=>{
       if (!button.isConnected || !button.getClientRects().length || !send(parallel ? 1140 : 1136)) finishAccent(hold);
     },300);
+    feedback?.(button,'press',hold.started,parallel);
     return true;
   }
   function end(token,completed=false) {
@@ -9416,7 +9427,7 @@ function performancePanel(page, sliders, intensity) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = name;
-    bindAccent(button,i,liveCommand);
+    bindAccent(button,i,liveCommand,artePalco.accent);
     group.append(button);
   });
   composicao.mount(page);
@@ -9519,7 +9530,13 @@ function resonanceRefresh() {
   // Durante a entrada só variam o percentual e a barra do cartão de destino.
   if (changed || view.progress !== progress) {
     const percentage = code >= resonanceStopCode && !requested ? `${progress}%` : '';
-    if (view.progressText.textContent !== percentage) view.progressText.textContent = percentage;
+    if (view.progressText.textContent !== percentage) {
+      view.progressText.textContent = percentage;
+      const status = view.progressText.parentElement;
+      status.toggleAttribute('data-transition', !!percentage);
+      if (percentage) status.style.setProperty('--entry', percentage);
+      else status.style.removeProperty('--entry');
+    }
     if (changed || code > resonanceStopCode) {
       view.cards.get(target)?.style.setProperty('--entry', (code > resonanceStopCode ? progress : 100) + '%');
     }
@@ -9671,48 +9688,71 @@ const artePalco = (() => {
     return '';
   }
 
-  // A animação observa o estado dos botões após o envio aceito. A comunicação
-  // de toque, pressão simultânea e cancelamento permanece em bindAccent.
+  // A decisão de toque ou pressão é a mesma que disparou o comando.
+  // Tempos locais em ms de updateAccent (motor.js), sem inferir a saída física.
   const effects=new Map();
-  const tapMs=[620,2200,2600,4200], tailMs=[850,1450,1650,1800];
-  const accentObserver=new MutationObserver(changes=>{
-    const now=performance.now();
-    for(const {target} of changes) {
-      const fx=effects.get(target);
-      if(!fx)continue;
-      fx.fade?.cancel();
-      if(target.getAttribute('aria-pressed')==='true'){
-        fx.start=now;
-        fx.until=Infinity;
-        target.classList.add('sounding');
-        if(active && !rate)resume();
-        continue;
-      }
-      const age=now-fx.start;
-      const short=age<200 && !fx.cancelled;
-      const length=short ? tapMs[fx.index]-age : tailMs[fx.index];
-      fx.cancelled=false;
-      fx.until=now+length;
-      fx.tail=short ? Math.min(length,[420,600,680,850][fx.index]) : length;
-      if(reduced.matches || document.hidden || !target.getClientRects().length || document.body.classList.contains('in-black')){
-        target.classList.remove('sounding');
-        fx.until=0;
-        continue;
-      }
-      fx.fade=fx.art.animate([{opacity:1},{opacity:1,offset:1-fx.tail/length},{opacity:0}],
-        {duration:length,easing:'ease-in-out'});
-      fx.fade.onfinish=()=>target.classList.remove('sounding');
+  const attackMs=[100,180,420,180], tapMs=[620,2200,2600,4200];
+  const releaseMs=[420,600,680,850], tailMs=[850,1450,1650,1800];
+  function envelope(t){
+    const x=Math.min(1,Math.max(0,t));
+    return x*x*(3-2*x);
+  }
+  function accentGain(fx,now){
+    const attack=envelope((now-fx.start)/attackMs[fx.index]);
+    return fx.until===Infinity ? attack : (fx.releaseGain ?? attack)*envelope((fx.until-now)/fx.tail);
+  }
+  function clearAccent(button,fx){
+    fx.level?.cancel();
+    if(fx.fade){
+      fx.fade.onfinish=null;
+      fx.fade.cancel();
     }
-  });
+    fx.level=fx.fade=null;
+    fx.until=0;
+    button.classList.remove('sounding');
+  }
+  function accent(button,event,start,parallel){
+    const fx=effects.get(button);
+    if(!fx || reduced.matches || document.hidden || document.body.classList.contains('in-black'))return;
+    const now=performance.now(), age=now-start;
+    const attack=attackMs[fx.index];
+    const key=(gain,offset)=>({transform:'scaleX('+gain+')',offset,easing:'ease-in-out'});
+    if(event==='press'){
+      // Impacto simultâneo tem sua própria curva. Uma nova pressão na mesma
+      // voz interrompe a cauda anterior, como no motor.
+      for(const [other,old] of effects){
+        if(old.until && (other===button || old.parallel===parallel))clearAccent(other,old);
+      }
+      fx.start=start;
+      fx.parallel=parallel;
+      fx.until=Infinity;
+      button.classList.add('sounding');
+      fx.level=fx.rail.animate([key(0,0),key(1,1)],{duration:attack,fill:'forwards'});
+      if(active && !rate)resume();
+      return;
+    }
+    if(!fx.until)return;
+    fx.level.cancel();
+    const tap=event==='tap', full=tapMs[fx.index];
+    const length=tap ? Math.max(1,full-age) : tailMs[fx.index];
+    fx.tail=tap ? Math.min(length,releaseMs[fx.index]) : length;
+    fx.until=now+length;
+    // O toque completa o ataque desde o primeiro contato. Soltar durante o
+    // ataque devolve a luz a partir do ganho já atingido, sem saltar ao pico.
+    const gain=envelope(age/attack);
+    fx.releaseGain=tap ? null : gain;
+    const keys=tap ? [key(0,0),key(1,attack/full),key(1,1-fx.tail/full),key(0,1)] :
+      [key(gain,0),key(0,1)];
+    fx.level=fx.rail.animate(keys,{duration:tap ? full : length});
+    if(tap)fx.level.currentTime=age;
+    fx.fade=fx.art.animate([{opacity:1},{opacity:1,offset:1-fx.tail/length},{opacity:0}],
+      {duration:length,easing:'ease-in-out'});
+    fx.fade.onfinish=()=>clearAccent(button,fx);
+  }
   function clearAccents(){
-    for(const [btn,fx] of effects){
-      fx.fade?.cancel();
-      fx.until=0;
-      btn.classList.remove('sounding');
-    }
+    for(const [btn,fx] of effects)clearAccent(btn,fx);
   }
   function mountAccents(group){
-    accentObserver.disconnect();
     clearAccents();
     effects.clear();
     if(!group)return;
@@ -9729,10 +9769,11 @@ const artePalco = (() => {
       art.setAttribute('aria-hidden','true');
       art.innerHTML='<svg viewBox="-50 -22 100 44">'+patterns[index]+'</svg>';
       btn.append(art);
-      const fx={art,index,until:0};
-      effects.set(btn,fx);
-      btn.addEventListener('pointercancel',()=>{fx.cancelled=true});
-      accentObserver.observe(btn,{attributes:true,attributeFilter:['aria-pressed']});
+      const rail=document.createElement('span');
+      rail.className='accent-level';
+      rail.setAttribute('aria-hidden','true');
+      btn.append(rail);
+      effects.set(btn,{art,rail,index,until:0});
     });
   }
 
@@ -9788,7 +9829,7 @@ const artePalco = (() => {
     let burst=0, width=0, still=0, rise=0;
     for(const fx of effects.values()){
       if(fx.until<=now)continue;
-      const weight=fx.until===Infinity?1:Math.min(1,(fx.until-now)/fx.tail);
+      const weight=accentGain(fx,now);
       const age=(now-fx.start)/1000;
       if(fx.index===0)burst=weight;
       if(fx.index===1)width=weight*(.7+.3*sin(age*4));
@@ -9897,7 +9938,7 @@ const artePalco = (() => {
     for(const fx of effects.values()){
       if(fx.until<=now)continue;
       envelope=true;
-      const weight=fx.until===Infinity?1:Math.min(1,(fx.until-now)/fx.tail);
+      const weight=accentGain(fx,now);
       if(fx.index===2)speed*=1-.91*weight;
       if(fx.index===3)speed*=1+.65*weight;
     }
@@ -9969,7 +10010,7 @@ const artePalco = (() => {
   function beat(){
     beatAt=performance.now();
   }
-  return {emblem,movement,signature,play,spectrum,beat,mountAccents,clearAccents,scrolling:()=>performance.now()-lastScroll<140};
+  return {emblem,movement,signature,play,spectrum,beat,accent,mountAccents,clearAccents,scrolling:()=>performance.now()-lastScroll<140};
 })();
 
 </script>

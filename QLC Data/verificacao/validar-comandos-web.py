@@ -80,6 +80,11 @@ def multitouch():
         touch('Start', first)
         tablet.wait_for_timeout(340)
         assert functions()[:2] == [1131+index, 1136], commands()
+        assert pads.nth(index).evaluate('''btn=>{
+            const art=btn.querySelector('.accent-art svg');
+            return art.clientWidth >= btn.clientWidth-2 && art.clientHeight >= btn.clientHeight-2;
+        }''')
+        assert pads.nth(index).locator('.accent-level').evaluate('rail=>rail.getAnimations().length===1')
         return first
 
     def ended():
@@ -102,6 +107,9 @@ def multitouch():
         touch('End')
         tablet.wait_for_timeout(60)
         assert [f for f in functions() if f != 1136] == [1131+index, 1137, 1138, 1135], commands()
+        # As duas caudas locais são independentes da renovação dos comandos.
+        assert pads.first.evaluate("b=>b.classList.contains('sounding')")
+        assert pads.nth(index).evaluate("b=>b.classList.contains('sounding')")
     print('PASS: Impacto em paralelo com Expansão, Suspensão e Crescendo')
 
     first = start()

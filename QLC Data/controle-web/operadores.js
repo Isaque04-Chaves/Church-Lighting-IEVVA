@@ -62,12 +62,13 @@ function finishAccent(hold,completed=false) {
   const tap=completed && performance.now()-started<200;
   if (parallel) send(tap ? 1138 : 1139);
   else send(tap ? 1122+index : 1135);
+  hold.feedback?.(button,tap?'tap':'release',started,parallel);
 }
 function releaseAccent() {
   if (heldImpact) finishAccent(heldImpact);
   if (heldAccent) finishAccent(heldAccent);
 }
-function bindAccent(button,index,send) {
+function bindAccent(button,index,send,feedback) {
   function press(token) {
     // Só Impacto pode entrar como segunda voz. Cada dedo mantém seu próprio prazo.
     if (heldImpact || (heldAccent && (index!==0 || heldAccent.index===0))) return;
@@ -75,12 +76,13 @@ function bindAccent(button,index,send) {
     if (!send(parallel ? 1137 : 1131+index)) return;
     button.classList.add('live-active');
     button.setAttribute('aria-pressed','true');
-    const hold={button,token,send,index,started:performance.now()};
+    const hold={button,token,send,index,feedback,started:performance.now()};
     if (parallel) heldImpact=hold;
     else heldAccent=hold;
     hold.timer=setInterval(()=>{
       if (!button.isConnected || !button.getClientRects().length || !send(parallel ? 1140 : 1136)) finishAccent(hold);
     },300);
+    feedback?.(button,'press',hold.started,parallel);
     return true;
   }
   function end(token,completed=false) {
@@ -944,7 +946,7 @@ function performancePanel(page, sliders, intensity) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = name;
-    bindAccent(button,i,liveCommand);
+    bindAccent(button,i,liveCommand,artePalco.accent);
     group.append(button);
   });
   composicao.mount(page);
@@ -1047,7 +1049,13 @@ function resonanceRefresh() {
   // Durante a entrada só variam o percentual e a barra do cartão de destino.
   if (changed || view.progress !== progress) {
     const percentage = code >= resonanceStopCode && !requested ? `${progress}%` : '';
-    if (view.progressText.textContent !== percentage) view.progressText.textContent = percentage;
+    if (view.progressText.textContent !== percentage) {
+      view.progressText.textContent = percentage;
+      const status = view.progressText.parentElement;
+      status.toggleAttribute('data-transition', !!percentage);
+      if (percentage) status.style.setProperty('--entry', percentage);
+      else status.style.removeProperty('--entry');
+    }
     if (changed || code > resonanceStopCode) {
       view.cards.get(target)?.style.setProperty('--entry', (code > resonanceStopCode ? progress : 100) + '%');
     }
